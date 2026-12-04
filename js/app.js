@@ -65,7 +65,7 @@
     save();
     updateStreak();
   }
-  function updateStreak() { $("#streakChip").textContent = "🔥 " + streakNow(); }
+  function updateStreak() { $("#streakChip").textContent = streakNow() + "일 연속"; }
 
   Speech.setRate(S.settings.rate);
   Speech.setVoice(S.settings.voice);
@@ -77,35 +77,20 @@
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
   };
 
+  // 브랜드 마크: 잉크색 타일 + 세리프 Ä. mood에 따라 점 색만 바뀌어요.
   function mascot(mood = "happy") {
-    const mouth = {
-      happy: '<path d="M44.5 71.5 Q50 77 55.5 71.5" stroke="#2E2A33" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
-      wow: '<ellipse cx="50" cy="73.5" rx="3.6" ry="4.4" fill="#2E2A33"/>',
-      sad: '<path d="M45 75 Q50 70.5 55 75" stroke="#2E2A33" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
-    }[mood] || "";
-    const eyes = mood === "wow"
-      ? '<path d="M33 52 l4 -4 l4 4" stroke="#2E2A33" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 52 l4 -4 l4 4" stroke="#2E2A33" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-      : '<circle cx="37" cy="52" r="4.6" fill="#2E2A33"/><circle cx="38.6" cy="50.4" r="1.5" fill="#fff"/><circle cx="63" cy="52" r="4.6" fill="#2E2A33"/><circle cx="64.6" cy="50.4" r="1.5" fill="#fff"/>';
-    const drop = mood === "sad" ? '<path d="M80 40 q4 7 0 9 q-4 -2 0 -9z" fill="#7CC4FF"/>' : "";
+    const dot = { happy: "#C4532F", wow: "#E0A24A", sad: "#8B8F97" }[mood] || "#C4532F";
     return `<svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="22" cy="28" r="13" fill="#E8A86B"/><circle cx="22" cy="28" r="7" fill="#F7CDA6"/>
-      <circle cx="78" cy="28" r="13" fill="#E8A86B"/><circle cx="78" cy="28" r="7" fill="#F7CDA6"/>
-      <ellipse cx="50" cy="57" rx="38" ry="35" fill="#F2BE87"/>
-      <ellipse cx="28" cy="65" rx="7" ry="4.5" fill="#FF8F7E" opacity=".5"/><ellipse cx="72" cy="65" rx="7" ry="4.5" fill="#FF8F7E" opacity=".5"/>
-      ${eyes}
-      <ellipse cx="50" cy="68" rx="12.5" ry="9.5" fill="#FFE6CC"/>
-      <ellipse cx="50" cy="63.5" rx="4.6" ry="3.3" fill="#2E2A33"/>
-      ${mouth}
-      <ellipse cx="58" cy="22.5" rx="17" ry="6.5" fill="#FF8A5B" transform="rotate(12 58 22.5)"/>
-      <circle cx="61" cy="15.5" r="3" fill="#FF8A5B"/>
-      ${drop}
+      <rect x="4" y="4" width="92" height="92" rx="24" fill="#17181C"/>
+      <text x="50" y="73" text-anchor="middle" font-family="Instrument Serif, Iowan Old Style, Times New Roman, serif" font-size="64" fill="#F6F5F1">Ä</text>
+      <circle cx="78" cy="74" r="6.5" fill="${dot}"/>
     </svg>`;
   }
   $$("[data-mascot]").forEach((el) => (el.innerHTML = mascot("happy")));
 
   const sayBtn = (text, cls = "", label = "듣기") =>
     `<button class="speak-btn ${cls}" data-say="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${ICON.speaker}</button>`;
-  const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "🎨 미술·공예" : l}</span>`;
+  const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "미술·공예" : l}</span>`;
 
   let toastTimer;
   function toast(msg) {
@@ -267,7 +252,7 @@
     const seed = [...dayStr()].reduce((a, c) => a + c.charCodeAt(0), 0);
     const w = list[seed % list.length];
     const wrongCount = Object.keys(S.wrong).length;
-    const hello = ["Hallo! 👋", "Guten Tag! ☀️", "Na, wie geht's? 🐻", "Los geht's! ✨"][new Date().getDay() % 4];
+    const hello = ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"][new Date().getDay() % 4];
 
     view.innerHTML = `
       <section class="hero">
@@ -283,20 +268,20 @@
         <div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
         <div style="flex:1">
           <h3>오늘의 목표</h3>
-          <p class="muted small">${xp} / ${goal} XP · ${streakNow() ? `🔥 ${streakNow()}일 연속 학습 중` : "오늘 첫 학습을 시작해 봐요"}</p>
+          <p class="muted small">${xp} / ${goal} XP · ${streakNow() ? `${streakNow()}일 연속 학습 중` : "오늘 첫 학습을 시작해 봐요"}</p>
           <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
         </div>
       </div>
 
       <div class="section-title">학습하기</div>
       <div class="menu-grid">
-        <a class="menu-card c-vocab" href="#/vocab"><span class="emo">📚</span><div><h3>단어 테스트</h3><p>레벨별 4지선다 · 듣고 고르기</p></div></a>
-        <a class="menu-card c-grammar" href="#/grammar"><span class="emo">✏️</span><div><h3>문법</h3><p>${GRAMMAR.length}개 레슨 · 연습 문제</p></div></a>
-        <a class="menu-card c-talk" href="#/talk"><span class="emo">☕</span><div><h3>실생활 회화</h3><p>상황별 대화 · 따라 쓰기 · 받아쓰기</p></div></a>
-        <a class="menu-card c-chat" href="#/chat"><span class="emo">💬</span><div><h3>AI 채팅</h3><p>대화하며 틀린 문장 교정</p></div></a>
+        <a class="menu-card c-vocab" href="#/vocab"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span><div><h3>단어 테스트</h3><p>레벨별 4지선다 · 듣고 고르기</p></div></a>
+        <a class="menu-card c-grammar" href="#/grammar"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><h3>문법</h3><p>${GRAMMAR.length}개 레슨 · 연습 문제</p></div></a>
+        <a class="menu-card c-talk" href="#/talk"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v1.5M11 3.5v1.5"/></svg></span><div><h3>실생활 회화</h3><p>상황별 대화 · 따라 쓰기 · 받아쓰기</p></div></a>
+        <a class="menu-card c-chat" href="#/chat"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg></span><div><h3>AI 채팅</h3><p>대화하며 틀린 문장 교정</p></div></a>
         ${S.placement
-          ? `<a class="menu-card wide" style="background:#fff" href="#/vocab/wrong"><span class="emo">📝</span><div><h3>오답노트</h3><p>틀린 단어 ${wrongCount}개 다시 풀기</p></div></a>`
-          : `<a class="menu-card wide" style="background:#fff" href="#/vocab/test"><span class="emo">🧭</span><div><h3>레벨 테스트</h3><p>30문제로 내 어휘 레벨 진단하기</p></div></a>`}
+          ? `<a class="menu-card wide" href="#/vocab/wrong"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><div><h3>오답노트</h3><p>틀린 단어 ${wrongCount}개 다시 풀기</p></div></a>`
+          : `<a class="menu-card wide" href="#/vocab/test"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><div><h3>레벨 테스트</h3><p>30문제로 내 어휘 레벨 진단하기</p></div></a>`}
       </div>
 
       <div class="section-title">오늘의 단어 ${lvlBadge(w.level)}</div>
@@ -575,7 +560,7 @@
         <div class="stat-row">
           <div class="stat"><b>${pct}%</b><span>정답률</span></div>
           <div class="stat"><b>+${r.xp ?? r.correct * 10}</b><span>XP</span></div>
-          <div class="stat"><b>🔥 ${streakNow()}</b><span>연속 학습</span></div>
+          <div class="stat"><b>${streakNow()}일</b><span>연속 학습</span></div>
         </div>
         <a class="btn btn-block" href="${again}" id="againBtn">다시 하기</a>
         <a class="btn btn-ghost btn-block" style="margin-top:10px" href="${back}">${backLabel}</a>
@@ -708,7 +693,7 @@
   function situation(id, tab, sub) {
     const s = SITUATIONS.find((x) => x.id === id);
     if (!s) return (location.hash = "#/talk");
-    const tabs = [["dialog", "💬 상황별 대화"], ["phrases", "🎧 표현"], ["dictation", "✍️ 받아쓰기"], ["roleplay", "🤖 AI 역할극"]];
+    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"], ["dictation", "받아쓰기"], ["roleplay", "AI 역할극"]];
     view.innerHTML = `
       <a class="back" href="#/talk">‹ 실생활 회화</a>
       <div class="page-head row"><div class="emo" style="font-size:30px;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:${s.color}">${s.emoji}</div>
@@ -765,7 +750,7 @@
         <a class="card dlg-item ${d[i] || (i === 0 && (S.talk[s.id] || {}).dialog) ? "done" : ""}" href="#/talk/${s.id}/dialog/${i}">
           <div class="num">${d[i] || (i === 0 && (S.talk[s.id] || {}).dialog) ? "✓" : i + 1}</div>
           <div style="flex:1;min-width:0"><h3>${esc(g.title)}</h3><p>${esc(g.scene)}</p>
-            <div class="small" style="margin-top:6px;color:#8A6A1F">🔑 ${g.keywords.map((k) => esc(k[0])).join(" · ")}</div></div>
+            <div class="small" style="margin-top:6px;color:var(--muted)">${g.keywords.map((k) => esc(k[0])).join(" · ")}</div></div>
         </a>`).join("")}</div>`;
   }
 
@@ -778,8 +763,8 @@
       <a class="back" href="#/talk/${s.id}/dialog" style="margin-top:0">‹ 대화 목록</a>
       <div class="card" style="margin-bottom:14px">
         <div class="row-between"><b style="font-size:17px">${di + 1}. ${esc(g.title)}</b><span class="chip">${di + 1} / ${s.dialogues.length}</span></div>
-        <div class="scene">🎬 ${esc(g.scene)}</div>
-        <div class="small muted" style="margin-top:10px;font-weight:700">🔑 핵심 단어 <span style="font-weight:400">(누르면 들려요)</span></div>
+        <div class="scene">${esc(g.scene)}</div>
+        <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 <span style="font-weight:400">(누르면 들려요)</span></div>
         ${kwChips(g.keywords)}
       </div>
       <div class="dlg" id="dlg"></div><div id="turn"></div>`;

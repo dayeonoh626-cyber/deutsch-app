@@ -2,7 +2,7 @@
    - 앱 파일은 캐시에서 바로 띄우고(빠름), 뒤에서 새 버전을 받아 다음 실행 때 반영해요.
    - AI 요청(POST)과 다른 사이트 API 호출은 건드리지 않아요.
    새 버전을 올릴 때 CACHE 이름의 숫자를 올리면 옛 캐시가 정리돼요. */
-const CACHE = "baerli-v3";
+const CACHE = "baerli-v4";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/config.js", "js/speech.js", "js/ai.js", "js/app.js",

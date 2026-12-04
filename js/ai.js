@@ -148,6 +148,7 @@ Answer only with the JSON object.`;
     if (/429|RESOURCE_EXHAUSTED|quota|rate.?limit|too many requests/i.test(m)) return friendly("RATE", "오늘 무료 사용량 한도에 걸렸어요. 잠시 후(또는 내일) 다시 시도해 주세요.");
     if (/app.?check|attestation|unauthenticated|401/i.test(m)) return friendly("APPCHECK", "Firebase App Check 때문에 막혔어요. 설정의 'AI 채팅 연결' 안내대로 App Check를 확인해 주세요.");
     if (/API key not valid|api-key|invalid.*key/i.test(m)) return friendly("CONFIG", "Firebase 설정값이 올바르지 않아요. 설정에서 다시 붙여 넣어 주세요.");
+    if (/genai config not found/i.test(m)) return friendly("CONFIG", "Firebase AI Logic 설정이 아직 끝나지 않았어요. 콘솔 → AI Logic에서 'Gemini Developer API' 시작하기를 끝까지 진행해 주세요.");
     if (/SERVICE_DISABLED|has not been used|not enabled|PERMISSION_DENIED|403|api-not-enabled/i.test(m)) return friendly("CONFIG", "Firebase 콘솔에서 AI Logic(Gemini Developer API)이 아직 켜지지 않았어요. 안내대로 'Get started'를 눌러 주세요.");
     if (/not found|404|model.*(not|unavailable|unsupported)/i.test(m)) return friendly("MODEL", "선택한 Gemini 모델을 쓸 수 없어요. 설정에서 다른 모델을 골라 주세요.");
     if (/SAFETY|blocked|block/i.test(m)) return friendly("REFUSAL", "이 메시지에는 답할 수 없대요. 다른 내용으로 말해 볼까요?");

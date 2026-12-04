@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "audio", "de");
 const MANIFEST = path.join(ROOT, "audio", "manifest.json");
-const VOICE_FILE = path.join(ROOT, "tools", "fish_voice.json"); // { "reference_id": "...", "title": "..." }
+const VOICE_FILE = path.join(ROOT, "tools", "fish_voice.json"); // { "ben": {reference_id}, "w528": {reference_id} }
 const MODEL = "s3-pro-free"; // 무료 모델
 
 function apiKey() {
@@ -47,26 +47,27 @@ function loadData() {
   return globalThis;
 }
 
+// [문장, 목소리] 목록. 대화는 두 목소리로 나눠서 실제 대화처럼 들리게 해요.
 function collect(kind) {
   const W = loadData();
-  const set = new Set();
-  const add = (t) => { if (t && String(t).trim()) set.add(String(t).trim()); };
+  const map = new Map();
+  const add = (t, v) => { t = t && String(t).trim(); if (t && !map.has(t)) map.set(t, v); };
   if (kind === "talk" || kind === "all") {
     for (const s of W.SITUATIONS) {
-      s.phrases.forEach(([de]) => add(de));
       for (const d of s.dialogues || [{ lines: s.dialogue, keywords: [] }]) {
-        d.lines.forEach((l) => (l.who === "them" ? add(l.de) : add(l.model)));
-        (d.keywords || []).forEach(([de]) => add(de.replace(/…/g, "").trim()));
+        d.lines.forEach((l) => (l.who === "them" ? add(l.de, "ben") : add(l.model, "w528")));
+        (d.keywords || []).forEach(([de]) => add(de.replace(/…/g, ""), "ben"));
       }
+      s.phrases.forEach(([de]) => add(de, "w528"));
     }
   }
   if (kind === "vocab" || kind === "all") {
-    for (const lvl of Object.keys(W.VOCAB)) for (const w of W.VOCAB[lvl]) { add(w.de); add(w.ex); }
+    for (const lvl of Object.keys(W.VOCAB)) for (const w of W.VOCAB[lvl]) { add(w.de, "ben"); add(w.ex, "w528"); }
   }
   if (kind === "grammar" || kind === "all") {
-    for (const g of W.GRAMMAR || []) for (const sec of g.sections || []) (sec.examples || []).forEach(([de]) => add(de));
+    for (const g of W.GRAMMAR || []) for (const sec of g.sections || []) (sec.examples || []).forEach(([de]) => add(de, "w528"));
   }
-  return [...set];
+  return [...map.entries()];
 }
 
 async function voices() {
@@ -110,14 +111,14 @@ function writeManifest() {
 
 async function gen(kind, limit) {
   const key = apiKey();
-  const voice = fs.existsSync(VOICE_FILE) ? JSON.parse(fs.readFileSync(VOICE_FILE, "utf8")).reference_id : "";
+  const V = JSON.parse(fs.readFileSync(VOICE_FILE, "utf8"));
   fs.mkdirSync(OUT, { recursive: true });
-  const texts = collect(kind).filter((t) => !fs.existsSync(path.join(OUT, hashText(t) + ".mp3")));
-  console.log(`만들 문장 ${texts.length}개 (목소리: ${voice || "기본"})`);
+  const texts = collect(kind).filter(([t]) => !fs.existsSync(path.join(OUT, hashText(t) + ".mp3")));
+  console.log(`만들 문장 ${texts.length}개`);
   let n = 0;
-  for (const t of texts.slice(0, limit || texts.length)) {
+  for (const [t, v] of texts.slice(0, limit || texts.length)) {
     try {
-      const buf = await tts(key, voice, t);
+      const buf = await tts(key, V[v].reference_id, t);
       fs.writeFileSync(path.join(OUT, hashText(t) + ".mp3"), buf);
       n++;
       if (n % 20 === 0) { writeManifest(); console.log(`  ${n}개 완료`); }
@@ -135,4 +136,5 @@ const limit = li >= 0 ? +rest[li + 1] : 0;
 if (cmd === "voices") await voices();
 else if (cmd === "gen") await gen(kind || "talk", limit);
 else if (cmd === "count") { for (const k of ["talk", "vocab", "grammar"]) console.log(k, collect(k).length); }
+else if (cmd === "sample") { const V = JSON.parse(fs.readFileSync(VOICE_FILE, "utf8")); const key = apiKey(); for (const v of ["ben", "w528"]) { fs.writeFileSync(path.join(ROOT, `sample-${v}.mp3`), await tts(key, V[v].reference_id, "Hallo! Schön, dich kennenzulernen. Wie geht es dir heute?")); console.log("sample-" + v + ".mp3"); } }
 else console.log("사용법은 파일 맨 위 설명을 보세요.");
