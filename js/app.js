@@ -35,6 +35,7 @@
     placement: null,
     grammar: {},
     gm: {},
+    lang: "de",
     talk: {},
     settings: { rate: 0.9, voice: "", goal: 100, autoSpeak: true, chatLevel: "A2" },
     chat: null,
@@ -92,6 +93,76 @@
       <circle cx="204" cy="254" r="19" fill="#fff"/><circle cx="256" cy="254" r="19" fill="#fff"/><circle cx="308" cy="254" r="19" fill="#fff"/></svg>`;
   }
   $$("[data-mascot]").forEach((el) => (el.innerHTML = brandLogo()));
+
+  /* ---------- 🌍 언어 선택 (위쪽 버튼) ----------
+     순서 = 확장 로드맵: 독일어 → 프랑스어 → 중국어 → 헝가리어 → 스페인어 → 일본어 → 러시아어 → 아랍어
+     지금은 독일어만 열려 있고, 나머지는 준비 중 페이지(#/lang/코드)로 간다. */
+  const langBtn = $("#langBtn");
+  const langMenu = document.createElement("div");
+  langMenu.className = "lang-menu"; langMenu.setAttribute("role", "menu");
+  const langBack = document.createElement("div");
+  langBack.className = "lang-backdrop";
+  document.body.append(langBack, langMenu);
+  const isReady = (c) => Mascots.READY.includes(c.code);
+  const curLang = () => Mascots.byCode(S.lang) || Mascots.LIST[0];
+  function langTag(c, i) {
+    if (c.code === curLang().code && isReady(c)) return "공부 중";
+    if (isReady(c)) return "열림";
+    return `${i}번째 준비 중`;
+  }
+  function renderLangMenu() {
+    let n = 0;
+    langMenu.innerHTML = `<div class="lm-head">공부할 언어</div>` + Mascots.LIST.map((c) => {
+      const i = isReady(c) ? 0 : ++n;
+      return `<button class="lang-item${c.code === curLang().code ? " on" : ""}" role="menuitem" data-lang-code="${c.code}">
+        <span class="li-pic">${Mascots.svg(c.id, "happy", c.bg)}</span>
+        <span class="li-txt"><b>${c.flag} ${c.lang}</b><div class="muted">${c.native} · ${c.name}</div></span>
+        <span class="li-tag">${langTag(c, i)}</span></button>`;
+    }).join("");
+  }
+  function openLangMenu(open) {
+    if (open) renderLangMenu();
+    langMenu.classList.toggle("show", open); langBack.classList.toggle("show", open);
+    langBtn.setAttribute("aria-expanded", open);
+    if (open) setTimeout(() => { const f = $(".lang-item.on", langMenu); if (f) f.focus({ preventScroll: true }); }, 30);
+  }
+  function syncLangBtn() {
+    const c = curLang();
+    $(".lb-flag", langBtn).textContent = c.flag;
+    $(".lb-name", langBtn).textContent = c.lang;
+  }
+  langBtn.onclick = () => openLangMenu(!langMenu.classList.contains("show"));
+  langBack.onclick = () => openLangMenu(false);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && langMenu.classList.contains("show")) { openLangMenu(false); langBtn.focus(); } });
+  langMenu.onclick = (e) => {
+    const b = e.target.closest("[data-lang-code]"); if (!b) return;
+    const c = Mascots.byCode(b.dataset.langCode);
+    openLangMenu(false);
+    if (isReady(c)) { S.lang = c.code; save(); syncLangBtn(); location.hash = "#/"; }
+    else location.hash = "#/lang/" + c.code;
+  };
+
+  function langSoon(code) {
+    const c = Mascots.byCode(code);
+    if (!c || isReady(c)) return (location.hash = "#/");
+    let n = 0;
+    const road = Mascots.LIST.map((x) => {
+      const done = isReady(x), num = done ? "✓" : ++n;
+      return `<li class="${done ? "done" : ""}${x.code === code ? " me" : ""}"><span class="rn">${num}</span><span>${x.flag} ${x.lang}</span><span class="muted small" style="margin-left:auto">${done ? "지금 공부할 수 있어요" : x.code === code ? "← 여기" : ""}</span></li>`;
+    }).join("");
+    view.innerHTML = `
+      <a class="back" href="#/">‹ 홈</a>
+      <div class="soon">
+        <div class="soon-pic">${Mascots.svg(c.id, "wow", c.bg)}</div>
+        <h1>${c.flag} ${c.lang}는 준비 중이에요</h1>
+        <p class="muted" style="margin:0">${c.country}의 ${c.animal} 친구 <b>${c.name}</b> · ${c.trait}</p>
+        <button class="hello" data-say="${esc(c.hello)}" data-lang="${c.tts}" style="cursor:pointer">${ICON.speaker}<span dir="auto">${esc(c.hello)}</span></button>
+        <p class="small muted">독일어를 다 만든 뒤, 아래 순서대로 하나씩 열려요.</p>
+      </div>
+      <div class="section-title">언어 확장 순서</div>
+      <div class="card"><ol class="road">${road}</ol></div>
+      <a class="btn btn-block" href="#/" style="margin-top:14px">🇩🇪 독일어 계속 공부하기</a>`;
+  }
 
   const sayBtn = (text, cls = "", label = "듣기") =>
     `<button class="speak-btn ${cls}" data-say="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${ICON.speaker}</button>`;
@@ -256,6 +327,7 @@
     cleanupFns = [];
     keyHandler = null;
     hideSheet();
+    openLangMenu(false); syncLangBtn();
     if (window.speechSynthesis) speechSynthesis.cancel();
     Speech.stopListening();
 
@@ -283,6 +355,7 @@
         return talkHome();
       case "at": return austria(parts[1] || "words", parts[2], "at");
       case "ch": return austria(parts[1] || "words", parts[2], "ch");
+      case "lang": return langSoon(parts[1]);
       case "chat": return chatView();
       case "settings": return settingsView();
       default: return home();
@@ -1544,10 +1617,10 @@
       </div>
       <div class="section-title">언어 친구들</div>
       <div class="card friends">
-        ${Mascots.LIST.map((c) => `<div class="friend${c.id === "eagle" ? " on" : ""}">
+        ${Mascots.LIST.map((c) => `<div class="friend${Mascots.READY.includes(c.code) ? " on" : ""}">
           <div class="friend-pic">${Mascots.svg(c.id, "happy", c.bg)}</div>
           <div class="friend-txt"><b>${c.flag} ${c.name}</b> <span class="muted small">${c.animal} · ${c.lang}</span><div class="small">${c.trait}</div><div class="small muted">${c.hello}</div></div>
-          <span class="chip ${c.id === "eagle" ? "chip-on" : ""}">${c.id === "eagle" ? "지금 공부 중" : "준비 중"}</span>
+          <span class="chip ${Mascots.READY.includes(c.code) ? "chip-on" : ""}">${Mascots.READY.includes(c.code) ? "지금 공부 중" : "준비 중"}</span>
         </div>`).join("")}
       </div>
       <p class="center small muted" style="margin-top:20px">말랑 🦅 · 학습 기록은 이 브라우저에 저장돼요</p>`;

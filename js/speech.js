@@ -163,8 +163,11 @@ window.Speech = (function () {
     return new Promise((resolve) => {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = opts.lang || "de-DE";
-      const at = opts.lang === "de-AT" ? voices.find((x) => /de-AT/i.test(x.lang)) : null;
-      const v = at || pickVoice();
+      // 독일어 외 언어(fr, zh, ja …)나 지역 독일어(de-AT)는 그 언어의 기기 음성을 고른다
+      const L = (opts.lang || "").toLowerCase(), norm = (x) => (x.lang || "").toLowerCase().replace("_", "-");
+      const exact = L && L !== "de-de" ? voices.find((x) => norm(x) === L) : null;
+      const same = L && !L.startsWith("de") ? voices.find((x) => norm(x).startsWith(L.slice(0, 2))) : null;
+      const v = exact || same || (L && !L.startsWith("de") ? null : pickVoice());
       if (v) u.voice = v;
       u.rate = opts.rate || rate;
       const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };

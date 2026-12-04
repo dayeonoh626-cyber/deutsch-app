@@ -109,15 +109,44 @@
         ${face(50, 47, 11, null, m, { closed: true, eye: 4.6 })}
         <path d="M43 90v4M57 90v4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
     },
+    // 🐻 러시아 · 곰 Misha — 씩씩하고 따뜻함 (빨간 털모자)
+    bear(m) {
+      return `
+        <circle cx="25" cy="34" r="11" fill="#9A6A45"/><circle cx="75" cy="34" r="11" fill="#9A6A45"/>
+        <circle cx="25" cy="34" r="5.5" fill="#D9A77E"/><circle cx="75" cy="34" r="5.5" fill="#D9A77E"/>
+        <ellipse cx="50" cy="58" rx="34" ry="32" fill="#A8744C"/>
+        <path d="M22 40c4-16 16-24 28-24s24 8 28 24c-8-4-18-6-28-6s-20 2-28 6z" fill="#D8453A"/>
+        <path d="M20 40c8-5 19-7 30-7s22 2 30 7l-2 6c-8-4-18-6-28-6s-20 2-28 6z" fill="#FFF6EA"/>
+        <circle cx="50" cy="15" r="5" fill="#FFF6EA"/>
+        <ellipse cx="50" cy="68" rx="14" ry="10.5" fill="#E9C3A0"/>
+        <ellipse cx="50" cy="63" rx="5" ry="3.6" fill="#2B2420"/>
+        ${face(50, 54, 12, 69, m)}`;
+    },
+    // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
+    camel(m) {
+      return `
+        <ellipse cx="22" cy="44" rx="7" ry="4.5" transform="rotate(-30 22 44)" fill="#C99A5E"/>
+        <ellipse cx="78" cy="44" rx="7" ry="4.5" transform="rotate(30 78 44)" fill="#C99A5E"/>
+        <ellipse cx="50" cy="56" rx="30" ry="32" fill="#DDB27A"/>
+        <path d="M24 38c2-14 13-22 26-22s24 8 26 22c-8-3-17-5-26-5s-18 2-26 5z" fill="#FFF8EC"/>
+        <path d="M24 38c8-3 17-5 26-5s18 2 26 5l-1 5c-8-3-16-4-25-4s-17 1-25 4z" fill="#2E9E6B"/>
+        <ellipse cx="50" cy="72" rx="17" ry="12" fill="#EBCB9C"/>
+        <path d="M44 70q1.5 2 3 0M53 70q1.5 2 3 0" fill="none" stroke="#2B2420" stroke-width="1.8" stroke-linecap="round"/>
+        ${face(50, 54, 12, 77, m, { closed: true })}
+        <path d="M43 89v4M57 89v4" stroke="#B88449" stroke-width="4" stroke-linecap="round"/>`;
+    },
   };
 
+  // 언어 순서 = 확장 로드맵 순서 (독일어 → 프랑스어 → 중국어 → 헝가리어 → 스페인어 → 일본어 → 러시아어 → 아랍어)
   const LIST = [
-    { id: "eagle", name: "Adli", ko: "아들리", animal: "독수리", flag: "🇩🇪", country: "독일", lang: "독일어", trait: "똑똑하고 논리적", bg: "#FCE9D6", hello: "Hallo! Ich bin Adli." },
-    { id: "rooster", name: "Coco", ko: "코코", animal: "수탉", flag: "🇫🇷", country: "프랑스", lang: "프랑스어", trait: "세련되고 자신감 있음", bg: "#E2ECF8", hello: "Bonjour ! Je suis Coco." },
-    { id: "bull", name: "Toro", ko: "토로", animal: "황소", flag: "🇪🇸", country: "스페인", lang: "스페인어", trait: "열정적이고 활발함", bg: "#FCE3DC", hello: "¡Hola! Soy Toro." },
-    { id: "greycattle", name: "Szürki", ko: "쉬르키", animal: "회색소", flag: "🇭🇺", country: "헝가리", lang: "헝가리어", trait: "듬직하고 다정함", bg: "#ECEAE4", hello: "Szia! Szürki vagyok." },
-    { id: "panda", name: "Bao", ko: "바오", animal: "판다", flag: "🇨🇳", country: "중국", lang: "중국어", trait: "친근하고 느긋함", bg: "#E5F3E0", hello: "你好！我是包包。" },
-    { id: "crane", name: "Tsuru", ko: "츠루", animal: "두루미", flag: "🇯🇵", country: "일본", lang: "일본어", trait: "차분하고 섬세함", bg: "#F3EEF8", hello: "こんにちは！ツルです。" },
+    { id: "eagle", code: "de", tts: "de-DE", native: "Deutsch", name: "Adli", ko: "아들리", animal: "독수리", flag: "🇩🇪", country: "독일", lang: "독일어", trait: "똑똑하고 논리적", bg: "#FCE9D6", hello: "Hallo! Ich bin Adli." },
+    { id: "rooster", code: "fr", tts: "fr-FR", native: "Français", name: "Coco", ko: "코코", animal: "수탉", flag: "🇫🇷", country: "프랑스", lang: "프랑스어", trait: "세련되고 자신감 있음", bg: "#E2ECF8", hello: "Bonjour ! Je suis Coco." },
+    { id: "panda", code: "zh", tts: "zh-CN", native: "中文", name: "Bao", ko: "바오", animal: "판다", flag: "🇨🇳", country: "중국", lang: "중국어", trait: "친근하고 느긋함", bg: "#E5F3E0", hello: "你好！我是包包。" },
+    { id: "greycattle", code: "hu", tts: "hu-HU", native: "Magyar", name: "Szürki", ko: "쉬르키", animal: "회색소", flag: "🇭🇺", country: "헝가리", lang: "헝가리어", trait: "듬직하고 다정함", bg: "#ECEAE4", hello: "Szia! Szürki vagyok." },
+    { id: "bull", code: "es", tts: "es-ES", native: "Español", name: "Toro", ko: "토로", animal: "황소", flag: "🇪🇸", country: "스페인", lang: "스페인어", trait: "열정적이고 활발함", bg: "#FCE3DC", hello: "¡Hola! Soy Toro." },
+    { id: "crane", code: "ja", tts: "ja-JP", native: "日本語", name: "Tsuru", ko: "츠루", animal: "두루미", flag: "🇯🇵", country: "일본", lang: "일본어", trait: "차분하고 섬세함", bg: "#F3EEF8", hello: "こんにちは！ツルです。" },
+    { id: "bear", code: "ru", tts: "ru-RU", native: "Русский", name: "Misha", ko: "미샤", animal: "곰", flag: "🇷🇺", country: "러시아", lang: "러시아어", trait: "씩씩하고 따뜻함", bg: "#F6E4DA", hello: "Привет! Я Миша." },
+    { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
   ];
 
   function svg(id = "eagle", mood = "happy", bg) {
@@ -126,5 +155,5 @@
     return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<g transform="translate(50 52) scale(.92) translate(-50 -52)">${d(mood)}</g></svg>`;
   }
 
-  window.Mascots = { svg, LIST, get: (id) => LIST.find((x) => x.id === id) || LIST[0], current: "eagle" };
+  window.Mascots = { svg, LIST, get: (id) => LIST.find((x) => x.id === id) || LIST[0], byCode: (c) => LIST.find((x) => x.code === c), READY: ["de"], current: "eagle" };
 })();
