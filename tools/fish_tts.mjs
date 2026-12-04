@@ -72,6 +72,18 @@ function collect(kind) {
     A.dialogues.forEach((d) => d.lines.forEach(([who, de]) => add(de, who === "me" ? "w528" : "ben")));
     A.grammar.forEach((g) => g.examples.forEach(([at]) => add(at, "w528")));
   }
+  if (kind === "gg") {
+    // 문법 연습 문제의 정답 문장 (app.js fillSentence와 같은 규칙)
+    const fill = (ex) => {
+      if (ex.say) return ex.say;
+      const base = ex.q.replace(/\s*\([^)]*\)\s*$/, "");
+      if (!base.includes("___")) return ex.t === "c" ? ex.o[ex.a] : base;
+      const parts = ex.t === "c" ? ex.o[ex.a].split(" / ") : [ex.a[0]];
+      let k = 0;
+      return base.replace(/___/g, () => { const p = (parts[k++] || "").trim(); return p === "–" ? "" : p; }).replace(/\s+/g, " ").replace(/\s([.,!?])/g, "$1").replace(/^./, (c) => c.toUpperCase());
+    };
+    for (const g of W.GRAMMAR || []) for (const ex of (g.exercises || []).concat((W.GG && W.GG.pool[g.id]) || [])) add(fill(ex), "w528");
+  }
   if (kind === "grammar" || kind === "all") {
     for (const g of W.GRAMMAR || []) for (const sec of g.sections || []) (sec.examples || []).forEach(([de]) => add(de, "w528"));
   }
