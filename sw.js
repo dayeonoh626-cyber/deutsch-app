@@ -2,13 +2,13 @@
    - 앱 파일은 캐시에서 바로 띄우고(빠름), 뒤에서 새 버전을 받아 다음 실행 때 반영해요.
    - AI 요청(POST)과 다른 사이트 API 호출은 건드리지 않아요.
    새 버전을 올릴 때 CACHE 이름의 숫자를 올리면 옛 캐시가 정리돼요. */
-const CACHE = "baerli-v5";
+const CACHE = "baerli-v6";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/config.js", "js/speech.js", "js/ai.js", "js/app.js",
   "js/data/vocab-a1.js", "js/data/vocab-a2.js", "js/data/vocab-b1.js", "js/data/vocab-b2.js", "js/data/vocab-art.js", "js/data/vocab-c1.js", "js/data/vocab-a1-2.js", "js/data/vocab-a2-2.js", "js/data/vocab-b1-2.js", "js/data/vocab-b2-2.js", "js/data/vocab-c1-2.js", "js/data/vocab-a1-3.js", "js/data/vocab-a2-3.js", "js/data/vocab.js",
-  "js/data/grammar.js", "js/data/grammar-more.js", "js/data/grammar-b2.js",
-  "js/data/situations.js", "js/data/situations-more.js", "js/data/dialogues.js",
+  "js/data/grammar.js", "js/data/grammar-more.js", "js/data/grammar-b2.js", "js/data/grammar-c1.js",
+  "js/data/situations.js", "js/data/situations-more.js", "js/data/situations-c1.js", "js/data/dialogues.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
 ];
 const CDN = ["cdn.jsdelivr.net", "www.gstatic.com", "esm.sh", "fonts.googleapis.com", "fonts.gstatic.com"];

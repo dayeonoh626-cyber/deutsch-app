@@ -77,13 +77,16 @@
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
   };
 
-  // 브랜드 마크: 잉크색 타일 + 세리프 Ä. mood에 따라 점 색만 바뀌어요.
+  // 브랜드 마크: 잉크색 타일 + 겹친 말풍선(언어 중립). mood에 따라 앞 말풍선 색만 바뀌어요.
   function mascot(mood = "happy") {
     const dot = { happy: "#C4532F", wow: "#E0A24A", sad: "#8B8F97" }[mood] || "#C4532F";
     return `<svg viewBox="0 0 100 100" aria-hidden="true">
       <rect x="4" y="4" width="92" height="92" rx="24" fill="#17181C"/>
-      <text x="50" y="73" text-anchor="middle" font-family="Instrument Serif, Iowan Old Style, Times New Roman, serif" font-size="64" fill="#F6F5F1">Ä</text>
-      <circle cx="78" cy="74" r="6.5" fill="${dot}"/>
+      <g transform="translate(50 50) scale(.86) translate(-53 -55)">
+        <path d="M22 26h38a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H38l-11 9v-9h-5a8 8 0 0 1-8-8V34a8 8 0 0 1 8-8z" fill="none" stroke="#F6F5F1" stroke-width="4.6" stroke-linejoin="round"/>
+        <path d="M48 44h30a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-2v8l-10-8H48a8 8 0 0 1-8-8V52a8 8 0 0 1 8-8z" fill="${dot}"/>
+        <circle cx="53" cy="60" r="2.8" fill="#F6F5F1"/><circle cx="63" cy="60" r="2.8" fill="#F6F5F1"/><circle cx="73" cy="60" r="2.8" fill="#F6F5F1"/>
+      </g>
     </svg>`;
   }
   $$("[data-mascot]").forEach((el) => (el.innerHTML = mascot("happy")));
