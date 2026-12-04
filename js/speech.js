@@ -87,6 +87,20 @@ window.Speech = (function () {
   const AC = window.AudioContext || window.webkitAudioContext;
   let actx = null, curSrc = null;
   const bufCache = new Map();
+  /* 앱 소리 크기: 유튜브와 같이 틀어도 묻히지 않게 기본으로 살짝 키우고(1.5배),
+     컴프레서로 찢어지지 않게 눌러 줘요 → 유튜브보다 아주 살짝 작게 들리는 정도. 설정에서 바꿀 수 있어요. */
+  let gainNode = null;
+  const getBoost = () => { const v = parseFloat(localStorage.getItem("deutsch-app-boost")); return isNaN(v) ? 1.5 : v; };
+  function outNode() {
+    if (!gainNode) {
+      const comp = actx.createDynamicsCompressor();
+      comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.2;
+      gainNode = actx.createGain();
+      gainNode.connect(comp); comp.connect(actx.destination);
+    }
+    gainNode.gain.value = getBoost();
+    return gainNode;
+  }
   async function getBuf(src) {
     if (bufCache.has(src)) return bufCache.get(src);
     const ab = await (await fetch(src)).arrayBuffer();
@@ -109,7 +123,7 @@ window.Speech = (function () {
         if (token !== speakToken) return done();
         const node = actx.createBufferSource();
         node.buffer = buf;
-        node.connect(actx.destination);
+        node.connect(outNode());
         node.onended = () => { if (curSrc === node) curSrc = null; done(); };
         curSrc = node;
         node.start();
@@ -260,6 +274,8 @@ window.Speech = (function () {
     listen,
     stopListening,
     stop: stopAll,
+    getBoost,
+    setBoost: (v) => localStorage.setItem("deutsch-app-boost", String(v)),
     normalize,
     similarity,
     bestMatch,
