@@ -1,0 +1,113 @@
+/* 언어 친구들 — 나라별 상징 동물 캐릭터 (SVG, 외부 이미지 없음) */
+(function () {
+  const INK = "#2B2420";
+
+  // 공통 얼굴: 눈·볼·입. mood = happy | wow | sad
+  function face(cx, ey, gap, my, mood, o = {}) {
+    const r = o.eye || 5.2, ink = o.ink || INK, blush = o.blush || "#FF9A8B";
+    const L = cx - gap, R = cx + gap;
+    let eyes;
+    if (o.closed && mood === "happy") {
+      eyes = `<path d="M${L - 4.5} ${ey + 1}q4.5 -5 9 0M${R - 4.5} ${ey + 1}q4.5 -5 9 0" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
+    } else {
+      const rr = mood === "wow" ? r + 0.8 : r;
+      eyes = [L, R].map((x) => `<circle cx="${x}" cy="${ey}" r="${rr}" fill="${ink}"/><circle cx="${x + 1.7}" cy="${ey - 1.8}" r="${rr * 0.36}" fill="#fff"/><circle cx="${x - 1.4}" cy="${ey + 1.6}" r="${rr * 0.16}" fill="#fff"/>`).join("");
+      if (mood === "sad") eyes += `<path d="M${L - 5} ${ey - 6}l7 -3M${R + 5} ${ey - 6}l-7 -3" stroke="${ink}" stroke-width="2.2" stroke-linecap="round"/>`;
+    }
+    const cheeks = o.noBlush ? "" : `<ellipse cx="${L - 3}" cy="${ey + 8}" rx="4.6" ry="2.8" fill="${blush}" opacity=".75"/><ellipse cx="${R + 3}" cy="${ey + 8}" rx="4.6" ry="2.8" fill="${blush}" opacity=".75"/>`;
+    let mouth = "";
+    if (my != null) {
+      if (mood === "wow") mouth = `<ellipse cx="${cx}" cy="${my + 1}" rx="3.2" ry="3.8" fill="${ink}"/><ellipse cx="${cx}" cy="${my + 2.4}" rx="1.9" ry="1.5" fill="#FF7B7B"/>`;
+      else if (mood === "sad") mouth = `<path d="M${cx - 4} ${my + 2.5}q4 -4 8 0" fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round"/>`;
+      else mouth = `<path d="M${cx - 4.5} ${my}q2.25 3.2 4.5 0q2.25 3.2 4.5 0" fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+    return eyes + cheeks + mouth;
+  }
+
+  const DRAW = {
+    // 🦅 독일 · 독수리 Adli — 똑똑하고 논리적 (동그란 안경)
+    eagle(m) {
+      return `
+        <path d="M20 58 6 66l14 4zM80 58l14 8-14 4z" fill="#6B4430"/>
+        <ellipse cx="50" cy="60" rx="34" ry="32" fill="#8A5A3D"/>
+        <ellipse cx="50" cy="74" rx="18" ry="14" fill="#B98A66" opacity=".55"/>
+        <path d="M18 50c0-20 14-34 32-34s32 14 32 34c0 6-6 9-14 9H32c-8 0-14-3-14-9z" fill="#FFFDF7"/>
+        <path d="M44 17c1-6 5-9 8-10-1 3 0 5 2 7 2-3 5-4 8-4-3 3-3 6-3 8z" fill="#FFFDF7"/>
+        <path d="M44 51c0-4 3-6 6-6s6 2 6 6c0 3-2 6-6 9-1-3-6-5-6-9z" fill="#F5B027"/>
+        <path d="M50 60c-1-2-3-3-5-3" fill="none" stroke="#D88C10" stroke-width="1.4" stroke-linecap="round"/>
+        ${face(50, 39, 12, null, m)}
+        <g fill="none" stroke="${INK}" stroke-width="2"><circle cx="38" cy="39" r="8.2"/><circle cx="62" cy="39" r="8.2"/><path d="M46.2 38.5q3.8 -2.6 7.6 0"/></g>
+        <path d="M40 86h6M54 86h6" stroke="#F5B027" stroke-width="5" stroke-linecap="round"/>`;
+    },
+    // 🐓 프랑스 · 수탉 Coco — 세련되고 자신감 (줄무늬 스카프)
+    rooster(m) {
+      return `
+        <path d="M78 52c10-8 16-4 14 4-4-2-7 0-10 4 6-1 9 3 6 8-4-3-8-2-11 0z" fill="#2F6FB3"/>
+        <ellipse cx="50" cy="58" rx="32" ry="33" fill="#FFF8EC"/>
+        <path d="M38 22c-3-9 4-14 9-9 1-8 11-8 11 0 6-5 13 1 8 9z" fill="#E8463A"/>
+        <path d="M44 52l7-5 7 5-7 4z" fill="#F5B027"/>
+        <path d="M51 56c-3 2-4 8-1 11 4-2 5-8 1-11z" fill="#E8463A"/>
+        ${face(51, 41, 11, null, m, { closed: true })}
+        <path d="M24 70q26 12 54 0v8q-27 12-54 0z" fill="#fff"/>
+        <path d="M24 70q26 12 54 0v3q-27 12-54 0z" fill="#2F6FB3"/><path d="M24 76q26 12 54 0v2.5q-27 12-54 0z" fill="#E8463A"/>
+        <path d="M66 77l6 14 6-3-5-12z" fill="#2F6FB3"/>
+        <path d="M42 91h6M54 91h6" stroke="#F5B027" stroke-width="4.5" stroke-linecap="round"/>`;
+    },
+    // 🐂 스페인 · 황소 Toro — 열정적이고 활발 (빨간 반다나)
+    bull(m) {
+      return `
+        <path d="M22 34C12 32 7 24 8 14c6 8 12 10 20 10zM78 34c10-2 15-10 14-20-6 8-12 10-20 10z" fill="#FFE8C2"/>
+        <ellipse cx="17" cy="44" rx="10" ry="6" transform="rotate(-20 17 44)" fill="#B85E33"/>
+        <ellipse cx="83" cy="44" rx="10" ry="6" transform="rotate(20 83 44)" fill="#B85E33"/>
+        <ellipse cx="50" cy="54" rx="32" ry="33" fill="#C96B3B"/>
+        <path d="M44 24c2-5 10-5 12 0-3-1-6-1-6 3 0-4-3-4-6-3z" fill="#7A3A1E"/>
+        <ellipse cx="50" cy="66" rx="19" ry="13" fill="#F6B5A0"/>
+        <ellipse cx="43" cy="66" rx="3" ry="4" fill="#B5604D"/><ellipse cx="57" cy="66" rx="3" ry="4" fill="#B5604D"/>
+        ${face(50, 46, 13, 74, m, { blush: "#FF7A6A" })}
+        <path d="M26 80q24 12 48 0l-4 9q-20 8-40 0z" fill="#E23B3B"/>
+        <circle cx="38" cy="86" r="1.4" fill="#fff"/><circle cx="50" cy="88" r="1.4" fill="#fff"/><circle cx="62" cy="86" r="1.4" fill="#fff"/>`;
+    },
+    // 🐼 중국 · 판다 Bao — 친근하고 느긋 (대나무 잎)
+    panda(m) {
+      return `
+        <circle cx="24" cy="26" r="11" fill="${INK}"/><circle cx="76" cy="26" r="11" fill="${INK}"/>
+        <ellipse cx="50" cy="56" rx="35" ry="33" fill="#FFFFFF"/>
+        <ellipse cx="37" cy="50" rx="9" ry="11" transform="rotate(25 37 50)" fill="${INK}"/>
+        <ellipse cx="63" cy="50" rx="9" ry="11" transform="rotate(-25 63 50)" fill="${INK}"/>
+        ${[38, 62].map((x) => `<circle cx="${x}" cy="50" r="${m === "wow" ? 5.2 : 4.4}" fill="#fff"/><circle cx="${x + 0.6}" cy="50.6" r="${m === "wow" ? 3 : 2.6}" fill="${INK}"/><circle cx="${x + 1.6}" cy="49" r="1" fill="#fff"/>`).join("")}
+        ${m === "sad" ? `<path d="M30 41l7 -3M70 41l-7 -3" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>` : ""}
+        <ellipse cx="31" cy="64" rx="4.6" ry="2.8" fill="#FFB0B8" opacity=".8"/><ellipse cx="69" cy="64" rx="4.6" ry="2.8" fill="#FFB0B8" opacity=".8"/>
+        <ellipse cx="50" cy="61" rx="4.5" ry="3.2" fill="${INK}"/>
+        ${face(50, -99, 0, 66, m, { noBlush: true }).replace(/<circle[^>]*cy="-99"[^>]*\/>/g, "").replace(/<path d="M-?[\d.]+ -10[^>]*\/>/g, "")}
+        <path d="M66 22c6-10 16-12 22-10-4 6-12 12-22 10z" fill="#7BC46A"/><path d="M66 22l18-8" stroke="#4E9A43" stroke-width="1.4"/>`;
+    },
+    // 🕊️ 일본 · 두루미 Tsuru — 차분하고 섬세 (빨간 정수리)
+    crane(m) {
+      return `
+        <path d="M22 66c-12 2-16 12-14 18 6-6 12-6 18-6z" fill="${INK}"/>
+        <ellipse cx="50" cy="60" rx="31" ry="31" fill="#FFFFFF"/>
+        <path d="M26 80c8 8 40 8 48 0-8 4-40 4-48 0z" fill="#E9EEF3"/>
+        <circle cx="50" cy="31" r="7.5" fill="#E8463A"/>
+        <path d="M30 66q8 10 20 6" fill="none" stroke="#C9D3DD" stroke-width="2" stroke-linecap="round"/>
+        <path d="M45 54l5 9 5-9q-5-2-10 0z" fill="#C8A060"/>
+        ${face(50, 47, 11, null, m, { closed: true, eye: 4.6 })}
+        <path d="M43 90v4M57 90v4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+    },
+  };
+
+  const LIST = [
+    { id: "eagle", name: "Adli", ko: "아들리", animal: "독수리", flag: "🇩🇪", country: "독일", lang: "독일어", trait: "똑똑하고 논리적", bg: "#FCE9D6", hello: "Hallo! Ich bin Adli." },
+    { id: "rooster", name: "Coco", ko: "코코", animal: "수탉", flag: "🇫🇷", country: "프랑스", lang: "프랑스어", trait: "세련되고 자신감 있음", bg: "#E2ECF8", hello: "Bonjour ! Je suis Coco." },
+    { id: "bull", name: "Toro", ko: "토로", animal: "황소", flag: "🇪🇸", country: "스페인", lang: "스페인어", trait: "열정적이고 활발함", bg: "#FCE3DC", hello: "¡Hola! Soy Toro." },
+    { id: "panda", name: "Bao", ko: "바오", animal: "판다", flag: "🇨🇳", country: "중국", lang: "중국어", trait: "친근하고 느긋함", bg: "#E5F3E0", hello: "你好！我是包包。" },
+    { id: "crane", name: "Tsuru", ko: "츠루", animal: "두루미", flag: "🇯🇵", country: "일본", lang: "일본어", trait: "차분하고 섬세함", bg: "#F3EEF8", hello: "こんにちは！ツルです。" },
+  ];
+
+  function svg(id = "eagle", mood = "happy", bg) {
+    const d = DRAW[id] || DRAW.eagle;
+    const back = bg ? `<circle cx="50" cy="52" r="48" fill="${bg}"/>` : "";
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<g transform="translate(50 52) scale(.92) translate(-50 -52)">${d(mood)}</g></svg>`;
+  }
+
+  window.Mascots = { svg, LIST, get: (id) => LIST.find((x) => x.id === id) || LIST[0], current: "eagle" };
+})();

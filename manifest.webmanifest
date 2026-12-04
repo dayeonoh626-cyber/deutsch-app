@@ -1,7 +1,7 @@
 {
-  "name": "Deutsch mit Bärli · 독일어 공부",
-  "short_name": "Bärli 독일어",
-  "description": "레벨별 단어 테스트, 문법, 실생활 회화, AI 대화 교정까지 — Bärli와 함께하는 독일어 공부",
+  "name": "언어친구 · 독일어 공부",
+  "short_name": "언어친구",
+  "description": "레벨별 단어 테스트, 문법, 실생활 회화, AI 대화 교정까지 — 독수리 Adli와 함께하는 언어 공부",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

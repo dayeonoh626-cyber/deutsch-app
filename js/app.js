@@ -1,4 +1,4 @@
-/* Deutsch mit Bärli — main app */
+/* 언어친구 (Deutsch) — main app */
 (function () {
   "use strict";
 
@@ -78,19 +78,19 @@
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
   };
 
-  // 브랜드 마크: 잉크색 타일 + 겹친 말풍선(언어 중립). mood에 따라 앞 말풍선 색만 바뀌어요.
+  // 캐릭터: 독일어 = 독수리 Adli (js/mascots.js). mood: happy | wow | sad
   function mascot(mood = "happy") {
-    const dot = { happy: "#C4532F", wow: "#E0A24A", sad: "#8B8F97" }[mood] || "#C4532F";
-    return `<svg viewBox="0 0 100 100" aria-hidden="true">
-      <rect x="4" y="4" width="92" height="92" rx="24" fill="#17181C"/>
-      <g transform="translate(50 50) scale(.86) translate(-53 -55)">
-        <path d="M22 26h38a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H38l-11 9v-9h-5a8 8 0 0 1-8-8V34a8 8 0 0 1 8-8z" fill="none" stroke="#F6F5F1" stroke-width="4.6" stroke-linejoin="round"/>
-        <path d="M48 44h30a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-2v8l-10-8H48a8 8 0 0 1-8-8V52a8 8 0 0 1 8-8z" fill="${dot}"/>
-        <circle cx="53" cy="60" r="2.8" fill="#F6F5F1"/><circle cx="63" cy="60" r="2.8" fill="#F6F5F1"/><circle cx="73" cy="60" r="2.8" fill="#F6F5F1"/>
-      </g>
-    </svg>`;
+    return window.Mascots ? Mascots.svg("eagle", mood) : "";
   }
-  $$("[data-mascot]").forEach((el) => (el.innerHTML = mascot("happy")));
+  // 앱 로고(홈 화면 아이콘과 같은 모양): 겹친 말풍선 A · 가
+  function brandLogo() {
+    return `<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#FFF6EC"/>
+      <path d="M96 112h200a40 40 0 0 1 40 40v100a40 40 0 0 1-40 40h-96l-58 46v-46H96a40 40 0 0 1-40-40V152a40 40 0 0 1 40-40z" fill="#2E3A59"/>
+      <text x="168" y="242" text-anchor="middle" font-size="118" font-weight="800" fill="#fff" font-family="Pretendard Variable,Pretendard,sans-serif">A</text>
+      <path d="M416 212H232a40 40 0 0 0-40 40v100a40 40 0 0 0 40 40h96l58 46v-46h30a40 40 0 0 0 40-40V252a40 40 0 0 0-40-40z" fill="#FF6B57"/>
+      <text x="324" y="342" text-anchor="middle" font-size="112" font-weight="800" fill="#fff" font-family="Pretendard Variable,Pretendard,sans-serif">가</text></svg>`;
+  }
+  $$("[data-mascot]").forEach((el) => (el.innerHTML = brandLogo()));
 
   const sayBtn = (text, cls = "", label = "듣기") =>
     `<button class="speak-btn ${cls}" data-say="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${ICON.speaker}</button>`;
@@ -653,7 +653,7 @@
       results.push({ q, ok });
       if (ok) addXP(xpPer);
       if (q.sayAfter) Speech.speak(q.sayAfter);
-      const titles = ok ? ["정답이에요! 🎉", "좋아요! ✨", "완벽해요! 💯", "Super! 🐻"] : ["아쉬워요 😢", "괜찮아요, 다시 보면 돼요!", "아깝다! 거의 다 왔어요"];
+      const titles = ok ? ["정답이에요! 🎉", "좋아요! ✨", "완벽해요! 💯", "Super! 🦅"] : ["아쉬워요 😢", "괜찮아요, 다시 보면 돼요!", "아깝다! 거의 다 왔어요"];
       const title = quiet ? (ok ? "체크 ✓" : "다음 문제로!") : titles[Math.floor(Math.random() * titles.length)];
       showSheet({
         ok, title,
@@ -753,7 +753,7 @@
             const st = S.grammar[it.id];
             return `<a class="list-item" href="#/grammar/${it.id}"><span class="ico">${it.emoji}</span>
               <div class="body"><div class="t">${esc(it.title)}</div><div class="s">${esc(it.sub)}</div></div>
-              ${st ? `<span class="done-badge">✓ ${st.best}/${it.exercises.length}</span>` : `<span class="chev">›</span>`}</a>`;
+              ${st ? `<span class="done-badge">✓ ${st.best}/10</span>` : `<span class="chev">›</span>`}</a>`;
           }).join("")}
         </div>`).join("")}`;
   }
@@ -775,7 +775,7 @@
             ${s.tip ? `<div class="tip">${s.tip}</div>` : ""}
           </div>`).join("")}
       </div>
-      <a class="btn btn-block" style="margin-top:18px" href="#/grammar/${g.id}/practice">연습 문제 풀기 ✏️ (${g.exercises.length}문제)</a>`;
+      <a class="btn btn-block" style="margin-top:18px" href="#/grammar/${g.id}/practice">연습 문제 풀기 ✏️ (문제 은행 ${g.exercises.length + ((window.GG && GG.pool[g.id]) || []).length}개 중 랜덤 10문제)</a>`;
   }
 
   function fillSentence(ex) {
@@ -791,7 +791,10 @@
     const g = GRAMMAR.find((x) => x.id === id);
     if (!g) return (location.hash = "#/grammar");
     const blank = (s) => esc(s).replace(/___/g, '<span class="mark">&nbsp;?&nbsp;</span>');
-    const qs = g.exercises.map((ex) => {
+    // 문제 은행(직접 쓴 문제 + 규칙으로 만든 문제)에서 매번 랜덤으로 10문제
+    const bank = g.exercises.concat((window.GG && GG.pool[id]) || []);
+    const picked = shuffle(bank).slice(0, 10);
+    const qs = picked.map((ex) => {
       const full = fillSentence(ex);
       const explain = `${ex.e}<div class="ex">${sayBtn(full)}<div><div style="font-weight:700;color:var(--ink)">${esc(full)}</div><div class="small">${esc(ex.ko || "")}</div></div></div>`;
       if (ex.t === "c")
@@ -1057,7 +1060,7 @@
         <div class="card" style="margin-top:12px">
           <b>이런 걸 할 수 있어요</b>
           <ul class="small" style="color:var(--ink-2);padding-left:18px;margin:8px 0 0">
-            <li>곰돌이 Bärli와 자유롭게 일상 대화</li>
+            <li>독수리 Adli와 자유롭게 일상 대화</li>
             <li>카페·식당·병원 등 실생활 상황 역할극</li>
             <li>내가 틀린 부분을 <b>고친 문장 + 틀린 이유(한국어)</b>로 설명</li>
             <li>AI 답변 듣기 🔊, 마이크로 말하기 🎤 (안 되면 타이핑)</li>
@@ -1073,13 +1076,13 @@
     view.innerHTML = `
       <div class="chat-wrap">
         <div class="topic-chips">
-          <button data-topic="free" class="${c.topic === "free" ? "on" : ""}">🐻 자유 대화</button>
+          <button data-topic="free" class="${c.topic === "free" ? "on" : ""}">🦅 자유 대화</button>
           ${SITUATIONS.map((x) => `<button data-topic="${x.id}" class="${c.topic === x.id ? "on" : ""}">${x.emoji} ${esc(x.title)}</button>`).join("")}
         </div>
         <div class="chat-head">
           <div class="mascot">${mascot("happy")}</div>
           <div style="flex:1;min-width:0">
-            <div class="t">${sit ? `${sit.emoji} ${esc(sit.title)} 역할극` : "Bärli와 수다 떨기"}</div>
+            <div class="t">${sit ? `${sit.emoji} ${esc(sit.title)} 역할극` : "Adli와 수다 떨기"}</div>
             <div class="s">${sit ? esc(sit.roleplay.user) + " 역할 · " : ""}틀리면 바로 고쳐 드려요</div>
           </div>
           <div class="pill-group" id="lvlPills" title="내 레벨 (AI 말투 난이도)">${LEVELS.map((L) => `<button data-l="${L}" class="${L === level ? "on" : ""}" style="padding:4px 9px;font-size:12px">${L}</button>`).join("")}</div>
@@ -1150,7 +1153,7 @@
       } else if (m.kind === "bot") {
         const d = document.createElement("div");
         d.className = "msg them";
-        d.innerHTML = `<div class="who">${sit ? sit.emoji : "🐻"} ${sit ? "상대방" : "Bärli"}</div><div class="bub">${esc(m.de)}</div>
+        d.innerHTML = `<div class="who">${sit ? sit.emoji : "🦅"} ${sit ? "상대방" : "Adli"}</div><div class="bub">${esc(m.de)}</div>
           <div class="tools"><button class="mini-btn" data-say="${esc(m.de)}">🔊 듣기</button><button class="mini-btn" data-say="${esc(m.de)}" data-rate="0.6">🐢</button><button class="mini-btn tr-btn">해석</button></div>
           <div class="tr hidden">${esc(m.ko)}</div>`;
         $(".tr-btn", d).onclick = () => $(".tr", d).classList.toggle("hidden");
@@ -1229,7 +1232,7 @@
       const first = sit && sit.dialogue && sit.dialogue.find((l) => l.who === "them");
       const g = first
         ? { reply: first.de, reply_ko: first.ko }
-        : { reply: "Hallo! Ich bin Bärli. Wie geht's dir heute? Was hast du heute schon gemacht?", reply_ko: "안녕! 나는 Bärli야. 오늘 기분 어때? 오늘 뭐 했어?" };
+        : { reply: "Hallo! Ich bin Adli, der kleine Adler. Wie geht's dir heute? Was hast du heute schon gemacht?", reply_ko: "안녕! 나는 꼬마 독수리 Adli야. 오늘 기분 어때? 오늘 뭐 했어?" };
       c.history.push(AI.userEntry(c.provider, "[START]"), AI.assistantEntry(c.provider, g));
       c.ui.push({ kind: "bot", de: g.reply, ko: g.reply_ko });
       save();
@@ -1356,7 +1359,15 @@
         <div class="row-between"><span>완료한 문법 레슨</span><b>${Object.keys(S.grammar).length} / ${GRAMMAR.length}</b></div>
         <button class="btn btn-ghost btn-sm" id="resetAll" style="color:var(--berry)">학습 기록 모두 지우기</button>
       </div>
-      <p class="center small muted" style="margin-top:20px">Deutsch mit Bärli 🐻 · 학습 기록은 이 브라우저에 저장돼요</p>`;
+      <div class="section-title">언어 친구들</div>
+      <div class="card friends">
+        ${Mascots.LIST.map((c) => `<div class="friend${c.id === "eagle" ? " on" : ""}">
+          <div class="friend-pic">${Mascots.svg(c.id, "happy", c.bg)}</div>
+          <div class="friend-txt"><b>${c.flag} ${c.name}</b> <span class="muted small">${c.animal} · ${c.lang}</span><div class="small">${c.trait}</div><div class="small muted">${c.hello}</div></div>
+          <span class="chip ${c.id === "eagle" ? "chip-on" : ""}">${c.id === "eagle" ? "지금 공부 중" : "준비 중"}</span>
+        </div>`).join("")}
+      </div>
+      <p class="center small muted" style="margin-top:20px">언어친구 🦅 · 학습 기록은 이 브라우저에 저장돼요</p>`;
 
     const ib = $("#installBtn");
     if (ib) ib.onclick = async () => {
@@ -1365,7 +1376,7 @@
       installPrompt = null;
       p.prompt();
       const r = await p.userChoice.catch(() => null);
-      if (r && r.outcome === "accepted") toast("설치했어요! 홈 화면을 확인해 보세요 🐻");
+      if (r && r.outcome === "accepted") toast("설치했어요! 홈 화면을 확인해 보세요 🦅");
       route();
     };
     $$("#provider button").forEach((b) => (b.onclick = () => { AI.setProvider(b.dataset.p); route(); }));
@@ -1417,7 +1428,7 @@
       onCleanup(() => speechSynthesis.removeEventListener("voiceschanged", h));
     }
     $("#voice").onchange = (e) => { st.voice = e.target.value; Speech.setVoice(st.voice); save(); };
-    $("#testVoice").onclick = (e) => Speech.speak("Hallo! Ich bin Bärli. Schön, dich kennenzulernen!", { btn: e.currentTarget });
+    $("#testVoice").onclick = (e) => Speech.speak("Hallo! Ich bin Adli. Schön, dich kennenzulernen!", { btn: e.currentTarget });
     $("#autoSpeak").onchange = (e) => { st.autoSpeak = e.target.checked; save(); };
     $("#useRec").onchange = (e) => Speech.setUseRecorded(e.target.checked);
     $("#saveFish").onclick = () => {
