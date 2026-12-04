@@ -34,6 +34,7 @@
     saved: {},
     placement: null,
     grammar: {},
+    gm: {},
     talk: {},
     settings: { rate: 0.9, voice: "", goal: 100, autoSpeak: true, chatLevel: "A2" },
     chat: null,
@@ -274,6 +275,7 @@
         return vocabHome();
       case "grammar":
         if (parts[1] && parts[2] === "practice") return grammarPractice(parts[1]);
+        if (parts[1] && (parts[2] === "endless" || parts[2] === "weak")) return grammarPractice(parts[1], parts[2]);
         if (parts[1]) return grammarLesson(parts[1]);
         return grammarHome();
       case "talk":
@@ -634,7 +636,7 @@
   }
 
   /* ================= QUIZ ENGINE ================= */
-  function runQuiz({ questions, backHref, onDone, xpPer = 10, quiet = false }) {
+  function runQuiz({ questions, backHref, onDone, xpPer = 10, quiet = false, status = null }) {
     let i = 0;
     const results = [];
     document.body.classList.add("in-quiz");
@@ -658,18 +660,19 @@
       showSheet({
         ok, title,
         html: quiet ? "" : extraHtml + (q.explain || ""),
-        btn: i === questions.length - 1 ? "결과 보기" : "계속하기",
+        btn: i === questions.length - 1 && !status ? "결과 보기" : "계속하기",
         onNext: () => { i++; next(); },
       });
     }
 
     function renderQ(q) {
-      const pct = (i / questions.length) * 100;
+      const st = status ? status(i) : null;
+      const pct = st ? st.pct : (i / questions.length) * 100;
       view.innerHTML = `
         <div class="quiz-top">
           <a class="x" href="${backHref}" aria-label="그만하기">✕</a>
           <div class="bar"><i style="width:${pct}%"></i></div>
-          <span class="count">${i + 1}/${questions.length}</span>
+          <span class="count">${st ? st.text : `${i + 1}/${questions.length}`}</span>
         </div>
         <div class="q-label">${q.label}</div>
         <div class="q-card">${q.word ? starBtn(q.word, "corner") : ""}${q.prompt}</div>
@@ -745,15 +748,18 @@
   function grammarHome() {
     const groups = LEVELS.map((L) => ({ L, items: GRAMMAR.filter((g) => g.level === L) })).filter((g) => g.items.length);
     view.innerHTML = `
-      <div class="page-head"><h1>문법</h1><p>짧게 배우고 바로 연습해요</p></div>
+      <div class="page-head"><h1>문법</h1><p>짧게 배우고, 익숙해질 때까지 반복해요</p></div>
+      ${(() => { const t = GRAMMAR.reduce((a, g) => { const m = gMastery(g); a[0] += m.mastered; a[1] += m.total; return a; }, [0, 0]);
+        return `<div class="card gm-card"><div class="row-between"><b>🧠 익힌 문법 문제</b><b>${t[0]} / ${t[1]}</b></div><div class="gm-bar"><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></div><p class="small muted">한 문제를 <b>3번 연속</b> 맞히면 '익힘'이 돼요. 틀린 문제는 더 자주 다시 나와요.</p></div>`; })()}
       ${groups.map((g) => `
         <div class="section-title">${lvlBadge(g.L)} <small>${g.items.length}개 레슨</small></div>
         <div class="list">
           ${g.items.map((it) => {
-            const st = S.grammar[it.id];
+            const m = gMastery(it);
             return `<a class="list-item" href="#/grammar/${it.id}"><span class="ico">${it.emoji}</span>
-              <div class="body"><div class="t">${esc(it.title)}</div><div class="s">${esc(it.sub)}</div></div>
-              ${st ? `<span class="done-badge">✓ ${st.best}/10</span>` : `<span class="chev">›</span>`}</a>`;
+              <div class="body"><div class="t">${esc(it.title)}</div><div class="s">${esc(it.sub)}</div>
+                ${m.seen ? `<div class="gm-bar sm"><i style="width:${(m.mastered / m.total) * 100}%"></i></div>` : ""}</div>
+              ${m.seen ? `<span class="done-badge">${m.mastered}/${m.total}</span>` : `<span class="chev">›</span>`}</a>`;
           }).join("")}
         </div>`).join("")}`;
   }
@@ -775,7 +781,14 @@
             ${s.tip ? `<div class="tip">${s.tip}</div>` : ""}
           </div>`).join("")}
       </div>
-      <a class="btn btn-block" style="margin-top:18px" href="#/grammar/${g.id}/practice">연습 문제 풀기 ✏️ (문제 은행 ${g.exercises.length + ((window.GG && GG.pool[g.id]) || []).length}개 중 랜덤 10문제)</a>`;
+      ${(() => { const m = gMastery(g); return `<div class="card gm-card" style="margin-top:18px">
+        <div class="row-between"><b>🧠 이 레슨 익힘</b><b>${m.mastered} / ${m.total}</b></div>
+        <div class="gm-bar"><i style="width:${(m.mastered / m.total) * 100}%"></i></div>
+        <p class="small muted">푼 문제 ${m.seen}개 · 아직 약한 문제 ${m.weak}개</p>
+        <a class="btn btn-block" href="#/grammar/${g.id}/practice">연습 10문제 ✏️</a>
+        <a class="btn btn-block btn-soft" href="#/grammar/${g.id}/endless">♾️ 계속 풀기 (익힐 때까지)</a>
+        ${m.weak ? `<a class="btn btn-block btn-ghost" href="#/grammar/${g.id}/weak">🔁 약한 문제만 (${m.weak}개)</a>` : ""}
+      </div>`; })()}`;
   }
 
   function fillSentence(ex) {
@@ -787,29 +800,117 @@
     return base.replace(/___/g, () => { const p = (parts[k++] || "").trim(); return p === "–" ? "" : p; }).replace(/\s+/g, " ").replace(/\s([.,!?])/g, "$1").replace(/^./, (c) => c.toUpperCase());
   }
 
-  function grammarPractice(id) {
+  /* ---- 문법 반복 학습: 문제별 기록 S.gm[lesson][key] = [연속 정답, 푼 횟수, 틀린 횟수, 마지막 시각] ---- */
+  const MASTER_AT = 3;
+  function gKey(ex) {
+    const t = ex.q + "|" + (Array.isArray(ex.a) ? ex.a.join("/") : ex.o ? ex.o[ex.a] : ex.a);
+    let h = 5381;
+    for (let k = 0; k < t.length; k++) h = ((h * 33) ^ t.charCodeAt(k)) >>> 0;
+    return h.toString(36);
+  }
+  const gBank = (g) => g.exercises.concat((window.GG && GG.pool[g.id]) || []);
+  function gMastery(g) {
+    const bank = gBank(g), rec = (S.gm || {})[g.id] || {};
+    let mastered = 0, seen = 0, weak = 0;
+    bank.forEach((ex) => {
+      const r = rec[gKey(ex)];
+      if (!r) return;
+      seen++;
+      if (r[0] >= MASTER_AT) mastered++;
+      else if (r[2] > 0) weak++;
+    });
+    return { total: bank.length || 1, mastered, seen, weak };
+  }
+  function gRecord(id, ex, ok) {
+    S.gm = S.gm || {};
+    const rec = (S.gm[id] = S.gm[id] || {});
+    const k = gKey(ex), r = rec[k] || [0, 0, 0, 0];
+    r[0] = ok ? r[0] + 1 : 0;
+    r[1]++;
+    if (!ok) r[2]++;
+    r[3] = Math.floor(Date.now() / 60000);
+    rec[k] = r;
+    save();
+  }
+  // 가중치: 틀린 문제 ↑↑, 처음 보는 문제 ↑, 익힌 문제 ↓ (가끔 복습)
+  function gWeight(r) {
+    if (!r) return 3;
+    if (r[0] >= MASTER_AT) return 0.25;
+    if (r[0] === 0) return 6 + Math.min(r[2], 4) * 1.5;
+    return r[0] === 1 ? 4.5 : 3.5;
+  }
+  function gPick(g, n, { weakOnly = false, avoid = new Set() } = {}) {
+    const rec = (S.gm || {})[g.id] || {};
+    let pool = gBank(g).map((ex) => ({ ex, k: gKey(ex) })).filter((x) => !avoid.has(x.k));
+    if (weakOnly) pool = pool.filter((x) => { const r = rec[x.k]; return r && r[0] < MASTER_AT && r[2] > 0; });
+    const out = [];
+    while (out.length < n && pool.length) {
+      const w = pool.map((x) => gWeight(rec[x.k]));
+      let t = Math.random() * w.reduce((a, b) => a + b, 0), j = 0;
+      while (j < pool.length - 1 && (t -= w[j]) > 0) j++;
+      out.push(pool.splice(j, 1)[0].ex);
+    }
+    return out;
+  }
+
+  function grammarPractice(id, mode = "ten") {
     const g = GRAMMAR.find((x) => x.id === id);
     if (!g) return (location.hash = "#/grammar");
     const blank = (s) => esc(s).replace(/___/g, '<span class="mark">&nbsp;?&nbsp;</span>');
-    // 문제 은행(직접 쓴 문제 + 규칙으로 만든 문제)에서 매번 랜덤으로 10문제
-    const bank = g.exercises.concat((window.GG && GG.pool[id]) || []);
-    const picked = shuffle(bank).slice(0, 10);
-    const qs = picked.map((ex) => {
+    const endless = mode === "endless";
+    const recent = [];           // 최근에 낸 문제(바로 또 나오지 않게)
+    const retried = new Set();   // 이번 판에 다시 낸 문제
+    let sessionOk = 0, sessionN = 0, newlyMastered = 0;
+
+    function toQ(ex, again = false) {
       const full = fillSentence(ex);
       const explain = `${ex.e}<div class="ex">${sayBtn(full)}<div><div style="font-weight:700;color:var(--ink)">${esc(full)}</div><div class="small">${esc(ex.ko || "")}</div></div></div>`;
-      if (ex.t === "c")
-        return { kind: "choice", label: ex.q.includes("___") ? "빈칸에 알맞은 것을 골라 주세요" : "알맞은 것을 골라 주세요", prompt: `<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, options: ex.o.map(esc), answer: ex.a, explain };
-      return { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt: `<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, answers: ex.a, explain };
-    });
+      const tag = again ? `<div class="again-tag">🔁 아까 틀린 문제예요</div>` : "";
+      const q = ex.t === "c"
+        ? { kind: "choice", label: ex.q.includes("___") ? "빈칸에 알맞은 것을 골라 주세요" : "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, options: ex.o.map(esc), answer: ex.a, explain }
+        : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, answers: ex.a, explain };
+      q.again = again;
+      q.onAnswer = (ok) => {
+        const k = gKey(ex), before = (((S.gm || {})[id] || {})[k] || [0])[0];
+        gRecord(id, ex, ok);
+        sessionN++; if (ok) sessionOk++;
+        if (ok && before + 1 === MASTER_AT) { newlyMastered++; toast("🧠 한 문제 익힘!"); }
+        recent.push(k); if (recent.length > 12) recent.shift();
+        const pos = qs.indexOf(q);
+        // 틀리면 조금 뒤에 같은 문제를 한 번 더
+        if (!ok && !retried.has(k)) {
+          retried.add(k);
+          const at = Math.min(qs.length, pos + 3 + Math.floor(Math.random() * 2));
+          qs.splice(endless ? Math.max(at, pos + 1) : qs.length, 0, toQ(ex, true));
+        }
+        // 끝없이 모드: 항상 다음 문제를 넉넉히 채워 둠
+        if (endless) while (qs.length < pos + 3) {
+          const nx = gPick(g, 1, { avoid: new Set(recent) })[0] || gPick(g, 1)[0];
+          if (!nx) break;
+          qs.push(toQ(nx));
+        }
+      };
+      return q;
+    }
+
+    let first = mode === "weak" ? gPick(g, 10, { weakOnly: true }) : gPick(g, endless ? 3 : 10);
+    if (!first.length) first = gPick(g, 10);
+    const qs = first.map((ex) => toQ(ex));
+    first.forEach((ex) => recent.push(gKey(ex)));
+
     runQuiz({
       questions: qs, backHref: `#/grammar/${id}`, xpPer: 10,
+      status: endless ? (i) => { const m = gMastery(g); return { pct: (m.mastered / m.total) * 100, text: `${i + 1}번째 · 🧠${m.mastered}/${m.total}` }; } : null,
       onDone: (r) => {
+        const firstTry = r.results.filter((x) => !x.q.again);
+        const correct = firstTry.filter((x) => x.ok).length;
         const prev = S.grammar[id];
-        S.grammar[id] = { best: Math.max(prev ? prev.best : 0, r.correct), date: dayStr() };
+        S.grammar[id] = { best: Math.max(prev ? prev.best : 0, correct), date: dayStr() };
         save();
+        const m = gMastery(g);
         const idx = GRAMMAR.indexOf(g);
         const nextG = GRAMMAR[idx + 1];
-        quizResult({ r, title: g.title + " 연습", again: location.hash, back: nextG ? `#/grammar/${nextG.id}` : "#/grammar", backLabel: nextG ? `다음 레슨: ${nextG.title} ›` : "문법 목록으로" });
+        quizResult({ r: { correct, total: firstTry.length, results: r.results }, title: `${g.title} 연습 · 익힘 ${m.mastered}/${m.total}${newlyMastered ? ` (+${newlyMastered})` : ""}`, again: location.hash, back: nextG ? `#/grammar/${nextG.id}` : "#/grammar", backLabel: nextG ? `다음 레슨: ${nextG.title} ›` : "문법 목록으로" });
       },
     });
   }
