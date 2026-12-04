@@ -5,6 +5,7 @@
 //   node tools/fish_tts.mjs voices                 독일어 목소리 목록 보기
 //   node tools/fish_tts.mjs gen talk  [--limit N]  실생활 회화(표현·대화·핵심 단어) 음성 만들기
 //   node tools/fish_tts.mjs gen vocab [--limit N]  단어·예문 음성 만들기
+//   node tools/fish_tts.mjs gen austria         오스트리아 독일어 탭 음성
 //   node tools/fish_tts.mjs gen all   [--limit N]
 //
 //   이미 만든 파일은 건너뛰어요. 중간에 멈춰도 다시 실행하면 이어서 만들어요.
@@ -63,6 +64,13 @@ function collect(kind) {
   }
   if (kind === "vocab" || kind === "all") {
     for (const lvl of Object.keys(W.VOCAB)) for (const w of W.VOCAB[lvl]) { add(w.de, "ben"); add(w.ex, "w528"); }
+  }
+  if ((kind === "austria" || kind === "all") && W.AUSTRIA) {
+    const A = W.AUSTRIA;
+    A.words.forEach(([at, , , , ex]) => { add(at, "ben"); add(ex, "w528"); });
+    A.phrases.forEach(([at]) => { add(at, "ben"); at.split(" / ").forEach((x) => add(x, "ben")); });
+    A.dialogues.forEach((d) => d.lines.forEach(([who, de]) => add(de, who === "me" ? "w528" : "ben")));
+    A.grammar.forEach((g) => g.examples.forEach(([at]) => add(at, "w528")));
   }
   if (kind === "grammar" || kind === "all") {
     for (const g of W.GRAMMAR || []) for (const sec of g.sections || []) (sec.examples || []).forEach(([de]) => add(de, "w528"));
