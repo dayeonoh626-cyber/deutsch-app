@@ -166,6 +166,14 @@ Answer only with the JSON object.`;
     return friendly("UNKNOWN", "AI 오류가 났어요: " + m.slice(0, 160));
   }
 
+  // 대화 기록이 user/model 번갈아 오도록 정리 (같은 역할이 연달아 있으면 마지막 것만 남겨요 → 400 오류 방지)
+  function tidy(h) {
+    const out = [];
+    for (const m of h) { if (out.length && out[out.length - 1].role === m.role) out[out.length - 1] = m; else out.push(m); }
+    while (out.length && out[0].role !== "user") out.shift();
+    return out;
+  }
+
   async function geminiChat({ history, level, scenario }) {
     const g = await geminiClient();
     const system = buildSystem({ level, scenario });
@@ -175,7 +183,7 @@ Answer only with the JSON object.`;
         systemInstruction: system,
         generationConfig: { responseMimeType: "application/json", responseSchema: geminiSchema(g.mod.Schema) },
       });
-      const res = await model.generateContent({ contents: history });
+      const res = await model.generateContent({ contents: tidy(history) });
       return res.response.text();
     };
     // 무료 서버는 가끔 한참 늦어요. 5초 안에 답이 없으면 같은 요청을 하나 더 보내고, 먼저 온 답을 써요.
