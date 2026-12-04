@@ -23,7 +23,7 @@ window.GG = (function () {
   /* 같은 q 는 하나만 */
   function dedupe(items) {
     const seen = new Set();
-    return items.filter((x) => { const k = x.q + "|" + x.t; if (seen.has(k)) return false; seen.add(k); return true; });
+    return items.filter((x) => { const k = x.q + "|" + (x.ko || "") + "|" + x.t; if (seen.has(k)) return false; seen.add(k); return true; });
   }
   /* n개 이하로 고르게 뽑기 */
   const take = (items, n) => shuffle(dedupe(items)).slice(0, n);
