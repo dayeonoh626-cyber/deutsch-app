@@ -624,3 +624,5 @@ input[type=range], input[type=checkbox] { accent-color: var(--ink) !important; }
 .star-btn.on svg { fill: currentColor; }
 .q-card { position: relative; }
 .star-btn.corner { position: absolute; top: 8px; right: 8px; }
+.msg.now .bub { box-shadow: 0 0 0 3px var(--sun, #F2C14E); }
+.msg.me .tr { text-align: right; }

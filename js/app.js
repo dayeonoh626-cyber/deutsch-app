@@ -777,7 +777,8 @@
   function situation(id, tab, sub) {
     const s = SITUATIONS.find((x) => x.id === id);
     if (!s) return (location.hash = "#/talk");
-    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"], ["dictation", "받아쓰기"], ["roleplay", "AI 역할극"]];
+    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"], ["dictation", "받아쓰기"]];
+    if (tab === "roleplay") tab = "dialog";
     view.innerHTML = `
       <a class="back" href="#/talk">‹ 실생활 회화</a>
       <div class="page-head row"><div class="emo" style="font-size:30px;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:${s.color}">${s.emoji}</div>
@@ -788,7 +789,6 @@
     const body = $("#talkBody");
     if (tab === "dialog") return sub != null && s.dialogues[+sub] ? talkDialog(s, body, +sub) : talkDialogList(s, body);
     if (tab === "dictation") return talkDictation(s, body);
-    if (tab === "roleplay") return talkRoleplay(s, body);
     return talkPhrases(s, body);
   }
 
@@ -840,9 +840,12 @@
 
   function talkDialog(s, body, di) {
     const g = s.dialogues[di];
-    const lines = g.lines;
     const forms = kwForms(g.keywords);
-    let k = 0, scoreSum = 0, myTurns = 0;
+    const next = di + 1 < s.dialogues.length ? di + 1 : null;
+    const st = (S.talk[s.id] = S.talk[s.id] || {});
+    st.dlgs = Object.assign(st.dlgs || {}, { [di]: true });
+    save();
+    const lines = g.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko } : { me: true, de: l.model, ko: l.hint }));
     body.innerHTML = `
       <a class="back" href="#/talk/${s.id}/dialog" style="margin-top:0">‹ 대화 목록</a>
       <div class="card" style="margin-bottom:14px">
@@ -850,87 +853,44 @@
         <div class="scene">${esc(g.scene)}</div>
         <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 <span style="font-weight:400">(누르면 들려요)</span></div>
         ${kwChips(g.keywords)}
+        <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll">▶ 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div>
       </div>
-      <div class="dlg" id="dlg"></div><div id="turn"></div>`;
-    const dlg = $("#dlg"), turn = $("#turn");
-
-    const addThem = (line) => {
-      const m = document.createElement("div");
-      m.className = "msg them";
-      m.innerHTML = `<div class="who">${s.emoji} 상대방</div><div class="bub">${markKw(line.de, forms)}</div>
-        <div class="tools"><button class="mini-btn" data-say="${esc(line.de)}">🔊 다시 듣기</button><button class="mini-btn" data-say="${esc(line.de)}" data-rate="0.6">🐢 천천히</button><button class="mini-btn tr-btn">해석</button></div>
-        <div class="tr hidden">${esc(line.ko)}</div>`;
-      $(".tr-btn", m).onclick = () => $(".tr", m).classList.toggle("hidden");
-      dlg.appendChild(m);
-      return Speech.speak(line.de, { btn: $(".mini-btn", m) });
-    };
-    const addMe = (text, sc, line) => {
-      const m = document.createElement("div");
-      m.className = "msg me";
-      m.innerHTML = `<div class="bub">${esc(text)}</div><div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${scorePill(sc)}</div>
-        ${sc < 0.99 ? `<div class="tr" style="text-align:right">더 자연스럽게: <b style="color:var(--ink)">${markKw(line.model, forms)}</b> <button class="mini-btn" data-say="${esc(line.model)}">🔊</button></div>` : ""}`;
-      dlg.appendChild(m);
-    };
-
-    async function step() {
-      turn.innerHTML = "";
-      while (k < lines.length && lines[k].who === "them") {
-        const p = addThem(lines[k]);
-        k++;
-        scrollBottom();
-        await Promise.race([p, new Promise((r) => setTimeout(r, 6000))]);
-        if (!document.body.contains(dlg)) return;
-      }
-      if (k >= lines.length) return finish();
-      const line = lines[k];
-      turn.innerHTML = `<div class="turn-hint">🙋 <b>내 차례!</b> ${esc(line.hint)} <button class="mini-btn" id="peek" style="margin-left:4px">💡 예시 보기</button><div id="peekBox" class="hidden" style="margin-top:6px;color:#5C4000">${markKw(line.model, forms)}</div></div>`;
-      $("#peek").onclick = () => $("#peekBox").classList.toggle("hidden");
-      const inp = answerInput({
-        placeholder: Speech.sttSupported ? "🎤 말하거나 입력하세요" : "독일어로 입력하세요",
-        onSubmit: ({ text }) => {
-          const best = Speech.bestMatch(text, line.answers);
-          inp.setDisabled(true);
-          addMe(text, best.score, line);
-          if (best.score >= 0.6) {
-            myTurns++; scoreSum += best.score;
-            addXP(best.score >= 0.85 ? 10 : 5);
-            k++;
-            turn.innerHTML = "";
-            scrollBottom();
-            setTimeout(() => { if (document.body.contains(dlg)) step(); }, 900); // 상대방이 바로 이어서 대답해요
-          } else {
-            turn.innerHTML = `<div class="grid-2"><button class="btn btn-ghost" id="retry">다시 해 보기</button><button class="btn" id="skip">넘어가기</button></div>`;
-            $("#retry").onclick = () => { dlg.lastChild.remove(); step(); };
-            $("#skip").onclick = () => { myTurns++; k++; step(); };
-            scrollBottom();
-          }
-        },
-      });
-      turn.appendChild(inp.el);
-      scrollBottom();
-      if (!Speech.sttSupported) inp.focus();
-    }
-    function finish() {
-      const avg = myTurns ? Math.round((scoreSum / myTurns) * 100) : 0;
-      const st = (S.talk[s.id] = S.talk[s.id] || {});
-      st.dlgs = Object.assign(st.dlgs || {}, { [di]: true });
-      save();
-      const next = di + 1 < s.dialogues.length ? di + 1 : null;
-      turn.innerHTML = `<div class="card center pop" style="margin-top:6px">
-        <div class="mascot" style="width:80px;height:80px;margin:0 auto 6px">${mascot("wow")}</div>
-        <b style="font-size:18px">대화 완료! 🎉</b><p class="muted small" style="margin-top:4px">평균 정확도 ${avg}%</p>
-        <div class="grid-2" style="margin-top:14px"><button class="btn btn-ghost btn-sm" id="restart">다시 하기</button>
-          ${next != null ? `<a class="btn btn-sm" href="#/talk/${s.id}/dialog/${next}">다음 대화 →</a>` : `<a class="btn btn-sm" href="#/talk/${s.id}/roleplay">AI와 역할극 →</a>`}</div>
+      <div class="dlg" id="dlg">${lines.map((l, i) => `
+        <div class="msg ${l.me ? "me" : "them"}" data-i="${i}">
+          <div class="who">${l.me ? "🙋 나" : s.emoji + " 상대방"}</div>
+          <div class="bub">${markKw(l.de, forms)}</div>
+          <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button></div>
+          <div class="tr">${l.me ? "💬 " : ""}${esc(l.ko)}</div>
+        </div>`).join("")}</div>
+      <div class="grid-2" style="margin-top:6px">
+        ${di > 0 ? `<a class="btn btn-ghost btn-sm" href="#/talk/${s.id}/dialog/${di - 1}">← 이전 대화</a>` : `<a class="btn btn-ghost btn-sm" href="#/talk/${s.id}/dialog">대화 목록</a>`}
+        ${next != null ? `<a class="btn btn-sm" href="#/talk/${s.id}/dialog/${next}">다음 대화 →</a>` : `<a class="btn btn-sm" href="#/talk/${s.id}/phrases">표현 보기 →</a>`}
       </div>`;
-      $("#restart").onclick = () => route();
-      scrollBottom();
-    }
-    function scrollBottom() { requestAnimationFrame(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" })); }
-    const startBtn = document.createElement("button");
-    startBtn.className = "btn btn-block";
-    startBtn.textContent = "대화 시작하기 ▶";
-    turn.appendChild(startBtn);
-    startBtn.onclick = step; // 사용자 탭 이후에 소리를 재생해야 브라우저가 막지 않아요
+    const dlg = $("#dlg");
+    let shown = true;
+    $("#trAll").onclick = (e) => {
+      shown = !shown;
+      $$(".tr", dlg).forEach((t) => t.classList.toggle("hidden", !shown));
+      e.target.textContent = shown ? "해석 숨기기" : "해석 보기";
+    };
+    let playing = false;
+    $("#playAll").onclick = async (e) => {
+      const btn = e.target;
+      if (playing) { playing = false; Speech.stop && Speech.stop(); btn.textContent = "▶ 전체 듣기"; return; }
+      playing = true; btn.textContent = "■ 멈추기";
+      for (let i = 0; i < lines.length && playing; i++) {
+        if (!document.body.contains(dlg)) return;
+        const m = dlg.children[i];
+        $$(".msg", dlg).forEach((x) => x.classList.remove("now"));
+        m.classList.add("now");
+        m.scrollIntoView({ block: "center", behavior: "smooth" });
+        await Promise.race([Speech.speak(lines[i].de, { btn: $(".mini-btn", m) }), new Promise((r) => setTimeout(r, 8000))]);
+        await new Promise((r) => setTimeout(r, 350));
+      }
+      playing = false;
+      $$(".msg", dlg).forEach((x) => x.classList.remove("now"));
+      if (document.body.contains(btn)) btn.textContent = "▶ 전체 듣기";
+    };
   }
 
   function talkDictation(s, body) {

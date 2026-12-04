@@ -102,6 +102,8 @@ Answer only with the JSON object.`;
 
   /* ================= Gemini (Firebase AI Logic) ================= */
   let gem = null; // { key, mod, ai }
+  // 모델 이름 → 이 시각까지 건너뛰기 (한도 초과·무응답). 새로 고침해도 기억해요.
+  const skipUntil = (() => { try { return JSON.parse(localStorage.getItem("deutsch-app-gskip")) || {}; } catch (e) { return {}; } })();
   let appCounter = 0;
 
   async function geminiClient() {
@@ -168,15 +170,25 @@ Answer only with the JSON object.`;
       const res = await model.generateContent({ contents: history });
       return res.response.text();
     };
-    let text;
-    try { text = await run(geminiModel()); }
-    catch (e) {
-      const fb = CFG.geminiFallbackModel;
-      const err = geminiError(e);
-      if ((err.code === "RATE" || err.code === "MODEL") && fb && fb !== geminiModel()) {
-        try { text = await run(fb); } catch (e2) { throw geminiError(e2); }
-      } else throw err;
+    // 고른 모델 → 예비 모델들 순서로 시도해요. 한도(429)·응답 없음·모델 오류면 다음 모델로 넘어가요.
+    const chain = [geminiModel(), CFG.geminiFallbackModel, ...(CFG.geminiExtraFallbacks || ["gemini-3.8-flash"])]
+      .filter((m, i, a) => m && a.indexOf(m) === i);
+    const now = Date.now();
+    const usable = chain.filter((m) => !(skipUntil[m] > now));
+    const order = usable.length ? usable : chain;
+    let text, lastErr;
+    for (const m of order) {
+      try {
+        text = await Promise.race([run(m), new Promise((_, rej) => setTimeout(() => rej(friendly("TIMEOUT", "AI가 응답하지 않아요. 잠시 후 다시 시도해 주세요.")), 20000))]);
+        break;
+      } catch (e) {
+        lastErr = e && e.code === "TIMEOUT" ? e : geminiError(e);
+        if (!["RATE", "MODEL", "TIMEOUT", "UNKNOWN", "NETWORK"].includes(lastErr.code)) throw lastErr;
+        skipUntil[m] = Date.now() + (lastErr.code === "RATE" ? 10 : 3) * 60000; // 잠시 이 모델은 건너뛰어요
+        try { localStorage.setItem("deutsch-app-gskip", JSON.stringify(skipUntil)); } catch (e2) {}
+      }
     }
+    if (text == null) throw lastErr;
     const data = parseReply(text);
     return { data, assistantEntry: { role: "model", parts: [{ text }] } };
   }

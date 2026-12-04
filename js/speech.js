@@ -221,6 +221,7 @@ window.Speech = (function () {
     sttSupported,
     listen,
     stopListening,
+    stop: stopAll,
     normalize,
     similarity,
     bestMatch,
