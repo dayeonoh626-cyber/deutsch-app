@@ -47,28 +47,67 @@ window.Speech = (function () {
 
   let currentBtn = null;
   function stopAll() {
+    speakToken = null;
     if (synth) synth.cancel();
     if (audioEl) { audioEl.pause(); audioEl = null; }
     if (currentBtn) currentBtn.classList.remove("playing");
   }
+  /* 미리 만든 파일이 없는 문장(AI 채팅 답변 등)은 Fish Audio 무료 모델로 바로 만들어요.
+     키는 이 기기(localStorage)에만 저장돼요. 만든 음성은 기기에 캐시해서 다시 요청하지 않아요. */
+  const FISH_VOICE = "2f5ba840381340698c38b9ad0e34803d"; // 5.28达人 (de)
+  const fishKey = () => localStorage.getItem("deutsch-app-fish-key") || "";
+  const memCache = new Map();
+  async function fishUrl(text) {
+    const h = hashText(text);
+    if (memCache.has(h)) return memCache.get(h);
+    const cacheKey = "https://fish-live.local/" + h + ".mp3";
+    let cache = null;
+    try { cache = await caches.open("fish-live-v1"); } catch (e) {}
+    let res = cache && (await cache.match(cacheKey));
+    if (!res) {
+      const r = await fetch("https://api.fish.audio/v1/tts", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + fishKey(), "Content-Type": "application/json", model: "s3-pro-free" },
+        body: JSON.stringify({ text, reference_id: FISH_VOICE, format: "mp3", mp3_bitrate: 64, latency: "balanced", language: "de" }),
+      });
+      if (!r.ok) throw new Error("fish " + r.status);
+      const blob = await r.blob();
+      res = new Response(blob, { headers: { "Content-Type": "audio/mpeg" } });
+      if (cache) cache.put(cacheKey, res.clone()).catch(() => {});
+    }
+    const url = URL.createObjectURL(await res.blob());
+    memCache.set(h, url);
+    return url;
+  }
+  function playUrl(src, opts, btn) {
+    return new Promise((resolve) => {
+      const a = new Audio(src);
+      audioEl = a;
+      a.playbackRate = Math.min(1.3, Math.max(0.6, (opts.rate || rate) / 0.9));
+      const done = () => { if (btn) btn.classList.remove("playing"); if (audioEl === a) audioEl = null; resolve(); };
+      a.onended = done;
+      a.onpause = done;
+      a.onerror = done;
+      a.play().catch(done);
+    });
+  }
   function speak(text, opts = {}) {
     stopAll();
     const btn = opts.btn || null;
+    currentBtn = btn;
+    if (btn) btn.classList.add("playing");
     const h = hashText(text);
-    if (useRecorded && recorded.has(h)) {
-      return new Promise((resolve) => {
-        const a = new Audio("audio/de/" + h + ".mp3");
-        audioEl = a;
-        a.playbackRate = Math.min(1.3, Math.max(0.6, (opts.rate || rate) / 0.9));
-        currentBtn = btn;
-        if (btn) btn.classList.add("playing");
-        const done = () => { if (btn) btn.classList.remove("playing"); if (audioEl === a) audioEl = null; resolve(); };
-        a.onended = done;
-        a.onpause = done;
-        a.onerror = () => { done(); };
-        a.play().catch(done);
-      });
+    if (useRecorded && recorded.has(h)) return playUrl("audio/de/" + h + ".mp3", opts, btn);
+    if (useRecorded && fishKey()) {
+      const token = (speakToken = {});
+      return fishUrl(text)
+        .then((url) => (token === speakToken ? playUrl(url, opts, btn) : null))
+        .catch(() => (token === speakToken ? deviceSpeak(text, opts, btn) : null));
     }
+    return deviceSpeak(text, opts, btn);
+  }
+  let speakToken = null;
+  function deviceSpeak(text, opts, btn) {
     if (!synth) return Promise.resolve();
     return new Promise((resolve) => {
       const u = new SpeechSynthesisUtterance(text);
@@ -76,8 +115,6 @@ window.Speech = (function () {
       const v = pickVoice();
       if (v) u.voice = v;
       u.rate = opts.rate || rate;
-      currentBtn = btn;
-      if (btn) btn.classList.add("playing");
       const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };
       u.onend = done;
       u.onerror = done;
@@ -175,6 +212,8 @@ window.Speech = (function () {
   return {
     speak,
     hashText,
+    get fishKey() { return fishKey(); },
+    setFishKey(k) { k ? localStorage.setItem("deutsch-app-fish-key", k.trim()) : localStorage.removeItem("deutsch-app-fish-key"); },
     get recordedCount() { return recorded.size; },
     get useRecorded() { return useRecorded; },
     setUseRecorded(on) { useRecorded = !!on; localStorage.setItem("deutsch-app-recorded", on ? "on" : "off"); },

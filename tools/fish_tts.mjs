@@ -115,18 +115,24 @@ async function gen(kind, limit) {
   fs.mkdirSync(OUT, { recursive: true });
   const texts = collect(kind).filter(([t]) => !fs.existsSync(path.join(OUT, hashText(t) + ".mp3")));
   console.log(`만들 문장 ${texts.length}개`);
-  let n = 0;
-  for (const [t, v] of texts.slice(0, limit || texts.length)) {
-    try {
-      const buf = await tts(key, V[v].reference_id, t);
-      fs.writeFileSync(path.join(OUT, hashText(t) + ".mp3"), buf);
-      n++;
-      if (n % 20 === 0) { writeManifest(); console.log(`  ${n}개 완료`); }
-    } catch (e) {
-      console.log(`  실패: "${t}" → ${e.message}`);
-      if (/40[12]|재시도 초과/.test(e.message)) break;
+  let n = 0, stop = false;
+  const queue = texts.slice(0, limit || texts.length);
+  const CONC = 3; // 동시에 3개씩 (무료 플랜 동시 요청 한도 5)
+  async function worker() {
+    while (queue.length && !stop) {
+      const [t, v] = queue.shift();
+      try {
+        const buf = await tts(key, V[v].reference_id, t);
+        fs.writeFileSync(path.join(OUT, hashText(t) + ".mp3"), buf);
+        n++;
+        if (n % 50 === 0) { writeManifest(); console.log(`  ${n}개 완료 (남은 ${queue.length})`); }
+      } catch (e) {
+        console.log(`  실패: "${t}" → ${e.message}`);
+        if (/40[12]|재시도 초과/.test(e.message)) stop = true;
+      }
     }
   }
+  await Promise.all(Array.from({ length: CONC }, worker));
   console.log(`새로 만든 음성 ${n}개 · 전체 ${writeManifest()}개`);
 }
 

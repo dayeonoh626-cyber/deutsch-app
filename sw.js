@@ -2,7 +2,7 @@
    - 앱 파일은 캐시에서 바로 띄우고(빠름), 뒤에서 새 버전을 받아 다음 실행 때 반영해요.
    - AI 요청(POST)과 다른 사이트 API 호출은 건드리지 않아요.
    새 버전을 올릴 때 CACHE 이름의 숫자를 올리면 옛 캐시가 정리돼요. */
-const CACHE = "baerli-v4";
+const CACHE = "baerli-v5";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/config.js", "js/speech.js", "js/ai.js", "js/app.js",
@@ -11,14 +11,14 @@ const CORE = [
   "js/data/situations.js", "js/data/situations-more.js", "js/data/dialogues.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
 ];
-const CDN = ["cdn.jsdelivr.net", "www.gstatic.com", "esm.sh"];
+const CDN = ["cdn.jsdelivr.net", "www.gstatic.com", "esm.sh", "fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && !k.startsWith("fish-")).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 self.addEventListener("fetch", (e) => {
@@ -27,6 +27,8 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
   if (!sameOrigin && !CDN.includes(url.hostname)) return;
+  // 음성 파일(mp3)은 브라우저가 직접 받게 둬요 (Range 요청·iPhone 재생 호환)
+  if (sameOrigin && url.pathname.includes("/audio/de/")) return;
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: sameOrigin });
