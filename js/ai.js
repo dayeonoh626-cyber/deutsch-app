@@ -118,7 +118,7 @@ Answer only with the JSON object.`;
     const site = recaptchaKey();
     if (site) {
       const ac = await import(base + "firebase-app-check.js");
-      ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider(site), isTokenAutoRefreshEnabled: true });
+      ac.initializeAppCheck(app, { provider: CFG.recaptchaEnterprise === false ? new ac.ReCaptchaV3Provider(site) : new ac.ReCaptchaEnterpriseProvider(site), isTokenAutoRefreshEnabled: true });
     }
     const ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
     gem = { key, mod: aiMod, ai };
