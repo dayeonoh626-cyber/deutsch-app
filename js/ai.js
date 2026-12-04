@@ -194,7 +194,7 @@ Answer only with the JSON object.`;
       setTimeout(() => { if (!done) { tries++; go(); } }, 5000);
     });
     // 고른 모델 → 예비 모델들 순서로 시도해요. 한도(429)·응답 없음·모델 오류면 다음 모델로 넘어가요.
-    const chain = [geminiModel(), CFG.geminiFallbackModel, ...(CFG.geminiExtraFallbacks || ["gemini-3.8-flash"])]
+    const chain = [geminiModel(), CFG.geminiFallbackModel, ...(CFG.geminiExtraFallbacks || [])]
       .filter((m, i, a) => m && a.indexOf(m) === i);
     const now = Date.now();
     const usable = chain.filter((m) => !(skipUntil[m] > now));
@@ -302,8 +302,44 @@ Answer only with the JSON object.`;
     return warmed;
   }
 
+  // 앱이 직접 만든 첫인사를 대화 기록에 넣을 때 (AI 호출 없이 바로 시작)
+  function assistantEntry(p, data) {
+    const text = JSON.stringify(Object.assign({ has_errors: false, corrected: "", corrections: [], tip: "" }, data));
+    return p === "claude" ? { role: "assistant", content: text } : { role: "model", parts: [{ text }] };
+  }
+
+  // 채팅 연결 테스트: 어느 단계에서 막히는지 단계별로 확인해요
+  async function diagnose(onStep) {
+    const step = (name, ok, ms, info) => onStep({ name, ok, ms, info: info || "" });
+    const timed = async (fn, limit) => {
+      const t0 = Date.now();
+      try {
+        const v = await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error("응답 없음 (" + limit / 1000 + "초)")), limit))]);
+        return { ok: true, ms: Date.now() - t0, v };
+      } catch (e) { return { ok: false, ms: Date.now() - t0, e }; }
+    };
+    step("인터넷 연결", navigator.onLine, 0, navigator.onLine ? "" : "오프라인이에요");
+    if (provider() !== "gemini") { step("Claude 모드", !!getKey(), 0, getKey() ? "API 키 있음" : "API 키 없음"); return; }
+    if (!firebaseConfig()) { step("Firebase 설정", false, 0, "설정값이 없어요"); return; }
+    gem = null;
+    const c = await timed(() => geminiClient(), 20000);
+    step("AI 모듈 불러오기", c.ok, c.ms, c.ok ? "" : String(c.e && c.e.message));
+    if (!c.ok) return;
+    const tk = await timed(async () => { const t = await (c.v.appCheckToken && c.v.appCheckToken()); if (recaptchaKey() && !(t && t.token)) throw new Error("토큰을 못 받았어요"); return t; }, 15000);
+    step("보안 확인 (App Check)", tk.ok, tk.ms, tk.ok ? "" : String(tk.e && tk.e.message));
+    const models = [geminiModel(), CFG.geminiFallbackModel, ...(CFG.geminiExtraFallbacks || [])].filter((m, i, a) => m && a.indexOf(m) === i);
+    for (const m of models) {
+      const r = await timed(async () => {
+        const model = c.v.mod.getGenerativeModel(c.v.ai, { model: m });
+        const res = await model.generateContent("Sag nur: Hallo");
+        return res.response.text();
+      }, 20000);
+      step("모델 " + m, r.ok, r.ms, r.ok ? "" : (r.e && r.e.message && /응답 없음/.test(r.e.message) ? r.e.message : geminiError(r.e).message));
+    }
+  }
+
   return {
-    warm, chat, userEntry, provider, setProvider, isReady,
+    warm, diagnose, assistantEntry, chat, userEntry, provider, setProvider, isReady,
     getKey, setKey,
     firebaseConfig, firebaseSource, parseFirebaseConfig, setFirebaseConfig,
     recaptchaKey, setRecaptchaKey, geminiModel, setGeminiModel,

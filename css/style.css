@@ -645,3 +645,6 @@ input[type=range], input[type=checkbox] { accent-color: var(--ink) !important; }
 .dict-ko { margin: 4px 0 0 46px; font-size: 15px; }
 .dict-ex { margin: 6px 0 0 46px; font-size: 13px; color: var(--muted); }
 .dict-ex .de { color: var(--ink); font-style: italic; }
+
+.typing { align-items: center; }
+.typing-t { font-size: 12px; color: var(--muted); margin-left: 4px; }

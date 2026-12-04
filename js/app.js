@@ -1145,8 +1145,15 @@
       c.history.push(AI.userEntry(c.provider, isStart ? "[START]" : text));
       const typing = document.createElement("div");
       typing.className = "typing";
-      typing.innerHTML = "<i></i><i></i><i></i>";
+      typing.innerHTML = "<i></i><i></i><i></i><span class='typing-t'></span>";
       log.appendChild(typing);
+      const tStart = Date.now();
+      const tTimer = setInterval(() => {
+        const sec = Math.round((Date.now() - tStart) / 1000);
+        const t = typing.querySelector(".typing-t");
+        if (!t || !document.body.contains(typing)) return clearInterval(tTimer);
+        if (sec >= 3) t.textContent = sec < 12 ? ` 답장 쓰는 중… ${sec}초` : ` 서버가 느려요, 다른 모델로 시도 중… ${sec}초`;
+      }, 1000);
       scrollBottom();
       try {
         const { data, assistantEntry } = await AI.chat({ provider: c.provider, history: c.history, level: S.settings.chatLevel, scenario: sit ? sit.roleplay : null });
@@ -1177,6 +1184,7 @@
           card.querySelector("button").onclick = () => { card.remove(); send("", true); };
         }
       } finally {
+        clearInterval(tTimer);
         typing.remove();
         busy = false;
         inp.setDisabled(false);
@@ -1186,7 +1194,18 @@
 
     renderLog();
     scrollBottom();
-    if (!c.history.length) send("", true);
+    // 첫인사는 AI를 기다리지 않고 바로 보여 줘요 (무료 서버가 느릴 때도 바로 대화 시작)
+    if (!c.history.length) {
+      const first = sit && sit.dialogue && sit.dialogue.find((l) => l.who === "them");
+      const g = first
+        ? { reply: first.de, reply_ko: first.ko }
+        : { reply: "Hallo! Ich bin Bärli. Wie geht's dir heute? Was hast du heute schon gemacht?", reply_ko: "안녕! 나는 Bärli야. 오늘 기분 어때? 오늘 뭐 했어?" };
+      c.history.push(AI.userEntry(c.provider, "[START]"), AI.assistantEntry(c.provider, g));
+      c.ui.push({ kind: "bot", de: g.reply, ko: g.reply_ko });
+      save();
+      renderLog();
+      scrollBottom();
+    }
   }
 
   /* ================= SETTINGS ================= */
@@ -1235,7 +1254,11 @@
               ${[["gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite (가장 빠름, 추천)"], ["gemini-3.8-flash", "Gemini 3.8 Flash"], ["gemini-4-hydrogen", "Gemini 4 Hydrogen (똑똑하지만 무료 한도가 작음)"]]
                 .map(([v, t]) => `<option value="${v}" ${v === gModel ? "selected" : ""}>${t}</option>`).join("")}
             </select>
-            <span class="help">무료 사용량 한도에 걸리면 자동으로 Flash 모델로 다시 시도해요.</span>
+            <span class="help">한도에 걸리거나 응답이 늦으면 자동으로 다른 모델로 다시 시도해요.</span>
+          </div>
+          <div class="field">
+            <button class="btn btn-ghost btn-block" id="diagBtn">🩺 채팅 연결 테스트</button>
+            <div id="diagOut" class="small" style="margin-top:8px"></div>
           </div>
           <div class="field">
             <label for="rcKey">🛡️ reCAPTCHA v3 사이트 키 (선택)</label>
@@ -1334,6 +1357,15 @@
     };
     const delFb = $("#delFb");
     if (delFb) delFb.onclick = () => { AI.setFirebaseConfig(null); toast("이 브라우저의 Firebase 설정을 지웠어요"); route(); };
+    if ($("#diagBtn")) $("#diagBtn").onclick = async (e) => {
+      const btn = e.target, out = $("#diagOut");
+      btn.disabled = true; btn.textContent = "테스트 중…"; out.innerHTML = "";
+      await AI.diagnose(({ name, ok, ms, info }) => {
+        out.insertAdjacentHTML("beforeend", `<div style="padding:4px 0">${ok ? "✅" : "❌"} <b>${esc(name)}</b> <span class="muted">${ms ? (ms / 1000).toFixed(1) + "초" : ""}</span>${info ? `<div class="muted" style="margin-left:22px">${esc(info)}</div>` : ""}</div>`);
+      });
+      out.insertAdjacentHTML("beforeend", `<div class="muted" style="margin-top:6px">이 화면을 캡처해서 보내 주시면 원인을 찾을 수 있어요.</div>`);
+      btn.disabled = false; btn.textContent = "🩺 채팅 연결 테스트";
+    };
     if ($("#gModel")) $("#gModel").onchange = (e) => { AI.setGeminiModel(e.target.value); toast("모델을 바꿨어요"); };
     if ($("#saveRc")) $("#saveRc").onclick = () => { AI.setRecaptchaKey($("#rcKey").value.trim()); toast("저장했어요 ✓"); };
 

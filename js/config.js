@@ -23,5 +23,5 @@ window.APP_CONFIG = {
   recaptchaEnterprise: true,             // App Check: Fraud Defense(reCAPTCHA Enterprise) 방식
   geminiModel: "gemini-3.5-flash-lite",   // 무료 · 가장 빠름 (기본)
   geminiFallbackModel: "gemini-4-hydrogen", // 한도에 걸리거나 응답이 없으면 이 모델로 자동 재시도
-  geminiExtraFallbacks: ["gemini-3.8-flash"]
+  geminiExtraFallbacks: []
 };
