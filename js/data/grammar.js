@@ -1,0 +1,216 @@
+/* 문법 레슨
+   sections: { h, p: [문단], table: {head, rows}, examples: [[독일어, 한국어]], tip }
+   exercises: t:"c" = 객관식 { q, ko, o: [보기], a: 정답 index, e: 해설 }
+              t:"w" = 직접 쓰기 { q, ko, a: [정답들], e: 해설 }   (q 안의 ___ 가 빈칸) */
+window.GRAMMAR = [
+  {
+    id: "sein-haben", level: "A1", emoji: "👋", title: "sein & haben", sub: "~이다 / 가지고 있다",
+    sections: [
+      { h: "가장 중요한 두 동사", p: ["<b>sein</b>(~이다, ~있다)과 <b>haben</b>(가지다)은 독일어에서 가장 많이 쓰이는 동사예요. 둘 다 불규칙이라 통째로 외워야 해요.", "현재완료(Perfekt)를 만들 때도 이 두 동사가 조동사로 쓰이니까 꼭 익혀 두세요."],
+        table: { head: ["인칭", "sein", "haben"], rows: [["ich (나)", "bin", "habe"], ["du (너)", "bist", "hast"], ["er/sie/es (그/그녀/그것)", "ist", "hat"], ["wir (우리)", "sind", "haben"], ["ihr (너희)", "seid", "habt"], ["sie/Sie (그들/당신)", "sind", "haben"]] },
+        examples: [["Ich bin Studentin.", "나는 대학생(여)이야."], ["Bist du müde?", "너 피곤해?"], ["Wir haben einen Hund.", "우리는 개가 한 마리 있어."], ["Er hat heute Geburtstag.", "오늘은 그의 생일이야."]],
+        tip: "직업·국적을 말할 때는 관사를 빼요: Ich bin Lehrer. (O) / Ich bin ein Lehrer. (보통 X)" },
+    ],
+    exercises: [
+      { t: "c", q: "Ich ___ aus Korea.", ko: "나는 한국에서 왔어(한국 출신이야).", o: ["bin", "bist", "ist", "sind"], a: 0, e: "주어가 ich일 때 sein은 <b>bin</b>이에요." },
+      { t: "c", q: "___ du Hunger?", ko: "너 배고파?", o: ["Bist", "Hast", "Hat", "Habt"], a: 1, e: "'배고프다'는 독일어로 Hunger <b>haben</b>(배고픔을 가지다)이에요. du → <b>hast</b>." },
+      { t: "c", q: "Wir ___ heute sehr müde.", ko: "우리 오늘 너무 피곤해.", o: ["haben", "seid", "sind", "ist"], a: 2, e: "형용사(müde) 앞에는 sein. wir → <b>sind</b>." },
+      { t: "w", q: "Ihr ___ sehr nett.", ko: "너희 정말 친절하다.", a: ["seid"], e: "ihr의 sein 변화형은 <b>seid</b>예요. (seit '~이래로'와 철자가 달라요!)" },
+      { t: "w", q: "Sie ___ zwei Kinder.", ko: "그녀는 아이가 둘 있다.", a: ["hat"], e: "sie(그녀, 3인칭 단수) → haben의 <b>hat</b>." },
+      { t: "c", q: "Das ___ mein Bruder.", ko: "이 사람은 내 형/오빠/남동생이야.", o: ["bin", "hat", "ist", "sind"], a: 2, e: "das(이것/이 사람)은 3인칭 단수 → <b>ist</b>." },
+    ],
+  },
+  {
+    id: "praesens", level: "A1", emoji: "🔤", title: "동사 현재형 변화", sub: "어간 + 인칭 어미",
+    sections: [
+      { h: "규칙 동사의 기본 규칙", p: ["독일어 동사는 <b>어간 + 어미</b>로 이루어져 있어요. 사전형(부정사) <b>lernen</b>에서 -en을 떼면 어간 <b>lern-</b>이 남고, 주어에 따라 어미를 붙여요."],
+        table: { head: ["인칭", "어미", "lernen", "wohnen"], rows: [["ich", "-e", "lerne", "wohne"], ["du", "-st", "lernst", "wohnst"], ["er/sie/es", "-t", "lernt", "wohnt"], ["wir", "-en", "lernen", "wohnen"], ["ihr", "-t", "lernt", "wohnt"], ["sie/Sie", "-en", "lernen", "wohnen"]] },
+        examples: [["Ich lerne Deutsch.", "나는 독일어를 배운다."], ["Wo wohnst du?", "너 어디 살아?"], ["Sie spielt Klavier.", "그녀는 피아노를 친다."]] },
+      { h: "모음이 바뀌는 동사", p: ["일부 동사는 <b>du</b>와 <b>er/sie/es</b>에서만 어간 모음이 바뀌어요.", "e → i: sprechen → du <b>sprichst</b>, er <b>spricht</b> / essen → du <b>isst</b>, er <b>isst</b>", "a → ä: fahren → du <b>fährst</b>, er <b>fährt</b> / schlafen → du <b>schläfst</b>"],
+        examples: [["Sprichst du Englisch?", "너 영어 할 줄 알아?"], ["Er fährt nach Berlin.", "그는 베를린에 (차/기차 타고) 간다."]],
+        tip: "어간이 -t, -d로 끝나면 발음을 위해 e를 넣어요: arbeiten → du arbeit<b>e</b>st, er arbeit<b>e</b>t" },
+    ],
+    exercises: [
+      { t: "c", q: "Du ___ sehr gut Deutsch.", ko: "너 독일어 정말 잘한다.", o: ["sprechst", "sprichst", "spricht", "sprecht"], a: 1, e: "sprechen은 e→i로 바뀌는 동사예요. du → <b>sprichst</b>." },
+      { t: "w", q: "Wir ___ in Berlin. (wohnen)", ko: "우리는 베를린에 산다.", a: ["wohnen"], e: "wir는 사전형과 같은 -en 어미: <b>wohnen</b>." },
+      { t: "w", q: "Er ___ jeden Tag. (arbeiten)", ko: "그는 매일 일한다.", a: ["arbeitet"], e: "어간이 -t로 끝나서 e를 넣어 <b>arbeitet</b>." },
+      { t: "c", q: "Was ___ du gern?", ko: "너는 뭘 즐겨 먹어?", o: ["esst", "isst", "esse", "essen"], a: 1, e: "essen은 e→i 동사이고, 어간이 s로 끝나 du에서 -t만 붙어요: <b>isst</b>." },
+      { t: "w", q: "Ich ___ Kaffee. (trinken)", ko: "나는 커피를 마신다.", a: ["trinke"], e: "ich → 어미 -e: <b>trinke</b>." },
+      { t: "c", q: "Der Zug ___ um 8 Uhr.", ko: "기차는 8시에 간다(출발한다).", o: ["fahrt", "fahren", "fährt", "fährst"], a: 2, e: "fahren은 a→ä 동사. er/sie/es(der Zug) → <b>fährt</b>." },
+    ],
+  },
+  {
+    id: "artikel", level: "A1", emoji: "🎩", title: "명사의 성과 관사", sub: "der · die · das",
+    sections: [
+      { h: "모든 명사에는 성이 있어요", p: ["독일어 명사는 <b>남성(der)</b>, <b>여성(die)</b>, <b>중성(das)</b> 중 하나예요. 복수는 성과 관계없이 모두 <b>die</b>!", "그래서 단어를 외울 때는 반드시 관사와 함께 외우는 게 좋아요: der Tisch, die Lampe, das Buch."],
+        table: { head: ["", "정관사 (그~)", "부정관사 (어떤~)"], rows: [["남성", "der Mann", "ein Mann"], ["여성", "die Frau", "eine Frau"], ["중성", "das Kind", "ein Kind"], ["복수", "die Kinder", "– Kinder"]] } },
+      { h: "성을 맞히는 힌트", p: ["완벽한 규칙은 없지만 어미로 꽤 많이 맞힐 수 있어요.", "여성(die): -ung, -heit, -keit, -schaft, -ion, -tät → die Zeitung, die Freiheit", "중성(das): -chen, -lein, -ment, -um → das Mädchen, das Museum", "남성(der): -er(사람), -ismus, -ling, 요일·달·계절 → der Lehrer, der Montag"],
+        examples: [["die Wohnung", "집 (-ung → 여성)"], ["das Mädchen", "소녀 (-chen → 중성!)"], ["der Winter", "겨울 (계절 → 남성)"]],
+        tip: "das Mädchen(소녀)은 뜻은 여자지만 -chen 때문에 중성이에요. 문법적 성은 실제 성별과 달라요." },
+    ],
+    exercises: [
+      { t: "c", q: "___ Zeitung liegt auf dem Tisch.", ko: "신문이 책상 위에 있다.", o: ["Der", "Die", "Das", "Den"], a: 1, e: "-ung으로 끝나는 명사는 여성: <b>die</b> Zeitung." },
+      { t: "c", q: "___ Mädchen ist zehn Jahre alt.", ko: "그 소녀는 열 살이다.", o: ["Der", "Die", "Das", "Ein"], a: 2, e: "-chen으로 끝나면 항상 중성: <b>das</b> Mädchen." },
+      { t: "c", q: "Das ist ___ Lehrer.", ko: "이 사람은 (한) 선생님이다.", o: ["eine", "ein", "einen", "der"], a: 1, e: "Lehrer는 남성 → 부정관사 <b>ein</b>." },
+      { t: "w", q: "___ Kinder spielen im Park.", ko: "아이들이 공원에서 논다.", a: ["die"], e: "복수는 모두 <b>die</b>." },
+      { t: "c", q: "___ Freiheit ist wichtig.", ko: "자유는 중요하다.", o: ["Der", "Die", "Das", "Ein"], a: 1, e: "-heit로 끝나면 여성: <b>die</b> Freiheit." },
+      { t: "w", q: "Ich habe ___ Idee! (부정관사)", ko: "나한테 아이디어가 하나 있어!", a: ["eine"], e: "die Idee는 여성 → 부정관사 <b>eine</b>." },
+    ],
+  },
+  {
+    id: "akkusativ", level: "A1", emoji: "🎯", title: "4격 (Akkusativ)", sub: "~을/를 — 목적어",
+    sections: [
+      { h: "목적어는 4격으로", p: ["'~을/를'에 해당하는 직접목적어는 <b>4격(Akkusativ)</b>을 써요.", "좋은 소식: <b>남성만</b> 바뀌어요! der → <b>den</b>, ein → <b>einen</b>. 여성·중성·복수는 1격과 같아요."],
+        table: { head: ["", "1격 (주어)", "4격 (목적어)"], rows: [["남성", "der / ein", "den / einen"], ["여성", "die / eine", "die / eine"], ["중성", "das / ein", "das / ein"], ["복수", "die", "die"]] },
+        examples: [["Ich kaufe einen Apfel.", "나는 사과를 하나 산다."], ["Siehst du den Hund?", "너 그 개 보여?"], ["Ich brauche eine Tasche.", "나는 가방이 하나 필요해."]],
+        tip: "es gibt(~이 있다) 뒤도 4격이에요: Es gibt einen Park hier. (여기 공원이 하나 있어)" },
+      { h: "4격 인칭대명사", p: ["사람을 목적어로 쓸 때도 형태가 바뀌어요: ich → <b>mich</b>, du → <b>dich</b>, er → <b>ihn</b>, sie → sie, wir → <b>uns</b>, ihr → <b>euch</b>."],
+        examples: [["Ich liebe dich.", "사랑해."], ["Kennst du ihn?", "너 그 사람 알아?"]] },
+    ],
+    exercises: [
+      { t: "c", q: "Ich habe ___ Bruder.", ko: "나는 형제가 한 명 있다.", o: ["ein", "einen", "eine", "einem"], a: 1, e: "haben의 목적어 → 4격. der Bruder(남성) → <b>einen</b>." },
+      { t: "c", q: "Wir besuchen ___ Museum.", ko: "우리는 그 박물관을 방문한다.", o: ["den", "dem", "das", "der"], a: 2, e: "das Museum(중성)은 4격에서도 <b>das</b> 그대로예요." },
+      { t: "w", q: "Ich trinke ___ Kaffee. (정관사)", ko: "나는 그 커피를 마신다.", a: ["den"], e: "der Kaffee(남성) → 4격 <b>den</b>." },
+      { t: "c", q: "Kennst du ___? — Ja, das ist Tom.", ko: "너 그 사람(남) 알아? — 응, 톰이야.", o: ["er", "ihm", "ihn", "sein"], a: 2, e: "er의 4격은 <b>ihn</b>." },
+      { t: "w", q: "Es gibt ___ Supermarkt hier. (부정관사)", ko: "여기에 슈퍼마켓이 하나 있어.", a: ["einen"], e: "es gibt + 4격. der Supermarkt → <b>einen</b>." },
+      { t: "c", q: "Ich sehe ___ Frau.", ko: "나는 그 여자를 본다.", o: ["den", "die", "der", "das"], a: 1, e: "여성은 4격에서도 <b>die</b>. 남성만 바뀌어요!" },
+    ],
+  },
+  {
+    id: "negation", level: "A1", emoji: "🙅", title: "부정: nicht vs. kein", sub: "아니다 / 없다",
+    sections: [
+      { h: "kein은 명사를, nicht는 나머지를", p: ["<b>kein</b>은 '부정관사(ein)가 붙거나 관사가 없는 명사'를 부정할 때 써요. ein처럼 어미가 변해요: kein, keine, keinen.", "<b>nicht</b>는 동사, 형용사, 부사, 정관사가 붙은 명사 등 나머지를 부정해요."],
+        examples: [["Ich habe kein Auto.", "나는 차가 없다. (ein Auto → kein Auto)"], ["Ich habe keine Zeit.", "나는 시간이 없다."], ["Das ist nicht teuer.", "그건 비싸지 않아."], ["Ich komme heute nicht.", "나 오늘 안 가."], ["Ich kenne den Mann nicht.", "나는 그 남자를 모른다."]],
+        tip: "nicht는 보통 문장 끝 쪽에 오지만, 형용사·장소 앞에 와요: Ich wohne nicht in Berlin." },
+    ],
+    exercises: [
+      { t: "c", q: "Ich habe ___ Hunger.", ko: "나 배 안 고파.", o: ["nicht", "kein", "keinen", "keine"], a: 2, e: "der Hunger(남성 명사, 관사 없음) → kein을 4격으로: <b>keinen</b>." },
+      { t: "c", q: "Das Essen ist ___ gut.", ko: "음식이 맛없다(좋지 않다).", o: ["kein", "nicht", "keine", "keins"], a: 1, e: "형용사(gut)를 부정할 땐 <b>nicht</b>." },
+      { t: "w", q: "Er hat ___ Freundin.", ko: "그는 여자친구가 없다.", a: ["keine"], e: "die Freundin(여성) → <b>keine</b>." },
+      { t: "c", q: "Ich verstehe das ___.", ko: "나는 그걸 이해 못 하겠어.", o: ["nicht", "kein", "keine", "nichts"], a: 0, e: "동사(verstehen)를 부정 → <b>nicht</b>." },
+      { t: "w", q: "Wir haben ___ Kinder.", ko: "우리는 아이가 없다.", a: ["keine"], e: "복수 명사 → <b>keine</b>." },
+    ],
+  },
+  {
+    id: "modal", level: "A1", emoji: "🎛️", title: "화법조동사", sub: "können · müssen · wollen …",
+    sections: [
+      { h: "조동사 + 문장 끝 동사원형", p: ["화법조동사는 '할 수 있다, 해야 한다' 같은 뉘앙스를 더해요. 조동사는 <b>두 번째 자리</b>에서 변하고, 본동사는 <b>문장 맨 끝에 원형</b>으로 가요."],
+        table: { head: ["", "können", "müssen", "wollen", "möchten"], rows: [["ich", "kann", "muss", "will", "möchte"], ["du", "kannst", "musst", "willst", "möchtest"], ["er/sie/es", "kann", "muss", "will", "möchte"], ["wir", "können", "müssen", "wollen", "möchten"]] },
+        examples: [["Ich kann gut schwimmen.", "나는 수영을 잘할 수 있어."], ["Du musst jetzt gehen.", "너 이제 가야 해."], ["Ich möchte einen Kaffee bestellen.", "커피 한 잔 주문하고 싶어요."], ["Darf ich hier rauchen?", "여기서 담배 피워도 되나요?"]],
+        tip: "ich와 er/sie/es의 형태가 똑같아요 (ich kann / er kann). 어미 -t가 붙지 않아요!" },
+      { h: "뜻 정리", p: ["können: ~할 수 있다 · müssen: ~해야 한다 · wollen: ~하려고 하다(의지) · möchten: ~하고 싶다(공손) · dürfen: ~해도 된다 · sollen: ~해야 한다(남의 지시)"] },
+    ],
+    exercises: [
+      { t: "c", q: "Er ___ heute nicht kommen.", ko: "그는 오늘 못 와.", o: ["kannt", "kann", "können", "kannst"], a: 1, e: "er → <b>kann</b>. 조동사는 3인칭 단수에서 -t가 안 붙어요." },
+      { t: "c", q: "Ich muss morgen früh ___.", ko: "나 내일 일찍 일어나야 해.", o: ["aufstehe", "aufstehen", "stehe auf", "aufgestanden"], a: 1, e: "조동사가 있으면 본동사는 문장 끝에 <b>원형</b>: aufstehen." },
+      { t: "w", q: "___ ich das Fenster öffnen? (dürfen)", ko: "창문 열어도 될까요?", a: ["darf"], e: "dürfen의 ich형은 <b>darf</b>. 의문문이라 맨 앞에 와요." },
+      { t: "w", q: "Wir ___ ins Kino gehen. (wollen)", ko: "우리 영화관 가려고 해.", a: ["wollen"], e: "wir → <b>wollen</b>." },
+      { t: "c", q: "Was ___ du trinken?", ko: "뭐 마실래?", o: ["möchtest", "möchte", "möchten", "möchtet"], a: 0, e: "du → <b>möchtest</b>." },
+      { t: "c", q: "Welcher Satz ist richtig?", ko: "올바른 문장은?", o: ["Ich kann spreche Deutsch.", "Ich kann Deutsch sprechen.", "Ich kann sprechen Deutsch.", "Ich spreche kann Deutsch."], a: 1, e: "조동사는 2번째 자리, 본동사 원형은 <b>맨 끝</b>: Ich kann Deutsch sprechen." },
+    ],
+  },
+  {
+    id: "trennbar", level: "A2", emoji: "✂️", title: "분리동사", sub: "anrufen → Ich rufe … an",
+    sections: [
+      { h: "앞부분(전철)이 떨어져 나가요", p: ["<b>an</b>rufen, <b>auf</b>stehen, <b>ein</b>kaufen처럼 앞에 붙은 부분(분리 전철)이 현재형 문장에서는 <b>문장 맨 끝</b>으로 가요.", "대표 전철: an, auf, aus, ein, mit, zu, ab, vor, zurück, fern"],
+        examples: [["Ich rufe dich morgen an.", "내일 너한테 전화할게. (anrufen)"], ["Wann stehst du auf?", "너 언제 일어나? (aufstehen)"], ["Wir kaufen am Samstag ein.", "우리는 토요일에 장을 봐. (einkaufen)"], ["Der Zug kommt um 9 Uhr an.", "기차는 9시에 도착해. (ankommen)"]],
+        tip: "조동사가 있으면 다시 붙어서 끝에 가요: Ich muss morgen früh aufstehen." },
+      { h: "분리되지 않는 전철", p: ["be-, ge-, er-, ver-, zer-, ent-, emp-, miss- 는 절대 떨어지지 않아요: Ich <b>verstehe</b> das. / Ich <b>besuche</b> dich."] },
+    ],
+    exercises: [
+      { t: "c", q: "Ich ___ jeden Morgen um 7 Uhr ___.", ko: "나는 매일 아침 7시에 일어난다.", o: ["aufstehe / –", "stehe / auf", "auf / stehe", "stehe / an"], a: 1, e: "aufstehen → Ich <b>stehe</b> … <b>auf</b>." },
+      { t: "w", q: "Er sieht jeden Abend ___. (fernsehen)", ko: "그는 매일 저녁 TV를 본다.", a: ["fern"], e: "fernsehen → Er sieht … <b>fern</b>." },
+      { t: "c", q: "Kommst du heute Abend ___?", ko: "오늘 저녁에 같이 갈래?", o: ["mit", "an", "auf", "zu"], a: 0, e: "mitkommen(같이 가다/오다) → Kommst du … <b>mit</b>?" },
+      { t: "c", q: "Welcher Satz ist richtig?", ko: "'나는 그 단어를 이해한다' 올바른 문장은?", o: ["Ich stehe das Wort ver.", "Ich verstehe das Wort.", "Ich verstehe das Wort ver.", "Ich stehe ver das Wort."], a: 1, e: "ver-는 <b>비분리</b> 전철이라 떨어지지 않아요." },
+      { t: "w", q: "Wann kommt der Bus ___? (ankommen)", ko: "버스가 언제 도착해?", a: ["an"], e: "ankommen → Wann kommt … <b>an</b>?" },
+    ],
+  },
+  {
+    id: "dativ", level: "A2", emoji: "🎁", title: "3격 (Dativ)", sub: "~에게 · 3격 전치사",
+    sections: [
+      { h: "간접목적어는 3격", p: ["'~에게'에 해당하는 간접목적어는 <b>3격(Dativ)</b>을 써요. geben(주다), helfen(돕다), danken(감사하다), gefallen(마음에 들다) 같은 동사와 자주 나와요."],
+        table: { head: ["", "1격", "3격"], rows: [["남성", "der / ein", "dem / einem"], ["여성", "die / eine", "der / einer"], ["중성", "das / ein", "dem / einem"], ["복수", "die", "den (+n)"]] },
+        examples: [["Ich gebe dem Mann das Buch.", "나는 그 남자에게 책을 준다."], ["Kannst du mir helfen?", "나 좀 도와줄래?"], ["Das gefällt mir.", "그거 마음에 들어."]] },
+      { h: "항상 3격을 쓰는 전치사", p: ["<b>aus, bei, mit, nach, seit, von, zu</b> + gegenüber 뒤에는 무조건 3격!", "인칭대명사 3격: mir, dir, ihm, ihr, uns, euch, ihnen/Ihnen"],
+        examples: [["Ich fahre mit dem Bus.", "나는 버스를 타고 간다."], ["Ich gehe zum Arzt.", "나는 병원에 간다. (zu + dem = zum)"], ["Sie kommt aus der Schweiz.", "그녀는 스위스에서 왔다."]],
+        tip: "자주 쓰는 축약: zu dem → zum, zu der → zur, bei dem → beim, von dem → vom" },
+    ],
+    exercises: [
+      { t: "c", q: "Ich fahre mit ___ Zug.", ko: "나는 기차를 타고 간다.", o: ["der", "den", "dem", "das"], a: 2, e: "mit + 3격. der Zug(남성) → <b>dem</b>." },
+      { t: "c", q: "Kannst du ___ helfen?", ko: "나 좀 도와줄 수 있어?", o: ["mich", "mir", "ich", "mein"], a: 1, e: "helfen은 3격 동사! ich → <b>mir</b>." },
+      { t: "w", q: "Ich wohne bei ___ Eltern.", ko: "나는 부모님 댁에 산다.", a: ["meinen"], e: "bei + 3격, 복수 → <b>meinen</b> Eltern." },
+      { t: "c", q: "Sie geht ___ Ärztin.", ko: "그녀는 (여의사의) 병원에 간다.", o: ["zum", "zur", "zu die", "zu den"], a: 1, e: "zu + der(여성 3격) → <b>zur</b>." },
+      { t: "w", q: "Das Kleid gefällt ___. (sie, 그녀)", ko: "그 원피스는 그녀 마음에 든다.", a: ["ihr"], e: "gefallen + 3격. sie(그녀) → <b>ihr</b>." },
+      { t: "c", q: "Ich komme gerade von ___ Arbeit.", ko: "나 지금 막 일 끝나고 오는 길이야.", o: ["die", "der", "den", "dem"], a: 1, e: "von + 3격, die Arbeit(여성) → <b>der</b>." },
+    ],
+  },
+  {
+    id: "perfekt", level: "A2", emoji: "⏪", title: "현재완료 (Perfekt)", sub: "말할 때 쓰는 과거",
+    sections: [
+      { h: "haben/sein + 과거분사(끝)", p: ["일상 회화에서 과거 일은 대부분 <b>현재완료</b>로 말해요. haben 또는 sein이 2번째 자리, <b>과거분사(Partizip II)</b>는 문장 끝!", "규칙 동사: <b>ge- + 어간 + -t</b> → machen → gemacht, kaufen → gekauft", "불규칙 동사: <b>ge- + (바뀐) 어간 + -en</b> → sehen → gesehen, trinken → getrunken"],
+        examples: [["Ich habe gestern Pizza gegessen.", "나 어제 피자 먹었어."], ["Was hast du am Wochenende gemacht?", "주말에 뭐 했어?"], ["Wir sind nach Paris gefahren.", "우리는 파리에 갔어."]] },
+      { h: "sein을 쓰는 경우", p: ["<b>장소 이동</b>(gehen, fahren, fliegen, kommen)이나 <b>상태 변화</b>(aufstehen, einschlafen, werden)를 나타내는 동사, 그리고 sein, bleiben은 <b>sein</b>과 함께 써요. 나머지 대부분은 haben!"],
+        examples: [["Ich bin um 7 Uhr aufgestanden.", "나는 7시에 일어났다."], ["Er ist zu Hause geblieben.", "그는 집에 있었다."]],
+        tip: "분리동사는 전철과 어간 사이에 ge-: einkaufen → ein<b>ge</b>kauft. -ieren 동사와 비분리동사는 ge- 없음: studiert, besucht, verstanden" },
+    ],
+    exercises: [
+      { t: "c", q: "Ich ___ gestern einen Film gesehen.", ko: "나 어제 영화 한 편 봤어.", o: ["bin", "habe", "hat", "war"], a: 1, e: "sehen은 이동/상태변화가 아니므로 <b>haben</b>. ich → habe." },
+      { t: "c", q: "Wir ___ nach Italien geflogen.", ko: "우리는 이탈리아로 비행기 타고 갔어.", o: ["haben", "sind", "hat", "ist"], a: 1, e: "fliegen은 장소 이동 → <b>sein</b>. wir → sind." },
+      { t: "w", q: "Was hast du gestern ___? (machen)", ko: "어제 뭐 했어?", a: ["gemacht"], e: "규칙 동사: ge + mach + t = <b>gemacht</b>." },
+      { t: "w", q: "Ich habe einen Kaffee ___. (trinken)", ko: "나는 커피 한 잔 마셨다.", a: ["getrunken"], e: "불규칙: trinken → <b>getrunken</b>." },
+      { t: "c", q: "Sie hat im Supermarkt ___.", ko: "그녀는 슈퍼마켓에서 장을 봤다.", o: ["geeinkauft", "eingekauft", "einkauft", "eingekaufen"], a: 1, e: "분리동사는 전철 뒤에 ge-: <b>eingekauft</b>." },
+      { t: "c", q: "Ich habe Medizin ___.", ko: "나는 의학을 전공했다.", o: ["gestudiert", "studiert", "studieren", "gestudieren"], a: 1, e: "-ieren 동사는 ge-가 없어요: <b>studiert</b>." },
+    ],
+  },
+  {
+    id: "nebensatz", level: "B1", emoji: "🔗", title: "종속절 어순", sub: "weil · dass · wenn → 동사는 끝으로",
+    sections: [
+      { h: "종속절에서는 동사가 맨 끝!", p: ["<b>weil</b>(왜냐하면), <b>dass</b>(~라는 것), <b>wenn</b>(~하면/할 때), <b>ob</b>(~인지), <b>obwohl</b>(~에도 불구하고) 같은 접속사가 이끄는 절에서는 <b>변화된 동사가 맨 끝</b>으로 가요."],
+        examples: [["Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.", "베를린에서 일하고 싶어서 독일어를 배운다."], ["Ich glaube, dass er recht hat.", "나는 그가 옳다고 생각해."], ["Wenn es regnet, bleibe ich zu Hause.", "비가 오면 나는 집에 있을 거야."]],
+        tip: "종속절이 앞에 오면 주절은 동사로 시작해요: Wenn ich Zeit habe, <b>komme</b> ich. (콤마 다음 바로 동사)" },
+      { h: "denn과 weil의 차이", p: ["<b>denn</b>도 '왜냐하면'이지만 등위접속사라서 어순이 안 바뀌어요.", "… weil ich müde <b>bin</b>. / … denn ich <b>bin</b> müde."] },
+    ],
+    exercises: [
+      { t: "c", q: "Ich komme nicht, weil ich krank ___.", ko: "나 아파서 못 가.", o: ["bin", "ist", "sein", "habe"], a: 0, e: "weil절 → 동사 끝. ich → <b>bin</b>." },
+      { t: "c", q: "Welcher Satz ist richtig?", ko: "'그가 오늘 온다는 걸 알아' 올바른 문장은?", o: ["Ich weiß, dass er kommt heute.", "Ich weiß, dass er heute kommt.", "Ich weiß, dass kommt er heute.", "Ich weiß, er dass heute kommt."], a: 1, e: "dass절에서 변화된 동사(kommt)는 <b>맨 끝</b>." },
+      { t: "c", q: "Wenn ich Zeit habe, ___ ich dich.", ko: "시간 있으면 너한테 갈게.", o: ["ich besuche", "besuche", "besuchen", "besucht"], a: 1, e: "종속절이 앞에 오면 주절은 <b>동사부터</b>: besuche ich dich." },
+      { t: "w", q: "Ich weiß nicht, ob er Zeit ___. (haben)", ko: "그가 시간이 있는지 모르겠어.", a: ["hat"], e: "ob절 → 동사 끝, er → <b>hat</b>." },
+      { t: "c", q: "Ich bin müde, ___ ich habe schlecht geschlafen.", ko: "잠을 못 자서 피곤해.", o: ["weil", "denn", "dass", "wenn"], a: 1, e: "뒤 문장의 어순이 그대로(ich habe …)이므로 등위접속사 <b>denn</b>." },
+      { t: "c", q: "Er geht spazieren, obwohl es ___.", ko: "비가 오는데도 그는 산책하러 간다.", o: ["regnet", "regnen", "geregnet", "regne"], a: 0, e: "obwohl절 → 동사 끝, es → <b>regnet</b>." },
+    ],
+  },
+  {
+    id: "adjektiv", level: "B1", emoji: "🎨", title: "형용사 어미변화", sub: "ein schöner Tag · der schöne Tag",
+    sections: [
+      { h: "명사 앞 형용사에는 어미가 붙어요", p: ["형용사가 명사 앞에 오면 관사에 따라 어미가 붙어요. 핵심 원리: <b>관사가 성·격 정보를 이미 보여주면 형용사는 -e/-en</b>, 관사가 정보를 못 보여주면 <b>형용사가 대신 보여줘요</b>."] },
+      { h: "정관사 뒤 (약변화)", p: ["1격 단수는 모두 <b>-e</b>, 여성·중성 4격도 <b>-e</b>, 나머지는 거의 <b>-en</b>."],
+        table: { head: ["", "남성", "여성", "중성", "복수"], rows: [["1격", "der neue Tisch", "die neue Lampe", "das neue Buch", "die neuen Bücher"], ["4격", "den neuen Tisch", "die neue Lampe", "das neue Buch", "die neuen Bücher"], ["3격", "dem neuen Tisch", "der neuen Lampe", "dem neuen Buch", "den neuen Büchern"]] } },
+      { h: "부정관사 뒤 (혼합변화)", p: ["ein은 남성 1격과 중성 1·4격에서 성을 못 보여줘요. 그래서 형용사가 <b>-er</b>(남성), <b>-es</b>(중성)로 대신 표시해요."],
+        examples: [["Das ist ein schöner Tag.", "좋은 날이다. (남성 1격 → -er)"], ["Ich habe ein neues Handy.", "나는 새 핸드폰이 있다. (중성 → -es)"], ["Ich suche eine kleine Wohnung.", "작은 집을 찾고 있어요."], ["Er trinkt einen heißen Tee.", "그는 뜨거운 차를 마신다."]] },
+    ],
+    exercises: [
+      { t: "c", q: "Das ist ein ___ Auto.", ko: "그건 새 차야.", o: ["neue", "neuer", "neues", "neuen"], a: 2, e: "ein + 중성 1격 → 형용사가 성을 표시: <b>neues</b>." },
+      { t: "c", q: "Der ___ Mann ist mein Onkel.", ko: "그 키 큰 남자는 우리 삼촌이야.", o: ["große", "großer", "großen", "großes"], a: 0, e: "정관사 der가 성을 보여주므로 1격 → <b>-e</b>: große." },
+      { t: "w", q: "Ich kaufe einen ___ Pullover. (warm)", ko: "나는 따뜻한 스웨터를 하나 산다.", a: ["warmen"], e: "남성 4격 einen + 형용사 → <b>warmen</b>." },
+      { t: "c", q: "Ich wohne in einer ___ Stadt.", ko: "나는 작은 도시에 산다.", o: ["kleine", "kleinen", "kleiner", "kleines"], a: 1, e: "in + 3격, 여성 3격 → <b>-en</b>: kleinen." },
+      { t: "w", q: "Das ist ein ___ Tag! (schön)", ko: "정말 좋은 날이다!", a: ["schöner", "schoener"], e: "ein + 남성 1격 → <b>schöner</b>." },
+      { t: "c", q: "Die ___ Kinder spielen draußen.", ko: "그 어린아이들이 밖에서 논다.", o: ["kleine", "kleinen", "kleines", "kleiner"], a: 1, e: "정관사 뒤 복수 → 항상 <b>-en</b>." },
+    ],
+  },
+  {
+    id: "reflexiv", level: "B1", emoji: "🪞", title: "재귀동사", sub: "sich freuen · sich interessieren",
+    sections: [
+      { h: "자기 자신에게 돌아오는 동사", p: ["재귀동사는 <b>sich</b>(자기 자신을)와 함께 쓰는 동사예요. 주어에 맞춰 재귀대명사가 바뀌어요: ich → <b>mich</b>, du → <b>dich</b>, er/sie/es → <b>sich</b>, wir → <b>uns</b>, ihr → <b>euch</b>, sie/Sie → <b>sich</b>."],
+        examples: [["Ich freue mich auf das Wochenende.", "주말이 기대돼."], ["Interessierst du dich für Musik?", "너 음악에 관심 있어?"], ["Wir treffen uns um acht.", "우리 8시에 만나."], ["Er hat sich erkältet.", "그는 감기에 걸렸다."]] },
+      { h: "전치사와 세트로 외우기", p: ["sich freuen <b>auf</b> + 4격 (앞으로 있을 일을 기대하다) / sich freuen <b>über</b> + 4격 (이미 일어난 일이 기쁘다)", "sich interessieren <b>für</b> · sich kümmern <b>um</b> · sich erinnern <b>an</b> · sich ärgern <b>über</b>"],
+        tip: "몸에 하는 동작은 3격 재귀대명사 + 4격 명사: Ich wasche <b>mir</b> die Hände. (손을 씻는다)" },
+    ],
+    exercises: [
+      { t: "c", q: "Ich freue ___ auf den Urlaub.", ko: "휴가가 기대된다.", o: ["mich", "mir", "sich", "dich"], a: 0, e: "ich → 재귀대명사 <b>mich</b>." },
+      { t: "w", q: "Wir treffen ___ morgen.", ko: "우리 내일 만나.", a: ["uns"], e: "wir → <b>uns</b>." },
+      { t: "c", q: "Interessierst du dich ___ Kunst?", ko: "너 예술에 관심 있어?", o: ["an", "für", "auf", "über"], a: 1, e: "sich interessieren <b>für</b>." },
+      { t: "c", q: "Er erinnert ___ nicht an den Namen.", ko: "그는 그 이름이 기억나지 않는다.", o: ["ihn", "ihm", "sich", "er"], a: 2, e: "er → 재귀대명사 <b>sich</b>." },
+      { t: "w", q: "Ich putze ___ die Zähne.", ko: "나는 이를 닦는다.", a: ["mir"], e: "4격 목적어(die Zähne)가 따로 있으면 재귀대명사는 3격: <b>mir</b>." },
+    ],
+  },
+];

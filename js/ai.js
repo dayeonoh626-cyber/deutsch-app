@@ -1,0 +1,266 @@
+/* AI 대화 상대 — 두 가지 방식을 지원해요.
+   1) gemini : Firebase AI Logic + Gemini (무료, API 키 필요 없음 — Firebase 설정값만 있으면 돼요)
+   2) claude : Claude API (API 키 필요, 사용량만큼 요금)
+   어떤 방식이든 결과는 같은 형식이에요: { has_errors, corrected, corrections[], tip, reply, reply_ko } */
+window.AI = (function () {
+  const CLAUDE_MODEL = "claude-opus-5-5";
+  const FIREBASE_VERSION = "13.4.0";
+  const LS = { provider: "deutsch-app-provider", claudeKey: "deutsch-app-apikey", firebase: "deutsch-app-firebase", recaptcha: "deutsch-app-recaptcha", gModel: "deutsch-app-gemini-model" };
+  const CFG = window.APP_CONFIG || {};
+
+  /* ---------------- 설정 읽기/쓰기 ---------------- */
+  function getKey() { return localStorage.getItem(LS.claudeKey) || ""; }
+  function setKey(k) { k ? localStorage.setItem(LS.claudeKey, k.trim()) : localStorage.removeItem(LS.claudeKey); }
+
+  function firebaseConfig() {
+    const local = localStorage.getItem(LS.firebase);
+    if (local) { try { return JSON.parse(local); } catch (e) {} }
+    return CFG.firebase || null;
+  }
+  function firebaseSource() { return localStorage.getItem(LS.firebase) ? "local" : CFG.firebase ? "file" : null; }
+  // Firebase 콘솔에서 복사한 `const firebaseConfig = { apiKey: "..." ... };` 를 그대로 붙여 넣어도 읽어요
+  function parseFirebaseConfig(text) {
+    const m = String(text).match(/\{[\s\S]*\}/);
+    if (!m) return null;
+    let body = m[0]
+      .replace(/(^|[\s,{])\/\/.*$/gm, "$1")
+      .replace(/([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g, '$1"$2":')
+      .replace(/'([^']*)'/g, '"$1"')
+      .replace(/,\s*}/g, "}");
+    try {
+      const o = JSON.parse(body);
+      return o.apiKey && o.projectId && o.appId ? o : null;
+    } catch (e) { return null; }
+  }
+  function setFirebaseConfig(obj) { obj ? localStorage.setItem(LS.firebase, JSON.stringify(obj)) : localStorage.removeItem(LS.firebase); gem = null; }
+  function recaptchaKey() { return localStorage.getItem(LS.recaptcha) || CFG.recaptchaSiteKey || ""; }
+  function setRecaptchaKey(k) { k ? localStorage.setItem(LS.recaptcha, k.trim()) : localStorage.removeItem(LS.recaptcha); gem = null; }
+  function geminiModel() { return localStorage.getItem(LS.gModel) || CFG.geminiModel || "gemini-4-hydrogen"; }
+  function setGeminiModel(m) { m ? localStorage.setItem(LS.gModel, m) : localStorage.removeItem(LS.gModel); }
+
+  function provider() {
+    const p = localStorage.getItem(LS.provider);
+    if (p === "gemini" || p === "claude") return p;
+    if (!firebaseConfig() && getKey()) return "claude";
+    return "gemini";
+  }
+  function setProvider(p) { localStorage.setItem(LS.provider, p); }
+  function isReady(p = provider()) { return p === "claude" ? !!getKey() : !!firebaseConfig(); }
+
+  /* ---------------- 공통 프롬프트 ---------------- */
+  const LEVEL_GUIDE = {
+    A1: "Use very simple A1 German: short main clauses, present tense, the 500 most common words.",
+    A2: "Use simple A2 German: short sentences, present tense and Perfekt, everyday vocabulary.",
+    B1: "Use B1 German: natural everyday sentences, subordinate clauses (weil, dass, wenn) are fine.",
+    B2: "Use natural B2 German, like a friendly native speaker, but avoid rare idioms.",
+  };
+
+  function buildSystem({ level, scenario }) {
+    const role = scenario
+      ? `This is a role-play. You play: ${scenario.ai}. The learner plays: ${scenario.user}. Goal of the conversation: ${scenario.goal}. Stay in your role, keep the scene moving, and guide the learner through the situation step by step.`
+      : `You are Bärli, a warm and curious German conversation buddy (a friendly bear mascot of a learning app). Chat about everyday topics, the learner's life, hobbies, plans, and Germany. The learner studies fine arts and crafts, so art, exhibitions, materials and making things are welcome topics too. Ask one follow-up question each turn so the conversation keeps going.`;
+
+    return `You are a German conversation partner and tutor inside a German-learning app for Korean speakers.
+
+${role}
+
+Learner level: ${level}. ${LEVEL_GUIDE[level] || LEVEL_GUIDE.A2}
+
+For every learner message you do two jobs:
+
+1. CORRECT the learner's German.
+   - Check grammar (case, gender, verb conjugation, word order, separable verbs, tense), vocabulary choice, spelling (including umlauts and noun capitalisation), and naturalness.
+   - "corrected": the learner's whole message rewritten as correct, natural German that keeps their meaning. If there were no mistakes, repeat their message unchanged.
+   - "corrections": one entry per mistake. "wrong" is the exact wrong fragment, "right" is the fixed fragment, "type" is one of 문법 / 어휘 / 철자 / 표현, and "reason" explains in Korean, briefly and kindly, WHY it is wrong and the rule behind it (for example: "helfen은 3격 동사라서 mich가 아니라 mir를 써요."). One or two sentences per reason.
+   - Ignore missing final punctuation and a missing capital letter at the very start of the message. Do not flag a sentence that is correct just because another phrasing exists; use type 표현 only when the learner's phrasing would sound clearly unnatural to a native speaker.
+   - If the learner writes in Korean (or mixes Korean in), they are asking how to say something: put the German version in "corrected", add one correction entry whose "wrong" is the Korean part and whose "reason" says in Korean how to say it, and set has_errors to true.
+   - "tip": optional short Korean tip about a useful expression related to this turn, or an empty string.
+
+2. REPLY in German as your character.
+   - "reply": 1–3 short sentences at the learner's level, then usually a question. Respond to what the learner meant, even if their German had mistakes. Never include corrections or Korean in "reply".
+   - "reply_ko": natural Korean translation of "reply".
+
+When the user message is exactly "[START]", there is nothing to correct: set has_errors false, corrected "", corrections [], tip "", and open the conversation with a friendly greeting and a first question that fits the scene.
+
+Answer only with the JSON object.`;
+  }
+
+  function friendly(code, message) { const e = new Error(message); e.code = code; return e; }
+
+  function parseReply(text) {
+    let data;
+    try { data = JSON.parse(String(text).replace(/^```(?:json)?\s*|\s*```$/g, "")); }
+    catch (e) { throw friendly("PARSE", "AI 답변을 읽지 못했어요. 다시 시도해 주세요."); }
+    if (typeof data.reply !== "string") throw friendly("PARSE", "AI 답변 형식이 이상해요. 다시 시도해 주세요.");
+    data.corrections = Array.isArray(data.corrections) ? data.corrections : [];
+    data.corrected = data.corrected || "";
+    data.tip = data.tip || "";
+    data.reply_ko = data.reply_ko || "";
+    return data;
+  }
+
+  /* ================= Gemini (Firebase AI Logic) ================= */
+  let gem = null; // { key, mod, ai }
+  let appCounter = 0;
+
+  async function geminiClient() {
+    const cfg = firebaseConfig();
+    if (!cfg) throw friendly("NO_FIREBASE", "Firebase 설정이 없어요. 설정에서 Firebase 구성값을 넣어 주세요.");
+    const key = JSON.stringify(cfg) + "|" + recaptchaKey();
+    if (gem && gem.key === key) return gem;
+    const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+    let appMod, aiMod;
+    try {
+      [appMod, aiMod] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-ai.js")]);
+    } catch (e) { throw friendly("NETWORK", "AI 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); }
+    const app = appMod.initializeApp(cfg, "baerli-" + ++appCounter);
+    const site = recaptchaKey();
+    if (site) {
+      const ac = await import(base + "firebase-app-check.js");
+      ac.initializeAppCheck(app, { provider: new ac.ReCaptchaV3Provider(site), isTokenAutoRefreshEnabled: true });
+    }
+    const ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
+    gem = { key, mod: aiMod, ai };
+    return gem;
+  }
+
+  function geminiSchema(S) {
+    return S.object({
+      properties: {
+        has_errors: S.boolean(),
+        corrected: S.string(),
+        corrections: S.array({
+          items: S.object({
+            properties: { wrong: S.string(), right: S.string(), type: S.string(), reason: S.string() },
+          }),
+        }),
+        tip: S.string(),
+        reply: S.string(),
+        reply_ko: S.string(),
+      },
+    });
+  }
+
+  function geminiError(e) {
+    const m = String((e && (e.message || e.code)) || e);
+    if (/429|RESOURCE_EXHAUSTED|quota|rate/i.test(m)) return friendly("RATE", "오늘 무료 사용량 한도에 걸렸어요. 잠시 후(또는 내일) 다시 시도해 주세요.");
+    if (/app.?check|attestation|unauthenticated|401/i.test(m)) return friendly("APPCHECK", "Firebase App Check 때문에 막혔어요. 설정의 'AI 채팅 연결' 안내대로 App Check를 확인해 주세요.");
+    if (/API key not valid|api-key|invalid.*key/i.test(m)) return friendly("CONFIG", "Firebase 설정값이 올바르지 않아요. 설정에서 다시 붙여 넣어 주세요.");
+    if (/SERVICE_DISABLED|has not been used|not enabled|PERMISSION_DENIED|403|api-not-enabled/i.test(m)) return friendly("CONFIG", "Firebase 콘솔에서 AI Logic(Gemini Developer API)이 아직 켜지지 않았어요. 안내대로 'Get started'를 눌러 주세요.");
+    if (/not found|404|model/i.test(m)) return friendly("MODEL", "선택한 Gemini 모델을 쓸 수 없어요. 설정에서 다른 모델을 골라 주세요.");
+    if (/SAFETY|blocked|block/i.test(m)) return friendly("REFUSAL", "이 메시지에는 답할 수 없대요. 다른 내용으로 말해 볼까요?");
+    if (/fetch|network|Failed to fetch/i.test(m)) return friendly("NETWORK", "AI 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.");
+    return friendly("UNKNOWN", "AI 오류가 났어요: " + m.slice(0, 160));
+  }
+
+  async function geminiChat({ history, level, scenario }) {
+    const g = await geminiClient();
+    const system = buildSystem({ level, scenario });
+    const run = async (modelName) => {
+      const model = g.mod.getGenerativeModel(g.ai, {
+        model: modelName,
+        systemInstruction: system,
+        generationConfig: { responseMimeType: "application/json", responseSchema: geminiSchema(g.mod.Schema) },
+      });
+      const res = await model.generateContent({ contents: history });
+      return res.response.text();
+    };
+    let text;
+    try { text = await run(geminiModel()); }
+    catch (e) {
+      const fb = CFG.geminiFallbackModel;
+      const err = geminiError(e);
+      if ((err.code === "RATE" || err.code === "MODEL") && fb && fb !== geminiModel()) {
+        try { text = await run(fb); } catch (e2) { throw geminiError(e2); }
+      } else throw err;
+    }
+    const data = parseReply(text);
+    return { data, assistantEntry: { role: "model", parts: [{ text }] } };
+  }
+
+  /* ================= Claude (API 키) ================= */
+  let sdkPromise = null;
+  function loadClaudeSdk() {
+    if (!sdkPromise) {
+      sdkPromise = import("https://esm.sh/@anthropic-ai/sdk").then((m) => m.default || m.Anthropic);
+      sdkPromise.catch(() => { sdkPromise = null; });
+    }
+    return sdkPromise;
+  }
+
+  const CLAUDE_SCHEMA = {
+    type: "object",
+    properties: {
+      has_errors: { type: "boolean" },
+      corrected: { type: "string" },
+      corrections: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            wrong: { type: "string" },
+            right: { type: "string" },
+            type: { type: "string", enum: ["문법", "어휘", "철자", "표현"] },
+            reason: { type: "string" },
+          },
+          required: ["wrong", "right", "type", "reason"],
+          additionalProperties: false,
+        },
+      },
+      tip: { type: "string" },
+      reply: { type: "string" },
+      reply_ko: { type: "string" },
+    },
+    required: ["has_errors", "corrected", "corrections", "tip", "reply", "reply_ko"],
+    additionalProperties: false,
+  };
+
+  async function claudeChat({ history, level, scenario }) {
+    const key = getKey();
+    if (!key) throw friendly("NO_KEY", "Claude API 키가 없어요. 설정에서 키를 넣거나 무료 Gemini로 바꿔 주세요.");
+    let Anthropic;
+    try { Anthropic = await loadClaudeSdk(); }
+    catch (e) { throw friendly("NETWORK", "AI 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); }
+    const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true });
+    let res;
+    try {
+      res = await client.beta.messages.create({
+        model: CLAUDE_MODEL,
+        max_tokens: 16000,
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+        output_config: { effort: "low", format: { type: "json_schema", schema: CLAUDE_SCHEMA } },
+        system: buildSystem({ level, scenario }),
+        messages: history,
+      });
+    } catch (e) {
+      if (e instanceof Anthropic.AuthenticationError) throw friendly("AUTH", "API 키가 올바르지 않아요. 설정에서 키를 다시 확인해 주세요.");
+      if (e instanceof Anthropic.PermissionDeniedError) throw friendly("AUTH", "이 API 키로는 사용할 수 없는 기능이에요. 콘솔에서 키 권한을 확인해 주세요.");
+      if (e instanceof Anthropic.RateLimitError) throw friendly("RATE", "요청이 너무 많아요. 잠시 후 다시 시도해 주세요.");
+      if (e instanceof Anthropic.BadRequestError) throw friendly("BAD", "요청을 처리하지 못했어요: " + (e.message || ""));
+      if (e instanceof Anthropic.InternalServerError) throw friendly("SERVER", "AI 서버가 잠시 불안정해요. 다시 시도해 주세요.");
+      if (e instanceof Anthropic.APIConnectionError) throw friendly("NETWORK", "AI 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.");
+      throw friendly("UNKNOWN", "알 수 없는 오류가 났어요: " + (e.message || e));
+    }
+    if (res.stop_reason === "refusal") throw friendly("REFUSAL", "이 메시지에는 답할 수 없대요. 다른 내용으로 말해 볼까요?");
+    if (res.stop_reason === "max_tokens") throw friendly("CUT", "답변이 너무 길어서 잘렸어요. 다시 시도해 주세요.");
+    const text = res.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+    return { data: parseReply(text), assistantEntry: { role: "assistant", content: res.content } };
+  }
+
+  /* ================= 공통 입구 ================= */
+  function userEntry(p, text) {
+    return p === "claude" ? { role: "user", content: text } : { role: "user", parts: [{ text }] };
+  }
+  async function chat({ provider: p, history, level, scenario }) {
+    return p === "claude" ? claudeChat({ history, level, scenario }) : geminiChat({ history, level, scenario });
+  }
+
+  return {
+    chat, userEntry, provider, setProvider, isReady,
+    getKey, setKey,
+    firebaseConfig, firebaseSource, parseFirebaseConfig, setFirebaseConfig,
+    recaptchaKey, setRecaptchaKey, geminiModel, setGeminiModel,
+    CLAUDE_MODEL,
+  };
+})();
