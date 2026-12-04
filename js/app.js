@@ -1183,6 +1183,7 @@
           <div class="row"><select id="voice" class="input"></select><button class="speak-btn" id="testVoice" aria-label="미리 듣기">${ICON.speaker}</button></div>
           <span class="help">목소리 목록은 기기·브라우저마다 달라요. 'Natural' 또는 'Google' 목소리가 가장 자연스러워요.</span>
         </div>
+        <label class="row" style="font-weight:700;cursor:pointer"><input type="checkbox" id="useRec" ${Speech.useRecorded ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--primary)" /> 🎙️ 자연스러운 녹음 음성 쓰기 <span class="muted small" style="font-weight:400">(${Speech.recordedCount}문장 · 없는 문장은 기기 음성)</span></label>
         <label class="row" style="font-weight:700;cursor:pointer"><input type="checkbox" id="autoSpeak" ${st.autoSpeak ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--primary)" /> AI 채팅 답변 자동으로 읽어 주기</label>
         <div class="notice ${Speech.sttSupported ? "" : "warn"}">
           ${Speech.ttsSupported ? "✅ 듣기(음성 읽기) 사용 가능" : "⚠️ 이 브라우저는 음성 읽기를 지원하지 않아요"}<br/>
@@ -1258,6 +1259,7 @@
     $("#voice").onchange = (e) => { st.voice = e.target.value; Speech.setVoice(st.voice); save(); };
     $("#testVoice").onclick = (e) => Speech.speak("Hallo! Ich bin Bärli. Schön, dich kennenzulernen!", { btn: e.currentTarget });
     $("#autoSpeak").onchange = (e) => { st.autoSpeak = e.target.checked; save(); };
+    $("#useRec").onchange = (e) => Speech.setUseRecorded(e.target.checked);
     $$("#goal button").forEach((b) => (b.onclick = () => { st.goal = +b.dataset.g; save(); $$("#goal button").forEach((x) => x.classList.toggle("on", x === b)); }));
     $("#resetAll").onclick = () => {
       if (!confirm("XP, 연속 학습, 단어·문법 기록, 채팅 기록을 모두 지울까요? (API 키와 설정은 유지돼요)")) return;

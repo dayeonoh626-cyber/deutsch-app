@@ -28,18 +28,54 @@ window.Speech = (function () {
     return voices.find((x) => /de-DE/i.test(x.lang)) || voices[0] || null;
   }
 
+  /* ---------- 미리 만든 자연스러운 음성 (Fish Audio) ----------
+     tools/fish_tts.mjs 로 만든 audio/de/<해시>.mp3 가 있으면 그걸 틀고, 없으면 브라우저 음성으로 읽어요. */
+  let recorded = new Set();
+  let useRecorded = localStorage.getItem("deutsch-app-recorded") !== "off";
+  fetch("audio/manifest.json").then((r) => (r.ok ? r.json() : [])).then((list) => { recorded = new Set(list); }).catch(() => {});
+  function hashText(t) {
+    // FNV-1a 32bit (tools/fish_tts.mjs 와 똑같이 계산)
+    t = String(t).trim();
+    let h = 0x811c9dc5;
+    for (const ch of t) {
+      const c = ch.codePointAt(0);
+      h ^= c; h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h.toString(16).padStart(8, "0");
+  }
+  let audioEl = null;
+
   let currentBtn = null;
-  function speak(text, opts = {}) {
-    if (!synth) return Promise.resolve();
-    synth.cancel();
+  function stopAll() {
+    if (synth) synth.cancel();
+    if (audioEl) { audioEl.pause(); audioEl = null; }
     if (currentBtn) currentBtn.classList.remove("playing");
+  }
+  function speak(text, opts = {}) {
+    stopAll();
+    const btn = opts.btn || null;
+    const h = hashText(text);
+    if (useRecorded && recorded.has(h)) {
+      return new Promise((resolve) => {
+        const a = new Audio("audio/de/" + h + ".mp3");
+        audioEl = a;
+        a.playbackRate = Math.min(1.3, Math.max(0.6, (opts.rate || rate) / 0.9));
+        currentBtn = btn;
+        if (btn) btn.classList.add("playing");
+        const done = () => { if (btn) btn.classList.remove("playing"); if (audioEl === a) audioEl = null; resolve(); };
+        a.onended = done;
+        a.onpause = done;
+        a.onerror = () => { done(); };
+        a.play().catch(done);
+      });
+    }
+    if (!synth) return Promise.resolve();
     return new Promise((resolve) => {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE";
       const v = pickVoice();
       if (v) u.voice = v;
       u.rate = opts.rate || rate;
-      const btn = opts.btn || null;
       currentBtn = btn;
       if (btn) btn.classList.add("playing");
       const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };
@@ -58,7 +94,7 @@ window.Speech = (function () {
     return new Promise((resolve, reject) => {
       if (!SR) return reject(new Error("unsupported"));
       if (active) { try { active.abort(); } catch (e) {} }
-      if (synth) synth.cancel();
+      stopAll();
       const rec = new SR();
       active = rec;
       rec.lang = "de-DE";
@@ -138,6 +174,10 @@ window.Speech = (function () {
 
   return {
     speak,
+    hashText,
+    get recordedCount() { return recorded.size; },
+    get useRecorded() { return useRecorded; },
+    setUseRecorded(on) { useRecorded = !!on; localStorage.setItem("deutsch-app-recorded", on ? "on" : "off"); },
     get ttsSupported() { return !!synth; },
     sttSupported,
     listen,

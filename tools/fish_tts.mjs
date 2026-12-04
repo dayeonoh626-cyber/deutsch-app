@@ -1,0 +1,138 @@
+// Fish Audio(무료 모델 s3-pro-free)로 독일어 문장 음성을 미리 만들어 audio/de/ 에 저장해요.
+//
+//   API 키는 저장소에 올리지 않아요: 환경변수 FISH_API_KEY 또는 프로젝트 폴더의 .fish_key 파일(.gitignore 처리됨)
+//
+//   node tools/fish_tts.mjs voices                 독일어 목소리 목록 보기
+//   node tools/fish_tts.mjs gen talk  [--limit N]  실생활 회화(표현·대화·핵심 단어) 음성 만들기
+//   node tools/fish_tts.mjs gen vocab [--limit N]  단어·예문 음성 만들기
+//   node tools/fish_tts.mjs gen all   [--limit N]
+//
+//   이미 만든 파일은 건너뛰어요. 중간에 멈춰도 다시 실행하면 이어서 만들어요.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = path.join(ROOT, "audio", "de");
+const MANIFEST = path.join(ROOT, "audio", "manifest.json");
+const VOICE_FILE = path.join(ROOT, "tools", "fish_voice.json"); // { "reference_id": "...", "title": "..." }
+const MODEL = "s3-pro-free"; // 무료 모델
+
+function apiKey() {
+  if (process.env.FISH_API_KEY) return process.env.FISH_API_KEY.trim();
+  const f = path.join(ROOT, ".fish_key");
+  if (fs.existsSync(f)) return fs.readFileSync(f, "utf8").trim();
+  console.error("API 키가 없어요. .fish_key 파일에 키를 넣거나 FISH_API_KEY 환경변수를 설정해 주세요.");
+  process.exit(1);
+}
+
+// 앱(js/speech.js)과 똑같은 해시
+function hashText(t) {
+  t = String(t).trim();
+  let h = 0x811c9dc5;
+  for (const ch of t) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+
+function loadData() {
+  globalThis.window = globalThis;
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  for (const m of html.matchAll(/src="(js\/data\/[^"]+)"/g)) {
+    const code = fs.readFileSync(path.join(ROOT, m[1]), "utf8");
+    new Function(code)();
+  }
+  return globalThis;
+}
+
+function collect(kind) {
+  const W = loadData();
+  const set = new Set();
+  const add = (t) => { if (t && String(t).trim()) set.add(String(t).trim()); };
+  if (kind === "talk" || kind === "all") {
+    for (const s of W.SITUATIONS) {
+      s.phrases.forEach(([de]) => add(de));
+      for (const d of s.dialogues || [{ lines: s.dialogue, keywords: [] }]) {
+        d.lines.forEach((l) => (l.who === "them" ? add(l.de) : add(l.model)));
+        (d.keywords || []).forEach(([de]) => add(de.replace(/…/g, "").trim()));
+      }
+    }
+  }
+  if (kind === "vocab" || kind === "all") {
+    for (const lvl of Object.keys(W.VOCAB)) for (const w of W.VOCAB[lvl]) { add(w.de); add(w.ex); }
+  }
+  if (kind === "grammar" || kind === "all") {
+    for (const g of W.GRAMMAR || []) for (const sec of g.sections || []) (sec.examples || []).forEach(([de]) => add(de));
+  }
+  return [...set];
+}
+
+async function voices() {
+  const key = apiKey();
+  for (const lang of ["de", "german"]) {
+    const r = await fetch(`https://api.fish.audio/model?language=${lang}&page_size=30&sort_by=score`, { headers: { Authorization: `Bearer ${key}` } });
+    if (!r.ok) { console.log(lang, r.status, await r.text()); continue; }
+    const j = await r.json();
+    console.log(`\n# language=${lang} (total ${j.total})`);
+    for (const m of j.items || []) console.log(`${m._id}\t${(m.languages || []).join(",")}\t${m.task_count ?? ""}\t${m.title}`);
+  }
+}
+
+async function tts(key, voice, text) {
+  const body = { text, format: "mp3", mp3_bitrate: 64, latency: "normal", language: "de", normalize: true };
+  if (voice) body.reference_id = voice;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const r = await fetch("https://api.fish.audio/v1/tts", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", model: MODEL },
+      body: JSON.stringify(body),
+    });
+    if (r.ok) return Buffer.from(await r.arrayBuffer());
+    const msg = await r.text();
+    if (r.status === 429 || r.status === 503) { // 한도 · 서버 혼잡 → 잠깐 쉬고 다시
+      const wait = 5000 * (attempt + 1);
+      console.log(`  ${r.status} 잠시 대기 ${wait / 1000}s…`);
+      await new Promise((res) => setTimeout(res, wait));
+      continue;
+    }
+    throw new Error(`${r.status} ${msg.slice(0, 300)}`);
+  }
+  throw new Error("재시도 초과 (사용량 한도일 수 있어요. 나중에 다시 실행해 주세요)");
+}
+
+function writeManifest() {
+  const list = fs.existsSync(OUT) ? fs.readdirSync(OUT).filter((f) => f.endsWith(".mp3")).map((f) => f.slice(0, -4)).sort() : [];
+  fs.writeFileSync(MANIFEST, JSON.stringify(list));
+  return list.length;
+}
+
+async function gen(kind, limit) {
+  const key = apiKey();
+  const voice = fs.existsSync(VOICE_FILE) ? JSON.parse(fs.readFileSync(VOICE_FILE, "utf8")).reference_id : "";
+  fs.mkdirSync(OUT, { recursive: true });
+  const texts = collect(kind).filter((t) => !fs.existsSync(path.join(OUT, hashText(t) + ".mp3")));
+  console.log(`만들 문장 ${texts.length}개 (목소리: ${voice || "기본"})`);
+  let n = 0;
+  for (const t of texts.slice(0, limit || texts.length)) {
+    try {
+      const buf = await tts(key, voice, t);
+      fs.writeFileSync(path.join(OUT, hashText(t) + ".mp3"), buf);
+      n++;
+      if (n % 20 === 0) { writeManifest(); console.log(`  ${n}개 완료`); }
+    } catch (e) {
+      console.log(`  실패: "${t}" → ${e.message}`);
+      if (/40[12]|재시도 초과/.test(e.message)) break;
+    }
+  }
+  console.log(`새로 만든 음성 ${n}개 · 전체 ${writeManifest()}개`);
+}
+
+const [cmd, kind, ...rest] = process.argv.slice(2);
+const li = rest.indexOf("--limit");
+const limit = li >= 0 ? +rest[li + 1] : 0;
+if (cmd === "voices") await voices();
+else if (cmd === "gen") await gen(kind || "talk", limit);
+else if (cmd === "count") { for (const k of ["talk", "vocab", "grammar"]) console.log(k, collect(k).length); }
+else console.log("사용법은 파일 맨 위 설명을 보세요.");
