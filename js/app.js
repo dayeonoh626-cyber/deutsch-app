@@ -31,6 +31,7 @@
     streak: { last: "", count: 0 },
     vocab: { best: {}, known: {} },
     wrong: {},
+    saved: {},
     placement: null,
     grammar: {},
     talk: {},
@@ -93,6 +94,9 @@
 
   const sayBtn = (text, cls = "", label = "듣기") =>
     `<button class="speak-btn ${cls}" data-say="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${ICON.speaker}</button>`;
+  // ★ 단어 저장 버튼 (어디서 눌러도 같은 단어의 별이 모두 함께 바뀌어요)
+  const STAR_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>`;
+  const starBtn = (w, cls = "") => w ? `<button type="button" class="star-btn ${cls} ${S.saved[w.id] ? "on" : ""}" data-star="${esc(w.id)}" aria-pressed="${!!S.saved[w.id]}" aria-label="단어 저장">${STAR_SVG}</button>` : "";
   const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "미술·공예" : l}</span>`;
 
   let toastTimer;
@@ -113,6 +117,19 @@
     Speech.speak(b.dataset.say, { btn: b, rate: b.dataset.rate ? +b.dataset.rate : undefined });
   });
 
+  // 모든 [data-star] 버튼 → 단어 저장/해제
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-star]");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const id = b.dataset.star;
+    const on = !S.saved[id];
+    if (on) S.saved[id] = Date.now(); else delete S.saved[id];
+    save();
+    $$(`[data-star="${CSS.escape(id)}"]`).forEach((x) => { x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    toast(on ? "★ 내 단어장에 저장했어요" : "저장을 취소했어요");
+  });
+
   /* ---------- bottom feedback sheet ---------- */
   const sheet = document.createElement("div");
   sheet.className = "feedback";
@@ -121,7 +138,8 @@
     sheet.className = "feedback show " + (ok ? "ok" : "no");
     sheet.innerHTML = `<div class="fb-title">${title}</div><div class="fb-body">${html}</div>
       <button class="btn btn-block ${ok ? "btn-mint" : ""}">${btn}</button>`;
-    const b = $("button.btn", sheet);
+    $$("[data-star]", sheet).forEach((x) => { const on = !!S.saved[x.dataset.star]; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    const b = $("button.btn.btn-block", sheet);
     b.onclick = () => { hideSheet(); onNext && onNext(); };
     setTimeout(() => b.focus({ preventScroll: true }), 60);
   }
@@ -229,6 +247,7 @@
         if (parts[1] === "quiz") return vocabQuiz(parts[2], parts[3] || "meaning");
         if (parts[1] === "test") return placementTest();
         if (parts[1] === "wrong") return wrongNote();
+        if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
         return vocabHome();
       case "grammar":
@@ -313,6 +332,7 @@
       </div>
       <div style="margin-top:12px">
         <a class="list-item" href="#/vocab/wrong"><span class="ico">📝</span><div class="body"><div class="t">오답노트</div><div class="s">${wrongCount ? `틀린 단어 ${wrongCount}개를 다시 풀어요` : "아직 틀린 단어가 없어요"}</div></div><span class="chev">›</span></a>
+        <a class="list-item" href="#/vocab/saved"><span class="ico">★</span><div class="body"><div class="t">내 단어장</div><div class="s">${Object.keys(S.saved).length ? `별표한 단어 ${Object.keys(S.saved).length}개` : "테스트 중 ☆를 누르면 여기에 모여요"}</div></div><span class="chev">›</span></a>
       </div>
       <div class="section-title">레벨별 테스트 <small>10문제씩 · 총 ${ALL_WORDS.length}단어</small></div>
       <div class="stack">
@@ -345,7 +365,7 @@
       <div class="list">
         ${words.map((w) => `
           <div class="list-item" style="flex-direction:column;align-items:stretch;gap:8px">
-            <div class="row">${sayBtn(w.de)}<div class="body"><div class="t">${esc(w.de)} ${S.vocab.known[w.id] ? "<span class='done-badge'>✓</span>" : ""}</div><div class="s">${esc(w.ko)}</div></div></div>
+            <div class="row">${sayBtn(w.de)}<div class="body"><div class="t">${esc(w.de)} ${S.vocab.known[w.id] ? "<span class='done-badge'>✓</span>" : ""}</div><div class="s">${esc(w.ko)}</div></div>${starBtn(w)}</div>
             <details><summary class="small muted" style="cursor:pointer;font-weight:700">예문</summary>
               <div class="example" style="margin-top:6px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}</div></div></div>
             </details>
@@ -353,7 +373,21 @@
       </div>`;
   }
 
+  // 새 단어 + 복습 단어를 섞어서 n개 고르기.
+  // 복습: 틀린 적 있는 단어 → 오래전에 본 단어 순으로 후보를 만들고, 그 안에서 랜덤으로 뽑아요.
+  function pickMixed(pool, n) {
+    const seen = S.vocab.seen || {};
+    const isSeen = (w) => seen[w.id] || S.vocab.known[w.id] || S.wrong[w.id];
+    const fresh = shuffle(pool.filter((w) => !isSeen(w)));
+    const old = pool.filter(isSeen).sort((a, b) => (S.wrong[b.id] || 0) - (S.wrong[a.id] || 0) || (seen[a.id] || 0) - (seen[b.id] || 0));
+    let nReview = Math.min(old.length, fresh.length ? Math.round(n * 0.4) : n);
+    if (fresh.length < n - nReview) nReview = Math.min(old.length, n - fresh.length);
+    const review = shuffle(old.slice(0, Math.max(nReview * 2, nReview))).slice(0, nReview);
+    return shuffle([...review, ...fresh.slice(0, n - review.length)]);
+  }
+
   function recordWord(w, correct) {
+    (S.vocab.seen = S.vocab.seen || {})[w.id] = Date.now();
     if (correct) {
       S.vocab.known[w.id] = true;
       if (S.wrong[w.id]) { S.wrong[w.id]--; if (S.wrong[w.id] <= 0) delete S.wrong[w.id]; }
@@ -369,7 +403,7 @@
     const opts = shuffle([w, ...distract]);
     const answer = opts.indexOf(w);
     const exHtml = `<div class="ex">${sayBtn(w.ex)}<div><div style="font-weight:700;color:var(--ink)">${esc(w.ex)}</div><div class="small">${esc(w.exKo)}</div></div></div>`;
-    const base = { kind: "choice", answer, word: w, onAnswer: (ok) => recordWord(w, ok), explain: `<b>${esc(w.de)}</b> = ${esc(w.ko)}${exHtml}` };
+    const base = { kind: "choice", answer, word: w, onAnswer: (ok) => recordWord(w, ok), explain: `<div class="row" style="gap:8px"><div style="flex:1"><b>${esc(w.de)}</b> = ${esc(w.ko)}</div>${starBtn(w)}</div>${exHtml}` };
     if (mode === "word")
       return { ...base, label: "알맞은 독일어 단어를 골라 주세요", prompt: `<div class="q-word sm">${esc(w.ko)}</div>`, options: opts.map((o) => esc(o.de)), sayAfter: w.de };
     if (mode === "listen")
@@ -385,25 +419,29 @@
       words = shuffle(ids.map(wordById).filter(Boolean)).slice(0, 10);
       pool = ALL_WORDS;
       title = "오답노트";
+    } else if (level === "saved") {
+      const ids = Object.keys(S.saved);
+      if (ids.length < 2) { toast("단어를 2개 이상 저장해 주세요 ★"); return (location.hash = "#/vocab/saved"); }
+      words = shuffle(ids.map(wordById).filter(Boolean)).slice(0, 10);
+      pool = ALL_WORDS;
+      title = "내 단어장";
     } else {
       if (!VOCAB[level]) return (location.hash = "#/vocab");
       pool = VOCAB[level];
-      const unknown = shuffle(pool.filter((w) => !S.vocab.known[w.id]));
-      const known = shuffle(pool.filter((w) => S.vocab.known[w.id]));
-      words = shuffle([...unknown, ...known].slice(0, 10));
+      words = pickMixed(pool, 10);
       title = level;
     }
-    const qs = words.map((w) => vocabQuestion(w, mode, level === "wrong" ? VOCAB[w.level] : pool));
+    const qs = words.map((w) => vocabQuestion(w, mode, level === "wrong" || level === "saved" ? VOCAB[w.level] : pool));
     runQuiz({
       questions: qs,
-      backHref: level === "wrong" ? "#/vocab/wrong" : "#/vocab",
+      backHref: level === "wrong" || level === "saved" ? `#/vocab/${level}` : "#/vocab",
       xpPer: 10,
       onDone: (r) => {
-        if (level !== "wrong") S.vocab.best[level] = Math.max(S.vocab.best[level] || 0, r.correct);
+        if (VOCAB[level]) S.vocab.best[level] = Math.max(S.vocab.best[level] || 0, r.correct);
         save();
         quizResult({
           r, title: `${title} 단어 테스트`,
-          review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko })),
+          review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })),
           again: location.hash, back: "#/vocab", backLabel: "단어 홈",
         });
       },
@@ -422,9 +460,38 @@
           <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/wrong/listen">🎧 듣고 고르기</a>
         </div>
         <div class="list" style="margin-top:16px">
-          ${items.map(({ w, n }) => `<div class="list-item">${sayBtn(w.de)}<div class="body"><div class="t">${esc(w.de)}</div><div class="s">${esc(w.ko)}</div></div>${lvlBadge(w.level)}<span class="chip">✗ ${n}</span></div>`).join("")}
+          ${items.map(({ w, n }) => `<div class="list-item">${sayBtn(w.de)}<div class="body"><div class="t">${esc(w.de)}</div><div class="s">${esc(w.ko)}</div></div>${lvlBadge(w.level)}<span class="chip">✗ ${n}</span>${starBtn(w)}</div>`).join("")}
         </div>`
       : `<div class="card center" style="padding:32px 18px"><div class="mascot" style="width:90px;height:90px;margin:0 auto 10px">${mascot("happy")}</div><b>틀린 단어가 없어요!</b><p class="muted small" style="margin-top:4px">단어 테스트를 풀면 틀린 단어가 여기에 저장돼요.</p><a class="btn btn-sm" style="margin-top:14px" href="#/vocab">단어 테스트 하러 가기</a></div>`}`;
+  }
+
+  function savedWords() {
+    const items = Object.entries(S.saved).sort((a, b) => b[1] - a[1]).map(([id]) => wordById(id)).filter(Boolean);
+    const levels = [...new Set(items.map((w) => w.level))];
+    view.innerHTML = `
+      <a class="back" href="#/vocab">‹ 단어</a>
+      <div class="page-head"><h1>내 단어장</h1><p>별표한 단어 ${items.length}개 · 최근에 저장한 순서</p></div>
+      ${items.length ? `
+        ${items.length >= 2 ? `<a class="btn btn-block" href="#/vocab/quiz/saved/meaning">내 단어로 퀴즈 (${Math.min(10, items.length)}문제)</a>
+        <div class="grid-2" style="margin-top:10px">
+          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/word">가 → Ä 단어 고르기</a>
+          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/listen">🎧 듣고 고르기</a>
+        </div>` : ""}
+        ${levels.length > 1 ? `<div class="pill-group" id="savedFilter" style="margin-top:16px"><button data-l="" class="on">전체</button>${levels.map((l) => `<button data-l="${l}">${l === "ART" ? "미술·공예" : l}</button>`).join("")}</div>` : ""}
+        <div class="list" id="savedList" style="margin-top:12px">
+          ${items.map((w) => `<div class="list-item" data-lv="${w.level}" style="flex-direction:column;align-items:stretch;gap:8px">
+            <div class="row">${sayBtn(w.de)}<div class="body"><div class="t">${esc(w.de)}</div><div class="s">${esc(w.ko)}</div></div>${lvlBadge(w.level)}${starBtn(w)}</div>
+            <details><summary class="small muted" style="cursor:pointer;font-weight:700">예문</summary>
+              <div class="example" style="margin-top:6px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}</div></div></div>
+            </details>
+          </div>`).join("")}
+        </div>
+        <p class="small muted center" style="margin-top:14px">★를 다시 누르면 저장이 취소돼요 (페이지를 나가면 목록에서 빠져요).</p>`
+      : `<div class="card center" style="padding:32px 18px"><div class="mascot" style="width:90px;height:90px;margin:0 auto 10px">${mascot("happy")}</div><b>아직 저장한 단어가 없어요</b><p class="muted small" style="margin-top:4px">단어 테스트나 단어장에서 ☆를 누르면 여기에 모여요.</p><a class="btn btn-sm" style="margin-top:14px" href="#/vocab">단어 테스트 하러 가기</a></div>`}`;
+    $$("#savedFilter button").forEach((b) => (b.onclick = () => {
+      $$("#savedFilter button").forEach((x) => x.classList.toggle("on", x === b));
+      $$("#savedList .list-item").forEach((it) => (it.style.display = !b.dataset.l || it.dataset.lv === b.dataset.l ? "" : "none"));
+    }));
   }
 
   function placementTest() {
@@ -507,7 +574,7 @@
           <span class="count">${i + 1}/${questions.length}</span>
         </div>
         <div class="q-label">${q.label}</div>
-        <div class="q-card">${q.prompt}</div>
+        <div class="q-card">${q.word ? starBtn(q.word, "corner") : ""}${q.prompt}</div>
         <div id="qAnswer"></div>`;
       const box = $("#qAnswer");
       if (q.sayFirst) setTimeout(() => Speech.speak(q.sayFirst, { btn: $(".q-card .speak-btn") }), 250);
@@ -569,7 +636,7 @@
         <a class="btn btn-ghost btn-block" style="margin-top:10px" href="${back}">${backLabel}</a>
         ${review.length ? `<div class="card review-list">
           <b>문제 다시 보기</b>
-          ${review.map((x) => `<div class="rv"><span>${x.ok ? "✅" : "❌"} <b>${esc(x.de)}</b> <span class="muted">${esc(x.ko)}</span></span>${sayBtn(x.de)}</div>`).join("")}
+          ${review.map((x) => `<div class="rv"><span>${x.ok ? "✅" : "❌"} <b>${esc(x.de)}</b> <span class="muted">${esc(x.ko)}</span></span><span class="row" style="gap:6px;flex:none">${sayBtn(x.de)}${starBtn(x.w)}</span></div>`).join("")}
         </div>` : ""}
       </div>`;
     // 같은 해시로 '다시 하기'를 누르면 hashchange가 안 일어나므로 직접 실행

@@ -614,3 +614,13 @@ input[type=range], input[type=checkbox] { accent-color: var(--ink) !important; }
 .chat-input { background: rgba(246, 245, 241, .94); }
 .toast { border-radius: 10px; font-weight: 600; }
 .mascot-wobble svg { animation: none; }
+
+/* ★ 단어 저장 */
+.star-btn { flex: none; width: 34px; height: 34px; display: inline-grid; place-items: center; border: 0; background: transparent; border-radius: 50%; cursor: pointer; padding: 0; color: #B9B7AF; transition: transform .15s ease, color .15s ease; -webkit-tap-highlight-color: transparent; }
+.star-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.star-btn:hover { color: var(--accent, #C4532F); }
+.star-btn:active { transform: scale(.88); }
+.star-btn.on { color: #D9A23A; }
+.star-btn.on svg { fill: currentColor; }
+.q-card { position: relative; }
+.star-btn.corner { position: absolute; top: 8px; right: 8px; }
