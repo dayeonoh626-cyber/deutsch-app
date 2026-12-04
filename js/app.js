@@ -115,7 +115,7 @@
     if (!b) return;
     e.preventDefault();
     if (!Speech.ttsSupported) return toast("이 브라우저는 음성 읽기를 지원하지 않아요.");
-    Speech.speak(b.dataset.say, { btn: b, rate: b.dataset.rate ? +b.dataset.rate : undefined });
+    Speech.speak(b.dataset.say, { btn: b, rate: b.dataset.rate ? +b.dataset.rate : undefined, lang: b.dataset.lang });
   });
 
   // 모든 [data-star] 버튼 → 단어 저장/해제
@@ -281,6 +281,7 @@
       case "talk":
         if (parts[1]) return situation(parts[1], parts[2] || "phrases", parts[3]);
         return talkHome();
+      case "at": return austria(parts[1] || "words", parts[2]);
       case "chat": return chatView();
       case "settings": return settingsView();
       default: return home();
@@ -325,6 +326,7 @@
         <a class="menu-card c-grammar" href="#/grammar"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><h3>문법</h3><p>${GRAMMAR.length}개 레슨 · 연습 문제</p></div></a>
         <a class="menu-card c-talk" href="#/talk"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v1.5M11 3.5v1.5"/></svg></span><div><h3>실생활 회화</h3><p>상황별 대화 · 따라 쓰기 · 받아쓰기</p></div></a>
         <a class="menu-card c-chat" href="#/chat"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg></span><div><h3>AI 채팅</h3><p>대화하며 틀린 문장 교정</p></div></a>
+        <a class="menu-card wide" href="#/at"><span class="emo" style="font-size:22px">🇦🇹</span><div><h3>오스트리아 독일어</h3><p>Servus! 빈에서 쓰는 단어·표현·대화</p></div></a>
         ${S.placement
           ? `<a class="menu-card wide" href="#/vocab/wrong"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><div><h3>오답노트</h3><p>틀린 단어 ${wrongCount}개 다시 풀기</p></div></a>`
           : `<a class="menu-card wide" href="#/vocab/test"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><div><h3>레벨 테스트</h3><p>30문제로 내 어휘 레벨 진단하기</p></div></a>`}
@@ -678,7 +680,7 @@
         <div class="q-card">${q.word ? starBtn(q.word, "corner") : ""}${q.prompt}</div>
         <div id="qAnswer"></div>`;
       const box = $("#qAnswer");
-      if (q.sayFirst) setTimeout(() => Speech.speak(q.sayFirst, { btn: $(".q-card .speak-btn") }), 250);
+      if (q.sayFirst) setTimeout(() => Speech.speak(q.sayFirst, { btn: $(".q-card .speak-btn"), lang: q.sayLang }), 250);
 
       if (q.kind === "choice") {
         box.innerHTML = `<div class="options">${q.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="n">${k + 1}</span><span>${o}</span></button>`).join("")}</div>`;
@@ -912,6 +914,125 @@
         const nextG = GRAMMAR[idx + 1];
         quizResult({ r: { correct, total: firstTry.length, results: r.results }, title: `${g.title} 연습 · 익힘 ${m.mastered}/${m.total}${newlyMastered ? ` (+${newlyMastered})` : ""}`, again: location.hash, back: nextG ? `#/grammar/${nextG.id}` : "#/grammar", backLabel: nextG ? `다음 레슨: ${nextG.title} ›` : "문법 목록으로" });
       },
+    });
+  }
+
+  /* ================= 🇦🇹 오스트리아 독일어 ================= */
+  function austria(tab, sub) {
+    const A = window.AUSTRIA;
+    const tabs = [["words", "단어"], ["phrases", "표현"], ["dialog", "대화"], ["grammar", "문법·발음"], ["quiz", "퀴즈"]];
+    const atSay = (t, rate) => `<button class="mini-btn" data-say="${esc(t)}" data-lang="de-AT"${rate ? ` data-rate="${rate}"` : ""}>${rate ? "🐢" : "🔊"}</button>`;
+    if (tab === "quiz") return austriaQuiz();
+    view.innerHTML = `
+      <a class="back" href="#/">‹ 홈</a>
+      <div class="page-head row"><div class="emo at-flag">🇦🇹</div>
+        <div><h1 style="font-size:24px">오스트리아 독일어</h1><p style="margin:0">같은 독일어, 다른 단어 · Servus aus Wien!</p></div></div>
+      <div class="segmented">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div id="atBody"></div>`;
+    $$(".segmented button").forEach((b) => (b.onclick = () => { location.hash = `#/at/${b.dataset.t}`; }));
+    const body = $("#atBody");
+
+    if (tab === "words") {
+      const cats = [...new Set(A.words.map((w) => w[3]))];
+      const draw = (cat) => {
+        const list = A.words.filter((w) => !cat || w[3] === cat);
+        $("#atList").innerHTML = list.map(([at, de, ko, c, ex, exKo]) => `
+          <div class="card at-word">
+            <div class="at-pair"><div><span class="at-tag">🇦🇹</span> <b class="at-de">${esc(at)}</b> ${atSay(at)}</div>
+              <div class="muted"><span class="at-tag de">🇩🇪</span> ${esc(de)}</div></div>
+            <div class="dict-ko">${esc(ko)}</div>
+            <div class="dict-ex">${atSay(ex)} <span class="de">${esc(ex)}</span><div class="ko">${esc(exKo)}</div></div>
+          </div>`).join("");
+      };
+      body.innerHTML = `<p class="small muted" style="margin:0 4px 10px">🇦🇹 오스트리아에서 쓰는 말 · 🇩🇪 독일 표준어. 독일 사람도 대부분 알아들어요!</p>
+        <div class="pill-group" id="atCats" style="margin:0 0 12px"><button class="on" data-c="">전체 ${A.words.length}</button>${cats.map((c) => `<button data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+        <div class="stack" id="atList"></div>`;
+      $$("#atCats button").forEach((b) => (b.onclick = () => { $$("#atCats button").forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.c); }));
+      draw("");
+    } else if (tab === "phrases") {
+      body.innerHTML = `<div class="stack">${A.phrases.map(([at, de, ko, when]) => `
+        <div class="card at-word">
+          <div class="row-between"><b class="at-de">${esc(at)}</b><span>${atSay(at)}${atSay(at, 0.6)}</span></div>
+          <div class="dict-ko">${esc(ko)}</div>
+          <div class="small muted">🇩🇪 ${esc(de)}</div>
+          <div class="small" style="margin-top:4px">💡 ${esc(when)}</div>
+        </div>`).join("")}</div>`;
+    } else if (tab === "dialog") {
+      const di = sub != null && A.dialogues[+sub] ? +sub : null;
+      if (di == null) {
+        body.innerHTML = `<div class="dlg-list">${A.dialogues.map((g, i) => `
+          <a class="card dlg-item" href="#/at/dialog/${i}"><div class="num">${g.emoji}</div>
+            <div style="flex:1;min-width:0"><h3>${esc(g.title)}</h3><p>${esc(g.lines[0][1])}</p></div></a>`).join("")}</div>`;
+        return;
+      }
+      const g = A.dialogues[di];
+      body.innerHTML = `
+        <a class="back" href="#/at/dialog" style="margin-top:0">‹ 대화 목록</a>
+        <div class="card" style="margin-bottom:14px"><div class="row-between"><b style="font-size:17px">${g.emoji} ${esc(g.title)}</b><span class="chip">${di + 1} / ${A.dialogues.length}</span></div>
+          <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll">▶ 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div></div>
+        <div class="dlg" id="dlg">${g.lines.map(([who, de, ko]) => `
+          <div class="msg ${who === "me" ? "me" : "them"}">
+            <div class="who">${who === "me" ? "🙋 나" : "🇦🇹 상대방"}</div>
+            <div class="bub">${esc(de)}</div>
+            <div class="tools">${atSay(de)}${atSay(de, 0.6)}</div>
+            <div class="tr">${esc(ko)}</div>
+          </div>`).join("")}</div>
+        <div class="grid-2" style="margin-top:6px">
+          ${di > 0 ? `<a class="btn btn-ghost btn-sm" href="#/at/dialog/${di - 1}">← 이전 대화</a>` : `<a class="btn btn-ghost btn-sm" href="#/at/dialog">대화 목록</a>`}
+          ${di + 1 < A.dialogues.length ? `<a class="btn btn-sm" href="#/at/dialog/${di + 1}">다음 대화 →</a>` : `<a class="btn btn-sm" href="#/at/quiz">퀴즈 풀기 →</a>`}
+        </div>`;
+      const dlg = $("#dlg");
+      let shown = true, playing = false;
+      $("#trAll").onclick = (e) => { shown = !shown; $$(".tr", dlg).forEach((t) => t.classList.toggle("hidden", !shown)); e.target.textContent = shown ? "해석 숨기기" : "해석 보기"; };
+      $("#playAll").onclick = async (e) => {
+        const btn = e.target;
+        if (playing) { playing = false; Speech.stop && Speech.stop(); btn.textContent = "▶ 전체 듣기"; return; }
+        playing = true; btn.textContent = "■ 멈추기";
+        for (let i = 0; i < g.lines.length && playing; i++) {
+          if (!document.body.contains(dlg)) return;
+          const m = dlg.children[i];
+          $$(".msg", dlg).forEach((x) => x.classList.remove("now"));
+          m.classList.add("now");
+          m.scrollIntoView({ block: "center", behavior: "smooth" });
+          await Speech.speak(g.lines[i][1], { lang: "de-AT" });
+          await new Promise((r) => setTimeout(r, 350));
+        }
+        $$(".msg", dlg).forEach((x) => x.classList.remove("now"));
+        playing = false; btn.textContent = "▶ 전체 듣기";
+      };
+      onCleanup(() => { playing = false; });
+    } else {
+      body.innerHTML = `<div class="lesson">${A.grammar.map((gr) => `
+        <div class="card"><h2>${esc(gr.h)}</h2>${gr.p.map((x) => `<p>${x}</p>`).join("")}
+          <table class="tbl"><thead><tr><th>🇦🇹 오스트리아</th><th>🇩🇪 독일</th><th>뜻</th></tr></thead>
+          <tbody>${gr.examples.map(([at, de, ko]) => `<tr><td class="hl">${esc(at)} ${atSay(at)}</td><td>${esc(de) || "—"}</td><td>${esc(ko)}</td></tr>`).join("")}</tbody></table>
+        </div>`).join("")}</div>`;
+    }
+  }
+
+  function austriaQuiz() {
+    const A = window.AUSTRIA;
+    const items = shuffle(A.words).slice(0, 8).map((w) => ({ w, kind: Math.random() < 0.5 ? "at2de" : "ko2at" }))
+      .concat(shuffle(A.phrases).slice(0, 4).map((p) => ({ p, kind: "phrase" })));
+    const qs = shuffle(items).map((it) => {
+      if (it.kind === "phrase") {
+        const [at, de, ko] = it.p;
+        const opts = shuffle([ko, ...shuffle(A.phrases.filter((x) => x !== it.p)).slice(0, 3).map((x) => x[2])]);
+        return { kind: "choice", label: "이 오스트리아 표현의 뜻은?", prompt: `<div class="q-word sm">${esc(at)}</div>`, sayFirst: at, sayLang: "de-AT", options: opts.map(esc), answer: opts.indexOf(ko), explain: `🇦🇹 <b>${esc(at)}</b> = 🇩🇪 ${esc(de)} · ${esc(ko)}` };
+      }
+      const [at, de, ko, , ex, exKo] = it.w;
+      const others = shuffle(A.words.filter((x) => x !== it.w)).slice(0, 3);
+      const exp = `🇦🇹 <b>${esc(at)}</b> = 🇩🇪 ${esc(de)} · ${esc(ko)}<div class="ex"><div><div style="font-weight:700">${esc(ex)}</div><div class="small">${esc(exKo)}</div></div></div>`;
+      if (it.kind === "at2de") {
+        const opts = shuffle([de, ...others.map((x) => x[1])]);
+        return { kind: "choice", label: "독일 표준어로는?", prompt: `<div class="q-word sm">🇦🇹 ${esc(at)}</div><div class="q-sub">${esc(ko)}</div>`, sayFirst: at, sayLang: "de-AT", options: opts.map(esc), answer: opts.indexOf(de), explain: exp };
+      }
+      const opts = shuffle([at, ...others.map((x) => x[0])]);
+      return { kind: "choice", label: "오스트리아에서는 뭐라고 할까요?", prompt: `<div class="q-word sm">${esc(ko)}</div><div class="q-sub">🇩🇪 ${esc(de)}</div>`, options: opts.map(esc), answer: opts.indexOf(at), explain: exp };
+    });
+    runQuiz({
+      questions: qs, backHref: "#/at", xpPer: 10,
+      onDone: (r) => quizResult({ r, title: "🇦🇹 오스트리아 독일어 퀴즈", again: "#/at/quiz", back: "#/at", backLabel: "오스트리아 독일어로" }),
     });
   }
 

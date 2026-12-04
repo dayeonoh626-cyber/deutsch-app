@@ -111,8 +111,9 @@ window.Speech = (function () {
     if (!synth) return Promise.resolve();
     return new Promise((resolve) => {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = "de-DE";
-      const v = pickVoice();
+      u.lang = opts.lang || "de-DE";
+      const at = opts.lang === "de-AT" ? voices.find((x) => /de-AT/i.test(x.lang)) : null;
+      const v = at || pickVoice();
       if (v) u.voice = v;
       u.rate = opts.rate || rate;
       const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };

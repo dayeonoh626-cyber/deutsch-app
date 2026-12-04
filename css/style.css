@@ -669,3 +669,12 @@ input[type=range], input[type=checkbox] { accent-color: var(--ink) !important; }
 .gm-bar.sm { height: 4px; margin-top: 6px; max-width: 160px; }
 .btn-soft { background: #FFEDE6; color: #C4432F; box-shadow: none; border: 0; }
 .again-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #C4432F; background: #FFEDE6; border-radius: 99px; padding: 3px 10px; margin-bottom: 8px; }
+
+/* ---------- 🇦🇹 오스트리아 ---------- */
+.at-flag { font-size: 30px; width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; background: #FBE3E3; }
+.at-word { display: flex; flex-direction: column; gap: 4px; }
+.at-pair { display: flex; flex-direction: column; gap: 2px; }
+.at-de { font-size: 18px; color: #C8102E; }
+.at-tag { font-size: 13px; }
+.at-word .mini-btn { margin-left: 4px; }
+.at-word .dict-ko, .at-word .dict-ex { margin-left: 0; padding-left: 0; }
