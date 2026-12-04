@@ -6,7 +6,7 @@ const CACHE = "baerli-v2";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/config.js", "js/speech.js", "js/ai.js", "js/app.js",
-  "js/data/vocab-a1.js", "js/data/vocab-a2.js", "js/data/vocab-b1.js", "js/data/vocab-b2.js", "js/data/vocab-art.js", "js/data/vocab.js",
+  "js/data/vocab-a1.js", "js/data/vocab-a2.js", "js/data/vocab-b1.js", "js/data/vocab-b2.js", "js/data/vocab-art.js", "js/data/vocab-c1.js", "js/data/vocab-a1-2.js", "js/data/vocab.js",
   "js/data/grammar.js", "js/data/grammar-more.js", "js/data/grammar-b2.js",
   "js/data/situations.js", "js/data/situations-more.js", "js/data/dialogues.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",

@@ -53,6 +53,7 @@ window.AI = (function () {
     A2: "Use simple A2 German: short sentences, present tense and Perfekt, everyday vocabulary.",
     B1: "Use B1 German: natural everyday sentences, subordinate clauses (weil, dass, wenn) are fine.",
     B2: "Use natural B2 German, like a friendly native speaker, but avoid rare idioms.",
+    C1: "Use natural, idiomatic C1 German as between educated native speakers; nuanced vocabulary and complex sentences are fine.",
   };
 
   function buildSystem({ level, scenario }) {

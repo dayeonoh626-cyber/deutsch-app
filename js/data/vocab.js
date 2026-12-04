@@ -5,6 +5,7 @@ window.VOCAB_LEVELS = [
   { id: "A2", name: "A2 · 초급", desc: "일상생활·여행에서 자주 쓰는 단어" },
   { id: "B1", name: "B1 · 중급", desc: "일, 사회, 의견 표현에 필요한 단어" },
   { id: "B2", name: "B2 · 중상급", desc: "토론·뉴스·글쓰기 수준의 단어" },
+  { id: "C1", name: "C1 · 고급", desc: "학술·업무·시사, 미묘한 뉘앙스까지 표현하는 단어" },
   { id: "ART", name: "🎨 미술·공예", desc: "재료·도구·기법·작품 비평·전시와 미술 대학 용어", special: true },
 ];
 
@@ -181,8 +182,25 @@ window.VOCAB = (function () {
   };
   const more = window.VOCAB_MORE || {};
   const out = {};
-  for (const lvl of ["A1", "A2", "B1", "B2", "ART"]) {
-    out[lvl] = (raw[lvl] || []).concat(more[lvl] || []).map((r, i) => ({ id: lvl + "-" + i, level: lvl, de: r[0], ko: r[1], ex: r[2], exKo: r[3] }));
+  // 기존 단어(raw + VOCAB_MORE)는 그대로 두고, 나중에 추가한 단어(VOCAB_ADD)만 중복을 걸러요
+  // → 단어를 추가해도 기존 학습 기록 id가 바뀌지 않아요
+  const lists = {};
+  const seenGen = new Set(), seenArt = new Set();
+  for (const lvl of ["A1", "A2", "B1", "B2", "C1", "ART"]) {
+    lists[lvl] = (raw[lvl] || []).concat(more[lvl] || []);
+    lists[lvl].forEach((r) => (lvl === "ART" ? seenArt : seenGen).add(r[0].toLowerCase()));
+  }
+  for (const [lvl, rows] of window.VOCAB_ADD || []) {
+    const seen = lvl === "ART" ? seenArt : seenGen;
+    for (const r of rows) {
+      const k = r[0].toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      lists[lvl].push(r);
+    }
+  }
+  for (const lvl in lists) {
+    out[lvl] = lists[lvl].map((r, i) => ({ id: lvl + "-" + i, level: lvl, de: r[0], ko: r[1], ex: r[2], exKo: r[3] }));
   }
   return out;
 })();

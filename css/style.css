@@ -119,6 +119,7 @@ p { margin: 0; }
 .lvl-A2 { background: var(--sky-soft); color: #2F72B5; }
 .lvl-B1 { background: var(--lilac-soft); color: #6A55CC; }
 .lvl-B2 { background: var(--berry-soft); color: #C23B55; }
+.lvl-C1 { background: #FFE9C7; color: #A35A00; }
 
 /* buttons */
 .btn {
