@@ -626,3 +626,22 @@ input[type=range], input[type=checkbox] { accent-color: var(--ink) !important; }
 .star-btn.corner { position: absolute; top: 8px; right: 8px; }
 .msg.now .bub { box-shadow: 0 0 0 3px var(--sun, #F2C14E); }
 .msg.me .tr { text-align: right; }
+
+/* 사전 */
+.dict-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid var(--line, #E5E0D8); background: #fff; }
+.dict-search input:focus { outline: none; border-color: var(--primary); }
+.dict-az { display: flex; flex-wrap: wrap; gap: 4px; position: sticky; top: 0; z-index: 3; background: var(--bg, #F6F3EE); padding: 6px 0; }
+.dict-az button { min-width: 30px; height: 30px; border: 0; border-radius: 8px; background: #fff; font: inherit; font-weight: 800; font-size: 13px; color: var(--ink); cursor: pointer; }
+.dict-az button.on { background: var(--ink); color: #fff; }
+.dict-list { background: #fff; border-radius: 18px; overflow: hidden; }
+.dict-entry { padding: 12px 14px; border-bottom: 1px solid var(--line, #EEE9E1); }
+.dict-entry:last-child { border-bottom: 0; }
+.dict-head { display: flex; align-items: center; gap: 10px; }
+.dict-word { flex: 1; min-width: 0; font-size: 18px; }
+.dict-word .hw { font-weight: 800; }
+.art { font-size: 14px; font-weight: 700; }
+.art-der { color: #2F6FD0; } .art-die { color: #D0443A; } .art-das { color: #1E8A5A; }
+.lv-tag { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--sun-soft, #FFF3D6); color: #7A5A00; vertical-align: middle; }
+.dict-ko { margin: 4px 0 0 46px; font-size: 15px; }
+.dict-ex { margin: 6px 0 0 46px; font-size: 13px; color: var(--muted); }
+.dict-ex .de { color: var(--ink); font-style: italic; }

@@ -332,6 +332,7 @@
       </div>
       <div style="margin-top:12px">
         <a class="list-item" href="#/vocab/wrong"><span class="ico">📝</span><div class="body"><div class="t">오답노트</div><div class="s">${wrongCount ? `틀린 단어 ${wrongCount}개를 다시 풀어요` : "아직 틀린 단어가 없어요"}</div></div><span class="chev">›</span></a>
+        <a class="list-item" href="#/vocab/list"><span class="ico">📖</span><div class="body"><div class="t">사전</div><div class="s">${ALL_WORDS.length.toLocaleString()}단어 · 검색·ABC순으로 찾아보기</div></div><span class="chev">›</span></a>
         <a class="list-item" href="#/vocab/saved"><span class="ico">★</span><div class="body"><div class="t">내 단어장</div><div class="s">${Object.keys(S.saved).length ? `별표한 단어 ${Object.keys(S.saved).length}개` : "테스트 중 ☆를 누르면 여기에 모여요"}</div></div><span class="chev">›</span></a>
       </div>
       <div class="section-title">누적 테스트 <small>A1부터 고른 레벨까지 섞어서</small></div>
@@ -375,21 +376,82 @@
     setCum(S.settings.cumLevel || "A2");
   }
 
+  /* ---------- 사전 (단어장) ---------- */
+  const DICT_ART = /^(der|die|das|sich)\s+/i;
+  const foldDe = (t) => String(t).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  const dictKey = (w) => foldDe(w.de.replace(DICT_ART, "").replace(/^\(?(etw|jdn|jdm|jemandem|jemanden|etwas)\)?\s+/i, ""));
+  let DICT = null;
+  function dictData() {
+    if (!DICT) {
+      DICT = ALL_WORDS.map((w) => ({ w, k: dictKey(w), s: foldDe(w.de) + " " + String(w.ko).toLowerCase() }))
+        .sort((x, y) => x.k.localeCompare(y.k, "de"));
+      DICT.forEach((d) => { const c = d.k.charAt(0).toUpperCase(); d.L = /[A-Z]/.test(c) ? c : "#"; });
+    }
+    return DICT;
+  }
+  function headword(de) {
+    const m = de.match(/^(der|die|das)\s+(.*)$/);
+    if (!m) return `<span class="hw">${esc(de)}</span>`;
+    return `<span class="art art-${m[1]}">${m[1]}</span> <span class="hw">${esc(m[2])}</span>`;
+  }
   function wordList(level) {
-    const words = VOCAB[level];
-    if (!words) return (location.hash = "#/vocab");
+    if (level && !VOCAB[level]) return (location.hash = "#/vocab/list");
+    const all = dictData();
+    const st = { level: level || "", q: "", letter: null };
+    const levelPills = [["", "전체"], ...VOCAB_LEVELS.map((L) => [L.id, L.special ? "미술" : L.id])];
     view.innerHTML = `
       <a class="back" href="#/vocab">‹ 단어</a>
-      <div class="page-head"><h1>${lvlBadge(level)} 단어장</h1><p>🔊를 눌러 발음을 들어 보세요 · 예문은 탭해서 펼치기</p></div>
-      <div class="list">
-        ${words.map((w) => `
-          <div class="list-item" style="flex-direction:column;align-items:stretch;gap:8px">
-            <div class="row">${sayBtn(w.de)}<div class="body"><div class="t">${esc(w.de)} ${S.vocab.known[w.id] ? "<span class='done-badge'>✓</span>" : ""}</div><div class="s">${esc(w.ko)}</div></div>${starBtn(w)}</div>
-            <details><summary class="small muted" style="cursor:pointer;font-weight:700">예문</summary>
-              <div class="example" style="margin-top:6px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}</div></div></div>
-            </details>
-          </div>`).join("")}
+      <div class="page-head"><h1>📖 사전</h1><p>${all.length.toLocaleString()}단어 · 독일어나 한국어로 찾아보세요</p></div>
+      <div class="dict-search"><input id="dq" type="search" placeholder="예) Haus, gehen, 사랑, 미술" autocomplete="off" autocapitalize="off" spellcheck="false" /></div>
+      <div class="pill-group" id="dLv" style="margin:10px 0">${levelPills.map(([k, l]) => `<button data-l="${k}">${l}</button>`).join("")}</div>
+      <div class="dict-az" id="dAz"></div>
+      <div class="small muted" id="dInfo" style="margin:8px 4px"></div>
+      <div class="dict-list" id="dList"></div>
+      <div id="dMore" style="margin-top:10px"></div>`;
+    const list = $("#dList"), info = $("#dInfo"), more = $("#dMore"), az = $("#dAz");
+    const entry = (d) => {
+      const w = d.w;
+      return `<div class="dict-entry">
+        <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)} <span class="lv-tag">${w.level === "ART" ? "미술" : w.level}</span>${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div>${starBtn(w)}</div>
+        <div class="dict-ko">${esc(w.ko)}</div>
+        ${w.ex ? `<div class="dict-ex"><button class="mini-btn" data-say="${esc(w.ex)}">🔊</button> <span class="de">${esc(w.ex)}</span><div class="ko">${esc(w.exKo || "")}</div></div>` : ""}
       </div>`;
+    };
+    const draw = () => {
+      $$("#dLv button").forEach((b) => b.classList.toggle("on", b.dataset.l === st.level));
+      const pool = st.level ? all.filter((d) => d.w.level === st.level) : all;
+      const q = foldDe(st.q.trim()).replace(DICT_ART, "");
+      let rows;
+      if (q) {
+        rows = pool.filter((d) => d.s.includes(q));
+        rows.sort((x, y) => (Number(y.k.startsWith(q)) - Number(x.k.startsWith(q))) || x.k.localeCompare(y.k, "de"));
+        az.style.display = "none";
+      } else {
+        az.style.display = "";
+        const letters = [...new Set(pool.map((d) => d.L))];
+        if (!letters.includes(st.letter)) st.letter = letters[0];
+        az.innerHTML = letters.map((L) => `<button data-a="${L}" class="${L === st.letter ? "on" : ""}">${L}</button>`).join("");
+        $$("#dAz button").forEach((b) => (b.onclick = () => { st.letter = b.dataset.a; draw(); }));
+        rows = pool.filter((d) => d.L === st.letter);
+      }
+      info.textContent = q ? `"${st.q.trim()}" 검색 결과 ${rows.length}개` : `${st.letter} · ${rows.length}단어`;
+      let shown = 0;
+      const page = () => {
+        const next = rows.slice(shown, shown + 120);
+        list.insertAdjacentHTML("beforeend", next.map(entry).join(""));
+        shown += next.length;
+        more.innerHTML = shown < rows.length ? `<button class="btn btn-ghost btn-block" id="dMoreBtn">더 보기 (${rows.length - shown}개 남음)</button>` : "";
+        const mb = $("#dMoreBtn");
+        if (mb) mb.onclick = page;
+      };
+      list.innerHTML = rows.length ? "" : `<div class="card center muted">찾는 단어가 없어요</div>`;
+      more.innerHTML = "";
+      if (rows.length) page();
+    };
+    let t = null;
+    $("#dq").oninput = (e) => { clearTimeout(t); t = setTimeout(() => { st.q = e.target.value; draw(); }, 150); };
+    $$("#dLv button").forEach((b) => (b.onclick = () => { st.level = b.dataset.l; draw(); }));
+    draw();
   }
 
   function recordWord(w, correct) {
@@ -957,6 +1019,7 @@
   function startChat(topic) { newChat(topic); }
 
   function chatView() {
+    if (AI.warm) AI.warm(); // AI 모듈·보안 확인을 미리 준비해서 첫 답장을 빠르게
     if (!AI.isReady()) {
       const isClaude = AI.provider() === "claude";
       view.innerHTML = `
@@ -1169,7 +1232,7 @@
           <div class="field">
             <label for="gModel">🤖 Gemini 모델</label>
             <select id="gModel" class="input">
-              ${[["gemini-4-hydrogen", "Gemini 4 Hydrogen (똑똑함, 추천)"], ["gemini-3.8-flash", "Gemini 3.8 Flash (빠름)"], ["gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite (가장 가벼움)"]]
+              ${[["gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite (가장 빠름, 추천)"], ["gemini-3.8-flash", "Gemini 3.8 Flash"], ["gemini-4-hydrogen", "Gemini 4 Hydrogen (똑똑하지만 무료 한도가 작음)"]]
                 .map(([v, t]) => `<option value="${v}" ${v === gModel ? "selected" : ""}>${t}</option>`).join("")}
             </select>
             <span class="help">무료 사용량 한도에 걸리면 자동으로 Flash 모델로 다시 시도해요.</span>
@@ -1316,7 +1379,11 @@
 
   /* ================= boot ================= */
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").then((r) => r.update()).catch(() => {}));
+    // 새 버전 서비스 워커가 자리 잡으면 한 번 새로 고쳐서 최신 코드로 바꿔요
+    let reloaded = false;
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
   }
   updateStreak();
   route();

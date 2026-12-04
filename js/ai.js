@@ -7,6 +7,13 @@ window.AI = (function () {
   const FIREBASE_VERSION = "13.4.0";
   const LS = { provider: "deutsch-app-provider", claudeKey: "deutsch-app-apikey", firebase: "deutsch-app-firebase", recaptcha: "deutsch-app-recaptcha", gModel: "deutsch-app-gemini-model" };
   const CFG = window.APP_CONFIG || {};
+  // 예전 기본값(무료 한도가 작은 4 Hydrogen)을 저장해 둔 기기는 한 번만 빠른 기본 모델로 되돌려요
+  try {
+    if (!localStorage.getItem("deutsch-app-gm2")) {
+      if (localStorage.getItem(LS.gModel) === "gemini-4-hydrogen") localStorage.removeItem(LS.gModel);
+      localStorage.setItem("deutsch-app-gm2", "1");
+    }
+  } catch (e) {}
 
   /* ---------------- 설정 읽기/쓰기 ---------------- */
   function getKey() { return localStorage.getItem(LS.claudeKey) || ""; }
@@ -35,7 +42,7 @@ window.AI = (function () {
   function setFirebaseConfig(obj) { obj ? localStorage.setItem(LS.firebase, JSON.stringify(obj)) : localStorage.removeItem(LS.firebase); gem = null; }
   function recaptchaKey() { return localStorage.getItem(LS.recaptcha) || CFG.recaptchaSiteKey || ""; }
   function setRecaptchaKey(k) { k ? localStorage.setItem(LS.recaptcha, k.trim()) : localStorage.removeItem(LS.recaptcha); gem = null; }
-  function geminiModel() { return localStorage.getItem(LS.gModel) || CFG.geminiModel || "gemini-4-hydrogen"; }
+  function geminiModel() { return localStorage.getItem(LS.gModel) || CFG.geminiModel || "gemini-3.5-flash-lite"; }
   function setGeminiModel(m) { m ? localStorage.setItem(LS.gModel, m) : localStorage.removeItem(LS.gModel); }
 
   function provider() {
@@ -118,12 +125,13 @@ Answer only with the JSON object.`;
     } catch (e) { throw friendly("NETWORK", "AI 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요."); }
     const app = appMod.initializeApp(cfg, "baerli-" + ++appCounter);
     const site = recaptchaKey();
+    let appCheck = null, acMod = null;
     if (site) {
-      const ac = await import(base + "firebase-app-check.js");
-      ac.initializeAppCheck(app, { provider: CFG.recaptchaEnterprise === false ? new ac.ReCaptchaV3Provider(site) : new ac.ReCaptchaEnterpriseProvider(site), isTokenAutoRefreshEnabled: true });
+      const ac = (acMod = await import(base + "firebase-app-check.js"));
+      appCheck = ac.initializeAppCheck(app, { provider: CFG.recaptchaEnterprise === false ? new ac.ReCaptchaV3Provider(site) : new ac.ReCaptchaEnterpriseProvider(site), isTokenAutoRefreshEnabled: true });
     }
     const ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
-    gem = { key, mod: aiMod, ai };
+    gem = { key, mod: aiMod, ai, appCheckToken: () => (appCheck ? acMod.getToken(appCheck).catch(() => null) : null) };
     return gem;
   }
 
@@ -170,6 +178,13 @@ Answer only with the JSON object.`;
       const res = await model.generateContent({ contents: history });
       return res.response.text();
     };
+    // 무료 서버는 가끔 한참 늦어요. 5초 안에 답이 없으면 같은 요청을 하나 더 보내고, 먼저 온 답을 써요.
+    const hedged = (fn) => new Promise((resolve, reject) => {
+      let done = false, fails = 0, tries = 1;
+      const go = () => fn().then((v) => { if (!done) { done = true; resolve(v); } }, (e) => { if (++fails >= tries && !done) { done = true; reject(e); } });
+      go();
+      setTimeout(() => { if (!done) { tries++; go(); } }, 5000);
+    });
     // 고른 모델 → 예비 모델들 순서로 시도해요. 한도(429)·응답 없음·모델 오류면 다음 모델로 넘어가요.
     const chain = [geminiModel(), CFG.geminiFallbackModel, ...(CFG.geminiExtraFallbacks || ["gemini-3.8-flash"])]
       .filter((m, i, a) => m && a.indexOf(m) === i);
@@ -179,7 +194,7 @@ Answer only with the JSON object.`;
     let text, lastErr;
     for (const m of order) {
       try {
-        text = await Promise.race([run(m), new Promise((_, rej) => setTimeout(() => rej(friendly("TIMEOUT", "AI가 응답하지 않아요. 잠시 후 다시 시도해 주세요.")), 20000))]);
+        text = await Promise.race([hedged(() => run(m)), new Promise((_, rej) => setTimeout(() => rej(friendly("TIMEOUT", "AI가 응답하지 않아요. 잠시 후 다시 시도해 주세요.")), 15000))]);
         break;
       } catch (e) {
         lastErr = e && e.code === "TIMEOUT" ? e : geminiError(e);
@@ -271,8 +286,16 @@ Answer only with the JSON object.`;
     return p === "claude" ? claudeChat({ history, level, scenario }) : geminiChat({ history, level, scenario });
   }
 
+  // 채팅 화면을 열 때 미리 불러 두기 (모듈 다운로드 + App Check 토큰)
+  let warmed = null;
+  function warm() {
+    if (warmed || provider() !== "gemini" || !firebaseConfig()) return warmed;
+    warmed = geminiClient().then((g) => g.appCheckToken && g.appCheckToken()).catch(() => { warmed = null; });
+    return warmed;
+  }
+
   return {
-    chat, userEntry, provider, setProvider, isReady,
+    warm, chat, userEntry, provider, setProvider, isReady,
     getKey, setKey,
     firebaseConfig, firebaseSource, parseFirebaseConfig, setFirebaseConfig,
     recaptchaKey, setRecaptchaKey, geminiModel, setGeminiModel,
