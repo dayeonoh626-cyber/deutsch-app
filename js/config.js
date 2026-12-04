@@ -2,7 +2,14 @@
    firebase: Firebase 콘솔 → ⚙️ 프로젝트 설정 → 내 앱(웹) → "SDK 설정 및 구성" → 구성(Config)의 값.
              여기에 넣어 두면 폰·PC 어디서 열어도 바로 AI 채팅이 돼요. */
 window.APP_CONFIG = {
-  firebase: null,
+  firebase: {
+    apiKey: "AIzaSyBfmLlC6iz-gdPll_Sfrmv-UXXZeDENbx0",
+    authDomain: "language-study-f080e.firebaseapp.com",
+    projectId: "language-study-f080e",
+    storageBucket: "language-study-f080e.firebasestorage.app",
+    messagingSenderId: "525639745470",
+    appId: "1:525639745470:web:9c2f68d9fbc5d65ea643ef",
+  },
   // 예시:
   // firebase: {
   //   apiKey: "AIza...",
