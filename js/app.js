@@ -334,6 +334,16 @@
         <a class="list-item" href="#/vocab/wrong"><span class="ico">📝</span><div class="body"><div class="t">오답노트</div><div class="s">${wrongCount ? `틀린 단어 ${wrongCount}개를 다시 풀어요` : "아직 틀린 단어가 없어요"}</div></div><span class="chev">›</span></a>
         <a class="list-item" href="#/vocab/saved"><span class="ico">★</span><div class="body"><div class="t">내 단어장</div><div class="s">${Object.keys(S.saved).length ? `별표한 단어 ${Object.keys(S.saved).length}개` : "테스트 중 ☆를 누르면 여기에 모여요"}</div></div><span class="chev">›</span></a>
       </div>
+      <div class="section-title">누적 테스트 <small>A1부터 고른 레벨까지 섞어서</small></div>
+      <div class="level-card" id="cumCard">
+        <div class="pill-group" id="cumPills" style="margin-bottom:10px">${LEVELS.map((L) => `<button data-l="${L}" class="${L === (S.settings.cumLevel || "A2") ? "on" : ""}">~${L}</button>`).join("")}</div>
+        <div class="sub" id="cumDesc"></div>
+        <div class="modes">
+          <a class="mode-btn" data-m="meaning"><span class="e">Ä → 가</span>뜻 고르기</a>
+          <a class="mode-btn" data-m="word"><span class="e">가 → Ä</span>단어 고르기</a>
+          <a class="mode-btn" data-m="listen"><span class="e">🎧</span>듣고 고르기</a>
+        </div>
+      </div>
       <div class="section-title">레벨별 테스트 <small>10문제씩 · 총 ${ALL_WORDS.length}단어</small></div>
       <div class="stack">
         ${VOCAB_LEVELS.map((L) => {
@@ -354,6 +364,15 @@
           </div>`;
         }).join("")}
       </div>`;
+    const setCum = (L) => {
+      S.settings.cumLevel = L; save();
+      $$("#cumPills button").forEach((x) => x.classList.toggle("on", x.dataset.l === L));
+      const ls = LEVELS.slice(0, LEVELS.indexOf(L) + 1);
+      $("#cumDesc").textContent = `${ls.join(" + ")} · ${ls.reduce((n, l) => n + (VOCAB[l] || []).length, 0)}단어 중 랜덤 10문제`;
+      $$("#cumCard .mode-btn").forEach((a) => (a.href = `#/vocab/quiz/cum-${L}/${a.dataset.m}`));
+    };
+    $$("#cumPills button").forEach((b) => (b.onclick = () => setCum(b.dataset.l)));
+    setCum(S.settings.cumLevel || "A2");
   }
 
   function wordList(level) {
@@ -373,21 +392,7 @@
       </div>`;
   }
 
-  // 새 단어 + 복습 단어를 섞어서 n개 고르기.
-  // 복습: 틀린 적 있는 단어 → 오래전에 본 단어 순으로 후보를 만들고, 그 안에서 랜덤으로 뽑아요.
-  function pickMixed(pool, n) {
-    const seen = S.vocab.seen || {};
-    const isSeen = (w) => seen[w.id] || S.vocab.known[w.id] || S.wrong[w.id];
-    const fresh = shuffle(pool.filter((w) => !isSeen(w)));
-    const old = pool.filter(isSeen).sort((a, b) => (S.wrong[b.id] || 0) - (S.wrong[a.id] || 0) || (seen[a.id] || 0) - (seen[b.id] || 0));
-    let nReview = Math.min(old.length, fresh.length ? Math.round(n * 0.4) : n);
-    if (fresh.length < n - nReview) nReview = Math.min(old.length, n - fresh.length);
-    const review = shuffle(old.slice(0, Math.max(nReview * 2, nReview))).slice(0, nReview);
-    return shuffle([...review, ...fresh.slice(0, n - review.length)]);
-  }
-
   function recordWord(w, correct) {
-    (S.vocab.seen = S.vocab.seen || {})[w.id] = Date.now();
     if (correct) {
       S.vocab.known[w.id] = true;
       if (S.wrong[w.id]) { S.wrong[w.id]--; if (S.wrong[w.id] <= 0) delete S.wrong[w.id]; }
@@ -425,13 +430,22 @@
       words = shuffle(ids.map(wordById).filter(Boolean)).slice(0, 10);
       pool = ALL_WORDS;
       title = "내 단어장";
+    } else if (level.startsWith("cum-")) {
+      // 누적 테스트: A1부터 고른 레벨까지 전부 섞어서 랜덤
+      const upto = LEVELS.indexOf(level.slice(4));
+      if (upto < 0) return (location.hash = "#/vocab");
+      pool = LEVELS.slice(0, upto + 1).flatMap((L) => VOCAB[L] || []);
+      words = shuffle(pool).slice(0, 10);
+      title = upto ? `A1~${LEVELS[upto]} 누적` : "A1 누적";
     } else {
       if (!VOCAB[level]) return (location.hash = "#/vocab");
       pool = VOCAB[level];
-      words = pickMixed(pool, 10);
+      const unknown = shuffle(pool.filter((w) => !S.vocab.known[w.id]));
+      const known = shuffle(pool.filter((w) => S.vocab.known[w.id]));
+      words = shuffle([...unknown, ...known].slice(0, 10));
       title = level;
     }
-    const qs = words.map((w) => vocabQuestion(w, mode, level === "wrong" || level === "saved" ? VOCAB[w.level] : pool));
+    const qs = words.map((w) => vocabQuestion(w, mode, level === "wrong" || level === "saved" || level.startsWith("cum-") ? VOCAB[w.level] : pool));
     runQuiz({
       questions: qs,
       backHref: level === "wrong" || level === "saved" ? `#/vocab/${level}` : "#/vocab",
@@ -1136,7 +1150,8 @@
         if (["NO_KEY", "AUTH", "NO_FIREBASE", "CONFIG", "APPCHECK"].includes(err.code)) setTimeout(() => (location.hash = "#/settings"), 1200);
         else if (isStart) {
           log.insertAdjacentHTML("beforeend", `<div class="card center small" style="align-self:stretch">AI와 연결하지 못했어요.<br/><button class="btn btn-sm" style="margin-top:10px" id="retryStart">다시 시도</button></div>`);
-          $("#retryStart").onclick = () => { $("#retryStart").closest(".card").remove(); send("", true); };
+          const card = log.lastElementChild; // 다른 화면으로 이미 나갔어도 오류 없이
+          card.querySelector("button").onclick = () => { card.remove(); send("", true); };
         }
       } finally {
         typing.remove();
