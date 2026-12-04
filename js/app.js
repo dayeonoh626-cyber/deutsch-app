@@ -160,13 +160,35 @@
       ${mic && !Speech.sttSupported ? `<p class="stt-note">🎤 이 브라우저는 음성 인식이 안 돼서 타이핑으로 답해요. (말하기는 Chrome · Edge · Safari에서 돼요)</p>` : ""}`;
     const input = $("input", el), send = $(".send-btn", el), micBtn = $(".mic-btn", el), heard = $(".heard", el);
     let disabled = false;
+    // 한글 키보드: 마지막 글자가 '조합 중'일 때 엔터·보내기를 누르면, 조합이 끝난 뒤에 보내요
+    let composing = false, pending = false;
     const submit = (spoken) => {
+      if (composing) { pending = true; return; }
       const text = input.value.trim();
       if (!text || disabled) return;
       onSubmit({ text, spoken });
     };
-    send.onclick = () => submit(false);
-    input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(false); } });
+    input.addEventListener("compositionstart", () => { composing = true; });
+    input.addEventListener("compositionend", () => {
+      composing = false;
+      if (pending) { pending = false; setTimeout(() => submit(false), 0); }
+    });
+    send.onmousedown = (e) => e.preventDefault(); // 보내기를 눌러도 키보드·조합이 끊기지 않게
+    send.onclick = () => {
+      if (composing) { input.blur(); input.focus(); waitThenSend(); return; } // 조합을 끝내고 보내요
+      submit(false);
+    };
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.keyCode !== 13) return;
+      e.preventDefault();
+      if (e.isComposing || e.keyCode === 229 || composing) { waitThenSend(); return; }
+      submit(false);
+    });
+    // 조합 끝 신호가 안 오는 키보드도 있어서, 잠깐 기다렸다가 그래도 보내요
+    function waitThenSend() {
+      pending = true;
+      setTimeout(() => { if (pending) { pending = false; composing = false; submit(false); } }, 350);
+    }
     $$(".umlauts button", el).forEach((b) => {
       b.onmousedown = (e) => e.preventDefault();
       b.onclick = () => {
@@ -206,7 +228,7 @@
     }
     return {
       el, input,
-      clear() { input.value = ""; heard.textContent = ""; },
+      clear() { input.value = ""; heard.textContent = ""; setTimeout(() => { if (!composing) input.value = ""; }, 60); }, // 한글 마지막 글자가 다시 붙는 것 방지
       setDisabled(d) { disabled = d; input.disabled = d; send.disabled = d; if (micBtn) micBtn.disabled = d; },
       focus() { input.focus({ preventScroll: true }); },
     };
@@ -1105,7 +1127,15 @@
         if (m.fb) {
           const f = m.fb;
           const box = document.createElement("div");
-          if (f.has_errors && f.corrections.length) {
+          const asked = /[ㄱ-ㆎ가-힣]/.test(m.text); // 한국어로 물어본 경우
+          if (asked && f.corrected) {
+            box.className = "fix-card";
+            const why = f.corrections.map((x) => x.reason).filter(Boolean).join(" ");
+            box.innerHTML = `<div class="fix-title">💡 독일어로는 이렇게 말해요</div>
+              <div class="fixed">${sayBtn(f.corrected)}<span>${esc(f.corrected)}</span></div>
+              ${why ? `<div class="why" style="margin-top:6px">${esc(why)}</div>` : ""}
+              ${f.tip ? `<div class="tip">💡 ${esc(f.tip)}</div>` : ""}`;
+          } else if (f.has_errors && f.corrections.length) {
             box.className = "fix-card";
             box.innerHTML = `<div class="fix-title">✏️ 이렇게 고쳐 볼까요?</div>
               <div class="fixed">${sayBtn(f.corrected)}<span>${esc(f.corrected)}</span></div>
