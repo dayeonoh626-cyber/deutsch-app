@@ -618,6 +618,6 @@
   (window.SITUATIONS || []).forEach((s) => {
     const d = window.DIALOGUES[s.id] || {};
     const base = Object.assign({ title: "기본 대화", scene: s.desc, keywords: [] }, d.base, { lines: s.dialogue });
-    s.dialogues = [base].concat(d.more || []);
+    s.dialogues = [base].concat(d.more || [], s.moreDialogues || []);
   });
 })();
