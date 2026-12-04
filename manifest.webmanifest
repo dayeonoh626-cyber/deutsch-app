@@ -1,13 +1,13 @@
 {
-  "name": "언어친구 · 독일어 공부",
-  "short_name": "언어친구",
+  "name": "Verba · 언어 공부",
+  "short_name": "Verba",
   "description": "레벨별 단어 테스트, 문법, 실생활 회화, AI 대화 교정까지 — 독수리 Adli와 함께하는 언어 공부",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F6F5F1",
+  "background_color": "#F6EFE6",
   "theme_color": "#F6F5F1",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

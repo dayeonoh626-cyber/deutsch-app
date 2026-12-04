@@ -678,3 +678,5 @@ input[type=range], input[type=checkbox] { accent-color: var(--ink) !important; }
 .at-tag { font-size: 13px; }
 .at-word .mini-btn { margin-left: 4px; }
 .at-word .dict-ko, .at-word .dict-ex { margin-left: 0; padding-left: 0; }
+.brand-text { font-family: "Instrument Serif", Georgia, serif; font-size: 26px; font-weight: 400; letter-spacing: -0.01em; }
+.brand-text em { font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-left: 6px; vertical-align: 4px; }

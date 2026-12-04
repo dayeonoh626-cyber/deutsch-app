@@ -50,6 +50,7 @@ window.Speech = (function () {
     speakToken = null;
     if (synth) synth.cancel();
     if (audioEl) { audioEl.pause(); audioEl = null; }
+    if (curSrc) { const n = curSrc; curSrc = null; try { n.stop(); } catch (e) {} }
     if (currentBtn) currentBtn.classList.remove("playing");
   }
   /* 미리 만든 파일이 없는 문장(AI 채팅 답변 등)은 Fish Audio 무료 모델로 바로 만들어요.
@@ -79,7 +80,43 @@ window.Speech = (function () {
     memCache.set(h, url);
     return url;
   }
+  /* 유튜브·음악과 같이 써도 서로 멈추지 않게:
+     - iOS(Safari 16.4+): 오디오 세션을 'ambient'로 → 다른 앱 소리와 섞여서 재생
+     - 안드로이드: <audio> 대신 Web Audio로 재생 → 오디오 포커스를 빼앗지 않음 */
+  try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let actx = null, curSrc = null;
+  const bufCache = new Map();
+  async function getBuf(src) {
+    if (bufCache.has(src)) return bufCache.get(src);
+    const ab = await (await fetch(src)).arrayBuffer();
+    const buf = await new Promise((ok, no) => actx.decodeAudioData(ab, ok, no));
+    if (bufCache.size > 80) bufCache.delete(bufCache.keys().next().value);
+    bufCache.set(src, buf);
+    return buf;
+  }
   function playUrl(src, opts, btn) {
+    const r = (opts.rate || rate) / 0.9;
+    // 천천히(🐢) 듣기는 음 높이가 변하지 않게 <audio>로, 보통 속도는 Web Audio로
+    if (!AC || Math.abs(r - 1) > 0.08) return playEl(src, opts, btn);
+    return new Promise(async (resolve) => {
+      const token = speakToken = {};
+      const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };
+      try {
+        actx = actx || new AC();
+        if (actx.state !== "running") await actx.resume();
+        const buf = await getBuf(src);
+        if (token !== speakToken) return done();
+        const node = actx.createBufferSource();
+        node.buffer = buf;
+        node.connect(actx.destination);
+        node.onended = () => { if (curSrc === node) curSrc = null; done(); };
+        curSrc = node;
+        node.start();
+      } catch (e) { if (token === speakToken) playEl(src, opts, btn).then(resolve); else done(); }
+    });
+  }
+  function playEl(src, opts, btn) {
     return new Promise((resolve) => {
       const a = new Audio(src);
       audioEl = a;

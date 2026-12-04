@@ -617,7 +617,7 @@
   /* 각 상황에 dialogues 배열 붙이기: [기본 대화, ...추가 대화] */
   (window.SITUATIONS || []).forEach((s) => {
     const d = window.DIALOGUES[s.id] || {};
-    const base = Object.assign({ title: "기본 대화", scene: s.desc, keywords: [] }, d.base, { lines: s.dialogue });
+    const base = Object.assign({ title: "기본 대화", scene: s.desc, keywords: [] }, s.baseInfo, d.base, { lines: s.dialogue });
     s.dialogues = [base].concat(d.more || [], s.moreDialogues || []);
   });
 })();

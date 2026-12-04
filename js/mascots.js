@@ -67,6 +67,22 @@
         <path d="M26 80q24 12 48 0l-4 9q-20 8-40 0z" fill="#E23B3B"/>
         <circle cx="38" cy="86" r="1.4" fill="#fff"/><circle cx="50" cy="88" r="1.4" fill="#fff"/><circle cx="62" cy="86" r="1.4" fill="#fff"/>`;
     },
+    // 🐄 헝가리 · 회색소 Szürki — 듬직하고 다정함 (리라 모양 긴 뿔, 꽃 자수 목도리)
+    greycattle(m) {
+      return `
+        <path d="M26 36C14 34 6 26 6 12c3 6 8 9 14 10 4 1 8 4 10 9zM74 36c12-2 20-10 20-24-3 6-8 9-14 10-4 1-8 4-10 9z" fill="#F3E6CF"/>
+        <path d="M6 12c0-3 1-5 2-6M94 12c0-3-1-5-2-6" stroke="#3A332C" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="17" cy="46" rx="10" ry="6" transform="rotate(-18 17 46)" fill="#A9A49C"/>
+        <ellipse cx="83" cy="46" rx="10" ry="6" transform="rotate(18 83 46)" fill="#A9A49C"/>
+        <ellipse cx="50" cy="55" rx="32" ry="33" fill="#C9C5BE"/>
+        <path d="M40 26c3-6 17-6 20 0-4-2-7-1-10 3-3-4-6-5-10-3z" fill="#8F8A82"/>
+        <ellipse cx="50" cy="67" rx="19" ry="13" fill="#5F5953"/>
+        <ellipse cx="43" cy="67" rx="3" ry="4" fill="#2B2420"/><ellipse cx="57" cy="67" rx="3" ry="4" fill="#2B2420"/>
+        ${face(50, 47, 13, null, m, { blush: "#F2A7A0" })}
+        ${m === "wow" ? `<ellipse cx="50" cy="75" rx="3" ry="3.4" fill="#EDE6DB"/>` : m === "sad" ? `<path d="M46 77q4 -3.5 8 0" fill="none" stroke="#EDE6DB" stroke-width="2.2" stroke-linecap="round"/>` : `<path d="M45.5 75q2.25 3 4.5 0q2.25 3 4.5 0" fill="none" stroke="#EDE6DB" stroke-width="2.2" stroke-linecap="round"/>`}
+        <path d="M26 82q24 11 48 0l-3 8q-21 8-42 0z" fill="#FFFFFF"/>
+        <circle cx="38" cy="87" r="2.4" fill="#D7263D"/><circle cx="50" cy="89" r="2.4" fill="#2E7D4F"/><circle cx="62" cy="87" r="2.4" fill="#D7263D"/>`;
+    },
     // 🐼 중국 · 판다 Bao — 친근하고 느긋 (대나무 잎)
     panda(m) {
       return `
@@ -99,6 +115,7 @@
     { id: "eagle", name: "Adli", ko: "아들리", animal: "독수리", flag: "🇩🇪", country: "독일", lang: "독일어", trait: "똑똑하고 논리적", bg: "#FCE9D6", hello: "Hallo! Ich bin Adli." },
     { id: "rooster", name: "Coco", ko: "코코", animal: "수탉", flag: "🇫🇷", country: "프랑스", lang: "프랑스어", trait: "세련되고 자신감 있음", bg: "#E2ECF8", hello: "Bonjour ! Je suis Coco." },
     { id: "bull", name: "Toro", ko: "토로", animal: "황소", flag: "🇪🇸", country: "스페인", lang: "스페인어", trait: "열정적이고 활발함", bg: "#FCE3DC", hello: "¡Hola! Soy Toro." },
+    { id: "greycattle", name: "Szürki", ko: "쉬르키", animal: "회색소", flag: "🇭🇺", country: "헝가리", lang: "헝가리어", trait: "듬직하고 다정함", bg: "#ECEAE4", hello: "Szia! Szürki vagyok." },
     { id: "panda", name: "Bao", ko: "바오", animal: "판다", flag: "🇨🇳", country: "중국", lang: "중국어", trait: "친근하고 느긋함", bg: "#E5F3E0", hello: "你好！我是包包。" },
     { id: "crane", name: "Tsuru", ko: "츠루", animal: "두루미", flag: "🇯🇵", country: "일본", lang: "일본어", trait: "차분하고 섬세함", bg: "#F3EEF8", hello: "こんにちは！ツルです。" },
   ];

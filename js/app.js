@@ -1,4 +1,4 @@
-/* 언어친구 (Deutsch) — main app */
+/* Verba (Deutsch) — main app */
 (function () {
   "use strict";
 
@@ -85,11 +85,10 @@
   }
   // 앱 로고(홈 화면 아이콘과 같은 모양): 겹친 말풍선 A · 가
   function brandLogo() {
-    return `<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#FFF6EC"/>
-      <path d="M96 112h200a40 40 0 0 1 40 40v100a40 40 0 0 1-40 40h-96l-58 46v-46H96a40 40 0 0 1-40-40V152a40 40 0 0 1 40-40z" fill="#2E3A59"/>
-      <text x="168" y="242" text-anchor="middle" font-size="118" font-weight="800" fill="#fff" font-family="Pretendard Variable,Pretendard,sans-serif">A</text>
-      <path d="M416 212H232a40 40 0 0 0-40 40v100a40 40 0 0 0 40 40h96l58 46v-46h30a40 40 0 0 0 40-40V252a40 40 0 0 0-40-40z" fill="#FF6B57"/>
-      <text x="324" y="342" text-anchor="middle" font-size="112" font-weight="800" fill="#fff" font-family="Pretendard Variable,Pretendard,sans-serif">가</text></svg>`;
+    return `<svg viewBox="0 0 512 512" aria-hidden="true"><defs><clipPath id="bl-c"><circle cx="206" cy="240" r="116"/></clipPath></defs>
+      <rect width="512" height="512" rx="120" fill="#F6EFE6"/>
+      <circle cx="206" cy="240" r="116" fill="#26314F"/><path d="M330 330 L352 404 L282 346 Z" fill="#FF6B57"/>
+      <circle cx="306" cy="240" r="116" fill="#FF6B57"/><circle cx="306" cy="240" r="116" fill="#F6EFE6" clip-path="url(#bl-c)"/></svg>`;
   }
   $$("[data-mascot]").forEach((el) => (el.innerHTML = brandLogo()));
 
@@ -268,7 +267,7 @@
     switch (tab) {
       case "vocab":
         if (parts[1] === "quiz") return vocabQuiz(parts[2], parts[3] || "meaning");
-        if (parts[1] === "test") return placementTest();
+        if (parts[1] === "test") return (location.hash = "#/vocab");
         if (parts[1] === "wrong") return wrongNote();
         if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
@@ -307,7 +306,7 @@
         <div>
           <span class="bubble-say">${hello}</span>
           <h1>오늘도 독일어 한 걸음!</h1>
-          <p>${S.placement ? `내 어휘 레벨 ${S.placement.level === "-" ? "입문" : lvlBadge(S.placement.level)} · 누적 ${S.xp} XP` : "레벨 테스트로 내 단어 실력을 먼저 알아봐요"}</p>
+          <p>누적 ${S.xp} XP · 오늘도 조금씩, 꾸준히!</p>
         </div>
       </section>
 
@@ -327,9 +326,7 @@
         <a class="menu-card c-talk" href="#/talk"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v1.5M11 3.5v1.5"/></svg></span><div><h3>실생활 회화</h3><p>상황별 대화 · 따라 쓰기 · 받아쓰기</p></div></a>
         <a class="menu-card c-chat" href="#/chat"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg></span><div><h3>AI 채팅</h3><p>대화하며 틀린 문장 교정</p></div></a>
         <a class="menu-card wide" href="#/at"><span class="emo" style="font-size:22px">🇦🇹</span><div><h3>오스트리아 독일어</h3><p>Servus! 빈에서 쓰는 단어·표현·대화</p></div></a>
-        ${S.placement
-          ? `<a class="menu-card wide" href="#/vocab/wrong"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><div><h3>오답노트</h3><p>틀린 단어 ${wrongCount}개 다시 풀기</p></div></a>`
-          : `<a class="menu-card wide" href="#/vocab/test"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><div><h3>레벨 테스트</h3><p>30문제로 내 어휘 레벨 진단하기</p></div></a>`}
+        <a class="menu-card wide" href="#/vocab/wrong"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><div><h3>오답노트</h3><p>틀린 단어 ${wrongCount}개 다시 풀기</p></div></a>
       </div>
 
       <div class="section-title">오늘의 단어 ${lvlBadge(w.level)}</div>
@@ -348,13 +345,8 @@
     view.innerHTML = `
       <div class="page-head"><h1>단어</h1><p>말해보듯 빠르게! 레벨별로 테스트하며 외워요</p></div>
       <div class="card row" style="background:linear-gradient(135deg,#E8F8F0,#FFF6DA)">
-        <div class="mascot" style="width:58px;height:58px;flex:none">${mascot(S.placement ? "happy" : "wow")}</div>
-        <div style="flex:1">
-          ${S.placement
-            ? `<div class="small muted" style="font-weight:700">내 어휘 레벨</div><div style="font-size:20px;font-weight:800">${S.placement.level === "-" ? "입문 단계" : S.placement.level + " 완료"}</div>`
-            : `<div style="font-weight:800;font-size:17px">내 레벨을 모르겠다면?</div><div class="small muted">30문제로 A1~C1 어휘 레벨을 진단해요</div>`}
-        </div>
-        <a class="btn btn-sm ${S.placement ? "btn-ghost" : ""}" href="#/vocab/test">${S.placement ? "다시 테스트" : "레벨 테스트"}</a>
+        <div class="mascot" style="width:58px;height:58px;flex:none">${mascot("happy")}</div>
+        <div style="flex:1"><div style="font-weight:800;font-size:17px">외운 단어 ${Object.keys(S.vocab.known).length.toLocaleString()}개</div><div class="small muted">레벨을 골라 바로 테스트해 보세요</div></div>
       </div>
       <div style="margin-top:12px">
         <a class="list-item" href="#/vocab/wrong"><span class="ico">📝</span><div class="body"><div class="t">오답노트</div><div class="s">${wrongCount ? `틀린 단어 ${wrongCount}개를 다시 풀어요` : "아직 틀린 단어가 없어요"}</div></div><span class="chev">›</span></a>
@@ -594,47 +586,6 @@
       $$("#savedFilter button").forEach((x) => x.classList.toggle("on", x === b));
       $$("#savedList .list-item").forEach((it) => (it.style.display = !b.dataset.l || it.dataset.lv === b.dataset.l ? "" : "none"));
     }));
-  }
-
-  function placementTest() {
-    const qs = [];
-    LEVELS.forEach((L) => shuffle(VOCAB[L]).slice(0, 6).forEach((w) => { const q = vocabQuestion(w, "meaning", VOCAB[L]); q.level = L; q.onAnswer = () => {}; q.label = `레벨 테스트 · 뜻을 골라 주세요`; qs.push(q); }));
-    view.innerHTML = `
-      <a class="back" href="#/vocab">‹ 단어</a>
-      <div class="result">
-        <div class="mascot mascot-wobble">${mascot("wow")}</div>
-        <h1>어휘 레벨 테스트</h1>
-        <p class="muted" style="margin:8px 0 20px">A1부터 C1까지 레벨별 6문제씩, 총 30문제예요.<br/>모르는 단어는 찍지 말고 <b>'모르겠어요'</b>를 골라 주세요.</p>
-        <button class="btn btn-block" id="startTest">테스트 시작</button>
-      </div>`;
-    $("#startTest").onclick = () => {
-      qs.forEach((q) => { q.options = [...q.options, "🤔 모르겠어요"]; });
-      runQuiz({
-        questions: qs, backHref: "#/vocab", xpPer: 5, quiet: true,
-        onDone: (r) => {
-          const by = {};
-          LEVELS.forEach((L) => (by[L] = 0));
-          r.results.forEach((x) => { if (x.ok) by[x.q.level]++; });
-          let achieved = "-";
-          for (const L of LEVELS) { if (by[L] >= 4) achieved = L; else break; }
-          S.placement = { level: achieved, date: dayStr(), scores: by };
-          save();
-          const next = achieved === "-" ? "A1" : LEVELS[Math.min(LEVELS.indexOf(achieved) + 1, LEVELS.length - 1)];
-          view.innerHTML = `
-            <div class="result">
-              <div class="mascot pop">${mascot("wow")}</div>
-              <h1>${achieved === "-" ? "입문 단계예요!" : `${achieved} 레벨 단어까지 알고 있어요!`}</h1>
-              <p class="muted" style="margin-top:6px">${achieved === "C1" ? "대단해요! 어휘 실력이 이미 고급이에요 👏" : `<b>${next}</b> 단어부터 공부하면 딱 좋아요.`}</p>
-              <div class="card lvl-bars" style="margin:20px 0">
-                ${LEVELS.map((L) => `<div class="lb">${lvlBadge(L)}<div class="bar"><i style="width:${(by[L] / 6) * 100}%;${by[L] >= 4 ? "" : "background:var(--berry)"}"></i></div><span>${by[L]}/6</span></div>`).join("")}
-                <p class="small muted" style="margin-top:8px">레벨별 6문제 중 4문제 이상 맞히면 통과예요.</p>
-              </div>
-              <a class="btn btn-block" href="#/vocab/quiz/${next}/meaning">${next} 단어 공부 시작하기</a>
-              <a class="btn btn-ghost btn-block" style="margin-top:10px" href="#/vocab">단어 홈으로</a>
-            </div>`;
-        },
-      });
-    };
   }
 
   /* ================= QUIZ ENGINE ================= */
@@ -1589,7 +1540,7 @@
           <span class="chip ${c.id === "eagle" ? "chip-on" : ""}">${c.id === "eagle" ? "지금 공부 중" : "준비 중"}</span>
         </div>`).join("")}
       </div>
-      <p class="center small muted" style="margin-top:20px">언어친구 🦅 · 학습 기록은 이 브라우저에 저장돼요</p>`;
+      <p class="center small muted" style="margin-top:20px">Verba 🦅 · 학습 기록은 이 브라우저에 저장돼요</p>`;
 
     const ib = $("#installBtn");
     if (ib) ib.onclick = async () => {
