@@ -31,7 +31,7 @@ window.Speech = (function () {
   /* ---------- 미리 만든 자연스러운 음성 (Fish Audio) ----------
      tools/fish_tts.mjs 로 만든 audio/de/<해시>.mp3 가 있으면 그걸 틀고, 없으면 브라우저 음성으로 읽어요. */
   let recorded = new Set();
-  let useRecorded = localStorage.getItem("deutsch-app-recorded") !== "off";
+  let useRecorded = true; // 자연스러운 음성은 항상 사용 (설정 항목 없앰)
   fetch("audio/manifest.json").then((r) => (r.ok ? r.json() : [])).then((list) => { recorded = new Set(list); }).catch(() => {});
   function hashText(t) {
     // FNV-1a 32bit (tools/fish_tts.mjs 와 똑같이 계산)
@@ -83,14 +83,34 @@ window.Speech = (function () {
   /* 유튜브·음악과 같이 써도 서로 멈추지 않게:
      - iOS(Safari 16.4+): 오디오 세션을 'ambient'로 → 다른 앱 소리와 섞여서 재생
      - 안드로이드: <audio> 대신 Web Audio로 재생 → 오디오 포커스를 빼앗지 않음 */
-  try { if (navigator.audioSession) navigator.audioSession.type = "ambient"; } catch (e) {}
+  /* 아이폰은 '같이 듣기(ambient)'면 무음 스위치가 켜져 있을 때 앱 소리가 안 나요.
+     그래서 설정에서 끌 수 있게 했어요 → 끄면 예전처럼 무음 모드에서도 소리가 나요(대신 유튜브는 잠깐 멈춰요). */
   const AC = window.AudioContext || window.webkitAudioContext;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // 아이폰은 기본으로 '무음 모드에서도 소리 나기', 다른 기기는 기본으로 '유튜브랑 같이 듣기'
+  const savedMix = localStorage.getItem("deutsch-app-mix");
+  let mix = savedMix ? savedMix === "on" : !isIOS;
+  // Web Audio를 쓸지: 같이 듣기거나, 세션을 'playback'으로 바꿀 수 있는 기기(iOS 17+)면 Web Audio(볼륨 키우기 가능).
+  // 그 외에는 <audio>로 재생 → 아이폰 무음 모드에서도 소리가 나요.
+  const webAudioOK = () => !!AC && (mix || !isIOS || !!navigator.audioSession);
+  function applySession() {
+    try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "playback"; } catch (e) {}
+  }
+  applySession();
   let actx = null, curSrc = null;
   const bufCache = new Map();
   /* 앱 소리 크기: 유튜브와 같이 틀어도 묻히지 않게 기본으로 살짝 키우고(1.5배),
      컴프레서로 찢어지지 않게 눌러 줘요 → 유튜브보다 아주 살짝 작게 들리는 정도. 설정에서 바꿀 수 있어요. */
   let gainNode = null;
-  const getBoost = () => { const v = parseFloat(localStorage.getItem("deutsch-app-boost")); return isNaN(v) ? 1.5 : v; };
+  // 소리 크기 1~10단계 (기본 5 = 1.5배). 예전 저장값(1~2.5배)도 그대로 읽어요.
+  const getLevel = () => {
+    const v = parseFloat(localStorage.getItem("deutsch-app-vol"));
+    if (!isNaN(v)) return Math.min(10, Math.max(1, v));
+    const old = parseFloat(localStorage.getItem("deutsch-app-boost"));
+    return isNaN(old) ? 5 : Math.min(10, Math.max(1, Math.round(old / 0.3)));
+  };
+  const getBoost = () => getLevel() * 0.3;
+  const elVolume = () => Math.min(1, getLevel() / 5);
   function outNode() {
     if (!gainNode) {
       const comp = actx.createDynamicsCompressor();
@@ -112,13 +132,17 @@ window.Speech = (function () {
   function playUrl(src, opts, btn) {
     const r = (opts.rate || rate) / 0.9;
     // 천천히(🐢) 듣기는 음 높이가 변하지 않게 <audio>로, 보통 속도는 Web Audio로
-    if (!AC || Math.abs(r - 1) > 0.08) return playEl(src, opts, btn);
+    if (!webAudioOK() || Math.abs(r - 1) > 0.08) return playEl(src, opts, btn);
     return new Promise(async (resolve) => {
       const token = speakToken = {};
       const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };
       try {
         actx = actx || new AC();
-        if (actx.state !== "running") await actx.resume();
+        if (actx.state !== "running") {
+          // resume()이 끝나지 않는 기기가 있어요 → 0.8초 안에 안 되면 <audio>로 재생
+          await Promise.race([actx.resume(), new Promise((ok) => setTimeout(ok, 800))]);
+          if (actx.state !== "running") throw new Error("audio context not running");
+        }
         const buf = await getBuf(src);
         if (token !== speakToken) return done();
         const node = actx.createBufferSource();
@@ -130,11 +154,21 @@ window.Speech = (function () {
       } catch (e) { if (token === speakToken) playEl(src, opts, btn).then(resolve); else done(); }
     });
   }
+  function unlock() {
+    if (!webAudioOK()) return;
+    try {
+      actx = actx || new AC();
+      if (actx.state !== "running") actx.resume().catch(() => {});
+      const n = actx.createBufferSource(); n.buffer = actx.createBuffer(1, 1, 22050); n.connect(actx.destination); n.start(0);
+    } catch (e) {}
+  }
+  ["pointerdown", "touchend", "keydown"].forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
   function playEl(src, opts, btn) {
     return new Promise((resolve) => {
       const a = new Audio(src);
       audioEl = a;
       a.playbackRate = Math.min(1.3, Math.max(0.6, (opts.rate || rate) / 0.9));
+      a.volume = elVolume();
       const done = () => { if (btn) btn.classList.remove("playing"); if (audioEl === a) audioEl = null; resolve(); };
       a.onended = done;
       a.onpause = done;
@@ -170,6 +204,7 @@ window.Speech = (function () {
       const v = exact || same || (L && !L.startsWith("de") ? null : pickVoice());
       if (v) u.voice = v;
       u.rate = opts.rate || rate;
+      u.volume = elVolume();
       const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };
       u.onend = done;
       u.onerror = done;
@@ -278,7 +313,11 @@ window.Speech = (function () {
     stopListening,
     stop: stopAll,
     getBoost,
-    setBoost: (v) => localStorage.setItem("deutsch-app-boost", String(v)),
+    getLevel,
+    setLevel: (v) => localStorage.setItem("deutsch-app-vol", String(v)),
+    isIOS,
+    get mix() { return mix; },
+    setMix(on) { mix = !!on; localStorage.setItem("deutsch-app-mix", on ? "on" : "off"); stopAll(); applySession(); },
     normalize,
     similarity,
     bestMatch,

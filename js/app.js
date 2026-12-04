@@ -1,4 +1,4 @@
-/* 말랑 (Deutsch) — main app */
+/* Mallang — main app */
 (function () {
   "use strict";
 
@@ -86,11 +86,10 @@
   }
   // 앱 로고(홈 화면 아이콘과 같은 모양): 겹친 말풍선 A · 가
   function brandLogo() {
-    return `<svg viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="bl-j" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FF9A86"/><stop offset="1" stop-color="#F45B4F"/></radialGradient></defs>
-      <rect width="512" height="512" rx="120" fill="#FFE9DF"/>
-      <path d="M256 120c96 0 162 54 162 128s-66 128-162 128c-20 0-39-2-56-7l-62 39c-8 5-17-3-14-11l16-52c-30-23-48-57-48-97 0-74 68-128 164-128z" fill="url(#bl-j)"/>
-      <ellipse cx="196" cy="192" rx="46" ry="19" transform="rotate(-22 196 192)" fill="#fff" opacity=".55"/>
-      <circle cx="204" cy="254" r="19" fill="#fff"/><circle cx="256" cy="254" r="19" fill="#fff"/><circle cx="308" cy="254" r="19" fill="#fff"/></svg>`;
+    return `<svg viewBox="0 0 512 512" aria-hidden="true">
+      <rect width="512" height="512" rx="120" fill="#F6EFE6"/>
+      <path d="M256 120c96 0 162 54 162 128s-66 128-162 128c-20 0-39-2-56-7l-62 39c-8 5-17-3-14-11l16-52c-30-23-48-57-48-97 0-74 68-128 164-128z" fill="#FF6B57"/>
+      <circle cx="198" cy="250" r="21" fill="#26314F"/><circle cx="256" cy="250" r="21" fill="#26314F"/><circle cx="314" cy="250" r="21" fill="#26314F"/></svg>`;
   }
   $$("[data-mascot]").forEach((el) => (el.innerHTML = brandLogo()));
 
@@ -105,20 +104,11 @@
   document.body.append(langBack, langMenu);
   const isReady = (c) => Mascots.READY.includes(c.code);
   const curLang = () => Mascots.byCode(S.lang) || Mascots.LIST[0];
-  function langTag(c, i) {
-    if (c.code === curLang().code && isReady(c)) return "공부 중";
-    if (isReady(c)) return "열림";
-    return `${i}번째 준비 중`;
-  }
   function renderLangMenu() {
-    let n = 0;
-    langMenu.innerHTML = `<div class="lm-head">공부할 언어</div>` + Mascots.LIST.map((c) => {
-      const i = isReady(c) ? 0 : ++n;
-      return `<button class="lang-item${c.code === curLang().code ? " on" : ""}" role="menuitem" data-lang-code="${c.code}">
+    langMenu.innerHTML = Mascots.LIST.map((c) => `<button class="lang-item${c.code === curLang().code ? " on" : ""}${isReady(c) ? "" : " soon-item"}" role="menuitem" data-lang-code="${c.code}">
         <span class="li-pic">${Mascots.svg(c.id, "happy", c.bg)}</span>
-        <span class="li-txt"><b>${c.flag} ${c.lang}</b><div class="muted">${c.native} · ${c.name}</div></span>
-        <span class="li-tag">${langTag(c, i)}</span></button>`;
-    }).join("");
+        <span class="li-txt"><b dir="auto">${c.native}</b><div class="muted">${c.flag} ${c.name}</div></span>
+        ${c.code === curLang().code ? `<span class="li-check" aria-label="공부 중">✓</span>` : ""}</button>`).join("");
   }
   function openLangMenu(open) {
     if (open) renderLangMenu();
@@ -129,7 +119,7 @@
   function syncLangBtn() {
     const c = curLang();
     $(".lb-flag", langBtn).textContent = c.flag;
-    $(".lb-name", langBtn).textContent = c.lang;
+    $(".lb-name", langBtn).textContent = c.native;
   }
   langBtn.onclick = () => openLangMenu(!langMenu.classList.contains("show"));
   langBack.onclick = () => openLangMenu(false);
@@ -145,24 +135,18 @@
   function langSoon(code) {
     const c = Mascots.byCode(code);
     if (!c || isReady(c)) return (location.hash = "#/");
-    let n = 0;
-    const road = Mascots.LIST.map((x) => {
-      const done = isReady(x), num = done ? "✓" : ++n;
-      return `<li class="${done ? "done" : ""}${x.code === code ? " me" : ""}"><span class="rn">${num}</span><span>${x.flag} ${x.lang}</span><span class="muted small" style="margin-left:auto">${done ? "지금 공부할 수 있어요" : x.code === code ? "← 여기" : ""}</span></li>`;
-    }).join("");
     view.innerHTML = `
       <a class="back" href="#/">‹ 홈</a>
       <div class="soon">
         <div class="soon-pic">${Mascots.svg(c.id, "wow", c.bg)}</div>
-        <h1>${c.flag} ${c.lang}는 준비 중이에요</h1>
-        <p class="muted" style="margin:0">${c.country}의 ${c.animal} 친구 <b>${c.name}</b> · ${c.trait}</p>
+        <h1 dir="auto">${c.native}</h1>
+        <p class="muted" style="margin:0">${c.flag} ${c.country}의 ${c.animal} 친구 <b>${c.name}</b> · ${c.trait}</p>
         <button class="hello" data-say="${esc(c.hello)}" data-lang="${c.tts}" style="cursor:pointer">${ICON.speaker}<span dir="auto">${esc(c.hello)}</span></button>
-        <p class="small muted">독일어를 다 만든 뒤, 아래 순서대로 하나씩 열려요.</p>
+        <p class="small muted">곧 열려요! 지금은 독일어로 공부해요.</p>
       </div>
-      <div class="section-title">언어 확장 순서</div>
-      <div class="card"><ol class="road">${road}</ol></div>
-      <a class="btn btn-block" href="#/" style="margin-top:14px">🇩🇪 독일어 계속 공부하기</a>`;
+      <a class="btn btn-block" href="#/" style="margin-top:14px">Deutsch 계속 공부하기</a>`;
   }
+
 
   const sayBtn = (text, cls = "", label = "듣기") =>
     `<button class="speak-btn ${cls}" data-say="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${ICON.speaker}</button>`;
@@ -1497,108 +1481,30 @@
   /* ================= SETTINGS ================= */
   function settingsView() {
     const st = S.settings;
-    const key = AI.getKey();
-    const prov = AI.provider();
-    const fbSrc = AI.firebaseSource();
-    const gModel = AI.geminiModel();
-    const standalone = isStandalone();
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     view.innerHTML = `
       <div class="page-head"><h1>설정</h1><p>학습 환경을 내 맘대로 바꿔요</p></div>
 
-      <div class="section-title">📱 휴대폰 앱으로 설치</div>
-      <div class="card stack">
-        ${standalone
-          ? `<div class="notice">✅ 지금 앱으로 실행 중이에요!</div>`
-          : `${installPrompt ? `<button class="btn btn-block" id="installBtn">📲 앱으로 설치하기</button>` : ""}
-             <div class="small" style="color:var(--ink-2);line-height:1.6">
-               ${isIOS
-                 ? `<b>아이폰·아이패드</b>: <b>Safari</b>로 이 페이지를 열고 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b> → 추가`
-                 : `<b>안드로이드 (Chrome)</b>: 오른쪽 위 <b>⋮ 메뉴</b> → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b><br/><b>아이폰 (Safari)</b>: <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b><br/><b>PC (Chrome·Edge)</b>: 주소창 오른쪽의 <b>설치 아이콘(⊕)</b>`}
-             </div>`}
-        <span class="help">설치하면 홈 화면 아이콘으로 앱처럼 열리고, 단어·문법·회화는 인터넷 없이도 돼요. (AI 채팅은 인터넷 필요)</span>
-      </div>
-
-      <div class="section-title">💬 AI 채팅 연결</div>
-      <div class="card stack">
-        <div class="pill-group" id="provider">
-          <button data-p="gemini" class="${prov === "gemini" ? "on" : ""}">✨ Gemini 무료</button>
-          <button data-p="claude" class="${prov === "claude" ? "on" : ""}">🧠 Claude (API 키)</button>
-        </div>
-        ${prov === "gemini" ? `
-          <div class="notice ${fbSrc ? "" : "warn"}">${fbSrc
-            ? `✅ Firebase 연결 설정됨 ${fbSrc === "file" ? "(앱에 저장됨 — 모든 기기에서 바로 사용)" : "(이 브라우저에 저장됨)"}`
-            : "⚠️ 아직 Firebase 설정값이 없어요. 아래 방법대로 한 번만 설정해 주세요."}</div>
-          <div class="field">
-            <label for="fbCfg">🔥 Firebase 설정값 붙여 넣기</label>
-            <textarea id="fbCfg" class="input" rows="5" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;...&quot;,&#10;  authDomain: &quot;...&quot;,&#10;  projectId: &quot;...&quot;,&#10;  appId: &quot;...&quot;&#10;};" style="font-family:monospace;font-size:12px;resize:vertical"></textarea>
-            <div class="row"><button class="btn btn-sm" id="saveFb">저장</button>${fbSrc === "local" ? `<button class="mini-btn" id="delFb">이 브라우저 설정 지우기</button>` : ""}</div>
-          </div>
-          <div class="field">
-            <label for="gModel">🤖 Gemini 모델</label>
-            <select id="gModel" class="input">
-              ${[["gemini-3.5-flash-lite", "Gemini 3.5 Flash-Lite (가장 빠름, 추천)"], ["gemini-3.8-flash", "Gemini 3.8 Flash"], ["gemini-4-hydrogen", "Gemini 4 Hydrogen (똑똑하지만 무료 한도가 작음)"]]
-                .map(([v, t]) => `<option value="${v}" ${v === gModel ? "selected" : ""}>${t}</option>`).join("")}
-            </select>
-            <span class="help">한도에 걸리거나 응답이 늦으면 자동으로 다른 모델로 다시 시도해요.</span>
-          </div>
-          <div class="field">
-            <button class="btn btn-ghost btn-block" id="diagBtn">🩺 채팅 연결 테스트</button>
-            <div id="diagOut" class="small" style="margin-top:8px"></div>
-          </div>
-          <div class="field">
-            <label for="rcKey">🛡️ reCAPTCHA v3 사이트 키 (선택)</label>
-            <div class="row"><input id="rcKey" class="input" placeholder="6Lc..." value="${esc(AI.recaptchaKey())}" autocomplete="off" /><button class="btn btn-sm" id="saveRc">저장</button></div>
-            <span class="help">Firebase App Check를 켜 둔 경우에만 필요해요.</span>
-          </div>
-          <details class="small" style="color:var(--ink-2);line-height:1.7">
-            <summary style="font-weight:800;cursor:pointer;color:var(--ink)">📖 Firebase 무료 설정 방법 (5분)</summary>
-            <ol style="padding-left:18px;margin:8px 0 0">
-              <li><a href="https://console.firebase.google.com/" target="_blank" rel="noopener" style="color:var(--sky);font-weight:700">console.firebase.google.com</a>에 구글 계정으로 로그인 → <b>프로젝트 만들기</b></li>
-              <li>왼쪽 메뉴 <b>AI 서비스 → AI Logic</b> → <b>시작하기</b> → <b>Gemini Developer API</b> 선택 (결제 등록 필요 없음)</li>
-              <li>안내에 따라 <b>웹 앱(&lt;/&gt;) 등록</b> → 화면에 나오는 <code>const firebaseConfig = {...}</code> 부분을 복사</li>
-              <li>위 칸에 붙여 넣고 <b>저장</b></li>
-              <li>설정 중 <b>App Check</b>가 자동으로 켜질 수 있어요. 혼자 쓸 거면 AI Logic 설정에서 App Check <b>적용(enforcement)을 끄거나</b>, reCAPTCHA v3 사이트 키를 만들어 위에 넣어 주세요.</li>
-            </ol>
-            <p style="margin:6px 0 0">Firebase 설정값은 비밀번호가 아니라 공개돼도 괜찮은 값이에요.</p>
-          </details>
-        ` : `
-          <div class="field">
-            <label for="apiKey">🔑 Claude API 키</label>
-            <div class="row"><input id="apiKey" class="input" type="password" placeholder="sk-ant-..." value="${esc(key)}" autocomplete="off" /><button class="btn btn-sm" id="saveKey">저장</button></div>
-            <span class="help">
-              <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener" style="color:var(--sky);font-weight:700">console.anthropic.com</a>에서 발급받을 수 있어요 (유료).
-              키는 <b>이 브라우저에만</b> 저장되고 GitHub에는 올라가지 않아요. 사용량만큼 키 주인에게 요금이 청구돼요.
-            </span>
-            ${key ? `<button class="mini-btn" id="delKey" style="align-self:flex-start;margin-top:4px">키 삭제</button>` : ""}
-          </div>`}
-      </div>
-
-      <div class="section-title">듣기 · 말하기</div>
+      <div class="section-title">🔊 소리</div>
       <div class="card stack">
         <div class="field">
-          <label>🔊 읽기 속도 <span id="rateVal" class="muted">${st.rate.toFixed(2)}x</span></label>
+          <label for="vol" class="row-between"><span>소리 크기</span><b id="volV" class="vol-num"></b></label>
+          <div class="vol-row"><span aria-hidden="true">🔈</span><input type="range" id="vol" min="1" max="10" step="1" value="${Speech.getLevel()}" /><span aria-hidden="true">🔊</span></div>
+          <span class="help">기본값 5는 유튜브보다 아주 살짝 작게 들려요. 손을 떼면 미리 들려줘요.</span>
+        </div>
+        <label class="row" style="font-weight:700;cursor:pointer"><input type="checkbox" id="mix" ${Speech.mix ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--primary)" /> 🎧 유튜브·음악이랑 같이 듣기</label>
+        <p class="small muted" style="margin:-6px 0 0;line-height:1.55">${Speech.isIOS
+          ? "<b>꺼 두면(기본)</b> 아이폰 무음 모드에서도 소리가 나요. 대신 유튜브가 잠깐 멈출 수 있어요.<br/><b>켜면</b> 유튜브랑 같이 나오지만, 무음 스위치가 켜져 있으면 앱 소리가 안 나요. (아이폰이 둘을 동시에 허락하지 않아요)"
+          : "켜 두면 유튜브를 멈추지 않고 같이 나와요. 소리가 안 나면 이걸 꺼 보세요."}</p>
+        <div class="field">
+          <label>🐢 읽기 속도 <span id="rateVal" class="muted">${st.rate.toFixed(2)}x</span></label>
           <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${st.rate}" />
         </div>
         <div class="field">
-          <label for="voice">🗣️ 독일어 목소리</label>
+          <label for="voice">🗣️ 기기 목소리 <span class="muted small" style="font-weight:400">(녹음 없는 문장용)</span></label>
           <div class="row"><select id="voice" class="input"></select><button class="speak-btn" id="testVoice" aria-label="미리 듣기">${ICON.speaker}</button></div>
-          <label class="small" style="font-weight:700;margin-top:10px;display:block">🔊 앱 소리 크기 <span class="muted" id="boostV"></span></label>
-          <input type="range" id="boost" min="1" max="2.5" step="0.1" value="${Speech.getBoost()}" style="width:100%" />
-          <p class="small muted" style="margin:4px 0 0">유튜브·음악과 같이 틀어도 멈추지 않고 섞여서 나와요. 기본값(1.5)은 유튜브보다 아주 살짝 작게 들리는 정도예요.</p>
-          <span class="help">목소리 목록은 기기·브라우저마다 달라요. 'Natural' 또는 'Google' 목소리가 가장 자연스러워요.</span>
-        </div>
-        <label class="row" style="font-weight:700;cursor:pointer"><input type="checkbox" id="useRec" ${Speech.useRecorded ? "checked" : ""} style="width:20px;height:20px" /> 자연스러운 음성(Fish Audio) 쓰기</label>
-        <div class="field">
-          <label for="fishKey">Fish Audio API 키 <span class="muted small" style="font-weight:400">(미리 녹음 안 된 문장·AI 채팅 답변용)</span></label>
-          <div class="row"><input id="fishKey" class="input" type="password" placeholder="sk-fish-..." value="${esc(Speech.fishKey)}" autocomplete="off" /><button class="btn btn-sm" id="saveFish">저장</button></div>
-          <span class="help">미리 녹음된 문장 ${Speech.recordedCount}개는 키 없이도 자연스러운 음성으로 나와요. 키는 이 기기에만 저장되고 GitHub에는 올라가지 않아요. 무료 모델(s3-pro-free)을 써요.</span>
         </div>
         <label class="row" style="font-weight:700;cursor:pointer"><input type="checkbox" id="autoSpeak" ${st.autoSpeak ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--primary)" /> AI 채팅 답변 자동으로 읽어 주기</label>
-        <div class="notice ${Speech.sttSupported ? "" : "warn"}">
-          ${Speech.ttsSupported ? "✅ 듣기(음성 읽기) 사용 가능" : "⚠️ 이 브라우저는 음성 읽기를 지원하지 않아요"}<br/>
-          ${Speech.sttSupported ? "✅ 말하기(음성 인식) 사용 가능 — 처음 쓸 때 마이크 권한을 허용해 주세요" : "⚠️ 이 브라우저는 음성 인식이 안 돼요. 말하기 연습은 타이핑으로 대신할 수 있어요 (Chrome · Edge · Safari 권장)"}
-        </div>
+        ${Speech.sttSupported ? "" : `<div class="notice warn">⚠️ 이 브라우저는 음성 인식이 안 돼요. 말하기 연습은 타이핑으로 할 수 있어요.</div>`}
       </div>
 
       <div class="section-title">학습 목표</div>
@@ -1619,53 +1525,17 @@
       <div class="card friends">
         ${Mascots.LIST.map((c) => `<div class="friend${Mascots.READY.includes(c.code) ? " on" : ""}">
           <div class="friend-pic">${Mascots.svg(c.id, "happy", c.bg)}</div>
-          <div class="friend-txt"><b>${c.flag} ${c.name}</b> <span class="muted small">${c.animal} · ${c.lang}</span><div class="small">${c.trait}</div><div class="small muted">${c.hello}</div></div>
-          <span class="chip ${Mascots.READY.includes(c.code) ? "chip-on" : ""}">${Mascots.READY.includes(c.code) ? "지금 공부 중" : "준비 중"}</span>
+          <div class="friend-txt"><b>${c.flag} ${c.name}</b> <span class="muted small">${c.animal} · ${c.native}</span><div class="small">${c.trait}</div><div class="small muted" dir="auto">${c.hello}</div></div>
+          ${Mascots.READY.includes(c.code) ? `<span class="chip chip-on">공부 중</span>` : ""}
         </div>`).join("")}
       </div>
-      <p class="center small muted" style="margin-top:20px">말랑 🦅 · 학습 기록은 이 브라우저에 저장돼요</p>`;
+      <p class="center small muted" style="margin-top:20px">Mallang · 학습 기록은 이 브라우저에 저장돼요</p>`;
 
-    const ib = $("#installBtn");
-    if (ib) ib.onclick = async () => {
-      const p = installPrompt;
-      if (!p) return;
-      installPrompt = null;
-      p.prompt();
-      const r = await p.userChoice.catch(() => null);
-      if (r && r.outcome === "accepted") toast("설치했어요! 홈 화면을 확인해 보세요 🦅");
-      route();
-    };
-    $$("#provider button").forEach((b) => (b.onclick = () => { AI.setProvider(b.dataset.p); route(); }));
-    if ($("#saveKey")) $("#saveKey").onclick = () => {
-      const v = $("#apiKey").value.trim();
-      if (v && !v.startsWith("sk-ant-")) return toast("Claude API 키는 보통 sk-ant- 로 시작해요");
-      AI.setKey(v);
-      toast(v ? "API 키를 저장했어요 ✓" : "API 키를 지웠어요");
-      route();
-    };
-    const del = $("#delKey");
-    if (del) del.onclick = () => { AI.setKey(""); toast("API 키를 지웠어요"); route(); };
-    if ($("#saveFb")) $("#saveFb").onclick = () => {
-      const cfg = AI.parseFirebaseConfig($("#fbCfg").value);
-      if (!cfg) return toast("설정값을 읽지 못했어요. apiKey·projectId·appId가 들어 있는지 확인해 주세요");
-      AI.setFirebaseConfig(cfg);
-      toast("Firebase 설정을 저장했어요 ✓");
-      route();
-    };
-    const delFb = $("#delFb");
-    if (delFb) delFb.onclick = () => { AI.setFirebaseConfig(null); toast("이 브라우저의 Firebase 설정을 지웠어요"); route(); };
-    if ($("#diagBtn")) $("#diagBtn").onclick = async (e) => {
-      const btn = e.target, out = $("#diagOut");
-      btn.disabled = true; btn.textContent = "테스트 중…"; out.innerHTML = "";
-      await AI.diagnose(({ name, ok, ms, info }) => {
-        out.insertAdjacentHTML("beforeend", `<div style="padding:4px 0">${ok ? "✅" : "❌"} <b>${esc(name)}</b> <span class="muted">${ms ? (ms / 1000).toFixed(1) + "초" : ""}</span>${info ? `<div class="muted" style="margin-left:22px">${esc(info)}</div>` : ""}</div>`);
-      });
-      out.insertAdjacentHTML("beforeend", `<div class="muted" style="margin-top:6px">이 화면을 캡처해서 보내 주시면 원인을 찾을 수 있어요.</div>`);
-      btn.disabled = false; btn.textContent = "🩺 채팅 연결 테스트";
-    };
-    if ($("#gModel")) $("#gModel").onchange = (e) => { AI.setGeminiModel(e.target.value); toast("모델을 바꿨어요"); };
-    if ($("#saveRc")) $("#saveRc").onclick = () => { AI.setRecaptchaKey($("#rcKey").value.trim()); toast("저장했어요 ✓"); };
-
+    const volV = () => ($("#volV").textContent = Speech.getLevel() + " / 10");
+    volV();
+    $("#vol").oninput = (e) => { Speech.setLevel(+e.target.value); volV(); };
+    $("#vol").onchange = () => Speech.speak("Hallo! So laut klinge ich jetzt.");
+    $("#mix").onchange = (e) => { Speech.setMix(e.target.checked); Speech.speak("Hallo! Hörst du mich?"); };
     $("#rate").oninput = (e) => {
       st.rate = +e.target.value;
       $("#rateVal").textContent = st.rate.toFixed(2) + "x";
@@ -1684,23 +1554,11 @@
       onCleanup(() => speechSynthesis.removeEventListener("voiceschanged", h));
     }
     $("#voice").onchange = (e) => { st.voice = e.target.value; Speech.setVoice(st.voice); save(); };
-    const bv = () => ($("#boostV").textContent = "×" + Speech.getBoost().toFixed(1));
-    bv();
-    $("#boost").oninput = (e) => { Speech.setBoost(+e.target.value); bv(); };
-    $("#boost").onchange = () => Speech.speak("Hallo! So laut klinge ich jetzt.");
     $("#testVoice").onclick = (e) => Speech.speak("Hallo! Ich bin Adli. Schön, dich kennenzulernen!", { btn: e.currentTarget });
     $("#autoSpeak").onchange = (e) => { st.autoSpeak = e.target.checked; save(); };
-    $("#useRec").onchange = (e) => Speech.setUseRecorded(e.target.checked);
-    $("#saveFish").onclick = () => {
-      const v = $("#fishKey").value.trim();
-      if (v && !v.startsWith("sk-fish-")) return toast("Fish Audio 키는 sk-fish- 로 시작해요");
-      Speech.setFishKey(v);
-      toast(v ? "Fish Audio 키를 저장했어요" : "키를 지웠어요");
-      if (v) Speech.speak("Hallo! Jetzt klinge ich ganz natürlich.");
-    };
     $$("#goal button").forEach((b) => (b.onclick = () => { st.goal = +b.dataset.g; save(); $$("#goal button").forEach((x) => x.classList.toggle("on", x === b)); }));
     $("#resetAll").onclick = () => {
-      if (!confirm("XP, 연속 학습, 단어·문법 기록, 채팅 기록을 모두 지울까요? (API 키와 설정은 유지돼요)")) return;
+      if (!confirm("XP, 연속 학습, 단어·문법 기록, 채팅 기록을 모두 지울까요? (설정은 유지돼요)")) return;
       const keep = S.settings;
       S = Object.assign(structuredClone(DEFAULTS), { settings: keep });
       save();
