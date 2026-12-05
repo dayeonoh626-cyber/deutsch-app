@@ -86,15 +86,17 @@
   }
   // 앱 로고(홈 화면 아이콘과 같은 모양): 겹친 말풍선 A · 가
   function brandLogo() {
+    // 네모난 말풍선 두 개: 흰 테두리 + 테라코타 (블랙 바탕) — 홈 화면 아이콘과 같은 모양
     return `<svg viewBox="0 0 512 512" aria-hidden="true">
       <rect width="512" height="512" rx="120" fill="#17181C"/>
-      <path d="M256 120c96 0 162 54 162 128s-66 128-162 128c-20 0-39-2-56-7l-62 39c-8 5-17-3-14-11l16-52c-30-23-48-57-48-97 0-74 68-128 164-128z" fill="#C4532F"/>
-      <circle cx="198" cy="250" r="21" fill="#fff"/><circle cx="256" cy="250" r="21" fill="#fff"/><circle cx="314" cy="250" r="21" fill="#fff"/></svg>`;
+      <path d="M92 106H298Q334 106 334 142V256Q334 292 298 292H190L124 338V292H92Q56 292 56 256V142Q56 106 92 106Z" fill="none" stroke="#F6F4EF" stroke-width="22" stroke-linejoin="round"/>
+      <path d="M222 198H392Q426 198 426 232V326Q426 360 392 360H372V402L325 360H222Q188 360 188 326V232Q188 198 222 198Z" fill="#C4532F"/>
+      <circle cx="257" cy="282" r="13" fill="#F6F4EF"/><circle cx="305" cy="282" r="13" fill="#F6F4EF"/><circle cx="354" cy="282" r="13" fill="#F6F4EF"/></svg>`;
   }
   $$("[data-mascot]").forEach((el) => (el.innerHTML = brandLogo()));
 
   /* ---------- 🌍 언어 선택 (위쪽 버튼) ----------
-     순서 = 확장 로드맵: 독일어 → 프랑스어 → 중국어 → 헝가리어 → 스페인어 → 일본어 → 러시아어 → 아랍어
+     순서 = 확장 로드맵: 독일어 → 프랑스어 → 헝가리어 → 중국어 → 스페인어 → 일본어 → 러시아어 → 아랍어
      지금은 독일어만 열려 있고, 나머지는 준비 중 페이지(#/lang/코드)로 간다. */
   const langBtn = $("#langBtn");
   const langMenu = document.createElement("div");

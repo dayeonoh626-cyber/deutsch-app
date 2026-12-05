@@ -137,12 +137,12 @@
     },
   };
 
-  // 언어 순서 = 확장 로드맵 순서 (독일어 → 프랑스어 → 중국어 → 헝가리어 → 스페인어 → 일본어 → 러시아어 → 아랍어)
+  // 언어 순서 = 확장 로드맵 순서 (독일어 → 프랑스어 → 헝가리어 → 중국어 → 스페인어 → 일본어 → 러시아어 → 아랍어)
   const LIST = [
     { id: "eagle", code: "de", tts: "de-DE", native: "Deutsch", name: "Adli", ko: "아들리", animal: "독수리", flag: "🇩🇪", country: "독일", lang: "독일어", trait: "똑똑하고 논리적", bg: "#FCE9D6", hello: "Hallo! Ich bin Adli." },
     { id: "rooster", code: "fr", tts: "fr-FR", native: "Français", name: "Coco", ko: "코코", animal: "수탉", flag: "🇫🇷", country: "프랑스", lang: "프랑스어", trait: "세련되고 자신감 있음", bg: "#E2ECF8", hello: "Bonjour ! Je suis Coco." },
-    { id: "panda", code: "zh", tts: "zh-CN", native: "中文", name: "Bao", ko: "바오", animal: "판다", flag: "🇨🇳", country: "중국", lang: "중국어", trait: "친근하고 느긋함", bg: "#E5F3E0", hello: "你好！我是包包。" },
     { id: "greycattle", code: "hu", tts: "hu-HU", native: "Magyar", name: "Szürki", ko: "쉬르키", animal: "회색소", flag: "🇭🇺", country: "헝가리", lang: "헝가리어", trait: "듬직하고 다정함", bg: "#ECEAE4", hello: "Szia! Szürki vagyok." },
+    { id: "panda", code: "zh", tts: "zh-CN", native: "中文", name: "Bao", ko: "바오", animal: "판다", flag: "🇨🇳", country: "중국", lang: "중국어", trait: "친근하고 느긋함", bg: "#E5F3E0", hello: "你好！我是包包。" },
     { id: "bull", code: "es", tts: "es-ES", native: "Español", name: "Toro", ko: "토로", animal: "황소", flag: "🇪🇸", country: "스페인", lang: "스페인어", trait: "열정적이고 활발함", bg: "#FCE3DC", hello: "¡Hola! Soy Toro." },
     { id: "crane", code: "ja", tts: "ja-JP", native: "日本語", name: "Tsuru", ko: "츠루", animal: "두루미", flag: "🇯🇵", country: "일본", lang: "일본어", trait: "차분하고 섬세함", bg: "#F3EEF8", hello: "こんにちは！ツルです。" },
     { id: "bear", code: "ru", tts: "ru-RU", native: "Русский", name: "Misha", ko: "미샤", animal: "곰", flag: "🇷🇺", country: "러시아", lang: "러시아어", trait: "씩씩하고 따뜻함", bg: "#F6E4DA", hello: "Привет! Я Миша." },
