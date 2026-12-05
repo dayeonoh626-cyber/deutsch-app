@@ -1,0 +1,87 @@
+/* 언어 고르기 — 고른 언어의 데이터 파일만 불러와요.
+   공부할 언어는 localStorage "mallang-lang" (기본 de). 바꾸면 새로 고침해서 그 언어 데이터로 다시 열어요.
+   데이터 파일은 언어마다 같은 이름의 전역 변수(VOCAB, GRAMMAR, SITUATIONS, GG …)를 채워요. */
+(function () {
+  const FILES = {
+    de: [
+      "vocab-a1.js",
+      "vocab-a2.js",
+      "vocab-b1.js",
+      "vocab-b2.js",
+      "vocab-art.js",
+      "vocab-c1.js",
+      "vocab-a1-2.js",
+      "vocab-a2-2.js",
+      "vocab-b1-2.js",
+      "vocab-b2-2.js",
+      "vocab-c1-2.js",
+      "vocab-a1-3.js",
+      "vocab-a2-3.js",
+      "vocab-b1-3.js",
+      "vocab-b2-3.js",
+      "vocab-c1-3.js",
+      "vocab-life.js",
+      "vocab-a1-4.js",
+      "vocab-world.js",
+      "vocab-verbs-1.js",
+      "vocab-verbs-2.js",
+      "vocab-adj.js",
+      "vocab-nouns-1.js",
+      "vocab-c1-verbs.js",
+      "vocab-c1-nouns.js",
+      "vocab-idioms.js",
+      "vocab-nouns-2.js",
+      "vocab-nouns-3.js",
+      "vocab-adv.js",
+      "vocab-topics-1.js",
+      "vocab-culture.js",
+      "vocab-society.js",
+      "vocab-things.js",
+      "vocab-c1-acad.js",
+      "vocab-food-nature.js",
+      "vocab-jobs-hobby.js",
+      "vocab-c1-verbs-2.js",
+      "vocab-c1-adj.js",
+      "vocab-work-it.js",
+      "vocab-colloquial.js",
+      "vocab-germany-life.js",
+      "vocab-abstract.js",
+      "vocab-verbs-3.js",
+      "vocab-c1-nouns-2.js",
+      "vocab-home-verbs.js",
+      "vocab-life-2.js",
+      "vocab-adv-char.js",
+      "vocab-domains.js",
+      "vocab.js",
+      "grammar.js",
+      "grammar-more.js",
+      "grammar-b2.js",
+      "grammar-c1.js",
+      "grammar-c1-2.js",
+      "gg-core.js",
+      "gg-a.js",
+      "gg-b1.js",
+      "gg-b2.js",
+      "gg-c1.js",
+      "austria.js",
+      "swiss.js",
+      "situations.js",
+      "situations-more.js",
+      "situations-c1.js",
+      "situations-life.js",
+      "situations-food.js",
+      "dialogues.js",
+    ],
+    fr: ["fr/vocab-a1.js", "fr/vocab.js", "fr/grammar.js", "fr/gg.js", "fr/situations.js"],
+  };
+  const INFO = {
+    de: { name: "독일어", native: "Deutsch", en: "German", tts: "de-DE", audio: "audio/de/", manifest: "audio/manifest.json", store: "deutsch-app-v1", mascot: "eagle", buddy: "Adli", country: "Germany", hello: "Hallo!", greet: "Na, wie geht's?", emoji: "🦅", bravo: "Wunderbar!", demo: ["Hallo! Ich bin Adli, der kleine Adler. Wie geht's dir heute? Was hast du heute schon gemacht?", "안녕! 나는 꼬마 독수리 Adli야. 오늘 기분 어때? 오늘 뭐 했어?"], tVol: "Hallo! So laut klinge ich jetzt.", tMix: "Hallo! Hörst du mich?", tVoice: "Hallo! Ich bin Adli. Schön, dich kennenzulernen!" },
+    fr: { name: "프랑스어", native: "Français", en: "French", tts: "fr-FR", audio: "audio/fr/", manifest: "audio/fr/manifest.json", store: "mallang-fr-v1", mascot: "rooster", buddy: "Coco", country: "France", hello: "Bonjour !", greet: "Ça va ?", emoji: "🐓", bravo: "Magnifique !", demo: ["Salut ! Moi, c'est Coco, le petit coq. Comment ça va aujourd'hui ? Qu'est-ce que tu as fait aujourd'hui ?", "안녕! 나는 꼬마 수탉 Coco야. 오늘 기분 어때? 오늘 뭐 했어?"], tVol: "Bonjour ! Voilà mon volume maintenant.", tMix: "Bonjour ! Tu m'entends ?", tVoice: "Bonjour ! Je suis Coco. Enchanté de faire ta connaissance !" },
+  };
+  const READY = Object.keys(FILES);
+  let code = localStorage.getItem("mallang-lang") || "de";
+  if (!READY.includes(code)) code = "de";
+  window.LANG = Object.assign({ code, READY, FILES }, INFO[code]);
+  document.documentElement.lang = code;
+  FILES[code].forEach((f) => document.write('<script src="js/data/' + f + '"><\/script>'));
+})();

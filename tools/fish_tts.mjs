@@ -14,8 +14,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.join(ROOT, "audio", "de");
-const MANIFEST = path.join(ROOT, "audio", "manifest.json");
+// --lang fr 처럼 언어를 고르면 audio/<언어>/ 와 audio/<언어>/manifest.json 에 저장해요 (독일어는 예전 위치 그대로).
+const ARGV = process.argv.slice(2);
+const LI = ARGV.indexOf("--lang");
+const LANGC = LI >= 0 ? ARGV.splice(LI, 2)[1] : "de";
+const OUT = path.join(ROOT, "audio", LANGC);
+const MANIFEST = LANGC === "de" ? path.join(ROOT, "audio", "manifest.json") : path.join(OUT, "manifest.json");
 const VOICE_FILE = path.join(ROOT, "tools", "fish_voice.json"); // { "ben": {reference_id}, "w528": {reference_id} }
 const MODEL = "s3-pro-free"; // 무료 모델
 
@@ -40,11 +44,13 @@ function hashText(t) {
 
 function loadData() {
   globalThis.window = globalThis;
-  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  for (const m of html.matchAll(/src="(js\/data\/[^"]+)"/g)) {
-    const code = fs.readFileSync(path.join(ROOT, m[1]), "utf8");
-    new Function(code)();
-  }
+  // js/lang.js 의 언어별 파일 목록을 그대로 써요
+  const files = [];
+  globalThis.localStorage = { getItem: () => LANGC };
+  globalThis.document = { documentElement: {}, write: (h) => { const m = /src="js\/data\/([^"]+)"/.exec(h); if (m) files.push(m[1]); } };
+  new Function(fs.readFileSync(path.join(ROOT, "js", "lang.js"), "utf8"))();
+  if (globalThis.LANG.code !== LANGC) { console.error(`언어 '${LANGC}' 데이터가 없어요.`); process.exit(1); }
+  for (const f of files) new Function(fs.readFileSync(path.join(ROOT, "js", "data", f), "utf8"))();
   return globalThis;
 }
 
@@ -91,7 +97,7 @@ function collect(kind) {
 
 async function voices() {
   const key = apiKey();
-  for (const lang of ["de", "german"]) {
+  for (const lang of [LANGC]) {
     const r = await fetch(`https://api.fish.audio/model?language=${lang}&page_size=30&sort_by=score`, { headers: { Authorization: `Bearer ${key}` } });
     if (!r.ok) { console.log(lang, r.status, await r.text()); continue; }
     const j = await r.json();
@@ -101,7 +107,7 @@ async function voices() {
 }
 
 async function tts(key, voice, text) {
-  const body = { text, format: "mp3", mp3_bitrate: 64, latency: "normal", language: "de", normalize: true };
+  const body = { text, format: "mp3", mp3_bitrate: 64, latency: "normal", language: LANGC, normalize: true };
   if (voice) body.reference_id = voice;
   for (let attempt = 0; attempt < 5; attempt++) {
     const r = await fetch("https://api.fish.audio/v1/tts", {
@@ -122,6 +128,14 @@ async function tts(key, voice, text) {
   throw new Error("재시도 초과 (사용량 한도일 수 있어요. 나중에 다시 실행해 주세요)");
 }
 
+// 언어별 목소리: fish_voice.json 의 { "fr": { "ben": {...}, "w528": {...} } } (역할 이름은 독일어와 같게)
+function voiceSet() {
+  const all = JSON.parse(fs.readFileSync(VOICE_FILE, "utf8"));
+  const V = LANGC === "de" ? all : all[LANGC];
+  if (!V || !V.ben || !V.w528) { console.error(`fish_voice.json 에 '${LANGC}' 목소리(ben, w528)가 없어요.`); process.exit(1); }
+  return V;
+}
+
 function writeManifest() {
   const list = fs.existsSync(OUT) ? fs.readdirSync(OUT).filter((f) => f.endsWith(".mp3")).map((f) => f.slice(0, -4)).sort() : [];
   fs.writeFileSync(MANIFEST, JSON.stringify(list));
@@ -130,7 +144,7 @@ function writeManifest() {
 
 async function gen(kind, limit) {
   const key = apiKey();
-  const V = JSON.parse(fs.readFileSync(VOICE_FILE, "utf8"));
+  const V = voiceSet();
   fs.mkdirSync(OUT, { recursive: true });
   const texts = collect(kind).filter(([t]) => !fs.existsSync(path.join(OUT, hashText(t) + ".mp3")));
   console.log(`만들 문장 ${texts.length}개`);
@@ -155,11 +169,11 @@ async function gen(kind, limit) {
   console.log(`새로 만든 음성 ${n}개 · 전체 ${writeManifest()}개`);
 }
 
-const [cmd, kind, ...rest] = process.argv.slice(2);
+const [cmd, kind, ...rest] = ARGV;
 const li = rest.indexOf("--limit");
 const limit = li >= 0 ? +rest[li + 1] : 0;
 if (cmd === "voices") await voices();
 else if (cmd === "gen") await gen(kind || "talk", limit);
 else if (cmd === "count") { for (const k of ["talk", "vocab", "grammar"]) console.log(k, collect(k).length); }
-else if (cmd === "sample") { const V = JSON.parse(fs.readFileSync(VOICE_FILE, "utf8")); const key = apiKey(); for (const v of ["ben", "w528"]) { fs.writeFileSync(path.join(ROOT, `sample-${v}.mp3`), await tts(key, V[v].reference_id, "Hallo! Schön, dich kennenzulernen. Wie geht es dir heute?")); console.log("sample-" + v + ".mp3"); } }
+else if (cmd === "sample") { const V = voiceSet(); const key = apiKey(); for (const v of ["ben", "w528"]) { fs.writeFileSync(path.join(ROOT, `sample-${v}.mp3`), await tts(key, V[v].reference_id, LANGC === "fr" ? "Bonjour ! Enchanté de faire ta connaissance. Comment ça va aujourd'hui ?" : "Hallo! Schön, dich kennenzulernen. Wie geht es dir heute?")); console.log("sample-" + v + ".mp3"); } }
 else console.log("사용법은 파일 맨 위 설명을 보세요.");

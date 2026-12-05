@@ -1,13 +1,15 @@
 /* 듣기(TTS) · 말하기(음성 인식) · 답안 비교 도구 */
 window.Speech = (function () {
   const synth = window.speechSynthesis;
+  const LG = window.LANG || { code: "de", tts: "de-DE", audio: "audio/de/", manifest: "audio/manifest.json" };
+  const LRE = new RegExp("^" + LG.code + "(-|_|$)", "i");
   let voices = [];
   let rate = 0.9;
   let voiceName = "";
 
   function loadVoices() {
     if (!synth) return;
-    voices = synth.getVoices().filter((v) => /^de(-|_|$)/i.test(v.lang));
+    voices = synth.getVoices().filter((v) => LRE.test(v.lang));
   }
   if (synth) {
     loadVoices();
@@ -20,19 +22,20 @@ window.Speech = (function () {
       if (v) return v;
     }
     // 자연스러운 음성 우선
-    const prefs = [/natural/i, /online/i, /google/i, /anna|petra|katja|helena|conrad|markus/i];
+    const main = new RegExp(LG.tts, "i");
+    const prefs = [/natural/i, /online/i, /google/i, /anna|petra|katja|helena|conrad|markus|thomas|amelie|audrey|aurelie/i];
     for (const p of prefs) {
-      const v = voices.find((x) => p.test(x.name) && /de-DE/i.test(x.lang));
+      const v = voices.find((x) => p.test(x.name) && main.test(x.lang));
       if (v) return v;
     }
-    return voices.find((x) => /de-DE/i.test(x.lang)) || voices[0] || null;
+    return voices.find((x) => main.test(x.lang)) || voices[0] || null;
   }
 
   /* ---------- 미리 만든 자연스러운 음성 (Fish Audio) ----------
      tools/fish_tts.mjs 로 만든 audio/de/<해시>.mp3 가 있으면 그걸 틀고, 없으면 브라우저 음성으로 읽어요. */
   let recorded = new Set();
   let useRecorded = true; // 자연스러운 음성은 항상 사용 (설정 항목 없앰)
-  fetch("audio/manifest.json").then((r) => (r.ok ? r.json() : [])).then((list) => { recorded = new Set(list); }).catch(() => {});
+  fetch(LG.manifest).then((r) => (r.ok ? r.json() : [])).then((list) => { recorded = new Set(list); }).catch(() => {});
   function hashText(t) {
     // FNV-1a 32bit (tools/fish_tts.mjs 와 똑같이 계산)
     t = String(t).trim();
@@ -55,8 +58,9 @@ window.Speech = (function () {
   }
   /* 미리 만든 파일이 없는 문장(AI 채팅 답변 등)은 Fish Audio 무료 모델로 바로 만들어요.
      키는 이 기기(localStorage)에만 저장돼요. 만든 음성은 기기에 캐시해서 다시 요청하지 않아요. */
-  const FISH_VOICE = "2f5ba840381340698c38b9ad0e34803d"; // 5.28达人 (de)
-  const fishKey = () => localStorage.getItem("deutsch-app-fish-key") || "";
+  const FISH_VOICES = { de: "2f5ba840381340698c38b9ad0e34803d", fr: "5567200c7d8341738f0892bbacd3be3c" }; // 언어별 Fish 목소리 (없으면 기기 음성)
+  const FISH_VOICE = FISH_VOICES[LG.code];
+  const fishKey = () => (FISH_VOICE && localStorage.getItem("deutsch-app-fish-key")) || "";
   const memCache = new Map();
   async function fishUrl(text) {
     const h = hashText(text);
@@ -69,7 +73,7 @@ window.Speech = (function () {
       const r = await fetch("https://api.fish.audio/v1/tts", {
         method: "POST",
         headers: { Authorization: "Bearer " + fishKey(), "Content-Type": "application/json", model: "s3-pro-free" },
-        body: JSON.stringify({ text, reference_id: FISH_VOICE, format: "mp3", mp3_bitrate: 64, latency: "balanced", language: "de" }),
+        body: JSON.stringify({ text, reference_id: FISH_VOICE, format: "mp3", mp3_bitrate: 64, latency: "balanced", language: LG.code }),
       });
       if (!r.ok) throw new Error("fish " + r.status);
       const blob = await r.blob();
@@ -182,7 +186,7 @@ window.Speech = (function () {
     currentBtn = btn;
     if (btn) btn.classList.add("playing");
     const h = hashText(text);
-    if (useRecorded && recorded.has(h)) return playUrl("audio/de/" + h + ".mp3", opts, btn);
+    if (useRecorded && recorded.has(h)) return playUrl(LG.audio + h + ".mp3", opts, btn);
     if (useRecorded && fishKey()) {
       const token = (speakToken = {});
       return fishUrl(text)
@@ -196,12 +200,13 @@ window.Speech = (function () {
     if (!synth) return Promise.resolve();
     return new Promise((resolve) => {
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = opts.lang || "de-DE";
-      // 독일어 외 언어(fr, zh, ja …)나 지역 독일어(de-AT)는 그 언어의 기기 음성을 고른다
+      u.lang = opts.lang || LG.tts;
+      // 다른 언어(인사말 등)나 지역 변형(de-AT)은 그 언어의 기기 음성을 고른다
       const L = (opts.lang || "").toLowerCase(), norm = (x) => (x.lang || "").toLowerCase().replace("_", "-");
-      const exact = L && L !== "de-de" ? voices.find((x) => norm(x) === L) : null;
-      const same = L && !L.startsWith("de") ? voices.find((x) => norm(x).startsWith(L.slice(0, 2))) : null;
-      const v = exact || same || (L && !L.startsWith("de") ? null : pickVoice());
+      const all = synth.getVoices();
+      const exact = L && L !== LG.tts.toLowerCase() ? all.find((x) => norm(x) === L) : null;
+      const same = L && !L.startsWith(LG.code) ? all.find((x) => norm(x).startsWith(L.slice(0, 2))) : null;
+      const v = exact || same || (L && !L.startsWith(LG.code) ? null : pickVoice());
       if (v) u.voice = v;
       u.rate = opts.rate || rate;
       u.volume = elVolume();
@@ -224,7 +229,7 @@ window.Speech = (function () {
       stopAll();
       const rec = new SR();
       active = rec;
-      rec.lang = "de-DE";
+      rec.lang = LG.tts;
       rec.interimResults = true;
       rec.maxAlternatives = 3;
       rec.continuous = false;
@@ -252,7 +257,8 @@ window.Speech = (function () {
   function normalize(s) {
     return String(s || "")
       .toLowerCase()
-      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/œ/g, "oe")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[.,!?;:"'„“”‚‘’«»()\-–—…¿¡]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
