@@ -17,5 +17,15 @@
       "reference_id": "5567200c7d8341738f0892bbacd3be3c",
       "title": "Féminine (fr)"
     }
+  },
+  "hu": {
+    "ben": {
+      "reference_id": "d99bf88bde724a119216ad1c02b85887",
+      "title": "Magyar férfi (hu)"
+    },
+    "w528": {
+      "reference_id": "8ec6dbf8f1f443428c71d8c7e6db3d5a",
+      "title": "Fiatal Magyar Bemondónő (hu)"
+    }
   }
 }

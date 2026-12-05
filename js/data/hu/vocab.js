@@ -1,0 +1,24 @@
+/* 헝가리어 단어 — 레벨 목록 + 단어 합치기
+   단어 파일(hu/vocab-*.js)은 VOCAB_MORE[레벨] 에 [헝가리어, 뜻, 예문, 예문 해석] 을 넣어요.
+   헝가리어 명사는 성(性)이 없어서 관사 없이 적어요. 동사는 사전형(3인칭 단수): olvas, lakik */
+window.VOCAB_LEVELS = [
+  { id: "A1", name: "A1 · 입문", desc: "인사, 가족, 음식 같은 기초 단어" },
+  { id: "A2", name: "A2 · 초급", desc: "일상생활·여행에서 자주 쓰는 단어" },
+  { id: "B1", name: "B1 · 중급", desc: "일, 사회, 의견 표현에 필요한 단어" },
+  { id: "B2", name: "B2 · 중상급", desc: "토론·뉴스·글쓰기 수준의 단어" },
+  { id: "C1", name: "C1 · 고급", desc: "학술·업무·시사, 미묘한 뉘앙스까지 표현하는 단어" },
+  { id: "ART", name: "🎨 미술·공예", desc: "재료·도구·기법·작품 비평·전시 용어", special: true },
+];
+window.VOCAB = (function () {
+  const more = window.VOCAB_MORE || {};
+  const out = {};
+  const seen = { gen: new Set(), art: new Set() };
+  for (const L of window.VOCAB_LEVELS) {
+    const set = L.id === "ART" ? seen.art : seen.gen;
+    const rows = (more[L.id] || []).filter((r) => { const k = r[0].toLowerCase(); if (set.has(k)) return false; set.add(k); return true; });
+    out[L.id] = rows.map((r, i) => ({ id: L.id + "-" + i, level: L.id, de: r[0], ko: r[1], ex: r[2], exKo: r[3] }));
+  }
+  // 아직 단어가 없는 레벨은 목록에서 숨겨요
+  window.VOCAB_LEVELS = window.VOCAB_LEVELS.filter((L) => out[L.id].length);
+  return out;
+})();

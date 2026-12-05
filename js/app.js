@@ -27,7 +27,7 @@
   const L = window.LANG || { code: "de", name: "독일어", native: "Deutsch", store: "deutsch-app-v1", mascot: "eagle", READY: ["de"] };
   const STORE = L.store;
   // 정답 입력칸 아래 특수문자 버튼 (언어별)
-  const SPECIAL_KEYS = { de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"] };
+  const SPECIAL_KEYS = { de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
   const DEFAULTS = {
     xp: 0,
     today: { date: "", xp: 0 },
@@ -363,7 +363,7 @@
     const seed = [...dayStr()].reduce((a, c) => a + c.charCodeAt(0), 0);
     const w = list[seed % list.length];
     const wrongCount = Object.keys(S.wrong).length;
-    const hello = (L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
+    const hello = (L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
 
     view.innerHTML = `
       <section class="hero">
@@ -424,7 +424,7 @@
         <div class="sub" id="cumDesc"></div>
         <div class="modes">
           <a class="mode-btn" data-m="meaning"><span class="e">Ä → 가</span>뜻 고르기</a>
-          <a class="mode-btn" data-m="word"><span class="e">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : "A"}</span>단어 고르기</a>
+          <a class="mode-btn" data-m="word"><span class="e">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : L.code === "hu" ? "Ő" : "A"}</span>단어 고르기</a>
           <a class="mode-btn" data-m="listen"><span class="e">🎧</span>듣고 고르기</a>
         </div>
       </div>
@@ -441,7 +441,7 @@
             <div class="row" style="margin-bottom:12px"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><span class="small muted" style="font-weight:700">${known}/${words.length} 단어</span></div>
             <div class="modes">
               <a class="mode-btn" href="#/vocab/quiz/${L.id}/meaning"><span class="e">Ä → 가</span>뜻 고르기</a>
-              <a class="mode-btn" href="#/vocab/quiz/${L.id}/word"><span class="e">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : "A"}</span>단어 고르기</a>
+              <a class="mode-btn" href="#/vocab/quiz/${L.id}/word"><span class="e">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : L.code === "hu" ? "Ő" : "A"}</span>단어 고르기</a>
               <a class="mode-btn" href="#/vocab/quiz/${L.id}/listen"><span class="e">🎧</span>듣고 고르기</a>
             </div>
             <a href="#/vocab/list/${L.id}" class="small muted" style="display:inline-block;margin-top:10px;font-weight:700">📖 단어장 보기 ›</a>
@@ -492,7 +492,7 @@
     view.innerHTML = `
       <a class="back" href="#/vocab">‹ 단어</a>
       <div class="page-head"><h1>📖 사전</h1><p>${all.length.toLocaleString()}단어 · ${L.name}나 한국어로 찾아보세요</p></div>
-      <div class="dict-search"><input id="dq" type="search" placeholder="예) Haus, gehen, 사랑, 미술" autocomplete="off" autocapitalize="off" spellcheck="false" /></div>
+      <div class="dict-search"><input id="dq" type="search" placeholder="예) ${{ fr: "maison, aller", hu: "ház, megy" }[L.code] || "Haus, gehen"}, 사랑, 미술" autocomplete="off" autocapitalize="off" spellcheck="false" /></div>
       <div class="pill-group" id="dLv" style="margin:10px 0">${levelPills.map(([k, l]) => `<button data-l="${k}">${l}</button>`).join("")}</div>
       <div class="dict-az" id="dAz"></div>
       <div class="small muted" id="dInfo" style="margin:8px 4px"></div>
@@ -622,7 +622,7 @@
       ${items.length ? `
         <a class="btn btn-block" href="#/vocab/quiz/wrong/meaning">오답 퀴즈 풀기 (${Math.min(10, items.length)}문제)</a>
         <div class="grid-2" style="margin-top:10px">
-          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/wrong/word">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : "A"} 단어 고르기</a>
+          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/wrong/word">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : L.code === "hu" ? "Ő" : "A"} 단어 고르기</a>
           <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/wrong/listen">🎧 듣고 고르기</a>
         </div>
         <div class="list" style="margin-top:16px">
@@ -640,7 +640,7 @@
       ${items.length ? `
         ${items.length >= 2 ? `<a class="btn btn-block" href="#/vocab/quiz/saved/meaning">내 단어로 퀴즈 (${Math.min(10, items.length)}문제)</a>
         <div class="grid-2" style="margin-top:10px">
-          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/word">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : "A"} 단어 고르기</a>
+          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/word">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : L.code === "hu" ? "Ő" : "A"} 단어 고르기</a>
           <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/listen">🎧 듣고 고르기</a>
         </div>` : ""}
         ${levels.length > 1 ? `<div class="pill-group" id="savedFilter" style="margin-top:16px"><button data-l="" class="on">전체</button>${levels.map((l) => `<button data-l="${l}">${l === "ART" ? "미술·공예" : l}</button>`).join("")}</div>` : ""}

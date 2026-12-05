@@ -57,7 +57,13 @@ window.AI = (function () {
   /* ---------------- 공통 프롬프트 ---------------- */
   const LG = window.LANG || { code: "de", en: "German", buddy: "Adli", country: "Germany" };
   const LN = LG.en;
-  const LEVEL_GUIDE = LG.code === "fr" ? {
+  const LEVEL_GUIDE = LG.code === "hu" ? {
+    A1: "Use very simple A1 Hungarian: short main clauses, present tense, the 500 most common words, mostly nominative/accusative and simple location cases.",
+    A2: "Use simple A2 Hungarian: short sentences, present and past tense, common cases and everyday vocabulary.",
+    B1: "Use B1 Hungarian: natural everyday sentences; subordinate clauses (mert, hogy, amikor), verbal prefixes and the conditional are fine.",
+    B2: "Use natural B2 Hungarian, like a friendly native speaker, but avoid rare idioms and heavy slang.",
+    C1: "Use natural, idiomatic C1 Hungarian as between educated native speakers; nuanced vocabulary and complex sentences are fine.",
+  } : LG.code === "fr" ? {
     A1: "Use very simple A1 French: short main clauses, present tense, the 500 most common words.",
     A2: "Use simple A2 French: short sentences, present tense and passé composé, everyday vocabulary.",
     B1: "Use B1 French: natural everyday sentences; subordinate clauses (parce que, que, quand) and the imparfait are fine.",
@@ -70,13 +76,17 @@ window.AI = (function () {
     B2: "Use natural B2 German, like a friendly native speaker, but avoid rare idioms.",
     C1: "Use natural, idiomatic C1 German as between educated native speakers; nuanced vocabulary and complex sentences are fine.",
   };
-  const PERSONA = LG.code === "fr"
+  const PERSONA = LG.code === "hu"
+    ? "You are Szürki, a cute little Hungarian grey cattle mascot of a language-learning app: steady, kind and warm, a curious Hungarian conversation buddy who sometimes adds a short, clear explanation."
+    : LG.code === "fr"
     ? "You are Coco, a cute little rooster mascot of a language-learning app: stylish, confident and warm, a curious French conversation buddy who sometimes adds a short, clear explanation."
     : "You are Adli, a cute little eagle mascot of a language-learning app: clever, logical and warm, a curious German conversation buddy who sometimes adds a short, clear explanation.";
-  const CHECKS = LG.code === "fr"
+  const CHECKS = LG.code === "hu"
+    ? "Check grammar (case suffixes and vowel harmony, definite vs. indefinite conjugation, verbal prefixes and their position, possessive suffixes, postpositions, word order and focus, tense), vocabulary choice, spelling (including long vowels á é í ó ő ú ű and double consonants), and naturalness."
+    : LG.code === "fr"
     ? "Check grammar (gender and articles, agreement of adjectives and past participles, verb conjugation, tense and mood such as passé composé vs. imparfait and the subjonctif, pronouns, prepositions, word order), vocabulary choice, spelling (including accents and elision like l', j', qu'), and naturalness."
     : "Check grammar (case, gender, verb conjugation, word order, separable verbs, tense), vocabulary choice, spelling (including umlauts and noun capitalisation), and naturalness.";
-  const EXAMPLE_REASON = LG.code === "fr" ? "aider는 직접목적어를 받아서 lui가 아니라 l'를 써요." : "helfen은 3격 동사라서 mich가 아니라 mir를 써요.";
+  const EXAMPLE_REASON = LG.code === "hu" ? "látni + 정해진 목적어(a filmet)에는 정동사 활용을 써서 látok이 아니라 látom이에요." : LG.code === "fr" ? "aider는 직접목적어를 받아서 lui가 아니라 l'를 써요." : "helfen은 3격 동사라서 mich가 아니라 mir를 써요.";
 
   function buildSystem({ level, scenario }) {
     const role = scenario

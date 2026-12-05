@@ -73,10 +73,12 @@
       "dialogues.js",
     ],
     fr: ["fr/vocab-a1.js", "fr/vocab-a2.js", "fr/vocab-b1.js", "fr/vocab-b1-2.js", "fr/vocab-b2.js", "fr/vocab-b2-2.js", "fr/vocab-c1.js", "fr/vocab-c1-2.js", "fr/vocab-art.js", "fr/vocab.js", "fr/grammar.js", "fr/grammar-a1-2.js", "fr/grammar-a2.js", "fr/grammar-a2-2.js", "fr/grammar-b1.js", "fr/grammar-b2.js", "fr/grammar-c1.js", "fr/gg.js", "fr/gg-a1-2.js", "fr/gg-a2.js", "fr/gg-a2-2.js", "fr/gg-b1.js", "fr/gg-b2.js", "fr/gg-c1.js", "fr/situations.js", "fr/belgique.js", "fr/suisse.js", "fr/quebec.js"],
+    hu: ["hu/vocab-a1.js", "hu/vocab.js", "hu/grammar.js", "hu/gg.js", "hu/situations.js"],
   };
   const INFO = {
     de: { name: "독일어", native: "Deutsch", en: "German", tts: "de-DE", audio: "audio/de/", manifest: "audio/manifest.json", store: "deutsch-app-v1", mascot: "eagle", buddy: "Adli", country: "Germany", hello: "Hallo!", greet: "Na, wie geht's?", emoji: "🦅", bravo: "Wunderbar!", demo: ["Hallo! Ich bin Adli, der kleine Adler. Wie geht's dir heute? Was hast du heute schon gemacht?", "안녕! 나는 꼬마 독수리 Adli야. 오늘 기분 어때? 오늘 뭐 했어?"], tVol: "Hallo! So laut klinge ich jetzt.", tMix: "Hallo! Hörst du mich?", tVoice: "Hallo! Ich bin Adli. Schön, dich kennenzulernen!" },
     fr: { name: "프랑스어", native: "Français", en: "French", tts: "fr-FR", audio: "audio/fr/", manifest: "audio/fr/manifest.json", store: "mallang-fr-v1", mascot: "rooster", buddy: "Coco", country: "France", hello: "Bonjour !", greet: "Ça va ?", emoji: "🐓", bravo: "Magnifique !", demo: ["Salut ! Moi, c'est Coco, le petit coq. Comment ça va aujourd'hui ? Qu'est-ce que tu as fait aujourd'hui ?", "안녕! 나는 꼬마 수탉 Coco야. 오늘 기분 어때? 오늘 뭐 했어?"], tVol: "Bonjour ! Voilà mon volume maintenant.", tMix: "Bonjour ! Tu m'entends ?", tVoice: "Bonjour ! Je suis Coco. Enchanté de faire ta connaissance !" },
+    hu: { name: "헝가리어", native: "Magyar", en: "Hungarian", tts: "hu-HU", audio: "audio/hu/", manifest: "audio/hu/manifest.json", store: "mallang-hu-v1", mascot: "greycattle", buddy: "Szürki", country: "Hungary", hello: "Szia!", greet: "Hogy vagy?", emoji: "🐂", bravo: "Nagyszerű!", demo: ["Szia! Szürki vagyok, a kis szürke marha. Hogy vagy ma? Mit csináltál ma?", "안녕! 나는 꼬마 회색소 쉬르키야. 오늘 기분 어때? 오늘 뭐 했어?"], tVol: "Szia! Most ilyen hangosan beszélek.", tMix: "Szia! Hallasz engem?", tVoice: "Szia! Szürki vagyok. Örülök, hogy megismerhetlek!" },
   };
   const READY = Object.keys(FILES);
   let code = localStorage.getItem("mallang-lang") || "de";

@@ -1,0 +1,170 @@
+/* 헝가리어 문법 레슨 — A1 */
+window.GRAMMAR = [
+  {
+    id: "hu-van", level: "A1", emoji: "🧱", title: "발음 & lenni (~이다)", sub: "vagyok · vagy · van",
+    sections: [
+      { h: "읽는 법은 거의 철자 그대로", p: ["헝가리어는 쓰인 대로 읽어요. 강세는 <b>항상 첫 음절</b>. 모음 위 표시(á é í ó ő ú ű)는 <b>길게</b> 읽으라는 뜻이고, 의미가 달라지니 꼭 지켜요: kar(팔) ↔ kár(손해)."],
+        table: { head: ["철자", "소리", "예"], rows: [["s", "ㅅ (sh)", "só 소금"], ["sz", "ㅆ (s)", "szia 안녕"], ["cs", "ㅊ", "csak 단지"], ["zs", "ㅈ (zh)", "zsemle 롤빵"], ["gy", "ㅈ에 가까운 '디'", "magyar 헝가리의"], ["ny", "니 (스페인어 ñ)", "nyár 여름"], ["ty", "ㅊ에 가까운 '티'", "tyúk 암탉"], ["ly · j", "이 (y)", "lyuk 구멍 · jó 좋은"], ["c", "ㅉ (ts)", "cukor 설탕"], ["a / á", "어 / 아—", "alma 사과 · ág 나뭇가지"], ["e / é", "에 / 에— (좁게)", "egy 하나 · kék 파란"], ["ö ő / ü ű", "외 짧게·길게 / 위 짧게·길게", "öt 다섯 · ő 그 · ül 앉다 · tű 바늘"]] },
+        examples: [["Szia! Hogy vagy?", "안녕! 어떻게 지내?"], ["Jó napot kívánok!", "안녕하세요! (격식)"], ["Köszönöm szépen.", "정말 고마워요."]],
+        tip: "<b>s</b>는 '쉬', <b>sz</b>는 '스' — 독일어·영어와 반대예요! Budapest 는 '부더페슈트'." },
+      { h: "lenni (~이다, ~에 있다)", p: ["lenni 동사는 불규칙이에요. 그런데 <b>3인칭(ő, ők)이 '~이다'</b>일 때는 동사를 아예 <b>빼요</b>: Péter tanár. (페테르는 선생님이다)", "장소에 '있다'일 때는 3인칭도 <b>van / vannak</b>을 써요: Péter otthon <b>van</b>."],
+        table: { head: ["주어", "lenni", "예"], rows: [["én", "vagyok", "Én diák vagyok."], ["te", "vagy", "Te magyar vagy?"], ["ő / Ön", "(van)", "Ő orvos. · Ő otthon van."], ["mi", "vagyunk", "Mi koreaiak vagyunk."], ["ti", "vagytok", "Ti fáradtak vagytok?"], ["ők / Önök", "(vannak)", "Ők tanárok. · Ők itt vannak."]] },
+        examples: [["Mina vagyok, koreai vagyok.", "나는 미나야, 한국인이야."], ["Anna nagyon kedves.", "안나는 아주 친절하다."], ["A gyerekek a kertben vannak.", "아이들은 정원에 있다."]],
+        tip: "주어가 복수면 명사·형용사도 복수: Mi diák<b>ok</b> vagyunk. 주어는 자주 생략해요: (Én) Mina vagyok." },
+    ],
+    exercises: [
+      { t: "c", q: "Én koreai ___.", ko: "나는 한국인이다.", o: ["vagyok", "vagy", "van", "vagyunk"], a: 0, e: "én → <b>vagyok</b>" },
+      { t: "c", q: "Péter tanár ___.", ko: "페테르는 선생님이다.", o: ["–", "van", "vagy", "vannak"], a: 0, e: "3인칭 + '~이다' → 동사 <b>없음</b>" },
+      { t: "c", q: "Anna otthon ___.", ko: "안나는 집에 있다.", o: ["van", "–", "vagy", "vannak"], a: 0, e: "장소에 있다 → <b>van</b>" },
+      { t: "w", q: "Mi diákok ___.", ko: "우리는 학생이다.", a: ["vagyunk"], e: "mi → <b>vagyunk</b>" },
+    ],
+  },
+  {
+    id: "hu-present", level: "A1", emoji: "⚙️", title: "현재형과 모음조화", sub: "olvasok · beszélek · ülök",
+    sections: [
+      { h: "모음조화: 어미는 단어의 모음을 따라가요", p: ["헝가리어 어미는 보통 2~3가지 모양이 있어요. 단어에 <b>a á o ó u ú</b>(뒤 모음)가 있으면 뒤 모음 어미, <b>e é i í</b>만 있으면 앞 모음 어미, 마지막 모음이 <b>ö ő ü ű</b>면 원순 어미를 골라요."],
+        table: { head: ["주어", "olvas (뒤)", "beszél (앞)", "ül (원순)"], rows: [["én", "olvas<b>ok</b>", "beszél<b>ek</b>", "ül<b>ök</b>"], ["te", "olvas<b>ol</b> *", "beszél<b>sz</b>", "ül<b>sz</b>"], ["ő / Ön", "olvas", "beszél", "ül"], ["mi", "olvas<b>unk</b>", "beszél<b>ünk</b>", "ül<b>ünk</b>"], ["ti", "olvas<b>tok</b>", "beszél<b>tek</b>", "ül<b>tök</b>"], ["ők / Önök", "olvas<b>nak</b>", "beszél<b>nek</b>", "ül<b>nek</b>"]] },
+        examples: [["Magyarul tanulok.", "나는 헝가리어를 공부해."], ["Beszélsz angolul?", "너 영어 할 줄 알아?"], ["Hol ültök?", "너희 어디 앉아 있어?"]],
+        tip: "* 어간이 <b>s, sz, z</b>로 끝나면 te 형은 <b>-ol / -el / -öl</b>: olvasol, nézel, főzöl. 사전에 나오는 기본형은 3인칭 단수(olvas)예요." },
+      { h: "자음 두 개·-ít로 끝나는 동사", p: ["tanít, segít, ért, küld 처럼 끝이 무거운 동사는 te·ti·ők 에서 <b>연결 모음</b>이 들어가요."],
+        table: { head: ["주어", "tanít (가르치다)", "segít (돕다)", "küld (보내다)"], rows: [["te", "tanít<b>asz</b>", "segít<b>esz</b>", "küld<b>esz</b>"], ["ti", "tanít<b>otok</b>", "segít<b>etek</b>", "küld<b>ötök</b>"], ["ők", "tanít<b>anak</b>", "segít<b>enek</b>", "küld<b>enek</b>"]] },
+        examples: [["Angolt tanítasz?", "영어 가르쳐?"], ["Segítetek?", "너희 도와줄래?"]],
+        tip: "Ön(당신)·Önök(여러분)은 존댓말 — 동사는 <b>3인칭</b>을 써요: Ön beszél magyarul?" },
+    ],
+    exercises: [
+      { t: "c", q: "Én ___ egy könyvet.", ko: "나는 책을 읽는다.", o: ["olvasok", "olvas", "olvasol", "olvasnak"], a: 0, e: "뒤 모음 → <b>-ok</b>" },
+      { t: "c", q: "Te ___ magyarul?", ko: "너 헝가리어 해?", o: ["beszélsz", "beszélek", "beszélesz", "beszél"], a: 0, e: "te → <b>-sz</b>" },
+      { t: "c", q: "Te ___ tévét.", ko: "너는 TV를 본다.", o: ["nézel", "nézsz", "nézek", "néz"], a: 0, e: "z 어간 → <b>-el</b>" },
+      { t: "w", q: "Ők ___ egy képet. (fest)", ko: "그들은 그림을 그린다.", a: ["festenek"], e: "연결 모음 → <b>festenek</b>" },
+    ],
+  },
+  {
+    id: "hu-ik", level: "A1", emoji: "🌀", title: "-ik 동사와 불규칙 동사", sub: "lakik · eszik · megy · jön",
+    sections: [
+      { h: "-ik 동사", p: ["사전형이 <b>-ik</b>로 끝나는 동사가 있어요. 3인칭 단수에만 -ik가 붙고, 1인칭 단수는 보통 <b>-om / -em / -öm</b>이에요."],
+        table: { head: ["주어", "lakik (살다)", "dolgozik (일하다)", "reggelizik (아침 먹다)"], rows: [["én", "lak<b>om</b>", "dolgoz<b>om</b>", "reggeliz<b>em</b>"], ["te", "laksz", "dolgozol", "reggelizel"], ["ő", "lak<b>ik</b>", "dolgoz<b>ik</b>", "reggeliz<b>ik</b>"], ["mi", "lakunk", "dolgozunk", "reggelizünk"], ["ti", "laktok", "dolgoztok", "reggeliztek"], ["ők", "laknak", "dolgoznak", "reggeliznek"]] },
+        examples: [["Budapesten lakom.", "나는 부다페스트에 살아."], ["Hol dolgozol?", "어디서 일해?"], ["Péter Bécsbe utazik.", "페테르는 빈으로 여행 간다."]],
+        tip: "회화에서는 lakok, dolgozok 처럼 -ok 도 자주 들리지만, 글에서는 <b>-om</b>이 표준이에요." },
+      { h: "꼭 외울 불규칙 동사", p: ["가장 자주 쓰는 동사들이 불규칙이에요. 통째로 외워요."],
+        table: { head: ["주어", "megy (가다)", "jön (오다)", "eszik (먹다)", "iszik (마시다)"], rows: [["én", "megyek", "jövök", "eszem", "iszom"], ["te", "mész", "jössz", "eszel", "iszol"], ["ő", "megy", "jön", "eszik", "iszik"], ["mi", "megyünk", "jövünk", "eszünk", "iszunk"], ["ti", "mentek", "jöttök", "esztek", "isztok"], ["ők", "mennek", "jönnek", "esznek", "isznak"]] },
+        examples: [["Hova mész?", "어디 가?"], ["Jössz velem?", "나랑 같이 갈래?"], ["Mit eszel? – Gulyást eszem.", "뭐 먹어? – 굴라시 먹어."]],
+        tip: "alszik(자다)도 비슷해요: alszom, alszol, alszik, alszunk, alszotok, alszanak." },
+    ],
+    exercises: [
+      { t: "c", q: "Én Szöulban ___.", ko: "나는 서울에 산다.", o: ["lakom", "lakik", "lakok", "laksz"], a: 0, e: "-ik 동사 1인칭 → <b>lakom</b>" },
+      { t: "c", q: "Te hova ___?", ko: "너 어디 가?", o: ["mész", "megysz", "megyek", "megy"], a: 0, e: "megy → te <b>mész</b>" },
+      { t: "c", q: "Mi kávét ___.", ko: "우리는 커피를 마신다.", o: ["iszunk", "iszik", "isznak", "iszom"], a: 0, e: "mi → <b>iszunk</b>" },
+      { t: "w", q: "Ők holnap ___. (jön)", ko: "그들은 내일 온다.", a: ["jönnek"], e: "ők → <b>jönnek</b>" },
+    ],
+  },
+  {
+    id: "hu-kerdes", level: "A1", emoji: "❓", title: "부정과 의문", sub: "nem · nincs · hol · mi · ki",
+    sections: [
+      { h: "nem 과 nincs", p: ["부정은 <b>nem</b>을 부정하고 싶은 말 <b>바로 앞</b>에 둬요: Nem beszélek németül.", "3인칭에서 '~에 없다 / 없다'는 nem van 이 아니라 <b>nincs</b>(복수 <b>nincsenek</b>)."],
+        table: { head: ["긍정", "부정", "뜻"], rows: [["Péter otthon van.", "Péter nincs otthon.", "페테르는 집에 없다."], ["A gyerekek itt vannak.", "A gyerekek nincsenek itt.", "아이들은 여기 없다."], ["Itthon vagyok.", "Nem vagyok itthon.", "나는 집에 없다."], ["Péter orvos.", "Péter nem orvos.", "페테르는 의사가 아니다."], ["Van időm.", "Nincs időm.", "시간이 없다."]] },
+        examples: [["Nem értem.", "이해가 안 돼요."], ["Nincs baj.", "괜찮아요 (문제없어요)."], ["Nem vagyok fáradt.", "나 안 피곤해."]] },
+      { h: "의문사", p: ["의문사는 보통 문장 맨 앞, 동사 바로 앞에 와요. 예/아니요 질문은 어순 그대로 <b>억양만</b> 올리면 돼요: Beszélsz magyarul?"],
+        table: { head: ["의문사", "뜻", "예"], rows: [["mi / mit", "무엇 / 무엇을", "Mi ez? · Mit csinálsz?"], ["ki / kit", "누구 / 누구를", "Ki ez?"], ["hol", "어디에", "Hol laksz?"], ["hova", "어디로", "Hova mész?"], ["honnan", "어디에서", "Honnan jössz?"], ["mikor", "언제", "Mikor jössz?"], ["hány", "몇", "Hány éves vagy?"], ["mennyi / mennyibe", "얼마나 / 얼마에", "Mennyibe kerül?"], ["hogy / hogyan", "어떻게", "Hogy vagy?"], ["miért", "왜", "Miért tanulsz magyarul?"], ["milyen", "어떤", "Milyen az idő?"]] },
+        examples: [["Honnan jössz? – Koreából.", "어디서 왔어? – 한국에서."], ["Mennyibe kerül ez?", "이거 얼마예요?"]] },
+    ],
+    exercises: [
+      { t: "c", q: "Anna ___ itthon.", ko: "안나는 집에 없다.", o: ["nincs", "nem", "nem van", "nincsenek"], a: 0, e: "3인칭 '없다' → <b>nincs</b>" },
+      { t: "c", q: "Én ___ fáradt.", ko: "나는 안 피곤해.", o: ["nem vagyok", "nincs", "vagyok nem", "nincsenek"], a: 0, e: "1인칭 → <b>nem vagyok</b>" },
+      { t: "c", q: "___ laksz? – Budapesten.", ko: "어디 살아? – 부다페스트에.", o: ["Hol", "Hova", "Honnan", "Mikor"], a: 0, e: "어디에 → <b>Hol</b>" },
+      { t: "w", q: "___ jössz? – Koreából.", ko: "어디서 왔어? – 한국에서.", a: ["Honnan"], e: "어디에서 → <b>Honnan</b>" },
+    ],
+  },
+  {
+    id: "hu-plural", level: "A1", emoji: "👥", title: "복수 -k", sub: "könyvek · házak · almák",
+    sections: [
+      { h: "복수는 -k", p: ["모음으로 끝나면 바로 <b>-k</b> (a → á, e → é로 길어짐): autó → autók, alma → almák. 자음으로 끝나면 모음조화에 맞는 연결 모음 + k: könyv<b>ek</b>, asztal<b>ok</b>, gyümölcs<b>ök</b>."],
+        table: { head: ["단수", "복수", "규칙"], rows: [["autó", "autók", "모음 + k"], ["alma", "almák", "a → á + k"], ["kefe", "kefék", "e → é + k"], ["asztal", "asztalok", "뒤 모음 → -ok"], ["könyv", "könyvek", "앞 모음 → -ek"], ["sör", "sörök", "원순 → -ök"], ["ház", "házak", "일부는 -ak (외우기)"], ["madár", "madarak", "줄어드는 단어도 있어요"]] },
+        examples: [["Ezek könyvek.", "이것들은 책이다."], ["Hol vannak a kulcsok?", "열쇠들 어디 있어?"]] },
+      { h: "형용사도 복수가 될 때", p: ["명사 <b>앞</b>에 붙는 형용사는 절대 안 바뀌어요: szép házak. 하지만 '<b>~하다</b>'(술어)로 쓰면 주어가 복수일 때 형용사도 복수: A házak szép<b>ek</b>."],
+        examples: [["A virágok szépek.", "꽃들이 예쁘다."], ["Ezek nagyon finom almák.", "이건 아주 맛있는 사과들이다."], ["A gyerekek fáradtak.", "아이들이 피곤하다."]],
+        tip: "숫자·hány·sok(많은) 뒤에는 복수를 <b>안</b> 써요: három alma, sok könyv." },
+    ],
+    exercises: [
+      { t: "c", q: "Ezek ___.", ko: "이것들은 사과다.", o: ["almák", "almak", "almaok", "alma"], a: 0, e: "a → á + k: <b>almák</b>" },
+      { t: "c", q: "A házak ___.", ko: "집들이 크다.", o: ["nagyok", "nagy", "nagyak", "nagyek"], a: 0, e: "술어 형용사 → 복수 <b>nagyok</b>" },
+      { t: "w", q: "Hol vannak a ___? (kulcs)", ko: "열쇠들 어디 있어?", a: ["kulcsok"], e: "<b>kulcsok</b>" },
+    ],
+  },
+  {
+    id: "hu-acc", level: "A1", emoji: "🎯", title: "목적격 -t", sub: "~을/를: kávét · könyvet · házat",
+    sections: [
+      { h: "목적어에는 -t", p: ["'~을/를'에 해당하는 목적어에는 <b>-t</b>를 붙여요. 그래서 어순이 자유로워요: Kávét kérek. = Kérek kávét."],
+        table: { head: ["기본형", "목적격", "규칙"], rows: [["kávé", "kávét", "모음 + t"], ["alma", "almát", "a → á + t"], ["asztal", "asztalt", "l, n, r, s, sz, z, j, ly, ny 뒤 → 바로 t"], ["könyv", "könyvet", "그 밖의 자음 → 연결 모음 + t"], ["ablak", "ablakot", "뒤 모음 → -ot"], ["ház", "házat", "일부는 -at (복수 házak 와 같은 모음)"], ["víz", "vizet", "모음이 짧아지는 단어"]] },
+        examples: [["Kérek egy kávét.", "커피 한 잔 주세요."], ["Látok egy madarat.", "새 한 마리가 보여."], ["Szeretem a zenét.", "나는 음악을 좋아해."]],
+        tip: "복수형을 알면 목적격 모음을 맞히기 쉬워요: ház<b>ak</b> → ház<b>at</b>, könyv<b>ek</b> → könyv<b>et</b>." },
+    ],
+    exercises: [
+      { t: "c", q: "Kérek egy ___.", ko: "차 한 잔 주세요.", o: ["teát", "teat", "tea", "teaet"], a: 0, e: "a → á + t: <b>teát</b>" },
+      { t: "c", q: "Keresek egy ___.", ko: "아파트를 구하고 있어.", o: ["lakást", "lakásat", "lakás", "lakásot"], a: 0, e: "s 뒤 → 바로 <b>t</b>" },
+      { t: "w", q: "Veszek egy ___. (könyv)", ko: "책을 한 권 산다.", a: ["könyvet"], e: "<b>könyvet</b>" },
+    ],
+  },
+  {
+    id: "hu-szamok", level: "A1", emoji: "🔢", title: "숫자", sub: "egy, kettő, három … + 단수 명사",
+    sections: [
+      { h: "1~100", p: ["11~19는 <b>tizen-</b>, 21~29는 <b>huszon-</b>을 앞에 붙여요. 30부터는 십의 자리 + 일의 자리를 그냥 이어 써요: harminchárom (33)."],
+        table: { head: ["", "", "", ""], rows: [["1 egy", "2 kettő (két)", "3 három", "4 négy"], ["5 öt", "6 hat", "7 hét", "8 nyolc"], ["9 kilenc", "10 tíz", "11 tizenegy", "12 tizenkettő"], ["20 húsz", "21 huszonegy", "30 harminc", "40 negyven"], ["50 ötven", "60 hatvan", "70 hetven", "80 nyolcvan"], ["90 kilencven", "100 száz", "1000 ezer", "500 ötszáz"]] },
+        examples: [["Huszonöt éves vagyok.", "나는 스물다섯 살이야."], ["Ez ezer forint.", "이건 천 포린트예요."]],
+        tip: "명사 앞의 2는 <b>két</b>: két kávé. 혼자 쓸 때는 <b>kettő</b>: – Hány? – Kettő." },
+      { h: "숫자 뒤에는 단수!", p: ["한국어처럼 숫자 뒤 명사는 <b>단수</b> 그대로예요: három alma (사과 세 개), öt könyv. hány(몇), sok(많은), néhány(몇몇) 뒤에도 단수."],
+        examples: [["Két jegyet kérek.", "표 두 장 주세요."], ["Hány testvéred van?", "형제가 몇 명이야?"], ["Sok barátom van.", "친구가 많아."]] },
+    ],
+    exercises: [
+      { t: "c", q: "23 = ___", ko: "숫자 23", o: ["huszonhárom", "húszhárom", "huszhárom", "harminchárom"], a: 0, e: "21~29 → <b>huszon-</b>" },
+      { t: "c", q: "Van három ___ itt.", ko: "여기 사과 세 개가 있다.", o: ["alma", "almák", "almát", "almak"], a: 0, e: "숫자 뒤 → <b>단수</b>" },
+      { t: "c", q: "Kérek ___ kávét.", ko: "커피 두 잔 주세요.", o: ["két", "kettő", "ketten", "kettes"], a: 0, e: "명사 앞 → <b>két</b>" },
+    ],
+  },
+  {
+    id: "hu-hol", level: "A1", emoji: "📍", title: "어디에? -ban/-ben, -n", sub: "iskolában · Budapesten · postán",
+    sections: [
+      { h: "'~에(서)'는 어미로", p: ["헝가리어에는 전치사 대신 <b>격 어미</b>가 있어요. '~ 안에서'는 <b>-ban / -ben</b>, '~ 위에서'와 일부 장소는 <b>-n / -on / -en / -ön</b>."],
+        table: { head: ["어미", "뜻", "예"], rows: [["-ban / -ben", "~ 안에(서)", "iskolában, kertben, Koreában"], ["-n / -on / -en / -ön", "~ 위에, 특정 장소·도시", "asztalon, postán, egyetemen, Budapesten"], ["-nál / -nél", "~ 옆에, ~의 집에", "ablaknál, Annánál"]] },
+        examples: [["Egy kávézóban dolgozom.", "나는 카페에서 일해."], ["A könyv az asztalon van.", "책은 책상 위에 있어."], ["Budapesten lakunk.", "우리는 부다페스트에 살아."]],
+        tip: "헝가리 도시 대부분과 Magyarország 는 <b>-n</b>: Budapest<b>en</b>, Szeged<b>en</b>, Magyarország<b>on</b>. 외국 도시·나라는 <b>-ban/-ben</b>: Szöul<b>ban</b>, Bécs<b>ben</b>. (예외: Debrecen<b>ben</b>)" },
+      { h: "-n을 쓰는 장소 외우기", p: ["egyetem(대학), posta(우체국), pályaudvar(기차역), állomás(역), piac(시장), repülőtér(공항), strand(야외 수영장), koncert(콘서트), utca(거리), emelet(층), munkahely(직장)는 <b>-n</b>을 써요."],
+        examples: [["Az egyetemen tanulok.", "대학에서 공부해."], ["A postán vagyok.", "우체국에 있어."], ["Az első emeleten lakom.", "2층에 살아. (헝가리는 0층부터)"]] },
+    ],
+    exercises: [
+      { t: "c", q: "A ___ vagyok.", ko: "나는 도서관에 있다.", o: ["könyvtárban", "könyvtáron", "könyvtárba", "könyvtárben"], a: 0, e: "안에 → <b>-ban</b>" },
+      { t: "c", q: "Az ___ tanulok.", ko: "나는 대학에서 공부한다.", o: ["egyetemen", "egyetemben", "egyetemre", "egyetemön"], a: 0, e: "egyetem 은 <b>-en</b>" },
+      { t: "w", q: "___ lakom. (Budapest)", ko: "나는 부다페스트에 산다.", a: ["Budapesten"], e: "<b>Budapesten</b>" },
+    ],
+  },
+  {
+    id: "hu-hova", level: "A1", emoji: "🧭", title: "어디로? 어디에서?", sub: "iskolába · iskolából · Budapestre",
+    sections: [
+      { h: "세 방향이 한 세트", p: ["헝가리어 장소 어미는 '어디에 / 어디로 / 어디에서' 세 개가 한 세트예요. 장소가 -ban 형이면 -ba / -ból, -n 형이면 -ra / -ról, -nál 형이면 -hoz / -tól."],
+        table: { head: ["hol? 어디에", "hova? 어디로", "honnan? 어디에서"], rows: [["-ban / -ben", "-ba / -be", "-ból / -ből"], ["-n / -on / -en / -ön", "-ra / -re", "-ról / -ről"], ["-nál / -nél", "-hoz / -hez / -höz", "-tól / -től"], ["iskolában", "iskolába", "iskolából"], ["Budapesten", "Budapestre", "Budapestről"], ["az orvosnál", "az orvoshoz", "az orvostól"]] },
+        examples: [["Megyek a boltba.", "가게 가."], ["Koreából jövök.", "한국에서 왔어요."], ["Holnap Budapestre utazunk.", "내일 부다페스트로 가."], ["Az orvoshoz megyek.", "병원(의사한테) 가."]],
+        tip: "사람에게 갈 때는 언제나 <b>-hoz/-hez/-höz</b>: Annához megyek (안나네 가)." },
+    ],
+    exercises: [
+      { t: "c", q: "Megyek a ___.", ko: "영화관에 간다.", o: ["moziba", "moziban", "moziból", "mozira"], a: 0, e: "어디로 → <b>-ba</b>" },
+      { t: "c", q: "___ jövök.", ko: "부다페스트에서 오는 길이야.", o: ["Budapestről", "Budapestből", "Budapesten", "Budapestre"], a: 0, e: "-n 장소 → 에서는 <b>-ről</b>" },
+      { t: "w", q: "A ___ megyek. (posta, 어디로)", ko: "우체국에 간다.", a: ["postára"], e: "<b>postára</b>" },
+    ],
+  },
+  {
+    id: "hu-definite", level: "A1", emoji: "🔑", title: "정활용 (látok / látom)", sub: "목적어가 '정해졌는지'에 따라 바뀌는 동사",
+    sections: [
+      { h: "두 가지 활용", p: ["헝가리어 동사는 목적어가 <b>정해진 것</b>(a/az + 명사, 이름, ez/az, 그것)이면 <b>정활용</b>, 없거나 정해지지 않은 것(egy + 명사, 관사 없음)이면 지금까지 배운 <b>부정활용</b>을 써요."],
+        table: { head: ["주어", "lát (뒤 모음)", "kér (앞 모음)", "olvas (s → ss)"], rows: [["én", "látom", "kérem", "olvasom"], ["te", "látod", "kéred", "olvasod"], ["ő / Ön", "látja", "kéri", "olvassa"], ["mi", "látjuk", "kérjük", "olvassuk"], ["ti", "látjátok", "kéritek", "olvassátok"], ["ők / Önök", "látják", "kérik", "olvassák"]] },
+        examples: [["Látok egy madarat. ↔ Látom a madarat.", "새 한 마리가 보여 ↔ 그 새가 보여."], ["Kérek egy kávét. ↔ Kérem a számlát.", "커피 한 잔 주세요 ↔ 계산서 주세요."], ["Nem értem.", "(그거) 이해가 안 돼요."]],
+        tip: "어간이 s, sz, z 로 끝나면 j 가 앞 소리를 닮아요: olvas+ja → olva<b>ss</b>a, vesz+jük → ve<b>ssz</b>ük, néz+jük → né<b>zz</b>ük." },
+      { h: "나 → 너: -lak / -lek", p: ["'내가 너를 ~한다'는 특별한 어미 <b>-lak / -lek</b> 하나로 끝나요."],
+        examples: [["Szeretlek.", "사랑해."], ["Várlak!", "기다릴게!"], ["Hívlak holnap.", "내일 전화할게."]] },
+    ],
+    exercises: [
+      { t: "c", q: "Én ___ a filmet.", ko: "나는 그 영화를 본다.", o: ["nézem", "nézek", "nézed", "nézi"], a: 0, e: "a filmet (정해진 것) → <b>nézem</b>" },
+      { t: "c", q: "Ő ___ egy könyvet.", ko: "그는 책을 읽는다.", o: ["olvas", "olvassa", "olvasja", "olvasom"], a: 0, e: "egy könyvet → 부정활용 <b>olvas</b>" },
+      { t: "c", q: "Mi ___ a számlát.", ko: "저희 계산서 주세요.", o: ["kérjük", "kérünk", "kéritek", "kérik"], a: 0, e: "정활용 mi → <b>kérjük</b>" },
+      { t: "w", q: "Én ___ (téged). (szeret)", ko: "사랑해.", a: ["szeretlek"], e: "나 → 너 → <b>szeretlek</b>" },
+    ],
+  },
+];
