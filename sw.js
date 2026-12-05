@@ -2,7 +2,7 @@
    - 앱 파일은 캐시에서 바로 띄우고(빠름), 뒤에서 새 버전을 받아 다음 실행 때 반영해요.
    - AI 요청(POST)과 다른 사이트 API 호출은 건드리지 않아요.
    새 버전을 올릴 때 CACHE 이름의 숫자를 올리면 옛 캐시가 정리돼요. */
-const CACHE = "baerli-v35";
+const CACHE = "baerli-v36";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/lang.js", "js/config.js", "js/mascots.js", "js/speech.js", "js/ai.js", "js/app.js",
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (e) => {
   const sameOrigin = url.origin === self.location.origin;
   if (!sameOrigin && !CDN.includes(url.hostname)) return;
   // 음성 파일(mp3)은 브라우저가 직접 받게 둬요 (Range 요청·iPhone 재생 호환)
-  if (sameOrigin && url.pathname.includes("/audio/de/")) return;
+  if (sameOrigin && url.pathname.includes("/audio/") && url.pathname.endsWith(".mp3")) return;
   // 앱 코드·데이터: 네트워크 우선(새 버전 바로 반영), 느리거나 오프라인이면 캐시. 글꼴 등 CDN: 캐시 우선.
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
