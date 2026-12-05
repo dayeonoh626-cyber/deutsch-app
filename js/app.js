@@ -342,8 +342,9 @@
       case "talk":
         if (parts[1]) return situation(parts[1], parts[2] || "phrases", parts[3]);
         return talkHome();
-      case "at": return austria(parts[1] || "words", parts[2], "at");
-      case "ch": return austria(parts[1] || "words", parts[2], "ch");
+      case "at": case "ch": case "be": case "chfr": case "qc": case "mx":
+        if (VARIANTS[parts[0]] && VARIANTS[parts[0]].lc === L.code && window[VARIANTS[parts[0]].data]) return austria(parts[1] || "words", parts[2], parts[0]);
+        return home();
       case "lang": return langSoon(parts[1]);
       case "chat": return chatView();
       case "settings": return settingsView();
@@ -389,8 +390,7 @@
         <a class="menu-card c-grammar" href="#/grammar"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><h3>문법</h3><p>${GRAMMAR.length}개 레슨 · 연습 문제</p></div></a>
         <a class="menu-card c-talk" href="#/talk"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v1.5M11 3.5v1.5"/></svg></span><div><h3>실생활 회화</h3><p>상황별 대화 · 따라 쓰기 · 받아쓰기</p></div></a>
         <a class="menu-card c-chat" href="#/chat"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg></span><div><h3>AI 채팅</h3><p>대화하며 틀린 문장 교정</p></div></a>
-        ${L.code === "de" ? `<a class="menu-card wide" href="#/at"><span class="emo" style="font-size:22px">🇦🇹</span><div><h3>오스트리아 독일어</h3><p>Servus! 빈에서 쓰는 단어·표현·대화</p></div></a>
-        <a class="menu-card wide" href="#/ch"><span class="emo" style="font-size:22px">🇨🇭</span><div><h3>스위스 독일어</h3><p>Grüezi! 스위스에서 쓰는 단어·표현·대화</p></div></a>` : ""}
+        ${Object.entries(VARIANTS).filter(([, v]) => v.lc === L.code && window[v.data]).map(([k, v]) => `<a class="menu-card wide" href="#/${k}"><span class="emo" style="font-size:22px">${v.flag}</span><div><h3>${v.name}</h3><p>${v.card}</p></div></a>`).join("")}
         <a class="menu-card wide" href="#/vocab/wrong"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><div><h3>오답노트</h3><p>틀린 단어 ${wrongCount}개 다시 풀기</p></div></a>
       </div>
 
@@ -943,8 +943,11 @@
 
   /* ================= 🇦🇹 🇨🇭 지역 독일어 (오스트리아 · 스위스) ================= */
   const VARIANTS = {
-    at: { data: "AUSTRIA", flag: "🇦🇹", name: "오스트리아 독일어", where: "오스트리아", lang: "de-AT", bg: "#FBE3E3", tag: "같은 독일어, 다른 단어 · Servus aus Wien!" },
-    ch: { data: "SWISS", flag: "🇨🇭", name: "스위스 독일어", where: "스위스", lang: "de-CH", bg: "#FDE2E2", tag: "Grüezi! 말은 방언, 글은 표준어 · Merci vielmal!" },
+    at: { lc: "de", data: "AUSTRIA", flag: "🇦🇹", name: "오스트리아 독일어", where: "오스트리아", lang: "de-AT", bg: "#FBE3E3", tag: "같은 독일어, 다른 단어 · Servus aus Wien!", card: "Servus! 빈에서 쓰는 단어·표현·대화", std: "🇩🇪", stdName: "독일", note: "독일 사람도 대부분 알아들어요!" },
+    ch: { lc: "de", data: "SWISS", flag: "🇨🇭", name: "스위스 독일어", where: "스위스", lang: "de-CH", bg: "#FDE2E2", tag: "Grüezi! 말은 방언, 글은 표준어 · Merci vielmal!", card: "Grüezi! 스위스에서 쓰는 단어·표현·대화", std: "🇩🇪", stdName: "독일", note: "독일 사람도 대부분 알아들어요!" },
+    be: { lc: "fr", data: "BELGIQUE", flag: "🇧🇪", name: "벨기에 프랑스어", where: "벨기에", lang: "fr-BE", bg: "#FDF1C9", tag: "Septante, nonante! 브뤼셀·왈롱의 프랑스어", card: "Une fois! 브뤼셀에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "프랑스 사람도 대부분 알아들어요!" },
+    chfr: { lc: "fr", data: "SUISSE_FR", flag: "🇨🇭", name: "스위스 프랑스어", where: "스위스", lang: "fr-CH", bg: "#FDE2E2", tag: "Ça joue? 제네바·로잔의 프랑스어 (Suisse romande)", card: "Ça joue! 제네바·로잔에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "프랑스 사람도 대부분 알아들어요!" },
+    qc: { lc: "fr", data: "QUEBEC", flag: "🇨🇦", name: "캐나다 프랑스어 (퀘벡)", where: "퀘벡", lang: "fr-CA", bg: "#E3ECFB", tag: "Bienvenue! 몬트리올·퀘벡시티의 프랑스어", card: "Tu veux-tu? 퀘벡에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "발음 차이가 커서 처음엔 낯설 수 있어요!" },
   };
   function austria(tab, sub, key = "at") {
     const V = VARIANTS[key], A = window[V.data];
@@ -967,12 +970,12 @@
         $("#atList").innerHTML = list.map(([at, de, ko, c, ex, exKo]) => `
           <div class="card at-word">
             <div class="at-pair"><div><span class="at-tag">${V.flag}</span> <b class="at-de">${esc(at)}</b> ${atSay(at)}</div>
-              <div class="muted"><span class="at-tag de">🇩🇪</span> ${esc(de)}</div></div>
+              <div class="muted"><span class="at-tag de">${V.std}</span> ${esc(de)}</div></div>
             <div class="dict-ko">${esc(ko)}</div>
             <div class="dict-ex">${atSay(ex)} <span class="de">${esc(ex)}</span><div class="ko">${esc(exKo)}</div></div>
           </div>`).join("");
       };
-      body.innerHTML = `<p class="small muted" style="margin:0 4px 10px">${V.flag} ${V.where}에서 쓰는 말 · 🇩🇪 독일 표준어. 독일 사람도 대부분 알아들어요!</p>
+      body.innerHTML = `<p class="small muted" style="margin:0 4px 10px">${V.flag} ${V.where}에서 쓰는 말 · ${V.std} ${V.stdName} 표준어. ${V.note}</p>
         <div class="pill-group" id="atCats" style="margin:0 0 12px"><button class="on" data-c="">전체 ${A.words.length}</button>${cats.map((c) => `<button data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
         <div class="stack" id="atList"></div>`;
       $$("#atCats button").forEach((b) => (b.onclick = () => { $$("#atCats button").forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.c); }));
@@ -982,7 +985,7 @@
         <div class="card at-word">
           <div class="row-between"><b class="at-de">${esc(at)}</b><span>${atSay(at)}${atSay(at, 0.6)}</span></div>
           <div class="dict-ko">${esc(ko)}</div>
-          <div class="small muted">🇩🇪 ${esc(de)}</div>
+          <div class="small muted">${V.std} ${esc(de)}</div>
           <div class="small" style="margin-top:4px">💡 ${esc(when)}</div>
         </div>`).join("")}</div>`;
     } else if (tab === "dialog") {
@@ -1032,7 +1035,7 @@
     } else {
       body.innerHTML = `<div class="lesson">${A.grammar.map((gr) => `
         <div class="card"><h2>${esc(gr.h)}</h2>${gr.p.map((x) => `<p>${x}</p>`).join("")}
-          <table class="tbl"><thead><tr><th>${V.flag} ${V.where}</th><th>🇩🇪 독일</th><th>뜻</th></tr></thead>
+          <table class="tbl"><thead><tr><th>${V.flag} ${V.where}</th><th>${V.std} ${V.stdName}</th><th>뜻</th></tr></thead>
           <tbody>${gr.examples.map(([at, de, ko]) => `<tr><td class="hl">${esc(at)} ${atSay(at)}</td><td>${esc(de) || "—"}</td><td>${esc(ko)}</td></tr>`).join("")}</tbody></table>
         </div>`).join("")}</div>`;
     }
@@ -1046,21 +1049,21 @@
       if (it.kind === "phrase") {
         const [at, de, ko] = it.p;
         const opts = shuffle([ko, ...shuffle(A.phrases.filter((x) => x !== it.p)).slice(0, 3).map((x) => x[2])]);
-        return { kind: "choice", label: `이 ${V.where} 표현의 뜻은?`, prompt: `<div class="q-word sm">${esc(at)}</div>`, sayFirst: at, sayLang: V.lang, options: opts.map(esc), answer: opts.indexOf(ko), explain: `${V.flag} <b>${esc(at)}</b> = 🇩🇪 ${esc(de)} · ${esc(ko)}` };
+        return { kind: "choice", label: `이 ${V.where} 표현의 뜻은?`, prompt: `<div class="q-word sm">${esc(at)}</div>`, sayFirst: at, sayLang: V.lang, options: opts.map(esc), answer: opts.indexOf(ko), explain: `${V.flag} <b>${esc(at)}</b> = ${V.std} ${esc(de)} · ${esc(ko)}` };
       }
       const [at, de, ko, , ex, exKo] = it.w;
       const others = shuffle(A.words.filter((x) => x !== it.w)).slice(0, 3);
-      const exp = `${V.flag} <b>${esc(at)}</b> = 🇩🇪 ${esc(de)} · ${esc(ko)}<div class="ex"><div><div style="font-weight:700">${esc(ex)}</div><div class="small">${esc(exKo)}</div></div></div>`;
+      const exp = `${V.flag} <b>${esc(at)}</b> = ${V.std} ${esc(de)} · ${esc(ko)}<div class="ex"><div><div style="font-weight:700">${esc(ex)}</div><div class="small">${esc(exKo)}</div></div></div>`;
       if (it.kind === "at2de") {
         const opts = shuffle([de, ...others.map((x) => x[1])]);
-        return { kind: "choice", label: "독일 표준어로는?", prompt: `<div class="q-word sm">${V.flag} ${esc(at)}</div><div class="q-sub">${esc(ko)}</div>`, sayFirst: at, sayLang: V.lang, options: opts.map(esc), answer: opts.indexOf(de), explain: exp };
+        return { kind: "choice", label: `${V.stdName} 표준어로는?`, prompt: `<div class="q-word sm">${V.flag} ${esc(at)}</div><div class="q-sub">${esc(ko)}</div>`, sayFirst: at, sayLang: V.lang, options: opts.map(esc), answer: opts.indexOf(de), explain: exp };
       }
       const opts = shuffle([at, ...others.map((x) => x[0])]);
-      return { kind: "choice", label: `${V.where}에서는 뭐라고 할까요?`, prompt: `<div class="q-word sm">${esc(ko)}</div><div class="q-sub">🇩🇪 ${esc(de)}</div>`, options: opts.map(esc), answer: opts.indexOf(at), explain: exp };
+      return { kind: "choice", label: `${V.where}에서는 뭐라고 할까요?`, prompt: `<div class="q-word sm">${esc(ko)}</div><div class="q-sub">${V.std} ${esc(de)}</div>`, options: opts.map(esc), answer: opts.indexOf(at), explain: exp };
     });
     runQuiz({
-      questions: qs, backHref: "#/${key}", xpPer: 10,
-      onDone: (r) => quizResult({ r, title: "${V.flag} ${V.name} 퀴즈", again: "#/${key}/quiz", back: "#/${key}", backLabel: `${V.name}로` }),
+      questions: qs, backHref: `#/${key}`, xpPer: 10,
+      onDone: (r) => quizResult({ r, title: `${V.flag} ${V.name} 퀴즈`, again: `#/${key}/quiz`, back: `#/${key}`, backLabel: `${V.name}로` }),
     });
   }
 

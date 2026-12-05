@@ -71,7 +71,7 @@ function collect(kind) {
   if (kind === "vocab" || kind === "all") {
     for (const lvl of Object.keys(W.VOCAB)) for (const w of W.VOCAB[lvl]) { add(w.de, "ben"); add(w.ex, "w528"); }
   }
-  for (const A of (kind === "austria" || kind === "all") ? [W.AUSTRIA, W.SWISS].filter(Boolean) : []) {
+  for (const A of (kind === "austria" || kind === "all") ? [W.AUSTRIA, W.SWISS, W.BELGIQUE, W.SUISSE_FR, W.QUEBEC].filter(Boolean) : []) {
     A.words.forEach(([at, , , , ex]) => { add(at, "ben"); add(ex, "w528"); });
     A.phrases.forEach(([at]) => { add(at, "ben"); at.split(" / ").forEach((x) => add(x, "ben")); });
     A.dialogues.forEach((d) => d.lines.forEach(([who, de]) => add(de, who === "me" ? "w528" : "ben")));
