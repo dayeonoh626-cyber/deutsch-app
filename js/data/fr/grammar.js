@@ -1,7 +1,7 @@
 /* 프랑스어 문법 레슨 — A1 */
 window.GRAMMAR = [
   {
-    id: "fr-etre-avoir", level: "A1", emoji: "🧱", title: "être & avoir", sub: "~이다 / 가지고 있다",
+    id: "fr-etre-avoir", level: "A1", week: 2, emoji: "🧱", title: "être & avoir", sub: "~이다 / 가지고 있다",
     sections: [
       { h: "가장 중요한 두 동사", p: ["<b>être</b>는 '~이다, ~에 있다', <b>avoir</b>는 '가지고 있다'예요. 둘 다 불규칙이라 통째로 외워요."],
         table: { head: ["주어", "être", "avoir"], rows: [["je", "suis", "ai (j'ai)"], ["tu", "es", "as"], ["il / elle / on", "est", "a"], ["nous", "sommes", "avons"], ["vous", "êtes", "avez"], ["ils / elles", "sont", "ont"]] },
@@ -19,7 +19,7 @@ window.GRAMMAR = [
     ],
   },
   {
-    id: "fr-articles", level: "A1", emoji: "🏷️", title: "명사의 성과 관사", sub: "le · la · l' · les · un · une · du",
+    id: "fr-articles", level: "A1", week: 3, emoji: "🏷️", title: "명사의 성과 관사", sub: "le · la · l' · les · un · une · du",
     sections: [
       { h: "모든 명사는 남성 아니면 여성", p: ["프랑스어 명사는 <b>남성(m)</b>과 <b>여성(f)</b>이 있어요. 단어를 외울 때 꼭 관사와 함께 외워요."],
         table: { head: ["", "남성", "여성", "모음 앞", "복수"], rows: [["정관사 (그 ~)", "le livre", "la table", "l'école", "les livres"], ["부정관사 (어떤 ~)", "un livre", "une table", "un ami / une amie", "des livres"], ["부분관사 (약간의 ~)", "du pain", "de la soupe", "de l'eau", "des pâtes"]] },
@@ -34,7 +34,7 @@ window.GRAMMAR = [
     ],
   },
   {
-    id: "fr-present", level: "A1", emoji: "⚙️", title: "현재형 (-er · -ir · -re 동사)", sub: "parler · finir · attendre",
+    id: "fr-present", level: "A1", week: 5, emoji: "⚙️", title: "현재형 (-er · -ir · -re 동사)", sub: "parler · finir · attendre",
     sections: [
       { h: "규칙 동사 세 가지", p: ["동사원형의 어미를 떼고 인칭 어미를 붙여요. 동사의 90%가 <b>-er</b> 동사예요."],
         table: { head: ["주어", "parler (-er)", "finir (-ir)", "attendre (-re)"], rows: [["je", "parle", "finis", "attends"], ["tu", "parles", "finis", "attends"], ["il / elle", "parle", "finit", "attend"], ["nous", "parlons", "finissons", "attendons"], ["vous", "parlez", "finissez", "attendez"], ["ils / elles", "parlent", "finissent", "attendent"]] },
@@ -49,7 +49,7 @@ window.GRAMMAR = [
     ],
   },
   {
-    id: "fr-negation", level: "A1", emoji: "🚫", title: "부정문 ne … pas", sub: "Je ne parle pas · pas de · ne … jamais",
+    id: "fr-negation", level: "A1", week: 2, emoji: "🚫", title: "부정문 ne … pas", sub: "Je ne parle pas · pas de · ne … jamais",
     sections: [
       { h: "동사를 ne 와 pas 로 감싸요", p: ["부정문은 <b>ne + 동사 + pas</b>예요. 모음 앞에서 ne는 <b>n'</b>이 돼요."],
         examples: [["Je ne parle pas allemand.", "나는 독일어를 못 한다."], ["Il n'aime pas le café.", "그는 커피를 좋아하지 않는다."], ["Je n'ai pas de voiture.", "나는 차가 없다."]],
@@ -63,7 +63,7 @@ window.GRAMMAR = [
     ],
   },
   {
-    id: "fr-adjectifs", level: "A1", emoji: "🎨", title: "형용사 일치와 위치", sub: "un petit chat · une robe noire",
+    id: "fr-adjectifs", level: "A1", week: 3, emoji: "🎨", title: "형용사 일치와 위치", sub: "un petit chat · une robe noire",
     sections: [
       { h: "명사의 성·수에 맞추기", p: ["형용사는 명사에 맞춰 여성이면 <b>-e</b>, 복수면 <b>-s</b>를 붙여요."],
         table: { head: ["남성", "여성", "남성 복수", "여성 복수"], rows: [["petit", "petite", "petits", "petites"], ["noir", "noire", "noirs", "noires"], ["rouge", "rouge", "rouges", "rouges"], ["blanc", "blanche", "blancs", "blanches"], ["beau", "belle", "beaux", "belles"], ["nouveau", "nouvelle", "nouveaux", "nouvelles"], ["vieux", "vieille", "vieux", "vieilles"]] } },
@@ -77,7 +77,7 @@ window.GRAMMAR = [
     ],
   },
   {
-    id: "fr-questions", level: "A1", emoji: "❓", title: "의문문 만들기", sub: "est-ce que · 도치 · quel · où",
+    id: "fr-questions", level: "A1", week: 2, emoji: "❓", title: "의문문 만들기", sub: "est-ce que · 도치 · quel · où",
     sections: [
       { h: "예/아니요 질문 세 가지", p: ["같은 질문을 세 가지로 말할 수 있어요. 말할 때는 ①, 격식 있게는 ③을 써요."],
         table: { head: ["방법", "예"], rows: [["① 억양만 올리기", "Tu parles français ?"], ["② Est-ce que + 문장", "Est-ce que tu parles français ?"], ["③ 동사-주어 도치", "Parles-tu français ?"]] },
@@ -92,7 +92,7 @@ window.GRAMMAR = [
     ],
   },
   {
-    id: "fr-aller", level: "A1", emoji: "🚶", title: "aller · à + 관사 · 근접미래", sub: "Je vais au musée · Je vais manger",
+    id: "fr-aller", level: "A1", week: 10, emoji: "🚶", title: "aller · à + 관사 · 근접미래", sub: "Je vais au musée · Je vais manger",
     sections: [
       { h: "aller (가다)", table: { head: ["주어", "aller"], rows: [["je", "vais"], ["tu", "vas"], ["il / elle", "va"], ["nous", "allons"], ["vous", "allez"], ["ils / elles", "vont"]] },
         p: ["'~에 가다'의 <b>à</b>는 정관사와 합쳐져요: à + le = <b>au</b>, à + les = <b>aux</b>. à la, à l'는 그대로예요."],
@@ -107,7 +107,7 @@ window.GRAMMAR = [
     ],
   },
   {
-    id: "fr-possessifs", level: "A1", emoji: "👜", title: "소유 형용사", sub: "mon · ma · mes · son · sa · leur",
+    id: "fr-possessifs", level: "A1", week: 9, emoji: "👜", title: "소유 형용사", sub: "mon · ma · mes · son · sa · leur",
     sections: [
       { h: "명사의 성·수에 맞춰요", p: ["소유 형용사는 <b>소유자가 아니라 뒤에 오는 명사</b>의 성·수에 맞춰요. son livre는 '그의 책'도 '그녀의 책'도 돼요."],
         table: { head: ["", "남성", "여성", "복수"], rows: [["내", "mon", "ma", "mes"], ["네", "ton", "ta", "tes"], ["그·그녀의", "son", "sa", "ses"], ["우리", "notre", "notre", "nos"], ["당신·너희의", "votre", "votre", "vos"], ["그들의", "leur", "leur", "leurs"]] },

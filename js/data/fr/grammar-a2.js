@@ -1,7 +1,7 @@
 /* 프랑스어 문법 레슨 — A2 */
 window.GRAMMAR = (window.GRAMMAR || []).concat([
   {
-    id: "fr-passe-compose", level: "A2", emoji: "⏮️", title: "복합과거 (passé composé)", sub: "j'ai mangé · je suis allé(e)",
+    id: "fr-passe-compose", level: "A1", week: 12, emoji: "⏮️", title: "복합과거 (passé composé)", sub: "j'ai mangé · je suis allé(e)",
     sections: [
       { h: "avoir / être + 과거분사", p: ["'~했다'처럼 <b>끝난 한 번의 일</b>을 말할 때 써요. 조동사 <b>avoir</b> 또는 <b>être</b>의 현재형 + <b>과거분사</b>."],
         table: { head: ["원형", "과거분사", "예"], rows: [["-er: parler", "parlé", "j'ai parlé"], ["-ir: finir", "fini", "tu as fini"], ["-re: attendre", "attendu", "il a attendu"], ["faire", "fait", "nous avons fait"], ["prendre", "pris", "vous avez pris"], ["voir · lire · boire", "vu · lu · bu", "ils ont vu"], ["être · avoir", "été · eu", "j'ai été · j'ai eu"]] },
@@ -19,7 +19,7 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
   },
   {
-    id: "fr-imparfait", level: "A2", emoji: "🎞️", title: "반과거 (imparfait)", sub: "je regardais · c'était",
+    id: "fr-imparfait", level: "A2", week: 29, emoji: "🎞️", title: "반과거 (imparfait)", sub: "je regardais · c'était",
     sections: [
       { h: "과거의 배경 · 습관 · 묘사", p: ["'~하곤 했다, ~하고 있었다, ~였다'처럼 <b>과거의 상태·습관·배경</b>을 말할 때 써요.", "만드는 법: 현재형 <b>nous</b> 형태에서 -ons 를 떼고 어미를 붙여요. 예외는 être (ét-) 하나뿐!"],
         table: { head: ["주어", "어미", "parler (nous parl-ons)", "finir (nous finiss-ons)", "être (ét-)"], rows: [["je", "-ais", "parlais", "finissais", "étais"], ["tu", "-ais", "parlais", "finissais", "étais"], ["il / elle", "-ait", "parlait", "finissait", "était"], ["nous", "-ions", "parlions", "finissions", "étions"], ["vous", "-iez", "parliez", "finissiez", "étiez"], ["ils / elles", "-aient", "parlaient", "finissaient", "étaient"]] },
@@ -34,7 +34,7 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
   },
   {
-    id: "fr-pc-imparfait", level: "A2", emoji: "⚖️", title: "복합과거 vs 반과거", sub: "사건 vs 배경",
+    id: "fr-pc-imparfait", level: "A2", week: 30, emoji: "⚖️", title: "복합과거 vs 반과거", sub: "사건 vs 배경",
     sections: [
       { h: "무대(반과거)와 사건(복합과거)", p: ["이야기를 할 때 <b>배경·진행 중이던 일</b>은 반과거, 그 위에 <b>끼어든 사건·한 번 끝난 일</b>은 복합과거예요."],
         table: { head: ["반과거 (imparfait)", "복합과거 (passé composé)"], rows: [["…하고 있었다 (진행)", "…했다 (한 번, 끝남)"], ["…하곤 했다 (습관)", "갑자기, 그때 (사건)"], ["묘사: 날씨, 기분, 나이", "몇 번, 얼마 동안 (정해진 횟수·기간)"], ["avant, souvent, tous les jours", "hier, soudain, un jour, deux fois"]] },
@@ -49,7 +49,7 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
   },
   {
-    id: "fr-pronoms", level: "A2", emoji: "🎯", title: "목적어 대명사", sub: "le · la · les · lui · leur",
+    id: "fr-pronoms", level: "A2", week: 22, emoji: "🎯", title: "목적어 대명사", sub: "le · la · les · lui · leur",
     sections: [
       { h: "직접목적어 (을/를)", p: ["이미 말한 사물·사람을 다시 말하지 않고 대명사로 바꿔요. 대명사는 <b>동사 바로 앞</b>에 와요."],
         table: { head: ["", "직접 (을/를)", "간접 (à + 사람, ~에게)"], rows: [["나", "me (m')", "me (m')"], ["너", "te (t')", "te (t')"], ["그 / 그녀 / 그것", "le / la (l')", "lui"], ["우리", "nous", "nous"], ["너희 / 당신", "vous", "vous"], ["그들 / 그것들", "les", "leur"]] },
@@ -66,7 +66,7 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
   },
   {
-    id: "fr-pronominaux", level: "A2", emoji: "🪞", title: "대명동사", sub: "se lever · s'habiller",
+    id: "fr-pronominaux", level: "A1", week: 9, emoji: "🪞", title: "대명동사", sub: "se lever · s'habiller",
     sections: [
       { h: "자기 자신에게 하는 동작", p: ["'(스스로) 일어나다, 씻다, 옷을 입다'처럼 동작이 주어 자신에게 돌아오는 동사예요. 주어에 맞는 <b>재귀대명사</b>를 동사 앞에 놓아요."],
         table: { head: ["주어", "대명사", "se lever", "s'habiller"], rows: [["je", "me (m')", "me lève", "m'habille"], ["tu", "te (t')", "te lèves", "t'habilles"], ["il / elle", "se (s')", "se lève", "s'habille"], ["nous", "nous", "nous levons", "nous habillons"], ["vous", "vous", "vous levez", "vous habillez"], ["ils / elles", "se (s')", "se lèvent", "s'habillent"]] },
@@ -83,7 +83,7 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
   },
   {
-    id: "fr-futur", level: "A2", emoji: "🔮", title: "단순미래 (futur simple)", sub: "je parlerai · j'irai",
+    id: "fr-futur", level: "A1", week: 17, emoji: "🔮", title: "단순미래 (futur simple)", sub: "je parlerai · j'irai",
     sections: [
       { h: "원형 + 어미", p: ["'~할 것이다'. 동사원형(‑re 동사는 e 를 빼고)에 avoir 현재형과 닮은 어미를 붙여요."],
         table: { head: ["주어", "어미", "parler", "prendre"], rows: [["je", "-ai", "parlerai", "prendrai"], ["tu", "-as", "parleras", "prendras"], ["il / elle", "-a", "parlera", "prendra"], ["nous", "-ons", "parlerons", "prendrons"], ["vous", "-ez", "parlerez", "prendrez"], ["ils / elles", "-ont", "parleront", "prendront"]] },
@@ -100,7 +100,7 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
   },
   {
-    id: "fr-comparatif", level: "A2", emoji: "📏", title: "비교급과 최상급", sub: "plus · moins · aussi · le plus",
+    id: "fr-comparatif", level: "A2", week: 20, emoji: "📏", title: "비교급과 최상급", sub: "plus · moins · aussi · le plus",
     sections: [
       { h: "비교급", p: ["형용사 앞에 <b>plus</b>(더), <b>moins</b>(덜), <b>aussi</b>(만큼)를 놓고 비교 대상 앞에 <b>que</b>. 형용사는 주어에 맞춰요."],
         table: { head: ["", "형용사", "명사", "동사"], rows: [["더", "plus grand(e) que", "plus de livres que", "travailler plus que"], ["덜", "moins cher que", "moins d'argent que", "dormir moins que"], ["만큼", "aussi belle que", "autant d'amis que", "manger autant que"]] },
@@ -118,7 +118,7 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
   },
   {
-    id: "fr-y-en", level: "A2", emoji: "📍", title: "대명사 y 와 en", sub: "j'y vais · j'en veux",
+    id: "fr-y-en", level: "A2", week: 23, emoji: "📍", title: "대명사 y 와 en", sub: "j'y vais · j'en veux",
     sections: [
       { h: "y = 거기 (à + 장소·사물)", p: ["<b>à / en / chez + 장소</b>, 그리고 <b>à + 사물</b>(penser à, réfléchir à)을 대신해요. 동사 앞에 놓아요."],
         examples: [["— Tu vas à Paris ? — Oui, j'y vais.", "— 파리 가? — 응, 거기 가."], ["Je pense à mon voyage. → J'y pense.", "여행 생각을 한다. → 그걸 생각한다."], ["On y va !", "가자!"]] },

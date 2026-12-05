@@ -771,7 +771,8 @@
 
   /* ================= GRAMMAR ================= */
   function grammarHome() {
-    const groups = LEVELS.map((L) => ({ L, items: GRAMMAR.filter((g) => g.level === L) })).filter((g) => g.items.length);
+    // 학습지 주차(week)가 있으면 그 순서대로 (프랑스어: 가벼운학습지 커리큘럼)
+    const groups = LEVELS.map((L) => ({ L, items: GRAMMAR.filter((g) => g.level === L).sort((a, b) => (a.week || 0) - (b.week || 0)) })).filter((g) => g.items.length);
     view.innerHTML = `
       <div class="page-head"><h1>문법</h1><p>짧게 배우고, 익숙해질 때까지 반복해요</p></div>
       ${(() => { const t = GRAMMAR.reduce((a, g) => { const m = gMastery(g); a[0] += m.mastered; a[1] += m.total; return a; }, [0, 0]);
@@ -782,7 +783,7 @@
           ${g.items.map((it) => {
             const m = gMastery(it);
             return `<a class="list-item" href="#/grammar/${it.id}"><span class="ico">${it.emoji}</span>
-              <div class="body"><div class="t">${esc(it.title)}</div><div class="s">${esc(it.sub)}</div>
+              <div class="body"><div class="t">${esc(it.title)}</div><div class="s">${it.week ? `📘 ${it.week}주차 · ` : ""}${esc(it.sub)}</div>
                 ${m.seen ? `<div class="gm-bar sm"><i style="width:${(m.mastered / m.total) * 100}%"></i></div>` : ""}</div>
               ${m.seen ? `<span class="done-badge">${m.mastered}/${m.total}</span>` : `<span class="chev">›</span>`}</a>`;
           }).join("")}
@@ -794,7 +795,7 @@
     if (!g) return (location.hash = "#/grammar");
     view.innerHTML = `
       <a class="back" href="#/grammar">‹ 문법</a>
-      <div class="page-head"><div class="row">${lvlBadge(g.level)}<span class="muted small" style="font-weight:700">${esc(g.sub)}</span></div><h1 style="margin-top:4px">${g.emoji} ${esc(g.title)}</h1></div>
+      <div class="page-head"><div class="row">${lvlBadge(g.level)}<span class="muted small" style="font-weight:700">${g.week ? `📘 학습지 ${g.week}주차 · ` : ""}${esc(g.sub)}</span></div><h1 style="margin-top:4px">${g.emoji} ${esc(g.title)}</h1></div>
       <div class="lesson">
         ${g.sections.map((s) => `
           <div class="card">
