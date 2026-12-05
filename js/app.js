@@ -87,9 +87,9 @@
   // 앱 로고(홈 화면 아이콘과 같은 모양): 겹친 말풍선 A · 가
   function brandLogo() {
     return `<svg viewBox="0 0 512 512" aria-hidden="true">
-      <rect width="512" height="512" rx="120" fill="#F6EFE6"/>
-      <path d="M256 120c96 0 162 54 162 128s-66 128-162 128c-20 0-39-2-56-7l-62 39c-8 5-17-3-14-11l16-52c-30-23-48-57-48-97 0-74 68-128 164-128z" fill="#FF6B57"/>
-      <circle cx="198" cy="250" r="21" fill="#26314F"/><circle cx="256" cy="250" r="21" fill="#26314F"/><circle cx="314" cy="250" r="21" fill="#26314F"/></svg>`;
+      <rect width="512" height="512" rx="120" fill="#17181C"/>
+      <path d="M256 120c96 0 162 54 162 128s-66 128-162 128c-20 0-39-2-56-7l-62 39c-8 5-17-3-14-11l16-52c-30-23-48-57-48-97 0-74 68-128 164-128z" fill="#C4532F"/>
+      <circle cx="198" cy="250" r="21" fill="#fff"/><circle cx="256" cy="250" r="21" fill="#fff"/><circle cx="314" cy="250" r="21" fill="#fff"/></svg>`;
   }
   $$("[data-mascot]").forEach((el) => (el.innerHTML = brandLogo()));
 
