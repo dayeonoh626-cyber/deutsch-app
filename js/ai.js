@@ -156,7 +156,7 @@ Answer only with the JSON object.`;
       appCheck = ac.initializeAppCheck(app, { provider: CFG.recaptchaEnterprise === false ? new ac.ReCaptchaV3Provider(site) : new ac.ReCaptchaEnterpriseProvider(site), isTokenAutoRefreshEnabled: true });
     }
     const ai = aiMod.getAI(app, { backend: new aiMod.GoogleAIBackend() });
-    gem = { key, mod: aiMod, ai, appCheckToken: () => (appCheck ? acMod.getToken(appCheck).catch(() => null) : null) };
+    gem = { key, mod: aiMod, ai, app, base, appCheckToken: () => (appCheck ? acMod.getToken(appCheck).catch(() => null) : null) };
     return gem;
   }
 
@@ -240,6 +240,32 @@ Answer only with the JSON object.`;
     const data = parseReply(text);
     return { data, assistantEntry: { role: "model", parts: [{ text }] } };
   }
+
+  // 아무 JSON이나 만들어 받기 (피드 게시물 등) — 채팅과 같은 무료 Gemini 모델 순서로 시도
+  async function generateJSON({ system, prompt, timeout = 45000, temperature = 1 }) {
+    const g = await geminiClient();
+    const chain = [geminiModel(), CFG.geminiFallbackModel, ...(CFG.geminiExtraFallbacks || [])].filter((m, i, a) => m && a.indexOf(m) === i);
+    const usable = chain.filter((m) => !(skipUntil[m] > Date.now()));
+    let lastErr;
+    for (const m of usable.length ? usable : chain) {
+      try {
+        const model = g.mod.getGenerativeModel(g.ai, { model: m, systemInstruction: system, generationConfig: { responseMimeType: "application/json", temperature } });
+        const text = await Promise.race([
+          model.generateContent(prompt).then((r) => r.response.text()),
+          new Promise((_, rej) => setTimeout(() => rej(friendly("TIMEOUT", "AI가 응답하지 않아요.")), timeout)),
+        ]);
+        return JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ""));
+      } catch (e) {
+        lastErr = e && (e.code === "TIMEOUT" || e instanceof SyntaxError) ? e : geminiError(e);
+        if (lastErr.code === "RATE") { skipUntil[m] = Date.now() + 10 * 60000; try { localStorage.setItem("deutsch-app-gskip", JSON.stringify(skipUntil)); } catch (e2) {} }
+        if (lastErr.code && !["RATE", "MODEL", "TIMEOUT", "UNKNOWN", "NETWORK"].includes(lastErr.code)) throw lastErr;
+      }
+    }
+    throw lastErr;
+  }
+
+  // 같은 Firebase 앱(로그인·동기화에도 씀)
+  async function firebaseApp() { const g = await geminiClient(); return g; }
 
   /* ================= Claude (API 키) ================= */
   let sdkPromise = null;
@@ -364,7 +390,7 @@ Answer only with the JSON object.`;
   }
 
   return {
-    warm, diagnose, assistantEntry, chat, userEntry, provider, setProvider, isReady,
+    warm, diagnose, assistantEntry, chat, userEntry, provider, setProvider, isReady, generateJSON, firebaseApp,
     getKey, setKey,
     firebaseConfig, firebaseSource, parseFirebaseConfig, setFirebaseConfig,
     recaptchaKey, setRecaptchaKey, geminiModel, setGeminiModel,

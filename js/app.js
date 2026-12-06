@@ -354,6 +354,7 @@
         if (VARIANTS[parts[0]] && VARIANTS[parts[0]].lc === L.code && window[VARIANTS[parts[0]].data]) return austria(parts[1] || "words", parts[2], parts[0]);
         return home();
       case "lang": return langSoon(parts[1]);
+      case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, onCleanup, addXP, sub: parts[1] });
       case "chat": return chatView();
       case "settings": return settingsView();
       default: return home();

@@ -77,7 +77,7 @@ p { margin: 0; }
 .tabbar {
   position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
   width: min(600px, 100%); z-index: 30;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(6, 1fr);
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
   padding: 6px 8px env(safe-area-inset-bottom);
   background: rgba(255, 255, 255, .94);
@@ -725,3 +725,57 @@ input[type=range], input[type=checkbox] { accent-color: var(--ink) !important; }
 .vol-row { display: flex; align-items: center; gap: 10px; }
 .vol-row input { flex: 1; accent-color: var(--primary); }
 .vol-num { font-variant-numeric: tabular-nums; }
+
+/* ================= 📱 피드 (SNS) ================= */
+.f-top { display: flex; align-items: center; gap: 10px; margin: 4px 2px 10px; }
+.f-logo { font-family: var(--serif); font-size: 32px; font-weight: 400; flex: 1; }
+.f-saved { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; }
+.f-refresh { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 18px; cursor: pointer; }
+.f-stories { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: none; }
+.f-stories::-webkit-scrollbar { display: none; }
+.f-stories button { flex: none; background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; color: var(--ink); }
+.f-stories .ring { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 25px; background: var(--card); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #E4C3B5; }
+.f-stories button.on .ring { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.f-stories small { font-size: 11px; font-weight: 600; max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f-post { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); margin-bottom: 16px; overflow: hidden; padding-bottom: 12px; }
+.f-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.f-ava { width: 34px; height: 34px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--accent); }
+.f-who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.f-who b { font-size: 14px; } .f-who span { font-size: 12px; color: var(--muted); }
+.f-tag { font-size: 11.5px; font-weight: 700; background: var(--bg-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.f-img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--bg-soft); user-select: none; -webkit-user-select: none; }
+.f-img img { width: 106%; height: 106%; object-fit: cover; object-position: left top; display: block; } /* 오른쪽 아래 워터마크 잘라내기 */
+.f-img .f-emo { display: none; }
+.f-img.noimg { display: grid; place-items: center; aspect-ratio: 4 / 3; }
+.f-img.noimg .f-emo { display: block; font-size: 72px; }
+.f-heart { position: absolute; inset: 0; display: grid; place-items: center; font-size: 96px; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.35); opacity: 0; transform: scale(.4); pointer-events: none; }
+.f-img.pop .f-heart { animation: fheart .8s var(--ease); }
+@keyframes fheart { 15% { opacity: 1; transform: scale(1.1); } 30% { transform: scale(.95); } 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+.f-actions { display: flex; align-items: center; gap: 4px; padding: 8px 8px 2px; }
+.f-actions button { background: none; border: 0; font-size: 23px; padding: 4px 6px; cursor: pointer; line-height: 1; color: var(--ink); }
+.f-like { color: #c9c6bf !important; transition: transform .15s; }
+.f-like.on { color: #E0245E !important; transform: scale(1.12); }
+.f-slc { font-size: 12px; font-weight: 700; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 5px 10px; cursor: pointer; }
+.f-likes { font-weight: 700; font-size: 14px; padding: 2px 14px; }
+.f-cap { padding: 4px 14px 0; font-size: 15px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.f-cap.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.f-cap .ht { color: var(--sky); }
+mark.sl { background: linear-gradient(transparent 62%, #F6D9CC 62%); color: inherit; font-weight: 700; cursor: pointer; padding: 0 1px; border-radius: 2px; }
+.f-more, .f-call { background: none; border: 0; color: var(--muted); font-size: 14px; padding: 4px 14px; cursor: pointer; font-weight: 600; display: block; }
+.f-ko { margin: 8px 14px 0; padding: 10px 12px; background: var(--bg); border-radius: 12px; font-size: 14px; line-height: 1.55; color: #3c3f46; }
+.f-sls { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; }
+.f-slx { border: 1px solid #EBC9BA; background: #FFF8F4; border-radius: 10px; padding: 6px 10px; font-size: 13px; cursor: pointer; text-align: left; color: var(--ink); }
+.f-slx b { color: var(--accent); }
+.f-cms, .f-cms-all { padding: 0 14px; }
+.f-cm { font-size: 14px; line-height: 1.5; padding: 5px 0; cursor: pointer; }
+.f-cml { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.f-cmko { font-size: 13px; color: var(--muted); margin-top: 1px; }
+.f-ai { display: flex; justify-content: center; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; padding: 12px; }
+.f-ai[hidden] { display: none; }
+.f-pop { position: fixed; inset: 0; background: rgba(23,24,28,.35); z-index: 60; display: flex; align-items: flex-end; justify-content: center; animation: fadeIn .2s; }
+.f-pop-card { background: var(--card); width: 100%; max-width: 520px; border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); animation: slideUp .25s var(--ease); }
+.f-psave { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+.f-psave.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } }
+@keyframes fadeIn { from { opacity: 0; } }
+.f-post [hidden] { display: none !important; }
