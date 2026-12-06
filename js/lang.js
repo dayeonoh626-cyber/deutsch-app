@@ -83,7 +83,7 @@
   const READY = Object.keys(FILES);
   let code = localStorage.getItem("mallang-lang") || "de";
   if (!READY.includes(code)) code = "de";
-  window.LANG = Object.assign({ code, READY, FILES }, INFO[code]);
+  window.LANG = Object.assign({ code, READY, FILES, INFO }, INFO[code]);
   document.documentElement.lang = code;
   FILES[code].forEach((f) => document.write('<script src="js/data/' + f + '"><\/script>'));
 })();

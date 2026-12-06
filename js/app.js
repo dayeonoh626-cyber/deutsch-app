@@ -61,7 +61,7 @@
   S.settings = Object.assign(structuredClone(DEFAULTS.settings), S.settings);
   S.vocab = Object.assign(structuredClone(DEFAULTS.vocab), S.vocab);
   function save() {
-    try { localStorage.setItem(STORE, JSON.stringify(S)); }
+    try { localStorage.setItem(STORE, JSON.stringify(S)); if (window.Sync) Sync.dirty(STORE); }
     catch (e) { toast("저장 공간이 부족해요. 채팅 기록을 새로 시작해 주세요."); }
   }
 
@@ -1552,6 +1552,7 @@
     const st = S.settings;
     view.innerHTML = `
       <div class="page-head"><h1>설정</h1><p>학습 환경을 내 맘대로 바꿔요</p></div>
+      <div id="syncCard"></div>
 
       <div class="section-title">🔊 소리</div>
       <div class="card stack">
@@ -1598,7 +1599,8 @@
           ${L.READY.includes(c.code) ? `<span class="chip chip-on">공부 중</span>` : ""}
         </div>`).join("")}
       </div>
-      <p class="center small muted" style="margin-top:20px">Mallang · 학습 기록은 이 브라우저에 저장돼요</p>`;
+      <p class="center small muted" style="margin-top:20px">Mallang · 학습 기록은 이 브라우저에 저장돼요 (로그인하면 다른 기기와 동기화)</p>`;
+    if (window.Sync) onCleanup(Sync.mount($("#syncCard"), toast));
 
     const volV = () => ($("#volV").textContent = Speech.getLevel() + " / 10");
     volV();
