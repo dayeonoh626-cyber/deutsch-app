@@ -8,13 +8,15 @@ window.VOCAB_LEVELS = [
   { id: "B2", name: "B2 · 중상급", desc: "토론·뉴스·글쓰기 수준의 단어" },
   { id: "C1", name: "C1 · 고급", desc: "학술·업무·시사, 미묘한 뉘앙스까지 표현하는 단어" },
   { id: "ART", name: "🎨 미술·공예", desc: "재료·도구·기법·작품 비평·전시 용어", special: true },
+  { id: "SLANG", name: "😎 슬랭·구어", desc: "현지 친구들이 진짜 쓰는 말 · 업데이트마다 추가돼요", special: true, short: "슬랭" },
+  { id: "CULT", name: "🏛️ 문화 단어", desc: "음식·명절·생활 습관처럼 그 나라 사람들이 공유하는 가치가 담긴 말", special: true, short: "문화" },
 ];
 window.VOCAB = (function () {
   const more = window.VOCAB_MORE || {};
   const out = {};
-  const seen = { gen: new Set(), art: new Set() };
+  const seen = { gen: new Set() }; // 특별 단어장(미술·슬랭·문화)은 각자 따로 중복 검사
   for (const L of window.VOCAB_LEVELS) {
-    const set = L.id === "ART" ? seen.art : seen.gen;
+    const set = L.special ? (seen[L.id] = seen[L.id] || new Set()) : seen.gen;
     const rows = (more[L.id] || []).filter((r) => { const k = r[0].toLowerCase(); if (set.has(k)) return false; set.add(k); return true; });
     out[L.id] = rows.map((r, i) => ({ id: L.id + "-" + i, level: L.id, de: r[0], ko: r[1], ex: r[2], exKo: r[3] }));
   }

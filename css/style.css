@@ -779,3 +779,5 @@ mark.sl { background: linear-gradient(transparent 62%, #F6D9CC 62%); color: inhe
 @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } }
 @keyframes fadeIn { from { opacity: 0; } }
 .f-post [hidden] { display: none !important; }
+.lvl-SLANG { color: var(--sky); }
+.lvl-CULT { color: var(--mint); }

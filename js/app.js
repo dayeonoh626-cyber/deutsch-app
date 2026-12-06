@@ -166,7 +166,9 @@
   // ★ 단어 저장 버튼 (어디서 눌러도 같은 단어의 별이 모두 함께 바뀌어요)
   const STAR_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>`;
   const starBtn = (w, cls = "") => w ? `<button type="button" class="star-btn ${cls} ${S.saved[w.id] ? "on" : ""}" data-star="${esc(w.id)}" aria-pressed="${!!S.saved[w.id]}" aria-label="단어 저장">${STAR_SVG}</button>` : "";
-  const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "미술·공예" : l}</span>`;
+  const LV_SHORT = { ART: "미술", SLANG: "슬랭", CULT: "문화" };
+  const lvName = (l) => LV_SHORT[l] || l;
+  const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "미술·공예" : lvName(l)}</span>`;
 
   let toastTimer;
   function toast(msg) {
@@ -455,7 +457,7 @@
           const known = words.filter((w) => S.vocab.known[w.id]).length;
           const pct = Math.round((known / words.length) * 100);
           const best = (S.vocab.bestPct || {})[L.id];
-          return `${L.special ? `<div class="section-title" style="margin-top:8px">전공 단어 <small>미술·공예 전문 용어</small></div>` : ""}<div class="level-card" ${L.special ? 'style="background:linear-gradient(135deg,#FFF6E8,#F3EEFF)"' : ""}>
+          return `${L.special && L === VOCAB_LEVELS.find((x) => x.special) ? `<div class="section-title" style="margin-top:8px">특별 단어장 <small>미술·슬랭·문화</small></div>` : ""}<div class="level-card" ${L.special ? 'style="background:linear-gradient(135deg,#FFF6E8,#F3EEFF)"' : ""}>
             <div class="top"><h3>${L.name}</h3>${best != null ? `<span class="chip">최고 ${best}%</span>` : ""}</div>
             <div class="sub">${L.desc}</div>
             <div class="row" style="margin-bottom:12px"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><span class="small muted" style="font-weight:700">${known}/${words.length} 단어</span></div>
@@ -523,7 +525,7 @@
     if (level && !VOCAB[level]) return (location.hash = "#/vocab/list");
     const all = dictData();
     const st = { level: level || "", q: "", letter: null };
-    const levelPills = [["", "전체"], ...VOCAB_LEVELS.map((L) => [L.id, L.special ? "미술" : L.id])];
+    const levelPills = [["", "전체"], ...VOCAB_LEVELS.map((L) => [L.id, lvName(L.id)])];
     view.innerHTML = `
       <a class="back" href="#/vocab">‹ 단어</a>
       <div class="page-head"><h1>📖 사전</h1><p>${all.length.toLocaleString()}단어 · ${L.name}나 한국어로 찾아보세요</p></div>
@@ -537,7 +539,7 @@
     const entry = (d) => {
       const w = d.w;
       return `<div class="dict-entry">
-        <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)} <span class="lv-tag">${w.level === "ART" ? "미술" : w.level}</span>${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div>${starBtn(w)}</div>
+        <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)} <span class="lv-tag">${lvName(w.level)}</span>${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div>${starBtn(w)}</div>
         <div class="dict-ko">${esc(w.ko)}</div>
         ${w.ex ? `<div class="dict-ex"><button class="mini-btn" data-say="${esc(w.ex)}">🔊</button> <span class="de">${esc(w.ex)}</span><div class="ko">${esc(w.exKo || "")}</div></div>` : ""}
       </div>`;
@@ -696,7 +698,7 @@
           <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/word">가 → ${WL} 단어 고르기</a>
           <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/listen">🎧 듣고 고르기</a>
         </div>` : ""}
-        ${levels.length > 1 ? `<div class="pill-group" id="savedFilter" style="margin-top:16px"><button data-l="" class="on">전체</button>${levels.map((l) => `<button data-l="${l}">${l === "ART" ? "미술·공예" : l}</button>`).join("")}</div>` : ""}
+        ${levels.length > 1 ? `<div class="pill-group" id="savedFilter" style="margin-top:16px"><button data-l="" class="on">전체</button>${levels.map((l) => `<button data-l="${l}">${l === "ART" ? "미술·공예" : lvName(l)}</button>`).join("")}</div>` : ""}
         <div class="list" id="savedList" style="margin-top:12px">
           ${items.map((w) => `<div class="list-item" data-lv="${w.level}" style="flex-direction:column;align-items:stretch;gap:8px">
             <div class="row">${sayBtn(w.de)}<div class="body"><div class="t">${esc(w.de)}</div><div class="s">${esc(w.ko)}</div></div>${lvlBadge(w.level)}${starBtn(w)}</div>
