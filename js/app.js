@@ -11,6 +11,17 @@
   const view = $("#view");
   const dayStr = (d = new Date()) => d.toLocaleDateString("sv-SE"); // YYYY-MM-DD (local)
   const ALL_WORDS = VOCAB_LEVELS.flatMap((l) => VOCAB[l.id] || []);
+  const VQ = 50; // 단어 테스트 기본 문제 수
+  const CAT = window.WORD_CATS;
+  let CAT_WORDS = null;
+  function catWords() {
+    if (!CAT_WORDS) {
+      CAT_WORDS = {};
+      CAT.list.forEach((c) => (CAT_WORDS[c.id] = []));
+      ALL_WORDS.filter((w) => LEVELS.includes(w.level)).forEach((w) => CAT.catsOf(w).forEach((id) => CAT_WORDS[id].push(w)));
+    }
+    return CAT_WORDS;
+  }
   const wordById = (id) => ALL_WORDS.find((w) => w.id === id);
 
   /* PWA: 설치 프롬프트 (Android Chrome · PC Chrome/Edge) */
@@ -25,6 +36,7 @@
 
   /* ================= store ================= */
   const L = window.LANG || { code: "de", name: "독일어", native: "Deutsch", store: "deutsch-app-v1", mascot: "eagle", READY: ["de"] };
+  const WL = { de: "Ä", fr: "É", hu: "Ő" }[L.code] || "A"; // 단어 고르기 버튼 글자
   const STORE = L.store;
   // 정답 입력칸 아래 특수문자 버튼 (언어별)
   const SPECIAL_KEYS = { de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
@@ -89,12 +101,8 @@
   }
   // 앱 로고(홈 화면 아이콘과 같은 모양): 겹친 말풍선 A · 가
   function brandLogo() {
-    // 네모난 말풍선 두 개: 흰 테두리 + 테라코타 (블랙 바탕) — 홈 화면 아이콘과 같은 모양. 두 말풍선 전체가 정중앙에 오도록 옮겨 둠
-    return `<svg viewBox="0 0 512 512" aria-hidden="true">
-      <rect width="512" height="512" rx="120" fill="#17181C"/>
-      <g transform="translate(20.5 7.5)"><path d="M92 106H298Q334 106 334 142V256Q334 292 298 292H190L124 338V292H92Q56 292 56 256V142Q56 106 92 106Z" fill="none" stroke="#F6F4EF" stroke-width="22" stroke-linejoin="round"/>
-      <path d="M222 198H392Q426 198 426 232V326Q426 360 392 360H372V402L325 360H222Q188 360 188 326V232Q188 198 222 198Z" fill="#C4532F"/>
-      <circle cx="257" cy="282" r="13" fill="#F6F4EF"/><circle cx="305" cy="282" r="13" fill="#F6F4EF"/><circle cx="354" cy="282" r="13" fill="#F6F4EF"/></g></svg>`;
+    // 심플한 알파벳 M (블랙 바탕 · 테라코타 점) — 홈 화면 아이콘과 같은 모양
+    return `<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#17181C"/><g transform="translate(-8 4)"><path d="M140 352V168L246 300L352 168V352" fill="none" stroke="#F6F4EF" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><circle cx="414" cy="352" r="30" fill="#C4532F"/></g></svg>`;
   }
   $$("[data-mascot]").forEach((el) => (el.innerHTML = brandLogo()));
 
@@ -424,24 +432,35 @@
         <div class="sub" id="cumDesc"></div>
         <div class="modes">
           <a class="mode-btn" data-m="meaning"><span class="e">Ä → 가</span>뜻 고르기</a>
-          <a class="mode-btn" data-m="word"><span class="e">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : L.code === "hu" ? "Ő" : "A"}</span>단어 고르기</a>
+          <a class="mode-btn" data-m="word"><span class="e">가 → ${WL}</span>단어 고르기</a>
           <a class="mode-btn" data-m="listen"><span class="e">🎧</span>듣고 고르기</a>
         </div>
       </div>
-      <div class="section-title">레벨별 테스트 <small>10문제씩 · 총 ${ALL_WORDS.length}단어</small></div>
+      <div class="section-title">주제별 테스트 <small>음식·여행·감정… 주제끼리 모아서</small></div>
+      <div class="level-card" id="catCard" style="background:linear-gradient(135deg,#EEF6FF,#F3FFF6)">
+        <div class="pill-group" id="catPills" style="margin-bottom:8px">${CAT.list.map((c) => `<button data-c="${c.id}">${c.name}</button>`).join("")}</div>
+        <div class="pill-group" id="catLv" style="margin-bottom:10px">${["", ...LEVELS].map((l) => `<button data-l="${l}">${l ? "~" + l : "전체"}</button>`).join("")}</div>
+        <div class="row" style="margin-bottom:10px"><div class="sub" id="catDesc" style="margin:0;flex:1"></div><span class="chip" id="catBest"></span></div>
+        <div class="modes">
+          <a class="mode-btn" data-m="meaning"><span class="e">Ä → 가</span>뜻 고르기</a>
+          <a class="mode-btn" data-m="word"><span class="e">가 → ${WL}</span>단어 고르기</a>
+          <a class="mode-btn" data-m="listen"><span class="e">🎧</span>듣고 고르기</a>
+        </div>
+      </div>
+      <div class="section-title">레벨별 테스트 <small>${VQ}문제씩 · 총 ${ALL_WORDS.length}단어</small></div>
       <div class="stack">
         ${VOCAB_LEVELS.map((L) => {
           const words = VOCAB[L.id];
           const known = words.filter((w) => S.vocab.known[w.id]).length;
           const pct = Math.round((known / words.length) * 100);
-          const best = S.vocab.best[L.id];
+          const best = (S.vocab.bestPct || {})[L.id];
           return `${L.special ? `<div class="section-title" style="margin-top:8px">전공 단어 <small>미술·공예 전문 용어</small></div>` : ""}<div class="level-card" ${L.special ? 'style="background:linear-gradient(135deg,#FFF6E8,#F3EEFF)"' : ""}>
-            <div class="top"><h3>${L.name}</h3>${best != null ? `<span class="chip">최고 ${best}/10</span>` : ""}</div>
+            <div class="top"><h3>${L.name}</h3>${best != null ? `<span class="chip">최고 ${best}%</span>` : ""}</div>
             <div class="sub">${L.desc}</div>
             <div class="row" style="margin-bottom:12px"><div class="bar" style="flex:1"><i style="width:${pct}%"></i></div><span class="small muted" style="font-weight:700">${known}/${words.length} 단어</span></div>
             <div class="modes">
               <a class="mode-btn" href="#/vocab/quiz/${L.id}/meaning"><span class="e">Ä → 가</span>뜻 고르기</a>
-              <a class="mode-btn" href="#/vocab/quiz/${L.id}/word"><span class="e">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : L.code === "hu" ? "Ő" : "A"}</span>단어 고르기</a>
+              <a class="mode-btn" href="#/vocab/quiz/${L.id}/word"><span class="e">가 → ${WL}</span>단어 고르기</a>
               <a class="mode-btn" href="#/vocab/quiz/${L.id}/listen"><span class="e">🎧</span>듣고 고르기</a>
             </div>
             <a href="#/vocab/list/${L.id}" class="small muted" style="display:inline-block;margin-top:10px;font-weight:700">📖 단어장 보기 ›</a>
@@ -452,11 +471,26 @@
       S.settings.cumLevel = L; save();
       $$("#cumPills button").forEach((x) => x.classList.toggle("on", x.dataset.l === L));
       const ls = LEVELS.slice(0, LEVELS.indexOf(L) + 1);
-      $("#cumDesc").textContent = `${ls.join(" + ")} · ${ls.reduce((n, l) => n + (VOCAB[l] || []).length, 0)}단어 중 랜덤 10문제`;
+      $("#cumDesc").textContent = `${ls.join(" + ")} · ${ls.reduce((n, l) => n + (VOCAB[l] || []).length, 0)}단어 중 랜덤 ${VQ}문제`;
       $$("#cumCard .mode-btn").forEach((a) => (a.href = `#/vocab/quiz/cum-${L}/${a.dataset.m}`));
     };
     $$("#cumPills button").forEach((b) => (b.onclick = () => setCum(b.dataset.l)));
     setCum(S.settings.cumLevel || "A2");
+    const setCat = () => {
+      const cid = CAT.list.some((c) => c.id === S.settings.catId) ? S.settings.catId : CAT.list[0].id;
+      const lv = S.settings.catLevel || "";
+      $$("#catPills button").forEach((x) => x.classList.toggle("on", x.dataset.c === cid));
+      $$("#catLv button").forEach((x) => x.classList.toggle("on", x.dataset.l === lv));
+      const n = catPool(cid).length;
+      $("#catDesc").textContent = `${lv ? "A1~" + lv : "전 레벨"} · ${n}단어 중 ${Math.min(VQ, n)}문제`;
+      const b = (S.vocab.bestPct || {})["cat-" + cid];
+      $("#catBest").textContent = b != null ? `최고 ${b}%` : "";
+      $("#catBest").style.display = b != null ? "" : "none";
+      $$("#catCard .mode-btn").forEach((a) => (a.href = `#/vocab/quiz/cat-${cid}/${a.dataset.m}`));
+    };
+    $$("#catPills button").forEach((b) => (b.onclick = () => { S.settings.catId = b.dataset.c; save(); setCat(); }));
+    $$("#catLv button").forEach((b) => (b.onclick = () => { S.settings.catLevel = b.dataset.l; save(); setCat(); }));
+    setCat();
   }
 
   /* ---------- 사전 (단어장) ---------- */
@@ -568,18 +602,25 @@
     return { ...base, label: "뜻을 골라 주세요", prompt: `<div class="q-word">${esc(w.de)}</div>${sayBtn(w.de)}`, options: opts.map((o) => esc(o.ko)), sayFirst: w.de };
   }
 
+  function catPool(cid) {
+    const lv = S.settings.catLevel || "";
+    const upto = lv && LEVELS.includes(lv) ? LEVELS.indexOf(lv) : LEVELS.length - 1;
+    const ok = new Set(LEVELS.slice(0, upto + 1));
+    return catWords()[cid].filter((w) => ok.has(w.level));
+  }
+
   function vocabQuiz(level, mode) {
     let words, pool, title;
     if (level === "wrong") {
       const ids = Object.keys(S.wrong);
       if (!ids.length) { toast("오답노트가 비어 있어요 🎉"); return (location.hash = "#/vocab"); }
-      words = shuffle(ids.map(wordById).filter(Boolean)).slice(0, 10);
+      words = shuffle(ids.map(wordById).filter(Boolean)).slice(0, VQ);
       pool = ALL_WORDS;
       title = "오답노트";
     } else if (level === "saved") {
       const ids = Object.keys(S.saved);
       if (ids.length < 2) { toast("단어를 2개 이상 저장해 주세요 ★"); return (location.hash = "#/vocab/saved"); }
-      words = shuffle(ids.map(wordById).filter(Boolean)).slice(0, 10);
+      words = shuffle(ids.map(wordById).filter(Boolean)).slice(0, VQ);
       pool = ALL_WORDS;
       title = "내 단어장";
     } else if (level.startsWith("cum-")) {
@@ -587,14 +628,24 @@
       const upto = LEVELS.indexOf(level.slice(4));
       if (upto < 0) return (location.hash = "#/vocab");
       pool = LEVELS.slice(0, upto + 1).flatMap((L) => VOCAB[L] || []);
-      words = shuffle(pool).slice(0, 10);
+      words = shuffle(pool).slice(0, VQ);
       title = upto ? `A1~${LEVELS[upto]} 누적` : "A1 누적";
+    } else if (level.startsWith("cat-")) {
+      // 주제별 테스트: 같은 주제 단어끼리 (보기도 같은 주제에서)
+      const c = CAT.list.find((x) => x.id === level.slice(4));
+      if (!c) return (location.hash = "#/vocab");
+      pool = catPool(c.id);
+      if (pool.length < 4) { toast("이 주제는 단어가 아직 적어요"); return (location.hash = "#/vocab"); }
+      const unknown = shuffle(pool.filter((w) => !S.vocab.known[w.id]));
+      const known = shuffle(pool.filter((w) => S.vocab.known[w.id]));
+      words = shuffle([...unknown, ...known].slice(0, VQ));
+      title = c.name.replace(/^\S+\s/, "");
     } else {
       if (!VOCAB[level]) return (location.hash = "#/vocab");
       pool = VOCAB[level];
       const unknown = shuffle(pool.filter((w) => !S.vocab.known[w.id]));
       const known = shuffle(pool.filter((w) => S.vocab.known[w.id]));
-      words = shuffle([...unknown, ...known].slice(0, 10));
+      words = shuffle([...unknown, ...known].slice(0, VQ));
       title = level;
     }
     const qs = words.map((w) => vocabQuestion(w, mode, level === "wrong" || level === "saved" || level.startsWith("cum-") ? VOCAB[w.level] : pool));
@@ -603,7 +654,8 @@
       backHref: level === "wrong" || level === "saved" ? `#/vocab/${level}` : "#/vocab",
       xpPer: 10,
       onDone: (r) => {
-        if (VOCAB[level]) S.vocab.best[level] = Math.max(S.vocab.best[level] || 0, r.correct);
+        const key = VOCAB[level] || level.startsWith("cat-") ? level : null;
+        if (key && r.total) { S.vocab.bestPct = S.vocab.bestPct || {}; S.vocab.bestPct[key] = Math.max(S.vocab.bestPct[key] || 0, Math.round((r.correct / r.total) * 100)); }
         save();
         quizResult({
           r, title: `${title} 단어 테스트`,
@@ -620,9 +672,9 @@
       <a class="back" href="#/vocab">‹ 단어</a>
       <div class="page-head"><h1>오답노트 📝</h1><p>틀린 단어는 여기 모여요. 맞히면 하나씩 사라져요!</p></div>
       ${items.length ? `
-        <a class="btn btn-block" href="#/vocab/quiz/wrong/meaning">오답 퀴즈 풀기 (${Math.min(10, items.length)}문제)</a>
+        <a class="btn btn-block" href="#/vocab/quiz/wrong/meaning">오답 퀴즈 풀기 (${Math.min(VQ, items.length)}문제)</a>
         <div class="grid-2" style="margin-top:10px">
-          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/wrong/word">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : L.code === "hu" ? "Ő" : "A"} 단어 고르기</a>
+          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/wrong/word">가 → ${WL} 단어 고르기</a>
           <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/wrong/listen">🎧 듣고 고르기</a>
         </div>
         <div class="list" style="margin-top:16px">
@@ -638,9 +690,9 @@
       <a class="back" href="#/vocab">‹ 단어</a>
       <div class="page-head"><h1>내 단어장</h1><p>별표한 단어 ${items.length}개 · 최근에 저장한 순서</p></div>
       ${items.length ? `
-        ${items.length >= 2 ? `<a class="btn btn-block" href="#/vocab/quiz/saved/meaning">내 단어로 퀴즈 (${Math.min(10, items.length)}문제)</a>
+        ${items.length >= 2 ? `<a class="btn btn-block" href="#/vocab/quiz/saved/meaning">내 단어로 퀴즈 (${Math.min(VQ, items.length)}문제)</a>
         <div class="grid-2" style="margin-top:10px">
-          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/word">가 → ${L.code === "de" ? "Ä" : L.code === "fr" ? "É" : L.code === "hu" ? "Ő" : "A"} 단어 고르기</a>
+          <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/word">가 → ${WL} 단어 고르기</a>
           <a class="btn btn-ghost btn-sm" href="#/vocab/quiz/saved/listen">🎧 듣고 고르기</a>
         </div>` : ""}
         ${levels.length > 1 ? `<div class="pill-group" id="savedFilter" style="margin-top:16px"><button data-l="" class="on">전체</button>${levels.map((l) => `<button data-l="${l}">${l === "ART" ? "미술·공예" : l}</button>`).join("")}</div>` : ""}
