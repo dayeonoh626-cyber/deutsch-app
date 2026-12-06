@@ -331,8 +331,15 @@
     Speech.stopListening();
 
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
-    const tab = parts[0] || "home";
-    $$(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
+    let tab = parts[0] || "home";
+    if (tab === "study") return (location.hash = "#/" + (S.settings.lastStudy || "vocab"));
+    if (tab === "convo") return (location.hash = "#/" + (S.settings.lastConvo || "chat"));
+    const GROUP = { vocab: "study", grammar: "study", regions: "study", at: "study", ch: "study", be: "study", chfr: "study", qc: "study", mx: "study", chat: "convo", talk: "convo", daily: "home" };
+    const group = GROUP[tab] || tab;
+    $$(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === group));
+    if (group === "study" && ["vocab", "grammar", "regions"].includes(tab) && S.settings.lastStudy !== tab) { S.settings.lastStudy = tab; save(); }
+    if (group === "convo" && S.settings.lastConvo !== tab) { S.settings.lastConvo = tab; save(); }
+    const withTabs = (fn) => { const r = fn(); view.insertAdjacentHTML("afterbegin", subTabs(group, tab)); return r; };
     view.style.animation = "none"; void view.offsetWidth; view.style.animation = "";
     window.scrollTo(0, 0);
 
@@ -343,76 +350,218 @@
         if (parts[1] === "wrong") return wrongNote();
         if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
-        return vocabHome();
+        return withTabs(vocabHome);
       case "grammar":
         if (parts[1] && parts[2] === "practice") return grammarPractice(parts[1]);
         if (parts[1] && (parts[2] === "endless" || parts[2] === "weak")) return grammarPractice(parts[1], parts[2]);
         if (parts[1]) return grammarLesson(parts[1]);
-        return grammarHome();
+        return withTabs(grammarHome);
       case "talk":
         if (parts[1]) return situation(parts[1], parts[2] || "phrases", parts[3]);
-        return talkHome();
+        return withTabs(talkHome);
       case "at": case "ch": case "be": case "chfr": case "qc": case "mx":
         if (VARIANTS[parts[0]] && VARIANTS[parts[0]].lc === L.code && window[VARIANTS[parts[0]].data]) return austria(parts[1] || "words", parts[2], parts[0]);
         return home();
       case "lang": return langSoon(parts[1]);
       case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, onCleanup, addXP, sub: parts[1] });
-      case "chat": return chatView();
+      case "chat": return withTabs(chatView);
+      case "regions": return withTabs(regionsHome);
+      case "daily": return dailyRun(parts[1]);
       case "settings": return settingsView();
       default: return home();
     }
   }
   window.addEventListener("hashchange", route);
 
-  /* ================= HOME ================= */
+  /* ================= HOME · 🗓️ 오늘의 레슨 (약 30분) =================
+     매일 새로 짜는 코스: 복습 → 새 단어 익히기 → 새 단어 퀴즈 → 문법 → 회화 → 현지 피드 → 듣기 마무리.
+     다 끝내고 더 하고 싶으면 단어·문법·회화 탭에서 자유롭게. */
+  const DAILY_STEPS = [
+    { id: "review", emo: "🔁", t: "복습", min: 4 },
+    { id: "learn", emo: "✨", t: "새 단어 익히기", min: 6 },
+    { id: "quiz", emo: "🎯", t: "새 단어 퀴즈", min: 5 },
+    { id: "grammar", emo: "🧠", t: "문법 연습", min: 6 },
+    { id: "talk", emo: "💬", t: "실생활 회화", min: 5 },
+    { id: "feed", emo: "📱", t: "현지 피드 읽기", min: 3 },
+    { id: "listen", emo: "🎧", t: "듣기 마무리", min: 3 },
+  ];
+  const DAILY_WORDS = 20;
+  function dailyLevel() {
+    const want = S.settings.dailyLevel || (S.placement && S.placement.level) || "A1";
+    if ((VOCAB[want] || []).length) return want;
+    return LEVELS.find((l) => (VOCAB[l] || []).length) || "A1";
+  }
+  function feedReadToday() {
+    try { const r = JSON.parse(localStorage.getItem("mallang-feed-read-" + L.code)) || {}; return r.d === dayStr() ? r.ids.length : 0; } catch (e) { return 0; }
+  }
+  function daily() {
+    const d = dayStr();
+    if (S.daily && S.daily.date === d && S.daily.lv === dailyLevel()) return S.daily;
+    const lv = dailyLevel(), pool = VOCAB[lv] || [];
+    const fresh = pool.filter((w) => !S.vocab.known[w.id] && !S.wrong[w.id]);
+    const words = (fresh.length >= DAILY_WORDS ? fresh : [...fresh, ...shuffle(pool.filter((w) => !fresh.includes(w)))]).slice(0, DAILY_WORDS).map((w) => w.id);
+    const wrongIds = shuffle(Object.keys(S.wrong)).filter((id) => wordById(id)).slice(0, 10);
+    const knownIds = shuffle(Object.keys(S.vocab.known).filter((id) => !wrongIds.includes(id) && wordById(id))).slice(0, 15 - wrongIds.length);
+    const upto = LEVELS.indexOf(lv);
+    const gs = GRAMMAR.filter((g) => LEVELS.indexOf(g.level) <= upto);
+    const gNext = gs.find((g) => { const m = gMastery(g); return !m.total || m.mastered / m.total < 0.8; }) || gs[Math.floor(Math.random() * gs.length)] || GRAMMAR[0];
+    const sits = SITUATIONS.filter((s) => LEVELS.indexOf(s.level) <= Math.max(upto, 0) && (s.category || "life") === "life");
+    let sit = null;
+    for (const s of sits.length ? sits : SITUATIONS) { const dl = ((S.talk[s.id] || {}).dlgs) || {}; const i = s.dialogues.findIndex((_, k) => !dl[k]); if (i >= 0) { sit = [s.id, i]; break; } }
+    if (!sit && SITUATIONS.length) { const s = SITUATIONS[Math.floor(Math.random() * SITUATIONS.length)]; sit = [s.id, Math.floor(Math.random() * s.dialogues.length)]; }
+    const prevDone = S.daily && S.daily.date === d ? S.daily.done : {};
+    S.daily = { date: d, lv, words, review: [...wrongIds, ...knownIds], gid: gNext && gNext.id, sit, done: prevDone || {} };
+    save();
+    return S.daily;
+  }
+  function dailyIsDone(id) {
+    const D = daily();
+    if (id === "review" && D.review.length < 4) return true; // 첫날은 복습할 단어가 없어요
+    if (id === "talk") { const s = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]); return !!D.done.talk || !!(s && (((S.talk[s.id] || {}).dlgs) || {})[D.sit[1]]); }
+    if (id === "feed") return !!D.done.feed || feedReadToday() >= 3;
+    return !!D.done[id];
+  }
+  function dailyMark(id) { const D = daily(); D.done[id] = true; save(); }
+  function dailyDetail(st, D) {
+    const g = GRAMMAR.find((x) => x.id === D.gid), s = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]);
+    return {
+      review: D.review.length >= 4 ? `틀렸던 단어·외운 단어 ${D.review.length}개 다시 보기` : "첫날은 복습할 단어가 없어요 — 건너뛰기 ✓",
+      learn: `${D.lv} 새 단어 ${D.words.length}개 · 발음 듣고 예문 보기`,
+      quiz: `방금 익힌 ${D.words.length}개 뜻 맞히기`,
+      grammar: g ? `${g.emoji || ""} ${g.title} · 10문제` : "문법 10문제",
+      talk: s ? `${s.emoji} ${s.title} · 대화 ${D.sit[1] + 1}` : "상황별 대화 하나",
+      feed: `현지인 게시물 3개 읽고 표현 모으기 (${Math.min(3, feedReadToday())}/3)`,
+      listen: `오늘 단어 ${D.words.length}개 듣고 고르기`,
+    }[st.id];
+  }
+
   function home() {
-    const xp = todayXP(), goal = S.settings.goal;
-    const pct = Math.min(100, Math.round((xp / goal) * 100));
-    const lvl = S.placement ? S.placement.level : null;
-    const wLevel = lvl && lvl !== "-" ? lvl : "A1";
-    const list = VOCAB[wLevel];
-    const seed = [...dayStr()].reduce((a, c) => a + c.charCodeAt(0), 0);
-    const w = list[seed % list.length];
-    const wrongCount = Object.keys(S.wrong).length;
+    const D = daily();
+    const done = DAILY_STEPS.map((st) => dailyIsDone(st.id));
+    const nDone = done.filter(Boolean).length, total = DAILY_STEPS.length;
+    const left = DAILY_STEPS.reduce((a, st, i) => a + (done[i] ? 0 : st.min), 0);
+    const cur = done.indexOf(false);
+    const pct = Math.round((nDone / total) * 100);
     const hello = (L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
+    const dateKo = new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "short" });
+    const href = (id) => (id === "talk" && D.sit ? `#/talk/${D.sit[0]}/dialog/${D.sit[1]}` : id === "feed" ? "#/feed" : `#/daily/${id}`);
+    const pool = VOCAB[D.lv] || [];
+    const seed = [...dayStr()].reduce((a, c) => a + c.charCodeAt(0), 0);
+    const w = pool[seed % Math.max(1, pool.length)];
 
     view.innerHTML = `
-      <section class="hero">
-        <div class="mascot mascot-wobble">${mascot("happy")}</div>
-        <div>
-          <span class="bubble-say">${hello}</span>
-          <h1>오늘도 ${L.name} 한 걸음!</h1>
-          <p>누적 ${S.xp} XP · 오늘도 조금씩, 꾸준히!</p>
+      <section class="dl-hero">
+        <div class="dl-hello"><span class="bubble-say">${hello}</span><span class="muted small">${dateKo}</span></div>
+        <h1 class="dl-title">오늘의 레슨</h1>
+        <div class="dl-meta">
+          <div class="dl-ring" style="--p:${pct}"><b>${nDone}</b><small>/${total}</small></div>
+          <div class="dl-stats">
+            <div><b>${left ? `약 ${left}분` : "완료"}</b><span>${left ? "남았어요" : "오늘 할 일 끝!"}</span></div>
+            <div><b>🔥 ${streakNow()}</b><span>일 연속</span></div>
+            <div><b>${todayXP()}</b><span>오늘 XP</span></div>
+          </div>
         </div>
+        <div class="dl-level"><span class="small muted">레벨</span><div class="pill-group sm" id="dlLv">${LEVELS.filter((l) => (VOCAB[l] || []).length).map((l) => `<button data-l="${l}" class="${l === D.lv ? "on" : ""}">${l}</button>`).join("")}</div></div>
       </section>
 
-      <div class="card goal" style="margin-top:14px">
-        <div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
-        <div style="flex:1">
-          <h3>오늘의 목표</h3>
-          <p class="muted small">${xp} / ${goal} XP · ${streakNow() ? `${streakNow()}일 연속 학습 중` : "오늘 첫 학습을 시작해 봐요"}</p>
-          <div class="bar" style="margin-top:8px"><i style="width:${pct}%"></i></div>
-        </div>
-      </div>
+      ${nDone === total ? `<div class="dl-done card"><div class="mascot pop" style="width:76px;height:76px">${mascot("wow")}</div><div><b>오늘 레슨 완료! ${L.bravo}</b><p class="small muted" style="margin:4px 0 0">더 하고 싶으면 단어·문법·회화 탭에서 마음껏! 내일 또 새 코스가 준비돼요.</p></div></div>` : ""}
 
-      <div class="section-title">학습하기</div>
-      <div class="menu-grid">
-        <a class="menu-card c-vocab" href="#/vocab"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span><div><h3>단어 테스트</h3><p>레벨별 4지선다 · 듣고 고르기</p></div></a>
-        <a class="menu-card c-grammar" href="#/grammar"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><div><h3>문법</h3><p>${GRAMMAR.length}개 레슨 · 연습 문제</p></div></a>
-        <a class="menu-card c-talk" href="#/talk"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v1.5M11 3.5v1.5"/></svg></span><div><h3>실생활 회화</h3><p>상황별 대화 · 따라 쓰기 · 받아쓰기</p></div></a>
-        <a class="menu-card c-chat" href="#/chat"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg></span><div><h3>AI 채팅</h3><p>대화하며 틀린 문장 교정</p></div></a>
-        ${Object.entries(VARIANTS).filter(([, v]) => v.lc === L.code && window[v.data]).map(([k, v]) => `<a class="menu-card wide" href="#/${k}"><span class="emo" style="font-size:22px">${v.flag}</span><div><h3>${v.name}</h3><p>${v.card}</p></div></a>`).join("")}
-        <a class="menu-card wide" href="#/vocab/wrong"><span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3 3V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><div><h3>오답노트</h3><p>틀린 단어 ${wrongCount}개 다시 풀기</p></div></a>
-      </div>
+      <ol class="dl-path">
+        ${DAILY_STEPS.map((st, i) => `
+          <li class="dl-step ${done[i] ? "done" : ""} ${i === cur ? "cur" : ""}">
+            <span class="dl-node">${done[i] ? "✓" : st.emo}</span>
+            <a class="dl-card" href="${href(st.id)}">
+              <div class="dl-row"><b>${st.t}</b><span class="dl-min">${st.min}분</span></div>
+              <div class="dl-sub">${esc(dailyDetail(st, D))}</div>
+              ${i === cur ? `<span class="btn btn-sm dl-go">${nDone ? "이어서 하기" : "시작하기"} →</span>` : ""}
+            </a>
+          </li>`).join("")}
+      </ol>
 
-      <div class="section-title">오늘의 단어 ${lvlBadge(w.level)}</div>
+      ${w ? `<div class="section-title">오늘의 단어 ${lvlBadge(w.level)}</div>
       <div class="card">
-        <div class="wotd">
-          ${sayBtn(w.de)}
-          <div style="flex:1"><div class="w">${esc(w.de)}</div><div class="m">${esc(w.ko)}</div></div>
-        </div>
+        <div class="wotd">${sayBtn(w.de)}<div style="flex:1"><div class="w">${esc(w.de)}</div><div class="m">${esc(w.ko)}</div></div>${starBtn(w)}</div>
         <div class="example" style="margin-top:12px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}</div></div></div>
+      </div>` : ""}
+
+      <div class="section-title">더 공부하기</div>
+      <div class="dl-more">
+        <a href="#/vocab"><span>📚</span>단어</a><a href="#/grammar"><span>✍️</span>문법</a>
+        <a href="#/chat"><span>🤖</span>AI 채팅</a><a href="#/vocab/wrong"><span>📝</span>오답 ${Object.keys(S.wrong).length || ""}</a>
       </div>`;
+    $$("#dlLv button").forEach((b) => (b.onclick = () => { S.settings.dailyLevel = b.dataset.l; save(); home(); }));
+  }
+
+  // 오늘의 레슨 단계 실행
+  function dailyRun(step) {
+    const D = daily();
+    const back = { back: "#/", backLabel: "오늘의 레슨으로 ›" };
+    const words = D.words.map(wordById).filter(Boolean);
+    const finish = (id, title) => (r) => {
+      dailyMark(id);
+      quizResult({ r, title, review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: location.hash, ...back });
+    };
+    if (step === "learn") return dailyLearn(words);
+    if (step === "quiz" || step === "listen") {
+      if (!words.length) return (location.hash = "#/");
+      const qs = shuffle(words).map((w) => vocabQuestion(w, step === "listen" ? "listen" : "meaning", VOCAB[w.level] || words));
+      return runQuiz({ questions: qs, backHref: "#/", xpPer: 10, onDone: finish(step, step === "listen" ? "듣기 마무리" : "새 단어 퀴즈") });
+    }
+    if (step === "review") {
+      const rw = D.review.map(wordById).filter(Boolean);
+      if (rw.length < 4) { dailyMark("review"); return (location.hash = "#/"); }
+      const qs = shuffle(rw).map((w, i) => vocabQuestion(w, i % 3 === 1 ? "word" : i % 3 === 2 ? "listen" : "meaning", VOCAB[w.level] || ALL_WORDS));
+      return runQuiz({ questions: qs, backHref: "#/", xpPer: 10, onDone: finish("review", "복습") });
+    }
+    if (step === "grammar") return D.gid ? grammarPractice(D.gid, "ten", true) : (location.hash = "#/");
+    location.hash = "#/";
+  }
+
+  // 새 단어 카드 넘기기 (발음·예문) → 끝나면 바로 퀴즈
+  function dailyLearn(words) {
+    if (!words.length) return (location.hash = "#/");
+    let i = 0;
+    document.body.classList.add("in-quiz");
+    onCleanup(() => document.body.classList.remove("in-quiz"));
+    const draw = () => {
+      const w = words[i];
+      view.innerHTML = `
+        <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / words.length) * 100}%"></i></div><span class="count">${i + 1}/${words.length}</span></div>
+        <div class="q-label">새 단어 익히기 · 소리 내어 따라 해 보세요</div>
+        <div class="q-card learn-card">${starBtn(w, "corner")}
+          <div class="q-word">${esc(w.de)}</div>${sayBtn(w.de, "lg")}
+          <div class="learn-ko">${esc(w.ko)}</div>
+          ${w.ex ? `<div class="example" style="margin-top:14px;text-align:left">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo || "")}</div></div></div>` : ""}
+        </div>
+        <div class="grid-2" style="margin-top:14px">
+          <button class="btn btn-ghost" id="lPrev" ${i ? "" : "disabled"}>← 이전</button>
+          <button class="btn" id="lNext">${i + 1 < words.length ? "다음 →" : "퀴즈 풀기 🎯"}</button>
+        </div>`;
+      setTimeout(() => Speech.speak(w.de, { btn: $(".learn-card .speak-btn") }), 200);
+      $("#lPrev").onclick = () => { if (i) { i--; draw(); } };
+      $("#lNext").onclick = () => {
+        if (i + 1 < words.length) { i++; draw(); return; }
+        dailyMark("learn"); addXP(10);
+        location.hash = "#/daily/quiz";
+      };
+    };
+    keyHandler = (e) => { if (e.key === "ArrowRight" || e.key === "Enter") $("#lNext") && $("#lNext").click(); if (e.key === "ArrowLeft") $("#lPrev") && $("#lPrev").click(); };
+    draw();
+  }
+
+  /* ---------- 탭 안의 탭 (단어·문법 / 채팅·회화) ---------- */
+  function subTabs(group, active) {
+    const items = group === "study"
+      ? [["vocab", "단어"], ["grammar", "문법"], ["regions", "나라별 " + L.name]]
+      : [["chat", "AI 채팅"], ["talk", "실생활 회화"]];
+    return `<nav class="subtabs">${items.map(([k, l]) => `<a href="#/${k}" class="${k === active ? "on" : ""}">${l}</a>`).join("")}</nav>`;
+  }
+  function regionsHome() {
+    const vs = Object.entries(VARIANTS).filter(([, v]) => v.lc === L.code && window[v.data]);
+    view.innerHTML = `
+      <div class="page-head"><h1>나라별 ${L.name}</h1><p>같은 언어, 다른 표현 — 나라·지역마다 쓰는 말을 배워요</p></div>
+      ${vs.length ? `<div class="stack">${vs.map(([k, v]) => `<a class="menu-card wide" href="#/${k}"><span class="emo" style="font-size:24px">${v.flag}</span><div><h3>${v.name}</h3><p>${v.card}</p></div></a>`).join("")}</div>`
+        : `<div class="card center muted" style="padding:28px">${L.name}는 나라별 차이가 거의 없어요. 다른 언어에서 만나요! 🌍</div>`}`;
   }
 
   /* ================= VOCAB ================= */
@@ -439,11 +588,14 @@
           <a class="mode-btn" data-m="listen"><span class="e">🎧</span>듣고 고르기</a>
         </div>
       </div>
-      <div class="section-title">주제별 테스트 <small>음식·여행·감정… 주제끼리 모아서</small></div>
-      <div class="level-card" id="catCard" style="background:linear-gradient(135deg,#EEF6FF,#F3FFF6)">
-        <div class="pill-group" id="catPills" style="margin-bottom:8px">${CAT.list.map((c) => `<button data-c="${c.id}">${c.name}</button>`).join("")}</div>
-        <div class="pill-group" id="catLv" style="margin-bottom:10px">${["", ...LEVELS].map((l) => `<button data-l="${l}">${l ? "~" + l : "전체"}</button>`).join("")}</div>
-        <div class="row" style="margin-bottom:10px"><div class="sub" id="catDesc" style="margin:0;flex:1"></div><span class="chip" id="catBest"></span></div>
+      <div class="section-title">주제별 · 랜덤 테스트 <small>주제를 고르거나 전체에서 무작위로</small></div>
+      <div class="level-card" id="catCard">
+        <div class="cat-grid" id="catPills">
+          <button data-c="all" class="cat-tile all"><span class="ce">🎲</span><b>전체 랜덤</b><small id="catN-all"></small></button>
+          ${CAT.list.map((c) => { const [e, ...n] = c.name.split(" "); return `<button data-c="${c.id}" class="cat-tile"><span class="ce">${e}</span><b>${n.join(" ")}</b><small id="catN-${c.id}"></small></button>`; }).join("")}
+        </div>
+        <div class="cat-lv"><span class="small muted">범위</span><div class="segmented sm" id="catLv">${["", ...LEVELS.filter((l) => (VOCAB[l] || []).length)].map((l) => `<button data-l="${l}">${l ? "~" + l : "전체"}</button>`).join("")}</div></div>
+        <div class="row" style="margin:12px 0 10px"><div class="sub" id="catDesc" style="margin:0;flex:1;font-weight:700;color:var(--ink)"></div><span class="chip" id="catBest"></span></div>
         <div class="modes">
           <a class="mode-btn" data-m="meaning"><span class="e">Ä → 가</span>뜻 고르기</a>
           <a class="mode-btn" data-m="word"><span class="e">가 → ${WL}</span>단어 고르기</a>
@@ -480,12 +632,14 @@
     $$("#cumPills button").forEach((b) => (b.onclick = () => setCum(b.dataset.l)));
     setCum(S.settings.cumLevel || "A2");
     const setCat = () => {
-      const cid = CAT.list.some((c) => c.id === S.settings.catId) ? S.settings.catId : CAT.list[0].id;
+      const cid = S.settings.catId === "all" || CAT.list.some((c) => c.id === S.settings.catId) ? S.settings.catId : "all";
       const lv = S.settings.catLevel || "";
       $$("#catPills button").forEach((x) => x.classList.toggle("on", x.dataset.c === cid));
       $$("#catLv button").forEach((x) => x.classList.toggle("on", x.dataset.l === lv));
       const n = catPool(cid).length;
-      $("#catDesc").textContent = `${lv ? "A1~" + lv : "전 레벨"} · ${n}단어 중 ${Math.min(VQ, n)}문제`;
+      const nm = cid === "all" ? "🎲 전체 랜덤" : CAT.list.find((c) => c.id === cid).name;
+      $("#catDesc").textContent = `${nm} · ${lv ? "A1~" + lv : "전 레벨"} ${n.toLocaleString()}단어 중 ${Math.min(VQ, n)}문제`;
+      ["all", ...CAT.list.map((c) => c.id)].forEach((id) => { const el = $("#catN-" + id); if (el) el.textContent = catPool(id).length.toLocaleString(); });
       const b = (S.vocab.bestPct || {})["cat-" + cid];
       $("#catBest").textContent = b != null ? `최고 ${b}%` : "";
       $("#catBest").style.display = b != null ? "" : "none";
@@ -609,7 +763,8 @@
     const lv = S.settings.catLevel || "";
     const upto = lv && LEVELS.includes(lv) ? LEVELS.indexOf(lv) : LEVELS.length - 1;
     const ok = new Set(LEVELS.slice(0, upto + 1));
-    return catWords()[cid].filter((w) => ok.has(w.level));
+    if (cid === "all") return ALL_WORDS.filter((w) => ok.has(w.level));
+    return (catWords()[cid] || []).filter((w) => ok.has(w.level));
   }
 
   function vocabQuiz(level, mode) {
@@ -635,7 +790,7 @@
       title = upto ? `A1~${LEVELS[upto]} 누적` : "A1 누적";
     } else if (level.startsWith("cat-")) {
       // 주제별 테스트: 같은 주제 단어끼리 (보기도 같은 주제에서)
-      const c = CAT.list.find((x) => x.id === level.slice(4));
+      const c = level === "cat-all" ? { id: "all", name: "🎲 전체 랜덤" } : CAT.list.find((x) => x.id === level.slice(4));
       if (!c) return (location.hash = "#/vocab");
       pool = catPool(c.id);
       if (pool.length < 4) { toast("이 주제는 단어가 아직 적어요"); return (location.hash = "#/vocab"); }
@@ -934,7 +1089,7 @@
     return out;
   }
 
-  function grammarPractice(id, mode = "ten") {
+  function grammarPractice(id, mode = "ten", fromDaily = false) {
     const g = GRAMMAR.find((x) => x.id === id);
     if (!g) return (location.hash = "#/grammar");
     const blank = (s) => esc(s).replace(/___/g, '<span class="mark">&nbsp;?&nbsp;</span>');
@@ -980,7 +1135,7 @@
     first.forEach((ex) => recent.push(gKey(ex)));
 
     runQuiz({
-      questions: qs, backHref: `#/grammar/${id}`, xpPer: 10,
+      questions: qs, backHref: fromDaily ? "#/" : `#/grammar/${id}`, xpPer: 10,
       status: endless ? (i) => { const m = gMastery(g); return { pct: (m.mastered / m.total) * 100, text: `${i + 1}번째 · 🧠${m.mastered}/${m.total}` }; } : null,
       onDone: (r) => {
         const firstTry = r.results.filter((x) => !x.q.again);
@@ -991,7 +1146,8 @@
         const m = gMastery(g);
         const idx = GRAMMAR.indexOf(g);
         const nextG = GRAMMAR[idx + 1];
-        quizResult({ r: { correct, total: firstTry.length, results: r.results }, title: `${g.title} 연습 · 익힘 ${m.mastered}/${m.total}${newlyMastered ? ` (+${newlyMastered})` : ""}`, again: location.hash, back: nextG ? `#/grammar/${nextG.id}` : "#/grammar", backLabel: nextG ? `다음 레슨: ${nextG.title} ›` : "문법 목록으로" });
+        if (fromDaily) dailyMark("grammar");
+        quizResult({ r: { correct, total: firstTry.length, results: r.results }, title: `${g.title} 연습 · 익힘 ${m.mastered}/${m.total}${newlyMastered ? ` (+${newlyMastered})` : ""}`, again: location.hash, back: fromDaily ? "#/" : nextG ? `#/grammar/${nextG.id}` : "#/grammar", backLabel: fromDaily ? "오늘의 레슨으로 ›" : nextG ? `다음 레슨: ${nextG.title} ›` : "문법 목록으로" });
       },
     });
   }
@@ -1510,7 +1666,7 @@
         scrollBottom();
         if (S.settings.autoSpeak) {
           const btns = $$(".msg.them .mini-btn", log);
-          Speech.speak(data.reply, { btn: btns[btns.length - 3] });
+          Speech.speak(data.reply, { btn: btns[btns.length - 3], device: true }); // 기기(애플) 고품질 음성으로 바로
         }
       } catch (err) {
         c.history.pop();
@@ -1617,7 +1773,7 @@
     };
     const fillVoices = () => {
       const vs = Speech.voices();
-      $("#voice").innerHTML = `<option value="">자동 선택</option>` + vs.map((v) => `<option value="${esc(v.name)}" ${v.name === st.voice ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+      $("#voice").innerHTML = `<option value="">자동 선택</option>` + vs.map((v) => `<option value="${esc(v.name)}" ${v.name === st.voice ? "selected" : ""}>${Speech.voiceScore(v) >= 40 ? "⭐ " : ""}${esc(v.name)} (${esc(v.lang)})</option>`).join("");
       if (!vs.length) $("#voice").innerHTML = `<option value="">${L.name} 목소리를 찾지 못했어요 (기본 목소리 사용)</option>`;
     };
     fillVoices();

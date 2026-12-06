@@ -7,6 +7,7 @@ window.Feed = (function () {
     idol: ["🎤", "아이돌"], gossip: ["🍿", "가십"], travel: ["✈️", "여행"], trivia: ["🤓", "쓸데없는 상식"],
     love: ["💘", "연애"], work: ["💼", "직장"], psych: ["🧠", "심리학"], motiv: ["🔥", "동기부여"],
     series: ["📺", "드라마·넷플릭스"], food: ["🍜", "맛집"], life: ["🏙️", "현지 생활"],
+    history: ["🏰", "역사 썰"], hack: ["💡", "생활 꿀팁"], pets: ["🐾", "동물"], fashion: ["👗", "패션"], money: ["💸", "돈 얘기"],
   };
   // 그림 목록 (AI가 고를 수 있게 짧은 설명 포함)
   const IMG = "berlin_street berlin_wall_art munich_beergarden hamburg_harbor neuschwanstein_fog christmas_market black_forest paris_rooftops paris_cafe_terrace paris_metro provence_lavender nice_beach mont_saint_michel budapest_parliament budapest_ruin_bar thermal_bath lake_balaton paprika_market chain_bridge vineyard_hills alps_hiking train_window airport_gate old_town_rain sunset_beach pretzel_beer doner croissant_coffee cheese_platter picnic_baguette langos goulash chimney_cake street_food_night late_night_ramen supermarket_aisle messy_cooking cake_slice concert_lightsticks stage_lights dance_practice music_festival vinyl_records karaoke_night headphones_subway fan_merch red_carpet tabloid_magazines phone_drama champagne_party wedding_flowers sunglasses_car couple_hands dating_app rainy_window love_letter breakup_icecream first_date office_desk zoom_call burnout_night coworking monday_alarm job_interview brain_neon morning_journal running_sunrise gym_mirror mountain_summit messy_room therapy_couch books_stack hourglass meditation tv_dark_room popcorn_couch crime_tape period_castle neon_city cozy_binge octopus cat_window dog_park owl_night galaxy old_map honey_bees crow_city pigeons_square deep_sea clouds_sky banana thrift_store sneakers plants_apartment laundry_day student_dorm city_bike rooftop_friends sauna".split(" ");
@@ -38,68 +39,66 @@ window.Feed = (function () {
     const seed = window.FEED_SEED && window.FEED_SEED.lang === C.L.code ? window.FEED_SEED.posts : [];
     return [...seed, ...lsGet(aiKey(), [])];
   }
-  // 아직 안 본 게시물부터, 주제가 연달아 겹치지 않게 섞어서
+  // 진짜 랜덤: 아직 안 본 게시물 중에서 무작위 (다 봤으면 전체에서)
   function pickNext(n, exclude) {
     const seen = new Set(lsGet(seenKey(), []));
-    let pool = allPosts().filter((p) => !exclude.has(p.id));
+    const pool = allPosts().filter((p) => !exclude.has(p.id));
     let fresh = pool.filter((p) => !seen.has(p.id));
-    if (fresh.length < n && !st.aiBusy) maybeGenerate();
-    if (!fresh.length) fresh = pool; // 다 봤으면 다시 섞어서
-    if (st.topic) fresh = fresh.filter((p) => p.topic === st.topic);
-    const out = [], left = shuffle(fresh);
-    while (out.length < n && left.length) {
-      const last = out[out.length - 1] || st.lastShown;
-      const i = left.findIndex((p) => !last || p.topic !== last.topic);
-      out.push(left.splice(i < 0 ? 0 : i, 1)[0]);
-    }
-    if (out.length) st.lastShown = out[out.length - 1];
-    return out;
+    if (fresh.length < 12) maybeGenerate();
+    if (!fresh.length) fresh = pool;
+    return shuffle(fresh).slice(0, n);
   }
   function markSeen(id) {
     const seen = lsGet(seenKey(), []);
     if (seen.includes(id)) return;
     seen.push(id);
-    lsSet(seenKey(), seen.slice(-400));
+    lsSet(seenKey(), seen.slice(-600));
   }
 
-  /* ---------- AI로 새 게시물 ---------- */
+  /* ---------- AI로 새 게시물 (무료 Gemini, 두 묶음을 동시에 만들어 빨리) ---------- */
   function aiReady() { return window.AI && AI.provider() === "gemini" && AI.isReady("gemini"); }
+  function cleanPosts(list) {
+    return (list || []).filter((p) => p && p.t && p.ko).map((p) => ({
+      id: "ai-" + Date.now().toString(36) + "-" + hash(p.t).toString(36),
+      topic: TOPICS[p.topic] ? p.topic : "life", u: String(p.u || "local").replace(/[^\w.]/g, "").slice(0, 24) || "local", loc: p.loc || "",
+      hook: p.hook, t: p.t, ko: p.ko, sl: (p.sl || []).filter((x) => Array.isArray(x) && x[0] && String(p.t).toLowerCase().includes(String(x[0]).toLowerCase())),
+      img: IMG.includes(p.img) ? p.img : IMG[hash(p.t) % IMG.length], likes: +p.likes || 100 + (hash(p.t) % 5000),
+      c: (p.c || []).filter((x) => Array.isArray(x) && x[1]), ai: 1,
+    }));
+  }
+  async function genBatch(n) {
+    const lv = (C.S.settings && C.S.settings.chatLevel) || "B1";
+    const lang = C.L.en || "German";
+    const topics = shuffle(Object.keys(TOPICS)).slice(0, n);
+    const recent = allPosts().slice(-30).map((p) => p.hook || String(p.t).slice(0, 50));
+    const system = `You write addictive social-media posts (like Instagram captions, Reddit, YouTube community posts) in ${lang} as written by young locals in ${C.L.country || "the country"}, for Korean learners around CEFR ${lv}.
+Rules:
+- Each post opens with a scroll-stopping hook line (curiosity gap, hot take, "nobody talks about this", a surprising fact, a mini-confession, a ranking, a juicy story), then 2-5 short sentences. Casual, natural, real local tone with emojis and hashtags at the end.
+- Weave in 2-4 real, currently used colloquial expressions or slang of ${lang} (no invented slang, nothing vulgar or hateful). List them in "sl" exactly as they appear in the text.
+- Comments sound like real people (short, funny, disagreeing, adding a fact, tagging a friend), each also using natural colloquial ${lang}.
+- Never name or describe real living private people; for idols/celebrities use fictional names or general phenomena. No medical or financial advice.
+- Korean translations must be natural Korean, not literal.
+Return JSON: {"posts":[{"topic":one of ${Object.keys(TOPICS).join("|")},"u":"instagram-like handle","loc":"city or place","hook":"first line in ${lang}","t":"full caption in ${lang} incl. hook","ko":"Korean translation","sl":[["expression as in t","Korean meaning","short Korean usage note"]],"img":one image key,"likes":number,"c":[["handle","comment in ${lang}","Korean translation",likes]]}]}`;
+    const prompt = `Write ${n} posts, topics in this order: ${topics.join(", ")}. 3-5 comments each.
+Image keys (pick the best fitting one): ${IMG.join(", ")}.
+Avoid repeating these recent hooks: ${recent.join(" | ")}`;
+    const data = await AI.generateJSON({ system, prompt });
+    const posts = cleanPosts(data.posts || data);
+    if (posts.length) lsSet(aiKey(), [...lsGet(aiKey(), []), ...posts].slice(-300));
+    return posts.length;
+  }
   async function maybeGenerate(force) {
     if (st.aiBusy || !aiReady()) return false;
     const last = +localStorage.getItem("mallang-feed-ai-at") || 0;
-    if (!force && Date.now() - last < 20000) return false;
+    if (!force && Date.now() - last < 4000) return false;
     st.aiBusy = true; localStorage.setItem("mallang-feed-ai-at", Date.now());
     const status = document.getElementById("feedAiStatus");
     if (status) status.hidden = false;
     try {
-      const lv = (C.S.settings && C.S.settings.chatLevel) || "B1";
-      const lang = C.L.en || "German";
-      const topics = st.topic ? Array(4).fill(st.topic) : shuffle(Object.keys(TOPICS)).slice(0, 4);
-      const recent = allPosts().slice(-25).map((p) => p.hook || String(p.t).slice(0, 50));
-      const system = `You write addictive social-media posts (like Instagram captions, Reddit, YouTube community posts) in ${lang} as spoken by young locals in ${C.L.country || "the country"}, for Korean learners around CEFR ${lv}.
-Rules:
-- Each post opens with a scroll-stopping hook line (curiosity gap, hot take, "nobody talks about this", a surprising fact, a mini-confession), then 2-5 short sentences. Casual, natural, real local tone with emojis and hashtags at the end.
-- Weave in 2-4 real, currently used colloquial expressions or slang of ${lang} (no invented slang, nothing vulgar or hateful). List them in "sl".
-- Comments sound like real people (short, funny, disagreeing, adding a fact, tagging a friend), each also using natural colloquial ${lang}.
-- Never name or describe real living private people; for idols/celebrities use fictional names or general phenomena (fan culture, concerts, trends). No medical or financial advice.
-- Korean translations ("ko") must be natural Korean, not literal.
-Return JSON: {"posts":[{"topic":one of ${Object.keys(TOPICS).join("|")},"u":"instagram-like handle","loc":"city or place","hook":"first line in ${lang}","t":"full caption in ${lang} incl. hook","ko":"Korean translation","sl":[["expression as it appears in t","Korean meaning","short Korean usage note"]],"img":one key from the image list,"likes":number,"c":[["handle","comment in ${lang}","Korean translation",likes]]}]}`;
-      const prompt = `Write 4 posts, topics in this order: ${topics.join(", ")}. 3-5 comments each.
-Image keys (pick the best fitting one): ${IMG.join(", ")}.
-Avoid repeating these recent hooks: ${recent.join(" | ")}`;
-      const data = await AI.generateJSON({ system, prompt });
-      const posts = (data.posts || data || []).filter((p) => p && p.t && p.ko && TOPICS[p.topic]).map((p) => ({
-        id: "ai-" + Date.now().toString(36) + "-" + hash(p.t).toString(36),
-        topic: p.topic, u: String(p.u || "local").replace(/[^\w.]/g, "").slice(0, 24) || "local", loc: p.loc || "",
-        hook: p.hook, t: p.t, ko: p.ko, sl: (p.sl || []).filter((x) => Array.isArray(x) && x[0]),
-        img: IMG.includes(p.img) ? p.img : null, likes: +p.likes || 100 + (hash(p.t) % 5000),
-        c: (p.c || []).filter((x) => Array.isArray(x) && x[1]), ai: 1,
-      }));
-      if (posts.length) lsSet(aiKey(), [...lsGet(aiKey(), []), ...posts].slice(-120));
-      return posts.length > 0;
-    } catch (e) {
-      console.warn("[feed ai]", e);
-      return false;
+      const rs = await Promise.allSettled([genBatch(3), genBatch(3)]);
+      const n = rs.reduce((a, r) => a + (r.status === "fulfilled" ? r.value : 0), 0);
+      if (!n) console.warn("[feed ai]", rs.map((r) => r.reason));
+      return n > 0;
     } finally {
       st.aiBusy = false;
       const s2 = document.getElementById("feedAiStatus");
@@ -108,7 +107,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
   }
 
   /* ---------- 그리기 ---------- */
-  const st = { shown: new Set(), topic: "", aiBusy: false, lastShown: null };
+  const st = { shown: new Set(), aiBusy: false, stories: [] };
 
   function highlight(text, sl) {
     let html = esc(text);
@@ -164,19 +163,17 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     const v = ctx.view;
     v.innerHTML = `
       <div class="f-top"><h1 class="f-logo">피드</h1><a class="f-saved" href="#/feed/saved">🔖 저장한 표현 ${Object.keys(C.S.phrases).length || ""}</a><button class="f-refresh" id="fRefresh" aria-label="새로고침">↻</button></div>
-      <div class="f-stories" id="fStories">
-        <button data-t="" class="${st.topic ? "" : "on"}"><span class="ring">✨</span><small>전체</small></button>
-        ${Object.entries(TOPICS).map(([k, [e, n]]) => `<button data-t="${k}" class="${st.topic === k ? "on" : ""}"><span class="ring">${e}</span><small>${n.replace("드라마·", "")}</small></button>`).join("")}
-      </div>
+      <div class="f-stories" id="fStories"></div>
       <div class="small muted" style="margin:4px 2px 10px">밑줄 친 <mark class="sl">표현</mark>을 누르면 뜻이 나와요 · 사진을 두 번 누르면 ♥</div>
       <div id="fList"><div class="card center muted">불러오는 중…</div></div>
       <div id="feedAiStatus" class="f-ai" hidden><span class="dots"><i></i><i></i><i></i></span> 새 게시물 만드는 중…</div>
       <div id="fSentinel" style="height:40px"></div>`;
     $("#fRefresh").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth" }); render(ctx); };
-    v.querySelectorAll("#fStories button").forEach((b) => (b.onclick = () => { st.topic = b.dataset.t; render(ctx); }));
     loadSeed().then(() => {
       $("#fList").innerHTML = "";
+      drawStories();
       more(5);
+      if (aiReady()) maybeGenerate(); // 새 게시물을 미리 만들어 두기
       const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && more(4)), { rootMargin: "600px" });
       io.observe($("#fSentinel"));
       // 다 본 게시물 표시: 화면에 절반 이상 1.2초 보이면
@@ -188,7 +185,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       ctx.onCleanup(() => { io.disconnect(); seenIo.disconnect(); });
     });
     v.onclick = onClick;
-    ctx.onCleanup(() => { v.onclick = null; closePop(); });
+    ctx.onCleanup(() => { v.onclick = null; closePop(); closeStory(); });
   }
   function $(s) { return document.querySelector(s); }
 
@@ -201,7 +198,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     let ps = pickNext(n, st.shown);
     if (!ps.length && aiReady()) { await maybeGenerate(true); ps = pickNext(n, st.shown); }
     if (!ps.length) {
-      if (!list.children.length || !$("#fEnd")) list.insertAdjacentHTML("beforeend", `<div class="card center muted" id="fEnd" style="margin:14px 0">${st.topic ? "이 주제 게시물을 다 봤어요. 다른 주제도 눌러 보세요!" : "오늘 게시물을 다 봤어요 👏 ↻를 누르면 다시 섞어요"}${aiReady() ? "" : "<br><small>설정에서 AI(Gemini)를 연결하면 새 게시물이 끝없이 생겨요</small>"}</div>`);
+      if (!list.children.length || !$("#fEnd")) list.insertAdjacentHTML("beforeend", `<div class="card center muted" id="fEnd" style="margin:14px 0">오늘 게시물을 다 봤어요 👏 ↻를 누르면 다시 섞어요${aiReady() ? "" : "<br><small>설정에서 AI(Gemini)를 연결하면 새 게시물이 끝없이 생겨요</small>"}</div>`);
       moreBusy = false;
       return;
     }
@@ -266,10 +263,104 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     if (r.ids.length <= 15) C.addXP(2); // 하루 15개까지 게시물당 +2 XP
   }
 
+  /* ---------- 📸 스토리 (인스타 스토리처럼 넘겨 보기) ---------- */
+  const storySeenKey = () => "mallang-story-seen-" + C.L.code;
+  const firstSentence = (t) => (String(t).replace(/#[\p{L}\d_]+/gu, "").match(/^.*?[.!?…](\s|$)/u) || [String(t)])[0].trim();
+  function drawStories() {
+    const box = document.getElementById("fStories");
+    if (!box) return;
+    const seen = new Set(lsGet(storySeenKey(), []));
+    const ps = shuffle(allPosts().filter((p) => p.img));
+    // 안 본 스토리가 앞에
+    st.stories = [...ps.filter((p) => !seen.has(p.id)), ...ps.filter((p) => seen.has(p.id))].slice(0, 14);
+    box.innerHTML = st.stories.map((p, i) => `<button data-si="${i}" class="${seen.has(p.id) ? "seen" : ""}"><span class="ring"><img src="feed/img/${p.img}.jpg" alt="" loading="lazy"></span><small>${esc(p.u)}</small></button>`).join("");
+    box.querySelectorAll("button").forEach((b) => (b.onclick = () => openStory(+b.dataset.si)));
+  }
+  function openStory(startAt) {
+    closeStory();
+    const list = st.stories || [];
+    if (!list.length) return;
+    let i = startAt, timer = null, paused = false, t0 = 0, elapsed = 0;
+    const DUR = 7000;
+    const ov = document.createElement("div");
+    ov.id = "fStory"; ov.className = "sv";
+    document.body.appendChild(ov);
+    document.body.style.overflow = "hidden";
+    const show = () => {
+      const p = list[i];
+      const seen = lsGet(storySeenKey(), []); if (!seen.includes(p.id)) { seen.push(p.id); lsSet(storySeenKey(), seen.slice(-500)); }
+      const hook = p.hook && String(p.t).includes(p.hook) ? p.hook : firstSentence(p.t);
+      const sl = (p.sl || []).find((x) => hook.toLowerCase().includes(String(x[0]).toLowerCase())) || (p.sl || [])[0];
+      const koLine = firstSentence(p.ko);
+      ov.innerHTML = `
+        <img class="sv-img" src="feed/img/${p.img}.jpg" alt="">
+        <div class="sv-shade"></div>
+        <div class="sv-bars">${list.map((_, k) => `<span class="${k < i ? "full" : ""}"><i class="${k === i ? "run" : ""}"></i></span>`).join("")}</div>
+        <div class="sv-head">${avatar(p.u)}<b>${esc(p.u)}</b><span>${ago(p)}</span><span style="flex:1"></span><button class="sv-x" aria-label="닫기">✕</button></div>
+        <div class="sv-tap l"></div><div class="sv-tap r"></div>
+        <div class="sv-cap">
+          <div class="sv-text">${highlight(hook, p.sl)}</div>
+          <div class="sv-ko">${esc(koLine)}</div>
+          ${sl ? `<div class="sv-sl"><span>📌 오늘의 표현</span><b>${esc(sl[0])}</b> ${esc(sl[1])}</div>` : ""}
+          <div class="sv-act"><button class="sv-say" data-say="${esc(hook)}">🔊 듣기</button><button class="sv-open">게시물 전체 보기 ›</button></div>
+        </div>`;
+      ov.querySelector(".sv-bars .run").style.animationDuration = DUR + "ms";
+      elapsed = 0; start();
+    };
+    const start = () => { clearTimeout(timer); t0 = Date.now(); timer = setTimeout(next, DUR - elapsed); };
+    const next = () => { if (i < list.length - 1) { i++; show(); } else closeStory(); };
+    const prev = () => { if (i > 0) { i--; show(); } else show(); };
+    const pause = (on) => {
+      paused = on;
+      const bar = ov.querySelector(".sv-bars .run");
+      if (bar) bar.style.animationPlayState = on ? "paused" : "running";
+      if (on) { clearTimeout(timer); elapsed += Date.now() - t0; } else start();
+    };
+    let downAt = 0, y0 = 0;
+    ov.addEventListener("pointerdown", (e) => { downAt = Date.now(); y0 = e.clientY; if (e.target.closest(".sv-tap")) pause(true); });
+    ov.addEventListener("pointerup", (e) => {
+      const held = Date.now() - downAt > 350;
+      if (paused) pause(false);
+      if (e.clientY - y0 > 90) return closeStory(); // 아래로 쓸어내리면 닫기
+      if (held) return;
+      if (e.target.closest(".sv-x")) return closeStory();
+      if (e.target.closest(".sv-open")) { const p = list[i]; closeStory(); return showPost(p); }
+      if (e.target.closest(".sv-say") || e.target.closest("mark.sl")) {
+        if (e.target.closest("mark.sl")) { const x = list[i].sl[+e.target.closest("mark.sl").dataset.sl]; if (x) { pause(true); openPop(x, null, () => pause(false)); } }
+        return;
+      }
+      if (e.target.closest(".sv-tap.l")) prev(); else if (e.target.closest(".sv-tap.r")) next();
+    });
+    st.storyKeys = (e) => { if (e.key === "Escape") closeStory(); if (e.key === "ArrowRight") next(); if (e.key === "ArrowLeft") prev(); };
+    document.addEventListener("keydown", st.storyKeys);
+    st.storyTimer = () => clearTimeout(timer);
+    show();
+  }
+  function closeStory() {
+    const ov = document.getElementById("fStory");
+    if (st.storyTimer) st.storyTimer();
+    if (st.storyKeys) document.removeEventListener("keydown", st.storyKeys);
+    if (ov) { ov.remove(); document.body.style.overflow = ""; drawStories(); }
+  }
+  // 스토리에서 '게시물 보기' → 피드 맨 위에 그 게시물 끼워 넣기
+  function showPost(p) {
+    const list = document.getElementById("fList");
+    if (!list) return;
+    const old = list.querySelector(`.f-post[data-id="${CSS.escape(p.id)}"]`);
+    if (old) old.remove();
+    list.insertAdjacentHTML("afterbegin", postHtml(p));
+    st.shown.add(p.id);
+    const el = list.firstElementChild;
+    fixClamp(el);
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   /* ---------- 표현 팝업 ---------- */
-  function closePop() { const p = document.getElementById("fPop"); if (p) p.remove(); }
-  function openPop(x, anchor) {
+  let popClosed = null;
+  function closePop() { const p = document.getElementById("fPop"); if (p) p.remove(); if (popClosed) { const f = popClosed; popClosed = null; f(); } }
+  function openPop(x, anchor, onClose) {
     closePop();
+    popClosed = onClose || null;
     const key = x[0].toLowerCase();
     const saved = !!C.S.phrases[key];
     const d = document.createElement("div");

@@ -21,14 +21,23 @@ window.Speech = (function () {
       const v = voices.find((x) => x.name === voiceName);
       if (v) return v;
     }
-    // 자연스러운 음성 우선
-    const main = new RegExp(LG.tts, "i");
-    const prefs = [/natural/i, /online/i, /google/i, /anna|petra|katja|helena|conrad|markus|thomas|amelie|audrey|aurelie/i];
-    for (const p of prefs) {
-      const v = voices.find((x) => p.test(x.name) && main.test(x.lang));
-      if (v) return v;
-    }
-    return voices.find((x) => main.test(x.lang)) || voices[0] || null;
+    // 가장 자연스러운 음성: 애플 프리미엄·향상된 음성 > 엣지 Natural > 구글 > 기본
+    return [...voices].sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
+  }
+  // 애플 무료 고품질 음성(아이폰·맥: 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성에서 '향상됨/프리미엄' 내려받기)
+  const GOOD = { de: /anna|petra|helena|markus|yannick|martin|viktor|sandra/i, fr: /am[ée]lie|audrey|aur[ée]lie|thomas|marie|jacques|daniel/i, hu: /t[üu]nde|mariska/i };
+  const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|junior|ralph|fred|kathy/i;
+  function voiceScore(v) {
+    const id = (v.name + " " + (v.voiceURI || "")).toLowerCase();
+    let s = 0;
+    if (/premium|프리미엄/.test(id)) s += 60;
+    if (/enhanced|향상|siri/.test(id)) s += 45;
+    if (/natural|neural|online/.test(id)) s += 40;
+    if (/google/.test(id)) s += 15;
+    if ((GOOD[LG.code] || /$^/).test(v.name)) s += 12;
+    if (new RegExp(LG.tts, "i").test(v.lang)) s += 5;
+    if (NOVELTY.test(v.name)) s -= 80;
+    return s;
   }
 
   /* ---------- 미리 만든 자연스러운 음성 (Fish Audio) ----------
@@ -187,7 +196,7 @@ window.Speech = (function () {
     if (btn) btn.classList.add("playing");
     const h = hashText(text);
     if (useRecorded && recorded.has(h)) return playUrl(LG.audio + h + ".mp3", opts, btn);
-    if (useRecorded && fishKey()) {
+    if (useRecorded && fishKey() && !opts.device) {
       const token = (speakToken = {});
       return fishUrl(text)
         .then((url) => (token === speakToken ? playUrl(url, opts, btn) : null))
@@ -328,7 +337,9 @@ window.Speech = (function () {
     similarity,
     bestMatch,
     diffTarget,
-    voices: () => voices,
+    voices: () => [...voices].sort((a, b) => voiceScore(b) - voiceScore(a)),
+    voiceScore,
+    best: () => pickVoice(),
     setRate(r) { rate = r; },
     setVoice(n) { voiceName = n; },
   };
