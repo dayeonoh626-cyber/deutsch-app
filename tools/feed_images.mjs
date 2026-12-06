@@ -3,7 +3,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const STYLE = "candid smartphone photo, instagram aesthetic, natural light, high detail, no text, no watermark, no logos";
+// v2: 더 쨍하고 재밌는 느낌 (node tools/feed_images.mjs --redo → v2로 다시 그린 적 없는 그림을 전부 새로 받아요)
+const STYLE = "vibrant playful editorial photo, rich saturated colors, dreamy golden hour glow, whimsical fun composition, shallow depth of field, trending instagram aesthetic, ultra detailed, no text, no watermark, no logos";
+const REDO = process.argv.includes("--redo");
+const V2 = path.resolve("feed/img/v2.txt");
+const v2done = new Set(fs.existsSync(V2) ? fs.readFileSync(V2, "utf8").split(" ").filter(Boolean) : []);
 export const IMAGES = {
   // 여행·장소
   berlin_street: "Berlin Kreuzberg street with graffiti, bikes and late summer evening light",
@@ -185,12 +189,13 @@ let i = 0;
 for (const [key, desc] of Object.entries(IMAGES)) {
   i++;
   const file = path.join(OUT, key + ".jpg");
-  if (fs.existsSync(file)) continue;
-  const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(desc + ", " + STYLE)}?width=640&height=640&seed=${(i * 7919) % 100000}&model=flux&nologo=true`;
+  if (REDO ? v2done.has(key) : fs.existsSync(file)) continue;
+  const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(desc + ", " + STYLE)}?width=640&height=640&seed=${(i * 7919 + (REDO ? 31 : 0)) % 100000}&model=flux&nologo=true`;
   for (let tries = 0; tries < 6; tries++) {
     const res = await fetch(url).catch(() => null);
     if (res && res.ok && /image/.test(res.headers.get("content-type") || "")) {
       fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+      fs.appendFileSync(V2, key + " ");
       console.log(`${i} ${key} ok`);
       break;
     }

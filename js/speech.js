@@ -101,15 +101,43 @@ window.Speech = (function () {
   const AC = window.AudioContext || window.webkitAudioContext;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   // 아이폰은 기본으로 '무음 모드에서도 소리 나기', 다른 기기는 기본으로 '유튜브랑 같이 듣기'
-  const savedMix = localStorage.getItem("deutsch-app-mix");
+  const savedMix = localStorage.getItem("deutsch-app-mix2");
   let mix = savedMix ? savedMix === "on" : !isIOS;
   // Web Audio를 쓸지: 같이 듣기거나, 세션을 'playback'으로 바꿀 수 있는 기기(iOS 17+)면 Web Audio(볼륨 키우기 가능).
   // 그 외에는 <audio>로 재생 → 아이폰 무음 모드에서도 소리가 나요.
-  const webAudioOK = () => !!AC && (mix || !isIOS || !!navigator.audioSession);
+  const webAudioOK = () => !!AC && (mix || !isIOS);
   function applySession() {
-    try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "playback"; } catch (e) {}
+    try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "auto"; } catch (e) {}
   }
   applySession();
+  // 무음 모드에서도 들리게: 소리 낼 때만 'playback' + 아주 작은 무음 <audio>를 같이 틀어 기기 음성(TTS)까지 살려요.
+  // 끝나면 1.2초 뒤 세션을 놓아줘서 멈췄던 유튜브·음악이 다시 이어질 수 있게 해요.
+  let silentEl = null, releaseT = null;
+  function silentUrl() {
+    const sr = 8000, n = sr / 2, b = new ArrayBuffer(44 + n * 2), d = new DataView(b);
+    const w = (o, t) => [...t].forEach((c, k) => d.setUint8(o + k, c.charCodeAt(0)));
+    w(0, "RIFF"); d.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+    d.setUint32(24, sr, true); d.setUint32(28, sr * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, "data"); d.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([b], { type: "audio/wav" }));
+  }
+  function holdSession() {
+    if (mix) return;
+    clearTimeout(releaseT);
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    if (!isIOS) return;
+    try {
+      if (!silentEl) { silentEl = new Audio(silentUrl()); silentEl.loop = true; silentEl.setAttribute("playsinline", ""); silentEl.volume = 0.01; }
+      if (silentEl.paused) silentEl.play().catch(() => {});
+    } catch (e) {}
+  }
+  function releaseSession() {
+    if (mix) return;
+    clearTimeout(releaseT);
+    releaseT = setTimeout(() => {
+      if (silentEl) silentEl.pause();
+      try { if (navigator.audioSession) navigator.audioSession.type = "auto"; } catch (e) {}
+    }, 1200);
+  }
   let actx = null, curSrc = null;
   const bufCache = new Map();
   /* 앱 소리 크기: 유튜브와 같이 틀어도 묻히지 않게 기본으로 살짝 키우고(1.5배),
@@ -167,7 +195,9 @@ window.Speech = (function () {
       } catch (e) { if (token === speakToken) playEl(src, opts, btn).then(resolve); else done(); }
     });
   }
+  let synthWoke = false;
   function unlock() {
+    if (!synthWoke && synth) { synthWoke = true; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
     if (!webAudioOK()) return;
     try {
       actx = actx || new AC();
@@ -190,7 +220,11 @@ window.Speech = (function () {
     });
   }
   function speak(text, opts = {}) {
+    return speak0(text, opts).finally(releaseSession);
+  }
+  function speak0(text, opts = {}) {
     stopAll();
+    holdSession();
     const btn = opts.btn || null;
     currentBtn = btn;
     if (btn) btn.classList.add("playing");
@@ -332,7 +366,7 @@ window.Speech = (function () {
     setLevel: (v) => localStorage.setItem("deutsch-app-vol", String(v)),
     isIOS,
     get mix() { return mix; },
-    setMix(on) { mix = !!on; localStorage.setItem("deutsch-app-mix", on ? "on" : "off"); stopAll(); applySession(); },
+    setMix(on) { mix = !!on; localStorage.setItem("deutsch-app-mix2", on ? "on" : "off"); stopAll(); applySession(); },
     normalize,
     similarity,
     bestMatch,

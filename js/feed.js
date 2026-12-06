@@ -169,6 +169,30 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       <div id="feedAiStatus" class="f-ai" hidden><span class="dots"><i></i><i></i><i></i></span> 새 게시물 만드는 중…</div>
       <div id="fSentinel" style="height:40px"></div>`;
     $("#fRefresh").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth" }); render(ctx); };
+    // 인스타처럼 맨 위에서 아래로 당기면 새로고침
+    v.insertAdjacentHTML("afterbegin", `<div class="f-ptr" id="fPtr"><span>↻</span></div>`);
+    const ptr = $("#fPtr");
+    let y0 = null, pull = 0;
+    const ts = (e) => { y0 = window.scrollY <= 0 && !document.querySelector(".sv") ? e.touches[0].clientY : null; pull = 0; };
+    const tm = (e) => {
+      if (y0 == null) return;
+      pull = Math.max(0, Math.min(120, (e.touches[0].clientY - y0) * 0.5));
+      ptr.style.height = pull + "px";
+      ptr.classList.toggle("ready", pull >= 60);
+      ptr.firstChild.style.transform = `rotate(${pull * 3}deg)`;
+    };
+    const te = () => {
+      if (y0 == null) return;
+      y0 = null;
+      if (pull >= 60) { ptr.classList.add("spin"); if (navigator.vibrate) navigator.vibrate(15); setTimeout(() => render(ctx), 450); }
+      else ptr.style.height = "0px";
+    };
+    window.addEventListener("touchstart", ts, { passive: true });
+    window.addEventListener("touchmove", tm, { passive: true });
+    window.addEventListener("touchend", te, { passive: true });
+    if (st.ptrOff) st.ptrOff();
+    st.ptrOff = () => { window.removeEventListener("touchstart", ts); window.removeEventListener("touchmove", tm); window.removeEventListener("touchend", te); st.ptrOff = null; };
+    C.onCleanup(() => st.ptrOff && st.ptrOff());
     loadSeed().then(() => {
       $("#fList").innerHTML = "";
       drawStories();
