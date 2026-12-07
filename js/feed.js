@@ -162,7 +162,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     if (ctx.sub === "saved") return savedView();
     const v = ctx.view;
     v.innerHTML = `
-      <div class="f-top"><h1 class="f-logo">피드</h1><a class="f-saved" href="#/feed/saved">🔖 저장한 표현 ${Object.keys(C.S.phrases).length || ""}</a><button class="f-refresh" id="fRefresh" aria-label="새로고침">↻</button></div>
+      <div class="f-top"><h1 class="f-logo">피드</h1><a class="f-saved" href="#/vocab/saved">🔖 저장한 표현 ${Object.keys(C.S.phrases).length || ""}</a><button class="f-refresh" id="fRefresh" aria-label="새로고침">↻</button></div>
       <div class="f-stories" id="fStories"></div>
       <div class="small muted" style="margin:4px 2px 10px">밑줄 친 <mark class="sl">표현</mark>을 누르면 뜻이 나와요 · 사진을 두 번 누르면 ♥</div>
       <div id="fList"><div class="card center muted">불러오는 중…</div></div>
@@ -401,7 +401,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       if (on) C.S.phrases[key] = { t: x[0], ko: x[1], n: x[2] || "", at: Date.now() }; else delete C.S.phrases[key];
       C.save();
       e.target.classList.toggle("on", on); e.target.textContent = on ? "🔖 저장됨" : "🔖 저장";
-      C.toast(on ? "저장한 표현에 담았어요" : "저장을 취소했어요");
+      C.toast(on ? "내 단어장에 담았어요" : "저장을 취소했어요");
       const s = document.querySelector(".f-saved"); if (s) s.textContent = `🔖 저장한 표현 ${Object.keys(C.S.phrases).length || ""}`;
     };
   }

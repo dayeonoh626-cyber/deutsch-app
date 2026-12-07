@@ -182,6 +182,8 @@ export const IMAGES = {
   wedding_dance: "first dance at a wedding with fairy lights, blurred",
 };
 
+// 다른 스크립트가 IMAGES만 가져다 쓸 때는 받지 않아요
+if (/feed_images.mjs$/.test(process.argv[1] || "")) {
 const OUT = path.resolve("feed/img");
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -207,3 +209,5 @@ for (const [key, desc] of Object.entries(IMAGES)) {
   await sleep(47000);
 }
 console.log("done");
+
+}

@@ -1,0 +1,21 @@
+// 언어별 어휘를 불러와 주제별 단어 수를 세요: node catcount.js de
+const fs = require("fs"), vm = require("vm");
+const ROOT = "C:/Users/dayeon/Mallang/js/";
+const code = process.argv[2] || "de";
+const lang = fs.readFileSync(ROOT + "lang.js", "utf8");
+const m = lang.match(new RegExp(code + ":\\s*(\\[[\\s\\S]*?\\])"));
+const files = eval(m[1]).filter((f) => /vocab/.test(f));
+const ctx = { console, LANG: { code } };
+ctx.window = ctx; ctx.document = { write() {} };
+vm.createContext(ctx);
+files.forEach((f) => { try { vm.runInContext(fs.readFileSync(ROOT + "data/" + f, "utf8"), ctx, { filename: f }); } catch (e) { console.log("ERR", f, e.message); } });
+vm.runInContext(fs.readFileSync(ROOT + "categories.js", "utf8"), ctx);
+const V = ctx.VOCAB || {};
+const all = [];
+const seen = new Set();
+Object.values(V).forEach((arr) => (arr || []).forEach((w) => { const k = w.de || w.w; if (!seen.has(k)) { seen.add(k); all.push(w); } }));
+const C = ctx.WORD_CATS;
+const cnt = {};
+const show = process.argv[3];
+all.forEach((w) => C.catsOf(w).forEach((c) => { cnt[c] = (cnt[c] || 0) + 1; if (c === show) console.log("  ", w.de, "|", w.ko); }));
+console.log(code, "words", all.length, JSON.stringify(cnt));

@@ -1,0 +1,102 @@
+# Commit log (newest first)
+
+- 2026-12-06 More real-life conversations: fr +7 situations/+28 dialogues, hu +2 situations/+12 dialogues
+- 2026-12-06 Lesson course (Duolingo-style units, auto level-up, gift), global streak flame, copy-typing, vocab page cleanup, quiz resume/extend, option meanings, swipe tabs, pull-to-refresh, silent-mode audio
+- 2026-12-06 Feed images batch 2
+- 2026-12-06 Feed: register 60 new image keys (+ first images of batch 2)
+- 2026-12-06 Feed: 42 more seed posts (de/fr/hu 30 each)
+- 2026-12-06 홈=오늘의 레슨(약 30분 코스), 탭 4개(홈·피드·단어문법·채팅회화), 피드 진짜 랜덤+인스타 스토리, 주제별·전체 랜덤 테스트 정돈, 애플 고품질 음성 우선
+- 2026-12-06 😎 슬랭·구어 + 🏛️ 문화 단어 특별 단어장 (de/fr/hu), 피드 그림 100장(무료 FLUX)
+- 2026-12-06 🔄 이메일 로그인(메일 인증)으로 기기 간 학습 기록 동기화
+- 2026-12-06 📱 피드: SNS형 랜덤 주제 게시물+댓글로 현지 표현·슬랭 배우기 (de/fr/hu 기본 글, Gemini로 무한 생성)
+- 2026-12-06 단어 테스트 50문제, 주제별 단어 테스트(카테고리), 심플 M 아이콘
+- 2026-12-05 Hungarian B1 audio
+- 2026-12-05 Hungarian B1: 10 grammar lessons (imperative, subjunctive, conditional, relatives, possessive constructions, pronoun cases, -hat/-het, personal infinitive, -ig/-ért/-ként/-ul, derivation) with 106-160 question banks, 927 words, 6 situations; cache v39
+- 2026-12-05 Hungarian A2 audio
+- 2026-12-05 Hungarian A2: 10 grammar lessons (past, future, possessives, -val, prefixes, modals, time, comparison, postpositions) with 100+ banks, 317 words, 6 situations; cache v38
+- 2026-12-05 Hungarian A1 audio
+- 2026-12-05 Hungarian A1: 10 grammar lessons with 120-160 question banks, 279 words, 8 conversation situations; hu voices; cache v37
+- 2026-12-05 Fix audio on iPhone: let all language mp3s bypass the service worker (was only German); cache v36
+- 2026-12-05 French C1 audio (1422 clips)
+- 2026-12-05 French C1: 9 grammar lessons + banks, 352 C1 words; cache v35
+- 2026-12-05 French B2: 10 grammar lessons with 100+ question banks, ~370 B2 words; B1 audio
+- 2026-12-05 French B1: 12 grammar lessons (weeks 36-51) with 100+ question banks, ~370 B1 words
+- 2026-12-05 French regional tabs: Belgium, Suisse romande, Québec (words, phrases, dialogues, grammar, quiz, audio)
+- 2026-12-05 French A2 (가벼운학습지 weeks 19-34): possessive pronouns/lequel, imperative, relatives, celui, pp agreement, plus-que-parfait, futur antérieur, conditionnel, gérondif
+- 2026-12-05 French: follow 가벼운학습지 curriculum — 6 new A1 lessons, book week tags and ordering, move PC/reflexive/futur to A1
+- 2026-12-05 French: A2 + art vocabulary, 2 situations from study notes (weekend/year review), audio for A2 grammar
+- 2026-12-05 French A2 grammar: 8 lessons + question banks (passé composé, imparfait, pronouns, pronominal verbs, futur, comparatives, y/en)
+- 2026-12-05 French audio: 1900 recorded sentences (Fish free model)
+- 2026-12-05 Add French (Français) v1: A1 vocab, 8 grammar lessons with question banks, 10 situations; per-language loader; center logo
+- 2026-12-05 C1 문법 8개 레슨 추가(문제 은행 각 100개 이상, 음성 녹음), 언어 순서 프랑스어→헝가리어, 네모 말풍선 두 개 로고 복원
+- 2026-12-05 로고: 블랙 베이스 + 테라코타 포인트 색 하나 (앱 블랙 테마와 통일)
+- 2026-12-04 Mallang: 아이폰 무음 모드에서도 소리, 소리 크기 설정, 설정 정리, 예전 네이비·코랄 로고 색, 언어명 각 언어로
+- 2026-12-04 위쪽 언어 선택 메뉴 + 확장 로드맵(프랑스어→중국어→헝가리어→스페인어→일본어→러시아어→아랍어), 러시아 곰 Misha·아랍 낙타 Jamal 캐릭터
+- 2026-12-04 말랑으로 이름·아이콘 변경, 스위스 독일어 탭 추가, 앱 음성 볼륨 부스트(유튜브 대비) 및 설정 슬라이더
+- 2026-12-04 Vocab: +78 cooking, home DIY, admin, art history words with audio
+- 2026-12-04 Vocab: +87 words (health, feelings, travel, weather, IT, adverbs, character) with audio
+- 2026-12-04 Rename to Verba with new icon; audio mixes with YouTube; Hungarian grey cattle mascot; bakery & butcher situations; remove level test
+- 2026-12-04 Record natural audio for all grammar practice answers (5467)
+- 2026-12-04 Vocab: +98 words (home, colloquial verbs, C1, art techniques) with audio
+- 2026-12-04 Record natural audio for Austrian German tab
+- 2026-12-04 Austrian German tab: words, phrases, dialogues, grammar/pronunciation, quiz
+- 2026-12-04 B2/C1 grammar banks: 9 lessons, 100-160 generated questions each
+- 2026-12-04 Grammar mastery: weighted repetition, 3-in-a-row mastered, endless and weak-only modes
+- 2026-12-04 B1 grammar banks, new language-app icon, animal characters (Adli eagle replaces Bärli)
+- 2026-12-04 한글 입력 조합 중 전송 안 되던 문제 수정, 한국어 질문은 '독일어로는 이렇게' 카드로 표시
+- 2026-12-04 채팅: 첫인사 즉시 표시, 대기 시간 표시, 응답 없는 모델 제외, 설정에 연결 테스트 추가
+- 2026-12-04 새 단어 음성
+- 2026-12-04 C1 추상·학술 명사 추가
+- 2026-12-04 채팅 기록 정리로 400 오류 방지
+- 2026-12-04 사전(검색·ABC·레벨 필터·관사 색) 추가, 채팅 속도 개선(빠른 기본 모델·지연 시 재요청·미리 연결), 새 버전 즉시 반영
+- 2026-12-04 새 단어 음성
+- 2026-12-04 일상 동사 추가
+- 2026-12-04 추상 명사 추가
+- 2026-12-04 새 단어 음성
+- 2026-12-04 새 단어 음성
+- 2026-12-04 독일 생활(집·은행·쇼핑·병원) 단어 추가
+- 2026-12-04 구어·관용 표현 추가
+- 2026-12-04 회사·IT·법 단어 추가
+- 2026-12-04 상황별 대화를 대본 보기로 변경(AI 역할극 탭 제거), 채팅 무응답 수정(모델 자동 전환·시간 제한), C1 형용사·표현 추가, 새 음성
+- 2026-12-04 B2·C1 동사·감정 명사 추가
+- 2026-12-04 새 단어 음성
+- 2026-12-04 직업·교통·취미·성격 단어 추가
+- 2026-12-04 음식·요리·동식물·자연 단어 추가
+- 2026-12-04 생활용품·몸·건강 + C1 학술 단어 추가
+- 2026-12-04 환경·미디어·심리·사회 단어 추가
+- 2026-12-04 문화·예술·교육 단어 추가
+- 2026-12-04 새 단어 음성
+- 2026-12-04 주제 단어: 경제·일·정치·법·과학·의학
+- 2026-12-04 부사 약 78개 추가
+- 2026-12-04 일반 명사 약 115개 추가
+- 2026-12-04 일반 명사 약 130개 추가
+- 2026-12-04 관용구 약 57개 추가
+- 2026-12-04 B2·C1 명사·연결어 추가
+- 2026-12-04 C1 동사 약 125개 추가
+- 2026-12-04 추상 명사 약 135개 추가
+- 2026-12-04 형용사 약 110개 추가
+- 2026-12-04 동사 약 250개 추가
+- 2026-12-04 새 상황·단어 음성
+- 2026-12-04 단어 추가: A1 보충, 여행·교통·법·자연·동물·미디어·소비
+- 2026-12-04 생활 단어 추가 (학교·대학·회사·연애·육아·가족·집안일)
+- 2026-12-04 실생활 상황 7개 추가: 일상·대학·학교·회사·연애·육아·가족 (문장·대화)
+- 2026-12-04 B2·C1 단어 추가
+- 2026-12-04 새 B2 단어 음성
+- 2026-12-04 B2 단어 추가
+- 2026-12-04 누적 단어 테스트(A1~선택 레벨), 레벨별 테스트 원래대로, 새 콘텐츠 음성 녹음
+- 2026-12-04 ★ 단어 저장·내 단어장, 단어 퀴즈 새 단어+복습 섞기, Fish 음성 전체 녹음 완료
+- 2026-12-04 B1 단어 추가
+- 2026-12-04 C1 확장: 문법 8개(B1~C1), 상황 6개(B2·C1), 언어 중립 앱 아이콘
+- 2026-12-04 Fish 음성 녹음 추가분
+- 2026-12-04 App Check: reCAPTCHA Enterprise(Fraud Defense) 공급자로 변경
+- 2026-12-04 App Check: reCAPTCHA v3 사이트 키 추가
+- 2026-12-04 A2 단어 추가(603개) + Fish 음성 녹음 일부
+- 2026-12-04 Fish Audio: 미리 만든 음성 + 실시간 무료 음성(기기 캐시), 설정에 키 입력, SW 음성 호환
+- 2026-12-04 단어 추가: A1 (총 2184개), README 업데이트
+- 2026-12-04 단어 추가: B2·C1 (총 2054개)
+- 2026-12-04 디자인 리뉴얼(차분한 에디토리얼 톤, 라인 아이콘, 세리프), 새 앱 아이콘, Fish Audio 두 목소리(Ben/5.28达人) 설정
+- 2026-12-04 Fish Audio 무료 음성(미리 만든 mp3) 재생 지원 + 생성 스크립트
+- 2026-12-04 Firebase 설정 연결, Gemini 오류 구분 수정, B1·A2 단어 확장 (총 1659개)
+- 2026-12-04 단어: C1 레벨 추가, A1·C1 단어 확장 (총 1173개), 기존 학습 기록 유지하는 중복 제거
+- 2026-12-04 실생활: 상황마다 대화 3개(총 69개), 핵심 단어 표시, 자동 이어지는 대화, 따라 쓰기(일회성)
+- 2026-12-04 Deutsch mit Bärli: 독일어 공부 앱 (단어·문법·실생활·AI 채팅, PWA)

@@ -1,0 +1,87 @@
+# Mallang (말랑): agent guide
+
+Mallang is a language-learning PWA: vanilla JS, no build step, served by GitHub Pages.
+- Live: https://dayeonoh626-cyber.github.io/deutsch-app/
+- Remote: `origin` = github.com/dayeonoh626-cyber/deutsch-app (branch `main`, Pages from root).
+- The repo folder moved from `C:\Users\dayeon\deutsch-app` to `C:\Users\dayeon\Mallang` on 2026-12-07. The old folder is a stale copy; work only here.
+- Always reply to the user in **Korean**, warmly and briefly. The user isn't a developer: say what changed on screen, not in code.
+
+Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everything done and decided so far), `docs/COMMITS.md` (commit log).
+
+## Hard rules (the user's, non-negotiable)
+1. **Never spend money.** Free tiers only: GitHub Pages, Firebase Spark (Gemini free), and Fish Audio `s3-pro-free`. Ask before using any service that could bill.
+2. **Never commit secrets.** That means `.fish_key` (gitignored), the Claude API key, the reCAPTCHA secret, `.env` and service-account JSON. Before **every** push:
+   - `git ls-files | grep -c fish_key` must print `0`.
+   - `git diff --cached` must not contain any key.
+3. The repo stays **public**. Don't suggest making it private: free GitHub Pages would stop.
+4. Textbooks in `C:\Users\dayeon\Desktop\Study\가벼운학습지\<LANG>` are copyrighted. Follow their curriculum and topics, but write original sentences. The scans have no text layer; OCR them with Windows OCR via `tools/dev/ocr.ps1`.
+5. Feed content must never name private people and must never be vulgar.
+6. **No `pip install` for the project.**
+   - Exception: the ComfyUI-portable pip under `C:\AI`.
+   - ffmpeg (winget) and Playwright are already installed.
+7. Commit and push after each finished batch, once it's verified, using the push check in rule 2.
+8. Be frugal with tokens, but everything must actually work. Test with Playwright before you say it's done.
+
+## Languages and goals
+- Order: de → fr → hu → zh → es → ja → ru → ar. When one is finished, start the next without asking.
+- A language counts as "ready" when it has a key in `FILES` in `js/lang.js`. `Mascots.READY` is legacy.
+- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar).
+- Regional tabs:
+  - de: 🇦🇹 / 🇨🇭.
+  - fr: 🇧🇪 / 🇨🇭 romande / 🇨🇦 Québec.
+  - es: Spain is the default, plus 🇲🇽 Mexico.
+- **Vocabulary target: at least 7,500 words per language across A1–C1** (deduped; SLANG/CULT/ART lists don't count).
+  - Per-level floor: A1 650 · A2 750 · B1 1000 · B2 1300 · C1 1500.
+  - Current order of work: zh and ja to B1 first, then fr to C1, then hu, and so on.
+- Count words with `node tools/dev/catcount.js <lang>`.
+- Brand: the "Mallang" logo is two square speech bubbles, a white outline and terracotta `#C4532F`, on black `#17181C`.
+
+## Layout
+```
+index.html, sw.js (cache name baerli-vNN: bump on every asset change), manifest.webmanifest
+css/style.css               all styles; newer rules are appended at the end
+js/app.js                   router and every screen (vocab, grammar, talk, chat, daily, feed, settings)
+js/lang.js                  FILES[lang] = data files loaded in order; also the language menu
+js/speech.js                TTS playback, loudness gain, iOS audio unlock, mic
+js/categories.js            WORD_CATS topics {id,name,ex,re,pre} and catsOf(w)
+js/feed.js, js/sync.js (Firebase), js/ai.js (Gemini/Claude chat), js/mascots.js, js/config.js
+js/data/*.js                German data; js/data/<lang>/*.js for other languages
+audio/<lang>/<fnv1a>.mp3    pre-generated Fish TTS: 44.1 kHz mono 64 kbps; the SW doesn't cache it
+tools/fish_tts.mjs          generates audio (key in .fish_key); voices in tools/fish_voice.json
+tools/feed_images.mjs, feed_photos.mjs   feed images
+tools/dev/                  test and measurement scripts (see below); outputs go to tools/dev/out/ (gitignored)
+```
+
+## Data conventions (breaking these corrupts user progress)
+- Word IDs depend on position: `L.id + "-" + i`. **Only append new words**, never insert or reorder.
+  - German: `VOCAB_ADD.push(...)` in a file loaded *before* `vocab.js`.
+  - fr/hu and others: `VOCAB_MORE.X = (VOCAB_MORE.X||[]).concat([...])` in a file loaded before `<lang>/vocab.js`.
+  - Deduplicate against existing words by lowercase headword.
+- Every new data file must be registered in **both** `js/lang.js` `FILES[lang]` **and** `sw.js`. Then bump the SW cache version.
+- Categories: `catsOf` matches `raw` parts against `ex`, `re` against the joined parts, and `pre` against each part. A first part made only of digits means num. Watch for substring false positives in Korean: "열" matched 열(fever), and "상하" matched 예상하다.
+
+## Editing conventions
+- Files use **CRLF** line endings. Patch scripts read the file, normalize to LF, apply the patch, and write it back with CRLF.
+- Write any non-trivial script to a file with the Write tool. Avoid complex heredocs.
+- In JS `String.replace`, avoid `$$` in the replacement string.
+- Python Playwright tests: set `PYTHONIOENCODING=utf-8` and use raw strings `r"""..."""` for any JS that contains a regex.
+
+## Testing
+- Each test starts its own `python -m http.server` on its own port (8772–8776) with `cwd=C:/Users/dayeon/Mallang`.
+- `tools/dev/lessontest.py`: smoke test across the screens, per language.
+- `tools/dev/vtest.py`: vocab, dictionary and topic tests.
+- `tools/dev/bigtest.py`: screenshots.
+- Run them with `PYTHONIOENCODING=utf-8 python tools/dev/<x>.py`.
+- Audio levels:
+  - Measure with `node tools/dev/loud.mjs <lang>`, which writes `loud-<lang>.json` (`[LUFS, peak]` per file).
+  - Fix with `node tools/dev/normalize.mjs <lang>`, which aims for −18 LUFS with a limiter.
+- Claude can't listen to audio, only measure it. Say so honestly.
+
+## Speech internals (js/speech.js)
+- Playback gain comes from gated RMS (|v| > 0.02), measured with OfflineAudioContext, with `TARGET_RMS 0.08` clamped to [0.35, 3].
+  - It's applied as a Web Audio gain node.
+  - For `<audio>`, `volume = elVolume*min(1, g*0.8)`.
+  - iOS ignores `.volume`.
+- `webAudioOK = AC && (mix || !isIOS || !!navigator.audioSession)`.
+- A shared `player` element is woken on the first touch so that delayed auto-read works on iOS.
+- `elDone` resolves plays that get interrupted.

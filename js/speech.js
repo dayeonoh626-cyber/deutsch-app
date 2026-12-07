@@ -55,13 +55,14 @@ window.Speech = (function () {
     }
     return h.toString(16).padStart(8, "0");
   }
-  let audioEl = null;
+  let audioEl = null, elDone = null;
 
   let currentBtn = null;
   function stopAll() {
     speakToken = null;
     if (synth) synth.cancel();
-    if (audioEl) { audioEl.pause(); audioEl = null; }
+    if (audioEl) { const a = audioEl; audioEl = null; a.onended = a.onpause = a.onerror = null; try { a.pause(); } catch (e) {} }
+    if (elDone) { const d = elDone; elDone = null; d(); }
     if (curSrc) { const n = curSrc; curSrc = null; try { n.stop(); } catch (e) {} }
     if (currentBtn) currentBtn.classList.remove("playing");
   }
@@ -105,7 +106,7 @@ window.Speech = (function () {
   let mix = savedMix ? savedMix === "on" : !isIOS;
   // Web Audio를 쓸지: 같이 듣기거나, 세션을 'playback'으로 바꿀 수 있는 기기(iOS 17+)면 Web Audio(볼륨 키우기 가능).
   // 그 외에는 <audio>로 재생 → 아이폰 무음 모드에서도 소리가 나요.
-  const webAudioOK = () => !!AC && (mix || !isIOS);
+  const webAudioOK = () => !!AC && (mix || !isIOS || !!navigator.audioSession);
   function applySession() {
     try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "auto"; } catch (e) {}
   }
@@ -162,6 +163,33 @@ window.Speech = (function () {
     gainNode.gain.value = getBoost();
     return gainNode;
   }
+  /* 음량 맞추기: 녹음마다 크기가 달라서(짧은 단어는 크고, 긴 문장은 작게 들리는 등)
+     말소리 부분의 평균 크기(RMS)를 재서 모두 같은 크기로 맞춰요 */
+  const TARGET_RMS = 0.08;
+  const loud = new Map();
+  function rmsGain(buf) {
+    const d = buf.getChannelData(0);
+    let sum = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { const v = d[i]; if (v > 0.02 || v < -0.02) { sum += v * v; n++; } } // 조용한 틈은 빼고
+    if (n < 200) return 1;
+    return Math.min(3, Math.max(0.35, TARGET_RMS / Math.sqrt(sum / n)));
+  }
+  let decCtx = null;
+  async function measure(src) {
+    if (loud.has(src)) return loud.get(src);
+    const p = (async () => {
+      try {
+        const OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        decCtx = decCtx || (OC ? new OC(1, 1, 44100) : null);
+        if (!decCtx) return 1;
+        const ab = await (await fetch(src)).arrayBuffer();
+        const buf = await new Promise((ok, no) => decCtx.decodeAudioData(ab, ok, no));
+        return rmsGain(buf);
+      } catch (e) { return 1; }
+    })();
+    loud.set(src, p);
+    return p;
+  }
   async function getBuf(src) {
     if (bufCache.has(src)) return bufCache.get(src);
     const ab = await (await fetch(src)).arrayBuffer();
@@ -188,7 +216,10 @@ window.Speech = (function () {
         if (token !== speakToken) return done();
         const node = actx.createBufferSource();
         node.buffer = buf;
-        node.connect(outNode());
+        if (!loud.has(src) || loud.get(src) instanceof Promise) loud.set(src, rmsGain(buf));
+        const g = actx.createGain();
+        g.gain.value = await loud.get(src);
+        node.connect(g); g.connect(outNode());
         node.onended = () => { if (curSrc === node) curSrc = null; done(); };
         curSrc = node;
         node.start();
@@ -197,6 +228,7 @@ window.Speech = (function () {
   }
   let synthWoke = false;
   function unlock() {
+    wakePlayer();
     if (!synthWoke && synth) { synthWoke = true; try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); } catch (e) {} }
     if (!webAudioOK()) return;
     try {
@@ -206,13 +238,31 @@ window.Speech = (function () {
     } catch (e) {}
   }
   ["pointerdown", "touchend", "keydown"].forEach((ev) => window.addEventListener(ev, unlock, { capture: true, passive: true }));
+  let player = null, playerWoke = false;
+  function getPlayer() {
+    if (!player) { player = new Audio(); player.setAttribute("playsinline", ""); player.preload = "auto"; }
+    return player;
+  }
+  function wakePlayer() {
+    if (playerWoke) return;
+    playerWoke = true;
+    try { const a = getPlayer(); a.src = silentUrl(); a.volume = 0; a.play().then(() => a.pause()).catch(() => { playerWoke = false; }); } catch (e) {}
+  }
   function playEl(src, opts, btn) {
-    return new Promise((resolve) => {
-      const a = new Audio(src);
+    return new Promise(async (resolve) => {
+      const token = speakToken = speakToken || {};
+      const g = await Promise.race([measure(src), new Promise((ok) => setTimeout(() => ok(1), 250))]);
+      if (token !== speakToken) { if (btn) btn.classList.remove("playing"); return resolve(); }
+      const a = getPlayer();
+      a.onended = a.onpause = a.onerror = null;
+      try { a.pause(); } catch (e) {}
+      a.src = src;
       audioEl = a;
       a.playbackRate = Math.min(1.3, Math.max(0.6, (opts.rate || rate) / 0.9));
-      a.volume = elVolume();
-      const done = () => { if (btn) btn.classList.remove("playing"); if (audioEl === a) audioEl = null; resolve(); };
+      a.volume = Math.min(1, elVolume() * Math.min(1, g * 0.8));
+      let fin = false;
+      const done = () => { if (fin) return; fin = true; if (elDone === done) elDone = null; if (btn) btn.classList.remove("playing"); if (audioEl === a) audioEl = null; resolve(); };
+      elDone = done;
       a.onended = done;
       a.onpause = done;
       a.onerror = done;
@@ -270,28 +320,46 @@ window.Speech = (function () {
       if (!SR) return reject(new Error("unsupported"));
       if (active) { try { active.abort(); } catch (e) {} }
       stopAll();
+      // 아이폰: 재생용 세션(playback)이면 마이크가 막혀요 → 듣는 동안은 '녹음+재생' 세션으로
+      clearTimeout(releaseT);
+      if (silentEl) silentEl.pause();
+      try { if (navigator.audioSession) navigator.audioSession.type = "play-and-record"; } catch (e) {}
+      const restore = () => { try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "auto"; } catch (e) {} };
       const rec = new SR();
       active = rec;
       rec.lang = LG.tts;
       rec.interimResults = true;
       rec.maxAlternatives = 3;
-      rec.continuous = false;
-      let finalText = "";
+      // 말하다 잠깐 멈춰도 끊기지 않게: 계속 듣다가 1.8초 조용하면 끝 (최대 20초)
+      rec.continuous = true;
+      let finalText = "", interimText = "";
       let alts = [];
+      let quietT = null;
+      const maxT = setTimeout(() => { try { rec.stop(); } catch (e) {} }, 20000);
+      const armQuiet = () => { clearTimeout(quietT); quietT = setTimeout(() => { try { rec.stop(); } catch (e) {} }, 1800); };
       rec.onresult = (e) => {
         let interim = "";
         for (let i = e.resultIndex; i < e.results.length; i++) {
           const r = e.results[i];
           if (r.isFinal) {
-            finalText += r[0].transcript;
+            finalText += (finalText && !/[\u3040-\u30ff\u3400-\u9fff]/.test(r[0].transcript) ? " " : "") + r[0].transcript.trim();
             alts = Array.from(r).map((a) => a.transcript);
           } else interim += r[0].transcript;
         }
-        if (onInterim) onInterim(finalText + interim);
+        interimText = interim;
+        if (onInterim) onInterim((finalText + " " + interim).trim());
+        armQuiet();
       };
-      rec.onerror = (e) => { active = null; reject(new Error(e.error || "error")); };
-      rec.onend = () => { active = null; resolve({ text: finalText.trim(), alts }); };
-      try { rec.start(); } catch (e) { reject(e); }
+      const finish = () => { clearTimeout(quietT); clearTimeout(maxT); active = null; setTimeout(restore, 300); };
+      rec.onerror = (e) => {
+        finish();
+        // 이미 들린 말이 있으면 오류 대신 그걸 돌려줘요
+        const t = (finalText || interimText).trim();
+        if (t && e.error !== "not-allowed") resolve({ text: t, alts });
+        else reject(new Error(e.error || "error"));
+      };
+      rec.onend = () => { finish(); resolve({ text: (finalText || interimText).trim(), alts }); };
+      try { rec.start(); } catch (e) { finish(); reject(e); }
     });
   }
   function stopListening() { if (active) { try { active.stop(); } catch (e) {} } }
@@ -302,11 +370,18 @@ window.Speech = (function () {
       .toLowerCase()
       .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/œ/g, "oe")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[.,!?;:"'„“”‚‘’«»()\-–—…¿¡]/g, " ")
+      .replace(/[.,!?;:"'„“”‚‘’«»()\-–—…¿¡，。！？、：；（）《》〈〉·「」『』【】・]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }
-  function words(s) { return normalize(s).split(" ").filter(Boolean); }
+  // 중국어·일본어는 띄어쓰기가 없어서 글자 단위로 비교해요
+  const CJK = /[぀-ヿ㐀-鿿]/;
+  const CJK_TOKENS = /[぀-ヿ㐀-鿿]|[^\s぀-ヿ㐀-鿿]+/g;
+  function words(s) {
+    const n = normalize(s);
+    if (CJK.test(n)) return n.match(CJK_TOKENS) || [];
+    return n.split(" ").filter(Boolean);
+  }
 
   function lcsTable(a, b) {
     const m = a.length, n = b.length;
@@ -334,7 +409,7 @@ window.Speech = (function () {
   }
   // 목표 문장의 각 단어가 맞았는지 표시
   function diffTarget(said, target) {
-    const raw = String(target).split(/\s+/).filter(Boolean);
+    const raw = CJK.test(target) ? String(target).match(/[぀-ヿ㐀-鿿][，。！？、：；」』）]?|[^\s぀-ヿ㐀-鿿]+/g) || [] : String(target).split(/\s+/).filter(Boolean);
     const tw = raw.map((w) => normalize(w));
     const sw = words(said);
     const dp = lcsTable(tw, sw);
