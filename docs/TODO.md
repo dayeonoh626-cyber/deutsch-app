@@ -23,7 +23,7 @@
 - [ ] zh: A1 is 532/650 (js/data/zh/vocab-a1-3.js added, NOT registered in lang.js yet).
 
 ## Vocabulary (at least 7,500 per language, A1–C1)
-- [ ] zh to B1 (A1 done: 668 words in vocab-a1..a1-4; next A2 750, B1 1000). Register zh in `lang.js` and `sw.js`, then add grammar, situations and feed (follow the 가벼운학습지 CHINESE books).
+- [ ] zh to B1 (A1 done: 668 words in vocab-a1..a1-4; A2 135/750 in vocab-a2.js, next vocab-a2-2.js; then B1 1000). Register zh in `lang.js` and `sw.js`, then add grammar, situations and feed (follow the 가벼운학습지 CHINESE books).
 - [ ] ja to B1 (follow the 가벼운학습지 JAPANESE books; `js/data/ja/` exists).
 - [ ] fr to C1, at least 7,500 words (now 1,881).
 - [ ] hu: B2 and C1 content, plus words up to 7,500 (now 1,714).
