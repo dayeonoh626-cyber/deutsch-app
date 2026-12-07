@@ -167,3 +167,26 @@ window.FEED_SEED = { lang: "de", posts: [
   sl: [["schriftlich haben", "문서(서면)로 남겨 두다", "Bitte schriftlich! = 서면으로 주세요!"], ["Ordnung muss sein", "질서는 지켜야지 (독일식 격언)", "반쯤 농담으로 씀"]],
   c: [["expat.emma", "Coming from Spain: das war mein größter Kulturschock 😂", "스페인에서 왔는데: 이게 내 최대 문화 충격이었어 😂", 1700], ["büro.bernd", "Kann ich das bitte schriftlich haben, dass das stimmt?", "그게 맞다는 걸 서면으로 받을 수 있을까요?", 3900]] },
 ] };
+/* ===== 이번 주 실제 이슈 (2026년 12월 1주) — 매주 이 부분을 새로 바꿔요 ===== */
+window.FEED_SEED.posts.push(
+{ id: "de-n2649-1", topic: "news", u: "wetter.nerd", loc: "Köln", img: "rainy_window", likes: 6210,
+  t: "Dezember 2026 und ich trag immer noch die Übergangsjacke 🙃 Einige Wettermodelle sagen sogar einen der mildesten Dezember überhaupt voraus. Statt Schnee: grau, Nieselregen, 10 Grad. Weiße Weihnachten? Eher nicht. #wetter #dezember #schmuddelwetter",
+  ko: "2026년 12월인데 아직도 간절기 재킷 입는 중 🙃 몇몇 기상 모델은 역대 가장 따뜻한 12월 중 하나가 될 거래. 눈 대신 회색 하늘, 이슬비, 10도. 화이트 크리스마스? 글쎄.",
+  sl: [["Übergangsjacke", "간절기 재킷", "봄·가을에 입는 얇은 외투. 독일인의 필수템"], ["Schmuddelwetter", "칙칙하고 축축한 날씨", "비·안개·회색이 섞인 전형적인 독일 겨울 날씨"], ["Eher nicht", "글쎄, 아닐걸", "가볍게 부정할 때"]],
+  c: [["oma.inge", "Früher hatten wir im Dezember einen Meter Schnee!", "옛날엔 12월에 눈이 1미터 쌓였단다!", 2400], ["skifan_tirol", "Ich hoffe, die Alpen bekommen wenigstens was ab 😭", "알프스라도 눈 좀 왔으면 😭", 890]] },
+{ id: "de-n2649-2", topic: "news", u: "glühwein.guide", loc: "Nürnberg", img: "christmas_market", likes: 9800,
+  t: "Weihnachtsmarkt-Saison ist offiziell eröffnet 🎄 Mein Ranking: 1. Glühwein mit Schuss 2. Mandeln 3. Bratwurst im Brötchen. Und ja, die Tasse nehm ich als Andenken mit, Pfand hin oder her. #weihnachtsmarkt #glühwein",
+  ko: "크리스마스 마켓 시즌 공식 오픈 🎄 내 순위: 1. 럼 넣은 글뤼바인 2. 군아몬드 3. 빵에 낀 브라트부어스트. 그리고 그래, 컵은 보증금이고 뭐고 기념품으로 가져간다.",
+  sl: [["mit Schuss", "술 한 방울 추가해서", "글뤼바인에 럼·아마레토 등을 더 넣은 것"], ["Pfand", "보증금", "컵·병을 돌려주면 돌려받는 돈"], ["hin oder her", "~이든 말든", "Regen hin oder her = 비가 오든 말든"]],
+  c: [["markt.mia", "Kinderpunsch-Team hier 🙋‍♀️", "난 어린이 펀치 파야 🙋‍♀️", 1500], ["bernd.b", "Die Preise dieses Jahr… 5 Euro für eine Tasse 😳", "올해 가격… 한 잔에 5유로 😳", 3100]] },
+{ id: "de-n2649-3", topic: "news", u: "geld.klartext", loc: "Frankfurt", img: "money_coins", likes: 4300,
+  t: "Laut OECD wächst die deutsche Wirtschaft 2026 nur um etwa 1 Prozent. Höhere Energiepreise bremsen. Mein persönliches Wirtschaftswachstum: auch ungefähr 1 Prozent, nämlich mein Kontostand nach dem Adventskalender-Kauf 😅 #wirtschaft #sparen",
+  ko: "OECD에 따르면 2026년 독일 경제성장률은 약 1%뿐이래. 비싼 에너지 가격이 발목을 잡는대. 내 개인 경제성장률도 대략 1%… 어드벤트 캘린더 산 뒤 내 통장 잔고 말이야 😅",
+  sl: [["bremsen", "브레이크를 걸다, 둔화시키다", "경제 뉴스에 자주 나오는 동사"], ["Kontostand", "통장 잔고", "Mein Kontostand weint = 내 잔고가 울고 있어"], ["Adventskalender", "어드벤트 캘린더", "12월 1~24일 매일 하나씩 여는 달력 선물"]],
+  c: [["spar.fuchs", "Selbstgemachter Adventskalender = 0 Euro, 100% Liebe", "직접 만든 어드벤트 캘린더 = 0유로, 사랑 100%", 760]] },
+{ id: "de-n2649-4", topic: "news", u: "deutschlerner.kr", loc: "Leipzig", img: "snowy_village", likes: 3900,
+  t: "Wortschatz der Woche ❄️ Glatteis (빙판), Streusalz (제설용 소금), Schneechaos (눈 대란), Winterreifen (스노 타이어). Auch wenn der Dezember mild wird: diese Wörter hört man jeden Winter in den Nachrichten! #deutschlernen #winter",
+  ko: "이번 주 단어 ❄️ Glatteis(빙판), Streusalz(제설용 소금), Schneechaos(눈 대란), Winterreifen(스노 타이어). 12월이 따뜻하더라도 이 단어들은 겨울마다 뉴스에 나와!",
+  sl: [["Glatteis", "빙판, 블랙아이스", "Vorsicht, Glatteis! = 빙판 조심!"], ["Schneechaos", "폭설 대란", "교통이 마비될 때 뉴스 단골어"]],
+  c: [["fahrlehrer.k", "Und bitte: ab Oktober Winterreifen drauf!", "그리고 제발: 10월부터 스노 타이어 끼세요!", 540]] },
+);

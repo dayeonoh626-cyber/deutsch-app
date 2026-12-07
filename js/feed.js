@@ -7,7 +7,7 @@ window.Feed = (function () {
     idol: ["🎤", "아이돌"], gossip: ["🍿", "가십"], travel: ["✈️", "여행"], trivia: ["🤓", "쓸데없는 상식"],
     love: ["💘", "연애"], work: ["💼", "직장"], psych: ["🧠", "심리학"], motiv: ["🔥", "동기부여"],
     series: ["📺", "드라마·넷플릭스"], food: ["🍜", "맛집"], life: ["🏙️", "현지 생활"],
-    history: ["🏰", "역사 썰"], hack: ["💡", "생활 꿀팁"], pets: ["🐾", "동물"], fashion: ["👗", "패션"], money: ["💸", "돈 얘기"],
+    history: ["🏰", "역사 썰"], hack: ["💡", "생활 꿀팁"], pets: ["🐾", "동물"], fashion: ["👗", "패션"], money: ["💸", "돈 얘기"], news: ["📰", "이번 주 이슈"],
   };
   // 그림 목록 (AI가 고를 수 있게 짧은 설명 포함)
   const IMG = "berlin_street berlin_wall_art munich_beergarden hamburg_harbor neuschwanstein_fog christmas_market black_forest paris_rooftops paris_cafe_terrace paris_metro provence_lavender nice_beach mont_saint_michel budapest_parliament budapest_ruin_bar thermal_bath lake_balaton paprika_market chain_bridge vineyard_hills alps_hiking train_window airport_gate old_town_rain sunset_beach pretzel_beer doner croissant_coffee cheese_platter picnic_baguette langos goulash chimney_cake street_food_night late_night_ramen supermarket_aisle messy_cooking cake_slice concert_lightsticks stage_lights dance_practice music_festival vinyl_records karaoke_night headphones_subway fan_merch red_carpet tabloid_magazines phone_drama champagne_party wedding_flowers sunglasses_car couple_hands dating_app rainy_window love_letter breakup_icecream first_date office_desk zoom_call burnout_night coworking monday_alarm job_interview brain_neon morning_journal running_sunrise gym_mirror mountain_summit messy_room therapy_couch books_stack hourglass meditation tv_dark_room popcorn_couch crime_tape period_castle neon_city cozy_binge octopus cat_window dog_park owl_night galaxy old_map honey_bees crow_city pigeons_square deep_sea clouds_sky banana thrift_store sneakers plants_apartment laundry_day student_dorm city_bike rooftop_friends sauna vienna_cafe zurich_lake rhine_castle dresden_skyline bike_lane_city flea_market bakery_window wine_bar rooftop_paris seine_picnic louvre_rain marseille_port ski_chalet danube_cruise budapest_tram szechenyi_chess hungarian_kitchen wine_cellar bookstore_cozy library_old exam_stress graduation_caps first_apartment ikea_chaos houseplant_shelf morning_coffee_bed night_walk_city phone_notifications laptop_cafe sunrise_window festival_tent techno_club street_musician theater_red_seats cinema_seats gaming_setup anime_style_city makeup_table skincare_shelf fashion_street vintage_jacket jewelry_box puppy_sleeping cat_box fox_snow hedgehog horse_field storks_nest aurora thunderstorm autumn_park spring_blossom snowy_village ancient_ruins medieval_town museum_statue money_coins piggy_bank calendar_planner wedding_dance".split(" ");
@@ -126,6 +126,15 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
   const avatar = (u) => `<span class="f-ava" style="background:${AVA[hash(u) % AVA.length]}">${esc(String(u).replace(/[^\p{L}]/gu, "").charAt(0).toUpperCase() || "M")}</span>`;
   const ago = (p) => { const h = hash(p.id) % 47; return h < 1 ? "방금" : h < 24 ? h + "시간" : Math.ceil(h / 24 + 1) + "일"; };
 
+  // 사진 출처(CC 라이선스 표시): feed/img/credits.json
+  let CRED = null;
+  function fillCredits() {
+    if (!CRED) { CRED = fetch("feed/img/credits.json").then((r) => r.json()).catch(() => ({})); }
+    CRED.then((cr) => document.querySelectorAll(".f-credit:not([data-done])").forEach((a) => {
+      a.dataset.done = 1; const c = cr[a.dataset.img]; if (!c) return a.remove();
+      a.href = c.src; a.textContent = "📷 " + c.by + (c.lic ? " · " + c.lic : ""); a.hidden = false;
+    }));
+  }
   function postHtml(p) {
     const [emo, tname] = TOPICS[p.topic] || ["💬", ""];
     const liked = !!(C.S.feedLikes || {})[p.id];
@@ -135,6 +144,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     return `<article class="f-post" data-id="${esc(p.id)}">
       <header class="f-head">${avatar(p.u)}<div class="f-who"><b>${esc(p.u)}</b><span>${esc(p.loc || "")}${p.loc ? " · " : ""}${ago(p)}</span></div><span class="f-tag">${emo} ${tname}</span></header>
       ${img}
+      ${p.img ? `<a class="f-credit" data-img="${esc(p.img)}" target="_blank" rel="noopener" hidden></a>` : ""}
       <div class="f-actions">
         <button class="f-like ${liked ? "on" : ""}" aria-label="좋아요">♥</button>
         <button class="f-cbtn" aria-label="댓글">💬</button>
@@ -152,7 +162,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       <div class="f-cms-all" hidden>${c.slice(1).map(cm).join("")}</div>
     </article>`;
   }
-  const cm = (x) => `<div class="f-cm"><b>${esc(x[0])}</b> ${esc(x[1])}${x[3] ? `<span class="f-cml">♥ ${fmtN(+x[3])}</span>` : ""}<div class="f-cmko" hidden>${esc(x[2] || "")}</div></div>`;
+  const cm = (x) => `<div class="f-cm"><button class="f-cmsay" data-say="${esc(x[1])}" aria-label="댓글 읽어 주기">🔊</button><b>${esc(x[0])}</b> ${esc(x[1])}${x[3] ? `<span class="f-cml">♥ ${fmtN(+x[3])}</span>` : ""}<div class="f-cmko" hidden>${esc(x[2] || "")}</div></div>`;
 
   function render(ctx) {
     C = ctx;
@@ -227,7 +237,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       return;
     }
     ps.forEach((p) => { st.shown.add(p.id); });
-    list.insertAdjacentHTML("beforeend", ps.map(postHtml).join(""));
+    list.insertAdjacentHTML("beforeend", ps.map(postHtml).join("")); fillCredits();
     ps.forEach((p) => { const el = list.querySelector(`.f-post[data-id="${CSS.escape(p.id)}"]`); if (el && st.seenIo) st.seenIo.observe(el); if (el) fixClamp(el); });
     moreBusy = false;
   }
@@ -261,6 +271,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     if (t.closest(".f-slc")) { const m = art.querySelector(".f-more"); if (m) m.click(); art.querySelector(".f-sls").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     const mk = t.closest("[data-sl]");
     if (mk && art) { const p = postOf(mk); const x = p && p.sl[+mk.dataset.sl]; if (x) openPop(x, mk); return; }
+    if (t.closest("[data-say]")) return;
     if (t.closest(".f-cm")) { const k = t.closest(".f-cm").querySelector(".f-cmko"); if (k) k.hidden = !k.hidden; return; }
     const im = t.closest("[data-dbl]");
     if (im) {
@@ -372,7 +383,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     if (!list) return;
     const old = list.querySelector(`.f-post[data-id="${CSS.escape(p.id)}"]`);
     if (old) old.remove();
-    list.insertAdjacentHTML("afterbegin", postHtml(p));
+    list.insertAdjacentHTML("afterbegin", postHtml(p)); fillCredits();
     st.shown.add(p.id);
     const el = list.firstElementChild;
     fixClamp(el);

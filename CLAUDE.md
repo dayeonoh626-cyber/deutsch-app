@@ -85,3 +85,9 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 - `webAudioOK = AC && (mix || !isIOS || !!navigator.audioSession)`.
 - A shared `player` element is woken on the first touch so that delayed auto-read works on iOS.
 - `elDone` resolves plays that get interrupted.
+
+## Recurring duties
+- **Feed trends are refreshed weekly.** Each feed file `js/data/feed/<lang>.js` ends with a block headed `/* ===== 이번 주 실제 이슈 (YYYY년 MM월 N주) */`.
+  - At the start of a session, if that block is more than 7 days old, research the real current news for each language's country (WebSearch).
+  - Replace the block with 3–5 posts: topic `news`, light and apolitical, no private people.
+  - Use only facts the sources back up, and keep the existing images in `feed/img/`.

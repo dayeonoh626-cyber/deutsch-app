@@ -167,3 +167,26 @@ window.FEED_SEED = { lang: "fr", posts: [
   sl: [["Je reviens vers vous", "다시 연락드릴게요 (업무 메일 표현)", "직장 프랑스어 필수"], ["congés", "휴가", "être en congés = 휴가 중이다"], ["Je valide", "인정, 찬성 (젊은 층 표현)", "valider = 승인하다 → '좋아'"]],
   c: [["expat.ana", "En arrivant, j’ai attendu une réponse de juillet à septembre 😂", "처음 왔을 때 7월부터 9월까지 답장을 기다렸어 😂", 2600], ["patron.p", "Patron ici : moi aussi je suis en vacances, désolé pas désolé", "사장이에요: 저도 휴가 중이에요, 미안하지만 안 미안해요", 1900]] },
 ] };
+/* ===== 이번 주 실제 이슈 (2026년 12월 1주) — 매주 이 부분을 새로 바꿔요 ===== */
+window.FEED_SEED.posts.push(
+{ id: "fr-n2649-1", topic: "news", u: "paris.patrimoine", loc: "Paris", img: "paris_rooftops", likes: 12400,
+  t: "Notre-Dame dévoile ses nouveaux vitraux ce 7 décembre ✨ Après l'incendie de 2019, chaque étape de la renaissance de la cathédrale est un petit événement. Qui va faire la queue pour les voir ? #notredame #paris #patrimoine",
+  ko: "노트르담 대성당이 12월 7일 새 스테인드글라스를 공개해 ✨ 2019년 화재 이후, 대성당이 다시 태어나는 단계 하나하나가 작은 이벤트야. 보러 줄 설 사람?",
+  sl: [["dévoiler", "공개하다, 베일을 벗기다", "뉴스·광고에서 자주 씀"], ["vitraux", "스테인드글라스 (vitrail의 복수)", "불규칙 복수: un vitrail → des vitraux"], ["faire la queue", "줄을 서다", "파리 생활 필수 표현"]],
+  c: [["lucie.art", "J'ai pleuré la première fois que je suis rentrée après la réouverture", "재개관 후 처음 들어갔을 때 울었어", 2100], ["touriste.tom", "Conseil : venez tôt le matin !", "팁: 아침 일찍 오세요!", 980]] },
+{ id: "fr-n2649-2", topic: "news", u: "budget.malin", loc: "Lyon", img: "piggy_bank", likes: 5600,
+  t: "Ce qui change au 1er décembre : le Smic augmente de 1,6 % 🎉 mais le gaz prend environ 5,8 % 🙃 Et les heures creuses changent pour des millions de foyers. Résultat : je lance ma machine à laver à 3h du mat. #pouvoirdachat #smic",
+  ko: "12월 1일부터 바뀌는 것: 최저임금(Smic) 1.6% 인상 🎉 그런데 가스비는 약 5.8% 올라 🙃 수백만 가구의 심야 할인 시간대도 바뀌고. 결론: 새벽 3시에 세탁기 돌린다.",
+  sl: [["le Smic", "법정 최저임금", "salaire minimum interprofessionnel de croissance"], ["heures creuses", "전기 할인 시간대 (심야 등)", "↔ heures pleines 피크 시간"], ["pouvoir d'achat", "구매력", "프랑스 뉴스 단골 주제"], ["3h du mat", "새벽 3시 (구어)", "du matin을 줄여 말함"]],
+  c: [["camille.l", "La prime de Noël tombe le 15, ça aide un peu", "크리스마스 수당이 15일에 들어와, 조금 도움 되지", 700], ["eco.max", "+1,6 % et tout le reste +5 %… le calcul est vite fait", "+1.6%에 나머진 다 +5%… 계산 끝났네", 3300]] },
+{ id: "fr-n2649-3", topic: "news", u: "allez.les.bleus", loc: "Marseille", img: "stage_lights", likes: 7100,
+  t: "Weekend sportif 🏊‍♂️⚽ L'équipe de France de natation décroche l'argent au 4x200 m nage libre avec Léon Marchand, et le PSG enchaîne les victoires en Ligue 1. On est en forme ou quoi ? #sport #natation",
+  ko: "스포츠 주말 🏊‍♂️⚽ 레옹 마르샹이 이끈 프랑스 수영 대표팀이 자유형 4x200m 은메달을 따냈고, PSG는 리그1에서 연승 행진 중. 우리 요즘 컨디션 좋은 거 맞지?",
+  sl: [["décrocher", "따내다, 획득하다", "décrocher une médaille / un job"], ["enchaîner", "연달아 하다", "enchaîner les victoires = 연승하다"], ["ou quoi ?", "~인 거야 뭐야? (구어)", "T'es fatigué ou quoi ?"]],
+  c: [["om.forever", "Le PSG… on en reparle en mai 😏", "PSG라… 5월에 다시 얘기하자 😏", 4200]] },
+{ id: "fr-n2649-4", topic: "news", u: "coeur.solidaire", loc: "Lille", img: "concert_lightsticks", likes: 3800,
+  t: "C'est le week-end du Téléthon 💛 Concerts, défis sportifs, crêpes vendues dans toutes les mairies… C'est l'un des rares moments où toute la France se mobilise pour la même cause. Vous avez fait un don ? #telethon",
+  ko: "텔레톤 주말이야 💛 콘서트, 스포츠 챌린지, 시청마다 크레프 판매… 프랑스 전체가 같은 목적으로 움직이는 몇 안 되는 순간이지. 기부했어?",
+  sl: [["se mobiliser", "힘을 모으다, 동참하다", "사회적 캠페인에서 자주 씀"], ["faire un don", "기부하다", "un don = 기부(금)"]],
+  c: [["mamie.jo", "Notre village a fait 300 crêpes !", "우리 마을은 크레프 300개 만들었어!", 1200]] },
+);

@@ -1100,3 +1100,7 @@ body.in-quiz.typing .view { position: fixed; left: 0; right: 0; margin: 0 auto; 
   .tabbar { width: min(1040px, 100%); }
   .sit-grid { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* 피드: 사진 출처 표시 + 댓글 읽어 주기 */
+.f-credit { display: block; font-size: 11px; color: var(--muted, #8a8a8a); text-align: right; padding: 4px 12px 0; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.f-cmsay { border: 0; background: none; font-size: 13px; padding: 0 4px 0 0; cursor: pointer; opacity: .7; vertical-align: 1px; }

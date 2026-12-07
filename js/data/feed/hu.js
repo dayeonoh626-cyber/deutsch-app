@@ -167,3 +167,21 @@ window.FEED_SEED = { lang: "hu", posts: [
   sl: [["megbeszéljük", "의논하자 (megbeszél)", "Majd megbeszéljük = 나중에 얘기하자"], ["dőlnek el", "결정된다 (eldől)", "Eldőlt = 결정 났어"], ["lemarad", "놓치다, 뒤처지다", "Lemaradtam = 나 놓쳤어"]],
   c: [["iroda.ica", "A kávégép a cég igazi tárgyalója 😂", "커피 머신이 회사의 진짜 회의실이야 😂", 2500], ["home.office.hugo", "Home office-ban ezért vagyok kimaradva mindenből 🥲", "재택근무라서 내가 모든 걸 놓치는 거구나 🥲", 1800]] },
 ] };
+/* ===== 이번 주 실제 이슈 (2026년 12월 1주) — 매주 이 부분을 새로 바꿔요 ===== */
+window.FEED_SEED.posts.push(
+{ id: "hu-n2649-1", topic: "news", u: "budapest.advent", loc: "Budapest", img: "christmas_market", likes: 8700,
+  t: "Elkezdődött az adventi vásár szezon 🎄 Kürtőskalács, forralt bor, lángos… A Vörösmarty téren már alig lehet mozdulni hétvégén. Ti melyik vásárt szeretitek a legjobban? #advent #budapest",
+  ko: "크리스마스 마켓 시즌이 시작됐어 🎄 굴뚝빵, 뱅쇼, 랑고시… 주말엔 뵈뢰슈머르티 광장에서 움직이기도 힘들어. 너희는 어느 마켓이 제일 좋아?",
+  sl: [["forralt bor", "뱅쇼, 따뜻한 와인", "forralt = 끓인/데운"], ["alig lehet", "거의 ~할 수 없다", "alig lehet mozdulni = 움직이기도 힘들다"]],
+  c: [["anna.bp", "A Bazilika előtti vásár a kedvencem, ott van korcsolyapálya is!", "바실리카 앞 마켓이 최애야, 스케이트장도 있어!", 1900]] },
+{ id: "hu-n2649-2", topic: "news", u: "lakas.tippek", loc: "Debrecen", img: "first_apartment", likes: 4100,
+  t: "Érdekes adat: az új lakáshitelek átlagos futamideje egy negyedév alatt 20,4 évről 22,7 évre nőtt, főleg az Otthon Start program miatt. Szóval: 22 évig fizetem a lakást, de legalább saját 😅 #lakás #hitel",
+  ko: "흥미로운 데이터: 신규 주택담보대출 평균 기간이 한 분기 만에 20.4년에서 22.7년으로 늘었대, 주로 '오톤 슈타르트' 정책 때문에. 그러니까 22년 동안 집값 갚지만, 그래도 내 집이야 😅",
+  sl: [["lakáshitel", "주택담보대출", "lakás(집) + hitel(대출)"], ["futamidő", "(대출) 기간", "금융 뉴스 용어"], ["legalább", "적어도, 그래도", "De legalább süt a nap = 그래도 해는 나잖아"]],
+  c: [["peti.89", "22 év… addigra nyugdíjas leszek 😂", "22년… 그때쯤이면 난 연금 받겠다 😂", 2500]] },
+{ id: "hu-n2649-3", topic: "news", u: "vidéki.élet", loc: "Kecskemét", img: "vineyard_hills", likes: 3300,
+  t: "Idén nagyon megviselte az aszály a mezőgazdaságot 🌾 A nagyszüleim kertjében is alig termett valami. Jövőre esővizet gyűjtünk, az biztos. #aszály #vidék",
+  ko: "올해 가뭄이 농업에 정말 큰 타격을 줬어 🌾 우리 조부모님 텃밭에서도 거의 아무것도 안 자랐어. 내년엔 빗물을 모을 거야, 그건 확실해.",
+  sl: [["aszály", "가뭄", "헝가리 대평원 지역의 큰 문제"], ["megvisel", "힘들게 하다, 타격을 주다", "Megviselt a hét = 이번 주 너무 힘들었어"], ["az biztos", "그건 확실해", "문장 끝에 붙여 강조"]],
+  c: [["gazda.laci", "Mi is így jártunk, a kukorica fele odalett", "우리도 그랬어, 옥수수 절반이 망했어", 640]] },
+);
