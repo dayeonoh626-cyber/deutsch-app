@@ -23,7 +23,7 @@
 - [ ] zh: A1 is 532/650 (js/data/zh/vocab-a1-3.js added, NOT registered in lang.js yet).
 
 ## Vocabulary (at least 7,500 per language, A1–C1)
-- [ ] zh to B1. Register zh in `lang.js` and `sw.js`, then add grammar, situations and feed (follow the 가벼운학습지 CHINESE books).
+- [ ] zh to B1 (A1 done: 668 words in vocab-a1..a1-4; next A2 750, B1 1000). Register zh in `lang.js` and `sw.js`, then add grammar, situations and feed (follow the 가벼운학습지 CHINESE books).
 - [ ] ja to B1 (follow the 가벼운학습지 JAPANESE books; `js/data/ja/` exists).
 - [ ] fr to C1, at least 7,500 words (now 1,881).
 - [ ] hu: B2 and C1 content, plus words up to 7,500 (now 1,714).
@@ -37,7 +37,7 @@
 - [x] Sync isn't working properly. Investigate it, and look at the "app resets after leaving" report.
 - [ ] Chat mic is unreliable. The listen rewrite is done; verify it on a device.
 - [ ] Fish `gen all` for sentences that are still missing audio (check that every word and sentence has a file).
-- [ ] Better overall layout polish.
+- [ ] Better overall layout polish. (Pass 1 done 2026-12-07: hero label/title overlap, story avatars, duplicate page titles under subtabs, compact streak chip, 4:5 feed photos. Next: chat, grammar detail, settings.)
 - [ ] FLUX local setup (see the side project in HISTORY.md).
 
 ## Done 2026-12-07 (Mallang session 1)

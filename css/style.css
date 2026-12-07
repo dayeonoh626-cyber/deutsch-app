@@ -1124,3 +1124,16 @@ body.in-quiz.kb-typing .view > div:has(.answer-box) { margin-top: auto; }
 .v-book .vb-ico { background: color-mix(in srgb, #C4532F 12%, transparent); }
 .v-book small { color: var(--muted); opacity: 1; }
 .v-book .vb-go { color: var(--muted); }
+
+/* ===== UI 정리 (2026-12-07): 겹침·중복 제목·삐져나온 사진 ===== */
+.ls-unit small { display: block; margin-bottom: 2px; }
+.ls-jump h1 { margin: 0; }
+.ls-pill { font-size: 12px; padding: 4px 10px; }
+#streakChip { padding: 6px 11px; gap: 3px; }
+#streakChip .sc-t { display: none; }
+.subtabs + .page-head { margin: 4px 2px 14px; }
+.subtabs + .page-head h1 { display: none; }
+.subtabs + .page-head p { font-size: 14px; }
+.f-stories .ring { box-sizing: border-box; overflow: hidden; aspect-ratio: 1 / 1; flex: none; }
+.f-stories .ring img { width: 100%; height: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; }
+.f-img { aspect-ratio: 4 / 5; }

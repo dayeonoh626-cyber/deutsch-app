@@ -104,6 +104,11 @@ For the full raw record, see `.history/` (local only, gitignored):
 - Vocab target raised: **at least 7,500 words per language to C1**. Order: zh and ja to B1, then fr to C1, then the rest.
 - The repo moved to `C:\Users\dayeon\Mallang`.
 
+### 2026-12-07 (Mallang session 2)
+- de audio: 1,237 missing recordings added (Fish, auto-normalized; spot-checked about -18 LUFS).
+- zh A1 reaches 668 words (`vocab-a1-3.js`, `vocab-a1-4.js`); zh still not registered in `lang.js`.
+- UI pass 1 (user: "보기 싫어", fix UI first): home hero label no longer runs into "레슨 N"; feed story avatars cropped to circles; big H1 hidden when a page sits under subtabs (subtitle kept); top streak chip shows just 🔥N; feed photos 4:5. SW v53.
+
 ## Side project: FLUX (local images, separate from the app)
 The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1:
 - Q4_K_S GGUF, in `C:\AI`, extracted with tar and then 7-Zip, plus a "Flux Studio" UI.
