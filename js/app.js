@@ -562,7 +562,7 @@
       <section class="ls-hero lv-${C.lv}">
         <div class="ls-top"><span class="ls-hello">${hello}</span><span class="ls-pill">🔥 ${streakNow()}일 · ${L.name}</span></div>
         <div class="ls-unit">
-          <div class="ls-unit-l"><small>${C.lv} 코스 · 오늘의 레슨</small><button class="ls-jump" id="lsJump" aria-label="레슨 번호 고르기"><h1>레슨 ${atK + 1}</h1><span>▾</span></button>
+          <div class="ls-unit-l"><small>${C.lv} 코스 · 오늘의 레슨</small><button class="ls-jump" id="lsJump" aria-label="레슨 번호 고르기"><h1>레슨 ${atK + 1}<em> / ${total}</em></h1><span class="ls-chev" aria-hidden="true">▾</span></button>
             <p>${total}개 레슨 중 <b>${doneN}</b>개 완료${today ? ` · 오늘 ${today}개 끝!` : ""}</p></div>
           <div class="ls-mascot">${mascot(today ? "wow" : "happy")}</div>
         </div>
@@ -577,8 +577,9 @@
             ${i === cur ? `<span class="ls-start">${Object.values(D.done).some(Boolean) ? "이어서!" : "시작!"}</span>` : ""}
             <span class="ls-ball">${done[i] ? "✓" : st.emo}</span>
             <span class="ls-lab"><b>${st.t}</b><small>${esc(stepDetail(st.id, D))}</small></span>
+            <span class="ls-go">${done[i] ? "완료" : i === cur ? "시작" : st.min + "분"}</span>
           </a>`).join("")}
-        <a class="ls-node gift ${cur < 0 ? "cur" : ""}" href="${cur < 0 ? "#/daily/finish" : "#/daily/" + STEPS[cur].id}" style="--x:0px;--c:#FFC83D"><span class="ls-ball">🎁</span><span class="ls-lab"><b>레슨 완료 선물</b><small>${left ? `약 ${left}분 남았어요` : "열어 보세요!"}</small></span></a>
+        <a class="ls-node gift ${cur < 0 ? "cur" : ""}" href="${cur < 0 ? "#/daily/finish" : "#/daily/" + STEPS[cur].id}" style="--x:0px;--c:#FFC83D"><span class="ls-ball">🎁</span><span class="ls-lab"><b>레슨 완료 선물</b><small>${left ? `약 ${left}분 남았어요` : "열어 보세요!"}</small></span><span class="ls-go">${cur < 0 ? "열기" : ""}</span></a>
       </div>`}
 
       <div class="ls-quick">
@@ -891,6 +892,9 @@
       }
       return i < 0 ? null : { prev: items[i - 1], next: items[i + 1] };
     };
+    /* 탭 줄(.subtabs)은 그대로 두고 아래 내용만 끌려가요 */
+    const parts = () => [...view.children].filter((c) => !c.classList.contains("subtabs"));
+    const sty = (k, v) => parts().forEach((c) => { c.style[k] = v; });
     document.addEventListener("touchstart", (e) => {
       const t = e.target;
       ok = e.touches.length === 1 && !document.body.classList.contains("in-quiz") && !$(".sv") && !$(".jump-sheet") && !$(".feedback.show")
@@ -899,7 +903,7 @@
       tgt = neighbors();
       if (!tgt) { ok = false; return; }
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; lock = null;
-      view.style.transition = "none";
+      sty("transition", "none");
     }, { passive: true });
     document.addEventListener("touchmove", (e) => {
       if (!ok) return;
@@ -909,20 +913,21 @@
       dx = mx;
       const has = dx < 0 ? tgt.next : tgt.prev;
       const shift = has ? dx * 0.55 : dx * 0.12; // 더 갈 탭이 없으면 살짝만 (고무줄)
-      view.style.transform = `translateX(${shift}px)`;
-      view.style.opacity = has ? String(Math.max(0.4, 1 - Math.abs(dx) / 700)) : "1";
+      sty("transform", `translateX(${shift}px)`);
+      sty("opacity", has ? String(Math.max(0.4, 1 - Math.abs(dx) / 700)) : "1");
     }, { passive: true });
     document.addEventListener("touchend", () => {
       if (!ok) return;
       ok = false;
       const go = lock === "x" && Math.abs(dx) > 60 ? (dx < 0 ? tgt.next : tgt.prev) : null;
-      view.style.transition = "transform .18s ease-out, opacity .18s";
-      if (!go) { view.style.transform = ""; view.style.opacity = ""; return; }
+      sty("transition", "transform .18s ease-out, opacity .18s");
+      if (!go) { sty("transform", ""); sty("opacity", ""); return; }
       const dir = dx < 0 ? "left" : "right";
-      view.style.transform = `translateX(${dx < 0 ? -45 : 45}%)`;
-      view.style.opacity = "0";
+      sty("transform", `translateX(${dx < 0 ? -45 : 45}%)`);
+      sty("opacity", "0");
+      const old = parts();
       buzz(8);
-      setTimeout(() => { pendingDir = dir; go.click(); }, 150);
+      setTimeout(() => { pendingDir = dir; go.click(); setTimeout(() => old.forEach((c) => { c.style.transition = "none"; c.style.transform = ""; c.style.opacity = ""; }), 40); }, 150);
     }, { passive: true });
     window.addEventListener("hashchange", () => {
       if (!pendingDir) return;
@@ -2386,7 +2391,7 @@
     }
 
     renderLog();
-    scrollBottom();
+    window.scrollTo(0, 0); // 들어오면 맨 위부터
     // 첫인사는 AI를 기다리지 않고 바로 보여 줘요 (무료 서버가 느릴 때도 바로 대화 시작)
     if (!c.history.length) {
       const first = sit && sit.dialogue && sit.dialogue.find((l) => l.who === "them");
@@ -2397,7 +2402,7 @@
       c.ui.push({ kind: "bot", de: g.reply, ko: g.reply_ko });
       save();
       renderLog();
-      scrollBottom();
+      window.scrollTo(0, 0);
     }
   }
 

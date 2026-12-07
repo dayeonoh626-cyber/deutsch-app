@@ -1,5 +1,6 @@
 # Commit log (newest first)
 
+- 2026-12-07 레슨 중에도 맨 위 줄 표시, 탭 줄 고정(내용만 넘어감), AI 채팅 맨 위에서 시작, 홈 레슨 카드·단계 새 디자인
 - 2026-12-07 UI 정리(홈 레슨 제목 겹침, 피드 동그란 사진, 중복 제목 제거), 독일어 빠진 녹음 1,237개, 중국어 A1 668개
 - 2026-12-06 More real-life conversations: fr +7 situations/+28 dialogues, hu +2 situations/+12 dialogues
 - 2026-12-06 Lesson course (Duolingo-style units, auto level-up, gift), global streak flame, copy-typing, vocab page cleanup, quiz resume/extend, option meanings, swipe tabs, pull-to-refresh, silent-mode audio

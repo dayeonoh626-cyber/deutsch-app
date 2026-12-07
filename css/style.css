@@ -1137,3 +1137,66 @@ body.in-quiz.kb-typing .view > div:has(.answer-box) { margin-top: auto; }
 .f-stories .ring { box-sizing: border-box; overflow: hidden; aspect-ratio: 1 / 1; flex: none; }
 .f-stories .ring img { width: 100%; height: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; }
 .f-img { aspect-ratio: 4 / 5; }
+
+/* 레슨·테스트 중에도 맨 위 로고·연속·설정 줄 보이기 (키보드가 올라오면 숨김) */
+body.in-quiz:not(.kb-typing) .app { display: flex; flex-direction: column; height: 100dvh; }
+body.in-quiz:not(.kb-typing) .topbar { display: flex; flex: none; }
+body.in-quiz:not(.kb-typing) .view { flex: 1 1 auto; height: auto; min-height: 0; padding-top: 6px; }
+body.in-quiz.kb-typing .topbar { display: none; }
+
+body.in-quiz:not(.kb-typing) .q-crumb b { display: none; }
+
+/* 단어·문법·나라별 / AI 채팅·회화 탭: 탭 줄은 고정, 아래 내용만 넘어가요 */
+.view:has(> .subtabs), .view.slide-left:has(> .subtabs), .view.slide-right:has(> .subtabs) { animation: none; }
+.view:has(> .subtabs) > :not(.subtabs) { animation: fadeUp .3s var(--ease); }
+.view.slide-left:has(> .subtabs) > :not(.subtabs) { animation: slideL .25s ease-out; }
+.view.slide-right:has(> .subtabs) > :not(.subtabs) { animation: slideR .25s ease-out; }
+
+/* ===== 홈 레슨 v2: 차분한 카드 + 세로 타임라인 (2026-12-07) ===== */
+.ls-hero, .ls-hero[class*="lv-"] { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 18px 18px 16px; color: var(--ink); box-shadow: 0 1px 2px rgba(23,24,28,.04), 0 8px 24px -16px rgba(23,24,28,.18); }
+.ls-hero::before { display: none; }
+.ls-hello { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.ls-pill { background: var(--bg-soft); color: var(--ink); font-weight: 700; }
+.ls-unit { margin-top: 10px; align-items: flex-end; }
+.ls-unit small { font-size: 12px; font-weight: 700; color: var(--accent); opacity: 1; letter-spacing: .02em; }
+.ls-jump { gap: 8px; align-items: center; }
+.ls-unit h1, .ls-jump h1 { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin: 2px 0 0; }
+.ls-jump h1 em { font-style: normal; font-size: 17px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.ls-jump .ls-chev { width: 26px; height: 26px; border-radius: 50%; background: var(--bg-soft); display: grid; place-items: center; font-size: 11px; opacity: 1; margin: 4px 0 0; color: var(--ink); }
+.ls-unit p { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.ls-unit p b { color: var(--ink); }
+.ls-mascot { width: 68px; height: 68px; animation: none; }
+.ls-bar { height: 6px; background: var(--bg-soft); margin: 14px 0 14px; }
+.ls-bar i { background: var(--accent); box-shadow: none; min-width: 6px; }
+.ls-levels { gap: 6px; }
+.ls-levels button { background: var(--bg-soft); border-radius: 12px; padding: 7px 6px; min-width: 54px; color: var(--ink); }
+.ls-levels button b { font-size: 13.5px; }
+.ls-levels button small { font-size: 10.5px; color: var(--muted); opacity: 1; }
+.ls-levels button.on { background: var(--ink); color: #fff; }
+.ls-levels button.on small { color: rgba(255,255,255,.7); }
+
+.ls-path { display: block; padding: 18px 0 6px; position: relative; }
+.ls-node { transform: none; flex-direction: row; align-items: center; gap: 14px; padding: 12px 14px 12px 12px; margin: 0 0 10px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; position: relative; }
+.ls-node::before { content: ""; position: absolute; left: 33px; top: -11px; height: 10px; width: 2px; background: var(--line); }
+.ls-node:first-child::before { display: none; }
+.ls-node.done::before, .ls-node.cur::before { background: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.ls-ball, .ls-node.cur .ls-ball, .ls-node.done .ls-ball, .ls-node.gift .ls-ball { width: 44px; height: 44px; flex: none; font-size: 21px; border-radius: 14px; box-shadow: none; outline: none; animation: none; filter: none; color: var(--ink);
+  background: color-mix(in srgb, var(--c) 16%, #fff); }
+.ls-node:not(.done):not(.cur) .ls-ball { filter: grayscale(.4); opacity: .75; }
+.ls-node:not(.done):not(.cur) .ls-lab b { color: var(--ink-2, #444); }
+.ls-node.done .ls-ball { background: color-mix(in srgb, var(--accent) 12%, #fff); color: var(--accent); font-size: 18px; font-weight: 800; }
+.ls-node:active { transform: scale(.985); }
+.ls-node:active .ls-ball { transform: none; box-shadow: none; }
+.ls-lab { flex: 1; text-align: left; margin: 0; min-width: 0; }
+.ls-lab b { font-size: 15px; font-weight: 700; }
+.ls-lab small { font-size: 12px; max-width: none; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls-start { display: none; }
+.ls-go { flex: none; font-size: 12px; font-weight: 700; color: var(--muted); }
+.ls-go:empty { display: none; }
+.ls-node.done .ls-go { color: var(--accent); }
+.ls-node.cur { border-color: var(--ink); box-shadow: 0 10px 24px -14px rgba(23,24,28,.35); }
+.ls-node.cur .ls-go { background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 13px; }
+.ls-node.cur .ls-go::after { content: " →"; }
+.ls-node.gift { background: linear-gradient(120deg, #FFF8EC, #FFF1E8); border-style: dashed; }
+.ls-node.gift.cur { border-style: solid; }
+.ls-node.gift.cur .ls-ball { animation: giftShake 1.6s ease-in-out infinite; }

@@ -108,6 +108,7 @@ For the full raw record, see `.history/` (local only, gitignored):
 - de audio: 1,237 missing recordings added (Fish, auto-normalized; spot-checked about -18 LUFS).
 - zh A1 reaches 668 words (`vocab-a1-3.js`, `vocab-a1-4.js`); zh still not registered in `lang.js`.
 - UI pass 1 (user: "보기 싫어", fix UI first): home hero label no longer runs into "레슨 N"; feed story avatars cropped to circles; big H1 hidden when a page sits under subtabs (subtitle kept); top streak chip shows just 🔥N; feed photos 4:5. SW v53.
+- UI pass 2 (user requests): top bar (logo · 🔥 · settings) now shows during lessons/tests too, hidden only while the keyboard is up (the crumb's 🔥 pill shows only then). Subtabs (단어/문법/나라별, AI 채팅/실생활 회화) stay still: switch animations and swipe drag move only the content below (`parts()/sty()` in the swipe IIFE; CSS `.view:has(> .subtabs)`). AI chat opens scrolled to the top (scrollBottom only for new messages). Home lesson redesign: calm white card ("레슨 N / total", round ▾, thin terracotta bar, neutral level pills) and the zigzag 3D balls replaced by a vertical timeline of step cards (current = dark border + "시작 →", done = "완료", others show minutes). SW v55. Test: `tools/dev/swipetest.py`.
 
 ## Side project: FLUX (local images, separate from the app)
 The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1:
