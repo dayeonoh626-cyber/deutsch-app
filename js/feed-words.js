@@ -1,0 +1,25 @@
+/* 피드에서 단어를 눌렀을 때 단어장보다 먼저 보는 짧은 기능어·활용형 뜻
+   (단어장에서 비슷한 철자로 잘못 찾는 걸 막아요: c'est → l'est(동쪽) 같은 것) */
+window.FEED_FN = {
+  de: {
+    ist: ["ist", "~이다 (sein)", "sein의 3인칭 단수"], sind: ["sind", "~이다 (sein)", "sein의 복수·존칭"], bin: ["bin", "~이다 (sein)", "sein의 1인칭"], bist: ["bist", "~이다 (sein)", "sein의 2인칭"], war: ["war", "~였다 (sein)", "sein의 과거"], waren: ["waren", "~였다 (sein)", "sein의 과거 복수"],
+    hat: ["hat", "가지고 있다 (haben)", "haben의 3인칭 단수"], habe: ["habe", "가지고 있다 (haben)", "haben의 1인칭"], hast: ["hast", "가지고 있다 (haben)", "haben의 2인칭"], hatte: ["hatte", "가지고 있었다 (haben)", "haben의 과거"],
+    wird: ["wird", "~이 되다 (werden)", "werden의 3인칭 단수 · 미래·수동에도 써요"], werden: ["werden", "~이 되다", "미래·수동에도 써요"],
+    der: ["der", "그 (정관사)", "남성 1격 · 여성 2·3격 · 복수 2격"], die: ["die", "그 (정관사)", "여성·복수 1·4격"], das: ["das", "그 (정관사); 그것", "중성 1·4격"], den: ["den", "그 (정관사)", "남성 4격 · 복수 3격"], dem: ["dem", "그 (정관사)", "남성·중성 3격"], des: ["des", "그 (정관사)", "남성·중성 2격"],
+    ein: ["ein", "하나의 (부정관사)", "남성 1격 · 중성 1·4격"], eine: ["eine", "하나의 (부정관사)", "여성 1·4격"], einen: ["einen", "하나의 (부정관사)", "남성 4격"], einem: ["einem", "하나의 (부정관사)", "남성·중성 3격"], einer: ["einer", "하나의 (부정관사); 한 사람", "여성 2·3격"],
+    es: ["es", "그것", "비인칭 주어로도 써요 (es regnet)"], sie: ["sie", "그녀; 그들", "대문자 Sie는 존칭 '당신'"], wir: ["wir", "우리", ""], ihr: ["ihr", "너희; 그녀의", ""], man: ["man", "사람들 (일반 주어)", ""], mich: ["mich", "나를", ""], mir: ["mir", "나에게", ""], dich: ["dich", "너를", ""], dir: ["dir", "너에게", ""], uns: ["uns", "우리를·우리에게", ""], sich: ["sich", "자기 자신을 (재귀)", ""],
+    und: ["und", "그리고", ""], oder: ["oder", "또는", ""], aber: ["aber", "하지만", ""], nicht: ["nicht", "~아니다 (부정)", ""], kein: ["kein", "~없는 (부정관사)", ""], keine: ["keine", "~없는 (부정관사)", ""], auch: ["auch", "~도", ""], noch: ["noch", "아직; 더", ""], schon: ["schon", "벌써, 이미", ""], so: ["so", "그렇게, 아주", ""], zu: ["zu", "~에게, ~로; 너무", ""], im: ["im", "~안에 (in dem)", ""], am: ["am", "~에 (an dem)", ""], zum: ["zum", "~로 (zu dem)", ""], zur: ["zur", "~로 (zu der)", ""], vom: ["vom", "~로부터 (von dem)", ""], ins: ["ins", "~안으로 (in das)", ""],
+  },
+  fr: {
+    "c'est": ["c'est", "그것은 ~이다", "ce + est"], "n'est": ["n'est", "~이 아니다", "ne + est (뒤에 pas)"], "j'ai": ["j'ai", "나는 ~을 가지고 있다", "je + ai (avoir) · 과거형 조동사로도 써요"], "c'était": ["c'était", "그것은 ~였다", "ce + était"], "qu'il": ["qu'il", "그가 ~라는 것", "que + il"], "s'il": ["s'il", "만약 그가", "si + il"], "d'un": ["d'un", "하나의 ~의", "de + un"], "d'une": ["d'une", "하나의 ~의", "de + une"], "l'on": ["l'on", "사람들은", "on의 다른 형태"],
+    est: ["est", "~이다 (être)", "être의 3인칭 단수 · (명사 l'est는 '동쪽')"], suis: ["suis", "~이다 (être)", "être의 1인칭"], es: ["es", "~이다 (être)", "être의 2인칭"], sont: ["sont", "~이다 (être)", "être의 3인칭 복수"], sommes: ["sommes", "~이다 (être)", "être의 1인칭 복수"], êtes: ["êtes", "~이다 (être)", "être의 2인칭 복수·존칭"], était: ["était", "~였다 (être)", "être의 반과거"],
+    ai: ["ai", "가지고 있다 (avoir)", "avoir의 1인칭"], as: ["as", "가지고 있다 (avoir)", "avoir의 2인칭"], a: ["a", "가지고 있다 (avoir)", "avoir의 3인칭 단수 · à(~에)와 달라요"], ont: ["ont", "가지고 있다 (avoir)", "avoir의 3인칭 복수"], avons: ["avons", "가지고 있다 (avoir)", "avoir의 1인칭 복수"], avez: ["avez", "가지고 있다 (avoir)", "avoir의 2인칭 복수"],
+    va: ["va", "간다 (aller)", "aller의 3인칭 단수"], vais: ["vais", "간다 (aller)", "aller의 1인칭 · 가까운 미래"], fait: ["fait", "한다 (faire); 사실", "faire의 3인칭 단수"], peut: ["peut", "~할 수 있다 (pouvoir)", ""], veut: ["veut", "원한다 (vouloir)", ""], faut: ["faut", "~해야 한다 (il faut)", ""],
+    le: ["le", "그 (정관사); 그를", "남성 단수"], la: ["la", "그 (정관사); 그녀를", "여성 단수"], les: ["les", "그 (정관사); 그들을", "복수"], un: ["un", "하나의 (부정관사)", "남성"], une: ["une", "하나의 (부정관사)", "여성"], des: ["des", "몇몇의 (부정관사 복수)", "de + les"], du: ["du", "~의; 약간의", "de + le"], de: ["de", "~의, ~에서", ""], à: ["à", "~에, ~로", ""], au: ["au", "~에 (à + le)", ""], aux: ["aux", "~에 (à + les)", ""], en: ["en", "~에, ~로; 그것을", ""], y: ["y", "거기에", ""],
+    je: ["je", "나는", ""], tu: ["tu", "너는", ""], il: ["il", "그는; (비인칭) 그것", ""], elle: ["elle", "그녀는", ""], on: ["on", "우리, 사람들", "구어에서 nous 대신 자주 써요"], nous: ["nous", "우리", ""], vous: ["vous", "당신, 너희", ""], ils: ["ils", "그들은", ""], elles: ["elles", "그녀들은", ""], ce: ["ce", "이, 그; 그것", ""], ça: ["ça", "그것, 이것", "구어"], qui: ["qui", "누구; ~하는 (관계대명사)", ""], que: ["que", "무엇; ~라는 것", ""],
+    et: ["et", "그리고", ""], ou: ["ou", "또는", ""], où: ["où", "어디", ""], mais: ["mais", "하지만", ""], ne: ["ne", "~않다 (부정, pas와 함께)", ""], pas: ["pas", "~않다 (부정)", ""], plus: ["plus", "더; 더 이상 (ne…plus)", ""], très: ["très", "매우", ""], trop: ["trop", "너무", ""],
+  },
+  hu: {
+    a: ["a", "그 (정관사)", "자음 앞"], az: ["az", "그 (정관사); 그것", "모음 앞"], egy: ["egy", "하나의 (부정관사); 1", ""], és: ["és", "그리고", ""], is: ["is", "~도", "앞 단어 뒤에 붙여요"], nem: ["nem", "아니다, ~않다", ""], van: ["van", "있다, ~이다", "lenni의 3인칭 단수"], vannak: ["vannak", "있다", "lenni의 3인칭 복수"], volt: ["volt", "있었다, ~였다", "lenni의 과거"], lesz: ["lesz", "~이 될 것이다", "lenni의 미래"], nincs: ["nincs", "없다", ""], meg: ["meg", "(완료 접두사); 그리고", ""], hogy: ["hogy", "~라는 것; 어떻게", ""], de: ["de", "하지만", ""], már: ["már", "이미, 벌써", ""], még: ["még", "아직; 더", ""], csak: ["csak", "단지, 그냥", ""], ez: ["ez", "이것", ""], azt: ["azt", "그것을", "az의 목적격"], ezt: ["ezt", "이것을", "ez의 목적격"],
+  },
+};

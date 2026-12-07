@@ -418,7 +418,7 @@
         if (VARIANTS[parts[0]] && VARIANTS[parts[0]].lc === L.code && window[VARIANTS[parts[0]].data]) return austria(parts[1] || "words", parts[2], parts[0]);
         return home();
       case "lang": return langSoon(parts[1]);
-      case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, onCleanup, addXP, sub: parts[1] });
+      case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, onCleanup, addXP, lookup: wordsIn, sub: parts[1] });
       case "chat": return withTabs(chatView);
       case "regions": return withTabs(regionsHome);
       case "daily": return dailyRun(parts[1]);
@@ -436,6 +436,17 @@
      레슨 하나 = 새 단어 → 단어 퀴즈 → 문법 → 회화 → 듣기 → 복습 (약 30분 정도 분량).
      단어·문법 탭에서 따로 공부한 건 레슨 진도에는 안 들어가고, 학습 기록(외운 단어·오답·문법 익힘)에만 남아요. */
   const WPL = 10; // 레슨 하나에 새 단어 수
+  /* 레슨 단계 선 아이콘 (탭바와 같은 굵기) */
+  const STEP_ICO = {
+    learn: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>`,
+    quiz: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg>`,
+    grammar: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8.5A3.5 3.5 0 0 1 5 16z"/><path d="M9 9h6M9 12.5h4"/></svg>`,
+    talk: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4 20l1.4-4.6A7.5 7.5 0 1 1 20 12z"/></svg>`,
+    listen: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.6"/><rect x="16.5" y="14" width="4" height="6" rx="1.6"/></svg>`,
+    review: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></svg>`,
+    gift: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1.6"/><path d="M3.5 9h17M12 9v11"/><path d="M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg>`,
+    check: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4 4 9-9"/></svg>`,
+  };
   const LESSON_STEPS = [
     { id: "learn", emo: "✨", t: "새 단어", min: 6, c: "#FFB547" },
     { id: "quiz", emo: "🎯", t: "단어 퀴즈", min: 4, c: "#FF7A59" },
@@ -560,26 +571,27 @@
 
     view.innerHTML = `
       <section class="ls-hero lv-${C.lv}">
-        <div class="ls-top"><span class="ls-hello">${hello}</span><span class="ls-pill">🔥 ${streakNow()}일 · ${L.name}</span></div>
+        <div class="ls-top"><span class="ls-eyebrow">${C.lv} 코스 · 오늘의 레슨</span><span class="ls-pill">🔥 ${streakNow()}일</span></div>
         <div class="ls-unit">
-          <div class="ls-unit-l"><small>${C.lv} 코스 · 오늘의 레슨</small><button class="ls-jump" id="lsJump" aria-label="레슨 번호 고르기"><h1>레슨 ${atK + 1}<em> / ${total}</em></h1><span class="ls-chev" aria-hidden="true">▾</span></button>
-            <p>${total}개 레슨 중 <b>${doneN}</b>개 완료${today ? ` · 오늘 ${today}개 끝!` : ""}</p></div>
+          <div class="ls-unit-l"><span class="ls-hello">${hello}</span>
+            <button class="ls-jump" id="lsJump" aria-label="레슨 번호 고르기"><h1>Lesson ${atK + 1}<em>/${total}</em></h1><span class="ls-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            <p>완료 <b>${doneN}</b>개${today ? ` · 오늘 ${today}개 끝냈어요` : left ? ` · 오늘 약 ${left}분` : ""}</p></div>
           <div class="ls-mascot">${mascot(today ? "wow" : "happy")}</div>
         </div>
         <div class="ls-bar"><i style="width:${(doneN / Math.max(1, total)) * 100}%"></i></div>
-        <div class="ls-levels" id="lsLv">${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${l}</b><small>${d >= n ? "✓ 완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
+        <div class="ls-levels" id="lsLv">${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${l}</b><small>${d >= n ? "완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
       </section>
 
       ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${C.lv} 코스를 모두 끝냈어요!</b><p class="small muted">위에서 다른 레벨을 골라 이어가세요.</p></div>` : `
+      <div class="ls-path-h"><span>오늘의 순서</span><span>${STEPS.length}단계${left ? ` · 약 ${left}분` : ""}</span></div>
       <div class="ls-path">
         ${STEPS.map((st, i) => `
-          <a class="ls-node ${done[i] ? "done" : ""} ${i === cur ? "cur" : ""}" href="#/daily/${st.id}" style="--x:${ZIG[i % ZIG.length]}px;--c:${st.c}">
-            ${i === cur ? `<span class="ls-start">${Object.values(D.done).some(Boolean) ? "이어서!" : "시작!"}</span>` : ""}
-            <span class="ls-ball">${done[i] ? "✓" : st.emo}</span>
+          <a class="ls-node ${done[i] ? "done" : ""} ${i === cur ? "cur" : ""}" href="#/daily/${st.id}">
+            <span class="ls-ball">${done[i] ? STEP_ICO.check : STEP_ICO[st.id]}</span>
             <span class="ls-lab"><b>${st.t}</b><small>${esc(stepDetail(st.id, D))}</small></span>
-            <span class="ls-go">${done[i] ? "완료" : i === cur ? "시작" : st.min + "분"}</span>
+            <span class="ls-go">${done[i] ? "완료" : i === cur ? (Object.values(D.done).some(Boolean) ? "이어서" : "시작") : st.min + "분"}</span>
           </a>`).join("")}
-        <a class="ls-node gift ${cur < 0 ? "cur" : ""}" href="${cur < 0 ? "#/daily/finish" : "#/daily/" + STEPS[cur].id}" style="--x:0px;--c:#FFC83D"><span class="ls-ball">🎁</span><span class="ls-lab"><b>레슨 완료 선물</b><small>${left ? `약 ${left}분 남았어요` : "열어 보세요!"}</small></span><span class="ls-go">${cur < 0 ? "열기" : ""}</span></a>
+        <a class="ls-node gift ${cur < 0 ? "cur" : ""}" href="${cur < 0 ? "#/daily/finish" : "#/daily/" + STEPS[cur].id}"><span class="ls-ball">${STEP_ICO.gift}</span><span class="ls-lab"><b>레슨 완료 선물</b><small>${left ? "모든 단계를 끝내면 열려요" : "열어 보세요!"}</small></span><span class="ls-go">${cur < 0 ? "열기" : ""}</span></a>
       </div>`}
 
       <div class="ls-quick">
@@ -1476,7 +1488,8 @@
     (text.match(/[\p{L}'’-]+/gu) || []).forEach((t) => {
       const f = foldDe(t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, ""));
       // 기본형이 아니어도 비슷하게 (gehst → gehen, maisons → maison)
-      const w = WIDX.get(f) || WIDX.get(f.replace(/(s|x|e|en|es|er|t|st|n)$/, "")) || WIDX.get(f.replace(/(st|t|e)$/, "en")) || WIDX.get(f + "n") || WIDX.get(f + "en");
+      // 짧은 단어는 정확히 같을 때만 (Ein → das Ei 같은 엉뚱한 뜻 막기)
+      const w = WIDX.get(f) || (f.length >= 5 ? (WIDX.get(f.replace(/(s|x|e|en|es|er|t|st|n)$/, "")) || WIDX.get(f.replace(/(st|t|e)$/, "en")) || WIDX.get(f + "n") || WIDX.get(f + "en")) : null);
       if (w && !seen.has(w.id)) { seen.add(w.id); out.push(w); }
     });
     return out;

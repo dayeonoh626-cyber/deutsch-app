@@ -121,7 +121,21 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       if ((before.match(/<mark/g) || []).length !== (before.match(/<\/mark>/g) || []).length) return;
       html = before + `<mark class="sl" data-sl="${i}">${html.slice(at, at + e.length)}</mark>` + html.slice(at + e.length);
     });
-    return html.replace(/(#[\p{L}\d_]+)/gu, '<span class="ht">$1</span>').replace(/\n/g, "<br>");
+    return tapWords(html.replace(/(#[\p{L}\d_]+)/gu, '<span class="ht">$1</span>')).replace(/\n/g, "<br>");
+  }
+  /* 글 속 단어를 하나하나 누를 수 있게 감싸요 (태그·밑줄 표현·해시태그 안은 그대로) */
+  function tapWords(html) {
+    if (/[\u3040-\u30ff\u3400-\u9fff]/.test(html)) return html; // 중국어·일본어는 띄어쓰기가 없어 건너뛰기
+    let depth = 0;
+    return html.split(/(<[^>]+>)/).map((part) => {
+      if (part.startsWith("<")) {
+        if (/^<(mark|span)\b/.test(part)) depth++;
+        else if (/^<\/(mark|span)>/.test(part)) depth = Math.max(0, depth - 1);
+        return part;
+      }
+      if (depth) return part;
+      return part.replace(/(&[#\w]+;)|([\p{L}][\p{L}'’-]*)/gu, (m, ent, w) => (ent ? ent : `<span class="w">${w}</span>`));
+    }).join("");
   }
   const avatar = (u) => `<span class="f-ava" style="background:${AVA[hash(u) % AVA.length]}">${esc(String(u).replace(/[^\p{L}]/gu, "").charAt(0).toUpperCase() || "M")}</span>`;
   const ago = (p) => { const h = hash(p.id) % 47; return h < 1 ? "방금" : h < 24 ? h + "시간" : Math.ceil(h / 24 + 1) + "일"; };
@@ -162,7 +176,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       <div class="f-cms-all" hidden>${c.slice(1).map(cm).join("")}</div>
     </article>`;
   }
-  const cm = (x) => `<div class="f-cm"><button class="f-cmsay" data-say="${esc(x[1])}" aria-label="댓글 읽어 주기">🔊</button><b>${esc(x[0])}</b> ${esc(x[1])}${x[3] ? `<span class="f-cml">♥ ${fmtN(+x[3])}</span>` : ""}<div class="f-cmko" hidden>${esc(x[2] || "")}</div></div>`;
+  const cm = (x) => `<div class="f-cm"><button class="f-cmsay" data-say="${esc(x[1])}" aria-label="댓글 읽어 주기">🔊</button><b>${esc(x[0])}</b> ${tapWords(esc(x[1]))}${x[3] ? `<span class="f-cml">♥ ${fmtN(+x[3])}</span>` : ""}<div class="f-cmko" hidden>${esc(x[2] || "")}</div></div>`;
 
   function render(ctx) {
     C = ctx;
@@ -174,7 +188,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     v.innerHTML = `
       <div class="f-top"><h1 class="f-logo">피드</h1><a class="f-saved" href="#/vocab/saved">🔖 저장한 표현 ${Object.keys(C.S.phrases).length || ""}</a><button class="f-refresh" id="fRefresh" aria-label="새로고침">↻</button></div>
       <div class="f-stories" id="fStories"></div>
-      <div class="small muted" style="margin:4px 2px 10px">밑줄 친 <mark class="sl">표현</mark>을 누르면 뜻이 나와요 · 사진을 두 번 누르면 ♥</div>
+      <div class="small muted" style="margin:4px 2px 10px">모르는 단어를 누르면 뜻이 나와요 · <mark class="sl">밑줄</mark>은 현지 표현 · 사진 두 번 ♥</div>
       <div id="fList"><div class="card center muted">불러오는 중…</div></div>
       <div id="feedAiStatus" class="f-ai" hidden><span class="dots"><i></i><i></i><i></i></span> 새 게시물 만드는 중…</div>
       <div id="fSentinel" style="height:40px"></div>`;
@@ -272,6 +286,8 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     const mk = t.closest("[data-sl]");
     if (mk && art) { const p = postOf(mk); const x = p && p.sl[+mk.dataset.sl]; if (x) openPop(x, mk); return; }
     if (t.closest("[data-say]")) return;
+    const wd = t.closest(".w");
+    if (wd && art) return wordPop(wd);
     if (t.closest(".f-cm")) { const k = t.closest(".f-cm").querySelector(".f-cmko"); if (k) k.hidden = !k.hidden; return; }
     const im = t.closest("[data-dbl]");
     if (im) {
@@ -388,6 +404,39 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     const el = list.firstElementChild;
     fixClamp(el);
     el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------- 단어 누르면 뜻 ---------- */
+  const WKEY = "mallang-feed-words";
+  function wordPop(el) {
+    const word = el.textContent.replace(/^['’-]+|['’-]+$/g, "");
+    document.querySelectorAll(".f-post .w.on").forEach((x) => x.classList.remove("on"));
+    el.classList.add("on");
+    const off = () => el.classList.remove("on");
+    const show = (x) => { openPop(x, el, off); el.classList.add("on"); };
+    const fk = word.toLowerCase().replace(/’/g, "'"), FN = (window.FEED_FN || {})[C.L.code] || {};
+    const fn = FN[fk] || (fk.includes("'") && FN[fk.split("'").pop()]);
+    if (fn) return show(fn);
+    const hit = C.lookup ? C.lookup(word) : [];
+    if (hit.length) { const w = hit[0]; return show([w.de, w.ko, "단어장 " + w.level + (w.ex ? " · " + w.ex : "")]); }
+    const cache = lsGet(WKEY, {});
+    const ck = C.L.code + ":" + word.toLowerCase();
+    if (cache[ck]) return show(cache[ck]);
+    if (!aiReady()) return show([word, "단어장에 없는 단어예요", "‘번역·표현 보기’로 문장 해석을 볼 수 있어요 · 설정에서 AI(Gemini)를 연결하면 모든 단어 뜻이 나와요"]);
+    show([word, "뜻 찾는 중…", ""]);
+    const sent = (el.closest(".f-cap, .f-cm") || el).textContent.slice(0, 400);
+    AI.generateJSON({
+      system: "You are a concise bilingual dictionary for Korean learners. Return JSON only.",
+      prompt: `Language: ${C.L.name}. Word as written: "${word}". Sentence: "${sent}".
+Return {"base":"dictionary form (with article for German nouns)","ko":"short natural Korean meaning in this context","note":"very short Korean note on the form (e.g. 과거형, 복수형), or empty"}`,
+      temperature: 0.2, timeout: 20000,
+    }).then((r) => {
+      if (!r || !r.ko) throw 0;
+      const x = [r.base && r.base.toLowerCase() !== word.toLowerCase() ? word + " → " + r.base : word, r.ko, r.note || ""];
+      cache[ck] = x; const ks = Object.keys(cache); if (ks.length > 800) delete cache[ks[0]];
+      lsSet(WKEY, cache);
+      if (el.classList.contains("on") && document.getElementById("fPop")) show(x);
+    }).catch(() => { if (document.getElementById("fPop")) show([word, "뜻을 찾지 못했어요", "잠시 뒤 다시 눌러 보세요"]); });
   }
 
   /* ---------- 표현 팝업 ---------- */
