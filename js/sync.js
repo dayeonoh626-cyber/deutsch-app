@@ -4,7 +4,7 @@
    - 처음 연결하는 기기는 두 기록을 합쳐요(외운 단어·XP 등 잃지 않게)
    - 무료: Firebase Spark 요금제 (Auth + Firestore 무료 한도 안) */
 window.Sync = (function () {
-  const FLAG = "mallang-sync-on", AT = "mallang-sync-at", PENDING = "mallang-sync-pending";
+  const FLAG = "mallang-sync-on", AT = "mallang-sync-at", PENDING = "mallang-sync-pending", SEEN = "mallang-sync-seen";
   const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   let F = null, user = null, busy = null, timer = null, lastSync = 0, listeners = [];
@@ -67,7 +67,7 @@ window.Sync = (function () {
       const ref = f.fsM.doc(f.db, "users", user.uid);
       const snap = await f.fsM.getDoc(ref);
       const remote = (snap.exists() && snap.data().stores) || {};
-      const at = lsGet(AT, {}), pending = lsGet(PENDING, {});
+      const at = lsGet(AT, {}), pending = lsGet(PENDING, {}), seen = lsGet(SEEN, {});
       const up = {};
       let changedCurrent = false;
       const cur = window.LANG && window.LANG.store;
@@ -83,19 +83,27 @@ window.Sync = (function () {
           if (k === cur && m !== local) changedCurrent = true;
           continue;
         }
-        if (pending[k] && at[k] >= r.at) { up[k] = { v: slim(local), at: at[k] }; continue; }
-        if (r.at > at[k]) { localStorage.setItem(k, keepChat(r.v, local)); at[k] = r.at; if (k === cur) changedCurrent = true; }
+        const remoteMoved = r.at !== seen[k]; // 마지막 동기화 뒤에 다른 기기가 올렸는지
+        if (pending[k] && remoteMoved) { // 양쪽 다 바뀜: 버리지 말고 합쳐요
+          const m = mergeStore(local, r.v), t = Math.max(Date.now(), r.at + 1);
+          localStorage.setItem(k, keepChat(m, local)); at[k] = t; up[k] = { v: slim(m), at: t };
+          if (k === cur && m !== local) changedCurrent = true;
+          continue;
+        }
+        if (pending[k]) { const t = Math.max(at[k] || 0, r.at + 1); up[k] = { v: slim(local), at: t }; continue; }
+        if (remoteMoved && r.at > (seen[k] || 0)) { localStorage.setItem(k, keepChat(r.v, local)); at[k] = r.at; seen[k] = r.at; if (k === cur) changedCurrent = true; }
       }
       if (Object.keys(up).length) {
         await f.fsM.setDoc(ref, { stores: up, email: user.email, updated: f.fsM.serverTimestamp() }, { merge: true });
-        Object.entries(up).forEach(([k, x]) => (at[k] = x.at));
+        Object.entries(up).forEach(([k, x]) => { at[k] = x.at; seen[k] = x.at; });
       }
-      lsSet(AT, at); lsSet(PENDING, {});
+      Object.keys(remote).forEach((k) => { if (!up[k] && remote[k] && seen[k] === undefined) seen[k] = remote[k].at; });
+      // 올리는 동안 새로 저장된 것은 다음 번에 올라가게 남겨 둬요
+      const p2 = lsGet(PENDING, {}); Object.keys(pending).forEach((k) => { if (!(at[k] < (lsGet(AT, {})[k] || 0))) delete p2[k]; });
+      lsSet(AT, Object.assign(lsGet(AT, {}), at)); lsSet(PENDING, p2); lsSet(SEEN, seen);
       lastSync = Date.now(); emit();
-      if (changedCurrent && !sessionStorage.getItem("mallang-sync-reloaded")) {
-        sessionStorage.setItem("mallang-sync-reloaded", "1");
-        location.reload();
-      }
+      // 화면을 새로 고치지 않고, 앱이 들고 있는 기록을 방금 받은 것으로 바꿔요 (낡은 기록으로 덮어쓰기 방지)
+      if (changedCurrent) window.dispatchEvent(new CustomEvent("mallang-synced", { detail: cur }));
     })().finally(() => { busy = null; });
     return busy;
   }

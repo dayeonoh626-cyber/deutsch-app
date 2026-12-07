@@ -60,6 +60,17 @@
   S = Object.assign(structuredClone(DEFAULTS), S);
   S.settings = Object.assign(structuredClone(DEFAULTS.settings), S.settings);
   S.vocab = Object.assign(structuredClone(DEFAULTS.vocab), S.vocab);
+  // 다른 기기에서 받은 기록으로 바꿔요 (문제 푸는 중이면 화면은 그대로, 끝난 뒤 반영)
+  window.addEventListener("mallang-synced", () => {
+    try {
+      const n = JSON.parse(localStorage.getItem(STORE) || "{}");
+      Object.keys(S).forEach((k) => { if (!(k in n) && k !== "chat") delete S[k]; });
+      Object.assign(S, structuredClone(DEFAULTS), n, { chat: S.chat });
+      S.settings = Object.assign(structuredClone(DEFAULTS.settings), n.settings);
+      S.vocab = Object.assign(structuredClone(DEFAULTS.vocab), n.vocab);
+      if (!document.body.classList.contains("in-quiz") && typeof route === "function") route();
+    } catch (e) {}
+  });
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify(S)); if (window.Sync) Sync.dirty(STORE); }
     catch (e) { toast("저장 공간이 부족해요. 채팅 기록을 새로 시작해 주세요."); }
@@ -1955,7 +1966,7 @@
   function situation(id, tab, sub) {
     const s = SITUATIONS.find((x) => x.id === id);
     if (!s) return (location.hash = "#/talk");
-    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"], ["dictation", "받아쓰기"]];
+    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"], ["listen", "듣고 뜻"], ["dictation", "받아쓰기"]];
     if (tab === "roleplay") tab = "dialog";
     view.innerHTML = `
       <a class="back" href="#/talk">‹ 실생활 회화</a>
@@ -1967,7 +1978,30 @@
     const body = $("#talkBody");
     if (tab === "dialog") return sub != null && s.dialogues[+sub] ? talkDialog(s, body, +sub) : talkDialogList(s, body);
     if (tab === "dictation") return talkDictation(s, body);
+    if (tab === "listen") return talkListen(s);
     return talkPhrases(s, body);
+  }
+
+  // 회화 듣고 뜻 고르기: 이 상황의 표현을 듣고 알맞은 뜻을 골라요 (오답 보기는 다른 상황 표현에서)
+  function talkListen(s) {
+    const others = [].concat(...SITUATIONS.filter((x) => x.id !== s.id).map((x) => x.phrases || [])).map((p) => p[1]);
+    const mine = s.phrases.map((p) => p[1]);
+    const qs = shuffle(s.phrases).slice(0, 15).map(([de, ko]) => {
+      const pool = shuffle(mine.filter((k) => k !== ko)).slice(0, 2).concat(shuffle(others.filter((k) => k !== ko && !mine.includes(k))).slice(0, 3));
+      const opts = shuffle([ko].concat([...new Set(pool)].slice(0, 3)));
+      return { kind: "choice", label: "잘 듣고 뜻을 골라 주세요", prompt: `${sayBtn(de, "lg", "다시 듣기")}<button class="speak-btn lg" data-say="${esc(de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);margin-left:10px">🐢</button><div class="q-sub">문장을 들을 수 없으면 아래 버튼으로 건너뛰어요</div>`, sayFirst: de, options: opts.map(esc), answer: opts.indexOf(ko), explain: `<b>${esc(de)}</b><br>${esc(ko)}` };
+    });
+    runQuiz({
+      questions: qs, backHref: `#/talk/${s.id}/phrases`, xpPer: 10,
+      skip: { label: "🔇 지금은 들을 수 없어요 · 표현 보기로", onSkip: () => (location.hash = `#/talk/${s.id}/phrases`) },
+      onDone: (r) => {
+        S.talk[s.id] = Object.assign(S.talk[s.id] || {}, { listen: Math.round((r.correct / r.total) * 100) }); save();
+        view.innerHTML = `<div class="card center pop" style="margin-top:30px"><div class="mascot" style="width:80px;height:80px;margin:0 auto 6px">${mascot(r.correct / r.total >= 0.7 ? "wow" : "happy")}</div>
+          <b style="font-size:18px">듣고 뜻 고르기 완료!</b><p class="muted small" style="margin-top:4px">${r.correct} / ${r.total} 정답</p>
+          <button class="btn btn-block" style="margin-top:14px" id="again">다시 하기</button><a class="btn btn-ghost btn-block" style="margin-top:8px" href="#/talk/${s.id}/phrases">표현으로 돌아가기</a></div>`;
+        $("#again").onclick = () => talkListen(s);
+      },
+    });
   }
 
   function talkPhrases(s, body) {

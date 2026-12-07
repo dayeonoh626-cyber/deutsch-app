@@ -12,6 +12,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+// 새로 만든 녹음도 -18 LUFS로 맞춰요 (ffmpeg 없으면 그대로 둬요)
+function normalizeMp3(file) {
+  try { execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", file, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", "-b:a", "64k", file + ".n.mp3"]); fs.renameSync(file + ".n.mp3", file); }
+  catch (e) { try { fs.unlinkSync(file + ".n.mp3"); } catch (x) {} }
+}
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // --lang fr 처럼 언어를 고르면 audio/<언어>/ 와 audio/<언어>/manifest.json 에 저장해요 (독일어는 예전 위치 그대로).
@@ -156,7 +162,8 @@ async function gen(kind, limit) {
       const [t, v] = queue.shift();
       try {
         const buf = await tts(key, V[v].reference_id, t);
-        fs.writeFileSync(path.join(OUT, hashText(t) + ".mp3"), buf);
+        const fp = path.join(OUT, hashText(t) + ".mp3");
+        fs.writeFileSync(fp, buf); normalizeMp3(fp);
         n++;
         if (n % 50 === 0) { writeManifest(); console.log(`  ${n}개 완료 (남은 ${queue.length})`); }
       } catch (e) {

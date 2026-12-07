@@ -165,7 +165,7 @@ window.Speech = (function () {
   }
   /* 음량 맞추기: 녹음마다 크기가 달라서(짧은 단어는 크고, 긴 문장은 작게 들리는 등)
      말소리 부분의 평균 크기(RMS)를 재서 모두 같은 크기로 맞춰요 */
-  const TARGET_RMS = 0.08;
+  const TARGET_RMS = 0.168; // 녹음 파일을 -18 LUFS로 맞춘 뒤의 평균값 → 재생 시 보정은 거의 1배
   const loud = new Map();
   function rmsGain(buf) {
     const d = buf.getChannelData(0);

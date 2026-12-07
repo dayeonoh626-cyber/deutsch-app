@@ -1076,3 +1076,27 @@ body.chat-typing .chat-input { position: static; padding: 6px 0 2px; }
 /* 문제·따라쓰기에서 키보드가 올라와도 화면이 밀려 내려가지 않게: 보이는 영역(키보드 위)에 딱 고정 */
 body.in-quiz.typing { position: fixed; inset: 0; }
 body.in-quiz.typing .view { position: fixed; left: 0; right: 0; margin: 0 auto; top: var(--vvt, 0px); height: var(--vvh, 100dvh); padding-bottom: 12px; }
+
+/* ===== 아이패드(태블릿): 넓은 화면에 맞게 — 폭을 넓히고 카드는 여러 칸, 글자·버튼은 조금 크게 ===== */
+@media (min-width: 768px) {
+  .app { max-width: 920px; }
+  .tabbar { width: min(920px, 100%); }
+  .view { padding-left: 36px; padding-right: 36px; font-size: 17px; }
+  .topbar { padding-left: 36px; padding-right: 36px; }
+  .sit-grid, .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cat-grid { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .v-duo { gap: 14px; }
+  .msg { max-width: 70%; }
+  .f-post, .feed-post, .f-card { max-width: 640px; margin-left: auto; margin-right: auto; }
+  /* 문제·따라쓰기·채팅은 시선이 흩어지지 않게 가운데 좁은 기둥으로 */
+  .in-quiz .view { max-width: 680px; margin: 0 auto; }
+  .chat-wrap { max-width: 760px; margin: 0 auto; }
+  .q-word { font-size: 46px; }
+  .opt { min-height: 64px; font-size: 18px; }
+  .btn { min-height: 52px; }
+}
+@media (min-width: 1100px) {
+  .app { max-width: 1040px; }
+  .tabbar { width: min(1040px, 100%); }
+  .sit-grid { grid-template-columns: repeat(4, 1fr); }
+}
