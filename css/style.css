@@ -996,10 +996,10 @@ body.in-quiz { overflow: hidden; overscroll-behavior: none; }
 .in-quiz .cp-res:empty { margin: 0; }
 .in-quiz #lIn, .in-quiz #cpIn { margin-top: 0 !important; }
 .in-quiz .grid-2 { margin-top: 8px !important; }
-body.typing .learn-card .example, body.typing .learn-card .learn-ko + .example { display: none; }
-body.typing .in-quiz-hide { display: none; }
-body.typing .q-card { padding: 12px 14px; }
-body.typing .q-word { font-size: 30px; }
+body.kb-typing .learn-card .example, body.kb-typing .learn-card .learn-ko + .example { display: none; }
+body.kb-typing .in-quiz-hide { display: none; }
+body.kb-typing .q-card { padding: 12px 14px; }
+body.kb-typing .q-word { font-size: 30px; }
 /* 이전 문제 */
 .q-back { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-soft); font-size: 22px; font-weight: 800; line-height: 1; color: var(--ink); flex: none; }
 .q-back:disabled { opacity: .3; }
@@ -1074,8 +1074,8 @@ body.chat-typing .chat-input { position: static; padding: 6px 0 2px; }
 .ls-quick a, .ls-quick b, .ls-quick span { word-break: keep-all; }
 
 /* 문제·따라쓰기에서 키보드가 올라와도 화면이 밀려 내려가지 않게: 보이는 영역(키보드 위)에 딱 고정 */
-body.in-quiz.typing { position: fixed; inset: 0; }
-body.in-quiz.typing .view { position: fixed; left: 0; right: 0; margin: 0 auto; top: var(--vvt, 0px); height: var(--vvh, 100dvh); padding-bottom: 12px; }
+body.in-quiz.kb-typing { position: fixed; inset: 0; }
+body.in-quiz.kb-typing .view { position: fixed; left: 0; right: 0; margin: 0 auto; top: var(--vvt, 0px); height: var(--vvh, 100dvh); padding-bottom: 12px; }
 
 /* ===== 아이패드(태블릿): 넓은 화면에 맞게 — 폭을 넓히고 카드는 여러 칸, 글자·버튼은 조금 크게 ===== */
 @media (min-width: 768px) {
@@ -1104,3 +1104,23 @@ body.in-quiz.typing .view { position: fixed; left: 0; right: 0; margin: 0 auto; 
 /* 피드: 사진 출처 표시 + 댓글 읽어 주기 */
 .f-credit { display: block; font-size: 11px; color: var(--muted, #8a8a8a); text-align: right; padding: 4px 12px 0; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .f-cmsay { border: 0; background: none; font-size: 13px; padding: 0 4px 0 0; cursor: pointer; opacity: .7; vertical-align: 1px; }
+
+/* 알림(토스트): 숨어 있을 때 화면 맨 위에 검은 조각이 비치지 않게 완전히 숨겨요 */
+.toast { top: max(16px, env(safe-area-inset-top)); opacity: 0; visibility: hidden; transform: translate(-50%, -20px); transition: transform .3s var(--ease), opacity .2s, visibility 0s .3s; }
+.toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: transform .3s var(--ease), opacity .2s, visibility 0s; }
+
+/* 문제 화면 맨 위: 지금 하는 것 + 연속 학습일 */
+.q-crumb { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 2px 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.q-crumb span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-crumb b { flex: none; font-size: 12px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+
+/* 따라쓰기·입력칸: 키보드가 올라오면 키보드 바로 위로 (엄지 닿는 곳) */
+body.in-quiz.kb-typing .view { display: flex; flex-direction: column; }
+body.in-quiz.kb-typing .view > div:has(.answer-box) { margin-top: auto; }
+.in-quiz .view > div:has(.answer-box) { margin-top: 18px; }
+
+/* 단어장 카드: 파란 그라데이션 대신 앱 톤(흰 카드 + 검정 글씨 + 포인트색 아이콘) */
+.v-book { background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+.v-book .vb-ico { background: color-mix(in srgb, #C4532F 12%, transparent); }
+.v-book small { color: var(--muted); opacity: 1; }
+.v-book .vb-go { color: var(--muted); }

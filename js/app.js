@@ -71,6 +71,24 @@
       if (!document.body.classList.contains("in-quiz") && typeof route === "function") route();
     } catch (e) {}
   });
+  // 문제·따라쓰기 화면: 진행 막대 위에 지금 무엇을 하는지 + 연속 학습일
+  const DAILY_T = { learn: "새 단어", quiz: "단어 퀴즈", grammar: "문법", talk: "회화", listen: "듣기" };
+  function quizCrumb() {
+    const h = decodeURIComponent(location.hash.slice(2)).split("/");
+    const G = (window.GRAMMAR || []).find((g) => g.id === h[1]);
+    if (h[0] === "daily") return "오늘의 레슨 · " + (DAILY_T[h[1]] || "");
+    if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체"));
+    if (h[0] === "grammar") return "문법 · " + (G ? G.title : "연습");
+    if (h[0] === "talk") return "회화 · 듣고 뜻 고르기";
+    if (h[0] === "regions") return "나라별 " + L.name;
+    return "";
+  }
+  new MutationObserver(() => {
+    const top = document.querySelector(".view > .quiz-top");
+    if (!top || (top.previousElementSibling && top.previousElementSibling.classList.contains("q-crumb"))) return;
+    const t = quizCrumb(); if (!t) return;
+    top.insertAdjacentHTML("beforebegin", `<div class="q-crumb"><span>${L.emoji || ""} ${esc(t)}</span><b>🔥 ${streakNow()}일</b></div>`);
+  }).observe(document.getElementById("view") || document.body, { childList: true, subtree: false });
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify(S)); if (window.Sync) Sync.dirty(STORE); }
     catch (e) { toast("저장 공간이 부족해요. 채팅 기록을 새로 시작해 주세요."); }
@@ -262,14 +280,14 @@
     };
     // 키보드가 올라오면: 문제 화면은 맨 위 고정 + 예문 접어서 단어가 계속 보이게
     input.addEventListener("focus", () => {
-      document.body.classList.add("typing");
+      document.body.classList.add("kb-typing");
       if (document.body.classList.contains("in-quiz")) [80, 350].forEach((t) => setTimeout(() => { window.scrollTo(0, 0); if (view) view.scrollTop = 0; }, t));
     });
-    onCleanup(() => document.body.classList.remove("typing"));
+    onCleanup(() => document.body.classList.remove("kb-typing"));
     // 키보드를 내리면 다시 맨 위로 (단어·문장이 보이게)
     input.addEventListener("blur", () => setTimeout(() => {
       const a0 = document.activeElement;
-      if (!a0 || a0.tagName !== "INPUT") document.body.classList.remove("typing");
+      if (!a0 || a0.tagName !== "INPUT") document.body.classList.remove("kb-typing");
       if (document.body.classList.contains("in-quiz")) { window.scrollTo(0, 0); }
       const a = document.activeElement;
       if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")) return;
@@ -552,7 +570,6 @@
         <div class="ls-levels" id="lsLv">${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${l}</b><small>${d >= n ? "✓ 완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
       </section>
 
-      ${today && !allDone ? `<div class="ls-more"><span>🎉 오늘 레슨 ${today}개 끝! 더 하고 싶으면 이어서 해요</span><a class="btn btn-sm" href="#/daily/${(STEPS.find((st, i) => !done[i]) || STEPS[0]).id}">레슨 ${atK + 1} 시작 →</a></div>` : ""}
       ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${C.lv} 코스를 모두 끝냈어요!</b><p class="small muted">위에서 다른 레벨을 골라 이어가세요.</p></div>` : `
       <div class="ls-path">
         ${STEPS.map((st, i) => `

@@ -11,6 +11,17 @@
   - For the 라고 branch, add 예요/이에요 depending on the final consonant (batchim).
 - [x] Run `tools/dev/lessontest.py` and `vtest.py` for de, fr and hu. Commit and push after the fish_key check.
 
+## Right now (handoff 2026-12-07 late; user feedback from phone)
+- [x] Remove "오늘 레슨 N개 끝! 이어서 해요" line on home.
+- [x] Black bar at top = hidden toast peeking → toast fully hidden (opacity/visibility).
+- [x] Rounded frame while typing ("레이아웃 미쳤니", grammar too): body got class `typing`, which matched the chat bubble `.typing` style → renamed to `kb-typing`.
+- [x] Quiz screens: header line above progress bar (`.q-crumb`: what you are doing + 🔥 streak), via MutationObserver in app.js.
+- [x] 단어장 card: blue gradient removed → white card in app tone.
+- [ ] 따라쓰기 input "too high": CSS `body.in-quiz.kb-typing .view > div:has(.answer-box){margin-top:auto}` should pin it right above the keyboard — NOT yet verified (Playwright could not find the input inside #lIn; check what element answerInput renders, then screenshot with focus).
+- [ ] Ask the user for a screenshot if 문법 layout still looks wrong after the kb-typing fix.
+- [ ] Missing Fish audio (~1,400 de/fr/hu) generation was interrupted: rerun `node tools/fish_tts.mjs gen all --lang de|fr|hu` (skips existing), then commit audio.
+- [ ] zh: A1 is 532/650 (js/data/zh/vocab-a1-3.js added, NOT registered in lang.js yet).
+
 ## Vocabulary (at least 7,500 per language, A1–C1)
 - [ ] zh to B1. Register zh in `lang.js` and `sw.js`, then add grammar, situations and feed (follow the 가벼운학습지 CHINESE books).
 - [ ] ja to B1 (follow the 가벼운학습지 JAPANESE books; `js/data/ja/` exists).
