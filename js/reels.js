@@ -174,6 +174,7 @@ window.Reels = (function () {
   function togglePause(el) {
     if (!el.classList.contains("playing")) return;
     const on = !el.classList.contains("paused");
+    el._autoPaused = false;
     el.classList.toggle("paused", on);
     yt(el, on ? "pauseVideo" : "playVideo");
   }
@@ -257,7 +258,8 @@ window.Reels = (function () {
     d.addEventListener("click", (e) => {
       const t = e.target;
       if (t === d || t.closest(".rl-x")) return closeSheet();
-      if (t.closest("[data-say]") && R.active) { yt(R.active, "pauseVideo"); R.active.classList.add("paused"); }
+      const sb0 = t.closest("[data-say]");
+      if (sb0 && R.active) sayOver(R.active, sb0, d);
       const sb = t.closest("[data-save]");
       if (sb) {
         const k = sb.dataset.save.toLowerCase(), on = !C.S.phrases[k];
@@ -275,6 +277,24 @@ window.Reels = (function () {
     const te = () => { if (y0 == null) return; y0 = null; card.style.transition = ""; if (dy > 90) closeSheet(); else card.style.transform = ""; };
     [grab, head].forEach((h) => { h.addEventListener("touchstart", ts, { passive: true }); h.addEventListener("touchmove", tm, { passive: true }); h.addEventListener("touchend", te); });
     reward(id);
+  }
+  // 🔊 읽는 동안 영상은 잠깐 멈추고, 다 읽으면 이어서 재생 (내가 멈춘 경우만)
+  function sayOver(el, btn, sheet) {
+    const wasPlaying = el.classList.contains("playing") && !el.classList.contains("paused");
+    if (!wasPlaying && !el._autoPaused) return;
+    if (wasPlaying) { yt(el, "pauseVideo"); el.classList.add("paused"); el._autoPaused = true; }
+    let started = false;
+    const mo = new MutationObserver(() => {
+      if (btn.classList.contains("playing")) { started = true; return; }
+      if (!started) return;
+      mo.disconnect();
+      setTimeout(() => {
+        if (!el._autoPaused || R.active !== el || R.sheet !== sheet || sheet.querySelector("[data-say].playing")) return;
+        el._autoPaused = false; el.classList.remove("paused"); yt(el, "playVideo");
+      }, 350);
+    });
+    mo.observe(btn, { attributes: true, attributeFilter: ["class"] });
+    setTimeout(() => { if (!started) mo.disconnect(); }, 4000);
   }
   function closeSheet(now) {
     const d = R.sheet;

@@ -1341,9 +1341,17 @@ body.reel-mode #view { min-height: 0; padding: 0; }
 .rl-end .btn { background: #fff; color: #17181C; }
 .rl-end .rl-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); }
 /* 배우기 시트 (인스타 댓글 창 자리) */
-.rl-sheet { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.25); display: flex; align-items: flex-end; justify-content: center; animation: fadeIn .2s ease; }
-.rl-sheet.out { opacity: 0; transition: opacity .2s; }
-.rl-sheet-card { width: 100%; max-width: 560px; height: 68vh; height: 68dvh; background: var(--card); color: var(--ink); border-radius: 20px 20px 0 0; display: flex; flex-direction: column; animation: slideUp .28s var(--ease); transition: transform .2s var(--ease); padding-bottom: env(safe-area-inset-bottom); }
+.rl-sheet { position: fixed; left: 0; right: 0; bottom: 0; height: 60vh; height: 60dvh; z-index: 60; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; }
+.rl-sheet.out .rl-sheet-card { transform: translateY(100%) !important; transition: transform .22s ease-in; }
+/* 설명을 보는 동안: 영상은 위쪽에 작게 계속 재생 (댓글 창 열린 인스타·틱톡처럼) */
+.reels.sheet-open { overflow: hidden; }
+.reels.sheet-open .rl-item.active .rl-player, .reels.sheet-open .rl-item.active .rl-poster { bottom: auto; height: 40vh; height: 40dvh; }
+.reels.sheet-open .rl-item.active .rl-poster { object-fit: contain; }
+.rl-player, .rl-poster { transition: height .28s var(--ease); }
+.reels.sheet-open .rl-info, .reels.sheet-open .rl-rail, .reels.sheet-open .rl-shade, .reels.sheet-open .rl-head, .reels.sheet-open .rl-hint { opacity: 0; pointer-events: none; }
+.reels.sheet-open .rl-spin, .reels.sheet-open .rl-paused, .reels.sheet-open .rl-play, .reels.sheet-open .rl-heart { top: 20vh; top: 20dvh; }
+.rl-info, .rl-rail, .rl-shade, .rl-head { transition: opacity .2s; }
+.rl-sheet-card { width: 100%; max-width: 560px; height: 100%; pointer-events: auto; box-shadow: 0 -10px 30px rgba(0,0,0,.25); background: var(--card); color: var(--ink); border-radius: 20px 20px 0 0; display: flex; flex-direction: column; animation: slideUp .28s var(--ease); transition: transform .2s var(--ease); padding-bottom: env(safe-area-inset-bottom); }
 .rl-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 8px auto 2px; flex: none; }
 .rl-sheet-card > header { display: flex; align-items: center; gap: 10px; padding: 6px 16px 10px; border-bottom: 1px solid var(--line); flex: none; }
 .rl-sheet-card > header div { flex: 1; min-width: 0; display: grid; }
