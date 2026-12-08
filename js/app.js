@@ -1849,7 +1849,7 @@
       const explain = `${ex.e}<div class="ex">${sayBtn(full)}<div><div style="font-weight:700;color:var(--ink)">${esc(full)}</div><div class="small">${esc(ex.ko || "")}</div></div></div>`;
       const tag = again ? `<div class="again-tag">🔁 아까 틀린 문제예요</div>` : "";
       const q = ex.t === "c"
-        ? { kind: "choice", label: ex.q.includes("___") ? "빈칸에 알맞은 것을 골라 주세요" : "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, options: ex.o.map(esc), answer: ex.a, explain }
+        ? { kind: "choice", label: ex.q.includes("___") ? "빈칸에 알맞은 것을 골라 주세요" : "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, ...(() => { const ord = shuffle(ex.o.map((_, k) => k)); return { options: ord.map((k) => esc(ex.o[k])), answer: ord.indexOf(ex.a) }; })(), explain }
         : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, answers: ex.a, explain };
       q.again = again; q.k = gKey(ex);
       q.sayAfter = full; // 정답이 나오면 완성 문장을 읽어줘요

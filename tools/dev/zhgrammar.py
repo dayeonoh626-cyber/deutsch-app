@@ -4,12 +4,12 @@ from playwright.sync_api import sync_playwright
 ROOT = "C:/Users/dayeon/Mallang"
 srv = subprocess.Popen([sys.executable, "-m", "http.server", "8772"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
 U = "http://localhost:8772/"
-IDS = ["zh-guo", "zh-zhe", "zh-bi", "zh-result", "zh-de2", "zh-ba", "zh-bei", "zh-dir", "zh-modal", "zh-conj"]
+IDS = ["zh-shide", "zh-potential", "zh-yue", "zh-lian", "zh-chule", "zh-budan", "zh-zhiyao", "zh-le2", "zh-compare2", "zh-rang"]
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(**p.devices["iPhone 13"]); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(U + "#/"); pg.evaluate("localStorage.setItem('mallang-lang','zh')"); pg.reload(); pg.wait_for_timeout(1200)
     pg.goto(U + "#/grammar"); pg.wait_for_timeout(900)
-    t = pg.inner_text("#view"); print("A2 in list:", "A2" in t, sum(1 for i in ["过", "比", "把", "被"] if i in t))
+    t = pg.inner_text("#view"); print("A2 in list:", "B1" in t, sum(1 for i in ["过", "比", "把", "被"] if i in t))
     for i in IDS:
         pg.goto(U + f"#/grammar/{i}"); pg.wait_for_timeout(400)
         h = pg.inner_text("#view")[:40].replace("\n", " ")
