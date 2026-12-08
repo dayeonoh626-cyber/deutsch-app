@@ -190,15 +190,23 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       const code = C.L.code;
       let gone = false;
       ctx.onCleanup(() => { gone = true; });
-      Reels.has(code).then((ok) => { if (gone) return; if (ok) { v.innerHTML = ""; Reels.render(ctx); } else posts(ctx, false); });
+      Reels.has(code).then((ok) => { if (gone) return; if (ok) { v.innerHTML = ""; Reels.render(ctx); } else if (ctx.sub === "reels") noReels(ctx); else posts(ctx, true); });
       return;
     }
     posts(ctx, !!window.Reels);
   }
+  // 아직 릴스가 없는 언어: 탭은 그대로 두고 안내
+  function noReels(ctx) {
+    ctx.view.innerHTML = `<nav class="subtabs"><a href="#/feed/reels" class="on">🎬 릴스</a><a href="#/feed/posts">📝 게시물</a></nav>
+      <div class="card center" style="padding:28px 18px"><div style="font-size:40px">🎬</div>
+      <b style="display:block;margin:8px 0 6px">${esc(C.L.name)} 릴스를 준비하고 있어요</b>
+      <p class="small muted" style="margin:0 0 14px">실제 쇼츠 영상을 자막과 함께 곧 올릴게요.<br>그동안 게시물로 공부해요.</p>
+      <a class="btn btn-sm" href="#/feed/posts">📝 게시물 보기</a></div>`;
+  }
   function posts(ctx, tabs) {
     st.shown = new Set(); st.lastShown = null;
     const v = ctx.view;
-    v.innerHTML = `${tabs ? `<nav class="subtabs"><a href="#/feed">🎬 릴스</a><a href="#/feed/posts" class="on">📝 게시물</a></nav>` : ""}
+    v.innerHTML = `${tabs ? `<nav class="subtabs"><a href="#/feed/reels">🎬 릴스</a><a href="#/feed/posts" class="on">📝 게시물</a></nav>` : ""}
       <div class="f-top"><h1 class="f-logo">피드</h1><a class="f-saved" href="#/vocab/saved">🔖 저장한 표현 ${Object.keys(C.S.phrases).length || ""}</a><button class="f-refresh" id="fRefresh" aria-label="새로고침">↻</button></div>
       <div class="f-stories" id="fStories"></div>
       <div class="small muted" style="margin:4px 2px 10px">모르는 단어를 누르면 뜻이 나와요 · <mark class="sl">밑줄</mark>은 현지 표현 · 사진 두 번 ♥</div>

@@ -52,7 +52,7 @@ window.Reels = (function () {
     const box = document.createElement("div");
     box.className = "reels"; box.id = "reels"; box.setAttribute("data-noswipe", "");
     box.innerHTML = `<header class="rl-head">
-        <nav class="rl-tabs"><a href="#/feed" class="on">릴스</a><a href="#/feed/posts">게시물</a></nav>
+        <nav class="rl-tabs"><a href="#/feed/reels" class="on">릴스</a><a href="#/feed/posts">게시물</a></nav>
       </header>
       ${R.list.map(itemHtml).join("")}
       <section class="rl-item rl-end"><div class="rl-end-in">

@@ -2332,12 +2332,12 @@
             <div class="t">${sit ? `${sit.emoji} ${esc(sit.title)} 역할극` : `${L.buddy || "AI"}와 수다 떨기`}</div>
             <div class="s">${sit ? esc(sit.roleplay.user) + " 역할 · " : ""}틀리면 바로 고쳐 드려요</div>
           </div>
-          <div class="pill-group" id="lvlPills" title="내 레벨 (AI 말투 난이도)">${LEVELS.map((L) => `<button data-l="${L}" class="${L === level ? "on" : ""}" style="padding:4px 9px;font-size:12px">${L}</button>`).join("")}</div>
+          <div class="ch-side"><button class="mini-btn new-chat" id="resetChat">🔄 새 대화</button><div class="pill-group" id="lvlPills" title="내 레벨 (AI 말투 난이도)">${LEVELS.map((L) => `<button data-l="${L}" class="${L === level ? "on" : ""}" style="padding:4px 9px;font-size:12px">${L}</button>`).join("")}</div></div>
         </div>
         <div class="chat-log" id="log"></div>
         <div class="chat-input">
           <div id="chatIn"></div>
-          <div class="row-between" style="margin-top:6px"><span class="small muted">한국어로 "이건 ${L.name}로 뭐야?"라고 물어봐도 돼요</span><button class="mini-btn" id="resetChat">🔄 새 대화</button></div>
+          <div class="small muted" style="margin-top:6px">한국어로 "이건 ${L.name}로 뭐야?"라고 물어봐도 돼요</div>
         </div>
       </div>`;
 

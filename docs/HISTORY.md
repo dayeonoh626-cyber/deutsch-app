@@ -147,3 +147,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 데이터: js/data/reels/de·fr·hu·zh.js, 언어별 12개. 모두 자막을 받아 실제 대사로 작성(tools/dev/yt.mjs). 기존 게시물은 '게시물' 탭(#/feed/posts).
 - 채널: Easy German, Deutsch für Euch, Easy French, Français Authentique, Français avec Pierre, Easy Hungarian, HungarianPod101, Easy Mandarin 등.
 - 테스트: tools/dev/reelstest.py. SW v67.
+- zh 문법 A2 10개(过·着·比·결과보어·得·把·被·방향보어·会能可以·접속사) + 녹음. 채팅 새 대화 버튼을 위 카드로. 
