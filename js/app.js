@@ -649,7 +649,9 @@
     if (step === "quiz" || step === "listen") {
       if (!words.length) return (location.hash = "#/");
       const R = resume(step, words);
-      const qs = R.ws.map((w) => vocabQuestion(w, step === "listen" ? "listen" : "meaning", VOCAB[w.level] || words));
+      // 단어 퀴즈: 단어→뜻, 뜻→단어를 섞어서 (순서는 고정이라 이어 풀어도 같아요)
+      const MIX = [0, 1, 1, 0, 1, 0, 0, 1];
+      const qs = R.ws.map((w, k) => vocabQuestion(w, step === "listen" ? "listen" : MIX[k % 8] ? "word" : "meaning", VOCAB[w.level] || words));
       return runQuiz({
         questions: qs, start: R.start, prior: R.prior, onProgress: R.onProgress,
         backHref: "#/", xpPer: 10, onDone: (r) => { delete D.pos[step]; finish(step, step === "listen" ? "듣기" : "단어 퀴즈")(r); },
@@ -950,6 +952,39 @@
       void view.offsetWidth;
       view.classList.add("slide-" + dir);
     });
+  })();
+  /* 오늘의 레슨 문제 풀다가 왼쪽으로 크게 밀면 홈으로 (진도는 저장돼 있어서 다시 들어오면 이어서) */
+  (function lessonSwipeHome() {
+    let x0 = 0, y0 = 0, dx = 0, lock = null, ok = false;
+    const parts = () => [...view.children];
+    const sty = (k, v) => parts().forEach((c) => { c.style[k] = v; });
+    const far = () => Math.max(110, window.innerWidth * 0.33);
+    document.addEventListener("touchstart", (e) => {
+      const t = e.target;
+      ok = e.touches.length === 1 && document.body.classList.contains("in-quiz") && location.hash.startsWith("#/daily")
+        && !t.closest("input,textarea,select,.feedback,[data-noswipe]");
+      if (!ok) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; lock = null;
+      sty("transition", "none");
+    }, { passive: true });
+    document.addEventListener("touchmove", (e) => {
+      if (!ok) return;
+      const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+      if (!lock) { if (Math.abs(mx) < 12 && Math.abs(my) < 12) return; lock = Math.abs(mx) > Math.abs(my) * 1.4 ? "x" : "y"; }
+      if (lock !== "x") return;
+      dx = Math.min(0, mx);
+      sty("transform", `translateX(${dx * 0.6}px)`);
+      sty("opacity", String(Math.max(0.35, 1 - Math.abs(dx) / 600)));
+    }, { passive: true });
+    document.addEventListener("touchend", () => {
+      if (!ok) return;
+      ok = false;
+      sty("transition", "transform .2s ease-out, opacity .2s");
+      if (!(lock === "x" && dx < -far())) { sty("transform", ""); sty("opacity", ""); return; }
+      sty("transform", "translateX(-60%)"); sty("opacity", "0");
+      buzz(10); Speech.stop();
+      setTimeout(() => { location.hash = "#/"; }, 170);
+    }, { passive: true });
   })();
   /* 채팅 입력 중: 화면 전체가 밀려 올라가지 않게, 키보드 위 공간에 대화창만 딱 맞춰요
      → 타이핑하면서 상대가 보낸 말을 계속 볼 수 있어요 */

@@ -123,3 +123,5 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - The ABC dictionary must sort "#" last, or it opens on "#".
 - iOS: `HTMLMediaElement.volume` is ignored, so use a Web Audio gain. Delayed `play()` needs an element that was unlocked by a touch.
 - The German `FILES` list in `lang.js` spans several lines. Patch it by line, not with a one-line regex.
+
+- 2026-12-08: lesson quiz swipe left (far) -> home (progress kept); daily word quiz mixes word->meaning and meaning->word; grammar/quiz write box sits right under the question card (also with keyboard). SW v59. Tests: tools/dev/grtest.py, lswipetest.py.

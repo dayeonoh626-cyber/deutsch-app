@@ -1215,3 +1215,6 @@ body.in-quiz:not(.kb-typing) .q-crumb b { display: none; }
 /* 피드: 단어 누르면 뜻 */
 .f-post .w { cursor: pointer; border-radius: 4px; -webkit-tap-highlight-color: transparent; transition: background .15s; }
 .f-post .w:active, .f-post .w.on { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+/* 문법·퀴즈 쓰기 문제: 입력칸은 문제 카드 바로 아래 (키보드가 올라와도 문제가 위에 보여요) */
+.in-quiz .view > #qAnswer, body.in-quiz.kb-typing .view > #qAnswer { margin-top: 4px; }
