@@ -500,5 +500,15 @@ Return {"base":"dictionary form (with article for German nouns)","ko":"short nat
     };
   }
 
+  // 아래 탭의 ‘피드’를 다시 누르면 릴스 ↔ 게시물 번갈아
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".tabbar a[data-tab=feed]");
+    if (!a) return;
+    const h = location.hash;
+    if (h !== "#/feed" && !h.startsWith("#/feed/")) return; // 다른 화면에서는 평소처럼 피드(릴스)로
+    e.preventDefault();
+    location.hash = h.startsWith("#/feed/posts") ? "#/feed/reels" : "#/feed/posts";
+  }, true);
+
   return { render, TOPICS, IMG };
 })();
