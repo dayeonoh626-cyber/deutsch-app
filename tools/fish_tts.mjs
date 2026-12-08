@@ -182,5 +182,5 @@ const limit = li >= 0 ? +rest[li + 1] : 0;
 if (cmd === "voices") await voices();
 else if (cmd === "gen") await gen(kind || "talk", limit);
 else if (cmd === "count") { for (const k of ["talk", "vocab", "grammar"]) console.log(k, collect(k).length); }
-else if (cmd === "sample") { const V = voiceSet(); const key = apiKey(); for (const v of ["ben", "w528"]) { fs.writeFileSync(path.join(ROOT, `sample-${v}.mp3`), await tts(key, V[v].reference_id, LANGC === "fr" ? "Bonjour ! Enchanté de faire ta connaissance. Comment ça va aujourd'hui ?" : LANGC === "hu" ? "Szia! Örülök, hogy megismerhetlek. Hogy vagy ma?" : "Hallo! Schön, dich kennenzulernen. Wie geht es dir heute?")); console.log("sample-" + v + ".mp3"); } }
+else if (cmd === "sample") { const V = voiceSet(); const key = apiKey(); for (const v of ["ben", "w528"]) { fs.writeFileSync(path.join(ROOT, `sample-${v}.mp3`), await tts(key, V[v].reference_id, LANGC === "fr" ? "Bonjour ! Enchanté de faire ta connaissance. Comment ça va aujourd'hui ?" : LANGC === "hu" ? "Szia! Örülök, hogy megismerhetlek. Hogy vagy ma?" : LANGC === "zh" ? "你好！很高兴认识你。你今天怎么样？" : "Hallo! Schön, dich kennenzulernen. Wie geht es dir heute?")); console.log("sample-" + v + ".mp3"); } }
 else console.log("사용법은 파일 맨 위 설명을 보세요.");

@@ -1231,3 +1231,23 @@ body.in-quiz .view > #qAnswer:has(.answer-box) { margin-top: 16px; }
 body.in-quiz.kb-typing.kb-open .view:has(> #qAnswer .answer-box) > .q-card { min-height: 0; padding: 14px 16px; }
 body.in-quiz.kb-typing.kb-open .view:has(> #qAnswer .answer-box) > .q-card .q-word.sm { font-size: 24px; }
 .q-card .mark.typed { color: var(--ink); }
+
+/* 레슨 완료 상자: 귀여운 분홍 상자 → 앱 톤의 선 그림 */
+.gift-h { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+.gift-box { background: none; border: 1.5px solid var(--line); border-radius: 50%; animation: giftIdle2 3s ease-in-out infinite; }
+.gift-svg { width: 150px; height: 150px; }
+.gift-box.open { border-color: var(--accent); }
+.gift-box.open .lid { transform: translate(0, -34px) rotate(-10deg); }
+.gift-tip { color: var(--muted); font-weight: 600; font-size: 15px; letter-spacing: .01em; }
+.gift-reward { background: none; border: 1px solid var(--line); border-radius: 14px; }
+.gift-reward b { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--accent); }
+.gift-reward span { font-weight: 600; color: var(--muted); }
+@keyframes giftIdle2 { 0%, 80%, 100% { transform: translateY(0); } 88% { transform: translateY(-4px); } }
+.gift-box .confetti i { width: 3px; height: 12px; border-radius: 2px; background: var(--accent); }
+.gift-box .confetti i:nth-child(3n) { background: var(--ink); }
+.gift-box .confetti i:nth-child(3n+1) { background: var(--sun); }
+/* 단어장 따라 쓰기 */
+#dInfo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.trace-all { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.trace-btn { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.trace-btn:active, .trace-all:active { color: var(--accent); border-color: var(--accent); }

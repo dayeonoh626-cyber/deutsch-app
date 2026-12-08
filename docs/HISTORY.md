@@ -129,3 +129,10 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 2026-12-08: grammar reads the full sentence after each answer (sayAfter); write questions: big centered question card, typed text shows inside the blank. zh B1 batch 2 (241). SW v62.
 - 2026-12-08: lesson swipe-home works on every lesson screen (talk dialog, copy, finish), not only quiz screens. zh B1 batches 4-5 (189+127) -> B1 1001. SW v63. Test: tools/dev/talkswipetest.py.
 - 2026-12-08: Chinese opened (lang.js FILES/INFO, sw.js): grammar A1 (10 lessons, 102 exercises), situations A1 (6), feed (10 posts). Home greeting per language incl. zh, chat buddy name from L.buddy, 나라별 tab only for languages with variants. SW v64. Test: tools/dev/zhscreens.py.
+
+## 2026-12-08 · 선물 상자·단어장 따라 쓰기·중국어 소리
+- 레슨 완료 선물: 얼굴 있는 분홍 상자 → 먹색 선 + 테라코타 띠의 단정한 선 그림, 색종이도 앱 색(테라코타·먹·황토)으로.
+- 단어장: 각 단어 옆 ✍️ 버튼과 "이 목록 따라 쓰기"(#/vocab/trace, copyRunner 재사용, 중국어는 병음도 정답).
+- 단어장 레벨별에서 미술/슬랭/문화 빠짐. 주제별(단어장·단어 테스트)에서는 이 셋이 맨 앞.
+- 소리: 중국어는 녹음 파일이 없어 기기 음성만 쓰던 게 원인 → Fish 무료 모델로 zh 녹음 생성(fish_voice.json zh: 남 6fc59d…, 여 faccba…).
+  기기 음성: cancel() 직후 speak()가 무시되는 아이폰 문제 대비 60ms 뒤 말하기, 중국어는 광둥어·대만 음성보다 zh-CN 우선.

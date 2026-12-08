@@ -77,6 +77,7 @@
     const h = decodeURIComponent(location.hash.slice(2)).split("/");
     const G = (window.GRAMMAR || []).find((g) => g.id === h[1]);
     if (h[0] === "daily") return "오늘의 레슨 · " + (DAILY_T[h[1]] || "");
+    if (h[0] === "vocab" && h[1] === "trace") return "단어장 · 따라 쓰기";
     if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체"));
     if (h[0] === "grammar") return "문법 · " + (G ? G.title : "연습");
     if (h[0] === "talk") return "회화 · 듣고 뜻 고르기";
@@ -413,6 +414,7 @@
         if (parts[1] === "wrong") return wrongNote();
         if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
+        if (parts[1] === "trace") return dictTrace();
         return withTabs(vocabHome);
       case "grammar":
         if (parts[1] && parts[2] === "practice") return grammarPractice(parts[1]);
@@ -691,15 +693,15 @@
         <div class="quiz-top"><a class="x" href="${exitHref}" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / items.length) * 100}%"></i></div><span class="count">${i + 1}/${items.length}</span></div>
         <div class="q-label">${title}</div>
         ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</span>${esc(it.ctx)}</div>` : ""}
-        <div class="q-card cp-card"><div class="row" style="justify-content:center;gap:10px">${sayBtn(it.de)}<button class="speak-btn" data-say="${esc(it.de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:17px">🐢</button></div>
+        <div class="q-card cp-card"><div class="row" style="justify-content:center;gap:10px">${sayBtn(it.say || it.de)}<button class="speak-btn" data-say="${esc(it.say || it.de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:17px">🐢</button></div>
           <div class="cp-de">${esc(it.de)}</div><div class="q-sub">${esc(it.ko || "")}</div></div>
         <div id="cpIn"></div><div id="cpRes" class="cp-res"></div>
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="cpPrev" ${i ? "" : "disabled"}>← 이전</button><button class="btn btn-ghost btn-sm" id="cpSkip">${i + 1 < items.length ? "건너뛰기 →" : doneLabel}</button></div>`;
-      setTimeout(() => Speech.speak(it.de, { btn: $(".cp-card .speak-btn") }), 200);
+      setTimeout(() => Speech.speak(it.say || it.de, { btn: $(".cp-card .speak-btn") }), 200);
       const inp = answerInput({
-        placeholder: "위 문장을 그대로 따라 써 보세요", mic: false,
+        placeholder: (it.say ? "위 단어를 그대로 따라 써 보세요" : "위 문장을 그대로 따라 써 보세요") + (it.alt ? ` (${it.alt}도 OK)` : ""), mic: false,
         onSubmit: ({ text }) => {
-          const sc = Speech.similarity(text, it.de);
+          const sc = Math.max(Speech.similarity(text, it.de), it.alt ? Speech.similarity(text, it.alt) : 0);
           if (sc >= 0.99) {
             $("#cpRes").innerHTML = `<div class="cp-ok pop">✓ 완벽해요!</div>`;
             inp.setDisabled(true); addXP(2);
@@ -837,15 +839,13 @@
       setTimeout(() => ac.close(), 1800);
     } catch (e) {}
   }
-  // 귀여운 선물 상자 (얼굴 있는 상자 + 리본)
-  const GIFT_SVG = `<svg class="gift-svg" viewBox="0 0 160 160" aria-hidden="true">
-    <g class="lid"><rect x="22" y="52" width="116" height="30" rx="12" fill="#FF8FB1"/><rect x="72" y="52" width="16" height="30" fill="#FFD45E"/>
-      <path d="M80 52c-10-20-38-30-40-12-2 14 26 14 40 12zM80 52c10-20 38-30 40-12 2 14-26 14-40 12z" fill="#FFD45E" stroke="#F2B705" stroke-width="2"/><circle cx="80" cy="50" r="8" fill="#FFC21A"/></g>
-    <rect x="30" y="78" width="100" height="62" rx="14" fill="#FFB3CB"/><rect x="72" y="78" width="16" height="62" fill="#FFD45E"/>
-    <circle cx="56" cy="104" r="5.5" fill="#3A2A30"/><circle cx="104" cy="104" r="5.5" fill="#3A2A30"/><circle cx="58" cy="102" r="2" fill="#fff"/><circle cx="106" cy="102" r="2" fill="#fff"/>
-    <ellipse cx="47" cy="115" rx="7" ry="4" fill="#FF7FA3" opacity=".8"/><ellipse cx="113" cy="115" rx="7" ry="4" fill="#FF7FA3" opacity=".8"/>
-    <path d="M70 116q5 6 10 0q5 6 10 0" fill="none" stroke="#3A2A30" stroke-width="3" stroke-linecap="round"/>
-    <path class="spark" d="M20 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM140 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFD45E"/></svg>`;
+  // 레슨 완료 상자: 앱 톤(먹색 선 + 테라코타 띠)에 맞춘 단정한 선 그림
+  const GIFT_SVG = `<svg class="gift-svg" viewBox="0 0 160 160" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="34" y="78" width="92" height="60" rx="4" fill="var(--card,#fff)" stroke="var(--ink)" stroke-width="3"/>
+    <rect x="73" y="78" width="14" height="60" fill="var(--accent)"/>
+    <g class="lid"><rect x="28" y="60" width="104" height="20" rx="4" fill="var(--card,#fff)" stroke="var(--ink)" stroke-width="3"/>
+      <rect x="73" y="60" width="14" height="20" fill="var(--accent)"/>
+      <path d="M80 60c-6-14-26-20-28-9-1.6 8 16 9 28 9zM80 60c6-14 26-20 28-9 1.6 8-16 9-28 9z" stroke="var(--accent)" stroke-width="3"/></g></svg>`;
   function lessonFinish() {
     const D = lesson();
     if (LESSON_STEPS.some((st) => !stepDone(st.id))) return (location.hash = nextStepHref());
@@ -857,7 +857,7 @@
         <h1 class="gift-h">레슨 ${num} 완료!</h1>
         <p class="muted" style="margin:0">${lv} 코스 ${num}/${total}</p>
         <button class="gift-box" id="gift" aria-label="선물 열기">${GIFT_SVG}</button>
-        <p class="gift-tip" id="giftTip">톡톡톡! 세 번 두드려서 열어 보세요</p>
+        <p class="gift-tip" id="giftTip">세 번 두드려서 열어 보세요</p>
         <div id="giftOut"></div>
       </div>`;
     celebrate();
@@ -870,7 +870,7 @@
         buzz(30 + taps * 30);
         g.classList.remove("tap1", "tap2"); void g.offsetWidth; g.classList.add("tap" + taps);
         burst(g, 6 + taps * 4);
-        $("#giftTip").textContent = taps === 1 ? "조금만 더! 🤭" : "한 번 더!! 🫣";
+        $("#giftTip").textContent = taps === 1 ? "조금만 더" : "한 번 더";
         return;
       }
       opened = true;
@@ -1178,10 +1178,10 @@
     const lvInfo = (l) => { const ws = VOCAB[l.id] || [], k = ws.filter((w) => S.vocab.known[w.id]).length; return { n: ws.length, k, pct: Math.round((k / Math.max(1, ws.length)) * 100) }; };
     // 주제별 = 주제 + 특별 단어장(미술·슬랭·문화)
     const tiles = () => [
+      ...special.map((l) => { const [e, ...n] = l.name.split(" "); return { k: l.id, e, n: n.join(" "), cnt: (VOCAB[l.id] || []).length }; }),
       { k: "cat-all", e: "🎲", n: "전체 랜덤", cnt: ALL_WORDS.length, all: true },
       ...CAT.list.map((c) => { const [e, ...n] = c.name.split(" "); return { k: "cat-" + c.id, e, n: n.join(" "), cnt: catPool(c.id).length }; }).filter((t) => t.cnt >= 4),
-      ...special.map((l) => { const [e, ...n] = l.name.split(" "); return { k: l.id, e, n: n.join(" "), cnt: (VOCAB[l.id] || []).length }; }),
-    ];
+    ].filter((t) => t.cnt);
     if (!S.settings.catKey && S.settings.catId) S.settings.catKey = S.settings.catId === "all" ? "cat-all" : "cat-" + S.settings.catId;
     function draw() {
       S.settings.vtab = vt; save();
@@ -1249,6 +1249,20 @@
     if (!m) return `<span class="hw">${esc(de)}</span>`;
     return `<span class="art art-${m[1]}">${m[1]}</span> <span class="hw">${esc(m[2])}</span>`;
   }
+  const TRACE_ICO = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>`;
+  // 단어장 따라 쓰기: 지금 보고 있는 목록(최대 200개)을 한 단어씩
+  let TRACE = null;
+  function startTrace(rows, start) {
+    const ws = rows.slice(start, start + 200).map((d) => d.w);
+    TRACE = { ws, back: location.hash || "#/vocab/list" };
+    location.hash = "#/vocab/trace";
+  }
+  function dictTrace() {
+    if (!TRACE || !TRACE.ws.length) return (location.hash = "#/vocab/list");
+    const T = TRACE;
+    const items = T.ws.map((w) => ({ de: w.de.replace(/s*(.*?)s*/g, " ").trim(), say: w.de, ko: w.ko, alt: w.py || null }));
+    copyRunner({ items, title: "✍️ 단어 따라 쓰기", exitHref: T.back, doneLabel: "끝 →", onDone: () => { toast("✍️ 따라 쓰기 완료!"); location.hash = T.back; } });
+  }
   function wordList(level) {
     if (level && !VOCAB[level]) return (location.hash = "#/vocab/list");
     const all = dictData();
@@ -1259,8 +1273,8 @@
     const q0 = { q: "", letter: null };
     // 주제 목록 = 단어 주제 + 특별 단어장
     const groups = [
-      ...CAT.list.map((c) => ({ id: c.id, name: c.name, ids: () => new Set((catWords()[c.id] || []).map((w) => w.id)) })),
       ...VOCAB_LEVELS.filter((l) => l.special).map((l) => ({ id: l.id, name: l.name, ids: () => new Set((VOCAB[l.id] || []).map((w) => w.id)) })),
+      ...CAT.list.map((c) => ({ id: c.id, name: c.name, ids: () => new Set((catWords()[c.id] || []).map((w) => w.id)) })),
     ].filter((g) => g.ids().size);
     view.innerHTML = `
       <a class="back" href="#/vocab">‹ 단어</a>
@@ -1272,10 +1286,13 @@
       <div class="dict-list" id="dList"></div>
       <div id="dMore" style="margin-top:10px"></div>`;
     const list = $("#dList"), info = $("#dInfo"), more = $("#dMore"), sub = $("#dSub");
+    let curRows = [];
+    // 단어 옆 ✍️: 그 단어부터 지금 목록 순서대로 따라 쓰기
+    list.addEventListener("click", (e) => { const b = e.target.closest("[data-trace]"); if (!b) return; e.stopPropagation(); startTrace(curRows, Math.max(0, curRows.findIndex((d) => d.w.id === b.dataset.trace))); });
     const entry = (d) => {
       const w = d.w;
       return `<div class="dict-entry">
-        <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)}${rd(w)} <span class="lv-tag">${lvName(w.level)}</span>${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div>${starBtn(w)}</div>
+        <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)}${rd(w)} <span class="lv-tag">${lvName(w.level)}</span>${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div><button class="trace-btn" data-trace="${w.id}" aria-label="따라 쓰기" title="따라 쓰기">${TRACE_ICO}</button>${starBtn(w)}</div>
         <div class="dict-ko">${esc(w.ko)}</div>
         ${w.ex ? `<div class="dict-ex"><button class="mini-btn" data-say="${esc(w.ex)}">🔊</button> <span class="de">${esc(w.ex)}</span><div class="ko">${esc(w.exKo || "")}</div></div>` : ""}
       </div>`;
@@ -1301,8 +1318,9 @@
           rows = all.filter((d) => d.L === q0.letter);
           label = `${q0.letter} · ${rows.length}단어`;
         } else if (v === "level") {
-          const lv = VOCAB[st.dictLv] ? st.dictLv : VOCAB_LEVELS[0].id;
-          sub.innerHTML = pills(VOCAB_LEVELS.map((x) => [x.id, lvName(x.id)]), lv, "l");
+          const mainLv = VOCAB_LEVELS.filter((x) => !x.special);
+          const lv = VOCAB[st.dictLv] && mainLv.some((x) => x.id === st.dictLv) ? st.dictLv : mainLv[0].id;
+          sub.innerHTML = pills(mainLv.map((x) => [x.id, lvName(x.id)]), lv, "l");
           $$("[data-l]", sub).forEach((b) => (b.onclick = () => { st.dictLv = b.dataset.l; draw(); }));
           rows = all.filter((d) => d.w.level === lv);
           label = `${lvName(lv)} · ${rows.length}단어 · ${ABC}`;
@@ -1315,7 +1333,10 @@
           label = `${g.name} · ${rows.length}단어 · ${ABC}`;
         }
       }
-      info.textContent = label;
+      info.innerHTML = `<span>${esc(label)}</span>${rows.length ? `<button class="trace-all" id="dTrace">${TRACE_ICO} 이 목록 따라 쓰기</button>` : ""}`;
+      curRows = rows;
+      const tr = $("#dTrace");
+      if (tr) tr.onclick = () => startTrace(rows, 0);
       let shown = 0;
       const page = () => {
         const next = rows.slice(shown, shown + 120);
