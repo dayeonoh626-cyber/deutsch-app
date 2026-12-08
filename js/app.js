@@ -1667,6 +1667,9 @@
           },
         });
         box.appendChild(inp.el);
+        // 치는 글자가 문제 빈칸 안에 바로 보여요
+        const mk = $(".q-card .mark"), inEl = $("input", inp.el);
+        if (mk && inEl) inEl.addEventListener("input", () => { const v = inEl.value.trim(); mk.textContent = v || " ? "; mk.classList.toggle("typed", !!v); });
         setTimeout(() => inp.focus(), 100);
       }
     }
@@ -1827,6 +1830,7 @@
         ? { kind: "choice", label: ex.q.includes("___") ? "빈칸에 알맞은 것을 골라 주세요" : "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, options: ex.o.map(esc), answer: ex.a, explain }
         : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, answers: ex.a, explain };
       q.again = again; q.k = gKey(ex);
+      q.sayAfter = full; // 정답이 나오면 완성 문장을 읽어줘요
       q.onAnswer = (ok) => {
         const k = gKey(ex), before = (((S.gm || {})[id] || {})[k] || [0])[0];
         gRecord(id, ex, ok);
