@@ -103,7 +103,7 @@ window.Reels = (function () {
     const n = (r.w || []).length + (r.x || []).length + (r.g || []).length;
     return `<section class="rl-item" data-id="${esc(r.id)}" aria-label="${esc(r.t)}">
       <img class="rl-poster" src="https://i.ytimg.com/vi/${esc(r.yt)}/oardefault.jpg" alt="" ${i > 1 ? 'loading="lazy"' : ""} referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${esc(r.yt)}/hqdefault.jpg'}else this.remove()">
-      <div class="rl-player" data-yt="${esc(r.yt)}"></div>
+      <div class="rl-player" data-yt="${esc(r.yt)}"${r.s != null ? ` data-s="${+r.s}"` : ""}${r.e != null ? ` data-e="${+r.e}"` : ""}></div>
       <div class="rl-spin" aria-hidden="true"></div>
       <button class="rl-play" data-act="tap">${ICO.play}<span>눌러서 재생</span></button>
       <div class="rl-paused" aria-hidden="true">${ICO.play}</div>
@@ -150,7 +150,10 @@ window.Reels = (function () {
     if (!p || p.firstChild) return;
     el.classList.remove("playing", "blocked", "paused", "interactive", "err");
     const v = encodeURIComponent(p.dataset.yt);
-    p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${v}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture" title="영상"></iframe>`;
+    // 긴 브이로그 쇼츠는 구간(s~e초)만 잘라서 반복 재생
+    const cs = +p.dataset.s || 0, ce = +p.dataset.e || 0;
+    const rng = cs || ce ? `start=${cs}${ce ? `&end=${ce}` : ""}` : `loop=1&playlist=${v}`;
+    p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&playsinline=1&${rng}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture" title="영상"></iframe>`;
     const f = p.firstChild;
     f.addEventListener("load", () => {
       f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: v, channel: "widget" }), "*");
@@ -174,6 +177,11 @@ window.Reels = (function () {
     if (!el) return;
     if (d.event === "onError") { el.classList.add("err"); el.classList.remove("blocked"); return; }
     const s = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
+    const p = f.parentNode, cs = +p.dataset.s || 0, ce = +p.dataset.e || 0;
+    if (cs || ce) {
+      const t = d.info && typeof d.info.currentTime === "number" ? d.info.currentTime : -1;
+      if (s === 0 || (ce && t >= ce)) { yt(el, "seekTo", [cs, true]); yt(el, "playVideo"); return; }
+    }
     if (s === 1) { el.classList.add("playing"); el.classList.remove("blocked", "paused", "interactive"); }
     else if (s === 2 && el.classList.contains("playing")) el.classList.add("paused");
   }
