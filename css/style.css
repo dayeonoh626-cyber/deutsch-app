@@ -1380,3 +1380,40 @@ body.reel-mode #view { min-height: 0; padding: 0; }
 .chat-head .new-chat { width: auto; height: auto; padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
 .chat-head:has(.ch-side) { flex-wrap: wrap; }
 .chat-head .ch-side { flex-basis: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+
+/* 🎮 미니게임 */
+.gm-home { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); color: var(--ink); text-decoration: none; }
+.gm-home b { display: block; font-size: 16px; } .gm-home small { color: var(--muted); font-size: 13px; } .gm-home > div { flex: 1; }
+.gm-emo { font-size: 28px; }
+.gm-card { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.gm-card b { display: block; font-size: 17px; } .gm-card small { color: var(--muted); }
+body.in-game .topbar, body.in-game .tabbar { display: none; }
+.gm-top { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
+.gm-top .x { font-size: 22px; color: var(--muted); text-decoration: none; width: 36px; }
+.gm-title { flex: 1; font-weight: 800; font-size: 17px; } .gm-title b { color: var(--accent); margin-left: 4px; }
+.gm-ico { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 20px; color: var(--ink); }
+.gm-ico[disabled] { opacity: .35; }
+.gm-sub { color: var(--muted); font-size: 13.5px; margin: 8px 2px 14px; }
+.ws-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); gap: 10px 8px; align-items: end; padding: 26px 0 10px; }
+.ws-tube { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-start; gap: 3px; height: calc(var(--cap) * 38px + 16px); padding: 6px 4px; border: 2px solid #C9C6BE; border-top: 0; border-radius: 0 0 22px 22px; background: rgba(255,255,255,.55); transition: transform .18s, border-color .2s; -webkit-tap-highlight-color: transparent; font: inherit; }
+.ws-tube::before { content: ""; position: absolute; top: -3px; left: -6px; right: -6px; height: 5px; border-radius: 3px; background: #C9C6BE; }
+.ws-tube.sel { transform: translateY(-16px); border-color: var(--ink); }
+.ws-tube.sel::before { background: var(--ink); }
+.ws-tube.full { border-color: var(--gc); }
+.ws-tube.full::before { background: var(--gc); }
+.ws-tube.no { animation: shake .35s; }
+.ws-tube.pop { animation: pop .45s; }
+.ws-layer { height: 35px; flex: none; border-radius: 9px; display: grid; place-items: center; padding: 0 3px; font-size: 11.5px; font-weight: 700; line-height: 1.1; color: #fff; background: var(--lc, #8B8F97); overflow: hidden; word-break: break-all; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+.ws-tube:not(.full) .ws-layer:not([style*="--lc"]) { background: #EDEAE3; color: var(--ink); text-shadow: none; }
+.ws-tube .ws-layer:first-child { border-radius: 9px 9px 18px 18px; }
+.ws-layer.in { animation: wsIn .28s ease-out; }
+@keyframes wsIn { from { transform: translateY(-30px); opacity: .2; } }
+.ws-cap { position: absolute; top: -30px; left: 0; right: 0; text-align: center; font-weight: 800; color: var(--gc); font-size: 15px; }
+.gm-foot { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13.5px; margin-top: 14px; }
+.gm-tog { display: flex; align-items: center; gap: 6px; }
+.gm-win { margin-top: 16px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); text-align: center; }
+.gm-win > b { display: block; font-size: 20px; margin: 4px 0 10px; }
+.gm-stars { font-size: 28px; color: var(--sun); letter-spacing: 4px; } .gm-stars i { font-style: normal; color: var(--line); }
+.ws-sum { text-align: left; font-size: 14px; padding: 4px 0; border-top: 1px solid var(--line); } .ws-sum b { display: inline-block; width: 38px; }
+.ws-layer { word-break: normal; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+.ws-layer.long { font-size: 10px; letter-spacing: -0.02em; }

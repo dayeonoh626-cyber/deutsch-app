@@ -148,3 +148,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 채널: Easy German, Deutsch für Euch, Easy French, Français Authentique, Français avec Pierre, Easy Hungarian, HungarianPod101, Easy Mandarin 등.
 - 테스트: tools/dev/reelstest.py. SW v67.
 - zh 문법 A2 10개(过·着·比·결과보어·得·把·被·방향보어·会能可以·접속사) + 녹음. 채팅 새 대화 버튼을 위 카드로. 
+- 🎮 미니게임(#/game, js/games.js): 독일어 🧪 단어 병 정렬(der/die/das 물 옮기기, 색 힌트 켜고 끄기, 되돌리기, 레벨마다 병이 깊어지고 A1→C1 단어). 다음: fr 주차(le/la 출구), zh 타일 3개 맞추기, hu 모음조화 스와이프.
