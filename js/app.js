@@ -969,7 +969,7 @@
     const far = () => Math.max(110, window.innerWidth * 0.33);
     document.addEventListener("touchstart", (e) => {
       const t = e.target;
-      ok = e.touches.length === 1 && document.body.classList.contains("in-quiz") && location.hash.startsWith("#/daily")
+      ok = e.touches.length === 1 && location.hash.startsWith("#/daily")
         && !t.closest("input,textarea,select,.feedback,[data-noswipe]");
       if (!ok) return;
       x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; lock = null;
