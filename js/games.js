@@ -1,5 +1,8 @@
 /* 🎮 미니게임 — 언어마다 다른 '생각 없이' 하는 게임
-   de: 🧪 단어 병 정렬 (der·die·das 물 옮기기) */
+   de 🧪 단어 병 정렬(der·die·das 물 옮기기) · fr 🚗 주차장 탈출(le/la 출구)
+   hu 🫧 -ban/-ben 스와이프(모음조화) · zh 🀄 한자·병음·뜻 타일 3개 맞추기
+   공통: 화면 꽉 채우는 배치(판은 가운데, 버튼·트레이는 엄지 높이), 효과음(끄기 가능),
+   +점수 팝업, 콤보·피버, 결과는 가운데 창 + 색종이 */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -8,86 +11,230 @@
   const LIST = {
     de: { id: "sort", emoji: "🧪", name: "단어 병 정렬", desc: "같은 관사(der·die·das)끼리 병에 모아요" },
     fr: { id: "park", emoji: "🚗", name: "주차장 탈출", desc: "le 차는 왼쪽·위로, la 차는 오른쪽·아래로 빠져나가요" },
+    hu: { id: "swipe", emoji: "🫧", name: "-ban? -ben? 스와이프", desc: "모음조화! 단어를 왼쪽(-ban)·오른쪽(-ben)으로 휙휙" },
+    zh: { id: "tiles", emoji: "🀄", name: "한자 타일 3개 맞추기", desc: "한자·병음·뜻 타일 3개를 트레이에 모으면 펑!" },
   };
-  LIST.hu = { id: "swipe", emoji: "🫧", name: "-ban? -ben? 스와이프", desc: "모음조화! 단어를 왼쪽(-ban)·오른쪽(-ben)으로 휙휙" };
   const LVS = ["A1", "A2", "B1", "B2", "C1"];
   const levelPool = (words, lv, per = 3) => { const top = Math.min(LVS.length - 1, Math.floor((lv - 1) / per)); return words.filter((w) => { const i = LVS.indexOf(w.level); return i >= 0 && i <= top; }); };
 
-  /* ---------- 🫧 -ban/-ben 스와이프 · hu ----------
-     뒤 모음(a á o ó u ú)이 있으면 -ban, 없으면 -ben. 카드를 왼쪽/오른쪽으로 밀어요. */
-  const HU_EXC = /^(híd|cél|nyíl|sír|íj|ív|zsír|szíj|derék|héj|csík|díj|gyík|ír|kín|víz)$/; // 예외는 빼요
+  /* ---------- 공통: 효과음 ---------- */
+  const MUTE = "mallang-game-mute";
+  let ac = null;
+  function tone(freqs, { dur = 0.12, type = "sine", gap = 0.07, vol = 0.12, slide = 0 } = {}) {
+    if (localStorage.getItem(MUTE) === "1") return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state !== "running") ac.resume();
+      freqs.forEach((f, k) => {
+        const t = ac.currentTime + k * gap, o = ac.createOscillator(), g = ac.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t);
+        if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + dur);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
+      });
+    } catch (e) {}
+  }
+  const FX = {
+    tap: () => tone([520], { dur: 0.05, vol: 0.06 }),
+    good: (c = 0) => tone([660 * Math.pow(1.06, Math.min(c, 12)), 880 * Math.pow(1.06, Math.min(c, 12))], { dur: 0.1 }),
+    bad: () => tone([180, 140], { dur: 0.14, type: "square", vol: 0.05 }),
+    vroom: () => tone([140], { dur: 0.35, type: "sawtooth", vol: 0.05, slide: 2.4 }),
+    pour: () => tone([400], { dur: 0.18, type: "triangle", vol: 0.08, slide: 1.6 }),
+    win: () => tone([523, 659, 784, 1047], { dur: 0.18, gap: 0.11 }),
+  };
+  const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+
+  /* ---------- 공통: 화면 틀·팝업·결과 창 ---------- */
+  function topBar(icon, title, lv, extra = "") {
+    const m = localStorage.getItem(MUTE) === "1";
+    return `<div class="gm-top"><a class="x" href="#/game" aria-label="나가기">✕</a><div class="gm-title">${icon} ${title} <b>Lv.${lv}</b></div>
+      ${extra}<button class="gm-ico" id="gMute" aria-label="소리">${m ? "🔇" : "🔊"}</button></div>`;
+  }
+  function bindTop(view) {
+    const b = $("#gMute", view);
+    if (b) b.onclick = () => { const m = localStorage.getItem(MUTE) === "1"; localStorage.setItem(MUTE, m ? "0" : "1"); b.textContent = m ? "🔊" : "🔇"; };
+  }
+  function floatAt(el, html, cls = "") {
+    if (!el) return;
+    const r = el.getBoundingClientRect(), f = document.createElement("span");
+    f.className = "gm-float " + cls; f.innerHTML = html;
+    f.style.left = r.left + r.width / 2 + "px"; f.style.top = r.top + r.height / 2 + "px";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 900);
+  }
+  function modal({ stars = 0, win = true, title, sub = "", body = "", next, onNext }) {
+    const old = $(".gm-modal"); if (old) old.remove();
+    const m = document.createElement("div");
+    m.className = "gm-modal";
+    const conf = win ? `<div class="gm-conf">${Array.from({ length: 28 }, (_, k) => `<i style="--a:${(k / 28) * 360}deg;--d:${110 + (k % 5) * 26}px;--c:${["#C4532F", "#3F7BD9", "#3FA66B", "#B8892B", "#D9534F"][k % 5]}"></i>`).join("")}</div>` : "";
+    m.innerHTML = `<div class="gm-sheet pop">${conf}
+      ${win ? `<div class="gm-stars">${"★".repeat(stars)}<i>${"★".repeat(3 - stars)}</i></div>` : `<div class="gm-big">😵</div>`}
+      <b class="gm-mt">${title}</b>${sub ? `<p class="gm-ms">${sub}</p>` : ""}${body}
+      <button class="btn btn-block" id="gNext">${next}</button><a class="btn btn-ghost btn-block" href="#/game" style="margin-top:8px">그만하기</a></div>`;
+    document.body.appendChild(m);
+    $("#gNext", m).onclick = () => { m.remove(); onNext(); };
+    if (win) { FX.win(); buzz([40, 40, 80]); } else { FX.bad(); buzz(120); }
+    return m;
+  }
+  const clearModal = () => { const m = $(".gm-modal"); if (m) m.remove(); $$(".gm-float").forEach((x) => x.remove()); };
+
+  /* ---------- 🀄 타일 3개 맞추기 · zh ----------
+     같은 단어의 [한자] [병음] [뜻] 세 장을 트레이(7칸)에 모으면 펑. 칸마다 쌓여 있어 맨 위만 눌러요. */
+  function tileMatch(ctx) {
+    const { view, esc, Speech, addXP, S, save } = ctx;
+    const G = (S.games = S.games || {}), st = (G.zh = G.zh || { lv: 1, best: {} });
+    const all = ctx.ALL_WORDS.filter((w) => w.py && /^[一-鿿]{1,3}$/.test(w.de));
+    const SLOTS = 7;
+    let lv, stacks, tray, left, undo, mix, score, combo, sinceMatch, learned;
+    const meaning = (ko) => { const k = String(ko).replace(/\(.*?\)/g, "").split(/[,·/;]/)[0].trim(); return k.length > 6 ? k.slice(0, 5) + "…" : k; };
+    function build() {
+      lv = st.lv;
+      const n = Math.min(5 + lv, 14);
+      const seen = new Set(), ws = shuffle(levelPool(all, lv, 3)).filter((w) => { const m = meaning(w.ko); if (seen.has(w.de) || seen.has(m)) return false; seen.add(w.de); seen.add(m); return true; }).slice(0, n);
+      const tiles = shuffle(ws.flatMap((w, k) => [{ k, t: 0, s: w.de, w }, { k, t: 1, s: w.py, w }, { k, t: 2, s: meaning(w.ko), w }]));
+      const cells = Math.min(12, Math.ceil(tiles.length / 2));
+      stacks = Array.from({ length: cells }, () => []);
+      tiles.forEach((x, i) => stacks[i % cells].push(x));
+      tray = []; left = tiles.length; undo = 1; mix = 1; score = 0; combo = 0; sinceMatch = 0; learned = [];
+    }
+    const tileHtml = (x, i, depth) => `<button class="tm-tile t${x.t}${x.t === 0 && x.s.length > 2 ? " l3" : ""}" data-i="${i}" data-k="${x.k}" lang="${x.t === 2 ? "ko" : "zh"}"><span>${esc(x.s)}</span>${depth > 1 ? `<i class="tm-depth">${"•".repeat(Math.min(depth - 1, 4))}</i>` : ""}</button>`;
+    function draw(cleared) {
+      view.innerHTML = `
+        ${topBar("🀄", "타일 맞추기", lv, `<span class="gm-score" id="gScore">${score}</span>`)}
+        <div class="gm-main">
+          <div class="tm-learn" id="gLearn">${learned.length ? `<b lang="zh">${esc(learned[0].de)}</b> ${esc(learned[0].py)} · ${esc(learned[0].ko)}` : `같은 단어의 <b>한자 · 병음 · 뜻</b> 3장을 모아요`}</div>
+          <div class="tm-board">${stacks.map((s, i) => (s.length ? tileHtml(s[s.length - 1], i, s.length) : `<span class="tm-empty"></span>`)).join("")}</div>
+        </div>
+        <div class="gm-bottom">
+          <div class="tm-tray${tray.length >= SLOTS - 2 ? " warn" : ""}">${Array.from({ length: SLOTS }, (_, i) => (tray[i] ? `<span data-k="${tray[i].k}" class="tm-slot t${tray[i].t}${cleared && cleared.includes(tray[i]) ? " out" : ""}">${esc(tray[i].s)}</span>` : `<span class="tm-slot e"></span>`)).join("")}</div>
+          <div class="gm-boost"><button id="gUndo" ${undo && tray.length ? "" : "disabled"}>↶ 되돌리기 <i>${undo}</i></button><button id="gMix" ${mix ? "" : "disabled"}>🔀 섞기 <i>${mix}</i></button><span>남은 ${left}</span></div>
+        </div>`;
+      bindTop(view);
+      $$(".tm-tile", view).forEach((b) => (b.onclick = () => pick(+b.dataset.i, b)));
+      $("#gUndo").onclick = () => { if (!undo || !tray.length) return; const x = tray.pop(); stacks[x.from].push(x); undo--; draw(); };
+      $("#gMix").onclick = () => { if (!mix) return; mix--; const flat = shuffle(stacks.flat()); stacks = stacks.map(() => []); flat.forEach((x, i) => stacks[i % stacks.length].push(x)); FX.pour(); draw(); };
+    }
+    let busy = false;
+    function pick(i, el) {
+      if (busy || tray.length >= SLOTS) return;
+      FX.tap();
+      const x = stacks[i].pop(); x.from = i; sinceMatch++;
+      const at = tray.map((y) => y.k).lastIndexOf(x.k);
+      if (at >= 0) tray.splice(at + 1, 0, x); else tray.push(x);
+      const same = tray.filter((y) => y.k === x.k);
+      if (same.length === 3) {
+        busy = true;
+        combo = sinceMatch <= 3 ? combo + 1 : 1; sinceMatch = 0;
+        const pts = 100 * combo; score += pts;
+        draw(same);
+        FX.good(combo); buzz(25);
+        floatAt($(".tm-tray", view), `+${pts}${combo > 1 ? ` <small>콤보 ×${combo}</small>` : ""}`, combo > 2 ? "hot" : "");
+        Speech.speak(x.w.de);
+        learned.unshift(x.w);
+        setTimeout(() => {
+          tray = tray.filter((y) => y.k !== x.k); left -= 3; busy = false;
+          draw();
+          if (!left) finish(true);
+        }, 420);
+        return;
+      }
+      draw();
+      if (tray.length >= SLOTS) finish(false);
+    }
+    function finish(win) {
+      const stars = win ? (undo && mix ? 3 : undo || mix ? 2 : 1) : 0;
+      if (win) { st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; st.hi = Math.max(st.hi || 0, score); addXP(5); }
+      save();
+      const list = learned.slice(0, 8).map((w) => `<span lang="zh"><b>${esc(w.de)}</b> ${esc(w.py)}</span>`).join("");
+      modal({ win, stars, title: win ? `Lv.${lv} 클리어!` : "트레이가 꽉 찼어요", sub: win ? `점수 ${score} · 최고 ${st.hi}` : "짝이 나올 때까지 기다렸다가 골라 보세요", body: list ? `<div class="gm-words">${list}</div>` : "", next: win ? "다음 단계 →" : "다시 하기", onNext: () => { build(); draw(); } });
+    }
+    build(); draw();
+  }
+
+  /* ---------- 🫧 -ban/-ben 스와이프 · hu ---------- */
+  const HU_EXC = /^(híd|cél|nyíl|sír|íj|ív|zsír|szíj|derék|héj|csík|díj|gyík|ír|kín|víz)$/;
   function huSwipe(ctx) {
     const { view, esc, Speech, addXP, S, save } = ctx;
     const G = (S.games = S.games || {}), st = (G.hu = G.hu || { lv: 1, best: {} });
     const PLACE = new Set(["home", "travel", "school", "work", "shop", "nature", "culture", "food", "society", "tech"]), NOT = new Set(["feel", "verb", "dir", "time", "num", "cal"]);
-    const isNoun = (w) => { const cs = window.WORD_CATS ? WORD_CATS.catsOf(w) : []; const k = String(w.ko).split(/[,(·]/)[0].trim(); return cs.some((c) => PLACE.has(c)) && !cs.some((c) => NOT.has(c)) && !/(다|게|히|한|운|은|는|인|런|색|적|른|픈|쁜|진|된|운)$/.test(k); };
+    const isNoun = (w) => { const cs = window.WORD_CATS ? WORD_CATS.catsOf(w) : []; const k = String(w.ko).split(/[,(·]/)[0].trim(); return cs.some((c) => PLACE.has(c)) && !cs.some((c) => NOT.has(c)) && !/(다|게|히|한|운|은|는|인|런|색|적|른|픈|쁜|진|된)$/.test(k); };
     const all = ctx.ALL_WORDS.filter((w) => /^[a-záéíóöőúüű]{2,12}$/.test(w.de) && !HU_EXC.test(w.de) && isNoun(w));
     const sfx = (w) => (/[aáoóuú]/.test(w) ? "ban" : "ben");
-    const ROUND = 20;
-    let lv = st.lv, deck, i, ok, combo, best, lives, x0 = null, dx = 0;
+    const ROUND = 20, FEVER = 5;
+    let lv = st.lv, deck, i, ok, combo, best, lives, score, x0 = null, dx = 0, lock = false;
     function start() {
-      deck = shuffle(levelPool(all, lv, 2)).slice(0, ROUND); i = 0; ok = 0; combo = 0; best = 0; lives = 3;
+      lv = st.lv;
+      deck = shuffle(levelPool(all, lv, 2)).slice(0, ROUND); i = 0; ok = 0; combo = 0; best = 0; lives = 3; score = 0;
       view.innerHTML = `
-        <div class="gm-top"><a class="x" href="#/game" aria-label="나가기">✕</a><div class="gm-title">🫧 -ban? -ben? <b>Lv.${lv}</b></div><span class="sw-lives" id="swL"></span></div>
-        <p class="gm-sub">뒤 모음 <b>a á o ó u ú</b>가 있으면 <b class="sw-b">-ban</b>, 없으면 <b class="sw-f">-ben</b> · 카드를 밀거나 아래 버튼</p>
-        <div class="sw-bar"><i id="swP"></i></div>
-        <div class="sw-stage" id="swStage"></div>
-        <div class="sw-btns"><button class="sw-btn b" data-s="ban">← -ban</button><span class="sw-combo" id="swC"></span><button class="sw-btn f" data-s="ben">-ben →</button></div>
-        <div id="gMsg"></div>`;
+        ${topBar("🫧", "-ban? -ben?", lv, `<span class="gm-score" id="gScore">0</span>`)}
+        <div class="sw-hud"><span class="sw-lives" id="swL"></span><div class="sw-bar"><i id="swP"></i></div><span class="sw-n" id="swN"></span></div>
+        <div class="gm-main"><p class="gm-sub center">뒤 모음 <b>a á o ó u ú</b> 있으면 <b class="sw-b">-ban</b> · 없으면 <b class="sw-f">-ben</b></p>
+          <div class="sw-stage" id="swStage"></div><div class="sw-combo" id="swC"></div></div>
+        <div class="gm-bottom"><div class="sw-btns"><button class="sw-btn b" data-s="ban">← -ban</button><button class="sw-btn f" data-s="ben">-ben →</button></div></div>`;
+      bindTop(view);
       $$(".sw-btn", view).forEach((b) => (b.onclick = () => answer(b.dataset.s)));
       next();
     }
     function hud() {
       $("#swL").textContent = "♥".repeat(lives) + "♡".repeat(3 - lives);
       $("#swP").style.width = (i / deck.length) * 100 + "%";
-      $("#swC").textContent = combo >= 2 ? `콤보 ${combo}` : "";
+      $("#swN").textContent = `${Math.min(i + 1, deck.length)}/${deck.length}`;
+      $("#gScore").textContent = score;
+      const fever = combo >= FEVER;
+      view.classList.toggle("fever", fever);
+      $("#swC").innerHTML = fever ? `🔥 FEVER ×2 · 콤보 ${combo}` : combo >= 2 ? `콤보 ${combo}` : "";
     }
     function next() {
       hud();
       if (i >= deck.length || lives <= 0) return finish();
       const w = deck[i];
-      $("#swStage").innerHTML = `<div class="sw-card" id="swCard"><b lang="hu">${esc(w.de)}</b><small>${esc(w.ko)}</small><em id="swHint"></em></div>`;
+      $("#swStage").innerHTML = `<div class="sw-card" id="swCard"><span class="sw-tag l">-ban</span><span class="sw-tag r">-ben</span><b lang="hu">${esc(w.de)}</b><small>${esc(w.ko)}</small><em id="swHint"></em></div>`;
       const c = $("#swCard");
       c.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.style.transition = "none"; });
-      c.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; $("#swHint").textContent = dx < -30 ? w.de + "ban" : dx > 30 ? w.de + "ben" : ""; });
-      c.addEventListener("pointerup", () => { if (x0 == null) return; x0 = null; c.style.transition = ""; if (Math.abs(dx) > 80) answer(dx < 0 ? "ban" : "ben"); else { c.style.transform = ""; $("#swHint").textContent = ""; } });
+      c.addEventListener("pointermove", (e) => {
+        if (x0 == null) return;
+        dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+        c.style.setProperty("--pl", Math.max(0, Math.min(1, -dx / 120))); c.style.setProperty("--pr", Math.max(0, Math.min(1, dx / 120)));
+        $("#swHint").textContent = dx < -30 ? w.de + "ban" : dx > 30 ? w.de + "ben" : "";
+      });
+      c.addEventListener("pointerup", () => { if (x0 == null) return; x0 = null; c.style.transition = ""; if (Math.abs(dx) > 80) answer(dx < 0 ? "ban" : "ben"); else { c.style.transform = ""; c.style.setProperty("--pl", 0); c.style.setProperty("--pr", 0); $("#swHint").textContent = ""; } });
     }
-    let lock = false;
     function answer(s) {
       if (lock || i >= deck.length) return;
       lock = true;
       const w = deck[i], right = sfx(w.de), good = s === right, c = $("#swCard");
-      if (good) { ok++; combo++; best = Math.max(best, combo); } else { combo = 0; lives--; if (navigator.vibrate) navigator.vibrate(60); }
+      if (good) {
+        ok++; combo++; best = Math.max(best, combo);
+        const pts = 10 * (combo >= FEVER ? 2 : 1); score += pts;
+        FX.good(combo); floatAt(c, `+${pts}`, combo >= FEVER ? "hot" : "");
+      } else { combo = 0; lives--; FX.bad(); buzz(60); floatAt(c, "✗", "bad"); }
       Speech.speak(w.de);
       c.classList.add(good ? "ok" : "bad");
       $("#swHint").innerHTML = `${esc(w.de)}<u>${right}</u> ${good ? "✓" : "✗"}`;
       c.style.transition = "transform .35s ease-in, opacity .35s";
       c.style.transform = `translateX(${s === "ban" ? -420 : 420}px) rotate(${s === "ban" ? -18 : 18}deg)`;
       c.style.opacity = "0";
-      setTimeout(() => { i++; lock = false; next(); }, good ? 420 : 900);
+      setTimeout(() => { i++; lock = false; next(); }, good ? 380 : 950);
     }
     function finish() {
-      const pass = lives > 0, stars = !pass ? 0 : lives === 3 ? 3 : lives === 2 ? 2 : 1;
+      const pass = lives > 0, stars = !pass ? 0 : lives;
       if (pass) { st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; addXP(5); }
-      save();
+      st.hi = Math.max(st.hi || 0, score); save();
+      view.classList.remove("fever");
       $("#swStage").innerHTML = "";
-      $("#gMsg").innerHTML = `<div class="gm-win pop"><div class="gm-stars">${"★".repeat(stars)}<i>${"★".repeat(3 - stars)}</i></div>
-        <b>${pass ? `Lv.${lv} 클리어!` : "아쉬워요, 다시 한 번!"}</b><p class="small muted" style="margin:0">${ok}/${deck.length} 정답 · 최고 콤보 ${best}</p>
-        <button class="btn btn-block" id="gNext" style="margin-top:12px">${pass ? "다음 단계 →" : "다시 하기"}</button></div>`;
-      $("#gNext").onclick = () => { lv = st.lv; start(); };
+      modal({ win: pass, stars, title: pass ? `Lv.${lv} 클리어!` : "하트를 다 썼어요", sub: `${ok}/${deck.length} 정답 · 최고 콤보 ${best} · 점수 ${score} (최고 ${st.hi})`, next: pass ? "다음 단계 →" : "다시 하기", onNext: start });
     }
     start();
   }
 
-  /* ---------- 🚗 주차장 탈출 (parking jam) · fr ----------
-     차마다 명사가 하나. 차를 누르면 성별 쪽 출구로 달려 나가요:
-     le(남성) = 왼쪽/위, la(여성) = 오른쪽/아래. 앞이 막혀 있으면 쿵! */
+  /* ---------- 🚗 주차장 탈출 · fr ----------
+     차를 누르면 성별 쪽 출구로: le = ←↑, la = →↓. 앞이 막혀 있으면 쿵! */
   function parking(ctx) {
     const { view, esc, Speech, addXP, toast, S, save } = ctx;
     const G = (S.games = S.games || {}), st = (G.fr = G.fr || { lv: 1, best: {} });
     const all = ctx.ALL_WORDS.filter((w) => /^(le|la) [^\s(/,']+$/i.test(w.de) && w.de.length <= 14);
     const N = 6;
-    let lv = st.lv, cars, bumps = 0, hint = st.hint !== false, busy = false;
+    let lv, cars, bumps, hint = st.hint !== false, busy = false, combo, score, total;
     const dirOf = (c) => (c.h ? (c.g === "le" ? [-1, 0] : [1, 0]) : c.g === "le" ? [0, -1] : [0, 1]);
     const cells = (c) => Array.from({ length: c.len }, (_, k) => (c.h ? [c.x + k, c.y] : [c.x, c.y + k]));
     function occ(list, skip) { const m = new Set(); list.forEach((c) => c !== skip && cells(c).forEach(([x, y]) => m.add(x + "," + y))); return m; }
@@ -98,10 +245,11 @@
     }
     function solvable(list) { let a = list.slice(); for (;;) { const f = a.find((c) => clear(a, c)); if (!f) return !a.length; a = a.filter((c) => c !== f); } }
     function build() {
+      lv = st.lv; bumps = 0; combo = 0; score = 0;
       const pool = shuffle(levelPool(all, lv));
       let want = Math.min(6 + lv, 12);
-      for (let tries = 0, want0 = want; tries < 1500; tries++) {
-        if (tries && tries % 150 === 0 && want > 4) want--; // 잘 안 만들어지면 차를 하나씩 줄여요
+      for (let tries = 0; tries < 1500; tries++) {
+        if (tries && tries % 150 === 0 && want > 4) want--;
         const list = [], m = new Set();
         let pi = 0;
         for (let k = 0; k < want * 6 && list.length < want; k++) {
@@ -115,22 +263,25 @@
           list.push(c);
         }
         if (list.length < want - 1 || !solvable(list)) continue;
-        if (tries < 1200 && list.filter((c) => clear(list, c)).length > Math.max(2, list.length / 3)) continue; // 너무 쉬우면 다시
-        cars = list; bumps = 0; return;
+        if (tries < 1200 && list.filter((c) => clear(list, c)).length > Math.max(2, list.length / 3)) continue;
+        cars = list; total = list.length; return;
       }
-      cars = []; // 거의 없음
+      cars = []; total = 0;
     }
     function draw() {
       view.innerHTML = `
-        <div class="gm-top"><a class="x" href="#/game" aria-label="나가기">✕</a><div class="gm-title">🚗 주차장 탈출 <b>Lv.${lv}</b></div><button class="gm-ico" id="gNew" aria-label="새로 섞기">⟳</button></div>
-        <p class="gm-sub">차를 누르면 출구로 달려요 · <b style="color:#3F7BD9">le</b> ← ↑ · <b style="color:#D9534F">la</b> → ↓</p>
-        <div class="pk-wrap"><span class="pk-gate l">le</span><span class="pk-gate t">le</span><span class="pk-gate r">la</span><span class="pk-gate b">la</span>
-          <div class="pk-board" id="pk" lang="fr">${cars.map((c) => {
-            const [dx, dy] = dirOf(c), arrow = dx < 0 ? "←" : dx > 0 ? "→" : dy < 0 ? "↑" : "↓";
-            return `<button class="pk-car ${c.h ? "h" : "v"} ${hint ? c.g : ""}" data-id="${c.id}" style="--x:${c.x};--y:${c.y};--len:${c.len}"><span>${esc(c.word)}</span>${hint ? `<i>${arrow}</i>` : ""}</button>`;
-          }).join("")}</div></div>
-        <div class="gm-foot"><span>남은 차 ${cars.length}</span><label class="gm-tog"><input type="checkbox" id="gHint" ${hint ? "checked" : ""}/> 색·화살표 힌트</label></div>
-        <div id="gMsg"></div>`;
+        ${topBar("🚗", "주차장 탈출", lv, `<span class="gm-score" id="gScore">${score}</span>`)}
+        <div class="gm-main">
+          <p class="gm-sub center"><b style="color:#3F7BD9">le</b> 차는 ← ↑ · <b style="color:#D9534F">la</b> 차는 → ↓ 로 빠져나가요</p>
+          <div class="pk-wrap"><span class="pk-gate l">le</span><span class="pk-gate t">le</span><span class="pk-gate r">la</span><span class="pk-gate b">la</span>
+            <div class="pk-board" id="pk" lang="fr">${cars.map((c) => {
+              const [dx, dy] = dirOf(c), arrow = dx < 0 ? "←" : dx > 0 ? "→" : dy < 0 ? "↑" : "↓";
+              return `<button class="pk-car ${c.h ? "h" : "v"} ${hint ? c.g : ""}" data-id="${c.id}" style="--x:${c.x};--y:${c.y};--len:${c.len}"><span>${esc(c.word)}</span>${hint ? `<i>${arrow}</i>` : ""}</button>`;
+            }).join("")}</div></div>
+          <div class="pk-combo" id="pkC"></div>
+        </div>
+        <div class="gm-bottom"><div class="gm-foot"><span id="pkLeft">남은 차 ${cars.length}/${total}</span><button class="gm-pill" id="gNew">⟳ 새 주차장</button><label class="gm-tog"><input type="checkbox" id="gHint" ${hint ? "checked" : ""}/> 힌트</label></div></div>`;
+      bindTop(view);
       $$(".pk-car", view).forEach((b) => (b.onclick = () => tap(+b.dataset.id, b)));
       $("#gNew").onclick = () => { build(); draw(); };
       $("#gHint").onchange = (e) => { hint = st.hint = e.target.checked; save(); draw(); };
@@ -141,86 +292,86 @@
       if (!c) return;
       const [dx, dy] = dirOf(c);
       if (!clear(cars, c)) {
-        bumps++;
+        bumps++; combo = 0; FX.bad(); buzz(30);
         el.style.setProperty("--bx", dx * 8 + "px"); el.style.setProperty("--by", dy * 8 + "px");
         el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
-        if (navigator.vibrate) navigator.vibrate(30);
-        if (!hint) toast(`${c.full} → ${c.g === "le" ? "왼쪽·위" : "오른쪽·아래"}로 가요`);
+        floatAt(el, "쿵!", "bad");
+        if (!hint) toast(`${c.full} → ${c.g === "le" ? "왼쪽·위" : "오른쪽·아래"}`);
+        $("#pkC").textContent = "";
         return;
       }
-      busy = true;
-      Speech.speak(c.full);
+      busy = true; combo++;
+      const pts = 50 * combo; score += pts;
+      FX.vroom(); Speech.speak(c.full);
+      floatAt(el, `<b>${esc(c.full)}</b> +${pts}`, `g-${c.g}`);
       el.classList.add("go", c.g);
       el.style.setProperty("--gx", dx * 7 + ""); el.style.setProperty("--gy", dy * 7 + "");
+      $("#gScore").textContent = score;
+      $("#pkC").textContent = combo >= 2 ? `🔥 연속 ${combo}대!` : "";
       setTimeout(() => {
         cars = cars.filter((x) => x !== c); busy = false;
-        if (!cars.length) return finish();
-        el.remove(); $(".gm-foot span", view).textContent = `남은 차 ${cars.length}`;
-      }, 380);
+        el.remove(); $("#pkLeft").textContent = `남은 차 ${cars.length}/${total}`;
+        if (!cars.length) finish();
+      }, 360);
     }
     function finish() {
       const stars = bumps === 0 ? 3 : bumps <= 2 ? 2 : 1;
-      st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; save(); addXP(5);
-      draw();
-      $("#gMsg").innerHTML = `<div class="gm-win pop"><div class="gm-stars">${"★".repeat(stars)}<i>${"★".repeat(3 - stars)}</i></div><b>Lv.${lv} 주차장 탈출!</b>
-        <p class="small muted" style="margin:0">쿵 ${bumps}번 · <b style="color:#3F7BD9">le</b>는 ←↑, <b style="color:#D9534F">la</b>는 →↓</p>
-        <button class="btn btn-block" id="gNext" style="margin-top:12px">다음 주차장 →</button></div>`;
-      $("#gNext").onclick = () => { lv = st.lv; build(); draw(); };
+      st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; st.hi = Math.max(st.hi || 0, score); save(); addXP(5);
+      modal({ stars, title: `Lv.${lv} 주차장 탈출!`, sub: `쿵 ${bumps}번 · 점수 ${score} (최고 ${st.hi})`, body: `<p class="gm-ms"><b style="color:#3F7BD9">le</b>는 ←↑, <b style="color:#D9534F">la</b>는 →↓</p>`, next: "다음 주차장 →", onNext: () => { build(); draw(); } });
     }
     build(); draw();
   }
 
-  /* ---------- 🧪 단어 병 정렬 (water sort) ---------- */
-  const GENDER = { der: { c: "#3F7BD9", n: "남성" }, die: { c: "#D9534F", n: "여성" }, das: { c: "#3FA66B", n: "중성" } };
+  /* ---------- 🧪 단어 병 정렬 · de ---------- */
+  const GENDER = { der: { c: "#3F7BD9" }, die: { c: "#D9534F" }, das: { c: "#3FA66B" } };
   function waterSort(ctx) {
     const { view, esc, Speech, addXP, toast, S, save } = ctx;
     const G = (S.games = S.games || {}), st = (G.de = G.de || { lv: 1, best: {} });
-    // 관사가 하나뿐인 명사만 (복수·괄호 표시 빼고)
     const all = ctx.ALL_WORDS.filter((w) => /^(der|die|das) [A-ZÄÖÜ][^\s(/,]+$/.test(w.de) && w.de.length <= 16);
-    const LV = ["A1", "A2", "B1", "B2", "C1"];
-    let lv = st.lv, cap, tubes, sel = null, moves = 0, slips = 0, hint = st.hint !== false, history = [];
+    let lv, cap, tubes, sel = null, moves = 0, slips = 0, hint = st.hint !== false, history = [], par;
     function build() {
+      lv = st.lv;
       cap = Math.min(3 + Math.floor((lv - 1) / 2), 6);
-      const top = LV[Math.min(LV.length - 1, Math.floor((lv - 1) / 3))];
-      const pool = all.filter((w) => LV.indexOf(w.level) >= 0 && LV.indexOf(w.level) <= LV.indexOf(top));
+      const pool = levelPool(all, lv);
       const items = [];
       for (const g of ["der", "die", "das"]) shuffle(pool.filter((w) => w.de.startsWith(g + " "))).slice(0, cap).forEach((w) => items.push({ g, w: w.de.slice(4), full: w.de, ko: w.ko }));
       let mix;
-      do { mix = shuffle(items); } while (["der", "die", "das"].some((_, t) => mix.slice(t * cap, t * cap + cap).every((x) => x.g === mix[t * cap].g)));
+      do { mix = shuffle(items); } while ([0, 1, 2].some((t) => mix.slice(t * cap, t * cap + cap).every((x) => x.g === mix[t * cap].g)));
       tubes = [0, 1, 2].map((t) => mix.slice(t * cap, t * cap + cap)).concat([[], []]);
-      sel = null; moves = 0; slips = 0; history = [];
+      sel = null; moves = 0; slips = 0; history = []; par = cap * 3;
     }
     const topRun = (t) => { const a = tubes[t]; if (!a.length) return 0; const g = a[a.length - 1].g; let n = 0; for (let i = a.length - 1; i >= 0 && a[i].g === g; i--) n++; return n; };
     const done = (t) => tubes[t].length === cap && tubes[t].every((x) => x.g === tubes[t][0].g);
     const won = () => tubes.every((a, t) => !a.length || done(t));
     function draw(anim) {
       view.innerHTML = `
-        <div class="gm-top"><a class="x" href="#/game" aria-label="나가기">✕</a><div class="gm-title">🧪 단어 병 정렬 <b>Lv.${lv}</b></div>
-          <button class="gm-ico" id="gUndo" ${history.length ? "" : "disabled"} aria-label="되돌리기">↶</button><button class="gm-ico" id="gNew" aria-label="새로 섞기">⟳</button></div>
-        <p class="gm-sub">같은 <b>관사</b>끼리 한 병에 모아요 · 병을 눌러 고르고, 옮길 병을 눌러요</p>
-        <div class="ws-board" lang="de" style="--cap:${cap}">${tubes.map((a, t) => `
-          <button class="ws-tube${sel === t ? " sel" : ""}${done(t) ? " full" : ""}" data-t="${t}" ${done(t) ? `style="--gc:${GENDER[a[0].g].c}"` : ""}>
-            ${done(t) ? `<span class="ws-cap">${a[0].g}</span>` : ""}
-            ${a.map((x, i) => `<span class="ws-layer${x.w.length > 9 ? " long" : ""}${anim && anim.t === t && i >= a.length - anim.n ? " in" : ""}" style="${hint || done(t) ? `--lc:${GENDER[x.g].c}` : ""}">${esc(x.w)}</span>`).join("")}
-          </button>`).join("")}</div>
-        <div class="gm-foot"><span>움직임 ${moves}</span><label class="gm-tog"><input type="checkbox" id="gHint" ${hint ? "checked" : ""}/> 색 힌트</label></div>
-        <div id="gMsg"></div>`;
+        ${topBar("🧪", "단어 병 정렬", lv)}
+        <div class="gm-main">
+          <p class="gm-sub center">같은 <b>관사</b>끼리 한 병에! 병을 누르고 → 옮길 병을 눌러요</p>
+          <div class="ws-board" lang="de" style="--cap:${cap}">${tubes.map((a, t) => `
+            <button class="ws-tube${sel === t ? " sel" : ""}${done(t) ? " full" : ""}" data-t="${t}" ${done(t) ? `style="--gc:${GENDER[a[0].g].c}"` : ""}>
+              ${done(t) ? `<span class="ws-cap">${a[0].g}</span>` : ""}
+              ${a.map((x, i) => `<span class="ws-layer${x.w.length > 9 ? " long" : ""}${anim && anim.t === t && i >= a.length - anim.n ? " in" : ""}" style="${hint || done(t) ? `--lc:${GENDER[x.g].c}` : ""}">${esc(x.w)}</span>`).join("")}
+            </button>`).join("")}</div>
+          <div class="ws-par"><span>움직임 <b>${moves}</b></span><span>★★★ 목표 ${par}번 안에</span></div>
+        </div>
+        <div class="gm-bottom"><div class="gm-boost"><button id="gUndo" ${history.length ? "" : "disabled"}>↶ 되돌리기</button><button id="gNew">⟳ 새로 섞기</button><label class="gm-tog"><input type="checkbox" id="gHint" ${hint ? "checked" : ""}/> 색 힌트</label></div></div>`;
+      bindTop(view);
       $$(".ws-tube", view).forEach((b) => (b.onclick = () => tap(+b.dataset.t)));
       $("#gUndo").onclick = () => { if (!history.length) return; tubes = history.pop(); sel = null; moves++; draw(); };
       $("#gNew").onclick = () => { build(); draw(); };
       $("#gHint").onchange = (e) => { hint = st.hint = e.target.checked; save(); draw(); };
     }
     function tap(t) {
-      if (sel == null) { if (tubes[t].length && !done(t)) { sel = t; draw(); } return; }
+      if (sel == null) { if (tubes[t].length && !done(t)) { sel = t; FX.tap(); draw(); } return; }
       if (sel === t) { sel = null; draw(); return; }
       const from = tubes[sel], to = tubes[t], n0 = topRun(sel), top = from[from.length - 1];
       const ok = to.length < cap && (!to.length || to[to.length - 1].g === top.g);
       if (!ok) {
-        slips++;
+        slips++; FX.bad(); buzz(40);
         const el = $(`.ws-tube[data-t="${t}"]`, view);
         el.classList.remove("no"); void el.offsetWidth; el.classList.add("no");
         if (!hint && to.length) toast(`${top.w} → ${top.g} · ${to[to.length - 1].w} → ${to[to.length - 1].g}`);
-        if (navigator.vibrate) navigator.vibrate(40);
         return;
       }
       history.push(tubes.map((a) => a.slice()));
@@ -228,24 +379,25 @@
       const n = Math.min(n0, cap - to.length), moved = from.splice(from.length - n, n);
       to.push(...moved);
       moves++; sel = null;
+      FX.pour();
       Speech.speak(moved[moved.length - 1].full);
       draw({ t, n });
-      if (done(t)) { const el = $(`.ws-tube[data-t="${t}"]`, view); el.classList.add("pop"); }
-      if (won()) finish();
+      if (done(t)) {
+        const el = $(`.ws-tube[data-t="${t}"]`, view); el.classList.add("pop");
+        FX.good(3); buzz(25);
+        floatAt(el, `<b>${to[0].g}</b> ✓`, `g-${to[0].g}`);
+      }
+      if (won()) setTimeout(finish, 350);
     }
     function finish() {
-      const stars = slips === 0 ? 3 : slips <= 2 ? 2 : 1;
+      const stars = moves <= par && slips === 0 ? 3 : moves <= par * 1.5 ? 2 : 1;
       st.best[lv] = Math.max(st.best[lv] || 0, stars);
-      st.lv = lv + 1; save();
-      addXP(5);
+      st.lv = lv + 1; save(); addXP(5);
       const list = ["der", "die", "das"].map((g) => {
         const t = tubes.find((a) => a.length && a[0].g === g);
         return `<div class="ws-sum"><b style="color:${GENDER[g].c}">${g}</b> ${t.map((x) => esc(x.w)).join(" · ")}</div>`;
       }).join("");
-      $("#gMsg").innerHTML = `<div class="gm-win pop"><div class="gm-stars">${"★".repeat(stars)}<i>${"★".repeat(3 - stars)}</i></div><b>Lv.${lv} 클리어!</b>${list}
-        <button class="btn btn-block" id="gNext" style="margin-top:12px">다음 단계 →</button></div>`;
-      $("#gNext").onclick = () => { lv = st.lv; build(); draw(); window.scrollTo(0, 0); };
-      $("#gMsg").scrollIntoView({ block: "center", behavior: "smooth" });
+      modal({ stars, title: `Lv.${lv} 클리어!`, sub: `움직임 ${moves}번 (목표 ${par})`, body: list, next: "다음 단계 →", onNext: () => { build(); draw(); } });
     }
     build(); draw();
   }
@@ -254,9 +406,10 @@
     const { view, L, S } = ctx;
     const g = LIST[L.code];
     const st = ((S.games || {})[L.code]) || {};
+    const stars = Object.values(st.best || {}).reduce((a, b) => a + b, 0);
     view.innerHTML = `
       <div class="page-head"><h1>🎮 미니게임</h1><p>생각 없이 톡톡, 하다 보면 ${L.name}가 손에 붙어요</p></div>
-      ${g ? `<a class="card gm-card" href="#/game/${g.id}"><span class="gm-emo">${g.emoji}</span><div style="flex:1"><b>${g.name}</b><small>${g.desc}</small></div><span class="chip">Lv.${st.lv || 1}</span></a>`
+      ${g ? `<a class="card gm-card" href="#/game/${g.id}"><span class="gm-emo">${g.emoji}</span><div style="flex:1"><b>${g.name}</b><small>${g.desc}</small><small class="gm-meta">★ ${stars}${st.hi ? ` · 최고 ${st.hi}점` : ""}</small></div><span class="gm-play">Lv.${st.lv || 1}<br>▶</span></a>`
         : `<div class="card center muted">${L.name} 게임은 곧 나와요!</div>`}
       <p class="small muted" style="margin:14px 4px">언어마다 다른 게임이 있어요. 위에서 언어를 바꿔 보세요.</p>`;
   }
@@ -264,13 +417,15 @@
   window.Games = {
     has: (code) => !!LIST[code],
     render(ctx, sub) {
+      clearModal();
       const g = LIST[ctx.L.code];
       if (sub && g && sub === g.id) {
         document.body.classList.add("in-game");
-        ctx.onCleanup(() => document.body.classList.remove("in-game"));
+        ctx.onCleanup(() => { document.body.classList.remove("in-game"); ctx.view.classList.remove("fever"); clearModal(); });
         if (g.id === "sort") return waterSort(ctx);
         if (g.id === "park") return parking(ctx);
         if (g.id === "swipe") return huSwipe(ctx);
+        if (g.id === "tiles") return tileMatch(ctx);
       }
       return home(ctx);
     },

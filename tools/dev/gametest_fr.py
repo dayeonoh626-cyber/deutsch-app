@@ -13,8 +13,8 @@ with sync_playwright() as p:
         print("cars:", pg.evaluate("document.querySelectorAll('.pk-car').length"))
         if lvl == 0: pg.screenshot(path=ROOT + "/tools/dev/out/game_pk.png")
         n = pg.evaluate(r"""async () => { const sl = t => new Promise(r => setTimeout(r, t)); let taps = 0;
-          for (let k = 0; k < 400 && !document.querySelector('.gm-win'); k++) { const cs = [...document.querySelectorAll('.pk-car:not(.go)')]; if (!cs.length) break; cs[k % cs.length].click(); taps++; await sl(420); }
-          return [taps, !!document.querySelector('.gm-win')]; }""")
+          for (let k = 0; k < 400 && !document.querySelector('.gm-modal'); k++) { const cs = [...document.querySelectorAll('.pk-car:not(.go)')]; if (!cs.length) break; cs[k % cs.length].click(); taps++; await sl(420); }
+          return [taps, !!document.querySelector('.gm-modal')]; }""")
         print("taps, won:", n)
     pg.screenshot(path=ROOT + "/tools/dev/out/game_pk_win.png")
     print("ERRS", errs); b.close()

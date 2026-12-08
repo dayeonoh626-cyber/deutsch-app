@@ -15,7 +15,7 @@ with sync_playwright() as p:
     solved = pg.evaluate(r"""async () => {
       const sleep = (t) => new Promise(r => setTimeout(r, t));
       for (let k = 0; k < 200; k++) {
-        if (document.querySelector('.gm-win')) return k;
+        if (document.querySelector('.gm-modal')) return k;
         const ts = [...document.querySelectorAll('.ws-tube')];
         const st = ts.map(t => [...t.querySelectorAll('.ws-layer')].map(l => getComputedStyle(l).backgroundColor));
         const cap = +getComputedStyle(document.querySelector('.ws-board')).getPropertyValue('--cap');
@@ -31,6 +31,7 @@ with sync_playwright() as p:
           if (!mv && run < a.length) { const e = st.findIndex((b, j) => j !== i && !b.length); if (e >= 0) mv = [i, e]; }
         }
         if (!mv) { const i = st.findIndex((a, x) => a.length && !ts[x].classList.contains('full')); const j = st.findIndex((b, y) => y !== i && b.length < cap); mv = [i, j]; }
+        if (mv[0] < 0 || mv[1] < 0) { await sleep(120); continue; }
         document.querySelectorAll('.ws-tube')[mv[0]].click(); await sleep(30);
         document.querySelectorAll('.ws-tube')[mv[1]].click(); await sleep(60);
       }
