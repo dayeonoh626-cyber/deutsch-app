@@ -27,6 +27,18 @@ window.Reels = (function () {
   const byId = (id) => data().find((r) => r.id === id);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+  // 같은 채널(같은 사람)이 연달아 나오지 않게: 매번 남은 영상이 가장 많은 채널 중 직전과 다른 채널에서 하나씩
+  function spread(list) {
+    const by = new Map();
+    list.forEach((r) => { if (!by.has(r.ch)) by.set(r.ch, []); by.get(r.ch).push(r); });
+    const out = []; let prev = null;
+    while (out.length < list.length) {
+      const chs = [...by.keys()].filter((c) => by.get(c).length).sort((x, y) => by.get(y).length - by.get(x).length);
+      const c = chs.find((x) => x !== prev) || chs[0];
+      out.push(by.get(c).shift()); prev = c;
+    }
+    return out;
+  }
   function load(code) {
     if (window.FEED_REELS && window.FEED_REELS.lang === code) return Promise.resolve(true);
     return new Promise((res) => {
@@ -47,7 +59,7 @@ window.Reels = (function () {
     // 안 본 영상이 먼저, 각각 섞어서
     const seen = new Set(lsGet(seenKey(), []));
     const all = data();
-    R.list = [...shuffle(all.filter((r) => !seen.has(r.id))), ...shuffle(all.filter((r) => seen.has(r.id)))];
+    R.list = [...spread(shuffle(all.filter((r) => !seen.has(r.id)))), ...spread(shuffle(all.filter((r) => seen.has(r.id))))];
     document.body.classList.add("reel-mode");
     const box = document.createElement("div");
     box.className = "reels"; box.id = "reels"; box.setAttribute("data-noswipe", "");
