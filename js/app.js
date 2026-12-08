@@ -398,7 +398,7 @@
     try { localStorage.setItem(LASTK, location.hash || "#/"); } catch (e) {}
     if (tab === "study") return (location.hash = "#/" + (S.settings.lastStudy || "vocab"));
     if (tab === "convo") return (location.hash = "#/" + (S.settings.lastConvo || "chat"));
-    const GROUP = { vocab: "study", grammar: "study", regions: "study", at: "study", ch: "study", be: "study", chfr: "study", qc: "study", mx: "study", chat: "convo", talk: "convo", daily: "home" };
+    const GROUP = { vocab: "study", grammar: "study", regions: "study", at: "study", ch: "study", be: "study", chfr: "study", qc: "study", tw: "study", hk: "study", sg: "study", mx: "study", chat: "convo", talk: "convo", daily: "home" };
     const group = GROUP[tab] || tab;
     $$(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === group));
     if (group === "study" && ["vocab", "grammar", "regions"].includes(tab) && S.settings.lastStudy !== tab) { S.settings.lastStudy = tab; save(); }
@@ -424,7 +424,7 @@
       case "talk":
         if (parts[1]) return situation(parts[1], parts[2] || "phrases", parts[3]);
         return withTabs(talkHome);
-      case "at": case "ch": case "be": case "chfr": case "qc": case "mx":
+      case "at": case "ch": case "be": case "chfr": case "qc": case "mx": case "tw": case "hk": case "sg":
         if (VARIANTS[parts[0]] && VARIANTS[parts[0]].lc === L.code && window[VARIANTS[parts[0]].data]) return austria(parts[1] || "words", parts[2], parts[0]);
         return home();
       case "lang": return langSoon(parts[1]);
@@ -1601,7 +1601,7 @@
       if (ok) { addXP(xpPer); buzz(18); burst($(".opt.correct") || $(".q-card"), 16); }
       else { buzz([30, 60, 30]); const c = $(".q-card"); if (c) { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); } }
       if (q.sayAfter) Speech.speak(q.sayAfter);
-      const titles = ok ? ["정답이에요! 🎉", "좋아요! ✨", "완벽해요! 💯", `Super! ${L.emoji}`] : ["아쉬워요 😢", "괜찮아요, 다시 보면 돼요!", "아깝다! 거의 다 왔어요"];
+      const titles = ok ? ["정답이에요! 🎉", "좋아요! ✨", "완벽해요! 💯", `Super! ${L.emoji}`] : ["아쉬워요 😢", "괜찮아요, 다시 보면 돼요!", "다시 한번 볼까요?"];
       const title = quiet ? (ok ? "체크 ✓" : "다음 문제로!") : titles[Math.floor(Math.random() * titles.length)];
       showSheet({
         ok, title,
@@ -1917,6 +1917,9 @@
     ch: { lc: "de", data: "SWISS", flag: "🇨🇭", name: "스위스 독일어", where: "스위스", lang: "de-CH", bg: "#FDE2E2", tag: "Grüezi! 말은 방언, 글은 표준어 · Merci vielmal!", card: "Grüezi! 스위스에서 쓰는 단어·표현·대화", std: "🇩🇪", stdName: "독일", note: "독일 사람도 대부분 알아들어요!" },
     be: { lc: "fr", data: "BELGIQUE", flag: "🇧🇪", name: "벨기에 프랑스어", where: "벨기에", lang: "fr-BE", bg: "#FDF1C9", tag: "Septante, nonante! 브뤼셀·왈롱의 프랑스어", card: "Une fois! 브뤼셀에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "프랑스 사람도 대부분 알아들어요!" },
     chfr: { lc: "fr", data: "SUISSE_FR", flag: "🇨🇭", name: "스위스 프랑스어", where: "스위스", lang: "fr-CH", bg: "#FDE2E2", tag: "Ça joue? 제네바·로잔의 프랑스어 (Suisse romande)", card: "Ça joue! 제네바·로잔에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "프랑스 사람도 대부분 알아들어요!" },
+    tw: { lc: "zh", data: "TAIWAN", flag: "🇹🇼", name: "대만 중국어", where: "대만", lang: "zh-TW", bg: "#E3E9FB", tag: "번체자 · 不會! 好喔~ 타이베이의 중국어", card: "你好！타이베이에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "중국 대륙", note: "글자는 번체자지만 말은 대부분 통해요!" },
+    hk: { lc: "zh", data: "HONGKONG", flag: "🇭🇰", name: "홍콩·마카오 광둥어", where: "홍콩·마카오", lang: "zh-HK", bg: "#FDE2E2", tag: "唔該! 홍콩·마카오의 광둥어 (발음 Jyutping)", card: "你好！홍콩·마카오에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "보통화", note: "보통화와 발음이 많이 달라서 처음엔 낯설 수 있어요!" },
+    sg: { lc: "zh", data: "SINGAPORE", flag: "🇸🇬", name: "싱가포르 중국어", where: "싱가포르", lang: "zh-CN", bg: "#FDE7E3", tag: "可以啦! 말레이어·영어가 섞인 싱가포르 화어", card: "你好！싱가포르에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "중국 대륙", note: "중국 사람도 대부분 알아들어요!" },
     qc: { lc: "fr", data: "QUEBEC", flag: "🇨🇦", name: "캐나다 프랑스어 (퀘벡)", where: "퀘벡", lang: "fr-CA", bg: "#E3ECFB", tag: "Bienvenue! 몬트리올·퀘벡시티의 프랑스어", card: "Tu veux-tu? 퀘벡에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "발음 차이가 커서 처음엔 낯설 수 있어요!" },
   };
   function austria(tab, sub, key = "at") {
@@ -1937,9 +1940,9 @@
       const cats = [...new Set(A.words.map((w) => w[3]))];
       const draw = (cat) => {
         const list = A.words.filter((w) => !cat || w[3] === cat);
-        $("#atList").innerHTML = list.map(([at, de, ko, c, ex, exKo]) => `
+        $("#atList").innerHTML = list.map(([at, de, ko, c, ex, exKo, rd]) => `
           <div class="card at-word">
-            <div class="at-pair"><div><span class="at-tag">${V.flag}</span> <b class="at-de">${esc(at)}</b> ${atSay(at)}</div>
+            <div class="at-pair"><div><span class="at-tag">${V.flag}</span> <b class="at-de">${esc(at)}</b>${rd ? ` <span class="at-rd">${esc(rd)}</span>` : ""} ${atSay(at)}</div>
               <div class="muted"><span class="at-tag de">${V.std}</span> ${esc(de)}</div></div>
             <div class="dict-ko">${esc(ko)}</div>
             <div class="dict-ex">${atSay(ex)} <span class="de">${esc(ex)}</span><div class="ko">${esc(exKo)}</div></div>
@@ -1951,9 +1954,9 @@
       $$("#atCats button").forEach((b) => (b.onclick = () => { $$("#atCats button").forEach((x) => x.classList.toggle("on", x === b)); draw(b.dataset.c); }));
       draw("");
     } else if (tab === "phrases") {
-      body.innerHTML = `<div class="stack">${A.phrases.map(([at, de, ko, when]) => `
+      body.innerHTML = `<div class="stack">${A.phrases.map(([at, de, ko, when, rd]) => `
         <div class="card at-word">
-          <div class="row-between"><b class="at-de">${esc(at)}</b><span>${atSay(at)}${atSay(at, 0.6)}</span></div>
+          <div class="row-between"><div><b class="at-de">${esc(at)}</b>${rd ? `<div class="at-rd">${esc(rd)}</div>` : ""}</div><span>${atSay(at)}${atSay(at, 0.6)}</span></div>
           <div class="dict-ko">${esc(ko)}</div>
           <div class="small muted">${V.std} ${esc(de)}</div>
           <div class="small" style="margin-top:4px">💡 ${esc(when)}</div>
@@ -1971,10 +1974,10 @@
         <a class="back" href="#/${key}/dialog" style="margin-top:0">‹ 대화 목록</a>
         <div class="card" style="margin-bottom:14px"><div class="row-between"><b style="font-size:17px">${g.emoji} ${esc(g.title)}</b><span class="chip">${di + 1} / ${A.dialogues.length}</span></div>
           <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll">▶ 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div></div>
-        <div class="dlg" id="dlg">${g.lines.map(([who, de, ko]) => `
+        <div class="dlg" id="dlg">${g.lines.map(([who, de, ko, rd]) => `
           <div class="msg ${who === "me" ? "me" : "them"}">
             <div class="who">${who === "me" ? "🙋 나" : V.flag + " 상대방"}</div>
-            <div class="bub">${esc(de)}</div>
+            <div class="bub">${esc(de)}${rd ? `<div class="at-rd">${esc(rd)}</div>` : ""}</div>
             <div class="tools">${atSay(de)}${atSay(de, 0.6)}</div>
             <div class="tr">${esc(ko)}</div>
           </div>`).join("")}</div>

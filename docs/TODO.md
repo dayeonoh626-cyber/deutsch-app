@@ -23,7 +23,7 @@
 - [ ] zh: A1 is 532/650 (js/data/zh/vocab-a1-3.js added, NOT registered in lang.js yet).
 
 ## Vocabulary (at least 7,500 per language, A1–C1)
-- [ ] zh to B1 (A1 done: 668 words in vocab-a1..a1-4; A2 done: 773 words in vocab-a2..a2-3; B1 done: 1001 words in vocab-b1..b1-5. NEXT for zh: grammar (A1-B1), situations, feed, then register in lang.js + sw.js, dedupe against all A1/A2 files). zh OPENED 2026-12-08 at user request (vocab A1-B1, grammar A1 10 lessons, 6 A1 situations, 10 feed posts). Still to add: grammar A2/B1, situations A2/B1, feed weekly news block, Fish audio for zh, tap-word lookup for Chinese text in feed (follow the 가벼운학습지 CHINESE books).
+- [ ] zh to B1 (A1 done: 668 words in vocab-a1..a1-4; A2 done: 773 words in vocab-a2..a2-3; B1 done: 1001 words in vocab-b1..b1-5. NEXT for zh: grammar (A1-B1), situations, feed, then register in lang.js + sw.js, dedupe against all A1/A2 files). zh OPENED 2026-12-08 at user request (vocab A1-B1, grammar A1 10 lessons, 6 A1 situations, 10 feed posts). Still to add: grammar A2/B1, situations A2/B1, feed weekly news block, Fish audio for zh: done 2026-12-08
 - [ ] ja to B1 (follow the 가벼운학습지 JAPANESE books; `js/data/ja/` exists).
 - [ ] fr to C1, at least 7,500 words (now 1,881).
 - [ ] hu: B2 and C1 content, plus words up to 7,500 (now 1,714).

@@ -1251,3 +1251,23 @@ body.in-quiz.kb-typing.kb-open .view:has(> #qAnswer .answer-box) > .q-card .q-wo
 .trace-all { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .trace-btn { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--muted); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .trace-btn:active, .trace-all:active { color: var(--accent); border-color: var(--accent); }
+.at-rd { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: .01em; }
+.msg .bub .at-rd { margin-top: 3px; }
+/* 쓰기 문제 다시 디자인: 빈 큰 상자 대신 종이 위에 문장, 밑줄 빈칸, 한 덩어리 입력창 */
+body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card { background: transparent; border: 0; box-shadow: none; max-height: none; min-height: 120px; padding: 8px 6px; gap: 14px; }
+body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card .q-word.sm { font-family: inherit; font-weight: 700; font-size: clamp(24px, 6.6vw, 30px); letter-spacing: -0.015em; line-height: 1.5; color: var(--ink); }
+body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card .mark { background: none; border-radius: 0; border-bottom: 2.5px solid var(--accent); min-width: 3.2em; padding: 0 4px; margin: 0 2px; color: transparent; line-height: 1.15; }
+body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card .mark.typed { color: var(--accent); }
+body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card .q-sub { font-size: 15px; color: var(--muted); max-width: 30em; }
+body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card .q-sub::before { content: ""; display: block; width: 28px; height: 1px; background: var(--line); margin: 0 auto 12px; }
+body.in-quiz .view > #qAnswer:has(.answer-box) { margin-bottom: 14dvh; }
+body.in-quiz #qAnswer .answer-box { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 6px 6px 6px 4px; gap: 6px; transition: border-color .15s; }
+body.in-quiz #qAnswer .answer-box:focus-within { border-color: var(--ink); }
+body.in-quiz #qAnswer .answer-box input { border: 0; background: transparent; padding: 10px 12px; font-size: 17px; }
+body.in-quiz #qAnswer .answer-box input:focus { border: 0; }
+body.in-quiz #qAnswer .send-btn, body.in-quiz #qAnswer .mic-btn { width: 46px; border-radius: 13px; box-shadow: none; }
+body.in-quiz #qAnswer .umlauts { justify-content: center; gap: 6px; margin-top: 10px; }
+body.in-quiz #qAnswer .umlauts button { min-width: 36px; height: 32px; background: transparent; border: 1px solid var(--line); border-radius: 9px; font-size: 15px; font-weight: 600; color: var(--ink-2, var(--ink)); }
+body.in-quiz .q-card:has(.mark) .q-word.sm { font-family: inherit; font-weight: 700; font-size: clamp(23px, 6.2vw, 28px); letter-spacing: -0.015em; line-height: 1.5; }
+body.in-quiz .q-card:has(.mark) .mark { background: none; border-bottom: 2.5px solid var(--accent); display: inline-block; min-width: 2.6em; padding: 0 4px; margin: 0 2px; color: transparent; line-height: 1.15; }
+body.in-quiz .q-card:has(.mark) .mark.typed { color: var(--accent); }

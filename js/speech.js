@@ -281,6 +281,8 @@ window.Speech = (function () {
     currentBtn = btn;
     if (btn) btn.classList.add("playing");
     const h = hashText(text);
+    // 중국어 지역 탭(대만·홍콩)은 녹음(대륙 목소리) 대신 그 지역 기기 음성으로
+    if (LG.code === "zh" && opts.lang && opts.lang.toLowerCase() !== LG.tts.toLowerCase()) return deviceSpeak(text, opts, btn);
     if (useRecorded && recorded.has(h)) return playUrl(LG.audio + h + ".mp3", opts, btn);
     if (useRecorded && fishKey() && !opts.device) {
       const token = (speakToken = {});
