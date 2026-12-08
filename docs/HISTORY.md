@@ -125,3 +125,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - The German `FILES` list in `lang.js` spans several lines. Patch it by line, not with a one-line regex.
 
 - 2026-12-08: lesson quiz swipe left (far) -> home (progress kept); daily word quiz mixes word->meaning and meaning->word; grammar/quiz write box sits right under the question card (also with keyboard). SW v59. Tests: tools/dev/grtest.py, lswipetest.py.
+- 2026-12-08: answer box at thumb height (kb-open class from visualViewport); daily lesson resume: reopening the app goes back to the last lesson step (mallang-last-<lang>), home shows 이어서 when a step is half done, grammar step saves its question list and position. SW v61. Test: tools/dev/resumetest.py.

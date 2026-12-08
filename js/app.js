@@ -376,6 +376,7 @@
   function onCleanup(fn) { cleanupFns.push(fn); }
   document.addEventListener("keydown", (e) => { if (keyHandler) keyHandler(e); });
 
+  let firstRoute = true;
   function route() {
     cleanupFns.forEach((f) => { try { f(); } catch (e) {} });
     cleanupFns = [];
@@ -387,6 +388,13 @@
 
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
     let tab = parts[0] || "home";
+    const LASTK = "mallang-last-" + L.code;
+    if (firstRoute) {
+      firstRoute = false;
+      const last = localStorage.getItem(LASTK) || "";
+      if (tab === "home" && /^#\/daily\/(learn|quiz|grammar|talk|listen|review)$/.test(last)) return location.replace(last);
+    }
+    try { localStorage.setItem(LASTK, location.hash || "#/"); } catch (e) {}
     if (tab === "study") return (location.hash = "#/" + (S.settings.lastStudy || "vocab"));
     if (tab === "convo") return (location.hash = "#/" + (S.settings.lastConvo || "chat"));
     const GROUP = { vocab: "study", grammar: "study", regions: "study", at: "study", ch: "study", be: "study", chfr: "study", qc: "study", mx: "study", chat: "convo", talk: "convo", daily: "home" };
@@ -589,7 +597,7 @@
           <a class="ls-node ${done[i] ? "done" : ""} ${i === cur ? "cur" : ""}" href="#/daily/${st.id}">
             <span class="ls-ball">${done[i] ? STEP_ICO.check : STEP_ICO[st.id]}</span>
             <span class="ls-lab"><b>${st.t}</b><small>${esc(stepDetail(st.id, D))}</small></span>
-            <span class="ls-go">${done[i] ? "완료" : i === cur ? (Object.values(D.done).some(Boolean) ? "이어서" : "시작") : st.min + "분"}</span>
+            <span class="ls-go">${done[i] ? "완료" : i === cur ? (Object.values(D.done).some(Boolean) || (D.pos && D.pos[st.id] != null) ? "이어서" : "시작") : st.min + "분"}</span>
           </a>`).join("")}
         <a class="ls-node gift ${cur < 0 ? "cur" : ""}" href="${cur < 0 ? "#/daily/finish" : "#/daily/" + STEPS[cur].id}"><span class="ls-ball">${STEP_ICO.gift}</span><span class="ls-lab"><b>레슨 완료 선물</b><small>${left ? "모든 단계를 끝내면 열려요" : "열어 보세요!"}</small></span><span class="ls-go">${cur < 0 ? "열기" : ""}</span></a>
       </div>`}
@@ -1818,7 +1826,7 @@
       const q = ex.t === "c"
         ? { kind: "choice", label: ex.q.includes("___") ? "빈칸에 알맞은 것을 골라 주세요" : "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, options: ex.o.map(esc), answer: ex.a, explain }
         : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, answers: ex.a, explain };
-      q.again = again;
+      q.again = again; q.k = gKey(ex);
       q.onAnswer = (ok) => {
         const k = gKey(ex), before = (((S.gm || {})[id] || {})[k] || [0])[0];
         gRecord(id, ex, ok);
@@ -1842,13 +1850,26 @@
       return q;
     }
 
-    let first = mode === "weak" ? gPick(g, 10, { weakOnly: true }) : gPick(g, endless ? 3 : 10);
-    if (!first.length) first = gPick(g, 10);
-    const qs = first.map((ex) => toQ(ex));
-    first.forEach((ex) => recent.push(gKey(ex)));
+    // 오늘의 레슨에서 풀던 문법이면 그 문제부터 이어서
+    const DL = fromDaily ? lesson() : null;
+    const SP = DL && DL.pos && DL.pos.grammar && DL.pos.grammar.gid === id ? DL.pos.grammar : null;
+    const bankBy = new Map(gBank(g).map((ex) => [gKey(ex), ex]));
+    let qs, start = 0, prior = [];
+    if (SP && SP.i < SP.keys.length && SP.keys.every((k) => bankBy.has(k))) {
+      qs = SP.keys.map((k, j) => toQ(bankBy.get(k), !!SP.again[j]));
+      SP.keys.forEach((k, j) => { if (SP.again[j]) retried.add(k); });
+      start = SP.i;
+      prior = SP.res.map(([ag, ok]) => ({ q: { again: ag }, ok }));
+    } else {
+      let first = mode === "weak" ? gPick(g, 10, { weakOnly: true }) : gPick(g, endless ? 3 : 10);
+      if (!first.length) first = gPick(g, 10);
+      qs = first.map((ex) => toQ(ex));
+    }
+    qs.forEach((q) => recent.push(q.k));
 
     runQuiz({
-      questions: qs, backHref: fromDaily ? "#/" : `#/grammar/${id}`, xpPer: 10,
+      questions: qs, backHref: fromDaily ? "#/" : `#/grammar/${id}`, xpPer: 10, start, prior,
+      onProgress: DL ? (n, res) => { DL.pos = DL.pos || {}; DL.pos.grammar = { gid: id, keys: qs.map((q) => q.k), again: qs.map((q) => !!q.again), i: n, res: res.map((x) => [!!x.q.again, x.ok]) }; save(); } : null,
       status: endless ? (i) => { const m = gMastery(g); return { pct: (m.mastered / m.total) * 100, text: `${i + 1}번째 · 🧠${m.mastered}/${m.total}` }; } : null,
       onDone: (r) => {
         const firstTry = r.results.filter((x) => !x.q.again);
@@ -1859,7 +1880,7 @@
         const m = gMastery(g);
         const idx = GRAMMAR.indexOf(g);
         const nextG = GRAMMAR[idx + 1];
-        if (fromDaily) stepMark("grammar");
+        if (fromDaily) { if (DL && DL.pos) delete DL.pos.grammar; stepMark("grammar"); }
         quizResult({ r: { correct, total: firstTry.length, results: r.results }, title: `${g.title} 연습 · 익힘 ${m.mastered}/${m.total}${newlyMastered ? ` (+${newlyMastered})` : ""}`, again: location.hash, back: fromDaily ? nextStepHref() : nextG ? `#/grammar/${nextG.id}` : "#/grammar", backLabel: fromDaily ? nextStepLabel() : nextG ? `다음 레슨: ${nextG.title} ›` : "문법 목록으로" });
       },
     });
