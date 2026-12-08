@@ -162,7 +162,7 @@ window.Reels = (function () {
     if (!el) return;
     if (d.event === "onError") { el.classList.add("err"); el.classList.remove("blocked"); return; }
     const s = d.event === "onStateChange" ? d.info : d.info && d.info.playerState;
-    if (s === 1) { el.classList.add("playing"); el.classList.remove("blocked", "paused"); }
+    if (s === 1) { el.classList.add("playing"); el.classList.remove("blocked", "paused", "interactive"); }
     else if (s === 2 && el.classList.contains("playing")) el.classList.add("paused");
   }
   function onVis() { if (!R.active) return; if (document.hidden) yt(R.active, "pauseVideo"); else if (!R.active.classList.contains("paused")) yt(R.active, "playVideo"); }

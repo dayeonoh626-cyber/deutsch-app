@@ -26,18 +26,18 @@ window.Feed = (function () {
   const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
+  const addScript = (src) => new Promise((res) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => { s.remove(); res(); }; document.head.appendChild(s); });
   function loadSeed() {
-    if (window.FEED_SEED && window.FEED_SEED.lang === C.L.code) return Promise.resolve();
-    return new Promise((res) => {
-      const s = document.createElement("script");
-      s.src = `js/data/feed/${C.L.code}.js`;
-      s.onload = res; s.onerror = res;
-      document.head.appendChild(s);
-    });
+    const code = C.L.code, jobs = [];
+    if (!(window.FEED_SEED && window.FEED_SEED.lang === code)) jobs.push(addScript(`js/data/feed/${code}.js`));
+    // 실제 게시물(공식 인스타 계정 + 실제 기사): js/data/feed/<언어>-real.js → FEED_REAL[언어]
+    if (!(window.FEED_REAL && window.FEED_REAL[code])) jobs.push(addScript(`js/data/feed/${code}-real.js`));
+    return Promise.all(jobs);
   }
   function allPosts() {
     const seed = window.FEED_SEED && window.FEED_SEED.lang === C.L.code ? window.FEED_SEED.posts : [];
-    return [...seed, ...lsGet(aiKey(), [])];
+    const real = (window.FEED_REAL && window.FEED_REAL[C.L.code]) || [];
+    return [...seed, ...real, ...lsGet(aiKey(), [])];
   }
   // 진짜 랜덤: 아직 안 본 게시물 중에서 무작위 (다 봤으면 전체에서)
   function pickNext(n, exclude) {
@@ -121,7 +121,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       if ((before.match(/<mark/g) || []).length !== (before.match(/<\/mark>/g) || []).length) return;
       html = before + `<mark class="sl" data-sl="${i}">${html.slice(at, at + e.length)}</mark>` + html.slice(at + e.length);
     });
-    return tapWords(html.replace(/(#[\p{L}\d_]+)/gu, '<span class="ht">$1</span>')).replace(/\n/g, "<br>");
+    return tapWords(html.replace(/(^|[^&\p{L}\d_])(#[\p{L}\d_]+)/gu, '$1<span class="ht">$2</span>')).replace(/\n/g, "<br>");
   }
   /* 글 속 단어를 하나하나 누를 수 있게 감싸요 (태그·밑줄 표현·해시태그 안은 그대로) */
   function tapWords(html) {
@@ -149,7 +149,9 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       a.href = c.src; a.textContent = "📷 " + c.by + (c.lic ? " · " + c.lic : ""); a.hidden = false;
     }));
   }
+  const realDate = (d) => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ""); return m ? `${+m[2]}월 ${+m[3]}일` : ""; };
   function postHtml(p) {
+    if (p.kind === "ig" || p.kind === "news") return realHtml(p);
     const [emo, tname] = TOPICS[p.topic] || ["💬", ""];
     const liked = !!(C.S.feedLikes || {})[p.id];
     const img = p.img ? `<div class="f-img" data-dbl="${esc(p.id)}"><img loading="lazy" src="feed/img/${p.img}.jpg" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="f-emo">${emo}</span><span class="f-heart">♥</span></div>`
@@ -176,6 +178,41 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       <div class="f-cms-all" hidden>${c.slice(1).map(cm).join("")}</div>
     </article>`;
   }
+  // ✔ 실제 게시물: 인스타 공식 임베드 / 실제 기사 카드. 캡션·요약은 단어를 눌러 뜻 보기, 표현 밑줄
+  function realHtml(p) {
+    const liked = !!(C.S.feedLikes || {})[p.id];
+    const ig = p.kind === "ig";
+    const who = ig ? (p.name || p.u) : p.src;
+    const media = ig
+      ? `<div class="f-ig"><iframe src="https://www.instagram.com/p/${encodeURIComponent(p.ig)}/embed/" loading="lazy" scrolling="no" allowtransparency="true" title="Instagram 게시물"></iframe></div>`
+      : `<a class="f-news" href="${esc(p.url)}" target="_blank" rel="noopener"><span class="f-news-src">📰 ${esc(p.src)}</span><b>${esc(p.h)}</b><small>원문 기사 보기 ↗</small></a>`;
+    const link = ig ? `https://www.instagram.com/p/${encodeURIComponent(p.ig)}/` : p.url;
+    return `<article class="f-post f-real" data-id="${esc(p.id)}">
+      <header class="f-head">${avatar(who)}<div class="f-who"><b>${esc(who)} <i class="f-ok" title="실제 계정">✔</i></b><span>${ig ? "@" + esc(p.u) + " · " : ""}${realDate(p.date)}</span></div><span class="f-tag f-tag-real">${ig ? "📸 실제 인스타" : "📰 실제 기사"}</span></header>
+      ${media}
+      <div class="f-actions">
+        <button class="f-like ${liked ? "on" : ""}" aria-label="좋아요">♥</button>
+        <button class="f-say" data-say="${esc(p.t.replace(/#[\p{L}\d_]+/gu, ""))}" aria-label="읽어 주기">🔊</button>
+        <a class="f-src" href="${esc(link)}" target="_blank" rel="noopener">${ig ? "인스타그램에서 보기" : "원문 기사"} ↗</a>
+        <span style="flex:1"></span>
+        ${(p.sl || []).length ? `<span class="f-slc">🔤 표현 ${(p.sl || []).length}</span>` : ""}
+      </div>
+      <div class="f-cap clamp">${ig ? `<b>${esc(p.u)}</b> ` : ""}${highlight(p.t, p.sl)}</div>
+      <button class="f-more">더 보기</button>
+      ${p.py ? `<div class="f-ko f-py" hidden>${esc(p.py)}</div>` : ""}
+      <div class="f-ko" hidden>🇰🇷 ${esc(p.ko)}</div>
+      <div class="f-sls" hidden>${(p.sl || []).map((x, i) => `<button class="f-slx" data-sl="${i}"><b>${esc(x[0])}</b> ${esc(x[1])}</button>`).join("")}</div>
+    </article>`;
+  }
+  // 인스타 임베드가 알려 주는 높이에 맞춰 iframe 크기 조절
+  window.addEventListener("message", (e) => {
+    if (!/^https:\/\/www\.instagram\.com$/.test(e.origin)) return;
+    let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    const h = d && d.type === "MEASURE" && d.details && +d.details.height;
+    if (!h) return;
+    const f = [...document.querySelectorAll(".f-ig iframe")].find((x) => x.contentWindow === e.source);
+    if (f) f.style.height = Math.min(Math.max(h, 200), 1400) + "px";
+  });
   const cm = (x) => `<div class="f-cm"><button class="f-cmsay" data-say="${esc(x[1])}" aria-label="댓글 읽어 주기">🔊</button><b>${esc(x[0])}</b> ${tapWords(esc(x[1]))}${x[3] ? `<span class="f-cml">♥ ${fmtN(+x[3])}</span>` : ""}<div class="f-cmko" hidden>${esc(x[2] || "")}</div></div>`;
 
   function render(ctx) {
@@ -288,7 +325,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     const art = t.closest(".f-post");
     if (t.closest(".f-more")) {
       art.querySelector(".f-cap").classList.remove("clamp");
-      art.querySelector(".f-ko").hidden = false;
+      art.querySelectorAll(".f-ko").forEach((x) => (x.hidden = false));
       art.querySelector(".f-sls").hidden = false;
       art.querySelectorAll(".f-cmko").forEach((x) => (x.hidden = false));
       t.closest(".f-more").remove();
@@ -324,7 +361,8 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     C.save();
     art.querySelector(".f-like").classList.toggle("on", on);
     const p = postOf(art);
-    if (p) art.querySelector(".f-likes").textContent = `좋아요 ${fmtN((p.likes || 0) + (on ? 1 : 0))}개`;
+    const lk = art.querySelector(".f-likes");
+    if (p && lk) lk.textContent = `좋아요 ${fmtN((p.likes || 0) + (on ? 1 : 0))}개`;
   }
   function readReward(id) {
     const k = "mallang-feed-read-" + C.L.code, d = new Date().toLocaleDateString("sv-SE");

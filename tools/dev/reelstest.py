@@ -35,6 +35,11 @@ with sync_playwright() as p:
         second = pg.get_attribute(".rl-item.active", "data-id")
         ok(second and second != first, f"swipe to next ({first} -> {second})")
         ok(pg.locator(".rl-player iframe").count() == 1, "old iframe removed")
+        # 자동 재생이 막힌 기기: 눌러서 재생 뒤에도 💬 가 눌려야 해요
+        pg.evaluate("document.querySelector('.rl-item.active').classList.add('blocked')"); pg.click(".rl-item.active .rl-play"); pg.wait_for_timeout(300)
+        pg.click(".rl-item.active [data-act=learn] >> nth=1"); pg.wait_for_timeout(400)
+        ok(pg.locator(".rl-sheet").count() == 1, "learn button works after tap-to-play")
+        pg.click(".rl-sheet .rl-x"); pg.wait_for_timeout(400)
         # 배우기 시트
         pg.click(".rl-item.active .rl-learn"); pg.wait_for_timeout(500)
         secs = pg.locator(".rl-sheet .rl-sec h3").all_inner_texts()
