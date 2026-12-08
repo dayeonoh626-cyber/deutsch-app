@@ -9,8 +9,75 @@
     de: { id: "sort", emoji: "🧪", name: "단어 병 정렬", desc: "같은 관사(der·die·das)끼리 병에 모아요" },
     fr: { id: "park", emoji: "🚗", name: "주차장 탈출", desc: "le 차는 왼쪽·위로, la 차는 오른쪽·아래로 빠져나가요" },
   };
+  LIST.hu = { id: "swipe", emoji: "🫧", name: "-ban? -ben? 스와이프", desc: "모음조화! 단어를 왼쪽(-ban)·오른쪽(-ben)으로 휙휙" };
   const LVS = ["A1", "A2", "B1", "B2", "C1"];
   const levelPool = (words, lv, per = 3) => { const top = Math.min(LVS.length - 1, Math.floor((lv - 1) / per)); return words.filter((w) => { const i = LVS.indexOf(w.level); return i >= 0 && i <= top; }); };
+
+  /* ---------- 🫧 -ban/-ben 스와이프 · hu ----------
+     뒤 모음(a á o ó u ú)이 있으면 -ban, 없으면 -ben. 카드를 왼쪽/오른쪽으로 밀어요. */
+  const HU_EXC = /^(híd|cél|nyíl|sír|íj|ív|zsír|szíj|derék|héj|csík|díj|gyík|ír|kín|víz)$/; // 예외는 빼요
+  function huSwipe(ctx) {
+    const { view, esc, Speech, addXP, S, save } = ctx;
+    const G = (S.games = S.games || {}), st = (G.hu = G.hu || { lv: 1, best: {} });
+    const PLACE = new Set(["home", "travel", "school", "work", "shop", "nature", "culture", "food", "society", "tech"]), NOT = new Set(["feel", "verb", "dir", "time", "num", "cal"]);
+    const isNoun = (w) => { const cs = window.WORD_CATS ? WORD_CATS.catsOf(w) : []; const k = String(w.ko).split(/[,(·]/)[0].trim(); return cs.some((c) => PLACE.has(c)) && !cs.some((c) => NOT.has(c)) && !/(다|게|히|한|운|은|는|인|런|색|적|른|픈|쁜|진|된|운)$/.test(k); };
+    const all = ctx.ALL_WORDS.filter((w) => /^[a-záéíóöőúüű]{2,12}$/.test(w.de) && !HU_EXC.test(w.de) && isNoun(w));
+    const sfx = (w) => (/[aáoóuú]/.test(w) ? "ban" : "ben");
+    const ROUND = 20;
+    let lv = st.lv, deck, i, ok, combo, best, lives, x0 = null, dx = 0;
+    function start() {
+      deck = shuffle(levelPool(all, lv, 2)).slice(0, ROUND); i = 0; ok = 0; combo = 0; best = 0; lives = 3;
+      view.innerHTML = `
+        <div class="gm-top"><a class="x" href="#/game" aria-label="나가기">✕</a><div class="gm-title">🫧 -ban? -ben? <b>Lv.${lv}</b></div><span class="sw-lives" id="swL"></span></div>
+        <p class="gm-sub">뒤 모음 <b>a á o ó u ú</b>가 있으면 <b class="sw-b">-ban</b>, 없으면 <b class="sw-f">-ben</b> · 카드를 밀거나 아래 버튼</p>
+        <div class="sw-bar"><i id="swP"></i></div>
+        <div class="sw-stage" id="swStage"></div>
+        <div class="sw-btns"><button class="sw-btn b" data-s="ban">← -ban</button><span class="sw-combo" id="swC"></span><button class="sw-btn f" data-s="ben">-ben →</button></div>
+        <div id="gMsg"></div>`;
+      $$(".sw-btn", view).forEach((b) => (b.onclick = () => answer(b.dataset.s)));
+      next();
+    }
+    function hud() {
+      $("#swL").textContent = "♥".repeat(lives) + "♡".repeat(3 - lives);
+      $("#swP").style.width = (i / deck.length) * 100 + "%";
+      $("#swC").textContent = combo >= 2 ? `콤보 ${combo}` : "";
+    }
+    function next() {
+      hud();
+      if (i >= deck.length || lives <= 0) return finish();
+      const w = deck[i];
+      $("#swStage").innerHTML = `<div class="sw-card" id="swCard"><b lang="hu">${esc(w.de)}</b><small>${esc(w.ko)}</small><em id="swHint"></em></div>`;
+      const c = $("#swCard");
+      c.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.style.transition = "none"; });
+      c.addEventListener("pointermove", (e) => { if (x0 == null) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; $("#swHint").textContent = dx < -30 ? w.de + "ban" : dx > 30 ? w.de + "ben" : ""; });
+      c.addEventListener("pointerup", () => { if (x0 == null) return; x0 = null; c.style.transition = ""; if (Math.abs(dx) > 80) answer(dx < 0 ? "ban" : "ben"); else { c.style.transform = ""; $("#swHint").textContent = ""; } });
+    }
+    let lock = false;
+    function answer(s) {
+      if (lock || i >= deck.length) return;
+      lock = true;
+      const w = deck[i], right = sfx(w.de), good = s === right, c = $("#swCard");
+      if (good) { ok++; combo++; best = Math.max(best, combo); } else { combo = 0; lives--; if (navigator.vibrate) navigator.vibrate(60); }
+      Speech.speak(w.de);
+      c.classList.add(good ? "ok" : "bad");
+      $("#swHint").innerHTML = `${esc(w.de)}<u>${right}</u> ${good ? "✓" : "✗"}`;
+      c.style.transition = "transform .35s ease-in, opacity .35s";
+      c.style.transform = `translateX(${s === "ban" ? -420 : 420}px) rotate(${s === "ban" ? -18 : 18}deg)`;
+      c.style.opacity = "0";
+      setTimeout(() => { i++; lock = false; next(); }, good ? 420 : 900);
+    }
+    function finish() {
+      const pass = lives > 0, stars = !pass ? 0 : lives === 3 ? 3 : lives === 2 ? 2 : 1;
+      if (pass) { st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; addXP(5); }
+      save();
+      $("#swStage").innerHTML = "";
+      $("#gMsg").innerHTML = `<div class="gm-win pop"><div class="gm-stars">${"★".repeat(stars)}<i>${"★".repeat(3 - stars)}</i></div>
+        <b>${pass ? `Lv.${lv} 클리어!` : "아쉬워요, 다시 한 번!"}</b><p class="small muted" style="margin:0">${ok}/${deck.length} 정답 · 최고 콤보 ${best}</p>
+        <button class="btn btn-block" id="gNext" style="margin-top:12px">${pass ? "다음 단계 →" : "다시 하기"}</button></div>`;
+      $("#gNext").onclick = () => { lv = st.lv; start(); };
+    }
+    start();
+  }
 
   /* ---------- 🚗 주차장 탈출 (parking jam) · fr ----------
      차마다 명사가 하나. 차를 누르면 성별 쪽 출구로 달려 나가요:
@@ -203,6 +270,7 @@
         ctx.onCleanup(() => document.body.classList.remove("in-game"));
         if (g.id === "sort") return waterSort(ctx);
         if (g.id === "park") return parking(ctx);
+        if (g.id === "swipe") return huSwipe(ctx);
       }
       return home(ctx);
     },

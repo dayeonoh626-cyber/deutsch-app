@@ -2,7 +2,7 @@
    - 앱 파일은 캐시에서 바로 띄우고(빠름), 뒤에서 새 버전을 받아 다음 실행 때 반영해요.
    - AI 요청(POST)과 다른 사이트 API 호출은 건드리지 않아요.
    새 버전을 올릴 때 CACHE 이름의 숫자를 올리면 옛 캐시가 정리돼요. */
-const CACHE = "baerli-v75";
+const CACHE = "baerli-v76";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/lang.js", "js/config.js", "js/mascots.js", "js/speech.js", "js/ai.js", "js/categories.js", "js/sync.js", "js/feed-words.js", "js/reels.js", "js/feed.js", "js/games.js", "js/data/reels/de.js", "js/data/reels/fr.js", "js/data/reels/hu.js", "js/data/feed/de.js", "js/data/feed/fr.js", "js/data/feed/hu.js", "js/data/feed/zh.js", "js/app.js",
@@ -37,7 +37,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req, { ignoreSearch: sameOrigin });
-      const network = fetch(req)
+      const network = fetch(req, sameOrigin ? { cache: "no-cache" } : undefined)
         .then((res) => { if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone()); return res; });
       if (!sameOrigin) return cached || network.catch(() => cached);
       if (!cached) return network;
