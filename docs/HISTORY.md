@@ -139,3 +139,11 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 중국어 녹음 4,961개 완성(audio/zh, 단어·예문·회화·문법).
 - 나라별 중국어: 🇹🇼 대만(번체·병음), 🇭🇰🇲🇴 홍콩·마카오(광둥어·Jyutping, 기기 zh-HK 음성), 🇸🇬 싱가포르(화어). 지역 탭은 녹음 대신 그 지역 기기 음성.
 - 문법 문제 화면 다시 디자인: 빈 큰 상자 없앰, 산세리프 문장 + 밑줄 빈칸, 입력창과 보내기 버튼 한 덩어리, 특수문자 키 작게 가운데. SW v67.
+
+## 2026-12-08 · 피드 → 릴스 중심 (kiosk 앱 방식)
+- 피드 탭을 열면 릴스: 실제 유튜브 쇼츠를 공식 임베드(youtube-nocookie, IFrame API를 postMessage로)로 한 화면에 하나씩, 위아래로 넘겨요. 화면에 들어온 영상 하나만 iframe을 만들고 나가면 지워요.
+- 오른쪽: 좋아요 · 💬(배우기) · 소리 켜기 · 유튜브에서 보기. 한 번 탭 = 소리 켜기/멈춤, 두 번 탭 = 좋아요. 자동 재생이 막히면 '눌러서 재생', 재생 불가 영상은 유튜브 링크 안내.
+- 💬 = 댓글 창 자리에 배우기 시트: 영상 속 문장 · 핵심 단어 · 표현 · 문법(🔊, 단어·표현 저장 → 단어장 저장). 하루 15개까지 +2 XP.
+- 데이터: js/data/reels/de·fr·hu·zh.js, 언어별 12개. 모두 자막을 받아 실제 대사로 작성(tools/dev/yt.mjs). 기존 게시물은 '게시물' 탭(#/feed/posts).
+- 채널: Easy German, Deutsch für Euch, Easy French, Français Authentique, Français avec Pierre, Easy Hungarian, HungarianPod101, Easy Mandarin 등.
+- 테스트: tools/dev/reelstest.py. SW v67.

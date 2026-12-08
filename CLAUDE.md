@@ -44,11 +44,14 @@ js/app.js                   router and every screen (vocab, grammar, talk, chat,
 js/lang.js                  FILES[lang] = data files loaded in order; also the language menu
 js/speech.js                TTS playback, loudness gain, iOS audio unlock, mic
 js/categories.js            WORD_CATS topics {id,name,ex,re,pre} and catsOf(w)
+js/reels.js                 feed default screen: real YouTube Shorts (official youtube-nocookie embed) + 💬 learning sheet
+js/data/reels/<lang>.js     FEED_REELS: {id, yt, ch, lvl, topic, t, ko, q, w, x, g} written from each video's captions (zh adds pinyin)
 js/feed.js, js/sync.js (Firebase), js/ai.js (Gemini/Claude chat), js/mascots.js, js/config.js
 js/data/*.js                German data; js/data/<lang>/*.js for other languages
 audio/<lang>/<fnv1a>.mp3    pre-generated Fish TTS: 44.1 kHz mono 64 kbps; the SW doesn't cache it
 tools/fish_tts.mjs          generates audio (key in .fish_key); voices in tools/fish_voice.json
 tools/feed_images.mjs, feed_photos.mjs   feed images
+tools/dev/yt.mjs            list a channel's Shorts, pull captions, check embeddable (no key)
 tools/dev/                  test and measurement scripts (see below); outputs go to tools/dev/out/ (gitignored)
 ```
 
@@ -71,6 +74,7 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 - `tools/dev/lessontest.py`: smoke test across the screens, per language.
 - `tools/dev/vtest.py`: vocab, dictionary and topic tests.
 - `tools/dev/bigtest.py`: screenshots.
+- `tools/dev/reelstest.py`: reels (swipe, one iframe, learning sheet, posts tab), port 8774.
 - Run them with `PYTHONIOENCODING=utf-8 python tools/dev/<x>.py`.
 - Audio levels:
   - Measure with `node tools/dev/loud.mjs <lang>`, which writes `loud-<lang>.json` (`[LUFS, peak]` per file).
@@ -91,3 +95,4 @@ tools/dev/                  test and measurement scripts (see below); outputs go
   - At the start of a session, if that block is more than 7 days old, research the real current news for each language's country (WebSearch).
   - Replace the block with 3–5 posts: topic `news`, light and apolitical, no private people.
   - Use only facts the sources back up, and keep the existing images in `feed/img/`.
+- **Reels** (`js/data/reels/<lang>.js`): explanations must come from the video's real captions (`node tools/dev/yt.mjs subs <id> <lang>`), and every id must pass `yt.mjs check`. Only append new reels with new ids.

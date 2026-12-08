@@ -182,17 +182,30 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     C = ctx;
     C.S.feedLikes = C.S.feedLikes || {};
     C.S.phrases = C.S.phrases || {};
-    st.shown = new Set(); st.lastShown = null;
     if (ctx.sub === "saved") return savedView();
     const v = ctx.view;
-    v.innerHTML = `
+    // 기본은 릴스(실제 쇼츠). 릴스 데이터가 없는 언어는 바로 게시물
+    if (ctx.sub !== "posts" && window.Reels) {
+      v.innerHTML = `<div class="card center muted">불러오는 중…</div>`;
+      const code = C.L.code;
+      let gone = false;
+      ctx.onCleanup(() => { gone = true; });
+      Reels.has(code).then((ok) => { if (gone) return; if (ok) { v.innerHTML = ""; Reels.render(ctx); } else posts(ctx, false); });
+      return;
+    }
+    posts(ctx, !!window.Reels);
+  }
+  function posts(ctx, tabs) {
+    st.shown = new Set(); st.lastShown = null;
+    const v = ctx.view;
+    v.innerHTML = `${tabs ? `<nav class="subtabs"><a href="#/feed">🎬 릴스</a><a href="#/feed/posts" class="on">📝 게시물</a></nav>` : ""}
       <div class="f-top"><h1 class="f-logo">피드</h1><a class="f-saved" href="#/vocab/saved">🔖 저장한 표현 ${Object.keys(C.S.phrases).length || ""}</a><button class="f-refresh" id="fRefresh" aria-label="새로고침">↻</button></div>
       <div class="f-stories" id="fStories"></div>
       <div class="small muted" style="margin:4px 2px 10px">모르는 단어를 누르면 뜻이 나와요 · <mark class="sl">밑줄</mark>은 현지 표현 · 사진 두 번 ♥</div>
       <div id="fList"><div class="card center muted">불러오는 중…</div></div>
       <div id="feedAiStatus" class="f-ai" hidden><span class="dots"><i></i><i></i><i></i></span> 새 게시물 만드는 중…</div>
       <div id="fSentinel" style="height:40px"></div>`;
-    $("#fRefresh").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth" }); render(ctx); };
+    $("#fRefresh").onclick = () => { window.scrollTo({ top: 0, behavior: "smooth" }); posts(ctx, tabs); };
     // 인스타처럼 맨 위에서 아래로 당기면 새로고침
     v.insertAdjacentHTML("afterbegin", `<div class="f-ptr" id="fPtr"><span>↻</span></div>`);
     const ptr = $("#fPtr");
@@ -208,7 +221,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     const te = () => {
       if (y0 == null) return;
       y0 = null;
-      if (pull >= 60) { ptr.classList.add("spin"); if (navigator.vibrate) navigator.vibrate(15); setTimeout(() => render(ctx), 450); }
+      if (pull >= 60) { ptr.classList.add("spin"); if (navigator.vibrate) navigator.vibrate(15); setTimeout(() => posts(ctx, tabs), 450); }
       else ptr.style.height = "0px";
     };
     window.addEventListener("touchstart", ts, { passive: true });
