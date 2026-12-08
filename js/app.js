@@ -990,8 +990,13 @@
      → 타이핑하면서 상대가 보낸 말을 계속 볼 수 있어요 */
   (function chatKeyboard() {
     const vv = window.visualViewport;
+    let maxH = 0;
+    window.addEventListener("orientationchange", () => { maxH = 0; });
     const fit = () => {
       const h = vv ? vv.height : window.innerHeight, t = vv ? vv.offsetTop : 0;
+      // 키보드가 진짜 올라왔는지 (보이는 높이가 확 줄었는지)
+      maxH = Math.max(maxH, h, window.innerHeight * (vv ? 0 : 1));
+      document.body.classList.toggle("kb-open", h < maxH * 0.8);
       document.documentElement.style.setProperty("--vvh", h + "px");
       document.documentElement.style.setProperty("--vvt", t + "px");
       if (document.body.classList.contains("chat-typing")) {

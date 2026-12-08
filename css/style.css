@@ -1217,4 +1217,7 @@ body.in-quiz:not(.kb-typing) .q-crumb b { display: none; }
 .f-post .w:active, .f-post .w.on { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
 
 /* 문법·퀴즈 쓰기 문제: 입력칸은 문제 카드 바로 아래 (키보드가 올라와도 문제가 위에 보여요) */
-.in-quiz .view > #qAnswer, body.in-quiz.kb-typing .view > #qAnswer { margin-top: 4px; }
+body.in-quiz .view:has(> #qAnswer .answer-box) { display: flex; flex-direction: column; }
+body.in-quiz .view:has(> #qAnswer .answer-box) > * { flex-shrink: 0; }
+body.in-quiz .view > #qAnswer:has(.answer-box) { margin-top: auto; margin-bottom: 20dvh; padding-top: 16px; }
+body.in-quiz.kb-typing.kb-open .view > #qAnswer:has(.answer-box) { margin-bottom: 0; }

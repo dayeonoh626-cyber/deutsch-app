@@ -19,12 +19,12 @@ with sync_playwright() as p:
     pg.wait_for_timeout(400)
     def boxes():
         return pg.evaluate("""() => { const r = s => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; };
-          return { card: r('.q-card'), ans: r('#qAnswer'), vh: innerHeight }; }""")
+          return { card: r('.q-card'), ans: r('#qAnswer'), vh: innerHeight, kb: document.body.className }; }""")
     print("normal:", boxes())
     pg.screenshot(path=ROOT + "/tools/dev/out/g_normal.png")
     # 키보드 시뮬레이션: 보이는 높이를 줄임
     pg.evaluate("document.querySelector('#qAnswer input').focus()")
-    pg.evaluate("document.documentElement.style.setProperty('--vvh','420px'); document.documentElement.style.setProperty('--vvt','0px')")
+    pg.set_viewport_size({"width": 390, "height": 400})
     pg.wait_for_timeout(600)
     print("kb:", boxes())
     pg.screenshot(path=ROOT + "/tools/dev/out/g_kb.png")
