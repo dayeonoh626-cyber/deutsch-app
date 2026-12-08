@@ -1434,3 +1434,6 @@ body.in-game .topbar, body.in-game .tabbar { display: none; }
 .pk-car.bump { animation: pkBump .3s; }
 @keyframes pkBump { 40% { transform: translate(var(--bx), var(--by)); } }
 .pk-car.go { transform: translate(calc(var(--gx) * var(--u)), calc(var(--gy) * var(--u))); opacity: 0; pointer-events: none; }
+
+.tabbar { grid-template-columns: repeat(5, 1fr); }
+a.card.gm-card { display: flex; flex-direction: row; text-align: left; padding: 16px; }

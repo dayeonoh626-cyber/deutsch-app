@@ -188,7 +188,6 @@
     const g = LIST[L.code];
     const st = ((S.games || {})[L.code]) || {};
     view.innerHTML = `
-      <a class="back" href="#/">‹ 홈</a>
       <div class="page-head"><h1>🎮 미니게임</h1><p>생각 없이 톡톡, 하다 보면 ${L.name}가 손에 붙어요</p></div>
       ${g ? `<a class="card gm-card" href="#/game/${g.id}"><span class="gm-emo">${g.emoji}</span><div style="flex:1"><b>${g.name}</b><small>${g.desc}</small></div><span class="chip">Lv.${st.lv || 1}</span></a>`
         : `<div class="card center muted">${L.name} 게임은 곧 나와요!</div>`}

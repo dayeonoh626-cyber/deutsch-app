@@ -611,7 +611,6 @@
         ${variant ? `<a href="#/regions" style="--c:#2FB57C"><span>🗺️</span>나라별 ${L.name}</a>` : `<a href="#/talk" style="--c:#2FB57C"><span>🗣️</span>실생활 회화</a>`}
         <a href="#/chat" style="--c:#3A8DFF"><span>🤖</span>AI 채팅</a>
       </div>
-      ${window.Games && Games.has(L.code) ? `<a class="gm-home" href="#/game"><span class="gm-emo">🎮</span><div><b>미니게임</b><small>생각 없이 톡톡 · 하다 보면 손에 붙어요</small></div><span class="vb-go">›</span></a>` : ""}
 
       ${w ? `<div class="section-title">오늘의 단어 ${lvlBadge(w.level)}</div>
       <div class="card">
