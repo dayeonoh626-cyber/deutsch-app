@@ -18,7 +18,7 @@ try:
     # learn: type words
     pg.goto("http://localhost:8774/#/daily/learn"); pg.wait_for_timeout(800)
     for k in range(10):
-      w = pg.evaluate("document.querySelector('.q-word').textContent")
+      w = pg.evaluate("document.querySelector('.q-word').firstChild.textContent")
       typed = pg.evaluate("(w)=>w.replace(/\s*\(.*?\)\s*/g,' ').trim()", w)
       pg.fill("#lIn input", typed); pg.keyboard.press("Enter"); pg.wait_for_timeout(900)
     print("after learn", pg.evaluate("location.hash"))

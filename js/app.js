@@ -569,7 +569,7 @@
     const done = STEPS.map((st) => stepDone(st.id));
     const cur = done.indexOf(false);
     const left = STEPS.reduce((a, st, i) => a + (done[i] ? 0 : st.min), 0);
-    const hello = (L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
+    const hello = (L.code === "zh" ? ["你好！", "早上好！", "你好吗？", "加油！"] : L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
     const today = S.lessonsToday && S.lessonsToday.d === dayStr() ? S.lessonsToday.n : 0;
     const pool = VOCAB[C.lv] || [];
     const seed = [...dayStr()].reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -1033,7 +1033,7 @@
   })();
   function subTabItems(group) {
     return group === "study"
-      ? [["vocab", "단어"], ["grammar", "문법"], ["regions", "나라별 " + L.name]]
+      ? [["vocab", "단어"], ["grammar", "문법"]].concat(Object.values(VARIANTS).some((v) => v.lc === L.code && window[v.data]) ? [["regions", "나라별 " + L.name]] : [])
       : [["chat", "AI 채팅"], ["talk", "실생활 회화"]];
   }
 
@@ -2305,7 +2305,7 @@
         <div class="chat-head">
           <div class="mascot">${mascot("happy")}</div>
           <div style="flex:1;min-width:0">
-            <div class="t">${sit ? `${sit.emoji} ${esc(sit.title)} 역할극` : "Adli와 수다 떨기"}</div>
+            <div class="t">${sit ? `${sit.emoji} ${esc(sit.title)} 역할극` : `${L.buddy || "AI"}와 수다 떨기`}</div>
             <div class="s">${sit ? esc(sit.roleplay.user) + " 역할 · " : ""}틀리면 바로 고쳐 드려요</div>
           </div>
           <div class="pill-group" id="lvlPills" title="내 레벨 (AI 말투 난이도)">${LEVELS.map((L) => `<button data-l="${L}" class="${L === level ? "on" : ""}" style="padding:4px 9px;font-size:12px">${L}</button>`).join("")}</div>
