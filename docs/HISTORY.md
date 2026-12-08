@@ -149,3 +149,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 테스트: tools/dev/reelstest.py. SW v67.
 - zh 문법 A2 10개(过·着·比·결과보어·得·把·被·방향보어·会能可以·접속사) + 녹음. 채팅 새 대화 버튼을 위 카드로. 
 - 🎮 미니게임(#/game, js/games.js): 독일어 🧪 단어 병 정렬(der/die/das 물 옮기기, 색 힌트 켜고 끄기, 되돌리기, 레벨마다 병이 깊어지고 A1→C1 단어). 다음: fr 주차(le/la 출구), zh 타일 3개 맞추기, hu 모음조화 스와이프.
+- 🎮 프랑스어 🚗 주차장 탈출: 차마다 명사, le는 ←↑ / la는 →↓로 빠져나감. 막히면 쿵(별 감점). 풀 수 있는 판만 생성(탐욕 해법 검사), 레벨마다 차가 늘어남. 다음: zh 타일, hu 스와이프.

@@ -1417,3 +1417,20 @@ body.in-game .topbar, body.in-game .tabbar { display: none; }
 .ws-sum { text-align: left; font-size: 14px; padding: 4px 0; border-top: 1px solid var(--line); } .ws-sum b { display: inline-block; width: 38px; }
 .ws-layer { word-break: normal; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
 .ws-layer.long { font-size: 10px; letter-spacing: -0.02em; }
+/* 🚗 주차장 탈출 */
+.pk-wrap { position: relative; padding: 22px; margin-top: 6px; }
+.pk-gate { position: absolute; font-weight: 800; font-size: 13px; letter-spacing: .04em; }
+.pk-gate.l, .pk-gate.t { color: #3F7BD9; } .pk-gate.r, .pk-gate.b { color: #D9534F; }
+.pk-gate.l { left: 0; top: 50%; transform: translateY(-50%); } .pk-gate.r { right: 0; top: 50%; transform: translateY(-50%); }
+.pk-gate.t { top: 0; left: 50%; transform: translateX(-50%); } .pk-gate.b { bottom: 0; left: 50%; transform: translateX(-50%); }
+.pk-board { --u: calc((min(100vw, 560px) - 84px) / 6); position: relative; width: calc(var(--u) * 6); height: calc(var(--u) * 6); margin: 0 auto; background: #E9E6DF; border-radius: 14px; background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px); background-size: var(--u) var(--u); }
+.pk-car { position: absolute; left: calc(var(--x) * var(--u) + 3px); top: calc(var(--y) * var(--u) + 3px); border-radius: 12px; border: 0; background: #8B8F97; color: #fff; font: inherit; font-weight: 700; font-size: 12.5px; display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0 4px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.15); transition: transform .38s cubic-bezier(.5,0,.8,.4), opacity .38s; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.pk-car.h { width: calc(var(--len) * var(--u) - 6px); height: calc(var(--u) - 6px); }
+.pk-car.v { width: calc(var(--u) - 6px); height: calc(var(--len) * var(--u) - 6px); flex-direction: column; }
+.pk-car.v span { writing-mode: vertical-rl; }
+.pk-car span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; max-height: 100%; }
+.pk-car i { font-style: normal; opacity: .85; font-size: 12px; }
+.pk-car.le { background: #3F7BD9; } .pk-car.la { background: #D9534F; }
+.pk-car.bump { animation: pkBump .3s; }
+@keyframes pkBump { 40% { transform: translate(var(--bx), var(--by)); } }
+.pk-car.go { transform: translate(calc(var(--gx) * var(--u)), calc(var(--gy) * var(--u))); opacity: 0; pointer-events: none; }
