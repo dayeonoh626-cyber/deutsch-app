@@ -32,7 +32,8 @@ try:
     answer_all()
     print("quiz result:", pg.inner_text("#view")[:120].replace("\n"," | "))
     pg.click("a.btn >> nth=0"); pg.wait_for_timeout(700); print("->", pg.evaluate("location.hash"))
-    # grammar
+    # grammar (퀴즈 전 설명 카드가 있으면 넘어가요)
+    if pg.query_selector("#giGo"): pg.click("#giGo"); pg.wait_for_timeout(500)
     for k in range(40):
       if pg.query_selector(".opt"): pg.click(".opt >> nth=0")
       elif pg.query_selector("#qAnswer input"): pg.fill("#qAnswer input","x"); pg.keyboard.press("Enter")

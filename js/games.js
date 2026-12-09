@@ -1,6 +1,6 @@
 /* 🎮 미니게임 — 언어마다 다른 '생각 없이' 하는 게임
    de 🧪 단어 병 정렬(der·die·das 물 옮기기) · fr 🚗 주차장 탈출(le/la 출구)
-   hu 🛒 진열대 정리(주제별 단어 3개) · zh 🀄 한자·병음·뜻 타일 3개 맞추기
+   hu 🛒 진열대 정리(주제별 단어 3개) · zh 🀄 한자·병음·뜻 타일 3개 맞추기 · ja 🔗 가나 잇기(플로우)
    공통: 화면 꽉 채우는 배치(판은 가운데, 버튼·트레이는 엄지 높이), 효과음(끄기 가능),
    +점수 팝업, 콤보·피버, 결과는 가운데 창 + 색종이 */
 (function () {
@@ -12,6 +12,7 @@
     de: { id: "sort", emoji: "🧪", name: "단어 병 정렬", desc: "같은 관사(der·die·das)끼리 병에 모아요" },
     fr: { id: "park", emoji: "🚗", name: "주차장 탈출", desc: "le 차는 왼쪽·위로, la 차는 오른쪽·아래로 빠져나가요" },
     hu: { id: "shelf", emoji: "🛒", name: "진열대 정리", desc: "같은 주제 단어 3개를 한 칸에 모으면 쏙!" },
+    ja: { id: "flow", emoji: "🔗", name: "가나 잇기", desc: "같은 소리 히라가나·가타카나를 선으로 이어 판을 채워요" },
     zh: { id: "tiles", emoji: "🀄", name: "한자 타일 3개 맞추기", desc: "한자·병음·뜻 타일 3개를 트레이에 모으면 펑!" },
   };
   const LVS = ["A1", "A2", "B1", "B2", "C1"];
@@ -273,6 +274,113 @@
     build(); draw();
   }
 
+  /* ---------- 🔗 가나 잇기 (플로우) · ja ----------
+     같은 소리의 히라가나 ↔ 가타카나(높은 레벨은 한자 단어 ↔ 읽기)를 선으로 이어요. 선끼리 겹치면 안 되고, 판을 다 채우면 클리어.
+     판은 '모든 칸을 한 번씩 지나는 길'을 무작위로 꼬아(backbite) 잘라 만들어서 항상 풀 수 있어요. */
+  const KANA = "あa いi うu えe おo かka きki くku けke こko さsa しshi すsu せse そso たta ちchi つtsu てte とto なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をwo んn"
+    .split(" ").map((x) => [x[0], x.slice(1)]);
+  const DAKU = "がga ぎgi ぐgu げge ごgo ざza じji ずzu ぜze ぞzo だda でde どdo ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo"
+    .split(" ").map((x) => [x[0], x.slice(1)]);
+  const kata = (h) => String.fromCharCode(h.charCodeAt(0) + 0x60);
+  const FLOW_C = ["#D9534F", "#3F7BD9", "#3FA66B", "#E3A21A", "#8C6CF2", "#E0699B", "#2BB3B1", "#B8742E", "#5B6472", "#9CBF2B"];
+  function flowFree(ctx) {
+    const { view, esc, Speech, addXP, S, save } = ctx;
+    const G = (S.games = S.games || {}), st = (G.ja = G.ja || { lv: 1, best: {} });
+    const words = ctx.ALL_WORDS.filter((w) => w.py && w.level === "A1" && w.de.length <= 2 && w.py.length <= 4 && /[一-鿿]/.test(w.de));
+    let lv, N, pairs, ends, paths, owner, cur = null, strokes, hint = st.hint !== false, done, learned;
+    const nb = (c) => { const x = c % N, y = (c / N) | 0, r = []; if (x) r.push(c - 1); if (x < N - 1) r.push(c + 1); if (y) r.push(c - N); if (y < N - 1) r.push(c + N); return r; };
+    function hamPath() {
+      let p = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) p.push(y * N + (y % 2 ? N - 1 - x : x));
+      for (let k = 0; k < N * N * 12; k++) {
+        if (Math.random() < 0.5) p.reverse();
+        const end = p[p.length - 1], cand = nb(end).filter((c) => c !== p[p.length - 2]);
+        const j = p.indexOf(cand[(Math.random() * cand.length) | 0]);
+        p = p.slice(0, j + 1).concat(p.slice(j + 1).reverse());
+      }
+      return p;
+    }
+    function build() {
+      lv = st.lv; N = lv <= 2 ? 5 : lv <= 5 ? 6 : 7; strokes = 0; done = new Set(); learned = []; cur = null;
+      const maxL = N + 1, p = hamPath(), segs = [];
+      for (let i = 0; i < p.length;) { const L = Math.min(p.length - i, 3 + ((Math.random() * (maxL - 2)) | 0)); segs.push(p.slice(i, i + L)); i += L; }
+      if (segs[segs.length - 1].length < 3) { const t = segs.pop(); segs[segs.length - 1] = segs[segs.length - 1].concat(t); }
+      const useWords = lv >= 6 && words.length >= segs.length;
+      const src = shuffle(useWords ? words : lv >= 4 ? KANA.concat(DAKU) : KANA).slice(0, segs.length);
+      pairs = segs.map((s, i) => {
+        const x = src[i];
+        const pr = useWords ? { a: x.de, b: x.py, say: x.de, note: x.ko } : { a: x[0], b: kata(x[0]), say: x[0], note: x[1] };
+        return Object.assign(pr, { c: FLOW_C[i % FLOW_C.length], cells: [s[0], s[s.length - 1]] });
+      });
+      ends = {}; pairs.forEach((pr, i) => { ends[pr.cells[0]] = { i, t: pr.a }; ends[pr.cells[1]] = { i, t: pr.b }; });
+      paths = pairs.map(() => []); owner = new Array(N * N).fill(-1);
+    }
+    const complete = (i) => { const p = paths[i]; return p.length > 1 && pairs[i].cells.includes(p[0]) && pairs[i].cells.includes(p[p.length - 1]) && p[0] !== p[p.length - 1]; };
+    function setPath(i, p) { paths[i].forEach((c) => owner[c] === i && (owner[c] = -1)); paths[i] = p; p.forEach((c) => (owner[c] = i)); }
+    function cut(i, c) { const k = paths[i].indexOf(c); if (k >= 0) setPath(i, paths[i].slice(0, k)); }
+    const filled = () => owner.filter((o) => o >= 0).length;
+    function draw() {
+      const cs = 100 / N;
+      const lines = paths.map((p, i) => p.length > 1 ? `<polyline points="${p.map((c) => `${(c % N + 0.5) * cs},${(((c / N) | 0) + 0.5) * cs}`).join(" ")}" stroke="${pairs[i].c}"/>` : "").join("");
+      view.innerHTML = `
+        ${topBar("🔗", "가나 잇기", lv)}
+        <div class="gm-main">
+          <p class="gm-sub center">같은 소리끼리 선으로 이어요 · 선은 겹치면 안 되고 <b>모든 칸</b>을 채워야 해요</p>
+          <div class="fl-board" id="flB" style="--n:${N}" lang="ja">
+            ${Array.from({ length: N * N }, (_, c) => {
+              const e = ends[c], o = owner[c];
+              return `<div class="fl-cell${o >= 0 ? " on" : ""}" style="${o >= 0 ? `--pc:${pairs[o].c}` : ""}">${e ? `<span class="fl-dot${hint || done.has(e.i) ? " hint" : ""}${e.t.length > 1 ? " long" : ""}" style="--dc:${pairs[e.i].c}">${esc(e.t)}</span>` : ""}</div>`;
+            }).join("")}
+            <svg class="fl-svg" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>
+          </div>
+          <div class="fl-learn">${learned.slice(-5).map((p) => `<span style="--dc:${p.c}"><b>${esc(p.a)}</b>–<b>${esc(p.b)}</b> <small>${esc(p.note)}</small></span>`).join("")}</div>
+        </div>
+        <div class="gm-bottom"><div class="gm-boost"><button id="gReset">⟲ 지우기</button><button id="gNew">⟳ 새 판</button><span>${done.size}/${pairs.length} · ${Math.round((filled() / (N * N)) * 100)}%</span><label class="gm-tog"><input type="checkbox" id="gHint" ${hint ? "checked" : ""}/> 색 힌트</label></div></div>`;
+      bindTop(view);
+      $("#gReset").onclick = () => { paths.forEach((_, i) => setPath(i, [])); done.clear(); draw(); };
+      $("#gNew").onclick = () => { build(); draw(); };
+      $("#gHint").onchange = (e) => { hint = st.hint = e.target.checked; save(); draw(); };
+      const B = $("#flB");
+      const cellAt = (e) => { const r = B.getBoundingClientRect(), x = Math.floor(((e.clientX - r.left) / r.width) * N), y = Math.floor(((e.clientY - r.top) / r.height) * N); return x < 0 || y < 0 || x >= N || y >= N ? -1 : y * N + x; };
+      B.onpointerdown = (e) => {
+        const c = cellAt(e); if (c < 0) return;
+        if (ends[c]) { const i = ends[c].i; setPath(i, [c]); done.delete(i); cur = i; }
+        else if (owner[c] >= 0) { const i = owner[c]; setPath(i, paths[i].slice(0, paths[i].indexOf(c) + 1)); done.delete(i); cur = i; }
+        else return;
+        B.setPointerCapture(e.pointerId); strokes++; FX.tap(); redraw();
+      };
+      B.onpointermove = (e) => { if (cur == null) return; const c = cellAt(e); if (c >= 0) step(c); };
+      B.onpointerup = B.onpointercancel = () => { if (cur == null) return; cur = null; draw(); check(); };
+    }
+    function redraw() { const y = window.scrollY; draw(); window.scrollTo(0, y); }
+    function step(c) {
+      const i = cur, p = paths[i], tail = p[p.length - 1];
+      if (c === tail) return;
+      const k = p.indexOf(c);
+      if (k >= 0) { setPath(i, p.slice(0, k + 1)); done.delete(i); return redraw(); }
+      if (complete(i) || !nb(tail).includes(c)) return;
+      const e = ends[c];
+      if (e && e.i !== i) return;
+      if (owner[c] >= 0 && owner[c] !== i) { const j = owner[c]; cut(j, c); done.delete(j); }
+      setPath(i, p.concat([c]));
+      if (e && complete(i)) {
+        done.add(i); const pr = pairs[i];
+        if (!learned.includes(pr)) learned.push(pr);
+        FX.good(done.size); buzz(20); Speech.speak(pr.say);
+        cur = null; redraw(); return check();
+      }
+      redraw();
+    }
+    function check() {
+      if (done.size !== pairs.length) return;
+      if (filled() < N * N) { const s = $(".gm-boost span", view); if (s) s.innerHTML = "<b style='color:var(--accent)'>빈 칸도 모두 채워요!</b>"; return; }
+      const stars = strokes <= pairs.length + 1 ? 3 : strokes <= pairs.length * 2 ? 2 : 1;
+      st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; save(); addXP(5);
+      const list = pairs.map((p) => `<span><b lang="ja">${esc(p.a)}</b> ${esc(p.b)} <small>${esc(p.note)}</small></span>`).join("");
+      modal({ stars, title: `Lv.${lv} 다 이었어요!`, sub: `선 그은 횟수 ${strokes}번`, body: `<div class="gm-words">${list}</div>`, next: "다음 단계 →", onNext: () => { build(); draw(); } });
+    }
+    build(); draw();
+  }
+
   /* ---------- 🚗 주차장 탈출 · fr ----------
      차를 누르면 성별 쪽 출구로: le = ←↑, la = →↓. 앞이 막혀 있으면 쿵! */
   function parking(ctx) {
@@ -471,6 +579,7 @@
         if (g.id === "sort") return waterSort(ctx);
         if (g.id === "park") return parking(ctx);
         if (g.id === "shelf") return shelfSort(ctx);
+        if (g.id === "flow") return flowFree(ctx);
         if (g.id === "tiles") return tileMatch(ctx);
       }
       return home(ctx);

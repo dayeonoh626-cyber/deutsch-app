@@ -572,7 +572,7 @@
     const done = STEPS.map((st) => stepDone(st.id));
     const cur = done.indexOf(false);
     const left = STEPS.reduce((a, st, i) => a + (done[i] ? 0 : st.min), 0);
-    const hello = (L.code === "zh" ? ["你好！", "早上好！", "你好吗？", "加油！"] : L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
+    const hello = (L.code === "zh" ? ["你好！", "早上好！", "你好吗？", "加油！"] : L.code === "ja" ? ["こんにちは！", "おはよう！", "元気？", "がんばろう！"] : L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
     const today = S.lessonsToday && S.lessonsToday.d === dayStr() ? S.lessonsToday.n : 0;
     const pool = VOCAB[C.lv] || [];
     const seed = [...dayStr()].reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -712,7 +712,7 @@
         <div class="q-label">${title}</div>
         ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</span>${esc(it.ctx)}</div>` : ""}
         <div class="q-card cp-card"><div class="row" style="justify-content:center;gap:10px">${sayBtn(it.say || it.de)}<button class="speak-btn" data-say="${esc(it.say || it.de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:17px">🐢</button></div>
-          <div class="cp-de">${esc(it.de)}</div>${it.alt ? `<button class="cp-alt" id="cpAlt" type="button">병음 보기</button>` : ""}<div class="q-sub">${esc(it.ko || "")}</div></div>
+          <div class="cp-de">${esc(it.de)}</div>${it.alt ? `<button class="cp-alt" id="cpAlt" type="button">${L.code === "ja" ? "읽기 보기" : "병음 보기"}</button>` : ""}<div class="q-sub">${esc(it.ko || "")}</div></div>
         <div id="cpIn"></div><div id="cpRes" class="cp-res"></div>
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="cpPrev" ${i ? "" : "disabled"}>← 이전</button><button class="btn btn-ghost btn-sm" id="cpSkip">${i + 1 < items.length ? "건너뛰기 →" : doneLabel}</button></div>`;
       setTimeout(() => Speech.speak(it.say || it.de, { btn: $(".cp-card .speak-btn") }), 200);
@@ -1250,7 +1250,7 @@
   let DICT = null;
   function dictData() {
     if (!DICT) {
-      DICT = ALL_WORDS.map((w) => ({ w, k: dictKey(w), s: foldDe(w.de) + " " + (w.py ? foldDe(w.py) + " " + foldDe(w.py).replace(/s+/g, "") + " " : "") + String(w.ko).toLowerCase() }))
+      DICT = ALL_WORDS.map((w) => ({ w, k: dictKey(w), s: foldDe(w.de) + " " + (w.py ? foldDe(w.py) + " " + foldDe(w.py).replace(/\s+/g, "") + " " : "") + String(w.ko).toLowerCase() }))
         .sort((x, y) => x.k.localeCompare(y.k, L.code));
       DICT.forEach((d) => { const c = d.k.charAt(0).toUpperCase(); d.L = /[A-Z]/.test(c) ? c : "#"; });
     }

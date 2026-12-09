@@ -37,5 +37,15 @@
       "reference_id": "faccba1a8ac54016bcfc02761285e67f",
       "title": "温柔动听女声 (zh)"
     }
+  },
+  "ja": {
+    "ben": {
+      "reference_id": "45c5d3723c9c42f598e4776dcfd5f02d",
+      "title": "落ち着いた男性 (ja)"
+    },
+    "w528": {
+      "reference_id": "0089dce5fefb4c6ba9b9f2f0debe1ddc",
+      "title": "落ち着いた女性 (ja)"
+    }
   }
 }
