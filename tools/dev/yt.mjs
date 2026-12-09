@@ -28,8 +28,13 @@ async function subs(id, lang) {
   if (!pick) return console.log("NO CAPTIONS");
   const xml = await (await fetch(pick.baseUrl, { headers: { "User-Agent": UA } })).text();
   const dec = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
-  const lines = [...xml.matchAll(/<(?:text|p)[^>]*>([\s\S]*?)<\/(?:text|p)>/g)].map((m) => dec(m[1]).trim()).filter(Boolean);
-  console.log(`[${pick.languageCode}${pick.kind === "asr" ? " auto" : ""}]`, lines.join(" "));
+  // 각 줄 앞에 시작 초 [12s] (구간 자르기용). <text start=초> 또는 <p t=밀리초>
+  const lines = [...xml.matchAll(/<(text|p)([^>]*)>([\s\S]*?)<\/(?:text|p)>/g)].map((m) => {
+    const t = m[1] === "p" ? +((m[2].match(/\bt="(\d+)"/) || [])[1] || 0) / 1000 : +((m[2].match(/\bstart="([\d.]+)"/) || [])[1] || 0);
+    const x = dec(m[3]).replace(/\s+/g, " ").trim();
+    return x && `[${Math.floor(t)}s] ${x}`;
+  }).filter(Boolean);
+  console.log(`[${pick.languageCode}${pick.kind === "asr" ? " auto" : ""}]\n` + lines.join("\n"));
 }
 async function handle(h) {
   const x = await (await fetch("https://www.youtube.com/" + h, { headers: { "User-Agent": UA, Cookie: CK } })).text();
