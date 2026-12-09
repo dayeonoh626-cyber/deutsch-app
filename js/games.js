@@ -1,6 +1,6 @@
 /* 🎮 미니게임 — 언어마다 다른 '생각 없이' 하는 게임
    de 🧪 단어 병 정렬(der·die·das 물 옮기기) · fr 🚗 주차장 탈출(le/la 출구)
-   hu 🫧 -ban/-ben 스와이프(모음조화) · zh 🀄 한자·병음·뜻 타일 3개 맞추기
+   hu 🛒 진열대 정리(주제별 단어 3개) · zh 🀄 한자·병음·뜻 타일 3개 맞추기
    공통: 화면 꽉 채우는 배치(판은 가운데, 버튼·트레이는 엄지 높이), 효과음(끄기 가능),
    +점수 팝업, 콤보·피버, 결과는 가운데 창 + 색종이 */
 (function () {
@@ -11,7 +11,7 @@
   const LIST = {
     de: { id: "sort", emoji: "🧪", name: "단어 병 정렬", desc: "같은 관사(der·die·das)끼리 병에 모아요" },
     fr: { id: "park", emoji: "🚗", name: "주차장 탈출", desc: "le 차는 왼쪽·위로, la 차는 오른쪽·아래로 빠져나가요" },
-    hu: { id: "swipe", emoji: "🫧", name: "-ban? -ben? 스와이프", desc: "모음조화! 단어를 왼쪽(-ban)·오른쪽(-ben)으로 휙휙" },
+    hu: { id: "shelf", emoji: "🛒", name: "진열대 정리", desc: "같은 주제 단어 3개를 한 칸에 모으면 쏙!" },
     zh: { id: "tiles", emoji: "🀄", name: "한자 타일 3개 맞추기", desc: "한자·병음·뜻 타일 3개를 트레이에 모으면 펑!" },
   };
   const LVS = ["A1", "A2", "B1", "B2", "C1"];
@@ -151,80 +151,126 @@
     build(); draw();
   }
 
-  /* ---------- 🫧 -ban/-ben 스와이프 · hu ---------- */
-  const HU_EXC = /^(híd|cél|nyíl|sír|íj|ív|zsír|szíj|derék|héj|csík|díj|gyík|ír|kín|víz)$/;
-  function huSwipe(ctx) {
+  /* ---------- 🛒 진열대 정리 · hu ----------
+     같은 주제(음식·동물·옷…) 단어 3개를 한 칸에 모으면 쏙 사라져요. 앞줄이 비면 뒤에 있던 단어들이 앞으로 나와요. */
+  function shelfSort(ctx) {
     const { view, esc, Speech, addXP, S, save } = ctx;
-    const G = (S.games = S.games || {}), st = (G.hu = G.hu || { lv: 1, best: {} });
-    const PLACE = new Set(["home", "travel", "school", "work", "shop", "nature", "culture", "food", "society", "tech"]), NOT = new Set(["feel", "verb", "dir", "time", "num", "cal"]);
-    const isNoun = (w) => { const cs = window.WORD_CATS ? WORD_CATS.catsOf(w) : []; const k = String(w.ko).split(/[,(·]/)[0].trim(); return cs.some((c) => PLACE.has(c)) && !cs.some((c) => NOT.has(c)) && !/(다|게|히|한|운|은|는|인|런|색|적|른|픈|쁜|진|된)$/.test(k); };
-    const all = ctx.ALL_WORDS.filter((w) => /^[a-záéíóöőúüű]{2,12}$/.test(w.de) && !HU_EXC.test(w.de) && isNoun(w));
-    const sfx = (w) => (/[aáoóuú]/.test(w) ? "ban" : "ben");
-    const ROUND = 20, FEVER = 5;
-    let lv = st.lv, deck, i, ok, combo, best, lives, score, x0 = null, dx = 0, lock = false;
-    function start() {
-      lv = st.lv;
-      deck = shuffle(levelPool(all, lv, 2)).slice(0, ROUND); i = 0; ok = 0; combo = 0; best = 0; lives = 3; score = 0;
+    const G = (S.games = S.games || {}), st = (G.hu = G.hu && G.hu.v === 2 ? G.hu : { v: 2, lv: 1, best: {} });
+    const GROUPS = { food: "🍎 음식", people: "👨‍👩‍👧 사람", body: "💪 몸", shop: "👕 옷·쇼핑", nature: "🌿 자연·동물", travel: "✈️ 여행·장소", school: "🎓 학교", home: "🏠 집", tech: "💻 기술", work: "💼 일" };
+    const NOT = new Set(["feel", "verb", "dir", "time", "num", "cal"]);
+    const byGroup = {};
+    for (const w of ctx.ALL_WORDS) {
+      if (!/^[a-záéíóöőúüű]{2,11}$/.test(w.de) || LVS.indexOf(w.level) < 0) continue;
+      const cs = window.WORD_CATS ? WORD_CATS.catsOf(w) : [];
+      const gs = cs.filter((c) => GROUPS[c]);
+      const k = String(w.ko).split(/[,(·]/)[0].trim();
+      if (gs.length !== 1 || cs.some((c) => NOT.has(c)) || /(다|게|히|한|운|은|는|인|런|적|른|픈|쁜|진|된)$/.test(k)) continue;
+      (byGroup[gs[0]] = byGroup[gs[0]] || []).push(w);
+    }
+    const SH = 5;
+    let lv, shelves, sel, moves, par, cleared, mix, hint = st.hint !== false, busy = false, combo, score;
+    const meaning = (ko) => { const k = String(ko).replace(/\(.*?\)/g, "").split(/[,·/;]/)[0].trim(); return k.length > 7 ? k.slice(0, 6) + "…" : k; };
+    function build() {
+      lv = st.lv; sel = null; moves = 0; cleared = []; mix = 1; combo = 0; score = 0;
+      const K = Math.min(3 + lv, 10);
+      const top = Math.min(LVS.length - 1, Math.floor((lv - 1) / 3));
+      const okLv = (w) => LVS.indexOf(w.level) <= top;
+      const gids = shuffle(Object.keys(byGroup).filter((g) => byGroup[g].filter(okLv).length >= 3));
+      const items = [];
+      const per = Math.ceil(K / gids.length);   // 주제가 모자라면 같은 주제가 두 세트
+      let k = 0;
+      for (const g of gids) {
+        const ws = shuffle(byGroup[g].filter(okLv));
+        for (let r = 0; r < per && k < K && ws.length >= 3 * (r + 1); r++, k++) ws.slice(r * 3, r * 3 + 3).forEach((w) => items.push({ g, w, id: items.length }));
+      }
+      par = items.length + 2;
+      for (let tries = 0; tries < 50; tries++) {
+        const mixd = shuffle(items);
+        const front = Math.min(mixd.length, SH * 3 - 3);
+        shelves = Array.from({ length: SH }, () => ({ row: [null, null, null], back: [] }));
+        const slots = shuffle(Array.from({ length: SH * 3 }, (_, i) => i)).slice(0, front);
+        mixd.slice(0, front).forEach((it, i) => { const s = slots[i]; shelves[(s / 3) | 0].row[s % 3] = it; });
+        const rest = mixd.slice(front);
+        for (let i = 0; i < rest.length; i += 3) shelves[(Math.random() * SH) | 0].back.push(rest.slice(i, i + 3));
+        if (!shelves.some(full)) return;
+      }
+    }
+    const full = (s) => s.row.every((x) => x) && s.row.every((x) => x.g === s.row[0].g);
+    const left = () => shelves.reduce((n, s) => n + s.row.filter(Boolean).length + s.back.reduce((m, l) => m + l.length, 0), 0);
+    function draw(pop) {
       view.innerHTML = `
-        ${topBar("🫧", "-ban? -ben?", lv, `<span class="gm-score" id="gScore">0</span>`)}
-        <div class="sw-hud"><span class="sw-lives" id="swL"></span><div class="sw-bar"><i id="swP"></i></div><span class="sw-n" id="swN"></span></div>
-        <div class="gm-main"><p class="gm-sub center">뒤 모음 <b>a á o ó u ú</b> 있으면 <b class="sw-b">-ban</b> · 없으면 <b class="sw-f">-ben</b></p>
-          <div class="sw-stage" id="swStage"></div><div class="sw-combo" id="swC"></div></div>
-        <div class="gm-bottom"><div class="sw-btns"><button class="sw-btn b" data-s="ban">← -ban</button><button class="sw-btn f" data-s="ben">-ben →</button></div></div>`;
+        ${topBar("🛒", "진열대 정리", lv, `<span class="gm-score" id="gScore">${score}</span>`)}
+        <div class="gm-main">
+          <p class="gm-sub center">같은 <b>주제</b> 3개를 한 칸에! 단어 → 빈 자리 순서로 눌러요</p>
+          <div class="sh-wrap" lang="hu">${shelves.map((s, si) => `
+            <div class="sh-shelf${pop === si ? " pop" : ""}">
+              ${s.back.length ? `<div class="sh-back">${s.back[0].map((x) => `<span>${esc(x.w.de)}</span>`).join("")}<i>${"•".repeat(Math.min(s.back.length, 4))}</i></div>` : ""}
+              <div class="sh-row">${s.row.map((x, k) => x
+                ? `<button class="sh-item${sel && sel.s === si && sel.k === k ? " sel" : ""}" data-s="${si}" data-k="${k}" data-g="${x.g}">${hint ? `<i class="sh-g">${GROUPS[x.g].split(" ")[0]}</i>` : ""}<b>${esc(x.w.de)}</b>${hint ? `<small>${esc(meaning(x.w.ko))}</small>` : ""}</button>`
+                : `<button class="sh-slot" data-s="${si}" data-k="${k}" aria-label="빈 자리"></button>`).join("")}</div>
+            </div>`).join("")}</div>
+          <div class="sh-done">${cleared.slice(-4).map((c) => `<span>${GROUPS[c.g]} · <b lang="hu">${c.ws.map((w) => esc(w.de)).join(" · ")}</b></span>`).join("")}</div>
+        </div>
+        <div class="gm-bottom"><div class="gm-boost"><button id="gMix" ${mix ? "" : "disabled"}>🔀 섞기 <i>${mix}</i></button><span>남은 ${left()}</span><label class="gm-tog"><input type="checkbox" id="gHint" ${hint ? "checked" : ""}/> 뜻 보기</label></div></div>`;
       bindTop(view);
-      $$(".sw-btn", view).forEach((b) => (b.onclick = () => answer(b.dataset.s)));
-      next();
+      $$(".sh-item", view).forEach((b) => (b.onclick = () => pick(+b.dataset.s, +b.dataset.k)));
+      $$(".sh-slot", view).forEach((b) => (b.onclick = () => drop(+b.dataset.s, +b.dataset.k)));
+      $("#gHint").onchange = (e) => { hint = st.hint = e.target.checked; save(); draw(); };
+      $("#gMix").onclick = () => {
+        if (!mix || busy) return; mix--; sel = null;
+        const its = shuffle(shelves.flatMap((s) => s.row.filter(Boolean)));
+        const pos = shuffle(shelves.flatMap((s, si) => [0, 1, 2].map((k) => [si, k])));
+        shelves.forEach((s) => (s.row = [null, null, null]));
+        its.forEach((it, i) => { const [si, k] = pos[i]; shelves[si].row[k] = it; });
+        FX.pour(); draw(); settle();
+      };
     }
-    function hud() {
-      $("#swL").textContent = "♥".repeat(lives) + "♡".repeat(3 - lives);
-      $("#swP").style.width = (i / deck.length) * 100 + "%";
-      $("#swN").textContent = `${Math.min(i + 1, deck.length)}/${deck.length}`;
-      $("#gScore").textContent = score;
-      const fever = combo >= FEVER;
-      view.classList.toggle("fever", fever);
-      $("#swC").innerHTML = fever ? `🔥 FEVER ×2 · 콤보 ${combo}` : combo >= 2 ? `콤보 ${combo}` : "";
+    function pick(si, k) {
+      if (busy) return;
+      const it = shelves[si].row[k];
+      if (sel && sel.s === si && sel.k === k) { sel = null; draw(); return; }
+      sel = { s: si, k }; FX.tap(); Speech.speak(it.w.de); draw();
     }
-    function next() {
-      hud();
-      if (i >= deck.length || lives <= 0) return finish();
-      const w = deck[i];
-      $("#swStage").innerHTML = `<div class="sw-card" id="swCard"><span class="sw-tag l">-ban</span><span class="sw-tag r">-ben</span><b lang="hu">${esc(w.de)}</b><small>${esc(w.ko)}</small><em id="swHint"></em></div>`;
-      const c = $("#swCard");
-      c.addEventListener("pointerdown", (e) => { x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.style.transition = "none"; });
-      c.addEventListener("pointermove", (e) => {
-        if (x0 == null) return;
-        dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
-        c.style.setProperty("--pl", Math.max(0, Math.min(1, -dx / 120))); c.style.setProperty("--pr", Math.max(0, Math.min(1, dx / 120)));
-        $("#swHint").textContent = dx < -30 ? w.de + "ban" : dx > 30 ? w.de + "ben" : "";
-      });
-      c.addEventListener("pointerup", () => { if (x0 == null) return; x0 = null; c.style.transition = ""; if (Math.abs(dx) > 80) answer(dx < 0 ? "ban" : "ben"); else { c.style.transform = ""; c.style.setProperty("--pl", 0); c.style.setProperty("--pr", 0); $("#swHint").textContent = ""; } });
+    function drop(si, k) {
+      if (busy || !sel) return;
+      const from = shelves[sel.s], it = from.row[sel.k];
+      from.row[sel.k] = null; shelves[si].row[k] = it; sel = null; moves++;
+      FX.pour();
+      settle(si);
     }
-    function answer(s) {
-      if (lock || i >= deck.length) return;
-      lock = true;
-      const w = deck[i], right = sfx(w.de), good = s === right, c = $("#swCard");
-      if (good) {
-        ok++; combo++; best = Math.max(best, combo);
-        const pts = 10 * (combo >= FEVER ? 2 : 1); score += pts;
-        FX.good(combo); floatAt(c, `+${pts}`, combo >= FEVER ? "hot" : "");
-      } else { combo = 0; lives--; FX.bad(); buzz(60); floatAt(c, "✗", "bad"); }
-      Speech.speak(w.de);
-      c.classList.add(good ? "ok" : "bad");
-      $("#swHint").innerHTML = `${esc(w.de)}<u>${right}</u> ${good ? "✓" : "✗"}`;
-      c.style.transition = "transform .35s ease-in, opacity .35s";
-      c.style.transform = `translateX(${s === "ban" ? -420 : 420}px) rotate(${s === "ban" ? -18 : 18}deg)`;
-      c.style.opacity = "0";
-      setTimeout(() => { i++; lock = false; next(); }, good ? 380 : 950);
+    function settle(focus) {
+      const hit = shelves.findIndex(full);
+      if (hit >= 0) {
+        busy = true;
+        const s = shelves[hit], ws = s.row.map((x) => x.w), g = s.row[0].g;
+        combo = moves - (settle.last || 0) <= 2 ? combo + 1 : 1; settle.last = moves;
+        const pts = 100 * combo; score += pts;
+        draw(hit);
+        const el = $$(".sh-shelf", view)[hit];
+        FX.good(combo); buzz(25);
+        floatAt(el, `${GROUPS[g]} +${pts}${combo > 1 ? ` <small>콤보 ×${combo}</small>` : ""}`, combo > 2 ? "hot" : "");
+        Speech.speak(ws.map((w) => w.de).join(", "));
+        setTimeout(() => {
+          cleared.push({ g, ws }); s.row = [null, null, null];
+          if (s.back.length) s.row = s.back.shift().concat([null, null, null]).slice(0, 3);
+          busy = false; draw(); settle();
+        }, 520);
+        return;
+      }
+      shelves.forEach((s) => { if (s.row.every((x) => !x) && s.back.length) s.row = s.back.shift().concat([null, null, null]).slice(0, 3); });
+      draw();
+      if (!left()) return finish(true);
+      const free = shelves.reduce((n, s) => n + s.row.filter((x) => !x).length, 0);
+      if (!free && !mix) finish(false);
     }
-    function finish() {
-      const pass = lives > 0, stars = !pass ? 0 : lives;
-      if (pass) { st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; addXP(5); }
-      st.hi = Math.max(st.hi || 0, score); save();
-      view.classList.remove("fever");
-      $("#swStage").innerHTML = "";
-      modal({ win: pass, stars, title: pass ? `Lv.${lv} 클리어!` : "하트를 다 썼어요", sub: `${ok}/${deck.length} 정답 · 최고 콤보 ${best} · 점수 ${score} (최고 ${st.hi})`, next: pass ? "다음 단계 →" : "다시 하기", onNext: start });
+    function finish(win) {
+      const stars = win ? (moves <= par ? 3 : moves <= par * 1.4 ? 2 : 1) : 0;
+      if (win) { st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; st.hi = Math.max(st.hi || 0, score); addXP(5); }
+      save();
+      const list = cleared.map((c) => `<span>${GROUPS[c.g].split(" ")[0]} <b lang="hu">${c.ws.map((w) => esc(w.de)).join(" · ")}</b></span>`).join("");
+      modal({ win, stars, title: win ? `Lv.${lv} 진열 끝!` : "진열대가 꽉 찼어요", sub: win ? `움직임 ${moves}번 (목표 ${par}) · 점수 ${score}` : "빈 자리를 남겨 두면서 모아 보세요", body: list ? `<div class="gm-words">${list}</div>` : "", next: win ? "다음 단계 →" : "다시 하기", onNext: () => { build(); draw(); } });
     }
-    start();
+    build(); draw();
   }
 
   /* ---------- 🚗 주차장 탈출 · fr ----------
@@ -363,7 +409,7 @@
       $("#gHint").onchange = (e) => { hint = st.hint = e.target.checked; save(); draw(); };
     }
     function tap(t) {
-      if (sel == null) { if (tubes[t].length && !done(t)) { sel = t; FX.tap(); draw(); } return; }
+      if (sel == null) { if (tubes[t].length && !done(t)) { sel = t; FX.tap(); Speech.speak(tubes[t][tubes[t].length - 1].full); draw(); } return; }
       if (sel === t) { sel = null; draw(); return; }
       const from = tubes[sel], to = tubes[t], n0 = topRun(sel), top = from[from.length - 1];
       const ok = to.length < cap && (!to.length || to[to.length - 1].g === top.g);
@@ -380,7 +426,7 @@
       to.push(...moved);
       moves++; sel = null;
       FX.pour();
-      Speech.speak(moved[moved.length - 1].full);
+      Speech.speak(moved.map((x) => x.full).join(", "));
       draw({ t, n });
       if (done(t)) {
         const el = $(`.ws-tube[data-t="${t}"]`, view); el.classList.add("pop");
@@ -424,7 +470,7 @@
         ctx.onCleanup(() => { document.body.classList.remove("in-game"); ctx.view.classList.remove("fever"); clearModal(); });
         if (g.id === "sort") return waterSort(ctx);
         if (g.id === "park") return parking(ctx);
-        if (g.id === "swipe") return huSwipe(ctx);
+        if (g.id === "shelf") return shelfSort(ctx);
         if (g.id === "tiles") return tileMatch(ctx);
       }
       return home(ctx);

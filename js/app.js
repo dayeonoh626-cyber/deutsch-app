@@ -676,6 +676,23 @@
       const qs = R.ws.map((w, i) => vocabQuestion(w, i % 2 ? "word" : "meaning", VOCAB[w.level] || ALL_WORDS));
       return runQuiz({ questions: qs, start: R.start, prior: R.prior, onProgress: R.onProgress, backHref: "#/", xpPer: 10, onDone: (r) => { delete D.pos.review; finish("review", "복습")(r); } });
     }
+    if (step === "grammar" && D.gid && D.gIntro !== D.gid) {
+      // 퀴즈 전에 그 문법을 한 장으로 짧게 보여 줘요
+      const g = GRAMMAR.find((x) => x.id === D.gid);
+      if (g) {
+        const secs = (g.sections || []).slice(0, 2).map((x) => `
+          <div class="card gi-sec"><b class="gi-h">${x.h || ""}</b>${(x.p || []).map((p) => `<p>${p}</p>`).join("")}
+          ${(x.examples || []).slice(0, 2).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div><div class="small">${esc(k || "")}</div></div></div>`).join("")}</div>`).join("");
+        view.innerHTML = `
+          <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:0%"></i></div><span class="count">설명</span></div>
+          <div class="gi-head"><span class="gi-emo">${g.emoji || "🧠"}</span><div><small>오늘의 문법 · ${esc(g.level || "")}</small><h2>${esc(g.title)}</h2>${g.sub ? `<p class="muted">${esc(g.sub)}</p>` : ""}</div></div>
+          ${secs}
+          <button class="btn btn-block" id="giGo" style="margin-top:14px">이해했어요, 퀴즈 풀기 →</button>
+          <a class="btn btn-ghost btn-block" href="#/grammar/${g.id}" style="margin-top:8px">자세한 설명 보기</a>`;
+        $("#giGo").onclick = () => { D.gIntro = D.gid; save(); grammarPractice(D.gid, "ten", true); };
+        return;
+      }
+    }
     if (step === "grammar") return D.gid ? grammarPractice(D.gid, "ten", true) : (stepMark("grammar"), (location.hash = nextStepHref()));
     if (step === "talk") return lessonTalk(D);
     location.hash = "#/";
@@ -695,12 +712,13 @@
         <div class="q-label">${title}</div>
         ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</span>${esc(it.ctx)}</div>` : ""}
         <div class="q-card cp-card"><div class="row" style="justify-content:center;gap:10px">${sayBtn(it.say || it.de)}<button class="speak-btn" data-say="${esc(it.say || it.de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:17px">🐢</button></div>
-          <div class="cp-de">${esc(it.de)}</div><div class="q-sub">${esc(it.ko || "")}</div></div>
+          <div class="cp-de">${esc(it.de)}</div>${it.alt ? `<button class="cp-alt" id="cpAlt" type="button">병음 보기</button>` : ""}<div class="q-sub">${esc(it.ko || "")}</div></div>
         <div id="cpIn"></div><div id="cpRes" class="cp-res"></div>
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="cpPrev" ${i ? "" : "disabled"}>← 이전</button><button class="btn btn-ghost btn-sm" id="cpSkip">${i + 1 < items.length ? "건너뛰기 →" : doneLabel}</button></div>`;
       setTimeout(() => Speech.speak(it.say || it.de, { btn: $(".cp-card .speak-btn") }), 200);
+      if (it.alt) $("#cpAlt").onclick = (e) => { e.currentTarget.textContent = it.alt; e.currentTarget.classList.add("on"); };
       const inp = answerInput({
-        placeholder: (it.say ? "위 단어를 그대로 따라 써 보세요" : "위 문장을 그대로 따라 써 보세요") + (it.alt ? ` (${it.alt}도 OK)` : ""), mic: false,
+        placeholder: (it.say ? "위 단어를 그대로 따라 써 보세요" : "위 문장을 그대로 따라 써 보세요"), mic: false,
         onSubmit: ({ text }) => {
           const sc = Math.max(Speech.similarity(text, it.de), it.alt ? Speech.similarity(text, it.alt) : 0);
           if (sc >= 0.99) {
@@ -1261,7 +1279,7 @@
   function dictTrace() {
     if (!TRACE || !TRACE.ws.length) return (location.hash = "#/vocab/list");
     const T = TRACE;
-    const items = T.ws.map((w) => ({ de: w.de.replace(/s*(.*?)s*/g, " ").trim(), say: w.de, ko: w.ko, alt: w.py || null }));
+    const items = T.ws.map((w) => ({ de: w.de.replace(/\s*\(.*?\)\s*/g, " ").trim(), say: w.de, ko: w.ko, alt: w.py || null }));
     copyRunner({ items, title: "✍️ 단어 따라 쓰기", exitHref: T.back, doneLabel: "끝 →", onDone: () => { toast("✍️ 따라 쓰기 완료!"); location.hash = T.back; } });
   }
   function wordList(level) {

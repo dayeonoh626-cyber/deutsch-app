@@ -145,15 +145,16 @@ window.Reels = (function () {
     stop(el);
     R.active = null;
   }
-  function play(el) {
+  // 자동 재생: 먼저 개인정보 보호 플레이어(youtube-nocookie), 막히면 일반 youtube.com 플레이어로 한 번 더 시도
+  function play(el, host = "www.youtube-nocookie.com") {
     const p = el.querySelector(".rl-player");
-    if (!p || p.firstChild) return;
+    if (!p || (p.firstChild && host === "www.youtube-nocookie.com")) return;
     el.classList.remove("playing", "blocked", "paused", "interactive", "err");
     const v = encodeURIComponent(p.dataset.yt);
     // 긴 브이로그 쇼츠는 구간(s~e초)만 잘라서 반복 재생
     const cs = +p.dataset.s || 0, ce = +p.dataset.e || 0;
     const rng = cs || ce ? `start=${cs}${ce ? `&end=${ce}` : ""}` : `loop=1&playlist=${v}`;
-    p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&mute=1&playsinline=1&${rng}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture" title="영상"></iframe>`;
+    p.innerHTML = `<iframe src="https://${host}/embed/${v}?autoplay=1&mute=1&playsinline=1&${rng}&controls=0&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&fs=0&disablekb=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture" title="영상"></iframe>`;
     const f = p.firstChild;
     f.addEventListener("load", () => {
       f.contentWindow && f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: v, channel: "widget" }), "*");
@@ -161,7 +162,11 @@ window.Reels = (function () {
     }, { once: true });
     clearTimeout(R.blockT);
     // 자동 재생이 막힌 기기(저전력 모드 등): '눌러서 재생' 버튼
-    R.blockT = setTimeout(() => { if (R.active === el && !el.classList.contains("playing") && p.firstChild) el.classList.add("blocked"); }, 4500);
+    R.blockT = setTimeout(() => {
+      if (R.active !== el || el.classList.contains("playing") || !p.firstChild) return;
+      if (host !== "www.youtube.com") return play(el, "www.youtube.com");
+      el.classList.add("blocked");
+    }, host === "www.youtube.com" ? 4000 : 3000);
   }
   function stop(el) {
     const p = el.querySelector(".rl-player");

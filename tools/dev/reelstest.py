@@ -27,7 +27,7 @@ with sync_playwright() as p:
         ok(pg.evaluate("document.body.classList.contains('reel-mode') && getComputedStyle(document.querySelector('.topbar')).display==='none'"), "reel mode hides top bar")
         ok(pg.locator(".rl-player iframe").count() == 1, "exactly one video iframe")
         src = pg.get_attribute(".rl-player iframe", "src") or ""
-        ok("youtube-nocookie.com/embed/" in src and "enablejsapi=1" in src, "embed url")
+        ok(("youtube-nocookie.com/embed/" in src or "www.youtube.com/embed/" in src) and "enablejsapi=1" in src, "embed url")
         first = pg.get_attribute(".rl-item.active", "data-id")
         pg.screenshot(path=f"{ROOT}/tools/dev/out/reels_{lang}_1.png")
         # 다음 영상으로 넘기기
