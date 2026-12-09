@@ -254,9 +254,11 @@ window.Reels = (function () {
   }
   function sheetHtml(r) {
     const py = (s) => (s ? `<small class="rl-py">${esc(s)}</small>` : "");
+    // 일본어: 단어·표현 읽기(히라가나) 옆에 로마자·한글 발음
+    const pyw = (s) => py(s && C.L.code === "ja" && window.Kana && Kana.pron(s) ? `${s} · ${Kana.pron(s)}` : s);
     const q = (r.q || []).map((x) => `<li class="rl-q">${C.sayBtn(x[0])}<div><b>${esc(x[0])}</b>${py(x[2])}<span>${esc(x[1])}</span></div></li>`).join("");
-    const w = (r.w || []).map((x) => `<li class="rl-w">${C.sayBtn(x[0])}<div><b>${esc(x[0])}</b>${py(x[3])}<span>${esc(x[1])}</span>${x[2] ? `<small>${esc(x[2])}</small>` : ""}</div>${saveBtn(x[0], x[1], x[2])}</li>`).join("");
-    const x = (r.x || []).map((x) => `<li class="rl-w">${C.sayBtn(x[0])}<div><b>${esc(x[0])}</b>${py(x[3])}<span>${esc(x[1])}</span>${x[2] ? `<small>${esc(x[2])}</small>` : ""}</div>${saveBtn(x[0], x[1], x[2])}</li>`).join("");
+    const w = (r.w || []).map((x) => `<li class="rl-w">${C.sayBtn(x[0])}<div><b>${esc(x[0])}</b>${pyw(x[3])}<span>${esc(x[1])}</span>${x[2] ? `<small>${esc(x[2])}</small>` : ""}</div>${saveBtn(x[0], x[1], x[2])}</li>`).join("");
+    const x = (r.x || []).map((x) => `<li class="rl-w">${C.sayBtn(x[0])}<div><b>${esc(x[0])}</b>${pyw(x[3])}<span>${esc(x[1])}</span>${x[2] ? `<small>${esc(x[2])}</small>` : ""}</div>${saveBtn(x[0], x[1], x[2])}</li>`).join("");
     const g = (r.g || []).map((x) => `<li class="rl-g"><b>${esc(x[0])}</b><p>${esc(x[1])}</p>${x[2] ? `<div class="rl-ex">${C.sayBtn(x[2])}<span>${esc(x[2])}</span></div>` : ""}</li>`).join("");
     const sec = (ico, title, body, cls) => (body ? `<section class="rl-sec ${cls}"><h3>${ico} ${title}</h3><ul>${body}</ul></section>` : "");
     return `<div class="rl-sheet-card" role="dialog" aria-label="단어·표현·문법">
