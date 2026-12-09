@@ -78,9 +78,9 @@
     if (win) { FX.win(); buzz([40, 40, 80]); } else { FX.bad(); buzz(120); }
     return m;
   }
-  const clearModal = () => { const m = $(".gm-modal"); if (m) m.remove(); $(".gm-float").forEach((x) => x.remove()); };
+  const clearModal = () => { const m = $(".gm-modal"); if (m) m.remove(); $$(".gm-float").forEach((x) => x.remove()); };
   // 다른 파일(js/games-*.js)의 게임도 같은 도구를 써요: window.GAME_EXT[언어] = { meta:{id,emoji,name,desc}, run(ctx) }
-  window.GameKit = { $, $, shuffle, LVS, levelPool, FX, buzz, topBar, bindTop, floatAt, modal, clearModal, MUTE };
+  window.GameKit = { $, $$, shuffle, LVS, levelPool, FX, buzz, topBar, bindTop, floatAt, modal, clearModal, MUTE };
 
   /* ---------- 🀄 타일 3개 맞추기 · zh ----------
      같은 단어의 [한자] [병음] [뜻] 세 장을 트레이(7칸)에 모으면 펑. 칸마다 쌓여 있어 맨 위만 눌러요. */

@@ -2,7 +2,7 @@
    - 앱 파일은 캐시에서 바로 띄우고(빠름), 뒤에서 새 버전을 받아 다음 실행 때 반영해요.
    - AI 요청(POST)과 다른 사이트 API 호출은 건드리지 않아요.
    새 버전을 올릴 때 CACHE 이름의 숫자를 올리면 옛 캐시가 정리돼요. */
-const CACHE = "baerli-v101";
+const CACHE = "baerli-v102";
 const CORE = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/lang.js", "js/config.js", "js/mascots.js", "js/speech.js", "js/ai.js", "js/categories.js", "js/sync.js", "js/feed-words.js", "js/reels.js", "js/feed.js", "js/kana.js", "js/letters.js", "js/games.js", "js/data/reels/de.js", "js/data/reels/fr.js", "js/data/reels/hu.js", "js/data/reels/zh.js", "js/data/reels/ja.js", "js/data/feed/de.js", "js/data/feed/fr.js", "js/data/feed/hu.js", "js/data/feed/zh.js", "js/data/feed/de-real.js", "js/data/feed/fr-real.js", "js/data/feed/hu-real.js", "js/data/feed/zh-real.js", "js/data/feed/ja.js", "js/data/ar/grammar-a2.js", "js/data/ru/vocab-a2.js", "js/data/ru/grammar-a2.js", "js/data/es/vocab-a2.js", "js/data/es/grammar-a2.js", "js/data/ru/vocab-a1.js", "js/data/ru/vocab-a1-2.js", "js/data/ru/vocab.js", "js/data/ru/grammar.js", "js/data/ru/situations.js", "js/data/feed/ru.js", "js/data/ar/vocab-a1.js", "js/data/ar/vocab-a1-2.js", "js/data/ar/vocab.js", "js/data/ar/grammar.js", "js/data/ar/situations.js", "js/data/feed/ar.js", "js/data/es/vocab-a1.js", "js/data/es/vocab-a1-2.js", "js/data/es/vocab.js", "js/data/es/grammar.js", "js/data/es/situations.js", "js/data/feed/es.js", "js/app.js",
