@@ -164,3 +164,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 2026-12-09: 일본어 B1 단어 1,244개(vocab-b1~b1-4, A1/A2·상호 중복 제거)와 B1 문법 10과(grammar-b1.js) 추가. 총 2,886단어·문법 30과.
 - 2026-12-09: 프랑스어 단어 +1,257 (A1 659·A2 703·B1 909). vocab-a1-2/a2-3/a2-4/b1-3/b1-4, 기존 단어와 관사·괄호 빼고도 중복 제거.
 - 2026-12-09: 스페인어 열림 — A1 단어 695·문법 A1 10과·회화 6·피드 10. 목소리: Voz Femenina Español / voz de locutor k. 아랍어 RTL CSS(unicode-bidi: plaintext).
+- 2026-12-09: 러시아어(A1 756) · 아랍어(A1 710) 열림 — 각각 문법 A1 10과·회화 6·피드 10. tools/dev/jatest.py <lang> 로 모든 언어 검사, rtlshot.py 로 아랍어 화면 확인.
