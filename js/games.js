@@ -259,6 +259,15 @@
         return;
       }
       shelves.forEach((s) => { if (s.row.every((x) => !x) && s.back.length) s.row = s.back.shift().concat([null, null, null]).slice(0, 3); });
+      const hidden = shelves.reduce((n, s) => n + s.back.reduce((m, l) => m + l.length, 0), 0);
+      const empties = shelves.reduce((n, s) => n + s.row.filter((x) => !x).length, 0);
+      if (hidden && empties - hidden >= 1) {
+        // 자기 선반 빈자리부터 채우고, 남으면 다른 선반으로
+        const rest = [];
+        shelves.forEach((s) => { const its = s.back.flat(); s.back = []; s.row = s.row.map((x) => x || its.shift() || null); rest.push(...its); });
+        shelves.forEach((s) => { s.row = s.row.map((x) => x || rest.shift() || null); });
+        return settle();
+      }
       draw();
       if (!left()) return finish(true);
       const free = shelves.reduce((n, s) => n + s.row.filter((x) => !x).length, 0);
@@ -492,9 +501,8 @@
       let mix;
       do { mix = shuffle(items); } while ([0, 1, 2].some((t) => mix.slice(t * cap, t * cap + cap).every((x) => x.g === mix[t * cap].g)));
       tubes = [0, 1, 2].map((t) => mix.slice(t * cap, t * cap + cap)).concat([[], []]);
-      sel = null; moves = 0; slips = 0; history = []; par = cap * 3;
+      sel = null; moves = 0; slips = 0; history = []; par = cap * 4;
     }
-    const topRun = (t) => { const a = tubes[t]; if (!a.length) return 0; const g = a[a.length - 1].g; let n = 0; for (let i = a.length - 1; i >= 0 && a[i].g === g; i--) n++; return n; };
     const done = (t) => tubes[t].length === cap && tubes[t].every((x) => x.g === tubes[t][0].g);
     const won = () => tubes.every((a, t) => !a.length || done(t));
     function draw(anim) {
@@ -519,7 +527,7 @@
     function tap(t) {
       if (sel == null) { if (tubes[t].length && !done(t)) { sel = t; FX.tap(); Speech.speak(tubes[t][tubes[t].length - 1].full); draw(); } return; }
       if (sel === t) { sel = null; draw(); return; }
-      const from = tubes[sel], to = tubes[t], n0 = topRun(sel), top = from[from.length - 1];
+      const from = tubes[sel], to = tubes[t], top = from[from.length - 1];
       const ok = to.length < cap && (!to.length || to[to.length - 1].g === top.g);
       if (!ok) {
         slips++; FX.bad(); buzz(40);
@@ -530,7 +538,7 @@
       }
       history.push(tubes.map((a) => a.slice()));
       if (history.length > 30) history.shift();
-      const n = Math.min(n0, cap - to.length), moved = from.splice(from.length - n, n);
+      const n = 1, moved = from.splice(from.length - n, n);
       to.push(...moved);
       moves++; sel = null;
       FX.pour();

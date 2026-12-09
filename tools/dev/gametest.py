@@ -13,29 +13,40 @@ with sync_playwright() as p:
     pg.screenshot(path=ROOT + "/tools/dev/out/game_ws.png")
     # 자동으로 풀기: 가능한 이동을 찾아 반복
     solved = pg.evaluate(r"""async () => {
+      // 너비 우선 탐색으로 최단 풀이를 찾고(한 번에 한 단어씩), 그대로 눌러요
       const sleep = (t) => new Promise(r => setTimeout(r, t));
-      for (let k = 0; k < 200; k++) {
-        if (document.querySelector('.gm-modal')) return k;
-        const ts = [...document.querySelectorAll('.ws-tube')];
-        const st = ts.map(t => [...t.querySelectorAll('.ws-layer')].map(l => getComputedStyle(l).backgroundColor));
-        const cap = +getComputedStyle(document.querySelector('.ws-board')).getPropertyValue('--cap');
-        let mv = null;
-        for (let i = 0; i < st.length && !mv; i++) {
-          const a = st[i]; if (!a.length || ts[i].classList.contains('full')) continue;
-          const top = a[a.length - 1];
-          let run = 0; for (let x = a.length - 1; x >= 0 && a[x] === top; x--) run++;
-          for (let j = 0; j < st.length; j++) {
-            if (i === j) continue; const b = st[j];
-            if (b.length && b[b.length - 1] === top && b.length < cap) { mv = [i, j]; break; }
+      const ts = [...document.querySelectorAll('.ws-tube')];
+      const cap = +getComputedStyle(document.querySelector('.ws-board')).getPropertyValue('--cap');
+      const start = ts.map(t => [...t.querySelectorAll('.ws-layer')].map(l => getComputedStyle(l).backgroundColor));
+      const key = (s) => s.map(a => a.join(',')).join('|');
+      const done = (s) => s.every(a => !a.length || (a.length === cap && a.every(x => x === a[0])));
+      const seen = new Map([[key(start), null]]); let q = [start], goal = null;
+      while (q.length && !goal) {
+        const nq = [];
+        for (const s of q) {
+          for (let i = 0; i < s.length && !goal; i++) {
+            const a = s[i]; if (!a.length || (a.length === cap && a.every(x => x === a[0]))) continue;
+            for (let j = 0; j < s.length; j++) {
+              if (i === j) continue; const b = s[j];
+              if (b.length >= cap || (b.length && b[b.length - 1] !== a[a.length - 1])) continue;
+              const n = s.map(x => x.slice()); n[j].push(n[i].pop());
+              const k = key(n); if (seen.has(k)) continue;
+              seen.set(k, [key(s), i, j]); if (done(n)) { goal = k; break; } nq.push(n);
+            }
           }
-          if (!mv && run < a.length) { const e = st.findIndex((b, j) => j !== i && !b.length); if (e >= 0) mv = [i, e]; }
+          if (goal) break;
         }
-        if (!mv) { const i = st.findIndex((a, x) => a.length && !ts[x].classList.contains('full')); const j = st.findIndex((b, y) => y !== i && b.length < cap); mv = [i, j]; }
-        if (mv[0] < 0 || mv[1] < 0) { await sleep(120); continue; }
-        document.querySelectorAll('.ws-tube')[mv[0]].click(); await sleep(30);
-        document.querySelectorAll('.ws-tube')[mv[1]].click(); await sleep(60);
+        q = nq;
+        if (seen.size > 400000) return -2;
       }
-      return -1;
+      if (!goal) return -1;
+      const mv = []; for (let k = goal; seen.get(k); k = seen.get(k)[0]) mv.unshift(seen.get(k).slice(1));
+      for (const [i, j] of mv) {
+        document.querySelectorAll('.ws-tube')[i].click(); await sleep(30);
+        document.querySelectorAll('.ws-tube')[j].click(); await sleep(60);
+      }
+      await sleep(600);
+      return document.querySelector('.gm-modal') ? mv.length : -3;
     }""")
     print("solved in", solved)
     pg.wait_for_timeout(600); pg.screenshot(path=ROOT + "/tools/dev/out/game_win.png", full_page=True)
