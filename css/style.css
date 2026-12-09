@@ -1623,3 +1623,7 @@ body.in-game .gm-sub { margin: 4px 2px 10px; }
 /* 아랍어: 오른쪽→왼쪽 글자는 문단마다 방향을 알아서 정해요 */
 html[lang="ar"] body * { unicode-bidi: plaintext; }
 html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
+
+/* 글자 배우기 (ru·ar·zh) */
+.lt-cell .lt-f { display:block; font-size: 15px; opacity:.75; letter-spacing: 2px; margin: 2px 0; direction: rtl; }
+.lt-cell .lt-ex { display:block; opacity:.7; font-size: 11px; margin-top: 2px; white-space: normal; overflow-wrap: anywhere; max-width: 100%; }

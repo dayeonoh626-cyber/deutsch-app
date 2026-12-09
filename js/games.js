@@ -15,6 +15,7 @@
     ja: { id: "flow", emoji: "🔗", name: "가나 잇기", desc: "같은 소리 히라가나·가타카나를 선으로 이어 판을 채워요" },
     zh: { id: "tiles", emoji: "🀄", name: "한자 타일 3개 맞추기", desc: "한자·병음·뜻 타일 3개를 트레이에 모으면 펑!" },
   };
+  const gameOf = (code) => LIST[code] || (window.GAME_EXT && GAME_EXT[code] && GAME_EXT[code].meta) || null;
   const LVS = ["A1", "A2", "B1", "B2", "C1"];
   const levelPool = (words, lv, per = 3) => { const top = Math.min(LVS.length - 1, Math.floor((lv - 1) / per)); return words.filter((w) => { const i = LVS.indexOf(w.level); return i >= 0 && i <= top; }); };
 
@@ -77,7 +78,9 @@
     if (win) { FX.win(); buzz([40, 40, 80]); } else { FX.bad(); buzz(120); }
     return m;
   }
-  const clearModal = () => { const m = $(".gm-modal"); if (m) m.remove(); $$(".gm-float").forEach((x) => x.remove()); };
+  const clearModal = () => { const m = $(".gm-modal"); if (m) m.remove(); $(".gm-float").forEach((x) => x.remove()); };
+  // 다른 파일(js/games-*.js)의 게임도 같은 도구를 써요: window.GAME_EXT[언어] = { meta:{id,emoji,name,desc}, run(ctx) }
+  window.GameKit = { $, $, shuffle, LVS, levelPool, FX, buzz, topBar, bindTop, floatAt, modal, clearModal, MUTE };
 
   /* ---------- 🀄 타일 3개 맞추기 · zh ----------
      같은 단어의 [한자] [병음] [뜻] 세 장을 트레이(7칸)에 모으면 펑. 칸마다 쌓여 있어 맨 위만 눌러요. */
@@ -566,7 +569,7 @@
 
   function home(ctx) {
     const { view, L, S } = ctx;
-    const g = LIST[L.code];
+    const g = gameOf(L.code);
     const st = ((S.games || {})[L.code]) || {};
     const stars = Object.values(st.best || {}).reduce((a, b) => a + b, 0);
     view.innerHTML = `
@@ -577,13 +580,15 @@
   }
 
   window.Games = {
-    has: (code) => !!LIST[code],
+    has: (code) => !!gameOf(code),
     render(ctx, sub) {
       clearModal();
-      const g = LIST[ctx.L.code];
+      const g = gameOf(ctx.L.code);
       if (sub && g && sub === g.id) {
         document.body.classList.add("in-game");
         ctx.onCleanup(() => { document.body.classList.remove("in-game"); ctx.view.classList.remove("fever"); clearModal(); });
+        const ext = window.GAME_EXT && GAME_EXT[ctx.L.code];
+        if (ext && ext.meta.id === g.id) return ext.run(ctx);
         if (g.id === "sort") return waterSort(ctx);
         if (g.id === "park") return parking(ctx);
         if (g.id === "shelf") return shelfSort(ctx);

@@ -78,9 +78,9 @@
     hu: ["hu/vocab-a1.js", "hu/vocab-a2-2.js", "hu/vocab-a2.js", "hu/vocab-b1-2.js", "hu/vocab-b1-3.js", "hu/vocab-b1-4.js", "hu/vocab-b1-5.js", "hu/vocab-b1.js", "hu/vocab-slang-culture.js", "hu/vocab-basics.js", "hu/vocab.js", "hu/grammar.js", "hu/grammar-a2.js", "hu/grammar-b1.js", "hu/gg.js", "hu/gg-a2.js", "hu/gg-b1.js", "hu/situations.js", "hu/situations-a2.js", "hu/situations-b1.js", "hu/situations-extra.js"],
     zh: ["zh/vocab-a1.js", "zh/vocab-a1-2.js", "zh/vocab-a1-3.js", "zh/vocab-a1-4.js", "zh/vocab-a2.js", "zh/vocab-a2-2.js", "zh/vocab-a2-3.js", "zh/vocab-b1.js", "zh/vocab-b1-2.js", "zh/vocab-b1-3.js", "zh/vocab-b1-4.js", "zh/vocab-b1-5.js", "zh/vocab.js", "zh/grammar.js", "zh/grammar-a2.js", "zh/grammar-b1.js", "zh/situations.js", "zh/situations-a2b1.js", "zh/taiwan.js", "zh/hongkong.js", "zh/singapore.js"],
     ja: ["ja/vocab-a1.js", "ja/vocab-a1-2.js", "ja/vocab-a1-3.js", "ja/vocab-a2.js", "ja/vocab-a2-2.js", "ja/vocab-a2-3.js","ja/vocab-b1.js","ja/vocab-b1-2.js","ja/vocab-b1-3.js","ja/vocab-b1-4.js", "ja/vocab.js", "ja/grammar.js", "ja/grammar-a2.js","ja/grammar-b1.js", "ja/situations.js", "ja/situations-a2b1.js"],
-    ru: ["ru/vocab-a1.js", "ru/vocab-a1-2.js", "ru/vocab.js", "ru/grammar.js", "ru/situations.js"],
-    ar: ["ar/vocab-a1.js", "ar/vocab-a1-2.js", "ar/vocab.js", "ar/grammar.js", "ar/situations.js"],
-    es: ["es/vocab-a1.js", "es/vocab-a1-2.js", "es/vocab.js", "es/grammar.js", "es/situations.js"],
+    ru: ["ru/vocab-a1.js", "ru/vocab-a1-2.js", "ru/vocab-a2.js", "ru/vocab.js", "ru/grammar.js", "ru/grammar-a2.js", "ru/situations.js"],
+    ar: ["ar/vocab-a1.js", "ar/vocab-a1-2.js", "ar/vocab.js", "ar/grammar.js", "ar/grammar-a2.js", "ar/situations.js"],
+    es: ["es/vocab-a1.js", "es/vocab-a1-2.js", "es/vocab-a2.js", "es/vocab.js", "es/grammar.js", "es/grammar-a2.js", "es/situations.js"],
   };
   const INFO = {
     de: { name: "독일어", native: "Deutsch", en: "German", tts: "de-DE", audio: "audio/de/", manifest: "audio/manifest.json", store: "deutsch-app-v1", mascot: "eagle", buddy: "Adli", country: "Germany", hello: "Hallo!", greet: "Na, wie geht's?", emoji: "🦅", bravo: "Wunderbar!", demo: ["Hallo! Ich bin Adli, der kleine Adler. Wie geht's dir heute? Was hast du heute schon gemacht?", "안녕! 나는 꼬마 독수리 Adli야. 오늘 기분 어때? 오늘 뭐 했어?"], tVol: "Hallo! So laut klinge ich jetzt.", tMix: "Hallo! Hörst du mich?", tVoice: "Hallo! Ich bin Adli. Schön, dich kennenzulernen!" },

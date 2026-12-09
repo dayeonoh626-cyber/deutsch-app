@@ -441,6 +441,7 @@
         return home();
       case "lang": return langSoon(parts[1]);
       case "kana": return L.code === "ja" ? kanaChart(parts[1] || "hira") : home();
+      case "abc": return L.code === "ja" ? kanaChart("hira") : letterChart();
       case "game": return Games.render({ view, L, S, save, toast, esc, Speech, addXP, onCleanup, ALL_WORDS }, parts[1]);
       case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, onCleanup, addXP, lookup: wordsIn, sub: parts[1] });
       case "chat": return withTabs(chatView);
@@ -593,7 +594,9 @@
     const ZIG = [0, 46, 70, 46, 0, -46];
     const variant = Object.entries(VARIANTS).some(([, v]) => v.lc === L.code && window[v.data]);
 
+    const abcNew = (L.code === "ja" || (window.LETTERS && LETTERS[L.code])) && !localStorage.getItem("mallang-abc-" + L.code);
     view.innerHTML = `
+      ${abcNew ? `<a class="card kana-link abc-first" href="#/${L.code === "ja" ? "kana" : "abc"}"><b lang="${L.code}">${{ ja: "あ ア", ru: "А Б В", ar: "ا ب ت", zh: "mā má" }[L.code]}</b><span><b>먼저 글자부터!</b><br>${L.code === "ja" ? "히라가나·가타카나" : LETTERS[L.code].title} 읽는 법을 배워요</span><i>›</i></a>` : ""}
       <section class="ls-hero lv-${C.lv}">
         <div class="ls-top"><span class="ls-eyebrow">${C.lv} 코스 · 오늘의 레슨</span><span class="ls-pill">🔥 ${streakNow()}일</span></div>
         <div class="ls-unit">
@@ -1191,6 +1194,7 @@
     view.innerHTML = `
       <div class="page-head"><h1>단어</h1><p>외운 단어 <b>${knownN.toLocaleString()}</b> / ${ALL_WORDS.length.toLocaleString()}</p></div>
       <a class="v-book" href="#/vocab/list"><span class="vb-ico">📖</span><div class="vb-t"><b>단어장</b><small>${ALL_WORDS.length.toLocaleString()}단어 · ${L.code === "ja" ? "あいう" : "ABC"}순 · 레벨별 · 주제별</small></div><span class="vb-go">›</span></a>
+      ${window.LETTERS && LETTERS[L.code] ? `<a class="v-book" href="#/abc"><span class="vb-ico">${{ ru: "Я", ar: "ع", zh: "ā" }[L.code]}</span><div class="vb-t"><b>${LETTERS[L.code].title}</b><small>글자·발음부터 배우기</small></div></a>` : ""}
       ${L.code === "ja" ? `<a class="v-book" href="#/kana"><span class="vb-ico">あ</span><div class="vb-t"><b>히라가나·가타카나 읽기</b><small>50음도 · 탁음 · 요음 · 읽는 규칙</small></div><span class="vb-go">›</span></a>` : ""}
       <div class="v-duo">
         <a href="#/vocab/saved" style="--c:#FFB547"><span class="e">★</span><span><b>${savedN}</b><small>내 단어장</small></span></a>
@@ -1759,8 +1763,23 @@
 
   /* ================= GRAMMAR ================= */
   // 히라가나·가타카나 표: 칸을 누르면 소리를 들려줘요
+  function letterChart() {
+    const D = window.LETTERS && LETTERS[L.code]; if (!D) return home();
+    localStorage.setItem("mallang-abc-" + L.code, "1");
+    const cell = (c) => `<button class="kc-cell lt-cell" data-say="${esc(c.s)}"><b lang="${D.lang}">${esc(c.t)}</b>${c.f ? `<span class="lt-f" lang="${D.lang}">${esc(c.f)}</span>` : ""}<small>${esc(c.r)} · ${esc(c.k)}</small>${c.ex ? `<small class="lt-ex">${esc(c.ex)}</small>` : ""}</button>`;
+    const ex = ([w, d, s]) => `<button class="kc-ex" data-say="${esc(s)}"><b lang="${D.lang}">${esc(w)}</b><small>${esc(d)}</small></button>`;
+    view.innerHTML = `
+      <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${D.title}</h1><p>칸을 누르면 소리가 나요 · 한글은 비슷한 소리예요</p></div>
+      <div class="card kc-tip">${D.tip}</div>
+      ${D.sections.map((sec) => `<h3 class="kc-h">${sec.h} <small>${sec.small || ""}</small></h3><div class="kc-grid" style="--n:${sec.n}">${sec.cells.map(cell).join("")}</div>`).join("")}
+      <h3 class="kc-h">읽는 규칙</h3>
+      <div class="card kc-rules">${D.rules.map((r) => `<p>${r.p}</p>${r.ex.map(ex).join("")}`).join("")}</div>
+      <a class="btn btn-block" href="#/grammar" style="margin:16px 0">다 봤어요 → 첫 문법 레슨으로</a>`;
+    $$("[data-say]", view).forEach((b) => (b.onclick = () => Speech.speak(b.dataset.say)));
+  }
   function kanaChart(mode) {
     const K = window.Kana; if (!K) return home();
+    localStorage.setItem("mallang-abc-ja", "1");
     const kk = mode === "kata", conv = (h) => (kk ? K.kata(h) : h);
     const ROWS = [["あ", "い", "う", "え", "お"], ["か", "き", "く", "け", "こ"], ["さ", "し", "す", "せ", "そ"], ["た", "ち", "つ", "て", "と"], ["な", "に", "ぬ", "ね", "の"], ["は", "ひ", "ふ", "へ", "ほ"], ["ま", "み", "む", "め", "も"], ["や", "", "ゆ", "", "よ"], ["ら", "り", "る", "れ", "ろ"], ["わ", "", "", "", "を"], ["ん", "", "", "", ""]];
     const D = [["が", "ぎ", "ぐ", "げ", "ご"], ["ざ", "じ", "ず", "ぜ", "ぞ"], ["だ", "ぢ", "づ", "で", "ど"], ["ば", "び", "ぶ", "べ", "ぼ"], ["ぱ", "ぴ", "ぷ", "ぺ", "ぽ"]];
@@ -1790,6 +1809,7 @@
     view.innerHTML = `
       <div class="page-head"><h1>문법</h1><p>짧게 배우고, 익숙해질 때까지 반복해요</p></div>
       ${L.code === "ja" ? `<a class="card kana-link" href="#/kana"><b>あ ア</b><span>히라가나·가타카나 읽는 법부터 보기</span><i>›</i></a>` : ""}
+      ${window.LETTERS && LETTERS[L.code] ? `<a class="card kana-link" href="#/abc"><b lang="${L.code}">${{ ru: "А Б В", ar: "ا ب ت", zh: "mā má" }[L.code]}</b><span>${LETTERS[L.code].title} — 글자부터 배우기</span><i>›</i></a>` : ""}
       ${(() => { const t = GRAMMAR.reduce((a, g) => { const m = gMastery(g); a[0] += m.mastered; a[1] += m.total; return a; }, [0, 0]);
         return `<div class="card gm-card"><div class="row-between"><b>🧠 익힌 문법 문제</b><b>${t[0]} / ${t[1]}</b></div><div class="gm-bar"><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></div><p class="small muted">한 문제를 <b>3번 연속</b> 맞히면 '익힘'이 돼요. 틀린 문제는 더 자주 다시 나와요.</p></div>`; })()}
       ${groups.map((g) => `
