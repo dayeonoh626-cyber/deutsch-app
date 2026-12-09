@@ -1619,3 +1619,7 @@ body.in-game .gm-sub { margin: 4px 2px 10px; }
 .kc-rules p { margin: 12px 0 6px; line-height: 1.55; font-size: 14px; } .kc-rules p:first-child { margin-top: 0; }
 .kc-ex { display: inline-flex; flex-direction: column; align-items: flex-start; margin: 0 6px 6px 0; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
 .kc-ex b { font-size: 17px; } .kc-ex small { color: var(--muted); font-size: 12px; }
+
+/* 아랍어: 오른쪽→왼쪽 글자는 문단마다 방향을 알아서 정해요 */
+html[lang="ar"] body * { unicode-bidi: plaintext; }
+html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }

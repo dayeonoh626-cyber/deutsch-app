@@ -70,7 +70,7 @@ window.Speech = (function () {
   }
   /* 미리 만든 파일이 없는 문장(AI 채팅 답변 등)은 Fish Audio 무료 모델로 바로 만들어요.
      키는 이 기기(localStorage)에만 저장돼요. 만든 음성은 기기에 캐시해서 다시 요청하지 않아요. */
-  const FISH_VOICES = { de: "2f5ba840381340698c38b9ad0e34803d", fr: "5567200c7d8341738f0892bbacd3be3c", hu: "8ec6dbf8f1f443428c71d8c7e6db3d5a", zh: "faccba1a8ac54016bcfc02761285e67f", ja: "0089dce5fefb4c6ba9b9f2f0debe1ddc" }; // 언어별 Fish 목소리 (없으면 기기 음성)
+  const FISH_VOICES = { de: "2f5ba840381340698c38b9ad0e34803d", fr: "5567200c7d8341738f0892bbacd3be3c", hu: "8ec6dbf8f1f443428c71d8c7e6db3d5a", zh: "faccba1a8ac54016bcfc02761285e67f", ja: "0089dce5fefb4c6ba9b9f2f0debe1ddc", es: "bfed5c0810a347dbb62e8ccce7f59c48", ru: "2a1036d645634680b3cc69aeeb60375b", ar: "9ec512a9af314dada198e083caf3cd3a" }; // 언어별 Fish 목소리 (없으면 기기 음성)
   const FISH_VOICE = FISH_VOICES[LG.code];
   const fishKey = () => (FISH_VOICE && localStorage.getItem("deutsch-app-fish-key")) || "";
   const memCache = new Map();

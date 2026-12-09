@@ -6,7 +6,7 @@ srv = subprocess.Popen([sys.executable, "-m", "http.server", "8773"], cwd=ROOT, 
 U = "http://localhost:8773/"
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(**p.devices["iPhone 13"]); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.goto(U + "#/"); pg.evaluate("localStorage.setItem('mallang-lang','ja')"); pg.goto(U + "?k=1#/"); pg.wait_for_timeout(1500)
+    pg.goto(U + "#/"); pg.evaluate("localStorage.setItem('mallang-lang','" + (sys.argv[1] if len(sys.argv) > 1 else 'ja') + "')"); pg.goto(U + "?k=1#/"); pg.wait_for_timeout(1500)
     gids = pg.evaluate("GRAMMAR.map(g => g.id)"); sids = pg.evaluate("SITUATIONS.map(s => s.id)")
     print("grammar", len(gids), "situations", len(sids), "levels", pg.evaluate("VOCAB_LEVELS.map(l=>l.id+':'+VOCAB[l.id].length).join(' ')"))
     bad = []

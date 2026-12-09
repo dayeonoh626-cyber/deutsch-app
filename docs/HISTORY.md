@@ -163,3 +163,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 🎬 릴스 브이로거 교체(2026-12-09): de 14·fr 13·hu 14(실제 브이로거 일상 쇼츠, 채널당 최대 2, 일부 기존 유지), zh 11 첫 릴스(중국어 브이로거 쇼츠엔 zh 자막이 없어 悠悠·Storytime 등 실생활 쇼츠). 긴 쇼츠는 s/e 구간 반복(cliptest.py). yt.mjs subs는 [초] 타임스탬프 출력. 유튜브 자막이 과하게 요청하면 몇 시간 차단됨 → 20초 간격으로 받기.
 - 2026-12-09: 일본어 B1 단어 1,244개(vocab-b1~b1-4, A1/A2·상호 중복 제거)와 B1 문법 10과(grammar-b1.js) 추가. 총 2,886단어·문법 30과.
 - 2026-12-09: 프랑스어 단어 +1,257 (A1 659·A2 703·B1 909). vocab-a1-2/a2-3/a2-4/b1-3/b1-4, 기존 단어와 관사·괄호 빼고도 중복 제거.
+- 2026-12-09: 스페인어 열림 — A1 단어 695·문법 A1 10과·회화 6·피드 10. 목소리: Voz Femenina Español / voz de locutor k. 아랍어 RTL CSS(unicode-bidi: plaintext).

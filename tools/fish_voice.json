@@ -47,5 +47,35 @@
       "reference_id": "0089dce5fefb4c6ba9b9f2f0debe1ddc",
       "title": "落ち着いた女性 (ja)"
     }
+  },
+  "es": {
+    "ben": {
+      "reference_id": "3f45a7fd7a614655a61eb7027b955783",
+      "title": "voz de locutor k (es)"
+    },
+    "w528": {
+      "reference_id": "bfed5c0810a347dbb62e8ccce7f59c48",
+      "title": "Voz Femenina Español (es)"
+    }
+  },
+  "ru": {
+    "ben": {
+      "reference_id": "7312c38557eb4fb384e3874e8e9cea67",
+      "title": "Мужской Профессиональный (ru)"
+    },
+    "w528": {
+      "reference_id": "2a1036d645634680b3cc69aeeb60375b",
+      "title": "Спокойный женский голос (ru)"
+    }
+  },
+  "ar": {
+    "ben": {
+      "reference_id": "10c5c2a37a284a81bb0cf3c53955d795",
+      "title": "شاب سعودي (ar)"
+    },
+    "w528": {
+      "reference_id": "9ec512a9af314dada198e083caf3cd3a",
+      "title": "صوت بنت (ar)"
+    }
   }
 }
