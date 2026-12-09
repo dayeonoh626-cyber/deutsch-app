@@ -440,8 +440,8 @@
         if (VARIANTS[parts[0]] && VARIANTS[parts[0]].lc === L.code && window[VARIANTS[parts[0]].data]) return austria(parts[1] || "words", parts[2], parts[0]);
         return home();
       case "lang": return langSoon(parts[1]);
-      case "kana": return L.code === "ja" ? kanaChart(parts[1] || "hira") : home();
-      case "abc": return L.code === "ja" ? kanaChart("hira") : letterChart();
+      case "kana": return L.code !== "ja" ? home() : parts[1] === "quiz" ? letterQuiz(parts[2]) : kanaChart(parts[1] || "hira");
+      case "abc": return L.code === "ja" ? kanaChart("hira") : parts[1] === "quiz" ? letterQuiz() : letterChart();
       case "game": return Games.render({ view, L, S, save, toast, esc, Speech, addXP, onCleanup, ALL_WORDS }, parts[1]);
       case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, onCleanup, addXP, lookup: wordsIn, sub: parts[1] });
       case "chat": return withTabs(chatView);
@@ -1763,6 +1763,76 @@
 
   /* ================= GRAMMAR ================= */
   // 히라가나·가타카나 표: 칸을 누르면 소리를 들려줘요
+  /* 글자 퀴즈 — 일본어(히라가나·가타카나)·러시아어(키릴)·아랍어(28자) 등: 글자 → 읽기, 읽기 → 글자 4지선다 */
+  function letterPool(mode) {
+    const seen = new Set(), out = [];
+    const add = (q, r, k, say, sub) => { const a = r + " · " + k; if (!q || seen.has(a)) return; seen.add(a); out.push({ q, a, say, sub }); };
+    if (L.code === "ja") {
+      const K = window.Kana; if (!K) return [];
+      const rows = K.BASE.concat(K.DAKU, K.YOON).filter(([h]) => !/[ぢづを]/.test(h));
+      rows.forEach(([h, r, k]) => { if (mode !== "kata") add(h, r, k, h); if (mode !== "hira") add(K.kata(h), r, k, h); });
+      // 같은 읽기(히라가나·가타카나)가 겹치면 위에서 걸러지므로 섞기 모드는 글자를 따로 넣어요
+      if (mode === "mix") { out.length = 0; seen.clear(); rows.forEach(([h, r, k]) => { add(h, r, k, h); }); rows.forEach(([h, r, k]) => { const kk = K.kata(h); const a = r + " · " + k; out.push({ q: kk, a, say: h, kata: 1 }); }); }
+    } else {
+      const D = window.LETTERS && LETTERS[L.code]; if (!D) return [];
+      D.sections.forEach((sec) => sec.cells.forEach((c) => { if (c.t.toLowerCase() !== c.r && !/["']/.test(c.r)) add(c.t, c.r, c.k, c.s, c.ex); }));
+    }
+    return out;
+  }
+  function letterQuiz(mode) {
+    const ja = L.code === "ja"; mode = ja ? (["hira", "kata", "mix"].includes(mode) ? mode : "hira") : "all";
+    const pool = letterPool(mode); if (pool.length < 4) return home();
+    const N = 12, key = "mallang-abcq-" + L.code + "-" + mode, lang = L.code;
+    let queue = shuffle(pool).slice(0, N).map((it, i) => ({ it, rev: i % 3 === 2 })), pos = 0, right = 0, firstTry = 0, missed = new Set(), done = false;
+    const total = queue.length;
+    const back = ja ? "#/kana/" + (mode === "kata" ? "kata" : "hira") : "#/abc";
+    function draw() {
+      if (pos >= queue.length) return finish();
+      const { it, rev } = queue[pos];
+      // 오답 보기: 같은 모드의 다른 글자 3개 (읽기·글자 모두 겹치지 않게)
+      const others = shuffle(pool.filter((x) => x.a !== it.a && x.q !== it.q));
+      const opts = shuffle([it].concat(others.slice(0, 3)));
+      view.innerHTML = `
+        <div class="page-head lq-head"><a class="back" href="${back}">‹ 글자표</a><h1>글자 퀴즈</h1><p>${rev ? "이 소리는 어떤 글자일까요?" : "이 글자는 어떻게 읽을까요?"}</p></div>
+        ${ja ? `<div class="segmented" style="margin-bottom:12px">${[["hira", "히라가나"], ["kata", "가타카나"], ["mix", "섞어서"]].map(([m, t]) => `<button class="${m === mode ? "on" : ""}" data-m="${m}">${t}</button>`).join("")}</div>` : ""}
+        <div class="lq-bar"><i style="width:${(Math.min(pos, total) / total) * 100}%"></i></div>
+        <div class="q-card lq-card">${rev ? `<b class="lq-read">${esc(it.a)}</b>` : `<b class="lq-big" lang="${lang}">${esc(it.q)}</b>`}
+          <div><button class="speak-btn" id="lqSay" type="button" aria-label="듣기">🔊</button></div></div>
+        <div class="options lq-grid">${opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="n">${k + 1}</span><span ${rev ? `class="lq-opt" lang="${lang}"` : ""}>${esc(rev ? o.q : o.a)}</span></button>`).join("")}</div>
+        <div id="lqNext"></div>`;
+      $$("[data-m]", view).forEach((b) => (b.onclick = () => (location.hash = "#/kana/quiz/" + b.dataset.m)));
+      $("#lqSay").onclick = () => Speech.speak(it.say);
+      if (!rev) Speech.speak(it.say);
+      const btns = $$(".opt", view);
+      btns.forEach((b) => (b.onclick = () => {
+        if (done) return; done = true;
+        const o = opts[+b.dataset.k], ok = o === it;
+        btns.forEach((x) => { x.disabled = true; if (opts[+x.dataset.k] === it) x.classList.add("correct"); });
+        if (!ok) { b.classList.add("wrong"); missed.add(it); queue.push({ it, rev: !queue[pos].rev }); }
+        else { right++; if (!missed.has(it)) firstTry++; }
+        Speech.speak(it.say);
+        $("#lqNext").innerHTML = `<p class="lq-fb ${ok ? "ok" : "no"}">${ok ? "정답! 🎉" : `정답은 <b lang="${lang}">${esc(it.q)}</b> = ${esc(it.a)}`}${it.sub ? ` <small>${esc(it.sub)}</small>` : ""}</p><button class="btn btn-block" id="lqGo">${pos + 1 >= queue.length ? "결과 보기" : "다음 →"}</button>`;
+        $("#lqGo").onclick = () => { pos++; done = false; draw(); };
+        $("#lqGo").scrollIntoView({ block: "nearest", behavior: "smooth" });
+        if (ok) setTimeout(() => { if (done && $("#lqGo")) $("#lqGo").click(); }, 900);
+      }));
+    }
+    function finish() {
+      const best = Math.max(+localStorage.getItem(key) || 0, firstTry);
+      localStorage.setItem(key, best);
+      if (firstTry >= total - 1) addXP(5);
+      view.innerHTML = `
+        <div class="page-head"><a class="back" href="${back}">‹ 글자표</a><h1>글자 퀴즈 결과</h1></div>
+        <div class="q-card lq-card"><div class="lq-big">${firstTry === total ? "🏆" : firstTry >= total * 0.7 ? "🎉" : "💪"}</div>
+          <b class="lq-score">${firstTry} / ${total}</b><p class="muted">한 번에 맞힌 글자 · 최고 ${best}</p>
+          ${missed.size ? `<div class="lq-miss">${[...missed].map((x) => `<button class="kc-ex" data-say="${esc(x.say)}"><b lang="${lang}">${esc(x.q)}</b><small>${esc(x.a)}</small></button>`).join("")}</div><p class="small muted">헷갈린 글자 · 눌러서 다시 들어 보세요</p>` : ""}</div>
+        <button class="btn btn-block" id="lqAgain">한 번 더 (새 글자)</button>
+        <a class="btn btn-ghost btn-block" href="${back}" style="margin-top:8px">글자표로 돌아가기</a>`;
+      $$("[data-say]", view).forEach((b) => (b.onclick = () => Speech.speak(b.dataset.say)));
+      $("#lqAgain").onclick = () => letterQuiz(mode);
+    }
+    draw();
+  }
   function letterChart() {
     const D = window.LETTERS && LETTERS[L.code]; if (!D) return home();
     localStorage.setItem("mallang-abc-" + L.code, "1");
@@ -1770,6 +1840,7 @@
     const ex = ([w, d, s]) => `<button class="kc-ex" data-say="${esc(s)}"><b lang="${D.lang}">${esc(w)}</b><small>${esc(d)}</small></button>`;
     view.innerHTML = `
       <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${D.title}</h1><p>칸을 누르면 소리가 나요 · 한글은 비슷한 소리예요</p></div>
+      <a class="card kana-link lq-link" href="#/abc/quiz"><b>✏️</b><span><b>글자 퀴즈</b> · 보고 읽기, 듣고 고르기</span><i>›</i></a>
       <div class="card kc-tip">${D.tip}</div>
       ${D.sections.map((sec) => `<h3 class="kc-h">${sec.h} <small>${sec.small || ""}</small></h3><div class="kc-grid" style="--n:${sec.n}">${sec.cells.map(cell).join("")}</div>`).join("")}
       <h3 class="kc-h">읽는 규칙</h3>
@@ -1790,6 +1861,7 @@
     view.innerHTML = `
       <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${kk ? "가타카나" : "히라가나"} 읽기</h1><p>칸을 누르면 소리가 나요 · 아래 한글은 비슷한 소리예요</p></div>
       <div class="segmented" style="margin-bottom:12px"><button class="${kk ? "" : "on"}" onclick="location.hash='#/kana/hira'">히라가나 あ</button><button class="${kk ? "on" : ""}" onclick="location.hash='#/kana/kata'">가타카나 ア</button></div>
+      <a class="card kana-link lq-link" href="#/kana/quiz/${kk ? "kata" : "hira"}"><b>✏️</b><span><b>${kk ? "가타카나" : "히라가나"} 퀴즈</b> · 보고 읽기, 듣고 고르기</span><i>›</i></a>
       <div class="card kc-tip">${kk ? "가타카나는 히라가나와 소리가 같고 모양만 달라요. 주로 <b>외래어</b>(コーヒー 커피), 외국 이름, 강조할 때 써요." : "히라가나는 일본어의 기본 글자예요. 조사·어미, 한자 읽기를 쓸 때 써요. 한 글자 = 한 박자예요."}</div>
       <h3 class="kc-h">기본 50음</h3>${grid(ROWS, 5)}
       <h3 class="kc-h">탁음·반탁음 <small>゛ 붙이면 탁한 소리, ゜ 는 p 소리</small></h3>${grid(D, 5)}

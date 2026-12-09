@@ -166,3 +166,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 2026-12-09: 스페인어 열림 — A1 단어 695·문법 A1 10과·회화 6·피드 10. 목소리: Voz Femenina Español / voz de locutor k. 아랍어 RTL CSS(unicode-bidi: plaintext).
 - 2026-12-09: 러시아어(A1 756) · 아랍어(A1 710) 열림 — 각각 문법 A1 10과·회화 6·피드 10. tools/dev/jatest.py <lang> 로 모든 언어 검사, rtlshot.py 로 아랍어 화면 확인.
 - 2026-12-09: 글자 배우기 페이지(#/abc) — 러시아어 키릴 33자(같은 글자/함정 글자/새 글자), 아랍어 28자+이어쓰기 모양+하라카트, 중국어 병음·성조. 홈 '먼저 글자부터' 카드(한 번 보면 사라짐), 단어·문법 화면 링크. es/ru A2 단어(560/534)·es/ru/ar 문법 A2 각 10과. games.js에 GameKit·GAME_EXT(게임 파일 분리) 추가.
+- 2026-12-09: 글자 퀴즈(#/kana/quiz/hira|kata|mix, #/abc/quiz) — 글자→읽기·읽기→글자 4지선다, 틀린 글자는 끝에 다시, 결과에 헷갈린 글자. 글자표 맨 위에 퀴즈 버튼.

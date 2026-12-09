@@ -1627,3 +1627,23 @@ html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
 /* 글자 배우기 (ru·ar·zh) */
 .lt-cell .lt-f { display:block; font-size: 15px; opacity:.75; letter-spacing: 2px; margin: 2px 0; direction: rtl; }
 .lt-cell .lt-ex { display:block; opacity:.7; font-size: 11px; margin-top: 2px; white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+
+/* 글자 퀴즈 */
+.lq-card { padding: 22px 16px; }
+.lq-big { display:block; font-size: 64px; line-height: 1.15; font-weight: 700; }
+.lq-read { display:block; font-size: 30px; font-weight: 800; }
+.lq-opt { font-size: 26px; font-weight: 700; }
+.lq-bar { height: 6px; border-radius: 6px; background: var(--bg-soft); overflow: hidden; margin: 0 2px 12px; }
+.lq-bar i { display:block; height:100%; background: var(--mint); transition: width .3s; }
+.lq-fb { margin: 12px 4px; font-size: 15px; } .lq-fb.ok { color: #2E9D74; font-weight: 800; } .lq-fb.no b { font-size: 20px; }
+.lq-fb small { display:block; opacity:.7; margin-top: 2px; }
+.lq-score { display:block; font-size: 34px; margin-top: 4px; }
+.lq-miss { display:flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; }
+.lq-card.q-card { padding: 14px 12px; margin-bottom: 12px; }
+.lq-card .lq-big { font-size: 56px; }
+.lq-card .speak-btn { margin-top: 4px; }
+.options.lq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.options.lq-grid .opt { margin: 0; padding: 12px 10px; min-height: 58px; }
+.options.lq-grid .opt .n { display: none; }
+.lq-head { margin-bottom: 8px; } .lq-head h1 { font-size: 24px; margin: 2px 0; } .lq-head p { margin: 0; font-size: 14px; }
+.lq-card .lq-big { font-size: 52px; }
