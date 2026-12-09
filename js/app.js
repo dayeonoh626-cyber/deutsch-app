@@ -205,7 +205,19 @@
   const STAR_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>`;
   const starBtn = (w, cls = "") => w ? `<button type="button" class="star-btn ${cls} ${S.saved[w.id] ? "on" : ""}" data-star="${esc(w.id)}" aria-pressed="${!!S.saved[w.id]}" aria-label="단어 저장">${STAR_SVG}</button>` : "";
   // 중국어 병음 · 일본어 읽기(후리가나)가 있는 단어는 단어 밑에 작게
-  const rd = (w) => (w && w.py ? `<small class="py">${esc(w.py)}</small>` : "");
+  const jaPron = (w) => (L.code === "ja" && window.Kana ? Kana.pron(w.py || w.de) : "");
+  const rd = (w) => {
+    if (!w) return "";
+    const pr = jaPron(w);
+    return (w.py ? `<small class="py">${esc(w.py)}</small>` : "") + (pr ? `<button type="button" class="ja-pr" data-pr="${esc(pr)}">발음</button>` : "");
+  };
+  // '발음' 칩: 누르면 로마자·한글 발음이 나와요 (목록 항목을 여는 클릭과 겹치지 않게 막아요)
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".ja-pr");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!b.classList.contains("on")) { b.textContent = b.dataset.pr; b.classList.add("on"); }
+  }, true);
   const LV_SHORT = { ART: "미술", SLANG: "슬랭", CULT: "문화" };
   const lvName = (l) => LV_SHORT[l] || l;
   const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "미술·공예" : lvName(l)}</span>`;
@@ -428,6 +440,7 @@
         if (VARIANTS[parts[0]] && VARIANTS[parts[0]].lc === L.code && window[VARIANTS[parts[0]].data]) return austria(parts[1] || "words", parts[2], parts[0]);
         return home();
       case "lang": return langSoon(parts[1]);
+      case "kana": return L.code === "ja" ? kanaChart(parts[1] || "hira") : home();
       case "game": return Games.render({ view, L, S, save, toast, esc, Speech, addXP, onCleanup, ALL_WORDS }, parts[1]);
       case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, onCleanup, addXP, lookup: wordsIn, sub: parts[1] });
       case "chat": return withTabs(chatView);
@@ -712,11 +725,11 @@
         <div class="q-label">${title}</div>
         ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</span>${esc(it.ctx)}</div>` : ""}
         <div class="q-card cp-card"><div class="row" style="justify-content:center;gap:10px">${sayBtn(it.say || it.de)}<button class="speak-btn" data-say="${esc(it.say || it.de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:17px">🐢</button></div>
-          <div class="cp-de">${esc(it.de)}</div>${it.alt ? `<button class="cp-alt" id="cpAlt" type="button">${L.code === "ja" ? "읽기 보기" : "병음 보기"}</button>` : ""}<div class="q-sub">${esc(it.ko || "")}</div></div>
+          <div class="cp-de">${esc(it.de)}</div>${it.alt || it.pr ? `<button class="cp-alt" id="cpAlt" type="button">${L.code === "ja" ? "읽기·발음 보기" : "병음 보기"}</button>` : ""}<div class="q-sub">${esc(it.ko || "")}</div></div>
         <div id="cpIn"></div><div id="cpRes" class="cp-res"></div>
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="cpPrev" ${i ? "" : "disabled"}>← 이전</button><button class="btn btn-ghost btn-sm" id="cpSkip">${i + 1 < items.length ? "건너뛰기 →" : doneLabel}</button></div>`;
       setTimeout(() => Speech.speak(it.say || it.de, { btn: $(".cp-card .speak-btn") }), 200);
-      if (it.alt) $("#cpAlt").onclick = (e) => { e.currentTarget.textContent = it.alt; e.currentTarget.classList.add("on"); };
+      if (it.alt || it.pr) $("#cpAlt").onclick = (e) => { e.currentTarget.textContent = it.pr || it.alt; e.currentTarget.classList.add("on"); };
       const inp = answerInput({
         placeholder: (it.say ? "위 단어를 그대로 따라 써 보세요" : "위 문장을 그대로 따라 써 보세요"), mic: false,
         onSubmit: ({ text }) => {
@@ -1178,6 +1191,7 @@
     view.innerHTML = `
       <div class="page-head"><h1>단어</h1><p>외운 단어 <b>${knownN.toLocaleString()}</b> / ${ALL_WORDS.length.toLocaleString()}</p></div>
       <a class="v-book" href="#/vocab/list"><span class="vb-ico">📖</span><div class="vb-t"><b>단어장</b><small>${ALL_WORDS.length.toLocaleString()}단어 · ${L.code === "ja" ? "あいう" : "ABC"}순 · 레벨별 · 주제별</small></div><span class="vb-go">›</span></a>
+      ${L.code === "ja" ? `<a class="v-book" href="#/kana"><span class="vb-ico">あ</span><div class="vb-t"><b>히라가나·가타카나 읽기</b><small>50음도 · 탁음 · 요음 · 읽는 규칙</small></div><span class="vb-go">›</span></a>` : ""}
       <div class="v-duo">
         <a href="#/vocab/saved" style="--c:#FFB547"><span class="e">★</span><span><b>${savedN}</b><small>내 단어장</small></span></a>
         <a href="#/vocab/wrong" style="--c:#FF7A59"><span class="e">📝</span><span><b>${wrongCount}</b><small>오답노트</small></span></a>
@@ -1279,7 +1293,7 @@
   function dictTrace() {
     if (!TRACE || !TRACE.ws.length) return (location.hash = "#/vocab/list");
     const T = TRACE;
-    const items = T.ws.map((w) => ({ de: w.de.replace(/\s*\(.*?\)\s*/g, " ").trim(), say: w.de, ko: w.ko, alt: w.py || null }));
+    const items = T.ws.map((w) => ({ de: w.de.replace(/\s*\(.*?\)\s*/g, " ").trim(), say: w.de, ko: w.ko, alt: w.py || null, pr: L.code === "ja" ? [w.py, jaPron(w)].filter(Boolean).join(" · ") : null }));
     copyRunner({ items, title: "✍️ 단어 따라 쓰기", exitHref: T.back, doneLabel: "끝 →", onDone: () => { toast("✍️ 따라 쓰기 완료!"); location.hash = T.back; } });
   }
   function wordList(level) {
@@ -1744,11 +1758,38 @@
   }
 
   /* ================= GRAMMAR ================= */
+  // 히라가나·가타카나 표: 칸을 누르면 소리를 들려줘요
+  function kanaChart(mode) {
+    const K = window.Kana; if (!K) return home();
+    const kk = mode === "kata", conv = (h) => (kk ? K.kata(h) : h);
+    const ROWS = [["あ", "い", "う", "え", "お"], ["か", "き", "く", "け", "こ"], ["さ", "し", "す", "せ", "そ"], ["た", "ち", "つ", "て", "と"], ["な", "に", "ぬ", "ね", "の"], ["は", "ひ", "ふ", "へ", "ほ"], ["ま", "み", "む", "め", "も"], ["や", "", "ゆ", "", "よ"], ["ら", "り", "る", "れ", "ろ"], ["わ", "", "", "", "を"], ["ん", "", "", "", ""]];
+    const D = [["が", "ぎ", "ぐ", "げ", "ご"], ["ざ", "じ", "ず", "ぜ", "ぞ"], ["だ", "ぢ", "づ", "で", "ど"], ["ば", "び", "ぶ", "べ", "ぼ"], ["ぱ", "ぴ", "ぷ", "ぺ", "ぽ"]];
+    const Y = [["きゃ", "きゅ", "きょ"], ["しゃ", "しゅ", "しょ"], ["ちゃ", "ちゅ", "ちょ"], ["にゃ", "にゅ", "にょ"], ["ひゃ", "ひゅ", "ひょ"], ["みゃ", "みゅ", "みょ"], ["りゃ", "りゅ", "りょ"], ["ぎゃ", "ぎゅ", "ぎょ"], ["じゃ", "じゅ", "じょ"], ["びゃ", "びゅ", "びょ"], ["ぴゃ", "ぴゅ", "ぴょ"]];
+    const cell = (h) => { if (!h) return `<span class="kc-cell e"></span>`; const [ro, ko] = K.pron(h).split(" · "); return `<button class="kc-cell" data-say="${h}"><b lang="ja">${conv(h)}</b><small>${ro} · ${ko}</small></button>`; };
+    const grid = (rows, n) => `<div class="kc-grid" style="--n:${n}">${rows.map((r) => r.map(cell).join("")).join("")}</div>`;
+    const ex = (w, ko) => `<button class="kc-ex" data-say="${w}"><b lang="ja">${w}</b><small>${K.pron(w)} · ${ko}</small></button>`;
+    view.innerHTML = `
+      <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${kk ? "가타카나" : "히라가나"} 읽기</h1><p>칸을 누르면 소리가 나요 · 아래 한글은 비슷한 소리예요</p></div>
+      <div class="segmented" style="margin-bottom:12px"><button class="${kk ? "" : "on"}" onclick="location.hash='#/kana/hira'">히라가나 あ</button><button class="${kk ? "on" : ""}" onclick="location.hash='#/kana/kata'">가타카나 ア</button></div>
+      <div class="card kc-tip">${kk ? "가타카나는 히라가나와 소리가 같고 모양만 달라요. 주로 <b>외래어</b>(コーヒー 커피), 외국 이름, 강조할 때 써요." : "히라가나는 일본어의 기본 글자예요. 조사·어미, 한자 읽기를 쓸 때 써요. 한 글자 = 한 박자예요."}</div>
+      <h3 class="kc-h">기본 50음</h3>${grid(ROWS, 5)}
+      <h3 class="kc-h">탁음·반탁음 <small>゛ 붙이면 탁한 소리, ゜ 는 p 소리</small></h3>${grid(D, 5)}
+      <h3 class="kc-h">요음 <small>작은 ゃ·ゅ·ょ 를 붙여 한 박자로</small></h3>${grid(Y, 3)}
+      <h3 class="kc-h">읽는 규칙</h3>
+      <div class="card kc-rules">
+        <p><b>작은 っ</b> = 다음 소리를 한 박자 멈췄다가 세게 (받침 ㅅ 느낌).</p>${ex("きって", "우표")}${ex("ちょっと", "잠깐")}
+        <p><b>ー / 장음</b> = 앞 소리를 한 박자 길게. お단+う, え단+い 도 길게 읽어요.</p>${ex(conv("コーヒー"), "커피")}${ex("せんせい", "선생님")}${ex("がっこう", "학교")}
+        <p><b>ん</b> = 받침 ㄴ·ㅁ·ㅇ 처럼, 그것만으로 한 박자예요.</p>${ex("しんぶん", "신문")}${ex("にほん", "일본")}
+        <p><b>조사 は·へ·を</b> 는 각각 <b>wa · e · o</b> 로 읽어요.</p><button class="kc-ex" data-say="わたしは"><b lang="ja">わたしは</b><small>watashi wa · 와타시와 · 나는</small></button>
+      </div>`;
+    $$("[data-say]", view).forEach((b) => (b.onclick = () => Speech.speak(b.dataset.say)));
+  }
   function grammarHome() {
     // 학습지 주차(week)가 있으면 그 순서대로 (프랑스어: 가벼운학습지 커리큘럼)
     const groups = LEVELS.map((L) => ({ L, items: GRAMMAR.filter((g) => g.level === L).sort((a, b) => (a.week || 0) - (b.week || 0)) })).filter((g) => g.items.length);
     view.innerHTML = `
       <div class="page-head"><h1>문법</h1><p>짧게 배우고, 익숙해질 때까지 반복해요</p></div>
+      ${L.code === "ja" ? `<a class="card kana-link" href="#/kana"><b>あ ア</b><span>히라가나·가타카나 읽는 법부터 보기</span><i>›</i></a>` : ""}
       ${(() => { const t = GRAMMAR.reduce((a, g) => { const m = gMastery(g); a[0] += m.mastered; a[1] += m.total; return a; }, [0, 0]);
         return `<div class="card gm-card"><div class="row-between"><b>🧠 익힌 문법 문제</b><b>${t[0]} / ${t[1]}</b></div><div class="gm-bar"><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></div><p class="small muted">한 문제를 <b>3번 연속</b> 맞히면 '익힘'이 돼요. 틀린 문제는 더 자주 다시 나와요.</p></div>`; })()}
       ${groups.map((g) => `

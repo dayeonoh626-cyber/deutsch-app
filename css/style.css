@@ -1604,3 +1604,18 @@ body.in-game .gm-sub { margin: 4px 2px 10px; }
 .fl-learn { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; min-height: 28px; }
 .fl-learn span { padding: 4px 10px; border-radius: 99px; background: var(--card); border: 1.5px solid var(--dc); font-size: 13px; }
 .fl-learn small { color: var(--muted); }
+/* 일본어 발음 칩 · 가나 표 */
+.ja-pr { display: inline-block; margin-left: 6px; padding: 1px 8px; border: 1px dashed var(--line); border-radius: 99px; background: none; color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; vertical-align: middle; line-height: 1.6; }
+.ja-pr.on { border-style: solid; border-color: transparent; background: var(--primary-soft, #FFE6DA); color: var(--accent); font-size: 12.5px; }
+.kana-link { display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; text-decoration: none; color: var(--ink); }
+.kana-link b { font-size: 22px; } .kana-link span { flex: 1; font-weight: 700; } .kana-link i { font-style: normal; color: var(--muted); font-size: 20px; }
+.kc-tip { font-size: 14px; line-height: 1.6; margin-bottom: 6px; }
+.kc-h { margin: 18px 2px 8px; font-size: 16px; } .kc-h small { font-weight: 500; color: var(--muted); font-size: 12.5px; margin-left: 6px; }
+.kc-grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
+.kc-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 62px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; padding: 4px 2px; }
+.kc-cell b { font-size: 24px; line-height: 1.1; } .kc-cell small { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.kc-cell.e { border: 0; background: none; }
+.kc-cell:active { transform: scale(.96); }
+.kc-rules p { margin: 12px 0 6px; line-height: 1.55; font-size: 14px; } .kc-rules p:first-child { margin-top: 0; }
+.kc-ex { display: inline-flex; flex-direction: column; align-items: flex-start; margin: 0 6px 6px 0; padding: 6px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.kc-ex b { font-size: 17px; } .kc-ex small { color: var(--muted); font-size: 12px; }
