@@ -169,3 +169,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 2026-12-09: 글자 퀴즈(#/kana/quiz/hira|kata|mix, #/abc/quiz) — 글자→읽기·읽기→글자 4지선다, 틀린 글자는 끝에 다시, 결과에 헷갈린 글자. 글자표 맨 위에 퀴즈 버튼.
 - 2026-12-09: 아랍어 게임 🪵 우드 블록 단어(js/games-block.js, GAME_EXT.ar) — 줄 지우면 단어 열림. games.js $$ 사라진 버그(게임 화면 전부 빈 화면) 고침.
 - 2026-12-09: 러시아어 게임 🫧 단어 버블 슈터(js/games-bubble.js, GAME_EXT.ru) — 색=단어, 장전된 버블 단어를 읽어 줌.
+- 2026-12-09: 스페인어 게임 🍭 단어 매치3(js/games-match3.js, GAME_EXT.es) — 색=단어, 단어마다 목표 개수 모으기. 이제 8개 언어 모두 게임 있음.
