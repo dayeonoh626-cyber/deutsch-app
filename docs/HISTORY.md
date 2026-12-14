@@ -170,3 +170,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 2026-12-09: 아랍어 게임 🪵 우드 블록 단어(js/games-block.js, GAME_EXT.ar) — 줄 지우면 단어 열림. games.js $$ 사라진 버그(게임 화면 전부 빈 화면) 고침.
 - 2026-12-09: 러시아어 게임 🫧 단어 버블 슈터(js/games-bubble.js, GAME_EXT.ru) — 색=단어, 장전된 버블 단어를 읽어 줌.
 - 2026-12-09: 스페인어 게임 🍭 단어 매치3(js/games-match3.js, GAME_EXT.es) — 색=단어, 단어마다 목표 개수 모으기. 이제 8개 언어 모두 게임 있음.
+- 2026-12-14: 독일어 무음 모드 점검 — 모든 단어·예문·문법·회화·연습 정답 문장 녹음 있음(fish_tts.mjs missing). 효과음·축하음도 Speech.hold()로 무음 모드에서 들리게. 오늘의 레슨 문법: 모든 섹션(설명·표·팁·예문) 요약 → 예문 따라 쓰기 → 퀴즈. 회화 따라 쓰기는 상대방 대사까지 전부.

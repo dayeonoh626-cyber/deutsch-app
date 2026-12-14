@@ -24,6 +24,7 @@
   let ac = null;
   function tone(freqs, { dur = 0.12, type = "sine", gap = 0.07, vol = 0.12, slide = 0 } = {}) {
     if (localStorage.getItem(MUTE) === "1") return;
+    try { window.Speech && Speech.hold && Speech.hold(); } catch (e) {}
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
       if (ac.state !== "running") ac.resume();

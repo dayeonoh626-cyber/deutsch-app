@@ -1647,3 +1647,7 @@ html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
 .options.lq-grid .opt .n { display: none; }
 .lq-head { margin-bottom: 8px; } .lq-head h1 { font-size: 24px; margin: 2px 0; } .lq-head p { margin: 0; font-size: 14px; }
 .lq-card .lq-big { font-size: 52px; }
+
+/* 오늘의 레슨 문법 요약: 표·팁 */
+.gi-tbl { overflow-x: auto; margin: 8px 0; } .gi-tbl table { border-collapse: collapse; font-size: 13px; width: 100%; } .gi-tbl th, .gi-tbl td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; } .gi-tbl th { background: var(--bg-soft); }
+.gi-tip { background: var(--sun-soft); border-radius: 10px; padding: 8px 10px; font-size: 14px; }

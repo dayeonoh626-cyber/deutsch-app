@@ -696,16 +696,23 @@
       // 퀴즈 전에 그 문법을 한 장으로 짧게 보여 줘요
       const g = GRAMMAR.find((x) => x.id === D.gid);
       if (g) {
-        const secs = (g.sections || []).slice(0, 2).map((x) => `
-          <div class="card gi-sec"><b class="gi-h">${x.h || ""}</b>${(x.p || []).map((p) => `<p>${p}</p>`).join("")}
+        const tbl = (t) => t && t.rows ? `<div class="gi-tbl"><table>${t.head ? `<tr>${t.head.map((h) => `<th>${h}</th>`).join("")}</tr>` : ""}${t.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>` : "";
+        const secs = (g.sections || []).map((x) => `
+          <div class="card gi-sec"><b class="gi-h">${x.h || ""}</b>${(x.p || []).map((p) => `<p>${p}</p>`).join("")}${tbl(x.table)}${x.tip ? `<p class="gi-tip">💡 ${x.tip}</p>` : ""}
           ${(x.examples || []).slice(0, 2).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div><div class="small">${esc(k || "")}</div></div></div>`).join("")}</div>`).join("");
         view.innerHTML = `
           <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:0%"></i></div><span class="count">설명</span></div>
           <div class="gi-head"><span class="gi-emo">${g.emoji || "🧠"}</span><div><small>오늘의 문법 · ${esc(g.level || "")}</small><h2>${esc(g.title)}</h2>${g.sub ? `<p class="muted">${esc(g.sub)}</p>` : ""}</div></div>
           ${secs}
-          <button class="btn btn-block" id="giGo" style="margin-top:14px">이해했어요, 퀴즈 풀기 →</button>
+          <button class="btn btn-block" id="giGo" style="margin-top:14px">이해했어요, 예문 따라 쓰기 →</button>
           <a class="btn btn-ghost btn-block" href="#/grammar/${g.id}" style="margin-top:8px">자세한 설명 보기</a>`;
-        $("#giGo").onclick = () => { D.gIntro = D.gid; save(); grammarPractice(D.gid, "ten", true); };
+        $("#giGo").onclick = () => {
+          const items = [];
+          (g.sections || []).forEach((x) => (x.examples || []).slice(0, 2).forEach(([t, k]) => items.push({ de: t, ko: k || "" })));
+          const go = () => { D.gIntro = D.gid; save(); grammarPractice(D.gid, "ten", true); };
+          if (!items.length) return go();
+          copyRunner({ items: items.slice(0, 6), title: "✍️ 예문 따라 쓰기", exitHref: "#/", doneLabel: "퀴즈 풀기 →", onDone: go });
+        };
         return;
       }
     }
@@ -779,14 +786,14 @@
           <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button></div>
           <div class="tr">${esc(l.ko)}</div>
         </div>`).join("")}</div>
-      <button class="btn btn-block" id="toCopy" style="margin-top:10px">✍️ 내 대사 따라 쓰기 →</button>`;
+      <button class="btn btn-block" id="toCopy" style="margin-top:10px">✍️ 모든 대사 따라 쓰기 →</button>`;
     $("#playAll").onclick = () => playLines(lines, $("#dlg"), $("#playAll"));
     $("#toCopy").onclick = () => {
       Speech.stop();
       const items = [];
-      lines.forEach((l, i) => { if (l.me) items.push({ de: l.de, ko: l.ko, ctx: i && !lines[i - 1].me ? lines[i - 1].de : "", ctxWho: s.emoji + " 상대방" }); });
+      lines.forEach((l, i) => items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }));
       D.pos = D.pos || {};
-      copyRunner({ items, title: "✍️ 내 대사 따라 쓰기", exitHref: "#/", doneLabel: "회화 끝 →", start: D.pos.talk || 0, onIndex: (k) => { D.pos.talk = k; save(); },
+      copyRunner({ items, title: "✍️ 모든 대사 따라 쓰기", exitHref: "#/", doneLabel: "회화 끝 →", start: D.pos.talk || 0, onIndex: (k) => { D.pos.talk = k; save(); },
         onDone: () => { delete D.pos.talk; stepMark("talk"); addXP(10); location.hash = nextStepHref(); } });
     };
     if ((D.pos || {}).talk) $("#toCopy").click(); // 따라 쓰다 나갔으면 바로 이어서
@@ -862,6 +869,7 @@
   function celebrate() {
     try { if (navigator.vibrate) navigator.vibrate([70, 50, 70, 50, 70, 90, 260]); } catch (e) {}
     try {
+      try { Speech.hold && Speech.hold(); } catch (e) {}
       const AC = window.AudioContext || window.webkitAudioContext;
       const ac = new AC(), t0 = ac.currentTime + 0.02;
       [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, k) => {
@@ -2349,7 +2357,7 @@
         <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 <span style="font-weight:400">(누르면 들려요)</span></div>
         ${kwChips(g.keywords)}
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll">▶ 대화 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div>
-        <button class="btn btn-ghost btn-sm btn-block" id="copyMine" style="margin-top:8px">✍️ 내 대사 따라 쓰기</button>
+        <button class="btn btn-ghost btn-sm btn-block" id="copyMine" style="margin-top:8px">✍️ 모든 대사 따라 쓰기</button>
       </div>
       <div class="dlg" id="dlg">${lines.map((l, i) => `
         <div class="msg ${l.me ? "me" : "them"}" data-i="${i}">
@@ -2374,8 +2382,8 @@
       Speech.stop();
       const back = location.hash;
       const items = [];
-      lines.forEach((l, i) => { if (l.me) items.push({ de: l.de, ko: l.ko, ctx: i && !lines[i - 1].me ? lines[i - 1].de : "", ctxWho: s.emoji + " 상대방" }); });
-      copyRunner({ items, title: "✍️ 내 대사 따라 쓰기", exitHref: back, doneLabel: "끝 →", onDone: () => { addXP(5); toast("✍️ 따라 쓰기 완료!"); route(); } });
+      lines.forEach((l, i) => items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }));
+      copyRunner({ items, title: "✍️ 모든 대사 따라 쓰기", exitHref: back, doneLabel: "끝 →", onDone: () => { addXP(5); toast("✍️ 따라 쓰기 완료!"); route(); } });
     };
   }
 

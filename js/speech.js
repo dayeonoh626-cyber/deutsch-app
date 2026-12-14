@@ -430,6 +430,8 @@ window.Speech = (function () {
 
   return {
     speak,
+    // 효과음(Web Audio)도 아이폰 무음 모드에서 들리게: 잠깐 'playback' 세션을 잡았다 놓아요
+    hold() { holdSession(); releaseSession(); },
     hashText,
     get fishKey() { return fishKey(); },
     setFishKey(k) { k ? localStorage.setItem("deutsch-app-fish-key", k.trim()) : localStorage.removeItem("deutsch-app-fish-key"); },
