@@ -47,10 +47,13 @@ try:
       pg.wait_for_timeout(150); pg.click(".feedback.show button.btn-block"); pg.wait_for_timeout(200)
     print("grammar res:", pg.inner_text("#view")[:80].replace("\n"," | "))
     pg.click("a.btn >> nth=0"); pg.wait_for_timeout(700); print("->", pg.evaluate("location.hash"))
-    pg.click("#toCopy"); pg.wait_for_timeout(600)
-    for k in range(40):
-      if not pg.query_selector(".cp-de"): break
-      t = pg.inner_text(".cp-de"); pg.fill("#cpIn input", t); pg.keyboard.press("Enter"); pg.wait_for_timeout(900)
+    for part in range(2):
+      if not pg.query_selector("#toCopy"): break
+      print("talk part", pg.inner_text(".quiz-top .count"))
+      pg.click("#toCopy"); pg.wait_for_timeout(600)
+      for k in range(40):
+        if not pg.query_selector(".cp-de"): break
+        t = pg.inner_text(".cp-de"); pg.fill("#cpIn input", t); pg.keyboard.press("Enter"); pg.wait_for_timeout(900)
     print("after talk", pg.evaluate("location.hash"))
     pg.click("#qSkip"); pg.wait_for_timeout(700); print("after skip", pg.evaluate("location.hash"))
     if "review" in pg.evaluate("location.hash"):

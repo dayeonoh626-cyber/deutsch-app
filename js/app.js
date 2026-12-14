@@ -784,22 +784,27 @@
   function lessonTalk(D) {
     const s = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]);
     if (!s) { stepMark("talk"); return (location.hash = nextStepHref()); }
-    const di = D.sit[1], g = s.dialogues[di] || s.dialogues[0];
-    const di2 = (di + 1) % s.dialogues.length, g2 = s.dialogues.length > 1 ? s.dialogues[di2] : null;
-    const forms = kwForms(g.keywords.concat(g2 ? g2.keywords : []));
+    const di = D.sit[1];
+    const di2 = (di + 1) % s.dialogues.length;
+    const parts = s.dialogues.length > 1 ? [di, di2] : [di];
+    D.pos = D.pos || {};
+    const part = Math.min(D.pos.talkPart || 0, parts.length - 1); // 회화 1 → 끝나면 회화 2
+    const g = s.dialogues[parts[part]] || s.dialogues[0];
+    const forms = kwForms(g.keywords);
     const st = (S.talk[s.id] = S.talk[s.id] || {});
-    st.dlgs = Object.assign(st.dlgs || {}, { [di]: true }, g2 ? { [di2]: true } : {});
+    st.dlgs = Object.assign(st.dlgs || {}, { [parts[part]]: true });
     save();
-    const toL = (gg, part) => gg.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko, part } : { me: true, de: l.model, ko: meKo(l.hint), part }));
-    const lines = toL(g, 0).concat(g2 ? toL(g2, 1) : []);
+    const lines = g.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko } : { me: true, de: l.model, ko: meKo(l.hint) }));
+    const multi = parts.length > 1, last = part === parts.length - 1;
+    const tag = multi ? `회화 ${part + 1}/${parts.length}` : "회화";
     view.innerHTML = `
-      <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:30%"></i></div><span class="count">회화</span></div>
+      <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:${multi ? (part ? 60 : 20) : 30}%"></i></div><span class="count">${tag}</span></div>
       <div class="card" style="margin-bottom:14px">
-        <div class="row" style="gap:10px"><div class="emo" style="font-size:24px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:${s.color}">${s.emoji}</div><div><b style="font-size:17px">${esc(s.title)} · ${esc(g.title)}</b><div class="small muted">${esc(g.scene)}</div></div></div>
-        ${kwChips(g.keywords)}${g2 ? `<div class="small muted" style="margin-top:10px">이어서 2️⃣ ${esc(g2.title)} · ${esc(g2.scene)}</div>${kwChips(g2.keywords)}` : ""}
+        <div class="row" style="gap:10px"><div class="emo" style="font-size:24px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:${s.color}">${s.emoji}</div><div>${multi ? `<div class="small" style="font-weight:700;color:var(--primary)">${part ? "2️⃣" : "1️⃣"} ${tag}</div>` : ""}<b style="font-size:17px">${esc(s.title)} · ${esc(g.title)}</b><div class="small muted">${esc(g.scene)}</div></div></div>
+        ${kwChips(g.keywords)}
         <button class="btn btn-sm btn-block" id="playAll" style="margin-top:12px">▶ 대화 전체 듣기</button>
       </div>
-      <div class="dlg" id="dlg">${lines.map((l, i) => `${g2 && i && l.part !== lines[i - 1].part ? `<div class="dlg-sep">2️⃣ ${esc(g2.title)}</div>` : ""}
+      <div class="dlg" id="dlg">${lines.map((l, i) => `
         <div class="msg ${l.me ? "me" : "them"}" data-i="${i}">
           <div class="who">${l.me ? "🙋 나" : s.emoji + " 상대방"}</div>
           <div class="bub">${markKw(l.de, forms)}</div>
@@ -812,12 +817,15 @@
     $("#toCopy").onclick = () => {
       Speech.stop();
       const items = [];
-      lines.forEach((l, i) => { const prev = i && lines[i - 1].part === l.part ? lines[i - 1] : null; items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ctx: prev ? prev.de : "", ctxWho: prev && prev.me ? "🙋 나" : s.emoji + " 상대방" }); });
-      D.pos = D.pos || {};
-      copyRunner({ items, title: "✍️ 모든 대사 따라 쓰기", exitHref: "#/", doneLabel: "회화 끝 →", start: D.pos.talk || 0, onIndex: (k) => { D.pos.talk = k; save(); },
-        onDone: () => { delete D.pos.talk; stepMark("talk"); addXP(10); location.hash = nextStepHref(); } });
+      lines.forEach((l, i) => items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }));
+      copyRunner({ items, title: `✍️ ${multi ? tag + " · " : ""}모든 대사 따라 쓰기`, exitHref: "#/", doneLabel: last ? "회화 끝 →" : "회화 2로 →", start: D.pos.talk || 0, onIndex: (k) => { D.pos.talk = k; save(); },
+        onDone: () => {
+          delete D.pos.talk;
+          if (!last) { D.pos.talkPart = part + 1; save(); window.scrollTo(0, 0); return lessonTalk(D); }
+          delete D.pos.talkPart; stepMark("talk"); addXP(10); location.hash = nextStepHref();
+        } });
     };
-    if ((D.pos || {}).talk) $("#toCopy").click(); // 따라 쓰다 나갔으면 바로 이어서
+    if (D.pos.talk) $("#toCopy").click(); // 따라 쓰다 나갔으면 바로 이어서
   }
   // 대화 전체 듣기 (재생/멈춤)
   async function playLines(lines, dlg, btn) {
