@@ -72,6 +72,7 @@ function collect(kind) {
         (d.keywords || []).forEach(([de]) => add(de.replace(/…/g, ""), "ben"));
       }
       s.phrases.forEach(([de]) => add(de, "w528"));
+      (s.variants || []).concat((W.SITU_VARIANTS || {})[s.id] || []).forEach((v) => (v.phrases || []).forEach(([de]) => add(de, "w528")));
     }
   }
   if (kind === "vocab" || kind === "all") {

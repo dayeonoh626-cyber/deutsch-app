@@ -1651,3 +1651,7 @@ html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
 /* 오늘의 레슨 문법 요약: 표·팁 */
 .gi-tbl { overflow-x: auto; margin: 8px 0; } .gi-tbl table { border-collapse: collapse; font-size: 13px; width: 100%; } .gi-tbl th, .gi-tbl td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; } .gi-tbl th { background: var(--bg-soft); }
 .gi-tip { background: var(--sun-soft); border-radius: 10px; padding: 8px 10px; font-size: 14px; }
+
+/* 약간 다른 상황이라면? */
+.var-card summary { cursor: pointer; list-style: none; } .var-card summary::after { content: ' ›'; color: var(--muted); }
+.var-card[open] summary::after { content: ' ⌄'; } .var-card .ex { margin-top: 8px; }

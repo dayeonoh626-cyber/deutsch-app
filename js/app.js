@@ -2338,7 +2338,18 @@
           <div class="num">${d[i] || (i === 0 && (S.talk[s.id] || {}).dialog) ? "✓" : i + 1}</div>
           <div style="flex:1;min-width:0"><h3>${esc(g.title)}</h3><p>${esc(g.scene)}</p>
             <div class="small" style="margin-top:6px;color:var(--muted)">${g.keywords.map((k) => esc(k[0])).join(" · ")}</div></div>
-        </a>`).join("")}</div>`;
+        </a>`).join("")}</div>${variantsHtml(s)}`;
+    $$("[data-say]", body).forEach((b) => (b.onclick = () => Speech.speak(b.dataset.say)));
+  }
+  /* 🔀 약간 다른 상황이라면? — 조건이 조금 바뀔 때(문이 닫혔다면, 전화로 한다면…) 쓰는 표현.
+     s.variants 또는 window.SITU_VARIANTS[상황 id] = [{ q, tip, phrases:[[외국어, 한국어]] }] */
+  function variantsHtml(s) {
+    const vs = (s.variants || []).concat((window.SITU_VARIANTS || {})[s.id] || []);
+    if (!vs.length) return "";
+    return `<h3 class="section-title" style="margin-top:18px">🔀 약간 다른 상황이라면?</h3>
+      <div class="stack">${vs.map((v) => `<details class="card var-card"><summary><b>${esc(v.q)}</b></summary>
+        ${v.tip ? `<p class="small">${v.tip}</p>` : ""}
+        ${(v.phrases || []).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div><div class="small muted">${esc(k || "")}</div></div></div>`).join("")}</details>`).join("")}</div>`;
   }
 
   function talkDialog(s, body, di) {
