@@ -1657,3 +1657,5 @@ html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
 .var-card[open] summary::after { content: ' ⌄'; } .var-card .ex { margin-top: 8px; }
 .var-card .ex { display: flex; gap: 10px; align-items: center; }
 .var-card .ex > button { flex: none; }
+.dlg-sep { text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); margin: 18px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.gift-page { padding-top: 22dvh; }

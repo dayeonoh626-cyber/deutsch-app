@@ -457,10 +457,10 @@
   window.addEventListener("storage", () => updateStreak());
 
   /* ================= HOME · 🗺️ 레슨 코스 (듀오링고식) =================
-     레벨마다 레슨이 정해진 개수만큼 있어요 (새 단어 10개씩). A1을 다 끝내면 자동으로 A2로.
+     레벨마다 레슨이 정해진 개수만큼 있어요 (새 단어 20개씩). A1을 다 끝내면 자동으로 A2로.
      레슨 하나 = 새 단어 → 단어 퀴즈 → 문법 → 회화 → 듣기 → 복습 (약 30분 정도 분량).
      단어·문법 탭에서 따로 공부한 건 레슨 진도에는 안 들어가고, 학습 기록(외운 단어·오답·문법 익힘)에만 남아요. */
-  const WPL = 10; // 레슨 하나에 새 단어 수
+  const WPL = 20; // 레슨 하나에 새 단어 수 (예전 10 → 20)
   /* 레슨 단계 선 아이콘 (탭바와 같은 굵기) */
   const STEP_ICO = {
     learn: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>`,
@@ -473,19 +473,25 @@
     check: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 12.5 4 4 9-9"/></svg>`,
   };
   const LESSON_STEPS = [
-    { id: "learn", emo: "✨", t: "새 단어", min: 6, c: "#FFB547" },
-    { id: "quiz", emo: "🎯", t: "단어 퀴즈", min: 4, c: "#FF7A59" },
-    { id: "grammar", emo: "🧠", t: "문법", min: 7, c: "#8C6CF2" },
-    { id: "talk", emo: "💬", t: "회화", min: 6, c: "#2FB57C" },
-    { id: "listen", emo: "🎧", t: "듣기", min: 3, c: "#3A8DFF" },
-    { id: "review", emo: "🔁", t: "복습", min: 4, c: "#E2559C" },
+    { id: "learn", emo: "✨", t: "새 단어", min: 12, c: "#FFB547" },
+    { id: "quiz", emo: "🎯", t: "단어 퀴즈", min: 8, c: "#FF7A59" },
+    { id: "grammar", emo: "🧠", t: "문법", min: 15, c: "#8C6CF2" },
+    { id: "talk", emo: "💬", t: "회화", min: 12, c: "#2FB57C" },
+    { id: "listen", emo: "🎧", t: "듣기", min: 6, c: "#3A8DFF" },
+    { id: "review", emo: "🔁", t: "복습", min: 8, c: "#E2559C" },
   ];
   const courseLevels = () => LEVELS.filter((l) => (VOCAB[l] || []).length);
   const lessonsIn = (lv) => Math.ceil((VOCAB[lv] || []).length / WPL);
   function course() {
     const lvs = courseLevels();
-    if (!S.course) S.course = { lv: S.settings.dailyLevel || (S.placement && S.placement.level) || lvs[0] || "A1", done: {} };
+    if (!S.course) S.course = { lv: S.settings.dailyLevel || (S.placement && S.placement.level) || lvs[0] || "A1", done: {}, wpl: WPL };
     const C = S.course;
+    if ((C.wpl || 10) !== WPL) { // 레슨 크기가 바뀌면 배운 단어 위치에 맞게 레슨 번호를 바꿔요
+      const r = (C.wpl || 10) / WPL;
+      Object.keys(C.done || {}).forEach((l) => (C.done[l] = Math.floor(C.done[l] * r)));
+      Object.keys(C.at || {}).forEach((l) => (C.at[l] = Math.floor(C.at[l] * r)));
+      C.wpl = WPL; S.lesson = null;
+    }
     if (!lvs.includes(C.lv)) C.lv = lvs[0] || "A1";
     C.at = C.at || {};
     // 레벨 레슨을 다 끝내면 다음 레벨로 자동 이동
@@ -515,8 +521,8 @@
     if (!S.lesson || S.lesson.lv !== C.lv || S.lesson.k !== k) {
       const P = lessonPlan(C.lv, Math.min(k, lessonsIn(C.lv) - 1));
       const mine = new Set(P.words);
-      const wrongIds = shuffle(Object.keys(S.wrong)).filter((id) => wordById(id) && !mine.has(id)).slice(0, 6);
-      const knownIds = shuffle(Object.keys(S.vocab.known).filter((id) => !mine.has(id) && !wrongIds.includes(id) && wordById(id))).slice(0, 8 - wrongIds.length);
+      const wrongIds = shuffle(Object.keys(S.wrong)).filter((id) => wordById(id) && !mine.has(id)).slice(0, 10);
+      const knownIds = shuffle(Object.keys(S.vocab.known).filter((id) => !mine.has(id) && !wrongIds.includes(id) && wordById(id))).slice(0, 16 - wrongIds.length);
       S.lesson = { ...P, k, review: [...wrongIds, ...knownIds], done: {}, pos: {} };
       save();
     }
@@ -708,10 +714,10 @@
           <a class="btn btn-ghost btn-block" href="#/grammar/${g.id}" style="margin-top:8px">자세한 설명 보기</a>`;
         $("#giGo").onclick = () => {
           const items = [];
-          (g.sections || []).forEach((x) => (x.examples || []).slice(0, 2).forEach(([t, k]) => items.push({ de: t, ko: k || "" })));
+          (g.sections || []).forEach((x) => (x.examples || []).slice(0, 3).forEach(([t, k]) => items.push({ de: t, ko: k || "" })));
           const go = () => { D.gIntro = D.gid; save(); grammarPractice(D.gid, "ten", true); };
           if (!items.length) return go();
-          copyRunner({ items: items.slice(0, 6), title: "✍️ 예문 따라 쓰기", exitHref: "#/", doneLabel: "퀴즈 풀기 →", onDone: go });
+          copyRunner({ items: items.slice(0, 12), title: "✍️ 예문 따라 쓰기", exitHref: "#/", doneLabel: "퀴즈 풀기 →", onDone: go });
         };
         return;
       }
@@ -767,19 +773,21 @@
     const s = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]);
     if (!s) { stepMark("talk"); return (location.hash = nextStepHref()); }
     const di = D.sit[1], g = s.dialogues[di] || s.dialogues[0];
-    const forms = kwForms(g.keywords);
+    const di2 = (di + 1) % s.dialogues.length, g2 = s.dialogues.length > 1 ? s.dialogues[di2] : null;
+    const forms = kwForms(g.keywords.concat(g2 ? g2.keywords : []));
     const st = (S.talk[s.id] = S.talk[s.id] || {});
-    st.dlgs = Object.assign(st.dlgs || {}, { [di]: true });
+    st.dlgs = Object.assign(st.dlgs || {}, { [di]: true }, g2 ? { [di2]: true } : {});
     save();
-    const lines = g.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko } : { me: true, de: l.model, ko: meKo(l.hint) }));
+    const toL = (gg, part) => gg.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko, part } : { me: true, de: l.model, ko: meKo(l.hint), part }));
+    const lines = toL(g, 0).concat(g2 ? toL(g2, 1) : []);
     view.innerHTML = `
       <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:30%"></i></div><span class="count">회화</span></div>
       <div class="card" style="margin-bottom:14px">
         <div class="row" style="gap:10px"><div class="emo" style="font-size:24px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:${s.color}">${s.emoji}</div><div><b style="font-size:17px">${esc(s.title)} · ${esc(g.title)}</b><div class="small muted">${esc(g.scene)}</div></div></div>
-        ${kwChips(g.keywords)}
+        ${kwChips(g.keywords)}${g2 ? `<div class="small muted" style="margin-top:10px">이어서 2️⃣ ${esc(g2.title)} · ${esc(g2.scene)}</div>${kwChips(g2.keywords)}` : ""}
         <button class="btn btn-sm btn-block" id="playAll" style="margin-top:12px">▶ 대화 전체 듣기</button>
       </div>
-      <div class="dlg" id="dlg">${lines.map((l, i) => `
+      <div class="dlg" id="dlg">${lines.map((l, i) => `${g2 && i && l.part !== lines[i - 1].part ? `<div class="dlg-sep">2️⃣ ${esc(g2.title)}</div>` : ""}
         <div class="msg ${l.me ? "me" : "them"}" data-i="${i}">
           <div class="who">${l.me ? "🙋 나" : s.emoji + " 상대방"}</div>
           <div class="bub">${markKw(l.de, forms)}</div>
@@ -791,7 +799,7 @@
     $("#toCopy").onclick = () => {
       Speech.stop();
       const items = [];
-      lines.forEach((l, i) => items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }));
+      lines.forEach((l, i) => { const prev = i && lines[i - 1].part === l.part ? lines[i - 1] : null; items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ctx: prev ? prev.de : "", ctxWho: prev && prev.me ? "🙋 나" : s.emoji + " 상대방" }); });
       D.pos = D.pos || {};
       copyRunner({ items, title: "✍️ 모든 대사 따라 쓰기", exitHref: "#/", doneLabel: "회화 끝 →", start: D.pos.talk || 0, onIndex: (k) => { D.pos.talk = k; save(); },
         onDone: () => { delete D.pos.talk; stepMark("talk"); addXP(10); location.hash = nextStepHref(); } });
@@ -2046,7 +2054,7 @@
       start = SP.i;
       prior = SP.res.map(([ag, ok]) => ({ q: { again: ag }, ok }));
     } else {
-      let first = mode === "weak" ? gPick(g, 10, { weakOnly: true }) : gPick(g, endless ? 3 : 10);
+      let first = mode === "weak" ? gPick(g, 10, { weakOnly: true }) : gPick(g, endless ? 3 : fromDaily ? 20 : 10);
       if (!first.length) first = gPick(g, 10);
       qs = first.map((ex) => toQ(ex));
     }
