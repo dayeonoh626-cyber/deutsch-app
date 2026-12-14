@@ -805,6 +805,7 @@
           <div class="bub">${markKw(l.de, forms)}</div>
           <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button></div>
           <div class="tr">${esc(l.ko)}</div>
+          ${l.me ? lineAlts(l.de) : ""}
         </div>`).join("")}</div>
       <button class="btn btn-block" id="toCopy" style="margin-top:10px">✍️ 모든 대사 따라 쓰기 →</button>`;
     $("#playAll").onclick = () => playLines(lines, $("#dlg"), $("#playAll"));
@@ -2363,6 +2364,12 @@
   }
   /* 🔀 약간 다른 상황이라면? — 조건이 조금 바뀔 때(문이 닫혔다면, 전화로 한다면…) 쓰는 표현.
      s.variants 또는 window.SITU_VARIANTS[상황 id] = [{ q, tip, phrases:[[외국어, 한국어]] }] */
+  // 내 대사 밑: "다르게 답한다면" (예: 봉투 필요해요? → 필요 없다면 Nein, danke.)
+  function lineAlts(de) {
+    const A = (window.LINE_ALTS || {})[de];
+    if (!A || !A.length) return "";
+    return `<div class="l-alts">${A.map(([lab, t, k]) => `<div class="l-alt"><span class="l-alt-lab">💡 ${esc(lab)}</span><div class="l-alt-row"><button class="mini-btn" data-say="${esc(t)}">🔊</button><div><b>${esc(t)}</b><small>${esc(k || "")}</small></div></div></div>`).join("")}</div>`;
+  }
   function variantsHtml(s) {
     const vs = (s.variants || []).concat((window.SITU_VARIANTS || {})[s.id] || []);
     if (!vs.length) return "";
@@ -2396,6 +2403,7 @@
           <div class="bub">${markKw(l.de, forms)}</div>
           <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button></div>
           <div class="tr">${esc(l.ko)}</div>
+          ${l.me ? lineAlts(l.de) : ""}
         </div>`).join("")}</div>
       <div class="grid-2" style="margin-top:6px">
         ${di > 0 ? `<a class="btn btn-ghost btn-sm" href="#/talk/${s.id}/dialog/${di - 1}">← 이전 대화</a>` : `<a class="btn btn-ghost btn-sm" href="#/talk/${s.id}/dialog">대화 목록</a>`}

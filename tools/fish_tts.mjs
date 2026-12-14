@@ -73,6 +73,7 @@ function collect(kind) {
       }
       s.phrases.forEach(([de]) => add(de, "w528"));
       (s.variants || []).concat((W.SITU_VARIANTS || {})[s.id] || []).forEach((v) => (v.phrases || []).forEach(([de]) => add(de, "w528")));
+      (s.dialogues || []).forEach((g) => g.lines.forEach((l) => ((W.LINE_ALTS || {})[l.model] || []).forEach(([, de]) => add(de, "w528"))));
     }
   }
   if (kind === "vocab" || kind === "all") {

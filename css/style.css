@@ -1665,3 +1665,10 @@ html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
 /* 타이핑 중에도 맨 위 로고·연속·설정 줄 고정 (사라지지 않게) */
 body.in-quiz.kb-typing .topbar { display: flex; position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 600px; top: var(--vvt, 0px); height: 56px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; z-index: 30; }
 body.in-quiz.kb-typing .view { top: calc(var(--vvt, 0px) + 56px); height: calc(var(--vvh, 100dvh) - 56px); }
+.l-alts { margin-top: 6px; display: flex; flex-direction: column; gap: 6px; max-width: 100%; }
+.l-alt { background: var(--card, #fff); border: 1px dashed var(--line); border-radius: 12px; padding: 8px 10px; text-align: left; }
+.l-alt-lab { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.l-alt-row { display: flex; gap: 8px; align-items: center; }
+.l-alt-row b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.l-alt-row small { display: block; font-size: 12px; color: var(--muted); }
+.l-alt .mini-btn { flex: none; }

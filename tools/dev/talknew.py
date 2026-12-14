@@ -13,18 +13,18 @@ try:
         pg.evaluate("localStorage.setItem('mallang-lang','de')")
         n = pg.evaluate("(window.SITUATIONS||[]).length")
         print("situations", n)
-        for sid in ["fl-erstgespraech", "in-konzept", "ws-im-kurs", "sh-versand", "cafe"]:
-            pg.goto(f"http://localhost:{PORT}/#/talk/{sid}/dialog")
+        for sid in ["fl-erstgespraech", "cafe", "supermarkt", "sh-versand"]:
+            pg.goto(f"http://localhost:{PORT}/#/talk/{sid}/dialog/0")
             pg.wait_for_timeout(700)
             lines = pg.locator(".dlg-line, .bubble, .line").count()
             v = pg.locator(".var-card").count()
-            print(sid, "lines", lines, "variants", v, "title", pg.locator("h1,h2").first.inner_text()[:30])
+            print(sid, "alts", pg.locator(".l-alt").count(), "variants", v, "title", pg.locator("h1,h2").first.inner_text()[:30])
         pg.goto(f"http://localhost:{PORT}/#/talk")
         pg.wait_for_timeout(500)
         print("cards", pg.locator(".sit-card").count())
-        pg.goto(f"http://localhost:{PORT}/#/talk/sh-kaufen/dialog")
+        pg.goto(f"http://localhost:{PORT}/#/talk/cafe/dialog/0")
         pg.wait_for_timeout(500)
-        pg.locator(".var-card summary").first.click()
+        print("alts on dialog", pg.locator(".l-alt").count())
         pg.screenshot(path="C:/Users/dayeon/Mallang/tools/dev/out/var.png", full_page=True)
         b.close()
 finally:
