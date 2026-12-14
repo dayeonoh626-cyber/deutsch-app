@@ -1662,3 +1662,6 @@ html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
 .opt { align-items: center; }
 .opt .opt-note { display: inline-block; width: auto; margin: 0 0 0 auto; padding-left: 10px; text-align: right; font-size: 13px; }
 #view:has(.feedback.show) { padding-bottom: 280px; }
+/* 타이핑 중에도 맨 위 로고·연속·설정 줄 고정 (사라지지 않게) */
+body.in-quiz.kb-typing .topbar { display: flex; position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 600px; top: var(--vvt, 0px); height: 56px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; z-index: 30; }
+body.in-quiz.kb-typing .view { top: calc(var(--vvt, 0px) + 56px); height: calc(var(--vvh, 100dvh) - 56px); }
