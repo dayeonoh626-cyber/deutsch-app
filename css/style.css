@@ -1658,4 +1658,7 @@ html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
 .var-card .ex { display: flex; gap: 10px; align-items: center; }
 .var-card .ex > button { flex: none; }
 .dlg-sep { text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); margin: 18px 0 6px; padding-top: 12px; border-top: 1px dashed var(--line); }
-.gift-page { padding-top: 22dvh; }
+.gift-page { min-height: calc(100dvh - 110px); justify-content: center; padding: 8px 6px 24px; }
+.opt { align-items: center; }
+.opt .opt-note { display: inline-block; width: auto; margin: 0 0 0 auto; padding-left: 10px; text-align: right; font-size: 13px; }
+#view:has(.feedback.show) { padding-bottom: 280px; }

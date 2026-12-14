@@ -24,7 +24,7 @@ try:
     print("after learn", pg.evaluate("location.hash"))
     # quiz: answer all
     def answer_all():
-      for k in range(50):
+      for k in range(60):
         if not pg.query_selector(".opt"): break
         pg.click(".opt >> nth=0"); pg.wait_for_timeout(150)
         if k==0: print("NOTES", pg.evaluate("[...document.querySelectorAll('.opt-note')].map(x=>x.textContent).join(',')"))

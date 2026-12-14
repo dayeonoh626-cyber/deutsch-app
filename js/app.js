@@ -521,9 +521,21 @@
     if (!S.lesson || S.lesson.lv !== C.lv || S.lesson.k !== k) {
       const P = lessonPlan(C.lv, Math.min(k, lessonsIn(C.lv) - 1));
       const mine = new Set(P.words);
-      const wrongIds = shuffle(Object.keys(S.wrong)).filter((id) => wordById(id) && !mine.has(id)).slice(0, 10);
-      const knownIds = shuffle(Object.keys(S.vocab.known).filter((id) => !mine.has(id) && !wrongIds.includes(id) && wordById(id))).slice(0, 16 - wrongIds.length);
-      S.lesson = { ...P, k, review: [...wrongIds, ...knownIds], done: {}, pos: {} };
+      const wrongIds = shuffle(Object.keys(S.wrong)).filter((id) => wordById(id) && !mine.has(id)).slice(0, 8);
+      const taken = new Set([...mine, ...wrongIds]);
+      // 간격 반복: 1·2·4·7·14·30 레슨 전에 배운 단어를 다시 꺼내요 (가까운 레슨일수록 많이)
+      const spaced = [];
+      const lvs = courseLevels(), li = lvs.indexOf(C.lv);
+      [[1, 5], [2, 4], [4, 3], [7, 3], [14, 2], [30, 2]].forEach(([back, n]) => {
+        let lv = C.lv, kk = k - back, j = li;
+        while (kk < 0 && j > 0) { j--; lv = lvs[j]; kk += lessonsIn(lv); }
+        if (kk < 0) return;
+        const pool = (VOCAB[lv] || []).slice(kk * WPL, kk * WPL + WPL).filter((w) => !taken.has(w.id));
+        pool.sort((a, b) => (S.vocab.known[a.id] ? 1 : 0) - (S.vocab.known[b.id] ? 1 : 0));
+        shuffle(pool.slice(0, n * 2)).slice(0, n).forEach((w) => { spaced.push(w.id); taken.add(w.id); });
+      });
+      const knownIds = shuffle(Object.keys(S.vocab.known).filter((id) => !taken.has(id) && wordById(id))).slice(0, Math.max(0, 24 - wrongIds.length - spaced.length));
+      S.lesson = { ...P, k, review: shuffle([...wrongIds, ...spaced, ...knownIds]), done: {}, pos: {} };
       save();
     }
     return S.lesson;
@@ -551,7 +563,7 @@
       grammar: g ? `${g.title}` : "문법 10문제",
       talk: s ? `${s.emoji} ${s.title}` : "상황 대화",
       listen: "듣고 뜻 고르기",
-      review: D.review.length >= 4 ? `지난 단어 ${D.review.length}개` : "아직 복습할 단어가 없어요",
+      review: D.review.length >= 4 ? `누적 복습 ${D.review.length}개 · 틀린 단어 + 지난 레슨들` : "아직 복습할 단어가 없어요",
     }[id];
   }
 
@@ -695,7 +707,7 @@
       const rw = D.review.map(wordById).filter(Boolean);
       if (rw.length < 4) { stepMark("review"); return (location.hash = nextStepHref()); }
       const R = resume("review", rw);
-      const qs = R.ws.map((w, i) => vocabQuestion(w, i % 2 ? "word" : "meaning", VOCAB[w.level] || ALL_WORDS));
+      const qs = R.ws.map((w, i) => vocabQuestion(w, ["meaning", "word"][i % 2], VOCAB[w.level] || ALL_WORDS));
       return runQuiz({ questions: qs, start: R.start, prior: R.prior, onProgress: R.onProgress, backHref: "#/", xpPer: 10, onDone: (r) => { delete D.pos.review; finish("review", "복습")(r); } });
     }
     if (step === "grammar" && D.gid && D.gIntro !== D.gid) {
