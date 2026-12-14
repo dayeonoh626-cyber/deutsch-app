@@ -143,6 +143,20 @@ window.Speech = (function () {
   }
   let actx = null, curSrc = null;
   const bufCache = new Map();
+  /* 소리가 갑자기 안 나는 문제 막기:
+     아이폰은 전화·시리·다른 앱·화면 잠금 뒤에 Web Audio가 '켜져 있는데 소리는 안 나는' 상태가 되곤 해요.
+     → 앱으로 돌아올 때마다 오디오 엔진을 새로 만들고, 재생이 실제로 진행되는지 확인해서
+       멈춰 있으면 엔진을 새로 만든 뒤 <audio>로 바로 다시 틀어요. */
+  function resetAC() {
+    const old = actx;
+    actx = null; gainNode = null;
+    if (curSrc) { try { curSrc.stop(); } catch (e) {} curSrc = null; }
+    if (old) { try { old.close(); } catch (e) {} }
+  }
+  let hiddenAt = 0;
+  function onBack() { if (!hiddenAt) return; hiddenAt = 0; resetAC(); playerWoke = false; if (silentEl) { try { silentEl.pause(); } catch (e) {} } }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) hiddenAt = Date.now(); else onBack(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { hiddenAt = hiddenAt || 1; onBack(); } });
   /* 앱 소리 크기: 유튜브와 같이 틀어도 묻히지 않게 기본으로 살짝 키우고(1.5배),
      컴프레서로 찢어지지 않게 눌러 줘요 → 유튜브보다 아주 살짝 작게 들리는 정도. 설정에서 바꿀 수 있어요. */
   let gainNode = null;
@@ -209,12 +223,13 @@ window.Speech = (function () {
       const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };
       try {
         actx = actx || new AC();
+        if (actx.state === "closed") { resetAC(); actx = new AC(); }
         if (actx.state !== "running") {
           // resume()이 끝나지 않는 기기가 있어요 → 0.8초 안에 안 되면 <audio>로 재생
           await Promise.race([actx.resume(), new Promise((ok) => setTimeout(ok, 800))]);
-          if (actx.state !== "running") throw new Error("audio context not running");
+          if (actx.state !== "running") { resetAC(); throw new Error("audio context not running"); }
         }
-        const buf = await getBuf(src);
+        const buf = await Promise.race([getBuf(src), new Promise((ok, no) => setTimeout(() => no(new Error("load timeout")), 4000))]);
         if (token !== speakToken) return done();
         const node = actx.createBufferSource();
         node.buffer = buf;
@@ -222,9 +237,17 @@ window.Speech = (function () {
         const g = actx.createGain();
         g.gain.value = await loud.get(src);
         node.connect(g); g.connect(outNode());
-        node.onended = () => { if (curSrc === node) curSrc = null; done(); };
+        let ended = false;
+        node.onended = () => { if (ended) return; ended = true; if (curSrc === node) curSrc = null; done(); };
+        setTimeout(() => node.onended && node.onended(), buf.duration * 1000 + 1500);
         curSrc = node;
+        const ctx = actx, t0 = ctx.currentTime;
         node.start();
+        setTimeout(() => {
+          if (curSrc !== node || token !== speakToken || ctx.currentTime > t0 + 0.05) return;
+          node.onended = null; curSrc = null; resetAC();
+          playEl(src, opts, btn).then(resolve);
+        }, 450);
       } catch (e) { if (token === speakToken) playEl(src, opts, btn).then(resolve); else done(); }
     });
   }
@@ -268,7 +291,11 @@ window.Speech = (function () {
       a.onended = done;
       a.onpause = done;
       a.onerror = done;
-      a.play().catch(done);
+      a.play().catch(() => {
+        if (fin || token !== speakToken || !opts._text) return done();
+        fin = true; if (elDone === done) elDone = null; if (audioEl === a) audioEl = null;
+        deviceSpeak(opts._text, opts, btn).then(resolve);
+      });
     });
   }
   function speak(text, opts = {}) {
@@ -283,6 +310,7 @@ window.Speech = (function () {
     const h = hashText(text);
     // 중국어 지역 탭(대만·홍콩)은 녹음(대륙 목소리) 대신 그 지역 기기 음성으로
     if (LG.code === "zh" && opts.lang && opts.lang.toLowerCase() !== LG.tts.toLowerCase()) return deviceSpeak(text, opts, btn);
+    opts = Object.assign({}, opts, { _text: text });
     if (useRecorded && recorded.has(h)) return playUrl(LG.audio + h + ".mp3", opts, btn);
     if (useRecorded && fishKey() && !opts.device) {
       const token = (speakToken = {});
