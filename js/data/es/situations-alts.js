@@ -1,0 +1,27 @@
+/* 스페인어 회화 — 내 대사별 "다르게 답한다면" (part 1) */
+window.LINE_ALTS = Object.assign(window.LINE_ALTS || {}, {
+  "Me llamo Mina.": [["더 격식 있게","Mi nombre es Mina Kim.","제 이름은 김미나예요."]],
+  "Soy de Corea.": [["다른 곳에 산다면","Soy de Corea, pero vivo en Madrid.","한국 출신인데 마드리드에 살아요."]],
+  "Sí, soy estudiante. Estudio español.": [["학생이 아니라면","No, trabajo en una empresa coreana.","아니요, 한국 회사에서 일해요."],["여행 중이라면","No, estoy aquí de vacaciones.","아니요, 여기 휴가 왔어요."]],
+  "Igualmente.": [["작별하며","Lo mismo digo. ¡Hasta luego!","저도 마찬가지예요. 또 봐요!"]],
+  "Un café con leche, por favor.": [["차를 원하면","Un té con limón, por favor.","레몬 홍차 한 잔 주세요."],["아직 못 정했으면","Un momento, todavía no lo sé.","잠시만요, 아직 모르겠어요."]],
+  "Para llevar, por favor.": [["여기서 마시면","Para tomar aquí, por favor.","여기서 마실게요."]],
+  "Sí, un croissant también.": [["필요 없다면","No, gracias. Nada más.","아니요, 괜찮아요. 그거면 돼요."]],
+  "¿Puedo pagar con tarjeta?": [["현금으로 낸다면","Aquí tiene, cinco euros.","여기요, 5유로예요."]],
+  "¿Cuánto cuestan las naranjas?": [["다른 과일이면","¿A cuánto están las fresas?","딸기는 얼마예요?"]],
+  "Un kilo, por favor.": [["더 많이 사려면","Dos kilos, por favor.","2킬로 주세요."],["너무 비싸다면","Es un poco caro. Medio kilo, por favor.","조금 비싸네요. 반 킬로만 주세요."]],
+  "Medio kilo de tomates, por favor.": [["필요 없다면","No, nada más, gracias.","아니요, 더는 괜찮아요. 고마워요."]],
+  "Eso es todo. ¿Cuánto es?": [["더 살 게 있으면","Sí, también una lechuga, por favor.","네, 상추도 하나 주세요."]],
+  "Perdone, ¿dónde está la Plaza Mayor?": [["도움이 필요 없으면","No, gracias. Ya sé dónde estoy.","아니요, 괜찮아요. 여기가 어딘지 알아요."],["다른 곳을 찾으면","Perdone, ¿hay una farmacia por aquí?","실례지만 이 근처에 약국 있어요?"]],
+  "¿Está lejos?": [["이해 못 했으면","Perdone, ¿puede repetirlo, por favor?","죄송한데 다시 말씀해 주시겠어요?"]],
+  "¿Y después?": [["버스를 타려면","¿Puedo ir en autobús?","버스로 갈 수 있어요?"]],
+  "Muchas gracias.": [["다시 확인하려면","Perdone, ¿la segunda a la izquierda?","죄송한데, 두 번째 길에서 왼쪽이요?"],["더 따뜻하게","¡Muchísimas gracias, es usted muy amable!","정말 고마워요, 친절하시네요!"]],
+  "Tengo una reserva.": [["예약이 없다면","No tengo reserva. ¿Tienen habitaciones libres?","예약은 안 했어요. 빈방 있나요?"]],
+  "A nombre de Mina Kim.": [["철자를 알려주려면","A nombre de Kim: K, I, M.","김으로요. 철자는 K, I, M이에요."]],
+  "Sí, aquí tiene.": [["여권이 없으면","Un momento, lo tengo en la maleta.","잠깐만요, 캐리어에 있어요."]],
+  "¿A qué hora es el desayuno?": [["와이파이가 궁금하면","¿Cuál es la contraseña del wifi?","와이파이 비밀번호가 뭐예요?"]],
+  "Somos dos.": [["혼자라면","Solo una persona.","한 명이에요."],["더 많으면","Somos cuatro. ¿Hay mesa?","네 명이에요. 자리 있어요?"]],
+  "De primero, una ensalada.": [["수프를 원하면","De primero, la sopa, por favor.","첫 번째 요리는 수프로 주세요."],["추천을 원하면","¿Qué me recomiendas?","뭘 추천해 줄래요?"]],
+  "De segundo, paella.": [["고기를 원하면","De segundo, el pollo asado.","두 번째 요리는 구운 닭고기로요."],["알레르기가 있으면","¿La paella lleva marisco? Soy alérgica.","파에야에 해산물 들어가요? 저 알레르기 있어요."]],
+  "Agua, por favor.": [["와인을 원하면","Una copa de vino tinto, por favor.","레드 와인 한 잔 주세요."],["탄산수를 원하면","Agua con gas, por favor.","탄산수 주세요."]]
+});
