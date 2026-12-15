@@ -1672,3 +1672,25 @@ body.in-quiz.kb-typing .view { top: calc(var(--vvt, 0px) + 56px); height: calc(v
 .l-alt-row b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
 .l-alt-row small { display: block; font-size: 12px; color: var(--muted); }
 .l-alt .mini-btn { flex: none; }
+
+/* ===== 레슨 완료 선물 화면 (정리판) ===== */
+.gift-page { min-height: calc(100dvh - 120px); display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: center; padding: 12px 4px 20px; }
+.gift-top { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 2dvh; }
+.gift-eyebrow { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.gift-h { font-size: 32px; margin: 0; line-height: 1.15; }
+.gift-prog { width: 160px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.gift-prog i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .6s; }
+.gift-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 260px; transition: min-height .4s; }
+.gift-page .gift-box { margin: 0; width: 200px; height: 200px; }
+.gift-page .gift-tip { margin: 0; min-height: 22px; }
+.gift-page.opened .gift-stage { min-height: 230px; }
+.gift-page.opened .gift-tip { display: none; }
+.gift-bottom { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.gift-bottom:empty { display: none; }
+.gift-stats { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card, #fff); border: 1px solid var(--line); border-radius: 18px; padding: 14px 6px; }
+.gift-stats div { display: flex; flex-direction: column; gap: 2px; }
+.gift-stats div + div { border-left: 1px solid var(--line); }
+.gift-stats b { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--accent); line-height: 1.2; }
+.gift-stats span { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.gift-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.gift-btns .btn { margin: 0; }

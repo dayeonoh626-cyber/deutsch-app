@@ -926,11 +926,16 @@
     onCleanup(() => document.body.classList.remove("in-quiz"));
     view.innerHTML = `
       <div class="gift-page">
-        <h1 class="gift-h">레슨 ${num} 완료!</h1>
-        <p class="muted" style="margin:0">${lv} 코스 ${num}/${total}</p>
-        <button class="gift-box" id="gift" aria-label="선물 열기">${GIFT_SVG}</button>
-        <p class="gift-tip" id="giftTip">세 번 두드려서 열어 보세요</p>
-        <div id="giftOut"></div>
+        <div class="gift-top">
+          <span class="gift-eyebrow">${lv} 코스 · ${num} / ${total}</span>
+          <h1 class="gift-h">레슨 ${num} 완료!</h1>
+          <div class="gift-prog"><i style="width:${Math.round((num / total) * 100)}%"></i></div>
+        </div>
+        <div class="gift-stage">
+          <button class="gift-box" id="gift" aria-label="선물 열기">${GIFT_SVG}</button>
+          <p class="gift-tip" id="giftTip">선물을 세 번 두드려 보세요</p>
+        </div>
+        <div class="gift-bottom" id="giftOut"></div>
       </div>`;
     celebrate();
     let opened = false, taps = 0;
@@ -964,10 +969,15 @@
       const conf = Array.from({ length: 26 }, (_, k) => `<i style="--a:${(k / 26) * 360}deg;--d:${90 + (k % 5) * 22}px;--h:${(k * 47) % 360}"></i>`).join("");
       $("#gift").insertAdjacentHTML("beforeend", `<span class="confetti">${conf}</span>`);
       $("#giftOut").innerHTML = `
-        <div class="gift-reward pop"><b>+20 XP 보너스</b><span>🔥 ${streakNow()}일 연속 · 전체 ${globalStreak()}일</span></div>
+        <div class="gift-stats pop">
+          <div><b>+20</b><span>XP 보너스</span></div>
+          <div><b>${streakNow()}일</b><span>연속 학습</span></div>
+          <div><b>${S.lessonsToday.n}개</b><span>오늘 레슨</span></div>
+        </div>
         ${moved ? `<div class="notice" style="margin:12px 0 0">🎉 ${lvBefore} 코스 완주! 이제 <b>${S.course.lv}</b> 레슨으로 넘어가요.</div>` : ""}
-        <a class="btn btn-block" href="#/daily/learn" style="margin-top:16px">다음 레슨 시작 →</a>
-        <a class="btn btn-ghost btn-block" href="#/" style="margin-top:10px">홈으로</a>`;
+        <div class="gift-btns"><a class="btn btn-block" href="#/daily/learn">다음 레슨 시작 →</a>
+        <a class="btn btn-ghost btn-block" href="#/">홈으로</a></div>`;
+      $(".gift-page").classList.add("opened");
     };
   }
 
