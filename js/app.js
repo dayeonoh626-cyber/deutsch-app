@@ -817,7 +817,7 @@
     $("#toCopy").onclick = () => {
       Speech.stop();
       const items = [];
-      lines.forEach((l, i) => items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }));
+      lines.forEach((l, i) => { const c = { ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }; items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ...c }); if (l.me) altCopyItems(l.de).forEach((it) => items.push({ ...it, ...c })); });
       copyRunner({ items, title: `✍️ ${multi ? tag + " · " : ""}모든 대사 따라 쓰기`, exitHref: "#/", doneLabel: last ? "회화 끝 →" : "회화 2로 →", start: D.pos.talk || 0, onIndex: (k) => { D.pos.talk = k; save(); },
         onDone: () => {
           delete D.pos.talk;
@@ -2383,6 +2383,12 @@
   /* 🔀 약간 다른 상황이라면? — 조건이 조금 바뀔 때(문이 닫혔다면, 전화로 한다면…) 쓰는 표현.
      s.variants 또는 window.SITU_VARIANTS[상황 id] = [{ q, tip, phrases:[[외국어, 한국어]] }] */
   // 내 대사 밑: "다르게 답한다면" (예: 봉투 필요해요? → 필요 없다면 Nein, danke.)
+  function altCopyItems(de) {
+    return ((window.LINE_ALTS || {})[de] || []).map(([lab, t, k]) => {
+      const parts = String(k || "").split(" · "), ko = parts.pop() || "", pr = parts.join(" · ");
+      return { de: t, ko: "💡 다르게 답한다면 · " + lab + (ko ? " · " + ko : ""), pr: pr || null };
+    });
+  }
   function lineAlts(de) {
     const A = (window.LINE_ALTS || {})[de];
     if (!A || !A.length) return "";
@@ -2439,7 +2445,7 @@
       Speech.stop();
       const back = location.hash;
       const items = [];
-      lines.forEach((l, i) => items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }));
+      lines.forEach((l, i) => { const c = { ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }; items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), ...c }); if (l.me) altCopyItems(l.de).forEach((it) => items.push({ ...it, ...c })); });
       copyRunner({ items, title: "✍️ 모든 대사 따라 쓰기", exitHref: back, doneLabel: "끝 →", onDone: () => { addXP(5); toast("✍️ 따라 쓰기 완료!"); route(); } });
     };
   }
