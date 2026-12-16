@@ -1698,3 +1698,12 @@ body.in-quiz.kb-typing .view { top: calc(var(--vvt, 0px) + 56px); height: calc(v
 .gift-page:not(.opened) { justify-content: center; gap: 3dvh; padding-bottom: 10dvh; }
 .gift-page:not(.opened) .gift-top { padding-top: 0; }
 .gift-page:not(.opened) .gift-stage { flex: 0 0 auto; min-height: 0; }
+
+/* 🏁 레벨 마무리 테스트 */
+.lf-box { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--card, #fff); }
+.lf-h { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.lf-h small { color: var(--muted); font-size: 12.5px; }
+.lf-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lf-chip { display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 8px 12px; border-radius: 12px; background: var(--sun-soft); color: var(--ink); text-decoration: none; }
+.lf-chip b { font-size: 15px; }
+.lf-chip small { font-size: 11.5px; color: var(--muted); font-weight: 600; }

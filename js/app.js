@@ -423,6 +423,7 @@
       case "vocab":
         if (parts[1] === "quiz") return vocabQuiz(parts[2], parts[3] || "meaning");
         if (parts[1] === "test") return (location.hash = "#/vocab");
+        if (parts[1] === "final") return levelFinal(parts[2]);
         if (parts[1] === "wrong") return wrongNote();
         if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
@@ -627,6 +628,7 @@
         <div class="ls-levels" id="lsLv">${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${l}</b><small>${d >= n ? "완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
       </section>
 
+      ${(() => { const fin = lvs.filter((l) => (C.done[l] || 0) >= lessonsIn(l)); return fin.length ? `<div class="lf-box"><div class="lf-h"><b>🏁 레벨 마무리 테스트</b><small>끝낸 레벨까지 단어·문법 누적 랜덤 · 할 때마다 새 문제</small></div><div class="lf-row">${fin.map((l) => `<a class="lf-chip" href="#/vocab/final/${l}"><b>${l !== lvs[0] ? "A1~" : ""}${l}</b><small>${(S.finalBest || {})[l] != null ? "최고 " + S.finalBest[l] + "%" : "도전하기"}</small></a>`).join("")}</div></div>` : ""; })()}
       ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${C.lv} 코스를 모두 끝냈어요!</b><p class="small muted">위에서 다른 레벨을 골라 이어가세요.</p></div>` : `
       <div class="ls-path-h"><span>오늘의 순서</span><span>${STEPS.length}단계${left ? ` · 약 ${left}분` : ""}</span></div>
       <div class="ls-path">
@@ -974,7 +976,7 @@
           <div><b>${streakNow()}일</b><span>연속 학습</span></div>
           <div><b>${S.lessonsToday.n}개</b><span>오늘 레슨</span></div>
         </div>
-        ${moved ? `<div class="notice" style="margin:12px 0 0">🎉 ${lvBefore} 코스 완주! 이제 <b>${S.course.lv}</b> 레슨으로 넘어가요.</div>` : ""}
+        ${moved ? `<div class="notice" style="margin:12px 0 0">🎉 ${lvBefore} 코스 완주! 이제 <b>${S.course.lv}</b> 레슨으로 넘어가요.</div><a class="btn btn-soft btn-block" href="#/vocab/final/${lvBefore}">🏁 ${lvBefore} 마무리 테스트 풀기</a>` : ""}
         <div class="gift-btns"><a class="btn btn-block" href="#/daily/learn">다음 레슨 시작 →</a>
         <a class="btn btn-ghost btn-block" href="#/">홈으로</a></div>`;
       $(".gift-page").classList.add("opened");
@@ -2031,6 +2033,44 @@
       out.push(pool.splice(j, 1)[0].ex);
     }
     return out;
+  }
+
+  /* 🏁 레벨 마무리 테스트: A1부터 그 레벨까지 단어 + 문법을 섞어서, 할 때마다 새로 랜덤 */
+  function levelFinal(lv) {
+    const up = LEVELS.indexOf(lv);
+    if (up < 0 || !(VOCAB[lv] || []).length) return (location.hash = "#/");
+    const lvs = LEVELS.slice(0, up + 1).filter((x) => !isSpecial(x));
+    const cur = VOCAB[lv] || [], before = lvs.slice(0, -1).flatMap((x) => VOCAB[x] || []);
+    const pool = cur.concat(before);
+    const nCur = before.length ? 14 : 20;
+    const words = shuffle(cur).slice(0, nCur).concat(shuffle(before).slice(0, 20 - nCur));
+    const vq = words.map((w, i) => vocabQuestion(w, i % 2 ? "word" : "meaning", pool));
+    const gls = GRAMMAR.filter((g) => lvs.includes(g.level));
+    const blank = (t) => esc(t).replace(/___/g, '<span class="mark">&nbsp;?&nbsp;</span>');
+    const gq = [];
+    for (let k = 0, tries = 0; gls.length && k < 10 && tries < 60; tries++) {
+      const g = gls[Math.floor(Math.random() * gls.length)], bank = gBank(g);
+      const ex = bank[Math.floor(Math.random() * bank.length)];
+      if (!ex || gq.some((q) => q.k === gKey(ex))) continue;
+      const full = fillSentence(ex);
+      const explain = `${ex.e || ""}<div class="ex">${sayBtn(full)}<div><div style="font-weight:700;color:var(--ink)">${esc(full)}</div><div class="small">${esc(ex.ko || "")}</div></div></div>`;
+      const tag = `<div class="again-tag" style="background:var(--sun-soft)">🧠 문법 · ${esc(g.title)}</div>`;
+      const q = ex.t === "c"
+        ? (() => { const ord = shuffle(ex.o.map((_, j) => j)); return { kind: "choice", label: "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, options: ord.map((j) => esc(ex.o[j])), answer: ord.indexOf(ex.a), explain }; })()
+        : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, answers: ex.a, explain };
+      q.k = gKey(ex); q.sayAfter = full; q.onAnswer = (ok) => gRecord(g.id, ex, ok);
+      gq.push(q); k++;
+    }
+    const qs = shuffle(vq.concat(gq));
+    const title = `🏁 ${lvs.length > 1 ? "A1~" : ""}${lv} 마무리 테스트`;
+    runQuiz({
+      questions: qs, backHref: "#/", xpPer: 10,
+      onDone: (r) => {
+        const correct = r.results.filter((x) => x.ok).length, pct = Math.round((correct / Math.max(1, r.results.length)) * 100);
+        S.finalBest = S.finalBest || {}; S.finalBest[lv] = Math.max(S.finalBest[lv] || 0, pct); save();
+        quizResult({ r: { correct, total: r.results.length, results: r.results }, title: `${title} · 최고 ${S.finalBest[lv]}%`, again: "#/vocab/final/" + lv + "/" + Date.now().toString(36), againLabel: "🎲 새 문제로 다시", back: "#/", backLabel: "홈으로" });
+      },
+    });
   }
 
   function grammarPractice(id, mode = "ten", fromDaily = false) {
