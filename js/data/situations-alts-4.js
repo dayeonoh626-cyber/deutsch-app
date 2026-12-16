@@ -1,7 +1,7 @@
 /* 독일어 회화 — 내 대사별 "다르게 답한다면" (part 4) */
 window.LINE_ALTS = Object.assign(window.LINE_ALTS || {}, {
   "Das Modell Oslo, in Leinen, Farbe Sand.": [["모델명을 모르면","Den Namen weiß ich leider nicht, aber ich kann Ihnen ein Foto zeigen.","이름은 모르지만 사진을 보여드릴 수 있어요."]],
-  "Das ist leider zu lang. Gibt es eine Farbe, die auf Lager ist?": [["기다릴 수 있다면","Das ist in Ordnung. Dann bestellen wir es in Leinen.","괜찮아요. 그럼 린넨으로 주문할게요."]],
+  "Das ist leider zu lang. Gibt es eine Farbe, die auf Lager ist?": [["기다릴 수 있다면","Das ist in Ordnung. Dann bestellen wir es in Leinen.","괜찮아요. 그럼 리넨으로 주문할게요."]],
   "Ich bespreche das mit der Kundin und melde mich heute noch.": [["바로 결정하면","Dann nehmen wir das hellgraue. Bitte bestellen Sie es gleich.","그럼 밝은 회색으로 할게요. 바로 주문해 주세요."]],
   "Vielen Dank! Können Sie mir den Liefertermin dann per Mail bestätigen?": [["더 오래 필요하면","Ginge es auch bis Freitag? Die Kundin entscheidet erst dann.","금요일까지도 될까요? 고객이 그때 결정해서요."]],
   "Ich rufe wegen des Angebots an. Hätten Sie nächste Woche Zeit?": [["급하다면","Ich rufe wegen des Angebots an. Hätten Sie vielleicht schon diese Woche Zeit?","견적 때문에 전화드려요. 혹시 이번 주에 시간 되세요?"]],
@@ -65,7 +65,7 @@ window.LINE_ALTS = Object.assign(window.LINE_ALTS || {}, {
   "Sehr gut! Muss ich eine Kaution hinterlegen?": [["아직 고민이면","Gut, aber ich brauche noch ein paar Tage Bedenkzeit.","좋은데, 며칠 더 생각해 볼게요."]],
   "Und wie lange ist die Kündigungsfrist?": [["나눠 내려면","Könnte ich die Kaution in zwei Raten zahlen?","보증금을 두 번에 나눠 내도 될까요?"]],
   "Ich bin selbstständig. Könnte ich jeden Monat eine Rechnung bekommen?": [["짧게 계약하려면","Ginge auch ein Vertrag erst mal für sechs Monate?","우선 6개월 계약도 가능할까요?"]],
-  "Super. Darf ich hier auch eigene Kurse geben?": [["그냥 마무리면","Super, ich schicke sie dir heute Abend.","좋아, 오늘 저녁에 보낼게."]],
+  "Super. Darf ich hier auch eigene Kurse geben?": [["그냥 마무리면","Super, ich schicke sie dir heute Abend.","좋아요, 오늘 저녁에 보낼게요."]],
   "Ja, alles gut. Ich wollte nur kurz etwas ansprechen.": [["정말 괜찮으면","Ach, ich bin nur müde. Ich habe schlecht geschlafen.","아, 그냥 피곤해서. 잠을 설쳤거든."]],
   "Die Drehscheibe war gestern Abend noch voller Ton, und ich wollte sie benutzen.": [["다른 문제라면","Im Kühlschrank steht schon lange Essen, das niemandem gehört.","냉장고에 주인 없는 음식이 오래 있어."]],
   "Kein Problem. Kannst du sie nächstes Mal gleich sauber machen?": [["정말 괜찮으면","Ach, kein Problem. Das kann jedem mal passieren.","아, 괜찮아. 누구나 그럴 수 있지."]],
@@ -103,7 +103,7 @@ window.LINE_ALTS = Object.assign(window.LINE_ALTS || {}, {
   "Soll ich schreiben, dass er kleine Gebrauchsspuren hat?": [["사진이 어려우면","Mein Handy macht schlechte Fotos. Kannst du sie machen?","내 폰은 사진이 잘 안 나와. 네가 찍어 줄래?"]],
   "Und ich mache nur Abholung, keinen Versand.": [["택배도 하면","Ich biete auch Versand an. Wie viel Porto soll ich verlangen?","택배도 할 거야. 배송비는 얼마 받을까?"]],
   "Und den Preis – lieber Festpreis oder VB?": [["가격을 모르면","Und wie viel soll ich überhaupt verlangen? Ich habe keine Ahnung.","근데 얼마를 받아야 할지 전혀 모르겠어."]],
-  "Ja, aber heute wollte eigentlich schon jemand kommen.": [["이미 없으면","Nein, leider sind sie schon alle weg.","아니요, 이미 다 나갔어요."],["남아 있으면","Ja, Sie können sie heute Abend abholen.","네, 오늘 저녁에 가져가셔도 돼요."]],
+  "Ja, aber heute wollte eigentlich schon jemand kommen.": [["이미 없으면","Nein, leider sind sie schon alle weg.","아니요, 이미 다 나갔어요."],["다른 약속이 없으면","Ja, Sie können sie heute Abend abholen.","네, 오늘 저녁에 가져가셔도 돼요."]],
   "Wenn die Person bis 19 Uhr nicht da ist, melde ich mich bei Ihnen.": [["나눠 줄 수 있으면","Ich habe viele Pflanzen. Ein paar kann ich Ihnen auch so geben.","식물이 많아서 몇 개는 그냥 드릴 수 있어요."]],
   "Die Person ist nicht gekommen. Sie können gern jetzt vorbeikommen.": [["그 사람이 왔다면","Die Person ist doch gekommen. Tut mir leid!","그분이 결국 왔어요. 죄송해요!"]],
   "Ja, genau. Darf ich sie mir kurz anschauen?": [["다른 물건이면","Nein, ich komme wegen des Kinderwagens.","아니요, 유모차 때문에 왔어요."]],

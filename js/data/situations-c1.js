@@ -105,7 +105,7 @@ SITUATIONS.push(
       { who: "them", de: "Sie haben das Wort. Worum geht es in Ihrem Projekt?", ko: "말씀하시죠. 프로젝트는 어떤 내용인가요?" },
       { who: "me", hint: "제 작업의 중심에는 기억과 장소의 관계가 있다고 말해 보세요", answers: ["Im Mittelpunkt meiner Arbeit steht die Beziehung zwischen Erinnerung und Ort", "In meiner Arbeit geht es um Erinnerung und Orte"], model: "Im Mittelpunkt meiner Arbeit steht die Beziehung zwischen Erinnerung und Ort." },
       { who: "them", de: "Interessant. Welche Materialien verwenden Sie dafür?", ko: "흥미롭네요. 어떤 재료를 쓰시나요?" },
-      { who: "me", hint: "주로 고향에서 가져온 흙으로 만든 도자기를 쓴다고 말해 보세요", answers: ["Ich verwende hauptsächlich Keramik aus Erde aus meiner Heimat", "Hauptsächlich Keramik aus Ton aus meiner Heimatstadt"], model: "Ich verwende hauptsächlich Keramik, die ich aus Erde aus meiner Heimat herstelle." },
+      { who: "me", hint: "주로 고향에서 가져온 흙으로 만든 도자기를 쓴다고 말해 보세요", answers: ["Ich arbeite hauptsächlich mit Keramik aus Erde, die ich aus meiner Heimat mitgebracht habe", "Ich verwende hauptsächlich Keramik aus Erde aus meiner Heimat", "Hauptsächlich Keramik aus Ton aus meiner Heimatstadt"], model: "Ich arbeite hauptsächlich mit Keramik aus Erde, die ich aus meiner Heimat mitgebracht habe." },
       { who: "them", de: "Und wie reagiert das Publikum darauf?", ko: "관객 반응은 어떤가요?" },
       { who: "me", hint: "좋은 질문이라고 하고, 많은 관객이 자기 고향을 떠올린다고 말해 보세요", answers: ["Das ist eine gute Frage viele Besucher denken an ihre eigene Heimat", "Gute Frage viele Leute erinnern sich an ihre Heimat"], model: "Das ist eine sehr gute Frage. Viele Besucher erinnern sich dabei an ihre eigene Heimat." },
     ],

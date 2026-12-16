@@ -35,7 +35,7 @@ window.SITUATIONS = [
       ["Einen Cappuccino, bitte.", "카푸치노 한 잔 주세요."],
       ["Ich hätte gern einen Latte Macchiato.", "라테 마키아토 한 잔 주세요. (공손)"],
       ["Zum Mitnehmen, bitte.", "테이크아웃이요."],
-      ["Zum Hier-Trinken.", "여기서 마실게요."],
+      ["Für hier, bitte.", "여기서 마실게요."],
       ["Mit Hafermilch, bitte.", "오트밀크로 해 주세요."],
       ["Was kostet das?", "얼마예요?"],
       ["Kann ich mit Karte zahlen?", "카드로 계산해도 되나요?"],
@@ -44,7 +44,7 @@ window.SITUATIONS = [
     dialogue: [
       { who: "them", de: "Hallo! Was darf es sein?", ko: "안녕하세요! 뭘로 드릴까요?" },
       { who: "me", hint: "카푸치노 한 잔을 주문해 보세요", answers: ["Einen Cappuccino bitte", "Ich hätte gern einen Cappuccino", "Ich möchte einen Cappuccino", "Einen Cappuccino"], model: "Einen Cappuccino, bitte." },
-      { who: "them", de: "Gern. Zum Mitnehmen oder zum Hier-Trinken?", ko: "네. 가져가세요, 아니면 여기서 드세요?" },
+      { who: "them", de: "Gern. Zum Mitnehmen oder für hier?", ko: "네. 가져가세요, 아니면 여기서 드세요?" },
       { who: "me", hint: "테이크아웃이라고 말해 보세요", answers: ["Zum Mitnehmen bitte", "Zum Mitnehmen"], model: "Zum Mitnehmen, bitte." },
       { who: "them", de: "Das macht dann 3,80 Euro.", ko: "그럼 3유로 80센트입니다." },
       { who: "me", hint: "카드로 계산해도 되는지 물어보세요", answers: ["Kann ich mit Karte zahlen", "Kann ich mit Karte bezahlen", "Geht Karte"], model: "Kann ich mit Karte zahlen?" },
