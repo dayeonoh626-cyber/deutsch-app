@@ -2160,6 +2160,7 @@
     hk: { lc: "zh", data: "HONGKONG", flag: "🇭🇰", name: "홍콩·마카오 광둥어", where: "홍콩·마카오", lang: "zh-HK", bg: "#FDE2E2", tag: "唔該! 홍콩·마카오의 광둥어 (발음 Jyutping)", card: "你好！홍콩·마카오에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "보통화", note: "보통화와 발음이 많이 달라서 처음엔 낯설 수 있어요!" },
     sg: { lc: "zh", data: "SINGAPORE", flag: "🇸🇬", name: "싱가포르 중국어", where: "싱가포르", lang: "zh-CN", bg: "#FDE7E3", tag: "可以啦! 말레이어·영어가 섞인 싱가포르 화어", card: "你好！싱가포르에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "중국 대륙", note: "중국 사람도 대부분 알아들어요!" },
     qc: { lc: "fr", data: "QUEBEC", flag: "🇨🇦", name: "캐나다 프랑스어 (퀘벡)", where: "퀘벡", lang: "fr-CA", bg: "#E3ECFB", tag: "Bienvenue! 몬트리올·퀘벡시티의 프랑스어", card: "Tu veux-tu? 퀘벡에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "발음 차이가 커서 처음엔 낯설 수 있어요!" },
+    mx: { lc: "es", data: "MEXICO", flag: "🇲🇽", name: "멕시코 스페인어", where: "멕시코", lang: "es-MX", bg: "#E3F4EA", tag: "¡Qué onda! 멕시코시티의 스페인어", card: "¿Mande? 멕시코에서 쓰는 단어·표현·대화", std: "🇪🇸", stdName: "스페인", note: "vosotros 대신 ustedes를 쓰고, z·c를 s처럼 발음해요!" },
   };
   function austria(tab, sub, key = "at") {
     const V = VARIANTS[key], A = window[V.data];
