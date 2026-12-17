@@ -99,7 +99,7 @@ function collect(kind) {
       let k = 0;
       return base.replace(/___/g, () => { const p = (parts[k++] || "").trim(); return p === "–" ? "" : p; }).replace(/\s+/g, " ").replace(/\s([.,!?])/g, "$1").replace(/^./, (c) => c.toUpperCase());
     };
-    for (const g of (W.GRAMMAR || []).filter((x) => lvOk(x.level))) for (const ex of (g.exercises || []).concat((W.GG && W.GG.pool[g.id]) || [])) add(fill(ex), "w528");
+    for (const g of (W.GRAMMAR || []).filter((x) => lvOk(x.level))) for (const ex of (g.exercises || []).concat((W.GG && W.GG.pool[g.id]) || [])) { const t = fill(ex); if (!/[가-힣]/.test(t)) add(t, "w528"); }
   }
   if (kind === "grammar" || kind === "all") {
     for (const g of (W.GRAMMAR || []).filter((x) => lvOk(x.level))) for (const sec of g.sections || []) (sec.examples || []).forEach(([de]) => add(de, "w528"));
