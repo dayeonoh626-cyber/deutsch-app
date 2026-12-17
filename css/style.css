@@ -1703,7 +1703,7 @@ body.in-quiz.kb-typing .view { top: calc(var(--vvt, 0px) + 56px); height: calc(v
 .lf-box { margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--card, #fff); }
 .lf-h { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
 .lf-h small { color: var(--muted); font-size: 12.5px; }
-.lf-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.lf-chip { display: flex; flex-direction: column; align-items: center; min-width: 74px; padding: 8px 12px; border-radius: 12px; background: var(--sun-soft); color: var(--ink); text-decoration: none; }
+.lf-row { display: flex; flex-wrap: nowrap; gap: 6px; }
+.lf-chip { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 8px 2px; border-radius: 12px; background: var(--sun-soft); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .lf-chip b { font-size: 15px; }
-.lf-chip small { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.lf-chip small { font-size: 10.5px; color: var(--muted); font-weight: 600; }
