@@ -145,5 +145,8 @@ window.LINE_ALTS = Object.assign(window.LINE_ALTS || {}, {
   "Rendben, Kim Minji vagyok.": [["커트만 하려면","Mennyibe kerül csak a vágás, mosás nélkül?","샴푸 없이 커트만 하면 얼마예요?"]],
   "Csak egy kicsit vágjon le belőle, ne túl rövidre.": [["짧게 원하면","Rövidre szeretném, vállig.","어깨까지 짧게 하고 싶어요."]],
   "Igen, frufrut is kérek.": [["원하지 않으면","Nem, a frufrut hagyja így.","아니요, 앞머리는 그대로 두세요."]],
-  "Nagyon tetszik, köszönöm!": [["조금 더 자르려면","Szép, de vágna még egy kicsit belőle?","예쁜데, 조금만 더 잘라 주시겠어요?"]]
+  "Nagyon tetszik, köszönöm!": [["조금 더 자르려면","Szép, de vágna még egy kicsit belőle?","예쁜데, 조금만 더 잘라 주시겠어요?"]],
+  "Értem, köszönöm szépen!": [["걸어가겠다면","Akkor gyalog megyek. Köszönöm szépen!","그럼 걸어갈게요. 정말 감사합니다!"],["더 물어보려면","Köszönöm! Esetleg meg tudná mutatni a térképen?","감사합니다! 혹시 지도에서 보여 주실 수 있어요?"]],
+  "Tessék, az útlevelem.": [["잠깐 찾아야 하면","Egy pillanat, mindjárt előveszem.","잠깐만요, 금방 꺼낼게요."],["숙박을 확인하며","Igen, két éjszaka. Tessék, itt az útlevelem.","네, 2박이요. 여기 여권이요."]],
+  "Köszönöm szépen!": [["더 물어보려면","Köszönöm! És mi a wifi jelszava?","감사합니다! 그런데 와이파이 비밀번호가 뭐예요?"],["더 일찍 먹고 싶으면","Köszönöm! Hét előtt nem lehet reggelizni?","감사합니다! 7시 전에는 아침 식사가 안 되나요?"]]
 });
