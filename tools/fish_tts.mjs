@@ -24,6 +24,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ARGV = process.argv.slice(2);
 const LI = ARGV.indexOf("--lang");
 const LANGC = LI >= 0 ? ARGV.splice(LI, 2)[1] : "de";
+const MI = ARGV.indexOf("--max");
+const MAXLV = MI >= 0 ? ARGV.splice(MI, 2)[1] : ""; // --max B1 : 그 레벨까지만
+const LVS = ["A1", "A2", "B1", "B2", "C1"];
+const lvOk = (l) => !MAXLV || !LVS.includes(l) || LVS.indexOf(l) <= LVS.indexOf(MAXLV);
 const OUT = path.join(ROOT, "audio", LANGC);
 const MANIFEST = LANGC === "de" ? path.join(ROOT, "audio", "manifest.json") : path.join(OUT, "manifest.json");
 const VOICE_FILE = path.join(ROOT, "tools", "fish_voice.json"); // { "ben": {reference_id}, "w528": {reference_id} }
@@ -66,7 +70,7 @@ function collect(kind) {
   const map = new Map();
   const add = (t, v) => { t = t && String(t).trim(); if (t && !map.has(t)) map.set(t, v); };
   if (kind === "talk" || kind === "all") {
-    for (const s of W.SITUATIONS) {
+    for (const s of W.SITUATIONS.filter((x) => lvOk(x.level))) {
       for (const d of s.dialogues || [{ lines: s.dialogue, keywords: [] }]) {
         d.lines.forEach((l) => (l.who === "them" ? add(l.de, "ben") : add(l.model, "w528")));
         (d.keywords || []).forEach(([de]) => add(de.replace(/…/g, ""), "ben"));
@@ -77,7 +81,7 @@ function collect(kind) {
     }
   }
   if (kind === "vocab" || kind === "all") {
-    for (const lvl of Object.keys(W.VOCAB)) for (const w of W.VOCAB[lvl]) { add(w.de, "ben"); add(w.ex, "w528"); }
+    for (const lvl of Object.keys(W.VOCAB).filter(lvOk)) for (const w of W.VOCAB[lvl]) { add(w.de, "ben"); add(w.ex, "w528"); }
   }
   for (const A of (kind === "austria" || kind === "all") ? [W.AUSTRIA, W.SWISS, W.BELGIQUE, W.SUISSE_FR, W.QUEBEC].filter(Boolean) : []) {
     A.words.forEach(([at, , , , ex]) => { add(at, "ben"); add(ex, "w528"); });
@@ -95,10 +99,10 @@ function collect(kind) {
       let k = 0;
       return base.replace(/___/g, () => { const p = (parts[k++] || "").trim(); return p === "–" ? "" : p; }).replace(/\s+/g, " ").replace(/\s([.,!?])/g, "$1").replace(/^./, (c) => c.toUpperCase());
     };
-    for (const g of W.GRAMMAR || []) for (const ex of (g.exercises || []).concat((W.GG && W.GG.pool[g.id]) || [])) add(fill(ex), "w528");
+    for (const g of (W.GRAMMAR || []).filter((x) => lvOk(x.level))) for (const ex of (g.exercises || []).concat((W.GG && W.GG.pool[g.id]) || [])) add(fill(ex), "w528");
   }
   if (kind === "grammar" || kind === "all") {
-    for (const g of W.GRAMMAR || []) for (const sec of g.sections || []) (sec.examples || []).forEach(([de]) => add(de, "w528"));
+    for (const g of (W.GRAMMAR || []).filter((x) => lvOk(x.level))) for (const sec of g.sections || []) (sec.examples || []).forEach(([de]) => add(de, "w528"));
   }
   return [...map.entries()];
 }
