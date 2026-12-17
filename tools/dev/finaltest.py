@@ -11,7 +11,7 @@ try:
             pg.goto(f"http://localhost:{PORT}/#/"); pg.evaluate(f"localStorage.setItem('mallang-lang','{lang}')")
             pg.goto(f"http://localhost:{PORT}/?{lang}#/"); pg.wait_for_timeout(1500)
             # mark A1 and A2 finished
-            pg.evaluate("""(lang) => { const k = lang === 'de' ? 'deutsch-app-v1' : 'mallang-' + lang + '-v1'; const S = JSON.parse(localStorage.getItem(k)); S.course = S.course || {}; S.course.done = Object.assign(S.course.done || {}, {A1: 999, A2: 999}); localStorage.setItem(k, JSON.stringify(S)); }""", lang)
+            pg.evaluate("""(lang) => { const k = lang === 'de' ? 'deutsch-app-v1' : 'mallang-' + lang + '-v1'; const S = JSON.parse(localStorage.getItem(k)); S.course = S.course || {}; S.course.done = Object.assign(S.course.done || {}, {}); localStorage.setItem(k, JSON.stringify(S)); }""", lang)
             pg.goto(f"http://localhost:{PORT}/?{lang}x#/"); pg.wait_for_timeout(1500)
             print(lang, "chips", pg.locator(".lf-chip").all_inner_texts())
             if lang == "de": pg.screenshot(path="tools/dev/out/final_home.png")

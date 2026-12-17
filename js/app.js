@@ -628,7 +628,7 @@
         <div class="ls-levels" id="lsLv">${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${l}</b><small>${d >= n ? "완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
       </section>
 
-      ${(() => { const fin = lvs.filter((l) => (C.done[l] || 0) >= lessonsIn(l)); return fin.length ? `<div class="lf-box"><div class="lf-h"><b>🏁 레벨 마무리 테스트</b><small>끝낸 레벨까지 단어·문법 누적 랜덤 · 할 때마다 새 문제</small></div><div class="lf-row">${fin.map((l) => `<a class="lf-chip" href="#/vocab/final/${l}"><b>${l !== lvs[0] ? "A1~" : ""}${l}</b><small>${(S.finalBest || {})[l] != null ? "최고 " + S.finalBest[l] + "%" : "도전하기"}</small></a>`).join("")}</div></div>` : ""; })()}
+      ${(() => { const fin = lvs; return fin.length ? `<div class="lf-box"><div class="lf-h"><b>🏁 레벨 마무리 테스트</b><small>그 레벨까지 단어·문법 누적 랜덤 · 할 때마다 새 문제</small></div><div class="lf-row">${fin.map((l) => `<a class="lf-chip" href="#/vocab/final/${l}"><b>${l !== lvs[0] ? "A1~" : ""}${l}</b><small>${(S.finalBest || {})[l] != null ? "최고 " + S.finalBest[l] + "%" : "도전하기"}</small></a>`).join("")}</div></div>` : ""; })()}
       ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${C.lv} 코스를 모두 끝냈어요!</b><p class="small muted">위에서 다른 레벨을 골라 이어가세요.</p></div>` : `
       <div class="ls-path-h"><span>오늘의 순서</span><span>${STEPS.length}단계${left ? ` · 약 ${left}분` : ""}</span></div>
       <div class="ls-path">
