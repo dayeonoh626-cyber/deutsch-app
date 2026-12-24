@@ -314,7 +314,7 @@
       phrases: [
         ["La idea general es una casa mediterránea en plena ciudad.", "전체 콘셉트는 도시 한가운데의 지중해 집이에요."], ["La terracota sería el color de acento.", "테라코타가 포인트 색이에요."],
         ["Una alfombra grande de yute.", "큰 황마 러그요."], ["He preparado tres opciones.", "세 가지 안을 준비했어요."],
-        ["La básica empieza en dos mil quinientos euros.", "기본안은 2,500유로부터예요."], ["Mis honorarios van aparte.", "제 수수료는 별도예요."],
+        ["La básica empieza en dos mil quinientos euros.", "기본 안은 2,500유로부터 시작해요."], ["Mis honorarios van aparte.", "제 수수료는 별도예요."],
         ["Podemos ajustarlo con muebles de segunda mano.", "중고 가구로 예산을 맞출 수 있어요."], ["Lo hacemos por fases.", "단계별로 해요."],
         ["¿Qué es lo que no te convence?", "어떤 점이 마음에 안 들어요?"], ["Roble claro y menos accesorios.", "밝은 오크에 소품은 줄여서요."],
         ["Este cambio está incluido.", "이번 수정은 포함돼 있어요."], ["En cuanto lo aprobéis, hago los pedidos.", "승인하시는 대로 주문할게요."],

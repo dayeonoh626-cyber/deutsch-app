@@ -52,7 +52,7 @@
   ["der Irrtum", "착오", "Das ist ein Irrtum.", "그건 착오다."],
   ["die Kraft", "힘", "Ich habe keine Kraft mehr.", "더는 힘이 없다."],
   ["die Konzentration", "집중", "Für diese Arbeit braucht man viel Konzentration.", "이 일엔 집중력이 많이 필요하다."],
-  ["der Lebensstil", "생활 방식", "Sie hat einen gesunden Lebensstil.", "그녀는 건강한 생활 방식을 가졌다."],
+  ["der Lebensstil", "생활 방식", "Sie hat einen gesunden Lebensstil.", "그녀는 건강하게 생활한다."],
   ["die Leidenschaft", "열정", "Malen ist meine Leidenschaft.", "그림은 나의 열정이다."],
   ["die Macht", "권력, 힘", "Er hat viel Macht.", "그는 권력이 크다."],
   ["die Nähe", "가까움, 근처", "Gibt es hier in der Nähe eine Apotheke?", "이 근처에 약국 있어요?"],

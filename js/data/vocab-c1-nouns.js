@@ -102,7 +102,7 @@
   ["die Vertiefung", "심화, 오목한 곳", "Der Kurs dient der Vertiefung des Wissens.", "그 강좌는 지식을 심화하기 위한 것이다."],
   ["die Wechselbeziehung", "상호 관계", "Es gibt eine Wechselbeziehung zwischen Form und Funktion.", "형태와 기능 사이엔 상호 관계가 있다."],
   ["die Weltanschauung", "세계관", "Kunst spiegelt oft eine Weltanschauung wider.", "예술은 흔히 세계관을 반영한다."],
-  ["die Widerstandskraft", "회복력", "Kinder haben eine erstaunliche Widerstandskraft.", "아이들은 놀라운 회복력을 가졌다."],
+  ["die Widerstandskraft", "회복력", "Kinder haben eine erstaunliche Widerstandskraft.", "아이들은 회복력이 놀랍다."],
   ["der Zielkonflikt", "목표 상충", "Hier gibt es einen Zielkonflikt zwischen Kosten und Qualität.", "여기선 비용과 품질이 상충한다."],
   ["der Zwiespalt", "갈등, 딜레마", "Ich bin in einem inneren Zwiespalt.", "속으로 갈등하고 있다."],
   ["diesbezüglich", "이와 관련하여", "Diesbezüglich habe ich keine Informationen.", "이와 관련해서는 정보가 없습니다."],

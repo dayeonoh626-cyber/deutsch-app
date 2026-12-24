@@ -6,7 +6,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["głowa", "머리", "Boli mnie głowa.", "머리가 아파요."],
   ["włosy", "머리카락", "Ona ma długie włosy.", "그녀는 머리가 길어요."],
   ["twarz", "얼굴", "Myję twarz zimną wodą.", "찬물로 얼굴을 씻어요."],
-  ["oko", "눈 (신체)", "Ona ma niebieskie oczy.", "그녀는 파란 눈을 가졌어요."],
+  ["oko", "눈 (신체)", "Ona ma niebieskie oczy.", "그녀는 눈이 파래요."],
   ["ucho", "귀", "Boli mnie ucho.", "귀가 아파요."],
   ["nos", "코", "Mam zimny nos.", "코가 차가워요."],
   ["usta", "입", "Otwórz usta.", "입을 벌려 봐."],

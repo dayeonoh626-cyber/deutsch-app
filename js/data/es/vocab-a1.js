@@ -281,7 +281,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["la cabeza", "머리", "Me duele la cabeza.", "머리가 아파요."],
   ["la cara", "얼굴", "Me lavo la cara.", "세수를 해요."],
   ["el pelo", "머리카락", "Tiene el pelo largo.", "그녀는 머리가 길어요."],
-  ["el ojo", "눈 (眼)", "Tiene los ojos azules.", "파란 눈을 가졌어요."],
+  ["el ojo", "눈 (眼)", "Tiene los ojos azules.", "눈이 파래요."],
   ["la nariz", "코", "Tengo la nariz roja.", "코가 빨개요."],
   ["la boca", "입", "Abre la boca, por favor.", "입을 벌려 주세요."],
   ["la oreja", "귀", "Me duele la oreja.", "귀가 아파요."],

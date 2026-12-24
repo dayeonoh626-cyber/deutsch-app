@@ -661,7 +661,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["lakcímváltozás", "주소 변경", "A lakcímváltozást harminc napon belül be kell jelenteni.", "주소 변경은 30일 안에 신고해야 한다."],
   ["meghatalmaz", "위임하다", "Meghatalmaztam a bátyámat, hogy intézze helyettem az ügyet.", "형에게 내 대신 일을 처리하도록 위임했다."],
   ["ügyszám", "사건 번호, 접수 번호", "Kérem, hivatkozzon az ügyszámra, ha telefonál.", "전화하실 때 접수 번호를 말씀해 주세요."],
-  ["iktat", "(공문을) 접수·등록하다", "A kérelmét tegnap iktatták.", "당신의 신청서는 어제 접수되었습니다."],
+  ["iktat", "(공문을) 접수·등록하다", "A kérelmét tegnap iktatták.", "신청서는 어제 접수되었습니다."],
   ["postafiók", "사서함", "A cég levelezési címe egy postafiók.", "그 회사의 우편 주소는 사서함이다."],
   ["tértivevény", "배달 증명(우편)", "A hivatalos levelet tértivevénnyel küldték.", "공문은 배달 증명 우편으로 보냈다."],
   ["értesítő", "통지서, 안내문", "Értesítőt hagytak a postaládában, hogy csomagom érkezett.", "소포가 왔다는 안내문이 우편함에 있었다."],

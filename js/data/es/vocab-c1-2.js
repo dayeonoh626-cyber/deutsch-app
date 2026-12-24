@@ -294,7 +294,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["la conciencia", "의식; 양심", "Tengo la conciencia tranquila.", "저는 양심에 거리낄 게 없어요."],
   ["la razón", "이성; 이유", "La Ilustración confiaba ciegamente en la razón.", "계몽주의는 이성을 맹목적으로 믿었어요."],
   ["el sentido común", "상식", "Es cuestión de sentido común.", "상식의 문제예요."],
-  ["la verdad absoluta", "절대 진리", "Nadie está en posesión de la verdad absoluta.", "누구도 절대 진리를 가지고 있지 않아요."],
+  ["la verdad absoluta", "절대 진리", "Nadie está en posesión de la verdad absoluta.", "절대 진리를 아는 사람은 아무도 없어요."],
   ["el relativismo", "상대주의", "El relativismo moral tiene sus límites.", "도덕적 상대주의에도 한계가 있어요."],
   ["el escepticismo", "회의주의; 회의적 태도", "Recibí la noticia con escepticismo.", "저는 그 소식을 반신반의하며 받아들였어요."],
   ["escéptico", "회의적인", "Sigo siendo escéptico con esa dieta.", "저는 아직도 그 다이어트에 회의적이에요."],

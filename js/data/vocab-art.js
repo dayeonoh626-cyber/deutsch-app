@@ -113,7 +113,7 @@ VOCAB_MORE.ART = [
   ["die Form", "형태", "Die Form folgt der Funktion.", "형태는 기능을 따른다."],
   ["die Linie", "선", "Ihre Linien sind klar und sicher.", "그녀의 선은 명확하고 자신 있다."],
   ["die Fläche", "면", "Ich arbeite mit großen Farbflächen.", "나는 큰 색면으로 작업한다."],
-  ["der Stil", "양식, 스타일", "Sie hat einen sehr eigenen Stil.", "그녀는 아주 독자적인 스타일을 가졌다."],
+  ["der Stil", "양식, 스타일", "Sie hat einen sehr eigenen Stil.", "그녀는 스타일이 아주 독특하다."],
   ["die Epoche", "시대(양식)", "Welche Epoche interessiert dich am meisten?", "어느 시대가 제일 흥미로워?"],
   ["abstrakt", "추상적인", "Meine neuen Arbeiten sind abstrakt.", "내 새 작업들은 추상적이다."],
   ["gegenständlich", "구상적인(형체가 있는)", "Früher habe ich gegenständlich gemalt.", "예전에 나는 구상화를 그렸다."],

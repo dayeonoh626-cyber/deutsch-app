@@ -7,9 +7,9 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["ő", "그, 그녀 (그 사람)", "Ő a bátyám, Péter.", "이 사람은 우리 형 페테르야."],
   ["ti", "너희", "Ti hol laktok?", "너희는 어디 살아?"],
   ["ők", "그들", "Ők a szomszédaink.", "저분들은 우리 이웃이에요."],
-  ["ön", "당신 (존칭)", "Ön is magyar?", "당신도 헝가리 분이세요?"],
+  ["ön", "당신 (존칭)", "Ön is magyar?", "선생님도 헝가리 분이세요?"],
   ["önök", "여러분 (존칭)", "Önök mit kérnek inni?", "여러분은 뭘 마시겠어요?"],
-  ["maga", "당신 (존칭, 구어)", "Maga is erre a buszra vár?", "당신도 이 버스 기다리세요?"],
+  ["maga", "당신 (존칭, 구어)", "Maga is erre a buszra vár?", "이 버스 기다리세요?"],
   // 인사·기본 표현
   ["Hogy van?", "어떻게 지내세요? (존칭)", "Jó napot! Hogy van?", "안녕하세요! 잘 지내세요?"],
   ["elnézést", "실례합니다; 죄송합니다", "Elnézést, hol van a pályaudvar?", "실례합니다, 기차역이 어디예요?"],

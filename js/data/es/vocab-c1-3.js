@@ -520,7 +520,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["preceptivo", "의무적인, 규정상 필요한 (격식)", "Es preceptivo presentar el informe médico.", "진단서 제출은 의무입니다."],
   ["el requisito indispensable", "필수 요건", "Hablar inglés es requisito indispensable.", "영어 구사는 필수 요건이다."],
   ["el escrito", "(공식) 서면, 문서 (격식)", "Presentó un escrito ante el juzgado.", "그는 법원에 서면을 제출했다."],
-  ["el oficio", "공문", "Recibimos un oficio del ministerio.", "부처로부터 공문을 받았다."],
+  ["el oficio", "공문", "Recibimos un oficio del ministerio.", "정부 부처에서 공문을 받았다."],
   ["la misiva", "서신, 편지 (문어)", "Recibí una larga misiva de mi tío desde Argentina.", "아르헨티나에 있는 삼촌에게서 긴 편지를 받았다."],
   ["el destinatario / la destinataria", "수신인", "Escriba el nombre del destinatario en mayúsculas.", "수신인 이름을 대문자로 쓰십시오."],
   ["la rúbrica", "서명, 사인 (격식)", "El documento lleva la rúbrica del director.", "그 문서에는 국장의 서명이 들어 있다."],
@@ -544,7 +544,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["las bases", "(공모·모집) 요강", "Lee bien las bases del concurso antes de participar.", "참가하기 전에 공모 요강을 잘 읽어 봐."],
   ["el baremo", "평가 기준표, 점수표", "Según el baremo, la experiencia vale cuatro puntos.", "평가 기준표에 따르면 경력은 4점이다."],
   ["la alegación", "(공식) 이의, 의견서", "Tiene diez días para presentar alegaciones.", "이의를 제출할 기한은 열흘이다."],
-  ["el requerimiento", "(공식) 요구, 통고", "Recibió un requerimiento de pago del ayuntamiento.", "그는 시청으로부터 납부 통고를 받았다."],
+  ["el requerimiento", "(공식) 요구, 통고", "Recibió un requerimiento de pago del ayuntamiento.", "그는 시청에서 납부 통고를 받았다."],
   ["el emplazamiento", "위치, 부지 (격식)", "El emplazamiento del nuevo hospital aún no está decidido.", "새 병원 부지는 아직 정해지지 않았다."],
   // 관용구: 말·대화
   ["dar su brazo a torcer", "양보하다, 굽히다", "Al final dio su brazo a torcer y aceptó nuestra propuesta.", "결국 그는 굽히고 우리 제안을 받아들였다."],

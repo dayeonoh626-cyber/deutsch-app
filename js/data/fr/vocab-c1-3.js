@@ -396,7 +396,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["spécieux", "그럴듯하지만 틀린", "Son raisonnement est spécieux.", "그의 추론은 그럴듯하지만 틀렸다."],
   ["l'amalgame (m)", "혼동, 뭉뚱그리기", "Il faut éviter tout amalgame.", "어떤 식의 뭉뚱그리기도 피해야 한다."],
   ["le raccourci", "지나친 단순화, 지름길", "C'est un raccourci un peu facile.", "그건 좀 안이한 단순화다."],
-  ["le procès d'intention", "의도에 대한 단정적 비난", "Vous me faites un procès d'intention.", "당신은 내 의도를 멋대로 단정하고 있군요."],
+  ["le procès d'intention", "의도에 대한 단정적 비난", "Vous me faites un procès d'intention.", "제 의도를 멋대로 단정하고 계시네요."],
   ["l'homme de paille (m)", "허수아비 논증", "Il caricature mes idées : c'est un homme de paille.", "그는 내 생각을 왜곡한다. 허수아비 논증이다."],
   ["la langue de bois", "상투적 관료 언어, 둘러대기", "Le ministre a répondu avec la langue de bois.", "장관은 판에 박힌 말로 둘러댔다."],
   ["l'élément de langage (m)", "(홍보용) 정해진 발언 문구", "Tous les députés répètent les mêmes éléments de langage.", "모든 의원이 똑같은 문구를 되풀이한다."],

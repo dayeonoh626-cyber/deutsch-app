@@ -363,7 +363,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["crédule", "잘 속는", "Il est trop crédule, il croit tout ce qu'on lui dit.", "그는 너무 잘 속아서 남의 말을 다 믿는다."],
   ["influençable", "휩쓸리기 쉬운", "Les adolescents sont souvent influençables.", "청소년들은 흔히 남의 영향을 잘 받는다."],
   ["velléitaire", "결심만 하고 실행 못 하는", "Il est velléitaire : beaucoup de projets, peu d'actions.", "그는 계획만 많고 실행은 거의 없다."],
-  ["inébranlable", "흔들림 없는", "Elle a une confiance inébranlable en elle.", "그녀는 흔들림 없는 자신감을 가졌다."],
+  ["inébranlable", "흔들림 없는", "Elle a une confiance inébranlable en elle.", "그녀는 자신감이 흔들리지 않는다."],
   ["imperturbable", "태연자약한", "Malgré les critiques, il reste imperturbable.", "비판에도 그는 태연자약하다."],
   ["flegmatique", "침착하고 냉정한", "Le capitaine, flegmatique, a rassuré les passagers.", "침착한 선장이 승객들을 안심시켰다."],
   ["placide", "평온한, 느긋한", "Son chien est gros et placide.", "그의 개는 덩치가 크고 느긋하다."],

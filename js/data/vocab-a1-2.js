@@ -124,7 +124,7 @@
   ["das Ticket", "표, 티켓", "Hast du schon ein Ticket?", "벌써 표 샀어?"],
   // 몸·건강
   ["der Körper", "몸", "Sport ist gut für den Körper.", "운동은 몸에 좋다."],
-  ["das Gesicht", "얼굴", "Sie hat ein freundliches Gesicht.", "그녀는 친근한 얼굴을 가졌다."],
+  ["das Gesicht", "얼굴", "Sie hat ein freundliches Gesicht.", "그녀는 인상이 좋다."],
   ["die Nase", "코", "Meine Nase läuft.", "콧물이 난다."],
   ["der Mund", "입", "Mach den Mund auf.", "입을 벌려."],
   ["das Ohr", "귀", "Mein Ohr tut weh.", "귀가 아프다."],
@@ -172,7 +172,7 @@
   ["schwarz", "검은", "Ich trinke den Kaffee schwarz.", "나는 커피를 블랙으로 마신다."],
   ["weiß", "흰", "Die Wand ist weiß.", "벽이 하얗다."],
   ["grau", "회색의", "Heute ist der Himmel grau.", "오늘 하늘이 잿빛이다."],
-  ["braun", "갈색의", "Er hat braune Augen.", "그는 갈색 눈을 가졌다."],
+  ["braun", "갈색의", "Er hat braune Augen.", "그는 눈이 갈색이다."],
   ["bunt", "알록달록한", "Das Bild ist sehr bunt.", "그 그림은 아주 알록달록하다."],
   ["nett", "친절한, 좋은", "Die Nachbarn sind sehr nett.", "이웃들이 아주 친절하다."],
   ["toll", "멋진, 대단한", "Das ist eine tolle Idee!", "그거 멋진 아이디어다!"],

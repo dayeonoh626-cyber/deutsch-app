@@ -30,7 +30,7 @@
   ["die Abteilung", "부서", "In welcher Abteilung arbeiten Sie?", "어느 부서에서 일하세요?"],
   ["die Firma", "회사", "Die Firma hat 50 Mitarbeiter.", "그 회사는 직원이 50명이다."],
   ["der Mitarbeiter", "직원", "Alle Mitarbeiter sind eingeladen.", "모든 직원이 초대되었다."],
-  ["die Leistung", "성과, 성능", "Ihre Leistung war ausgezeichnet.", "당신의 성과는 훌륭했어요."],
+  ["die Leistung", "성과, 성능", "Ihre Leistung war ausgezeichnet.", "정말 훌륭하게 해내셨어요."],
   // 사회·뉴스
   ["die Gesellschaft", "사회", "Kunst spielt eine wichtige Rolle in der Gesellschaft.", "예술은 사회에서 중요한 역할을 한다."],
   ["die Regierung", "정부", "Die Regierung plant neue Gesetze.", "정부가 새 법을 계획한다."],

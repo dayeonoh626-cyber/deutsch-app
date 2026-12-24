@@ -595,7 +595,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["koherens", "일관된, 논리 정연한", "A szöveg koherens és jól szerkesztett.", "그 글은 일관성 있고 구성이 좋다."],
   ["összefüggő", "연관된; 통일성 있는", "Írjon összefüggő szöveget legalább százötven szóban!", "150단어 이상으로 연결된 글을 쓰시오."],
   ["tagolás", "구성, 단락 나누기", "A dolgozat tagolása átlátható.", "논문의 구성이 한눈에 들어온다."],
-  ["bekezdés", "단락", "Minden bekezdés egy gondolatot fejtsen ki.", "각 단락은 하나의 생각을 풀어내야 한다."],
+  ["bekezdés", "단락", "Minden bekezdés egy gondolatot fejtsen ki.", "단락마다 한 가지 생각을 풀어내야 한다."],
   ["szakasz", "절, 구간; (법) 조항", "A törvény 12. szakasza szabályozza a kivételeket.", "그 법 12조가 예외를 규정한다."],
   // 격식 접속사·연결 표현
   ["mindamellett", "그렇긴 하지만, 그와 동시에", "A javaslat drága, mindamellett hosszú távon megtérül.", "그 제안은 비싸지만 장기적으로는 본전을 뽑는다."],

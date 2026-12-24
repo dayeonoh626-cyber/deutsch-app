@@ -101,7 +101,7 @@
   ["der Gegenstand", "물건, 대상", "Bitte keine Gegenstände auf dem Tisch lassen.", "탁자 위에 물건을 두지 마세요."],
   ["der Gegner", "상대, 적", "Der Gegner war sehr stark.", "상대가 아주 강했다."],
   ["das Gehirn", "뇌", "Das Gehirn braucht Schlaf.", "뇌는 잠이 필요하다."],
-  ["der Geist", "정신, 유령", "Sie hat einen wachen Geist.", "그녀는 깨어 있는 정신을 가졌다."],
+  ["der Geist", "정신, 유령", "Sie hat einen wachen Geist.", "그녀는 머리가 맑고 총명하다."],
   ["die Gemeinde", "지방 자치단체, 공동체", "Die Gemeinde baut eine neue Schule.", "지자체가 새 학교를 짓는다."],
   ["der Geruch", "냄새", "Ich liebe den Geruch von frischem Brot.", "갓 구운 빵 냄새를 좋아한다."],
   ["der Glaube", "믿음, 신앙", "Der Glaube gibt ihr Kraft.", "신앙이 그녀에게 힘을 준다."],

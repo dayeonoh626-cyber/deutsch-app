@@ -49,7 +49,7 @@ VOCAB_MORE.B1 = [
   ["der Zweck", "목적", "Zu welchem Zweck brauchen Sie das?", "그게 무슨 목적으로 필요하세요?"],
   ["das Ziel", "목표, 목적지", "Mein Ziel ist es, fließend Deutsch zu sprechen.", "내 목표는 독일어를 유창하게 하는 것이다."],
   ["der Erfolg", "성공", "Viel Erfolg bei der Arbeit!", "일 잘되길 바라!"],
-  ["die Leistung", "성과, 실적, 성능", "Ihre Leistung war ausgezeichnet.", "당신의 성과는 훌륭했어요."],
+  ["die Leistung", "성과, 실적, 성능", "Ihre Leistung war ausgezeichnet.", "정말 훌륭하게 해내셨어요."],
   ["die Ahnung", "짐작, 감", "Keine Ahnung!", "전혀 모르겠어!"],
   ["der Vorschlag", "제안", "Ich habe einen Vorschlag.", "나한테 제안이 하나 있어."],
   ["die Bitte", "부탁", "Ich habe eine Bitte an dich.", "너한테 부탁이 하나 있어."],

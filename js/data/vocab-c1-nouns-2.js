@@ -35,7 +35,7 @@
   ["der Urheber", "저작자, 장본인", "Der Urheber des Bildes ist unbekannt.", "그 그림의 작자는 알려지지 않았다."],
   ["die Verflechtung", "얽힘, 연계", "Die wirtschaftlichen Verflechtungen sind komplex.", "경제적 연계는 복잡하다."],
   ["die Vorreiterrolle", "선도적 역할", "Skandinavien nimmt eine Vorreiterrolle ein.", "북유럽은 선도적 역할을 한다."],
-  ["die Zäsur", "전환점, 단절", "Die Pandemie war eine Zäsur.", "팬데믹은 하나의 전환점이었다."],
+  ["die Zäsur", "전환점, 단절", "Die Pandemie war eine Zäsur.", "팬데믹은 큰 전환점이었다."],
   ["die Zwickmühle", "진퇴양난", "Ich stecke in einer echten Zwickmühle.", "나는 진짜 진퇴양난에 빠졌다."],
   ["das Zugeständnis", "양보", "Beide Seiten mussten Zugeständnisse machen.", "양측 모두 양보해야 했다."],
   ["das Paradigma", "패러다임", "Wir erleben einen Paradigmenwechsel.", "우리는 패러다임 전환을 겪고 있다."],

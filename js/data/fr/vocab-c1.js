@@ -63,7 +63,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["la décentralisation", "지방 분권", "La décentralisation donne plus de pouvoir aux régions.", "지방 분권은 지역에 더 많은 권한을 준다."],
   ["la fiscalité", "조세 제도", "La fiscalité française est complexe.", "프랑스 조세 제도는 복잡하다."],
   ["la précarité", "불안정, 빈곤", "La précarité touche de nombreux jeunes.", "불안정한 처지가 많은 청년에게 닥친다."],
-  ["précaire", "불안정한", "Il a un emploi précaire.", "그는 불안정한 일자리를 가지고 있다."],
+  ["précaire", "불안정한", "Il a un emploi précaire.", "그는 일자리가 불안정하다."],
   ["l'exclusion (f)", "배제, 소외", "Il faut lutter contre l'exclusion sociale.", "사회적 소외와 싸워야 한다."],
   ["la mixité", "다양성, 혼성", "La mixité sociale enrichit le quartier.", "사회적 다양성이 동네를 풍요롭게 한다."],
   ["le clivage", "분열, 균열", "Le clivage gauche-droite s'efface.", "좌우 대립이 희미해지고 있다."],

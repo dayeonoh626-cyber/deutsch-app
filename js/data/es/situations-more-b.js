@@ -136,7 +136,7 @@
           M("저는 좀 다르게 본다고, 너무 비싸다고 하세요", "Yo lo veo de otra manera. Me parece demasiado cara para nuestro presupuesto.", "No estoy tan segura, es muy cara", "Yo no lo veo, se sale del presupuesto"),
           T("Ya, pero la imagen también cuenta. Y caben doscientas personas.", "그렇긴 한데 이미지도 중요하잖아요. 그리고 200명이 들어가요."),
           M("부분적으로 동의하지만, 200명까진 필요 없다고 하세요", "En parte estoy de acuerdo, pero no creo que necesitemos espacio para doscientas personas.", "Vale, pero no vamos a ser doscientos", "Estoy de acuerdo a medias; doscientas personas son muchas"),
-          T("¿Y qué propones tú?", "그럼 당신은 뭘 제안해요?"),
+          T("¿Y qué propones tú?", "그럼 어떻게 하면 좋겠어요?"),
           M("라바피에스의 작은 갤러리를 빌리는 건 어떤지 물어보세요", "¿Qué os parece si alquilamos una galería pequeña en Lavapiés?", "Podríamos alquilar una galería pequeña en Lavapiés", "Yo propondría una galería pequeña en Lavapiés"),
           T("Hmm, no sé… ¿No quedará muy lleno?", "음, 글쎄요… 너무 붐비지 않을까요?"),
           M("붐비는 게 오히려 분위기가 산다고 하세요", "Precisamente un sitio lleno da mejor ambiente que una nave medio vacía.", "Un sitio lleno da más ambiente", "Mejor lleno que medio vacío"),
@@ -170,7 +170,7 @@
       ],
       dialogues: [
         D("단가 협상", "바르셀로나의 작은 출판사가 책 일러스트를 맡기고 싶어 해요. 화상 미팅 중이에요", [["la tarifa", "단가"], ["el presupuesto", "예산, 견적"], ["el IVA", "부가가치세"], ["el plazo", "기한"]], [
-          T("Nos encanta tu estilo. Serían doce ilustraciones para un libro infantil. ¿Cuánto nos cobrarías?", "당신 스타일이 정말 좋아요. 그림책 일러스트 12장이에요. 얼마 받으실 거예요?"),
+          T("Nos encanta tu estilo. Serían doce ilustraciones para un libro infantil. ¿Cuánto nos cobrarías?", "그림 스타일이 정말 마음에 들어요. 어린이 그림책에 들어갈 일러스트 12장이에요. 비용은 얼마예요?"),
           M("먼저 예산이 어느 정도인지 물어보세요", "Antes de nada, ¿con qué presupuesto contáis?", "¿Qué presupuesto tenéis?", "¿Cuánto teníais pensado invertir?"),
           T("Habíamos pensado unos mil doscientos euros en total.", "전부 해서 1,200유로 정도 생각했어요."),
           M("그건 좀 낮다고, 보통 한 장에 150유로라고 하세요", "Es un poco bajo para mí. Normalmente cobro ciento cincuenta por ilustración.", "Me parece algo bajo; mi tarifa es de 150 por ilustración", "Es poco. Suelo cobrar 150 euros cada una"),
@@ -203,7 +203,7 @@
         ["Lo que quería transmitir era…", "제가 전하고 싶었던 건…"], ["No lo había visto así.", "그렇게는 생각 못 해 봤어요."],
         ["Tienes razón en eso.", "그 부분은 맞는 말이에요."], ["¿Me lo puedes explicar un poco más?", "조금만 더 설명해 줄 수 있어요?"],
         ["Me lo apunto.", "메모해 둘게요."], ["Eso lo hice a propósito.", "그건 일부러 그렇게 했어요."],
-        ["Le daré otra vuelta.", "다시 한번 고민해 볼게요."], ["¿Qué cambiarías tú?", "당신이라면 뭘 바꾸겠어요?"],
+        ["Le daré otra vuelta.", "다시 한번 고민해 볼게요."], ["¿Qué cambiarías tú?", "뭘 바꾸면 좋을까요?"],
         ["Es una crítica constructiva.", "건설적인 비판이에요."], ["Gracias por tomarte el tiempo.", "시간 내 줘서 고마워요."],
       ],
       dialogues: [

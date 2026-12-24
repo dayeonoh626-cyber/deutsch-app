@@ -145,7 +145,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["el lucro","이득, 영리","Actuó con ánimo de lucro.","그는 이득을 얻을 목적으로 행동했어요."],
   ["sin ánimo de lucro","비영리의","Es una asociación sin ánimo de lucro.","그곳은 비영리 단체예요."],
   ["el dictamen","(전문) 의견서, 소견","El Consejo de Estado emitió un dictamen favorable.","국가자문위원회가 긍정적인 의견서를 냈어요."],
-  ["el garantismo","피고인 권리 보장주의","El garantismo protege al ciudadano frente al poder.","피고인 권리 보장주의는 권력으로부터 시민을 보호해요."],
+  ["el garantismo","피고인 권리 보장주의","El garantismo protege al ciudadano frente al poder.","피고인 권리 보장주의는 시민을 권력에서 보호해요."],
   ["la seguridad jurídica","법적 안정성","Los inversores reclaman seguridad jurídica.","투자자들은 법적 안정성을 요구해요."],
   // 경제·금융
   ["la coyuntura","(경제) 정세, 국면","La coyuntura económica no invita al optimismo.","지금 경제 상황은 낙관할 만하지 않아요."],
@@ -300,7 +300,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["el ente público","공공 기관 (방송)","El ente público renovó su consejo.","그 공영 기관은 이사회를 새로 꾸렸어요."],
   ["el periodismo de datos","데이터 저널리즘","El periodismo de datos hace visible lo complejo.","데이터 저널리즘은 복잡한 걸 눈에 보이게 해요."],
   ["el suscriptor","구독자","El diario superó los cien mil suscriptores.","그 신문은 구독자 10만 명을 넘었어요."],
-  ["el medio de comunicación","언론 매체","Los medios de comunicación tienen gran poder.","언론 매체는 큰 힘을 가지고 있어요."],
+  ["el medio de comunicación","언론 매체","Los medios de comunicación tienen gran poder.","언론은 힘이 아주 커요."],
   ["la concentración mediática","언론 집중","La concentración mediática reduce el pluralismo.","언론 집중은 다양성을 해쳐요."],
   ["el pluralismo","다원주의, 다양성","Sin pluralismo informativo, la democracia se debilita.","언론의 다양성이 없으면 민주주의가 약해져요."],
   ["la autocensura","자기 검열","La autocensura es más peligrosa que la censura.","자기 검열이 검열보다 더 위험해요."],

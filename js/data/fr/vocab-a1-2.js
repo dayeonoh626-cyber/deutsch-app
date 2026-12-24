@@ -93,7 +93,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   // 색깔
   ["rose", "분홍색의", "Elle a un vélo rose.", "그녀는 분홍색 자전거가 있다."],
   ["gris / grise", "회색의", "Le ciel est gris aujourd'hui.", "오늘 하늘이 회색이다."],
-  ["marron", "갈색의", "Il a les yeux marron.", "그는 갈색 눈을 가졌다."],
+  ["marron", "갈색의", "Il a les yeux marron.", "그는 눈이 갈색이다."],
   ["violet / violette", "보라색의", "J'aime les fleurs violettes.", "나는 보라색 꽃을 좋아한다."],
   ["beige", "베이지색의", "Le canapé est beige.", "소파는 베이지색이다."],
   ["doré / dorée", "금색의", "C'est une montre dorée.", "금색 시계다."],
@@ -113,7 +113,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["le monsieur", "신사, 남성", "Ce monsieur est mon voisin.", "이 신사분은 내 이웃이다."],
   ["madame", "~부인, 여사님", "Bonjour, madame !", "안녕하세요, 부인!"],
   // 몸
-  ["le visage", "얼굴", "Elle a un joli visage.", "그녀는 예쁜 얼굴을 가졌다."],
+  ["le visage", "얼굴", "Elle a un joli visage.", "그녀는 얼굴이 예쁘다."],
   ["les cheveux (m)", "머리카락", "Il a les cheveux courts.", "그는 머리가 짧다."],
   ["l'œil (m)", "눈(한쪽)", "J'ai quelque chose dans l'œil.", "눈에 뭐가 들어갔다."],
   ["la lèvre", "입술", "J'ai les lèvres sèches.", "입술이 건조하다."],

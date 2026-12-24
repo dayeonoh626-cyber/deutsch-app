@@ -303,7 +303,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["débil", "약한", "Hoy me siento débil.", "오늘은 기운이 없어요."],
   ["lento", "느린", "El internet está muy lento.", "인터넷이 아주 느려요."],
   ["fácilmente", "쉽게", "Lo entiendo fácilmente.", "나는 그걸 쉽게 이해해요."],
-  ["mismo", "같은", "Tenemos el mismo coche.", "우리는 같은 차를 가지고 있어요."],
+  ["mismo", "같은", "Tenemos el mismo coche.", "우리는 차가 똑같아요."],
   ["otro", "다른", "Quiero otro café.", "커피 한 잔 더 주세요."],
   ["mejor", "더 좋은; 더 잘", "Este es mejor.", "이게 더 좋아요."],
   ["peor", "더 나쁜", "Hoy el tiempo está peor.", "오늘은 날씨가 더 나빠요."],

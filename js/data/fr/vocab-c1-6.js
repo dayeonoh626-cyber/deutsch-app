@@ -143,7 +143,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["le garde des Sceaux", "법무부 장관", "Le garde des Sceaux a présenté sa réforme de la justice.", "법무부 장관이 사법 개혁안을 발표했다."],
   ["l'attaché de presse (m, f)", "홍보 담당자", "Toutes les demandes passent par son attaché de presse.", "모든 요청은 그의 홍보 담당자를 거친다."],
   ["la cellule de crise", "위기 대응팀", "Une cellule de crise a été activée à la préfecture.", "도청에 위기 대응팀이 가동됐다."],
-  ["la lettre de mission", "임무 지시서", "La ministre a reçu une lettre de mission du Premier ministre.", "장관은 총리로부터 임무 지시서를 받았다."],
+  ["la lettre de mission", "임무 지시서", "La ministre a reçu une lettre de mission du Premier ministre.", "장관은 총리에게서 임무 지시서를 받았다."],
   ["la dissidence", "반체제 활동, 이탈", "Il est entré en dissidence contre la direction du parti.", "그는 당 지도부에 맞서 이탈했다."],
   ["le dissident", "반체제 인사", "Le dissident a obtenu l'asile en France.", "그 반체제 인사는 프랑스로 망명했다."],
   ["l'autoritarisme (m)", "권위주의", "Les ONG s'inquiètent d'une dérive vers l'autoritarisme.", "NGO들은 권위주의로 흘러가는 것을 우려한다."],

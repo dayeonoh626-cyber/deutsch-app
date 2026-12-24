@@ -41,7 +41,7 @@ VOCAB_MORE.A1 = [
   ["der Schnee", "눈(雪)", "Die Kinder spielen im Schnee.", "아이들이 눈 속에서 논다."],
   ["die Hand", "손", "Wasch dir bitte die Hände.", "손 좀 씻어."],
   ["der Kopf", "머리", "Mein Kopf tut weh.", "머리가 아프다."],
-  ["das Auge", "눈(目)", "Sie hat blaue Augen.", "그녀는 파란 눈을 가졌다."],
+  ["das Auge", "눈(目)", "Sie hat blaue Augen.", "그녀는 눈이 파랗다."],
   ["der Bauch", "배", "Ich habe Bauchschmerzen.", "배가 아프다."],
   ["der Fuß", "발", "Ich gehe zu Fuß nach Hause.", "나는 걸어서 집에 간다."],
   ["die Hose", "바지", "Die Hose ist zu lang.", "바지가 너무 길다."],

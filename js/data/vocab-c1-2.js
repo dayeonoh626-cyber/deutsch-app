@@ -136,7 +136,7 @@
   ["unterschwellig", "잠재적인, 은근한", "Es gab eine unterschwellige Spannung.", "은근한 긴장감이 있었다."],
   ["vielschichtig", "다층적인", "Das Thema ist sehr vielschichtig.", "그 주제는 매우 다층적이다."],
   ["facettenreich", "다면적인", "Sie ist eine facettenreiche Persönlichkeit.", "그녀는 다면적인 인물이다."],
-  ["eigenwillig", "개성 강한, 독특한", "Er hat einen sehr eigenwilligen Stil.", "그는 아주 개성 강한 스타일을 가졌다."],
+  ["eigenwillig", "개성 강한, 독특한", "Er hat einen sehr eigenwilligen Stil.", "그는 스타일이 아주 개성 있다."],
   ["prägend", "큰 영향을 준", "Die Zeit in Berlin war prägend für mich.", "베를린 시절은 나에게 큰 영향을 주었다."],
   ["wegweisend", "선구적인", "Ihr Werk war wegweisend für die Moderne.", "그녀의 작품은 모더니즘에 선구적이었다."],
   ["bahnbrechend", "획기적인", "Das ist eine bahnbrechende Entdeckung.", "그건 획기적인 발견이다."],

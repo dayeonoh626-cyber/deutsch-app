@@ -27,7 +27,7 @@
   ["langatmig", "장황한, 지루하게 긴", "Der Vortrag war leider sehr langatmig.", "강연이 아쉽게도 무척 장황했다."],
   ["lückenhaft", "빈틈 있는, 불완전한", "Meine Erinnerung daran ist lückenhaft.", "그 일에 대한 기억이 드문드문하다."],
   ["makellos", "흠잡을 데 없는", "Ihr Deutsch ist makellos.", "그녀의 독일어는 흠잡을 데가 없다."],
-  ["markant", "두드러진, 인상적인", "Er hat ein markantes Gesicht.", "그는 인상적인 얼굴을 가졌다."],
+  ["markant", "두드러진, 인상적인", "Er hat ein markantes Gesicht.", "그는 얼굴이 인상적이다."],
   ["mühsam", "힘든, 고생스러운", "Das war ein mühsamer Weg.", "힘든 길이었다."],
   ["nachlässig", "소홀한, 부주의한", "Er arbeitet ziemlich nachlässig.", "그는 꽤 대충 일한다."],
   ["naiv", "순진한", "Wie konnte ich nur so naiv sein?", "내가 어떻게 그렇게 순진했을까?"],
