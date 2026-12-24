@@ -22,6 +22,7 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
 7. Commit and push after each finished batch, once it's verified, using the push check in rule 2.
    - The user asked (2026-12-24) for finished, verified work to go to `main` automatically, without asking each time.
 8. Be frugal with tokens, but everything must actually work. Test with Playwright before you say it's done.
+9. **Never put the user's instructions into the app as copy.** (2026-12-24) No text such as "누적 랜덤", "할 때마다 새 문제", "연습용이라 기록은 남지 않아요". Screens carry short labels only; don't explain how a feature was specified.
 
 ## Languages and goals
 - Order: de → fr → hu → zh → es → ja → ru → ar → pl. When one is finished, start the next without asking.
@@ -77,6 +78,7 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 - `tools/dev/vtest.py`: vocab, dictionary and topic tests.
 - `tools/dev/bigtest.py`: screenshots.
 - `tools/dev/reelstest.py`: reels (swipe, one iframe, learning sheet, posts tab), port 8774.
+- `node tools/dev/uiaudit.js PORT LANG name:w:h:touch[:kbHeight] ...`: finds overflow, clipping, overlaps, tiny buttons and inputs hidden by the keyboard, on every screen. Run it after any layout change (320 px phone, landscape phone, iPad, PC).
 - Run them with `PYTHONIOENCODING=utf-8 python tools/dev/<x>.py`.
 - Audio levels:
   - Measure with `node tools/dev/loud.mjs <lang>`, which writes `loud-<lang>.json` (`[LUFS, peak]` per file).

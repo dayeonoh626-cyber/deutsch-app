@@ -296,8 +296,6 @@ button.list-item { width: 100%; text-align: left; }
 .send-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--primary-dk); }
 .send-btn svg { width: 20px; height: 20px; }
 .send-btn[disabled] { opacity: .4; }
-.umlauts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-.umlauts button { min-width: 38px; height: 34px; border-radius: 10px; background: #fff; border: 1.5px solid var(--line); font-weight: 700; }
 .umlauts button:active { background: var(--bg-soft); }
 .stt-note { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
 .heard { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; min-height: 1em; }
@@ -570,7 +568,6 @@ h1, h2, h3 { letter-spacing: -0.025em; }
 .mic-btn.listening { background: var(--accent); }
 .send-btn { background: var(--ink); box-shadow: none; border-radius: 12px; }
 .send-btn:active { box-shadow: none; transform: scale(.96); }
-.umlauts button { border: 1px solid var(--line); border-radius: 8px; font-weight: 600; }
 .pill-group button { border: 1px solid var(--line); font-weight: 600; }
 .pill-group button.on { background: var(--ink); border-color: var(--ink); }
 .notice { background: var(--bg-soft); color: var(--ink-2); border-radius: 12px; }
@@ -816,7 +813,6 @@ mark.sl { background: linear-gradient(transparent 62%, #F6D9CC 62%); color: inhe
 .dl-more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .dl-more a { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
 .dl-more span { font-size: 22px; }
-.learn-card { text-align: center; padding: 26px 18px; }
 .learn-ko { font-size: 20px; font-weight: 800; margin-top: 12px; color: var(--accent); }
 
 /* ---------- 탭 안의 탭 ---------- */
@@ -1713,7 +1709,6 @@ body.in-quiz.kb-typing.kb-open .view { top: calc(var(--vvt, 0px) + 56px); height
 /* 책갈피는 늘 칸의 오른쪽 위 구석 (글자·🔊 자리는 그대로 두고 띄워요) */
 .example, .ex, .fixed, .l-alt, .dict-ex, .f-cm, .card.phrase, .bub.has-keep, .card.has-keep, .f-kp { position: relative; }
 .example > .keep-btn, .ex > .keep-btn, .fixed > .keep-btn, .l-alt-row > .keep-btn, .dict-ex > .keep-btn, .f-cm > .keep-btn, .ptop > .keep-btn, .cp-card > .keep-btn, .has-keep > .keep-btn, .f-kp > .keep-btn { position: absolute; top: 3px; right: 3px; }
-.cp-card > .keep-btn, .ptop > .keep-btn, .card.has-keep > .keep-btn { top: 8px; right: 8px; }
 .example:has(> .keep-btn) { padding-right: 46px; }
 .ex:has(> .keep-btn), .fixed:has(> .keep-btn), .l-alt-row:has(> .keep-btn) { padding-right: 40px; }
 .ptop:has(> .keep-btn) { padding-right: 32px; }
@@ -1727,17 +1722,12 @@ body.in-quiz.kb-typing.kb-open .view { top: calc(var(--vvt, 0px) + 56px); height
 
 /* 🧩 조각 누르기 + 직접 쓰기: 입력칸은 하나 */
 .answer-box { position: relative; }
-.has-tiles .answer-box input { flex: 1; min-width: 0; padding-inline-end: 44px; font-size: 17px; }
-.tile-back { position: absolute; inset-inline-end: 60px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; background: none; font-size: 18px; color: var(--muted); cursor: pointer; } .tile-back[hidden] { display: none; }
-.has-tiles .answer-box:has(.mic-btn) .tile-back { inset-inline-end: 120px; }
 .tile:active { background: var(--bg-soft); } .tile:disabled { opacity: .25; }
 body.kb-typing.kb-open .tile-bank { display: none; } body:not(.kb-typing) .ro-hint { display: none; }
 /* 발음 켬/끔 */
 .pr-tg { float: right; margin-top: -4px; padding: 3px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--card, #fff); color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; } .pr-tg[aria-pressed="true"] { background: #FFF1D6; border-color: #F2D59B; color: #7A5200; }
 [data-pron="off"] .pr-tx { display: none; }
 .pr-line { margin-top: 3px; font-size: 14px; color: var(--muted); } .pr-line:empty { display: none; }
-.learn-card.tl { padding: 18px 48px 14px; } .learn-card.tl .q-word { font-size: 30px; font-family: inherit; font-weight: 700; } .learn-card.tl > .speak-btn { position: absolute; left: 10px; top: 10px; width: 36px; height: 36px; margin: 0; }
-.learn-card.tl .learn-ko { font-size: 16px; margin-top: 6px; } .learn-card.tl .example { margin: 12px -36px 0 !important; } .learn-card.tl .example .de { font-size: 14.5px; font-weight: 600; } .learn-card.tl .example .ko { font-size: 12.5px; }
 .ro-hint { margin: 8px 4px 0; font-size: 12.5px; color: var(--muted); text-align: center; }
 /* 녹음 전이라 소리를 빼 둔 내용 */
 .speak-btn.no-say, .mini-btn.no-say, .f-say.no-say, .f-cmsay.no-say, .sv-say.no-say, .hello.no-say svg { display: none !important; }
@@ -1825,9 +1815,6 @@ p, li, .f-cap, .f-ko, .f-cmko, .f-cm, .bub, .muted, .small { text-wrap: pretty; 
 .tile-bank.same .tile { flex: 1 1 0; padding: 0 2px; }
 .tile small { font-size: 11px; font-weight: 500; line-height: 1.2; min-height: 1.2em; color: var(--muted); }
 /* 레슨 카드: 단어 → 예문 쓰기 */
-.lx-tg { float: right; margin: -4px 6px 0 0; padding: 3px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--card, #fff); color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; } .lx-tg[aria-pressed="true"] { background: #FFF1D6; border-color: #F2D59B; color: #7A5200; }
-.learn-card.ph-ex .example { outline: 2px solid var(--accent); outline-offset: -1px; }
-.learn-card.tl .q-word { word-break: keep-all; }
 /* 키보드가 올라왔을 때: 쓰고 있는 단어·문장이 늘 보이게 (나머지는 잠깐 접어요) */
 body.in-quiz.kb-typing.kb-open .view { overflow: hidden; padding-top: 0; }
 body.in-quiz.kb-typing.kb-open .view > * { flex: none; }
@@ -1835,10 +1822,6 @@ body.in-quiz.kb-typing.kb-open .view > :is(.q-crumb, .q-label, .cp-ctx, .grid-2)
 body.in-quiz.kb-typing.kb-open .view > .quiz-top { margin: 0 0 4px; }
 body.in-quiz.kb-typing.kb-open .view > .q-card { flex: 0 1 auto !important; min-height: 64px !important; overflow-y: auto; margin: 0; padding-top: 12px; padding-bottom: 12px; }
 body.in-quiz.kb-typing.kb-open .view > div:has(.answer-box) { margin-top: 8px !important; margin-bottom: 0 !important; padding-top: 0 !important; }
-body.kb-typing.kb-open .cp-card > .row { display: none; }
-body.kb-typing.kb-open .learn-card:not(.ph-ex) .example { display: none; }
-body.kb-typing.kb-open .learn-card.ph-ex > :not(.example) { display: none; }
-body.kb-typing.kb-open .learn-card.ph-ex { padding: 0 !important; border: 0; background: none; } body.kb-typing.kb-open .learn-card.ph-ex .example { margin: 0 !important; }
 body.kb-open .ty-hint { max-height: 76px; overflow-y: auto; }
 /* 예문 모아 쓰기 */
 .sx-row { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); } .sx-row:first-child { border-top: 0; } .sx-row > div { flex: 1; min-width: 0; } .sx-row b { display: block; font-size: 15px; font-weight: 600; text-wrap: pretty; } .sx-row small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; } .sx-row .ok { color: #2E7D4F; font-weight: 700; }
@@ -1846,7 +1829,6 @@ body.kb-open .ty-hint { max-height: 76px; overflow-y: auto; }
 /* ===== 아이패드·컴퓨터 ===== */
 @media (min-width: 768px) {
   .in-quiz .view { width: 100%; max-width: 720px; }
-  .learn-card.tl .q-word { font-size: 36px; }
   body:not(.in-game):not(.reel-mode) .view > *:not(.reels) { zoom: 1.1; }
   .dict, .view > .f-list { max-width: none; }
 }
@@ -1865,6 +1847,72 @@ body.kb-open .ty-hint { max-height: 76px; overflow-y: auto; }
   body:has(.ks-head) .view, body.in-quiz .view { max-width: 760px; margin-left: auto; margin-right: auto; }
 }
 .sx-chips .chip { padding: 7px 13px; background: var(--card, #fff); border: 1px solid var(--line); color: var(--ink); } .sx-chips .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.learn-card.tl .example .de { font-size: 16px; } .learn-card.tl .example .ko { font-size: 13px; }
 @media (min-width: 768px) { body.in-quiz.kb-typing.kb-open .topbar { max-width: 720px; } }
-body.kb-typing.kb-open .learn-card.ph-ex { padding: 3px !important; }
+
+/* ===== ✍️ 쓰기 화면 (2026-12-24 새로 짬): 보고 쓸 말 → 바로 아래 쓰는 칸. 키보드가 올라와도 모양이 바뀌지 않아요 ===== */
+.answer-box { display: flex; align-items: flex-end; gap: 4px; padding: 5px; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; transition: border-color .15s; cursor: text; }
+.answer-box:focus-within { border-color: var(--ink); }
+.answer-box textarea, .has-tiles .answer-box textarea { display: block; flex: 1; min-width: 0; height: 38px; max-height: 132px; margin: 0; padding: 7px 4px 7px 9px; border: 0; border-radius: 0; background: none; font: inherit; font-size: 17px; line-height: 24px; resize: none; overflow-y: auto; }
+.answer-box textarea::placeholder { color: #A9A79F; white-space: nowrap; }
+.answer-box .send-btn, .answer-box .mic-btn, .answer-box .tile-back, body.in-quiz #qAnswer .send-btn { flex: none; width: 38px; height: 38px; border-radius: 10px; padding: 0; }
+.answer-box .send-btn svg, .answer-box .mic-btn svg { width: 18px; height: 18px; }
+.answer-box:has(textarea:placeholder-shown) .send-btn { background: var(--bg-soft); color: var(--muted); }
+.tile-back { border: 0; background: none; font-size: 17px; color: var(--muted); } .tile-back[hidden] { display: none; }
+.umlauts { display: flex; gap: 6px; margin-top: 8px; overflow-x: auto; scrollbar-width: none; } .umlauts::-webkit-scrollbar { display: none; }
+.umlauts button { flex: 1 0 36px; max-width: 64px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-size: 16px; font-weight: 600; }
+
+.wcard { background: #fff; border: 1px solid var(--line); border-radius: 20px; text-align: start; }
+.wb { padding: 16px 14px 14px; scroll-margin: 6px; } .wb + .wb { border-top: 1px solid var(--line); }
+.wb-lab { font-size: 12px; font-weight: 700; color: var(--muted); margin: -4px 0 8px 2px; }
+.wb-q { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+.wb-say { flex: none; display: flex; flex-direction: column; gap: 6px; } .wb-say:not(:has(.speak-btn:not(.no-say))) { display: none; }
+.wb-say .speak-btn, .p-act .speak-btn { width: 36px; height: 36px; margin: 0; font-size: 16px; }
+.wb-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.wb-de { font-size: 18px; font-weight: 600; line-height: 1.45; color: var(--ink); text-wrap: pretty; } .wb.big .wb-de { font-size: 26px; font-weight: 700; line-height: 1.3; }
+.wb-pr { margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.wb-ko { margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; } .wb.big .wb-ko { font-size: 16px; font-weight: 600; color: var(--accent); }
+.wb-q > .keep-btn, .wb-q > .star-btn { position: static; flex: none; margin: 0 -4px 0 0; }
+.wb:not(.on) :is(.umlauts, .tile-bank, .ty-hint, .ro-hint) { display: none !important; }
+.wb.done .answer-box { border-color: #2E9D74; background: #EFF8F3; } .wb.done .send-btn { background: #2E9D74 !important; color: #fff !important; } .wb.done :is(.umlauts, .tile-bank, .ty-hint, .ro-hint, .tile-back) { display: none; }
+.wb-res:empty { display: none; } .wb-res { margin: 10px 2px 0; } .wb-diff { font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; } .wb-tip { margin-top: 2px; font-size: 13px; color: var(--muted); }
+.wb .ty-hint { justify-content: flex-start; margin: 0 0 10px; }
+.wnav { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: auto; padding-top: 16px; } .wnav .btn { margin: 0; min-height: 50px; }
+body.in-quiz .view:has(> .wcard) { display: flex; flex-direction: column; } body.in-quiz .view:has(> .wcard) > * { flex: none; }
+body.in-quiz .view:has(> .wcard) > .cp-ctx { margin-bottom: 10px; }
+.quiz-top .pr-tg { float: none; margin: 0; flex: none; }
+body.in-quiz.kb-typing.kb-open .view:has(> .wcard) { overflow-y: auto; padding-bottom: 10px; } body.in-quiz.kb-typing.kb-open .view:has(> .wcard) > .cp-ctx { display: block; }
+body.in-quiz.kb-typing.kb-open .view > #qAnswer { margin-top: 10px !important; }
+/* 표현 카드 */
+.p-act { display: flex; align-items: center; gap: 8px; } .p-act .btn { flex: 1; margin: 0; }
+/* 왼쪽 정렬 글은 줄을 끝까지 채우고, 마지막 줄에 한 낱말만 남지 않게 */
+.example .de, .example .ko, .ex .small, .phrase .de, .phrase .ko, .tr, .dict-ex .de, .dict-ex .ko, .l-alt-row b, .l-alt-row small, .page-head p, .q-label { text-wrap: pretty; }
+div.gm-card { flex-direction: column; align-items: stretch; text-align: left; } div.gm-card b { font-size: 16px; } div.gm-card p { margin: 0; } div.gm-card p b { display: inline; font-size: inherit; }
+.v-chips { grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 7px; }
+.msg .tools .mini-btn { white-space: nowrap; flex: none; } .msg .tools { flex-wrap: wrap; }
+/* 문법·퀴즈 빈칸 쓰기도 같은 모양: 흰 문제 카드 → 바로 아래 쓰는 칸 (타이핑 전후가 똑같아요) */
+body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card, body.in-quiz.kb-typing.kb-open .view:has(> #qAnswer .answer-box) > .q-card { flex: 0 1 auto !important; min-height: 132px !important; max-height: none; margin: 0 0 12px; padding: 22px 18px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
+body.in-quiz .view > #qAnswer:has(.answer-box), body.in-quiz.kb-typing.kb-open .view > #qAnswer:has(.answer-box) { margin: 0 !important; padding: 0 !important; }
+/* 아랍어 카드: 뜻도 오른쪽으로 맞춰요 */
+.wb-t:has(> [dir="rtl"]) { text-align: right; } html[lang="ar"] .phrase .ko, .phrase:has(.de[dir="rtl"]) .ko { text-align: right; }
+.msg .tools { gap: 5px; } .msg .tools .mini-btn { padding: 4px 8px; }
+.wb .ty-hint { gap: 4px 3px; } .wb .ty-hint span { padding: 1px 3px; }
+.v-chips button { padding-inline: 2px; } .v-chips button small { font-size: 10.5px; white-space: nowrap; letter-spacing: -.02em; }
+.gm-play { white-space: nowrap; } .f-pc b, .f-pc small { overflow-wrap: anywhere; }
+.v-chips { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+/* ===== 어느 화면에서든: 작은 폰 · 가로로 눕힌 폰 · 화면 분할 ===== */
+.tbl-w { overflow-x: auto; } .tbl-w .tbl { min-width: max-content; } .tbl th, .tbl td { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .tbl-w .tbl { min-width: 0; } .tbl th, .tbl td { padding: 8px 7px; font-size: 13.5px; overflow-wrap: normal; word-break: keep-all; } .tbl-w .tbl { width: 100%; overflow: visible; } }
+@media (max-width: 350px) { .topbar { padding-left: 12px; padding-right: 12px; } .topbar .lb-name { max-width: 46px; overflow: hidden; text-overflow: ellipsis; } .topbar .brand-text { font-size: 22px; } }
+body.kb-open .ty-hint { flex-wrap: nowrap; justify-content: flex-start; max-height: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; position: relative; } body.kb-open .ty-hint::-webkit-scrollbar { display: none; } body.kb-open .ty-hint span { flex: none; }
+body.in-quiz.kb-typing.kb-open.kb-low .topbar, body.kb-low .view > .quiz-top { display: none !important; }
+body.in-quiz.kb-typing.kb-open.kb-low .view { top: var(--vvt, 0px); height: var(--vvh, 100dvh); padding-top: 8px; padding-bottom: 8px; }
+body.kb-low .wb { padding: 8px 12px; } body.kb-low .wb-q { margin-bottom: 6px; } body.kb-low .wb-lab { display: none; } body.kb-low .wb-say .speak-btn + .speak-btn { display: none; }
+body.kb-low .wb-de { font-size: 17px; line-height: 1.35; } body.kb-low .wb.big .wb-de { font-size: 20px; } body.kb-low .wb.big .wb-ko { font-size: 14px; } body.kb-low .ty-hint { margin-bottom: 6px; } body.kb-low .wb .ro-hint { display: none; }
+body.kb-low .answer-box textarea { max-height: 62px; }
+body.in-quiz.kb-typing.kb-open.kb-low .view:has(> #qAnswer .answer-box) > .q-card { min-height: 0 !important; padding: 8px 14px; margin-bottom: 8px; }
+/* 가로로 눕힌 폰: 아래 탭 줄이 화면을 덜 차지하게 */
+@media (max-height: 430px) and (orientation: landscape) and (max-width: 960px) { .wnav { padding-top: 10px; } .wnav .btn { min-height: 42px; } .wb { padding: 12px 14px; } body.in-quiz .q-card { min-height: 0; } }
+/* 손가락으로 누르기 쉬운 크기 */
+.ja-pr { padding: 4px 10px; line-height: 1.5; } .f-cmsay { padding: 5px 7px 5px 0; min-width: 28px; min-height: 28px; } .f-credit { padding: 7px 12px 5px; }
+.view input[type="range"] { height: 32px; margin: 0; } .view input[type="checkbox"] { width: 26px !important; height: 26px !important; flex: none; }
+body.kb-typing.kb-open .tabbar { display: none; }

@@ -574,10 +574,9 @@
     const st = ((S.games || {})[L.code]) || {};
     const stars = Object.values(st.best || {}).reduce((a, b) => a + b, 0);
     view.innerHTML = `
-      <div class="page-head"><h1>🎮 미니게임</h1><p>생각 없이 톡톡, 하다 보면 ${L.name}가 손에 붙어요</p></div>
-      ${g ? `<a class="card gm-card" href="#/game/${g.id}"><span class="gm-emo">${g.emoji}</span><div style="flex:1"><b>${g.name}</b><small>${g.desc}</small><small class="gm-meta">★ ${stars}${st.hi ? ` · 최고 ${st.hi}점` : ""}</small></div><span class="gm-play">Lv.${st.lv || 1}<br>▶</span></a>`
-        : `<div class="card center muted">${L.name} 게임은 곧 나와요!</div>`}
-      <p class="small muted" style="margin:14px 4px">언어마다 다른 게임이 있어요. 위에서 언어를 바꿔 보세요.</p>`;
+      <div class="page-head"><h1>🎮 미니게임</h1></div>
+      ${g ? `<a class="card gm-card" href="#/game/${g.id}"><span class="gm-emo">${g.emoji}</span><div style="flex:1"><b>${g.name}</b><small>${g.desc}</small><small class="gm-meta">★ ${stars}${st.hi ? ` · 최고 ${st.hi}점` : ""}</small></div><span class="gm-play">Lv.${st.lv || 1}</span></a>`
+        : `<div class="card center muted">${L.name} 게임은 곧 나와요!</div>`}`;
   }
 
   window.Games = {
