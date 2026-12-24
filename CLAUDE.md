@@ -23,9 +23,9 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
 8. Be frugal with tokens, but everything must actually work. Test with Playwright before you say it's done.
 
 ## Languages and goals
-- Order: de → fr → hu → zh → es → ja → ru → ar. When one is finished, start the next without asking.
+- Order: de → fr → hu → zh → es → ja → ru → ar → pl. When one is finished, start the next without asking.
 - A language counts as "ready" when it has a key in `FILES` in `js/lang.js`. `Mascots.READY` is legacy.
-- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar).
+- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar), Żubrek the bison (pl).
 - Regional tabs:
   - de: 🇦🇹 / 🇨🇭.
   - fr: 🇧🇪 / 🇨🇭 romande / 🇨🇦 Québec.

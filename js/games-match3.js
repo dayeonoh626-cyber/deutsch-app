@@ -163,14 +163,14 @@ ${COLORS.map((c, i) => `.c${i} { --bc: ${c}; }`).join(" ")}
     /* ----- 그리기 ----- */
     const fsOf = (s) => Math.min(0.31, 1.5 / s.length).toFixed(3);
     function goalsHtml() {
-      return words.map((x, k) => `<div class="m3-goal c${k}${got[k] >= need ? " done" : ""}" data-k="${k}" style="--p:${Math.round((got[k] / need) * 100)}%"><i></i><div><b lang="es">${esc(x.w.de)}</b><small>${esc(x.m)}</small></div><em>${got[k] >= need ? "✓" : `${got[k]}/${need}`}</em></div>`).join("");
+      return words.map((x, k) => `<div class="m3-goal c${k}${got[k] >= need ? " done" : ""}" data-k="${k}" style="--p:${Math.round((got[k] / need) * 100)}%"><i></i><div><b lang="${LANG.code}">${esc(x.w.de)}</b><small>${esc(x.m)}</small></div><em>${got[k] >= need ? "✓" : `${got[k]}/${need}`}</em></div>`).join("");
     }
     function draw() {
       view.innerHTML = `
         ${K.topBar("🍭", "단어 매치3", lv, `<span class="gm-score" id="gScore">${score}</span>`)}
         <div class="gm-main">
           <div class="m3-info"><span class="m3-mv" id="m3Mv">이동 <b>${movesLeft}</b></span><span class="m3-say" id="m3Say">같은 색 <b>3개</b>를 한 줄로! 밀거나 두 칸을 눌러요</span></div>
-          <div class="m3-board"><div class="m3-in" id="m3B" style="--n:${N}" lang="es"></div></div>
+          <div class="m3-board"><div class="m3-in" id="m3B" style="--n:${N}" lang="${LANG.code}"></div></div>
         </div>
         <div class="gm-bottom">
           <div class="m3-goals${NK > 4 ? " g3" : ""}" id="m3G" style="--gc:${NK <= 4 ? 2 : 3}">${goalsHtml()}</div>
@@ -251,7 +251,7 @@ ${COLORS.map((c, i) => `.c${i} { --bc: ${c}; }`).join(" ")}
       if (p) {
         const el = elAt(p[0], p[1]); if (el) el.classList.add("sel");
         const x = words[grid[p[0]][p[1]].k];
-        say(`<b lang="es">${esc(x.w.de)}</b> · ${esc(x.m)}`);
+        say(`<b lang="${LANG.code}">${esc(x.w.de)}</b> · ${esc(x.m)}`);
       }
     }
     function tapCell(p) {
@@ -307,10 +307,10 @@ ${COLORS.map((c, i) => `.c${i} { --bc: ${c}; }`).join(" ")}
         Speech.speak(fresh.map((k) => words[k].w.de).join(", "));
         fresh.forEach((k, i) => {
           const at = [...hit.values()].find(([, , t]) => t.k === k);
-          later(() => K.floatAt(elAt(at[0], at[1]) || $("#m3B", view), `<b lang="es">${esc(words[k].w.de)}</b> <small>${esc(words[k].m)}</small>`, "m3-mean"), i * 260);
+          later(() => K.floatAt(elAt(at[0], at[1]) || $("#m3B", view), `<b lang="${LANG.code}">${esc(words[k].w.de)}</b> <small>${esc(words[k].m)}</small>`, "m3-mean"), i * 260);
         });
         const x = words[fresh[0]];
-        say(`<b lang="es">${esc(x.w.de)}</b> · ${esc(x.m)}`);
+        say(`<b lang="${LANG.code}">${esc(x.w.de)}</b> · ${esc(x.m)}`);
       }
       K.FX.good(combo); K.buzz(20);
       hit.forEach(([r, c]) => { const el = elAt(r, c); if (el) el.classList.add("pop"); });
@@ -366,7 +366,7 @@ ${COLORS.map((c, i) => `.c${i} { --bc: ${c}; }`).join(" ")}
       const stars = win ? (ratio >= 0.3 ? 3 : ratio >= 0.12 ? 2 : 1) : 0;
       if (win) { st.best[lv] = Math.max(st.best[lv] || 0, stars); st.lv = lv + 1; st.hi = Math.max(st.hi || 0, score); addXP(5); }
       save();
-      const list = words.map((x, k) => `<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${COLORS[k]};margin-right:5px"></i><b lang="es">${esc(x.w.de)}</b> ${esc(x.m)}</span>`).join("");
+      const list = words.map((x, k) => `<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${COLORS[k]};margin-right:5px"></i><b lang="${LANG.code}">${esc(x.w.de)}</b> ${esc(x.m)}</span>`).join("");
       K.modal({
         win, stars,
         title: win ? `Lv.${lv} 클리어!` : "이동 횟수를 다 썼어요",
@@ -389,5 +389,5 @@ ${COLORS.map((c, i) => `.c${i} { --bc: ${c}; }`).join(" ")}
   }
 
   window.GAME_EXT = window.GAME_EXT || {};
-  window.GAME_EXT["es"] = { meta: { id: "match3", emoji: "🍭", name: "단어 매치3", desc: "같은 색 단어 블록 3개를 한 줄로 맞춰 펑! 목표 단어를 모아요" }, run };
+  window.GAME_EXT["es"] = window.GAME_EXT["pl"] = { meta: { id: "match3", emoji: "🍭", name: "단어 매치3", desc: "같은 색 단어 블록 3개를 한 줄로 맞춰 펑! 목표 단어를 모아요" }, run };
 })();

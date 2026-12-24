@@ -98,5 +98,28 @@
     ],
   };
 
-  window.LETTERS = { ru, ar, zh };
+  /* ---------- 폴란드어: 특별한 글자와 두 글자 소리 ---------- */
+  const pl = {
+    title: "폴란드어 읽기", lang: "pl",
+    tip: "로마자라 반은 이미 읽을 수 있어요. <b>소리가 다른 글자</b>, <b>꼬리·점이 붙은 글자</b>, <b>두 글자가 한 소리</b>인 것만 익히면 적힌 그대로 읽으면 돼요. 칸을 누르면 예시 단어를 읽어 줘요.",
+    sections: [
+      { h: "① 영어와 소리가 달라요", small: "함정 글자", n: 3, cells: [
+        C("W w", "v", "ㅂ(v)", "woda", "woda 물"), C("C c", "ts", "ㅊ·쯔", "co", "co 무엇"), C("J j", "y", "짧은 이", "ja", "ja 나"), C("Y y", "ɨ", "으와 이 사이", "syn", "syn 아들"), C("R r", "r", "굴리는 ㄹ", "rok", "rok 해, 년"), C("H h", "h", "흐", "herbata", "herbata 차") ] },
+      { h: "② 꼬리와 점이 붙은 글자", small: "폴란드어에만 있어요", n: 3, cells: [
+        C("Ł ł", "w", "우(w)", "ładny", "ładny 예쁜"), C("Ó ó", "u", "우", "góra", "góra 산"), C("Ą ą", "on", "옹", "mąż", "mąż 남편"), C("Ę ę", "en", "엥", "ręka", "ręka 손"),
+        C("Ś ś", "sh (부드럽게)", "시", "środa", "środa 수요일"), C("Ć ć", "ch (부드럽게)", "치", "być", "być ~이다"), C("Ń ń", "ny", "니(짧게)", "koń", "koń 말"), C("Ź ź", "zh (부드럽게)", "지", "źle", "źle 나쁘게"), C("Ż ż", "zh", "쥐", "żona", "żona 아내") ] },
+      { h: "③ 두 글자가 한 소리", small: "붙어 있으면 한 덩어리로", n: 3, cells: [
+        C("sz", "sh", "슈", "szkoła", "szkoła 학교"), C("cz", "ch", "추", "czas", "czas 시간"), C("rz", "zh (=ż)", "쥬", "rzeka", "rzeka 강"), C("ch", "h (=h)", "흐(목소리)", "chleb", "chleb 빵"),
+        C("dz", "dz", "즈", "dzwonić", "dzwonić 전화하다"), C("dź", "j (부드럽게)", "지(ㅈ)", "dźwięk", "dźwięk 소리"), C("dż", "j", "쥐(ㅈ)", "dżem", "dżem 잼"), C("szcz", "shch", "슈추", "szczęście", "szczęście 행복") ] },
+    ],
+    rules: [
+      { p: "<b>강세</b>는 거의 항상 <b>뒤에서 두 번째 음절</b>이에요.", ex: [["herbata", "her-BA-ta · 차", "herbata"], ["dziękuję", "dzię-KU-ję · 고마워요", "dziękuję"]] },
+      { p: "<b>i가 자음 뒤, 모음 앞</b>에 오면 부드럽게 읽으라는 표시예요: si=ś, ci=ć, zi=ź, ni=ń.", ex: [["siostra", "쇼스트라 · 자매", "siostra"], ["ciasto", "차스토 · 케이크", "ciasto"], ["nie", "녜 · 아니요", "nie"]] },
+      { p: "<b>끝소리</b>는 약해져요: 단어 끝의 b·d·g·w·z는 p·t·k·f·s처럼 읽어요.", ex: [["chleb", "흘레프 · 빵", "chleb"], ["Kraków", "크라쿠프", "Kraków"]] },
+      { p: "p·t·k·ch 뒤의 <b>rz</b>는 '슈'로 읽어요.", ex: [["przepraszam", "프셰프라샴 · 죄송합니다", "przepraszam"], ["trzy", "트시 · 3", "trzy"]] },
+      { p: "단어 끝의 <b>ę</b>는 그냥 '에'에 가깝게 읽어요.", ex: [["proszę", "프로셰 · 부탁해요", "proszę"]] },
+    ],
+  };
+
+  window.LETTERS = { ru, ar, zh, pl };
 })();

@@ -66,5 +66,68 @@
     return ro.trim() + " · " + ko.join("").trim();
   }
 
-  window.Kana = { pron, toHira, kata, BASE, DAKU, YOON };
+  /* ---------- 로마자로 치면 가나로 (영어 자판만 있으면 돼요) ---------- */
+  const R2K = {};
+  [...EXTRA.filter(([k]) => k.length > 1 || k === "ゔ"), ...YOON, ...DAKU, ...BASE].forEach(([k, r]) => { if (!/[ぢづを]/.test(k)) R2K[r] = k; });
+  delete R2K.n;
+  Object.assign(R2K, { wo: "を", si: "し", ti: "ち", tu: "つ", hu: "ふ", zi: "じ", di: "ぢ", du: "づ", dzu: "づ", sya: "しゃ", syu: "しゅ", syo: "しょ", tya: "ちゃ", tyu: "ちゅ", tyo: "ちょ", cya: "ちゃ", cyu: "ちゅ", cyo: "ちょ", zya: "じゃ", zyu: "じゅ", zyo: "じょ", jya: "じゃ", jyu: "じゅ", jyo: "じょ", thi: "てぃ", dhi: "でぃ", twu: "とぅ", la: "ら", li: "り", lu: "る", le: "れ", lo: "ろ", vi: "ゔぃ", ve: "ゔぇ", vo: "ゔぉ", xtsu: "っ", xtu: "っ", xya: "ゃ", xyu: "ゅ", xyo: "ょ", xa: "ぁ", xi: "ぃ", xu: "ぅ", xe: "ぇ", xo: "ぉ" });
+  // end = true 면 끝에 남은 n 도 ん 으로 (치는 중에는 na 가 될 수 있어서 기다려요)
+  function fromRomaji(text, end) {
+    let s = String(text), out = "";
+    for (let i = 0; i < s.length;) {
+      const c = s[i];
+      if (c === "-" && /[ぁ-ヿ]$/.test(out)) { out += "ー"; i++; continue; }
+      if (!/[a-z]/.test(c)) { out += c; i++; continue; }
+      if (c === "n") {
+        const a = s[i + 1], b = s[i + 2];
+        if (a === "'") { out += "ん"; i += 2; continue; }
+        if (a === "n") { // nn+모음(konnichiwa) → ん+n…, 그 밖의 nn → ん
+          if (b === undefined && !end) return out + s.slice(i);
+          out += "ん"; i += b && /[aiueoy]/.test(b) ? 1 : 2; continue;
+        }
+        if (a === undefined) { out += end ? "ん" : "n"; i++; continue; }
+        if (!/[aiueoy]/.test(a)) { out += "ん"; i++; continue; }
+      }
+      if (/[bcdfghjkmpqrstvwyz]/.test(c) && (s[i + 1] === c || (c === "t" && s[i + 1] === "c"))) { out += "っ"; i++; continue; }
+      let hit = 0;
+      for (let n = 4; n; n--) { const k = R2K[s.slice(i, i + n)]; if (k) { out += k; hit = n; break; } }
+      if (hit) i += hit; else { out += c; i++; }
+    }
+    return out;
+  }
+  /* 가나로만 쳐도 한자 섞인 정답과 맞춰 봐요: 가나는 그대로, 한자는 '읽기 몇 글자'로 봐요.
+     は/わ · を/お · へ/え · づ/ず 와 장음(おう/おお/ー)은 같은 것으로 쳐요 */
+  const clean = (s) => toHira(String(s || "")).replace(/[\s、。！？!?.,「」『』（）()・〜～~…"']/g, "").toLowerCase();
+  const ROW = {}; [...BASE, ...DAKU, ...YOON, ...EXTRA].forEach(([k, r]) => { ROW[k[k.length - 1]] = r[r.length - 1]; });
+  const VOW = { a: "あ", i: "い", u: "う", e: "え", o: "お" };
+  function fold(s) {
+    let out = "", prev = "";
+    for (let c of clean(s)) {
+      const v = ROW[prev];
+      if (c === "ー" && VOW[v]) c = VOW[v];
+      if (c === "う" && v === "o") c = "お"; else if (c === "い" && v === "e") c = "え";
+      c = { は: "わ", を: "お", へ: "え", づ: "ず", ぢ: "じ" }[c] || c;
+      out += c; prev = c;
+    }
+    return out;
+  }
+  const isKana = (c) => /[ぁ-ゟー]/.test(c);
+  function matches(typed, target, reading) {
+    const t = fold(typed);
+    if (!t) return false;
+    if (clean(typed) === clean(target) || (reading && t === fold(reading))) return true;
+    const g = clean(target);
+    if (![...t].every(isKana) || ![...g].some(isKana)) return false; // 한자만 있는 정답은 읽기가 있어야 해요
+    if (reading && !/[\s、。]/.test(reading) && g.length < 8) return false;
+    let re = "";
+    g.split(/([^ぁ-ゟー]+)/).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2) { re += `.{1,${[...part].length * 4}}`; return; }
+      const f = fold(part);
+      re += i ? f.replace(/^[うい]/, (c) => (c === "う" ? "[うお]" : "[いえ]")).replace(/^ー/, ".") : f;
+    });
+    return new RegExp("^" + re + "$").test(t);
+  }
+
+  window.Kana = { pron, fromRomaji, matches, toHira, kata, BASE, DAKU, YOON };
 })();

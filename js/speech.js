@@ -25,7 +25,7 @@ window.Speech = (function () {
     return [...voices].sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
   }
   // 애플 무료 고품질 음성(아이폰·맥: 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성에서 '향상됨/프리미엄' 내려받기)
-  const GOOD = { de: /anna|petra|helena|markus|yannick|martin|viktor|sandra/i, fr: /am[ée]lie|audrey|aur[ée]lie|thomas|marie|jacques|daniel/i, hu: /t[üu]nde|mariska/i };
+  const GOOD = { de: /anna|petra|helena|markus|yannick|martin|viktor|sandra/i, fr: /am[ée]lie|audrey|aur[ée]lie|thomas|marie|jacques|daniel/i, hu: /t[üu]nde|mariska/i, pl: /zosia|krzysztof|ewa/i };
   const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|junior|ralph|fred|kathy/i;
   function voiceScore(v) {
     const id = (v.name + " " + (v.voiceURI || "")).toLowerCase();
@@ -452,7 +452,7 @@ window.Speech = (function () {
     return String(s || "")
       .toLowerCase()
       .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/œ/g, "oe")
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/[\u064b-\u0652\u0670\u0640]/g, "") // 아랍어 모음 부호는 안 써도 돼요
       .replace(/[.,!?;:"'„“”‚‘’«»()\-–—…¿¡，。！？、：；（）《》〈〉·「」『』【】・]/g, " ")
       .replace(/\s+/g, " ")
       .trim();

@@ -122,6 +122,18 @@
         <ellipse cx="50" cy="63" rx="5" ry="3.6" fill="#2B2420"/>
         ${face(50, 54, 12, 69, m)}`;
     },
+    // 🦬 폴란드 · 들소(żubr) Żubrek — 순하고 듬직함 (빨간 목도리)
+    bison(m) {
+      return `
+        <path d="M20 36c-9-3-12-12-8-20 3 7 9 11 17 12z" fill="#EFE3CC"/><path d="M80 36c9-3 12-12 8-20-3 7-9 11-17 12z" fill="#EFE3CC"/>
+        <ellipse cx="17" cy="45" rx="8" ry="4.6" transform="rotate(20 17 45)" fill="#6B4630"/><ellipse cx="83" cy="45" rx="8" ry="4.6" transform="rotate(-20 83 45)" fill="#6B4630"/>
+        <ellipse cx="50" cy="57" rx="33" ry="33" fill="#8A5D3F"/>
+        <path d="M20 47c0-20 13-30 30-30s30 10 30 30c-4-5-8-6-11-4-3-5-8-6-11-2-2-5-14-5-16 0-3-4-8-3-11 2-3-2-7-1-11 4z" fill="#5A3A27"/>
+        <ellipse cx="50" cy="70" rx="17" ry="12" fill="#D9B796"/>
+        <path d="M43 67q1.6 2.2 3.2 0M53.8 67q1.6 2.2 3.2 0" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 80c14 9 38 9 52 0l1 7c-15 9-39 9-54 0z" fill="#D8344A"/><path d="M62 87l9-2 3 12-9 1z" fill="#D8344A"/>
+        ${face(50, 54, 12, 75, m)}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -146,6 +158,7 @@
     { id: "panda", code: "zh", tts: "zh-CN", native: "中文", name: "Bao", ko: "바오", animal: "판다", flag: "🇨🇳", country: "중국", lang: "중국어", trait: "친근하고 느긋함", bg: "#E5F3E0", hello: "你好！我是包包。" },
     { id: "bull", code: "es", tts: "es-ES", native: "Español", name: "Toro", ko: "토로", animal: "황소", flag: "🇪🇸", country: "스페인", lang: "스페인어", trait: "열정적이고 활발함", bg: "#FCE3DC", hello: "¡Hola! Soy Toro." },
     { id: "bear", code: "ru", tts: "ru-RU", native: "Русский", name: "Misha", ko: "미샤", animal: "곰", flag: "🇷🇺", country: "러시아", lang: "러시아어", trait: "씩씩하고 따뜻함", bg: "#F6E4DA", hello: "Привет! Я Миша." },
+    { id: "bison", code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
   ];
 
