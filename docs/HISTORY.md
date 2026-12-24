@@ -201,3 +201,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 스페인어 특수 글자 키 추가. `tools/dev/uiaudit.js` 로 화면 크기별 자동 검사.
 - 아랍어 C1 완성: 단어 1,506개(전체 6,564개), C1 문법 10과. 녹음은 없음(PC에서 `fish_tts.mjs`). 전체 7,500개까지 약 940개 남음.
 - 제목·학습 단어 글자 크기 상한(제목 20, 단어 24~26, 점수 36). 폴란드어 A2 단어 888개.
+- 폴란드어 A2 완성: 문법 10과, 회화 상황 6개(대화 12개). `pl/gg-more.js`가 레슨의 bank를 문제 은행에 등록하니 B1부터는 grammar-*.js만 추가하면 돼요.

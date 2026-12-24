@@ -348,7 +348,7 @@ window.Speech = (function () {
       });
     });
   }
-  /* 녹음 전이라 소리를 빼 둔 내용: INFO 의 mute 언어(폴란드어) 전체 + 아랍어 B2 새 단어·문법.
+  /* 녹음 전이라 소리를 빼 둔 내용: INFO 의 mute 언어(폴란드어) 전체 + 아랍어 B2·C1 새 단어·문법.
      녹음을 만들어 manifest 에 들어가면 아랍어는 저절로, 폴란드어는 lang.js 의 mute 를 지우면 소리가 나요. */
   let hush = null;
   function can(text, lang) {
@@ -356,8 +356,8 @@ window.Speech = (function () {
     if (LG.code !== "ar" || !window.VOCAB) return true;
     if (!hush) {
       hush = new Set();
-      (VOCAB.B2 || []).forEach((w) => { hush.add(w.de); hush.add(w.ex); });
-      (window.GRAMMAR || []).filter((g) => g.level === "B2").forEach((g) => g.sections.forEach((s) => (s.examples || []).forEach((e) => hush.add(e[0]))));
+      [...(VOCAB.B2 || []), ...(VOCAB.C1 || [])].forEach((w) => { hush.add(w.de); hush.add(w.ex); });
+      (window.GRAMMAR || []).filter((g) => g.level === "B2" || g.level === "C1").forEach((g) => g.sections.forEach((s) => (s.examples || []).forEach((e) => hush.add(e[0]))));
     }
     return !hush.has(text) || recorded.has(hashText(text));
   }
