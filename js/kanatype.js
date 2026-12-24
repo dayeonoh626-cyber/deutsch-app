@@ -100,8 +100,8 @@
       if (P.kb === "ro") romaBox(it); else flickBox(it);
       paint();
       // 작은 폰에서 문제 카드가 자판에 가리면 그만큼 올려요
-      const dock = view.querySelector(".kt-dock"), card = view.querySelector(".kt-card");
-      if (dock) { const over = card.getBoundingClientRect().bottom - dock.getBoundingClientRect().top + 8; if (over > 0) window.scrollBy(0, over); }
+      const lift = () => { const dock = view.querySelector(".kt-dock"), card = view.querySelector(".kt-card"); if (!dock || !card) return; const over = card.getBoundingClientRect().bottom - (window.innerHeight - dock.offsetHeight) + 8; if (over > 0) window.scrollBy(0, over); };
+      lift(); later(lift, 80); // 화면이 막 열릴 때는 맨 위로 올라간 다음에 한 번 더
     }
     function state() {
       const it = list[pos];
