@@ -97,7 +97,7 @@
   }
   /* 가나로만 쳐도 한자 섞인 정답과 맞춰 봐요: 가나는 그대로, 한자는 '읽기 몇 글자'로 봐요.
      は/わ · を/お · へ/え · づ/ず 와 장음(おう/おお/ー)은 같은 것으로 쳐요 */
-  const clean = (s) => toHira(String(s || "")).replace(/[\s、。！？!?.,「」『』（）()・〜～~…"']/g, "").toLowerCase();
+  const clean = (s) => toHira(String(s || "")).replace(/[\s、。！？!?.,「」『』（）()・〜～~…"']/g, "").toLowerCase().replace(/こんにちわ/g, "こんにちは").replace(/こんばんわ/g, "こんばんは"); // konnichiwa 로 쳐도 정답
   const ROW = {}; [...BASE, ...DAKU, ...YOON, ...EXTRA].forEach(([k, r]) => { ROW[k[k.length - 1]] = r[r.length - 1]; });
   const VOW = { a: "あ", i: "い", u: "う", e: "え", o: "お" };
   function fold(s) {

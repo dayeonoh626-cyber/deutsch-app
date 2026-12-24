@@ -81,27 +81,17 @@
     function draw() {
       const it = list[pos];
       view.innerHTML = `
-        <div class="page-head lq-head"><a class="back" href="#/kana">‹ 글자표</a><h1>⌨️ 일본어 타자 연습</h1></div>
-        ${seg("ktKb", [["ro", "🔤 로마자 (영어 자판)"], ["kana", "あ 가나 키보드"]], P.kb)}
-        ${seg("ktWhat", [["hira", "히라가나"], ["kata", "가타카나"], ["kanji", "漢字 한자"]], P.what)}
-        <div class="kt-chips" id="ktSet">${(P.what === "kanji" ? LVS.map((l) => [l, l]) : [["base", "기본"], ["daku", "탁음"], ["yoon", "요음"], ["word", "단어"]]).map(([k, t]) => `<button data-v="${k}" class="${k === (P.what === "kanji" ? P.lv : P.set) ? "on" : ""}">${t}</button>`).join("")}<button id="ktHint" class="${P.hint ? "on" : ""}" aria-pressed="${P.hint}">💡 힌트 ${P.hint ? "켬" : "끔"}</button></div>
+        <div class="ks-head"><a class="back" href="#/kana" aria-label="글자표로">‹</a><h1>타자 연습</h1><span>${pos + 1} / ${list.length}</span></div>
+        <div class="kt-opts">${seg("ktKb", [["ro", "영어 자판"], ["kana", "가나 자판"]], P.kb)}${seg("ktWhat", [["hira", "あ"], ["kata", "ア"], ["kanji", "漢字"]], P.what)}</div>
+        <div class="kt-chips" id="ktSet">${(P.what === "kanji" ? LVS.map((l) => [l, l]) : [["base", "기본"], ["daku", "탁음"], ["yoon", "요음"], ["word", "단어"]]).map(([k, t]) => `<button data-v="${k}" class="${k === (P.what === "kanji" ? P.lv : P.set) ? "on" : ""}">${t}</button>`).join("")}<button id="ktHint" class="${P.hint ? "on" : ""}" aria-pressed="${P.hint}">힌트</button></div>
         <div class="lq-bar"><i style="width:${(pos / Math.max(1, list.length)) * 100}%"></i></div>
         <div class="q-card kt-card"><b class="kt-show" lang="ja">${esc(it.show)}</b><div class="kt-ko">${esc(it.ko)}</div><div class="kt-cells" id="ktCells" lang="ja"></div><p class="kt-msg" id="ktMsg" aria-live="polite"></p></div>
-        <div id="ktIn"></div>
-        <div class="kt-foot"><span class="muted small">${pos + 1} / ${list.length}</span><button class="btn btn-ghost btn-sm" id="ktSkip">건너뛰기 →</button></div>
-        <details class="card kt-tip"><summary>📱 폰에서 진짜 일본어 자판 쓰는 법</summary>
-          <p><b>아이폰</b>: 설정 → 일반 → 키보드 → 키보드 → 새로운 키보드 추가 → 일본어에서 <b>로마자</b> 또는 <b>가나</b>를 골라요.</p>
-          <p><b>갤럭시·안드로이드</b>: 키보드 설정 → 언어 추가 → 일본어 (자판 모양은 QWERTY나 12키 중에 골라요).</p>
-          <p><b>한자</b>는 읽기를 치면 자판 위에 후보가 나와요. 거기서 맞는 한자를 누르면 돼요.</p></details>`;
+        <div id="ktIn"></div>`;
       const pick = (id, f) => (view.querySelector(id).onclick = (e) => { const b = e.target.closest("[data-v]"); if (!b) return; f(b.dataset.v); save(); start(); });
       pick("#ktKb", (v) => (P.kb = v)); pick("#ktWhat", (v) => (P.what = v)); pick("#ktSet", (v) => (P[P.what === "kanji" ? "lv" : "set"] = v));
       view.querySelector("#ktHint").onclick = (e) => { e.stopPropagation(); P.hint = !P.hint; save(); const k = cur; draw(); cur = k; const i = view.querySelector("#ktRo"); if (i) i.value = k; paint(); };
-      view.querySelector("#ktSkip").onclick = () => { note(it, false); next(); };
       if (P.kb === "ro") romaBox(it); else flickBox(it);
       paint();
-      // 작은 폰에서 문제 카드가 자판에 가리면 그만큼 올려요
-      const lift = () => { const dock = view.querySelector(".kt-dock"), card = view.querySelector(".kt-card"); if (!dock || !card) return; const over = card.getBoundingClientRect().bottom - (window.innerHeight - dock.offsetHeight) + 8; if (over > 0) window.scrollBy(0, over); };
-      lift(); later(lift, 80); // 화면이 막 열릴 때는 맨 위로 올라간 다음에 한 번 더
     }
     function state() {
       const it = list[pos];
@@ -124,9 +114,8 @@
       }).join("");
       if (st.bad) slip = true;
       if (stage === "type") {
-        if (P.kb === "ro") msg.textContent = /[ㄱ-ㆎ가-힣]/.test(cur) ? "자판을 영어로 바꿔 주세요 🌐" : st.bad ? "앗, 여기가 달라요. 지우고 다시 쳐 보세요" : "";
-        else msg.textContent = st.bad ? "앗, 달라요. ⌫ 로 지워요" : P.hint && st.nk ? (st.nk.k === 9 ? "゛゜小 키를 눌러 모양을 바꿔요" : `${KEYS[st.nk.k][0]} 키를 ${DIR[st.nk.d]}`) : "";
-        const outEl = view.querySelector("#ktOut"); if (outEl) outEl.textContent = P.kb === "ro" ? conv(cur) : cur;
+        if (P.kb === "ro") msg.textContent = /[ㄱ-ㆎ가-힣]/.test(cur) ? "자판을 영어로 바꿔 주세요 🌐" : st.bad ? "앗, 여기가 달라요. 지우고 다시!" : conv(cur);
+        else msg.textContent = st.bad ? `「${cur}」 달라요. ⌫ 로 지워요` : P.hint && st.nk ? (st.nk.k === 9 ? "゛゜小 키를 눌러 모양을 바꿔요" : `${KEYS[st.nk.k][0]} 키를 ${DIR[st.nk.d]}`) : "";
         view.querySelectorAll(".fk").forEach((b) => { const on = P.hint && st.nk && (st.nk.del ? b.dataset.k === "del" : +b.dataset.k === st.nk.k); b.classList.toggle("glow", !!on); b.dataset.a = on && st.nk.d ? ARW[st.nk.d] : ""; });
       }
       if (st.done && stage === "type") { stage = "wait"; typed += it.t.length; it.kanji ? later(convert, 150) : good(it); }
@@ -135,7 +124,8 @@
 
     function romaBox(it) {
       const box = view.querySelector("#ktIn");
-      box.innerHTML = `<input id="ktRo" class="input kt-ro" type="text" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어 자판으로 치세요" aria-label="로마자 입력"><div class="kt-out" lang="ja" id="ktOut"></div>`;
+      box.innerHTML = `<div class="kt-line"><input id="ktRo" class="input kt-ro" type="text" lang="en" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="영어 자판으로 치세요" aria-label="로마자 입력"><button type="button" class="btn btn-ghost" id="ktSkip">건너뛰기</button></div>`;
+      box.querySelector("#ktSkip").onclick = skip;
       const i = box.querySelector("input");
       i.oninput = () => {
         // 진짜 일본어 자판으로 한자까지 바꿔서 넣어도 정답
@@ -146,7 +136,7 @@
     }
     function flickBox() {
       const box = view.querySelector("#ktIn");
-      box.innerHTML = `<div class="kt-out big" lang="ja" id="ktOut"></div><div class="kt-dock"><div class="flick" lang="ja">${KEYS.map((x, k) => (x === "MOD" ? `<button type="button" class="fk mod" data-k="9" aria-label="탁음, 반탁음, 작은 글자">゛゜<br>小</button>` : `<button type="button" class="fk" data-k="${k}"><b>${x[0]}</b>${[1, 2, 3, 4].map((d) => `<i class="d${d}">${x[d]}</i>`).join("")}</button>`)).join("")}<button type="button" class="fk del" data-k="del" aria-label="지우기">⌫</button><button type="button" class="fk skip" data-k="skip">건너<br>뛰기</button></div></div>`;
+      box.innerHTML = `<div class="kt-dock"><div class="flick" lang="ja">${KEYS.map((x, k) => (x === "MOD" ? `<button type="button" class="fk mod" data-k="9" aria-label="탁음, 반탁음, 작은 글자">゛゜<br>小</button>` : `<button type="button" class="fk" data-k="${k}"><b>${x[0]}</b>${[1, 2, 3, 4].map((d) => `<i class="d${d}">${x[d]}</i>`).join("")}</button>`)).join("")}<button type="button" class="fk del" data-k="del" aria-label="지우기">⌫</button><button type="button" class="fk skip" data-k="skip">건너<br>뛰기</button></div></div>`;
       const pad = box.querySelector(".flick");
       let hold = null;
       const dirOf = (e) => { const x = e.clientX - hold.x, y = e.clientY - hold.y; return Math.hypot(x, y) < 16 ? 0 : Math.abs(x) > Math.abs(y) ? (x < 0 ? 1 : 3) : y < 0 ? 2 : 4; };
@@ -154,7 +144,7 @@
       pad.onpointerdown = (e) => {
         const b = e.target.closest(".fk"); if (!b || stage !== "type" || hold) return;
         e.preventDefault();
-        if (b.dataset.k === "skip") return view.querySelector("#ktSkip").click();
+        if (b.dataset.k === "skip") return skip();
         if (b.dataset.k === "del") return input([...cur].slice(0, -1).join(""));
         if (b.dataset.k === "9") { const c = cur.slice(-1), y = cycOf(c); if (c && y.length > 1) input(cur.slice(0, -1) + y[(y.indexOf(c) + 1) % y.length]); return; }
         hold = { b, x: e.clientX, y: e.clientY, id: e.pointerId };
@@ -181,7 +171,6 @@
         if (b.dataset.o !== it.show) { slip = true; b.classList.add("no"); view.querySelector("#ktMsg").textContent = `${it.show} 를 찾아보세요`; return; }
         b.classList.add("yes"); good(it);
       };
-      view.querySelector(".kt-cand").scrollIntoView({ block: "nearest" });
     }
     function note(it, ok) {
       if (ok) { clean++; if (miss[it.show] && --miss[it.show] <= 0) delete miss[it.show]; }
@@ -194,6 +183,7 @@
       Speech.speak(it.say);
       later(next, it.kanji || P.set === "word" ? 1100 : 650);
     }
+    const skip = () => { note(list[pos], false); next(); };
     function next() { timers.forEach(clearTimeout); timers.length = 0; pos++; pos < list.length ? ask() : finish(); }
     function finish() {
       const sec = t0 ? (Date.now() - t0) / 1000 : 0, cpm = sec ? Math.round((typed / sec) * 60) : 0;

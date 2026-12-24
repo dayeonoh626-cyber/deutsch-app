@@ -211,7 +211,7 @@
   const keepBtn = (t, ko = "", from = "", lang = "") => t ? `<button type="button" class="keep-btn ${kept(t) ? "on" : ""}" data-keep="${esc(t)}" data-ko="${esc(ko || "")}" data-from="${esc(from)}"${lang ? ` data-klang="${esc(lang)}"` : ""} aria-pressed="${kept(t)}" aria-label="문장 저장" title="문장 저장">${KEEP_SVG}</button>` : "";
   const drawKeep = (x) => { const on = kept(x.dataset.keep); x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); };
   // 중국어 병음 · 일본어 읽기(후리가나)가 있는 단어는 단어 밑에 작게
-  const jaPron = (w) => (L.code === "ja" && window.Kana ? Kana.pron(w.py || w.de) : "");
+  const jaPron = (w) => (L.code === "ja" && window.Kana ? Kana.pron((w.py || w.de).replace(/^(こんにち|こんばん)は/, "$1わ")) : "");
   const rd = (w) => {
     if (!w) return "";
     const pr = jaPron(w);
@@ -224,6 +224,33 @@
     e.preventDefault(); e.stopPropagation();
     if (!b.classList.contains("on")) { b.textContent = b.dataset.pr; b.classList.add("on"); }
   }, true);
+  // '발음' 켬/끔: 레슨의 단어·문장·조각에 읽는 법을 보일지 (언어별로 기억해요)
+  const TILE_LANGS = ["ja", "zh", "ru", "ar"], PRK = "mallang-pron-" + L.code;
+  const pronOn = () => localStorage.getItem(PRK) !== "off";
+  const pronTg = () => (TILE_LANGS.includes(L.code) ? `<button type="button" class="pr-tg" aria-pressed="${pronOn()}">발음 ${pronOn() ? "켬" : "끔"}</button>` : "");
+  document.documentElement.dataset.pron = pronOn() ? "on" : "off";
+  document.addEventListener("click", (e) => {
+    if (!(e.target.closest && e.target.closest(".pr-tg"))) return;
+    const on = !pronOn(); localStorage.setItem(PRK, on ? "on" : "off"); document.documentElement.dataset.pron = on ? "on" : "off";
+    document.querySelectorAll(".pr-tg").forEach((b) => { b.textContent = "발음 " + (on ? "켬" : "끔"); b.setAttribute("aria-pressed", on); });
+  });
+  /* 문제 상자의 큰 글자: 상자 밖으로 나가거나 한 글자만 다음 줄로 떨어지지 않게 크기를 맞춰요 */
+  function fitText(el) {
+    const nodes = [...el.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()); if (!nodes.length || !el.clientWidth) return;
+    const lines = () => new Set(nodes.flatMap((n) => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].map((q) => Math.round(q.top / 6)); })).size;
+    el.style.fontSize = ""; let z = parseFloat(getComputedStyle(el).fontSize); const z0 = z;
+    const go = (max, min) => { while ((lines() > max || el.scrollWidth > el.clientWidth + 1) && z > min) { z -= 1; el.style.fontSize = z + "px"; } return lines() <= max; };
+    if (lines() <= 1 && el.scrollWidth <= el.clientWidth + 1) return;
+    if (go(1, Math.min(z0, el.matches(".cp-de") ? 20 : 23))) return;
+    z = Math.min(z0, 25); el.style.fontSize = z + "px"; go(2, 17);
+  }
+  const FIT = ".q-card .q-word, .q-card .cp-de";
+  const fitAll = () => document.querySelectorAll(FIT).forEach((el) => { const k = el.textContent + innerWidth; if (el._fit !== k) { el._fit = k; fitText(el); } });
+  new MutationObserver((ms) => {
+    if (window.LineBreak) new Set(ms.flatMap((m) => (m.addedNodes.length ? [m.target] : []))).forEach((x) => x.isConnected && LineBreak.run(x));
+    fitAll();
+  }).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("resize", fitAll);
   const LV_SHORT = { ART: "미술", SLANG: "슬랭", CULT: "문화" };
   const lvName = (l) => LV_SHORT[l] || l;
   const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "미술·공예" : lvName(l)}</span>`;
@@ -294,45 +321,38 @@
   function hideSheet() { sheet.classList.remove("show"); }
 
   /* ---------- answer input (typing + mic) ---------- */
-  function answerInput({ placeholder = L.name + "로 입력…", onSubmit, autoSubmitSpeech = true, mic = true, target = null, reading = null }) {
+  function answerInput({ placeholder = L.name + "로 입력…", onSubmit, autoSubmitSpeech = true, mic = true, target = null, reading = null, hint = false }) {
     const useMic = mic && Speech.sttSupported;
     const el = document.createElement("div");
     el.innerHTML = `
       <div class="answer-box">
         <input type="text" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="${L.code === "ja" ? "none" : "sentences"}" autocorrect="off" spellcheck="false" lang="${L.code}" />
+        <button class="tile-back" type="button" tabindex="-1" aria-label="하나 지우기" hidden>⌫</button>
         ${useMic ? `<button class="mic-btn" type="button" aria-label="말하기">${ICON.mic}</button>` : ""}
         <button class="send-btn" type="button" aria-label="보내기">${ICON.send}</button>
       </div>
       <div class="umlauts">${(SPECIAL_KEYS[L.code] || []).map((c) => `<button type="button" tabindex="-1">${c}</button>`).join("")}</div>
-      ${L.code === "ja" ? `<p class="ro-hint">⌨️ 영어 자판으로 치면 가나로 바뀌어요 · <b>taberu → たべる</b> · 한자는 가나로 써도 정답</p>` : ""}
+      ${L.code === "ja" ? `<p class="ro-hint">영어 자판으로 <b>taberu → たべる</b> · 한자는 가나로 써도 정답</p>` : ""}
       <div class="heard"></div>
       ${mic && !Speech.sttSupported ? `<p class="stt-note">🎤 이 브라우저는 음성 인식이 안 돼서 타이핑으로 답해요. (말하기는 Chrome · Edge · Safari에서 돼요)</p>` : ""}`;
     const input = $("input", el), send = $(".send-btn", el), micBtn = $(".mic-btn", el), heard = $(".heard", el);
     let disabled = false;
     const ROMA = L.code === "ja" && !!window.Kana;
     const targets = [].concat(target || []).filter(Boolean);
-    const tiles = targets.length && ["ja", "zh", "ru", "ar"].includes(L.code) ? tilePad(targets[0], (text) => { if (!disabled) onSubmit({ text, spoken: false }); }) : null;
+    // 입력칸 하나에 직접 치거나, 아래 조각을 눌러도 돼요 (마지막에 쓴 방법을 기억해서 키보드를 띄울지 정해요)
     const MODEK = "mallang-input-" + L.code;
-    let tileMode = !!tiles && (localStorage.getItem(MODEK) || (ROMA ? "tiles" : "type")) === "tiles";
+    const useMode = (m) => localStorage.setItem(MODEK, m);
+    const tiles = targets.length && TILE_LANGS.includes(L.code) ? tilePad(targets[0], input, () => useMode("tiles"), (text) => { if (!disabled) onSubmit({ text, spoken: false }); }) : null;
+    const typing = () => !tiles || (localStorage.getItem(MODEK) || (ROMA ? "tiles" : "type")) === "type";
     if (tiles) {
-      const sw = document.createElement("div");
-      sw.className = "in-mode";
-      sw.innerHTML = `<button type="button" data-m="tiles">🧩 눌러서 쓰기</button><button type="button" data-m="type">⌨️ 타이핑</button>`;
-      const typeEls = [...el.children];
-      el.prepend(sw, tiles.el);
-      const draw = () => {
-        $$("button", sw).forEach((b) => b.classList.toggle("on", (b.dataset.m === "tiles") === tileMode));
-        tiles.el.hidden = !tileMode;
-        typeEls.forEach((x) => (x.hidden = tileMode));
-      };
-      sw.onclick = (e) => {
-        const b = e.target.closest("button");
-        if (!b || disabled) return;
-        tileMode = b.dataset.m === "tiles";
-        localStorage.setItem(MODEK, b.dataset.m);
-        draw(); if (tileMode) input.blur(); else input.focus({ preventScroll: true });
-      };
-      draw();
+      el.classList.add("has-tiles");
+      input.placeholder = "조각을 누르거나 직접 써요";
+      $(".answer-box", el).after(tiles.el);
+      if (hint && ROMA && window.KanaType) typeHint(el, input, targets[0], reading);
+      const back = $(".tile-back", el);
+      input.addEventListener("input", (e) => { back.hidden = !input.value; if (e.isTrusted) useMode("type"); });
+      back.onmousedown = (e) => e.preventDefault();
+      back.onclick = () => { if (!disabled) tiles.back(); };
     }
     if (ROMA) input.addEventListener("input", (e) => {
       if (composing || e.isComposing || /[ㄱ-ㆎ가-힣]/.test(input.value)) return; // 일본어·한글 키보드로 조합 중이면 그대로
@@ -425,9 +445,9 @@
     }
     return {
       el, input,
-      clear() { if (tiles) tiles.reset(); input.value = ""; heard.textContent = ""; setTimeout(() => { if (!composing) input.value = ""; }, 60); }, // 한글 마지막 글자가 다시 붙는 것 방지
+      clear() { if (tiles) { tiles.reset(); $(".tile-back", el).hidden = true; } input.value = ""; heard.textContent = ""; setTimeout(() => { if (!composing) input.value = ""; }, 60); }, // 한글 마지막 글자가 다시 붙는 것 방지
       setDisabled(d) { disabled = d; if (tiles) tiles.el.classList.toggle("off", d); input.disabled = d; send.disabled = d; if (micBtn) micBtn.disabled = d; },
-      focus() { if (!tileMode) input.focus({ preventScroll: true }); },
+      focus() { if (typing()) input.focus({ preventScroll: true }); },
     };
   }
 
@@ -448,28 +468,95 @@
     }
     return { ps, sep: cjk || byChar ? "" : " ", byChar };
   }
-  function tilePad(text, onDone) {
+  /* 문장 읽기: 단어장의 읽기로 한자를 가나로 바꿔요. 확실하지 않은 한자는 그대로 둬요 → [[글자, 읽기|null], ...] */
+  let RIDX = null;
+  function jaRead(text) {
+    const K = /[一-鿿々]/;
+    if (!RIDX) {
+      RIDX = new Map();
+      const add = (k, v, next) => { if (!RIDX.has(k)) RIDX.set(k, []); const a = RIDX.get(k); if (!a.some((x) => x.v === v && x.next === next)) a.push({ v, next }); };
+      const ROW = { う: "わいうえおっ", く: "かきくけこいっ", ぐ: "がぎぐげごい", す: "さしすせそ", つ: "たちつてとっ", ぬ: "なにぬねのん", ぶ: "ばびぶべぼん", む: "まみむめもん", る: "らりるれろっ" };
+      ALL_WORDS.forEach((w) => {
+        const d = w.de, p = Kana.toHira(w.py || ""); if (!d || !K.test(d) || !/^[ぁ-ゔー]+$/.test(p)) return;
+        add(d, p, "");
+        const e = d.slice(-1); if (d.length < 2 || p.slice(-1) !== e) return;
+        const ds = d.slice(0, -1), ps = p.slice(0, -1);
+        if (e === "い") add(ds, ps, "いくかけさ");
+        else if (e === "る" && /[いきしちにひみりぎじびえけせてねへめれげぜでべ]/.test(ps.slice(-1)) && !K.test(ds.slice(-1))) add(ds, ps, "*");
+        else if (ROW[e]) add(ds, ps, ROW[e] + (e === "る" ? "てたまなよ" : ""));
+      });
+    }
+    const out = []; let i = 0;
+    while (i < text.length) {
+      let hit = null;
+      if (K.test(text[i]) || K.test(text.slice(i, i + 3))) for (let n = Math.min(10, text.length - i); n > 0 && !hit; n--) {
+        const k = text.slice(i, i + n), nx = text[i + n] || ""; if (!K.test(k)) break;
+        const a = (RIDX.get(k) || []).filter((x) => (x.next === "" ? !(K.test(k.slice(-1)) && K.test(nx)) && !(n === 1 && i && /[一-鿿々0-9０-９]/.test(text[i - 1])) : x.next === "*" || (nx && x.next.includes(nx))));
+        const vs = [...new Set(a.map((x) => x.v))];
+        if (vs.length === 1) hit = [k, vs[0]]; else if (vs.length > 1) hit = [k, null];
+      }
+      if (!hit) hit = [text[i], K.test(text[i]) ? null : Kana.toHira(text[i])];
+      out.push(hit); i += hit[0].length;
+    }
+    return out;
+  }
+  /* ⌨️ 타이핑 힌트: 직접 칠 때 입력칸 위에 '가나 + 영어 자판으로 칠 글자'를 보여 줘요 (발음 켬일 때) */
+  function typeHint(el, input, target, reading) {
+    const clean = (s) => s.replace(/[\s、。，！？!?.,・「」『』（）()…〜～]/g, "");
+    const parts = reading && /^[ぁ-ゔァ-ヴー\s]+$/.test(reading) ? [[reading, Kana.toHira(reading)]] : jaRead(target);
+    const cs = []; let run = "";
+    const flush = () => { if (run) KanaType._test.cells(run).forEach(([k, r]) => cs.push([k, r])); run = ""; };
+    parts.forEach(([k, r]) => { if (r == null) { flush(); cs.push([k, null]); } else run += clean(r); }); flush();
+    const box = document.createElement("div"); box.className = "ty-hint pr-tx"; box.lang = "ja";
+    const draw = () => {
+      const v = clean(Kana.toHira(input.value)).replace(/[a-z']+$/i, ""); let at = 0, stop = false;
+      box.innerHTML = cs.map(([k, r]) => {
+        const ok = !stop && r != null && v.startsWith(k, at); if (ok) at += k.length;
+        const now = !ok && !stop; if (!ok) stop = true;
+        return `<span class="${ok ? "ok" : now ? "now" : ""}"><b>${esc(k)}</b><small>${r == null ? "?" : esc(r)}</small></span>`;
+      }).join("");
+    };
+    input.addEventListener("input", draw); draw();
+    $(".answer-box", el).before(box);
+  }
+  function tilePad(text, input, onUse, onDone) {
     const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي" };
     const extra = byChar ? shuffle([...EXTRA[L.code]].filter((c) => !ps.includes(c))).slice(0, ps.length < 3 ? 3 : 2) : [];
     const all = shuffle(ps.map((t) => t).concat(extra)), box = document.createElement("div");
-    let picked = [];
-    box.className = "tiles"; box.lang = L.code; if (L.code === "ar") box.dir = "rtl";
+    let picked = [], mine = false;
+    const kana = L.code === "ja" && window.Kana;
+    const ro = (t) => {
+      if (!kana) return "";
+      const p = jaRead(t); if (p.some((x) => x[1] == null)) return ""; // 읽기를 모르는 한자는 비워 둬요
+      return (Kana.pron(p.map((x) => x[1]).join("")) || "").split(" · ")[0];
+    };
+    box.className = "tile-bank"; box.lang = L.code; if (L.code === "ar") box.dir = "rtl";
     const draw = () => {
-      box.innerHTML = `<div class="tile-out" aria-live="polite">${picked.length ? esc(picked.map((k) => all[k]).join(sep)) : `<span class="muted">조각을 차례대로 눌러 보세요</span>`}${picked.length ? `<button type="button" class="tile-back" aria-label="한 조각 지우기">⌫</button>` : ""}</div>
-        <div class="tile-bank">${all.map((t, k) => `<button type="button" class="tile" data-k="${k}" ${picked.includes(k) ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`;
+      box.innerHTML = all.map((t, k) => `<button type="button" class="tile" tabindex="-1" data-k="${k}" ${picked.includes(k) ? "disabled" : ""}>${esc(t)}${ro(t) ? `<small class="pr-tx">${esc(ro(t))}</small>` : ""}</button>`).join("");
     };
+    const put = (v) => { input.value = v; mine = true; input.dispatchEvent(new Event("input", { bubbles: true })); mine = false; input.scrollLeft = input.scrollWidth; };
+    input.addEventListener("input", () => { if (!mine && picked.length) { picked = []; draw(); } }); // 직접 고치면 조각은 모두 다시 쓸 수 있어요
+    box.onmousedown = (e) => e.preventDefault(); // 키보드가 떠 있으면 그대로 두기
     box.onclick = (e) => {
-      if (box.classList.contains("off")) return;
-      if (e.target.closest(".tile-back")) { picked.pop(); return draw(); }
       const b = e.target.closest(".tile");
-      if (!b || b.disabled) return;
-      picked.push(+b.dataset.k); draw();
-      if (picked.length < ps.length) return;
-      const made = picked.map((k) => all[k]).join(sep);
-      onDone(made === ps.join(sep) ? text : made);
+      if (!b || b.disabled || input.disabled) return;
+      onUse();
+      if (pronOn()) Speech.speak(all[+b.dataset.k]); // 조각마다 소리 (발음 끔이면 조용히)
+      const cur = kana ? Kana.fromRomaji(input.value, true) : input.value.trim();
+      picked.push(+b.dataset.k); draw(); put(cur ? cur + sep + all[+b.dataset.k] : all[+b.dataset.k]);
+      if (input.value === ps.join(sep)) return onDone(text);
+      if (picked.length >= ps.length && input.value === picked.map((k) => all[k]).join(sep)) onDone(input.value);
     };
+    if (all.length > 6 && all.every((t) => [...t].length <= 2)) box.style.maxWidth = Math.ceil(all.length / 2) * 54 + "px"; // 한 조각만 다음 줄로 떨어지지 않게
     draw();
-    return { el: box, reset() { picked = []; draw(); } };
+    return {
+      el: box, reset() { picked = []; draw(); },
+      back() { // ⌫ 마지막 조각 하나, 직접 친 글자면 한 글자
+        const v = input.value, t = picked.length ? all[picked[picked.length - 1]] : null;
+        if (t && v.endsWith(t)) { picked.pop(); draw(); put(v.slice(0, -t.length).trimEnd()); }
+        else { put([...v].slice(0, -1).join("")); }
+      },
+    };
   }
 
   function scorePill(score) {
@@ -851,16 +938,15 @@
       const it = items[i];
       view.innerHTML = `
         <div class="quiz-top"><a class="x" href="${exitHref}" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / items.length) * 100}%"></i></div><span class="count">${i + 1}/${items.length}</span></div>
-        <div class="q-label">${title}</div>
+        <div class="q-label">${title}${pronTg()}</div>
         ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</span>${esc(it.ctx)}</div>` : ""}
         <div class="q-card cp-card"><div class="row" style="justify-content:center;gap:10px">${sayBtn(it.say || it.de)}<button class="speak-btn" data-say="${esc(it.say || it.de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:17px">🐢</button></div>${it.say ? "" : keepBtn(it.de, it.k || it.ko, "따라 쓰기")}
-          <div class="cp-de">${esc(it.de)}</div>${it.alt || it.pr ? `<button class="cp-alt" id="cpAlt" type="button">${L.code === "ja" ? "읽기·발음 보기" : L.code === "zh" ? "병음 보기" : "읽는 법 보기"}</button>` : ""}<div class="q-sub">${esc(it.ko || "")}</div></div>
+          <div class="cp-de">${esc(it.de)}</div>${it.alt || it.pr ? `<div class="pr-tx pr-line">${esc(it.pr || it.alt)}</div>` : ""}<div class="q-sub">${esc(it.ko || "")}</div></div>
         <div id="cpIn"></div><div id="cpRes" class="cp-res"></div>
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="cpPrev" ${i ? "" : "disabled"}>← 이전</button><button class="btn btn-ghost btn-sm" id="cpSkip">${i + 1 < items.length ? "건너뛰기 →" : doneLabel}</button></div>`;
       setTimeout(() => Speech.speak(it.say || it.de, { btn: $(".cp-card .speak-btn") }), 200);
-      if (it.alt || it.pr) $("#cpAlt").onclick = (e) => { e.currentTarget.textContent = it.pr || it.alt; e.currentTarget.classList.add("on"); };
       const inp = answerInput({
-        placeholder: (it.say ? "위 단어를 그대로 따라 써 보세요" : "위 문장을 그대로 따라 써 보세요"), mic: false, target: it.de, reading: it.alt,
+        placeholder: (it.say ? "위 단어를 그대로 따라 써 보세요" : "위 문장을 그대로 따라 써 보세요"), mic: false, target: it.de, reading: it.alt, hint: true,
         onSubmit: ({ text }) => {
           const sc = Math.max(Speech.similarity(text, it.de), it.alt ? Speech.similarity(text, it.alt) : 0);
           if (sc >= 0.99) {
@@ -958,12 +1044,12 @@
     const draw = () => {
       D.pos.learn = i; save();
       const w = words[i];
-      const typed = w.de.replace(/\s*\(.*?\)\s*/g, " ").trim();
+      const typed = w.de.replace(/\s*\(.*?\)\s*/g, " ").trim(), TL = TILE_LANGS.includes(L.code);
       view.innerHTML = `
         <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / words.length) * 100}%"></i></div><span class="count">${i + 1}/${words.length}</span></div>
-        <div class="q-label">새 단어 · ${Speech.mute ? "" : "듣고 "}따라 써 보세요</div>
-        <div class="q-card learn-card">${starBtn(w, "corner")}
-          <div class="q-word">${esc(w.de)}${rd(w)}</div>${sayBtn(w.de, "lg")}
+        <div class="q-label">새 단어 · ${Speech.mute ? "" : "듣고 "}따라 써 보세요${pronTg()}</div>
+        <div class="q-card learn-card ${TL ? "tl" : ""}">${starBtn(w, "corner")}
+          ${TL ? `<div class="q-word">${esc(w.de)}</div><div class="pr-tx pr-line">${esc([w.py, jaPron(w)].filter(Boolean).join(" · "))}</div>${sayBtn(w.de)}` : `<div class="q-word">${esc(w.de)}${rd(w)}</div>${sayBtn(w.de, "lg")}`}
           <div class="learn-ko">${esc(w.ko)}</div>
           ${w.ex ? `<div class="example" style="margin-top:14px;text-align:left">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo || "")}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>` : ""}
         </div>
@@ -975,7 +1061,7 @@
       setTimeout(() => Speech.speak(w.de, { btn: $(".learn-card .speak-btn") }), 200);
       const go = () => { if (i + 1 < words.length) { i++; draw(); } else finish(); };
       const inp = answerInput({
-        placeholder: w.py ? `따라 쓰기: ${typed} (병음/읽기 ${w.py}도 OK)` : `따라 쓰기: ${typed}`, mic: false, target: typed, reading: w.py,
+        placeholder: w.py ? `따라 쓰기: ${typed} (병음/읽기 ${w.py}도 OK)` : `따라 쓰기: ${typed}`, mic: false, target: typed, reading: w.py, hint: true,
         onSubmit: ({ text }) => {
           if (Speech.similarity(text, typed) >= 0.99 || (w.py && Speech.similarity(text, w.py) >= 0.99)) {
             $("#lRes").innerHTML = `<div class="cp-ok pop">✓ 좋아요!</div>`;
@@ -1941,9 +2027,10 @@
       const others = shuffle(pool.filter((x) => x.a !== it.a && x.q !== it.q));
       const opts = shuffle([it].concat(others.slice(0, 3)));
       view.innerHTML = `
-        <div class="page-head lq-head"><a class="back" href="${back}">‹ 글자표</a><h1>글자 퀴즈</h1><p>${rev ? "이 소리는 어떤 글자일까요?" : "이 글자는 어떻게 읽을까요?"}</p></div>
-        ${ja ? `<div class="segmented" style="margin-bottom:12px">${[["hira", "히라가나"], ["kata", "가타카나"], ["mix", "섞어서"]].map(([m, t]) => `<button class="${m === mode ? "on" : ""}" data-m="${m}">${t}</button>`).join("")}</div>` : ""}
+        <div class="ks-head"><a class="back" href="${back}" aria-label="글자표로">‹</a><h1>글자 퀴즈</h1><span>${Math.min(pos + 1, queue.length)} / ${queue.length}</span></div>
+        ${ja ? `<div class="segmented kt-seg">${[["hira", "히라가나"], ["kata", "가타카나"], ["mix", "섞어서"]].map(([m, t]) => `<button class="${m === mode ? "on" : ""}" data-m="${m}">${t}</button>`).join("")}</div>` : ""}
         <div class="lq-bar"><i style="width:${(Math.min(pos, total) / total) * 100}%"></i></div>
+        <p class="ks-ask">${rev ? "이 소리는 어떤 글자일까요?" : "이 글자는 어떻게 읽을까요?"}</p>
         <div class="q-card lq-card">${rev ? `<b class="lq-read">${esc(it.a)}</b>` : `<b class="lq-big" lang="${lang}">${esc(it.q)}</b>`}
           <div><button class="speak-btn" id="lqSay" type="button" aria-label="듣기">🔊</button></div></div>
         <div class="options lq-grid">${opts.map((o, k) => `<button class="opt" data-k="${k}"><span class="n">${k + 1}</span><span ${rev ? `class="lq-opt" lang="${lang}"` : ""}>${esc(rev ? o.q : o.a)}</span></button>`).join("")}</div>
@@ -2007,10 +2094,9 @@
     const grid = (rows, n) => `<div class="kc-grid" style="--n:${n}">${rows.map((r) => r.map(cell).join("")).join("")}</div>`;
     const ex = (w, ko) => `<button class="kc-ex" data-say="${w}"><b lang="ja">${w}</b><small>${K.pron(w)} · ${ko}</small></button>`;
     view.innerHTML = `
-      <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${kk ? "가타카나" : "히라가나"} 읽기</h1><p>칸을 누르면 소리가 나요 · 아래 한글은 비슷한 소리예요</p></div>
+      <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${kk ? "가타카나" : "히라가나"} 읽기</h1><p>칸을 누르면 소리가 나요 · 한글은 비슷한 소리예요</p></div>
       <div class="segmented" style="margin-bottom:12px"><button class="${kk ? "" : "on"}" onclick="location.hash='#/kana/hira'">히라가나 あ</button><button class="${kk ? "on" : ""}" onclick="location.hash='#/kana/kata'">가타카나 ア</button></div>
-      <a class="card kana-link lq-link" href="#/kana/quiz/${kk ? "kata" : "hira"}"><b>✏️</b><span><b>${kk ? "가타카나" : "히라가나"} 퀴즈</b> · 보고 읽기, 듣고 고르기</span><i>›</i></a>
-      <a class="card kana-link lq-link" href="#/kana/type"><b>⌨️</b><span><b>타자 연습</b> · 로마자, 가나 키보드, 한자 변환</span><i>›</i></a>
+      <div class="kn-links"><a class="card" href="#/kana/quiz/${kk ? "kata" : "hira"}"><span>✏️ 글자 퀴즈</span><small>보고 읽기, 듣고 고르기</small></a><a class="card" href="#/kana/type"><span>⌨️ 타자 연습</span><small>영어·가나 자판, 한자</small></a></div>
       <div class="card kc-tip">${kk ? "가타카나는 히라가나와 소리가 같고 모양만 달라요. 주로 <b>외래어</b>(コーヒー 커피), 외국 이름, 강조할 때 써요." : "히라가나는 일본어의 기본 글자예요. 조사·어미, 한자 읽기를 쓸 때 써요. 한 글자 = 한 박자예요."}</div>
       <h3 class="kc-h">기본 50음</h3>${grid(ROWS, 5)}
       <h3 class="kc-h">탁음·반탁음 <small>゛ 붙이면 탁한 소리, ゜ 는 p 소리</small></h3>${grid(D, 5)}
@@ -2021,7 +2107,11 @@
         <p><b>ー / 장음</b> = 앞 소리를 한 박자 길게. お단+う, え단+い 도 길게 읽어요.</p>${ex(conv("コーヒー"), "커피")}${ex("せんせい", "선생님")}${ex("がっこう", "학교")}
         <p><b>ん</b> = 받침 ㄴ·ㅁ·ㅇ 처럼, 그것만으로 한 박자예요.</p>${ex("しんぶん", "신문")}${ex("にほん", "일본")}
         <p><b>조사 は·へ·を</b> 는 각각 <b>wa · e · o</b> 로 읽어요.</p><button class="kc-ex" data-say="わたしは"><b lang="ja">わたしは</b><small>watashi wa · 와타시와 · 나는</small></button>
-      </div>`;
+      </div>
+      <details class="card kt-tip"><summary>📱 폰에 일본어 자판 추가하는 법</summary>
+        <p><b>아이폰</b>: 설정 → 일반 → 키보드 → 키보드 → 새로운 키보드 추가 → 일본어에서 <b>로마자</b> 또는 <b>가나</b>를 골라요.</p>
+        <p><b>갤럭시·안드로이드</b>: 키보드 설정 → 언어 추가 → 일본어 (자판 모양은 QWERTY나 12키 중에 골라요).</p>
+        <p><b>한자</b>는 읽기를 치면 자판 위에 후보가 나와요. 거기서 맞는 한자를 누르면 돼요.</p></details>`;
     $$("[data-say]", view).forEach((b) => (b.onclick = () => Speech.speak(b.dataset.say)));
   }
   function grammarHome() {
@@ -2534,7 +2624,7 @@
   function lineAlts(de) {
     const A = (window.LINE_ALTS || {})[de];
     if (!A || !A.length) return "";
-    return `<div class="l-alts">${A.map(([lab, t, k]) => `<div class="l-alt"><span class="l-alt-lab">💡 ${esc(lab)}</span><div class="l-alt-row"><button class="mini-btn" data-say="${esc(t)}">🔊</button><div><b>${esc(t)}</b><small>${esc(k || "")}</small></div>${keepBtn(t, k, "회화")}</div></div>`).join("")}</div>`;
+    return `<div class="l-alts">${A.map(([lab, t, k]) => `<div class="l-alt"><span class="l-alt-lab">💡 ${esc(lab)}</span><div class="l-alt-row"><button class="mini-btn" data-say="${esc(t)}">🔊</button><div><b>${esc(t)}</b>${String(k || "").split(" · ").map((x) => `<small>${esc(x)}</small>`).join("")}</div>${keepBtn(t, k, "회화")}</div></div>`).join("")}</div>`;
   }
   function variantsHtml(s) {
     const vs = (s.variants || []).concat((window.SITU_VARIANTS || {})[s.id] || []);

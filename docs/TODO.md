@@ -2,7 +2,8 @@
 
 ## Now (2026-12-24)
 - 목표(사용자 요청): 모든 언어를 C1까지 → 그다음 스웨덴어(sv) 새로 추가. 끝난 언어(단어 7,500+, C1 문법): de fr hu zh es ja ru. 남은 순서: ar → pl → sv. 단어 수 세기: tools/dev/catcount.js 는 PC 경로라 클라우드에선 경로를 바꿔야 함.
-- [ ] 아랍어 B2: 단어 274/1300, 문법 8과(ar/grammar-b2.js) 됨 → 단어 1,026개 이상 더(ar/vocab-b2-4.js~), 문법 2과 이상 더, 그다음 C1(단어 1500·문법).
+- [x] 아랍어 B2: 단어 1,303 · 문법 10과.
+- [ ] 아랍어 C1: 단어 1,500 이상(ar/vocab-c1.js~, 전체 7,500 이상) · 문법 10과. 사용자 요청(2026-12-24): 모든 언어에서 단어량·문장량을 계속 더 늘리기 → C1 회화가 없는 fr hu zh es ja ru 도 회화 추가.
 - [ ] 폴란드어 A2부터: 단어 750·문법 10과·회화. A1은 단어 658·문법 10과·회화 8·피드 10 됨. 릴스와 실제 게시물(pl-real.js)은 비어 있음.
 - [ ] Fish 음성 녹음(.fish_key 있는 PC에서): 폴란드어 전체(목소리 정하기: tools/fish_voice.json, js/speech.js FISH_VOICES), 아랍어 B2. 사용자 요청으로 그 전엔 소리를 빼 둠(speech.js `can`): 녹음 후 폴란드어는 lang.js의 `mute: true`를 지우고, 아랍어 B2는 manifest에 들어가면 저절로 켜짐.
 - [x] Audio loudness:
