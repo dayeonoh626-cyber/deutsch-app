@@ -23,6 +23,7 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
    - The user asked (2026-12-24) for finished, verified work to go to `main` automatically, without asking each time.
 8. Be frugal with tokens, but everything must actually work. Test with Playwright before you say it's done.
 9. **Never put the user's instructions into the app as copy.** (2026-12-24) No text such as "누적 랜덤", "할 때마다 새 문제", "연습용이라 기록은 남지 않아요". Screens carry short labels only; don't explain how a feature was specified.
+10. **Keep type small, titles included.** (2026-12-24) Page titles ≤20px, the study word ≤24–26px, scores ≤36px. The caps sit in the last block of `css/style.css`.
 
 ## Languages and goals
 - Order: de → fr → hu → zh → es → ja → ru → ar → pl. When one is finished, start the next without asking.

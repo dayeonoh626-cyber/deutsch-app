@@ -1916,3 +1916,29 @@ body.in-quiz.kb-typing.kb-open.kb-low .view:has(> #qAnswer .answer-box) > .q-car
 .ja-pr { padding: 4px 10px; line-height: 1.5; } .f-cmsay { padding: 5px 7px 5px 0; min-width: 28px; min-height: 28px; } .f-credit { padding: 7px 12px 5px; }
 .view input[type="range"] { height: 32px; margin: 0; } .view input[type="checkbox"] { width: 26px !important; height: 26px !important; flex: none; }
 body.kb-typing.kb-open .tabbar { display: none; }
+
+/* ===== 글자 크기 상한: 제목 20 · 학습 단어 24 · 점수 32 ===== */
+body .page-head h1, body .page-head h1[style] { font-size: 20px !important; letter-spacing: -.025em; }
+body .hero h1, body .soon h1, body .result h1, body .dl-title { font-size: 20px; }
+body .ls-unit h1, body .ls-jump h1 { font-size: 24px; letter-spacing: -.02em; }
+body .ls-jump h1 em { font-size: 15px; }
+body .brand-text { font-size: 21px; }
+body .wotd .w, body .q-word, body .sw-card b { font-size: 24px; }
+body .cp-de, body .wb-de, body .wb.big .wb-de, body .f-news b { font-size: 20px; }
+body .sv-text { font-size: 18px; }
+body.in-quiz .view > .q-card .q-word:not(.sm) { font-size: 26px !important; }
+body .q-word.sm, body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card .q-word.sm, body.in-quiz .q-card:has(.mark) .q-word.sm { font-size: 20px; }
+body .result .score { font-size: 36px; }
+body .result .score span { font-size: 20px !important; }
+body .gift-h, body .gm-big { font-size: 26px; }
+body .gift-reward b, body .gift-stats b, body .gm-mt { font-size: 19px; }
+body .lq-card .lq-big, body #view:has(.ks-head) .lq-card .lq-big { font-size: 30px; }
+body .lq-read, body #view:has(.ks-head) .lq-read { font-size: 19px; }
+body .lq-opt { font-size: 20px; }
+body .lq-score { font-size: 26px; }
+body .kt-show { font-size: 24px; }
+body .kt-out.big { font-size: 19px; }
+body .kc-cell b, body .kana-link b { font-size: 20px; }
+body .v-book .vb-go { font-size: 22px; }
+body .v-book .vb-ico { font-size: 24px; }
+body .gm-top .x, body .quiz-top .x { font-size: 20px; }
