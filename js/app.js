@@ -1390,7 +1390,7 @@
     "좋다고, 이름을 말하세요": "좋아요, 저는 김민지예요.",
   };
   // 내 대사의 뜻: 직접 쓴 번역(js/data/meko/<언어>.js)이 있으면 그걸 쓰고, 없을 때만 지시문을 바꿔요
-  const myKo = (l) => (window.ME_KO && ME_KO[l.model]) || meKo(l.hint);
+  const myKo = (l) => (window.ME_KO && window.ME_KO[l.model]) || meKo(l.hint);
   function meKo(h) {
     h = String(h || "").trim();
     if (ME_KO[h]) return ME_KO[h];
