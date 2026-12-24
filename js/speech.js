@@ -149,7 +149,7 @@ window.Speech = (function () {
        멈춰 있으면 엔진을 새로 만든 뒤 <audio>로 바로 다시 틀어요. */
   function resetAC() {
     const old = actx;
-    actx = null; gainNode = null;
+    actx = null; gainNode = postNode = null;
     if (curSrc) { try { curSrc.stop(); } catch (e) {} curSrc = null; }
     if (old) { try { old.close(); } catch (e) {} }
   }
@@ -157,27 +157,73 @@ window.Speech = (function () {
   function onBack() { if (!hiddenAt) return; hiddenAt = 0; resetAC(); playerWoke = false; if (silentEl) { try { silentEl.pause(); } catch (e) {} } }
   document.addEventListener("visibilitychange", () => { if (document.hidden) hiddenAt = Date.now(); else onBack(); });
   window.addEventListener("pageshow", (e) => { if (e.persisted) { hiddenAt = hiddenAt || 1; onBack(); } });
-  /* 앱 소리 크기: 유튜브와 같이 틀어도 묻히지 않게 기본으로 살짝 키우고(1.5배),
-     컴프레서로 찢어지지 않게 눌러 줘요 → 유튜브보다 아주 살짝 작게 들리는 정도. 설정에서 바꿀 수 있어요. */
-  let gainNode = null;
-  // 소리 크기 1~10단계 (기본 5 = 1.5배). 예전 저장값(1~2.5배)도 그대로 읽어요.
+  /* 앱 소리 크기: 말소리를 고르게 누른(컴프레서) 다음 단계만큼 키우고, 마지막에 부드러운 리미터로
+     찢어지지 않게 막아요. 단계는 1~10, 기본 5. 예전에는 키운 뒤에 눌러서 5를 넘으면 거의 안 커졌어요. */
+  let gainNode = null, postNode = null;
   const getLevel = () => {
     const v = parseFloat(localStorage.getItem("deutsch-app-vol"));
     if (!isNaN(v)) return Math.min(10, Math.max(1, v));
     const old = parseFloat(localStorage.getItem("deutsch-app-boost"));
     return isNaN(old) ? 5 : Math.min(10, Math.max(1, Math.round(old / 0.3)));
   };
-  const getBoost = () => getLevel() * 0.3;
+  // 1단계 0.4배 → 5단계 2.4배(약 -10 LUFS) → 10단계 4.2배(약 -6.5 LUFS)
+  const getBoost = () => { const l = getLevel(); return l <= 5 ? 0.4 * Math.pow(6, (l - 1) / 4) : 2.4 * Math.pow(1.75, (l - 5) / 5); };
   const elVolume = () => Math.min(1, getLevel() / 5);
-  function outNode() {
-    if (!gainNode) {
-      const comp = actx.createDynamicsCompressor();
-      comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 6; comp.attack.value = 0.003; comp.release.value = 0.2;
-      gainNode = actx.createGain();
-      gainNode.connect(comp); comp.connect(actx.destination);
+  let limitCurve = null;
+  function limiter(ctx) { // 입력 ±4까지 받아서 0.7 위는 부드럽게 눌러 최대 0.97
+    if (!limitCurve) {
+      const N = 4097, T = 0.7, M = 0.97;
+      limitCurve = new Float32Array(N);
+      for (let i = 0; i < N; i++) { const v = ((i / (N - 1)) * 2 - 1) * 4, a = Math.abs(v); limitCurve[i] = Math.sign(v) * (a < T ? a : T + (M - T) * Math.tanh((a - T) / (M - T))); }
     }
-    gainNode.gain.value = getBoost();
+    const pre = ctx.createGain(), w = ctx.createWaveShaper();
+    pre.gain.value = 0.25; w.curve = limitCurve;
+    pre.connect(w); w.connect(ctx.destination);
+    return pre;
+  }
+  // 말소리가 지나가는 길: 컴프레서 → 소리 크기 → 리미터 → 스피커
+  function buildOut(ctx) {
+    const comp = ctx.createDynamicsCompressor(), post = ctx.createGain();
+    comp.threshold.value = -24; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15;
+    post.gain.value = getBoost();
+    comp.connect(post); post.connect(limiter(ctx));
+    return { input: comp, post };
+  }
+  function outNode() {
+    if (!gainNode) { const o = buildOut(actx); gainNode = o.input; postNode = o.post; }
+    postNode.gain.value = getBoost();
     return gainNode;
+  }
+  function setLevel(v) {
+    localStorage.setItem("deutsch-app-vol", String(v));
+    if (postNode) postNode.gain.value = getBoost(); // 재생 중에도 바로 바뀌게
+    if (audioEl) audioEl.volume = elVolume();
+  }
+  /* 🐢 천천히 듣기: 음 높이는 그대로 두고 길이만 늘려요(WSOLA) → 보통 속도와 똑같이 크게 나와요 */
+  function stretch(buf, r) {
+    const sr = buf.sampleRate, x = buf.getChannelData(0), H = Math.round(sr * 0.02), N = H * 2, S = Math.round(sr * 0.012), n = Math.ceil(x.length / r);
+    const out = actx.createBuffer(1, n, sr), y = out.getChannelData(0), at = (i) => (i >= 0 && i < x.length ? x[i] : 0);
+    let prev = 0;
+    for (let k = 0; k * H < n; k++) {
+      let p = Math.round(k * H * r);
+      if (k) {
+        const ideal = p, want = prev + H;
+        let best = -Infinity, d0 = 0;
+        const score = (d, step) => {
+          let c = 0, e = 1e-6;
+          for (let i = 0; i < N; i += step) { const v = at(ideal + d + i); c += v * at(want + i); e += v * v; }
+          c /= Math.sqrt(e);
+          if (c > best) { best = c; d0 = d; }
+        };
+        for (let d = -S; d <= S; d += 8) score(d, 8); // 대충 찾고
+        const mid = d0; best = -Infinity;
+        for (let d = mid - 8; d <= mid + 8; d += 2) score(d, 4); // 그 근처만 자세히
+        p = ideal + d0;
+      }
+      for (let i = 0, o = k * H; i < N && o < n; i++, o++) y[o] += at(p + i) * (k || i >= H ? 0.5 - 0.5 * Math.cos((Math.PI * i) / H) : 1);
+      prev = p;
+    }
+    return out;
   }
   /* 음량 맞추기: 녹음마다 크기가 달라서(짧은 단어는 크고, 긴 문장은 작게 들리는 등)
      말소리 부분의 평균 크기(RMS)를 재서 모두 같은 크기로 맞춰요 */
@@ -215,9 +261,8 @@ window.Speech = (function () {
     return buf;
   }
   function playUrl(src, opts, btn) {
-    const r = (opts.rate || rate) / 0.9;
-    // 천천히(🐢) 듣기는 음 높이가 변하지 않게 <audio>로, 보통 속도는 Web Audio로
-    if (!webAudioOK() || Math.abs(r - 1) > 0.08) return playEl(src, opts, btn);
+    const r = Math.min(1.3, Math.max(0.6, (opts.rate || rate) / 0.9));
+    if (!webAudioOK()) return playEl(src, opts, btn);
     return new Promise(async (resolve) => {
       const token = speakToken = {};
       const done = () => { if (btn) btn.classList.remove("playing"); resolve(); };
@@ -229,11 +274,16 @@ window.Speech = (function () {
           await Promise.race([actx.resume(), new Promise((ok) => setTimeout(ok, 800))]);
           if (actx.state !== "running") { resetAC(); throw new Error("audio context not running"); }
         }
-        const buf = await Promise.race([getBuf(src), new Promise((ok, no) => setTimeout(() => no(new Error("load timeout")), 4000))]);
+        let buf = await Promise.race([getBuf(src), new Promise((ok, no) => setTimeout(() => no(new Error("load timeout")), 4000))]);
         if (token !== speakToken) return done();
+        if (!loud.has(src) || loud.get(src) instanceof Promise) loud.set(src, rmsGain(buf));
+        if (Math.abs(r - 1) > 0.03) {
+          const key = src + "@" + r.toFixed(2);
+          if (!bufCache.has(key)) bufCache.set(key, stretch(buf, r));
+          buf = bufCache.get(key);
+        }
         const node = actx.createBufferSource();
         node.buffer = buf;
-        if (!loud.has(src) || loud.get(src) instanceof Promise) loud.set(src, rmsGain(buf));
         const g = actx.createGain();
         g.gain.value = await loud.get(src);
         node.connect(g); g.connect(outNode());
@@ -284,7 +334,7 @@ window.Speech = (function () {
       a.src = src;
       audioEl = a;
       a.playbackRate = Math.min(1.3, Math.max(0.6, (opts.rate || rate) / 0.9));
-      a.volume = Math.min(1, elVolume() * Math.min(1, g * 0.8));
+      a.volume = Math.min(1, elVolume() * g);
       let fin = false;
       const done = () => { if (fin) return; fin = true; if (elDone === done) elDone = null; if (btn) btn.classList.remove("playing"); if (audioEl === a) audioEl = null; resolve(); };
       elDone = done;
@@ -473,7 +523,10 @@ window.Speech = (function () {
     stop: stopAll,
     getBoost,
     getLevel,
-    setLevel: (v) => localStorage.setItem("deutsch-app-vol", String(v)),
+    setLevel,
+    // 효과음(축하 소리·게임)도 같은 단계로
+    fxGain: () => Math.min(2.2, getBoost() * 0.7),
+    _test: { buildOut, stretch },
     isIOS,
     get mix() { return mix; },
     setMix(on) { mix = !!on; localStorage.setItem("deutsch-app-mix2", on ? "on" : "off"); stopAll(); applySession(); },

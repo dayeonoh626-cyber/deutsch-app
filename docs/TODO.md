@@ -49,3 +49,7 @@
 - Audio: all de/fr/hu files are at -18 LUFS (spread was 23 dB, now about ±0.5 dB). TARGET_RMS is 0.168. fish_tts.mjs auto-normalizes new files.
 - meKo polite forms; a 회화 "듣고 뜻" tab; iPad layout (≥768px); sync merges both devices (tools/dev/synctest.js); feed photo credits plus 🔊 on comments; first weekly trend block; the quiz screen is pinned while typing.
 - Still unverified on a real device: the chat mic, and the iOS keyboard pinning.
+
+## Done 2026-12-24
+- [x] Save sentences (🔖) everywhere a sentence appears; louder playback with a slider that really changes loudness.
+- [ ] Verify on the user's phone: loudness at 5–10, 🐢 slow playback quality (WSOLA), silent mode.

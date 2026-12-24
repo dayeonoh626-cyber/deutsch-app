@@ -165,6 +165,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
         <button class="f-like ${liked ? "on" : ""}" aria-label="좋아요">♥</button>
         <button class="f-cbtn" aria-label="댓글">💬</button>
         <button class="f-say" data-say="${esc(p.t.replace(/#[\p{L}\d_]+/gu, ""))}" aria-label="읽어 주기">🔊</button>
+        ${C.keepBtn(p.t.replace(/#[\p{L}\d_]+/gu, "").trim(), p.ko, "피드")}
         <span style="flex:1"></span>
         ${(p.sl || []).length ? `<span class="f-slc">🔤 표현 ${(p.sl || []).length}</span>` : ""}
       </div>
@@ -193,6 +194,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       <div class="f-actions">
         <button class="f-like ${liked ? "on" : ""}" aria-label="좋아요">♥</button>
         <button class="f-say" data-say="${esc(p.t.replace(/#[\p{L}\d_]+/gu, ""))}" aria-label="읽어 주기">🔊</button>
+        ${C.keepBtn(p.t.replace(/#[\p{L}\d_]+/gu, "").trim(), p.ko, "피드")}
         <a class="f-src" href="${esc(link)}" target="_blank" rel="noopener">${ig ? "인스타그램에서 보기" : "원문 기사"} ↗</a>
         <span style="flex:1"></span>
         ${(p.sl || []).length ? `<span class="f-slc">🔤 표현 ${(p.sl || []).length}</span>` : ""}
@@ -213,7 +215,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     const f = [...document.querySelectorAll(".f-ig iframe")].find((x) => x.contentWindow === e.source);
     if (f) f.style.height = Math.min(Math.max(h, 200), 1400) + "px";
   });
-  const cm = (x) => `<div class="f-cm"><button class="f-cmsay" data-say="${esc(x[1])}" aria-label="댓글 읽어 주기">🔊</button><b>${esc(x[0])}</b> ${tapWords(esc(x[1]))}${x[3] ? `<span class="f-cml">♥ ${fmtN(+x[3])}</span>` : ""}<div class="f-cmko" hidden>${esc(x[2] || "")}</div></div>`;
+  const cm = (x) => `<div class="f-cm"><button class="f-cmsay" data-say="${esc(x[1])}" aria-label="댓글 읽어 주기">🔊</button><b>${esc(x[0])}</b> ${tapWords(esc(x[1]))}${x[3] ? `<span class="f-cml">♥ ${fmtN(+x[3])}</span>` : ""}${C.keepBtn(x[1], x[2], "피드 댓글")}<div class="f-cmko" hidden>${esc(x[2] || "")}</div></div>`;
 
   function render(ctx) {
     C = ctx;
@@ -343,7 +345,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     if (t.closest(".f-slc")) { const m = art.querySelector(".f-more"); if (m) m.click(); art.querySelector(".f-sls").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     const mk = t.closest("[data-sl]");
     if (mk && art) { const p = postOf(mk); const x = p && p.sl[+mk.dataset.sl]; if (x) openPop(x, mk); return; }
-    if (t.closest("[data-say]")) return;
+    if (t.closest("[data-say],[data-keep]")) return;
     const wd = t.closest(".w");
     if (wd && art) return wordPop(wd);
     if (t.closest(".f-cm")) { const k = t.closest(".f-cm").querySelector(".f-cmko"); if (k) k.hidden = !k.hidden; return; }

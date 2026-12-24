@@ -32,7 +32,7 @@
         const t = ac.currentTime + k * gap, o = ac.createOscillator(), g = ac.createGain();
         o.type = type; o.frequency.setValueAtTime(f, t);
         if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, t + dur);
-        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * (window.Speech && Speech.fxGain ? Speech.fxGain() : 1), t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dur + 0.02);
       });
     } catch (e) {}
