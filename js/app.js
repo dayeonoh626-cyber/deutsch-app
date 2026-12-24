@@ -519,20 +519,37 @@
     input.addEventListener("input", draw); draw();
     $(".answer-box", el).before(box);
   }
+  // 글자 조각은 줄이 꽉 차게 가짜 글자를 1~4개 섞어요 (5개까지 한 줄, 그 위는 두 줄 이상)
+  const TCOLS = (n) => (n <= 6 ? n : n <= 10 ? Math.ceil(n / 2) : n <= 18 ? 6 : 7);
+  const PADN = (n) => { for (let k = n < 3 ? 3 : 2; k < 9; k++) if (n + k >= 5 && (n + k) % TCOLS(n + k) === 0) return k; return 2; };
   function tilePad(text, input, onUse, onDone) {
     const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي" };
-    const extra = byChar ? shuffle([...EXTRA[L.code]].filter((c) => !ps.includes(c))).slice(0, ps.length < 3 ? 3 : 2) : [];
+    const extra = byChar ? shuffle([...EXTRA[L.code]].filter((c) => !ps.includes(c))).slice(0, PADN(ps.length)) : [];
     const all = shuffle(ps.map((t) => t).concat(extra)), box = document.createElement("div");
     let picked = [], mine = false;
     const kana = L.code === "ja" && window.Kana;
     const ro = (t) => {
       if (!kana) return "";
       const p = jaRead(t); if (p.some((x) => x[1] == null)) return ""; // 읽기를 모르는 한자는 비워 둬요
-      return (Kana.pron(p.map((x) => x[1]).join("")) || "").split(" · ")[0];
+      return (Kana.pron(p.map((x) => x[1]).join("").replace(/^(こんにち|こんばん)は$/, "$1わ")) || "").split(" · ")[0];
     };
     box.className = "tile-bank"; box.lang = L.code; if (L.code === "ar") box.dir = "rtl";
+    // 줄 나누기: 글자 조각은 칸 수대로, 낱말 조각은 줄마다 길이가 비슷하게
+    const ros = all.map(ro), rows = [];
+    const same = byChar && all.length % TCOLS(all.length) === 0 && all.every((t) => t.length <= 3); if (same) box.classList.add("same");
+    if (same) for (let k = 0; k < all.length; k += TCOLS(all.length)) rows.push(all.slice(k, k + TCOLS(all.length)).map((_, j) => k + j));
+    else {
+      const wide = L.code === "ja" || L.code === "zh" ? 17 : 9.5, W = all.map((t, k) => Math.max([...t].length * wide, ros[k].length * 6) + 26);
+      const avail = Math.min(660, innerWidth - 36), sum = W.reduce((a, b) => a + b, 0);
+      for (let n = Math.ceil(sum / avail); n <= all.length; n++) { // 가장 적은 줄 수로, 가장 긴 줄이 가장 짧게
+        let lo = Math.max(...W), hi = sum;
+        const split = (cap) => { const R = [[]]; let c = 0; W.forEach((w, k) => { if (c + w > cap && R[R.length - 1].length) { R.push([]); c = 0; } R[R.length - 1].push(k); c += w; }); return R; };
+        while (hi - lo > 1) { const m = (lo + hi) / 2; if (split(m).length <= n) hi = m; else lo = m; }
+        const R = split(hi); if (hi <= avail || n === all.length) { rows.push(...R); break; }
+      }
+    }
     const draw = () => {
-      box.innerHTML = all.map((t, k) => `<button type="button" class="tile" tabindex="-1" data-k="${k}" ${picked.includes(k) ? "disabled" : ""}>${esc(t)}${ro(t) ? `<small class="pr-tx">${esc(ro(t))}</small>` : ""}</button>`).join("");
+      box.innerHTML = rows.map((row) => `<div class="tile-row">${row.map((k) => `<button type="button" class="tile" tabindex="-1" data-k="${k}" ${picked.includes(k) ? "disabled" : ""}><span>${esc(all[k])}</span>${kana ? `<small class="pr-tx">${esc(ros[k])}</small>` : ""}</button>`).join("")}</div>`).join("");
     };
     const put = (v) => { input.value = v; mine = true; input.dispatchEvent(new Event("input", { bubbles: true })); mine = false; input.scrollLeft = input.scrollWidth; };
     input.addEventListener("input", () => { if (!mine && picked.length) { picked = []; draw(); } }); // 직접 고치면 조각은 모두 다시 쓸 수 있어요
@@ -547,7 +564,6 @@
       if (input.value === ps.join(sep)) return onDone(text);
       if (picked.length >= ps.length && input.value === picked.map((k) => all[k]).join(sep)) onDone(input.value);
     };
-    if (all.length > 6 && all.every((t) => [...t].length <= 2)) box.style.maxWidth = Math.ceil(all.length / 2) * 54 + "px"; // 한 조각만 다음 줄로 떨어지지 않게
     draw();
     return {
       el: box, reset() { picked = []; draw(); },
@@ -614,6 +630,7 @@
         if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
         if (parts[1] === "trace") return dictTrace();
+        if (parts[1] === "sent") return sentWrite(parts[2], parts[3]);
         return withTabs(vocabHome);
       case "grammar":
         if (parts[1] && parts[2] === "practice") return grammarPractice(parts[1]);
@@ -981,7 +998,7 @@
     const st = (S.talk[s.id] = S.talk[s.id] || {});
     st.dlgs = Object.assign(st.dlgs || {}, { [parts[part]]: true });
     save();
-    const lines = g.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko } : { me: true, de: l.model, ko: meKo(l.hint) }));
+    const lines = g.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko } : { me: true, de: l.model, ko: myKo(l) }));
     const multi = parts.length > 1, last = part === parts.length - 1;
     const tag = multi ? `회화 ${part + 1}/${parts.length}` : "회화";
     view.innerHTML = `
@@ -1044,12 +1061,13 @@
     const draw = () => {
       D.pos.learn = i; save();
       const w = words[i];
-      const typed = w.de.replace(/\s*\(.*?\)\s*/g, " ").trim(), TL = TILE_LANGS.includes(L.code);
+      const typed = w.de.replace(/\s*\(.*?\)\s*/g, " ").trim();
+      const exOn = localStorage.getItem("mallang-learn-ex") !== "off";
       view.innerHTML = `
         <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / words.length) * 100}%"></i></div><span class="count">${i + 1}/${words.length}</span></div>
-        <div class="q-label">새 단어 · ${Speech.mute ? "" : "듣고 "}따라 써 보세요${pronTg()}</div>
-        <div class="q-card learn-card ${TL ? "tl" : ""}">${starBtn(w, "corner")}
-          ${TL ? `<div class="q-word">${esc(w.de)}</div><div class="pr-tx pr-line">${esc([w.py, jaPron(w)].filter(Boolean).join(" · "))}</div>${sayBtn(w.de)}` : `<div class="q-word">${esc(w.de)}${rd(w)}</div>${sayBtn(w.de, "lg")}`}
+        <div class="q-label">새 단어 따라 쓰기${pronTg()}${w.ex ? `<button type="button" class="lx-tg" id="lxTg" aria-pressed="${exOn}">예문 쓰기 ${exOn ? "켬" : "끔"}</button>` : ""}</div>
+        <div class="q-card learn-card tl">${starBtn(w, "corner")}
+          <div class="q-word">${esc(w.de)}</div><div class="pr-tx pr-line">${esc([w.py, jaPron(w)].filter(Boolean).join(" · "))}</div>${sayBtn(w.de)}
           <div class="learn-ko">${esc(w.ko)}</div>
           ${w.ex ? `<div class="example" style="margin-top:14px;text-align:left">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo || "")}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>` : ""}
         </div>
@@ -1060,20 +1078,34 @@
         </div>`;
       setTimeout(() => Speech.speak(w.de, { btn: $(".learn-card .speak-btn") }), 200);
       const go = () => { if (i + 1 < words.length) { i++; draw(); } else finish(); };
-      const inp = answerInput({
-        placeholder: w.py ? `따라 쓰기: ${typed} (병음/읽기 ${w.py}도 OK)` : `따라 쓰기: ${typed}`, mic: false, target: typed, reading: w.py, hint: true,
-        onSubmit: ({ text }) => {
-          if (Speech.similarity(text, typed) >= 0.99 || (w.py && Speech.similarity(text, w.py) >= 0.99)) {
-            $("#lRes").innerHTML = `<div class="cp-ok pop">✓ 좋아요!</div>`;
-            inp.setDisabled(true);
-            setTimeout(() => { if (document.body.contains($("#lIn") || document.createElement("i"))) go(); }, 600);
-          } else {
-            $("#lRes").innerHTML = `<div style="font-size:16px">${diffHtml(text, typed)}</div>`;
-            inp.clear(); inp.focus();
-          }
-        },
-      });
-      $("#lIn").appendChild(inp.el);
+      const same = (a, b) => Speech.similarity(a, b) >= 0.99;
+      const ask = (ph) => { // ph: 0 단어, 1 예문
+        const goal = ph ? w.ex : typed;
+        $(".learn-card").classList.toggle("ph-ex", !!ph); $("#lIn").innerHTML = ""; $("#lRes").innerHTML = "";
+        const inp = answerInput({
+          placeholder: ph ? "예문을 그대로 써 보세요" : `따라 쓰기: ${typed}`, mic: false, target: goal, reading: ph ? null : w.py, hint: true,
+          onSubmit: ({ text }) => {
+            if (same(text, goal) || (!ph && w.py && same(text, w.py))) {
+              const more = !ph && w.ex && localStorage.getItem("mallang-learn-ex") !== "off";
+              $("#lRes").innerHTML = `<div class="cp-ok pop">✓ ${more ? "좋아요! 이제 예문도 써 봐요" : ph ? "완벽해요!" : "좋아요!"}</div>`;
+              inp.setDisabled(true); if (ph) addXP(2);
+              const here = inp.el;
+              setTimeout(() => { if (!document.body.contains(here)) return; if (more) { ask(1); Speech.speak(w.ex, { btn: $(".learn-card .example .speak-btn") }); } else go(); }, more ? 750 : 600);
+            } else {
+              $("#lRes").innerHTML = `<div style="font-size:16px">${diffHtml(text, goal)}</div>`;
+              inp.clear(); inp.focus();
+            }
+          },
+        });
+        $("#lIn").appendChild(inp.el);
+        if (ph) inp.focus();
+      };
+      ask(0);
+      if ($("#lxTg")) $("#lxTg").onclick = (e) => {
+        const on = localStorage.getItem("mallang-learn-ex") === "off"; localStorage.setItem("mallang-learn-ex", on ? "on" : "off");
+        e.target.textContent = "예문 쓰기 " + (on ? "켬" : "끔"); e.target.setAttribute("aria-pressed", on);
+        if (!on && $(".learn-card").classList.contains("ph-ex")) go();
+      };
       $("#lPrev").onclick = () => { if (i) { i--; draw(); } };
       $("#lNext").onclick = go;
     };
@@ -1272,8 +1304,8 @@
     const fit = () => {
       const h = vv ? vv.height : window.innerHeight, t = vv ? vv.offsetTop : 0;
       // 키보드가 진짜 올라왔는지 (보이는 높이가 확 줄었는지)
-      maxH = Math.max(maxH, h, window.innerHeight * (vv ? 0 : 1));
-      document.body.classList.toggle("kb-open", h < maxH * 0.8);
+      maxH = Math.max(maxH, h, window.innerHeight);
+      document.body.classList.toggle("kb-open", h < maxH * 0.8 && matchMedia("(any-pointer: coarse)").matches); // 컴퓨터에서 창을 줄인 건 키보드가 아니에요
       document.documentElement.style.setProperty("--vvh", h + "px");
       document.documentElement.style.setProperty("--vvt", t + "px");
       if (document.body.classList.contains("chat-typing")) {
@@ -1282,6 +1314,7 @@
       }
     };
     if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+    fit(); // 처음 화면 높이를 기억해야 첫 키보드도 알아채요
     document.addEventListener("focusin", (e) => {
       if (!e.target.closest || !e.target.closest(".chat-input")) return;
       document.body.classList.add("chat-typing");
@@ -1356,6 +1389,8 @@
     "이름과 지금 하는 일을 말해 보세요 (예: 저는 민지이고 웹 개발자예요)": "저는 김민지이고, 웹 개발자예요.",
     "좋다고, 이름을 말하세요": "좋아요, 저는 김민지예요.",
   };
+  // 내 대사의 뜻: 직접 쓴 번역(js/data/meko/<언어>.js)이 있으면 그걸 쓰고, 없을 때만 지시문을 바꿔요
+  const myKo = (l) => (window.ME_KO && ME_KO[l.model]) || meKo(l.hint);
   function meKo(h) {
     h = String(h || "").trim();
     if (ME_KO[h]) return ME_KO[h];
@@ -1429,6 +1464,7 @@
       <div class="page-head"><h1>단어</h1><p>외운 단어 <b>${knownN.toLocaleString()}</b> / ${ALL_WORDS.length.toLocaleString()}</p></div>
       <a class="v-book" href="#/vocab/list"><span class="vb-ico">📖</span><div class="vb-t"><b>단어장</b><small>${ALL_WORDS.length.toLocaleString()}단어 · ${L.code === "ja" ? "あいう" : "ABC"}순 · 레벨별 · 주제별</small></div><span class="vb-go">›</span></a>
       ${window.LETTERS && LETTERS[L.code] ? `<a class="v-book" href="#/abc"><span class="vb-ico">${{ ru: "Я", ar: "ع", zh: "ā", pl: "Ł" }[L.code]}</span><div class="vb-t"><b>${LETTERS[L.code].title}</b><small>글자·발음부터 배우기</small></div></a>` : ""}
+      <a class="v-book" href="#/vocab/sent"><span class="vb-ico">✍️</span><div class="vb-t"><b>예문 쓰기</b><small>단어 예문만 모아서 따라 써요</small></div><span class="vb-go">›</span></a>
       ${L.code === "ja" ? `<a class="v-book" href="#/kana"><span class="vb-ico">あ</span><div class="vb-t"><b>히라가나·가타카나 읽기</b><small>50음도 · 탁음 · 요음 · 읽는 규칙</small></div><span class="vb-go">›</span></a><a class="v-book" href="#/kana/type"><span class="vb-ico">⌨️</span><div class="vb-t"><b>일본어 타자 연습</b><small>로마자 · 가나 키보드 · 한자 변환</small></div><span class="vb-go">›</span></a>` : ""}
       <div class="v-duo">
         <a href="#/vocab/saved" style="--c:#FFB547"><span class="e">★</span><span><b>${savedN}</b><small>내 단어장</small></span></a>
@@ -1493,6 +1529,28 @@
     }
     $$("#vTab button").forEach((b) => (b.onclick = () => { vt = b.dataset.t; draw(); }));
     draw();
+  }
+
+  /* ---------- ✍️ 예문 쓰기: 단어 예문만 모아서 (레벨별 · 내 단어장), 10개씩, 하던 곳부터 ---------- */
+  function sentWrite(key, go) {
+    const lv = ["A1", "A2", "B1", "B2", "C1"].filter((l) => ALL_WORDS.some((w) => w.level === l && w.ex));
+    const P = (S.sentPos = S.sentPos || {}), MINE = "mine";
+    const pool = (k) => ALL_WORDS.filter((w) => w.ex && (k === MINE ? S.saved[w.id] : w.level === k));
+    if (!key || (key !== MINE && !lv.includes(key))) key = P.last && (P.last === MINE || lv.includes(P.last)) ? P.last : lv[0];
+    P.last = key; save();
+    const ws = pool(key), at = Math.min(P[key] || 0, ws.length), start = at >= ws.length ? 0 : at;
+    const part = ws.slice(start, start + 10), back = "#/vocab/sent/" + key;
+    if (go === "go" && part.length) {
+      return copyRunner({ items: part.map((w) => ({ de: w.ex, ko: w.exKo || "", k: w.exKo })), title: "✍️ 예문 쓰기 · " + (key === MINE ? "내 단어장" : key), exitHref: back, doneLabel: "끝 →",
+        onIndex: (i) => { P[key] = start + i; save(); }, onDone: () => { P[key] = start + part.length; save(); addXP(5); toast("✍️ 예문 " + part.length + "개를 썼어요!"); location.hash = back; } });
+    }
+    view.innerHTML = `
+      <a class="back" href="#/vocab">‹ 단어</a>
+      <div class="page-head"><h1>✍️ 예문 쓰기</h1><p>단어의 예문을 10개씩 따라 써요</p></div>
+      <div class="sx-chips">${lv.concat(MINE).map((k) => `<a class="chip ${k === key ? "active on" : ""}" href="#/vocab/sent/${k}">${k === MINE ? "⭐ 내 단어장" : k}</a>`).join("")}</div>
+      ${ws.length ? `<a class="btn btn-block" href="${back}/go">${start ? `이어서 쓰기 (${start + 1}번부터)` : "쓰기 시작"} →</a>
+      <div class="muted small" style="margin:12px 2px 8px">예문 ${ws.length.toLocaleString()}개 · ${start.toLocaleString()}개까지 했어요 · 이번에 쓸 문장</div>
+      <div class="card" style="padding:0">${part.map((w) => `<div class="sx-row">${sayBtn(w.ex)}<div><b>${esc(w.ex)}</b><small>${esc(w.exKo || "")}</small></div></div>`).join("")}</div>` : `<div class="card center muted">단어장에서 ⭐를 누른 단어의 예문이 여기 모여요</div>`}`;
   }
 
   /* ---------- 사전 (단어장) ---------- */
@@ -2642,7 +2700,7 @@
     const st = (S.talk[s.id] = S.talk[s.id] || {});
     st.dlgs = Object.assign(st.dlgs || {}, { [di]: true });
     save();
-    const lines = g.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko } : { me: true, de: l.model, ko: meKo(l.hint) }));
+    const lines = g.lines.map((l) => (l.who === "them" ? { me: false, de: l.de, ko: l.ko } : { me: true, de: l.model, ko: myKo(l) }));
     body.innerHTML = `
       <a class="back" href="#/talk/${s.id}/dialog" style="margin-top:0">‹ 대화 목록</a>
       <div class="card" style="margin-bottom:14px">
