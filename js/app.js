@@ -237,6 +237,10 @@
     toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
+  // 소리를 빼 둔 내용은 🔊·🐢 버튼도 숨겨요 (글자가 든 칸은 그대로 보여요)
+  const hushAll = (root) => root.querySelectorAll("[data-say]:not(.no-say)").forEach((b) => { if (!Speech.can(b.dataset.say, b.dataset.lang)) b.classList.add("no-say"); });
+  if (Speech.mute) document.documentElement.classList.add("mute-lang");
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.parentElement) hushAll(n.parentElement); }))).observe(document.body, { childList: true, subtree: true });
   // 모든 [data-say] 버튼 → 공부하는 언어로 읽기
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-say]");
@@ -575,7 +579,7 @@
     { id: "talk", emo: "💬", t: "회화", min: 12, c: "#2FB57C" },
     { id: "listen", emo: "🎧", t: "듣기", min: 6, c: "#3A8DFF" },
     { id: "review", emo: "🔁", t: "복습", min: 8, c: "#E2559C" },
-  ];
+  ].filter((st) => st.id !== "listen" || !Speech.mute);
   const courseLevels = () => LEVELS.filter((l) => (VOCAB[l] || []).length);
   const lessonsIn = (lv) => Math.ceil((VOCAB[lv] || []).length / WPL);
   function course() {
@@ -654,7 +658,7 @@
   function stepDetail(id, D) {
     const g = GRAMMAR.find((x) => x.id === D.gid), s = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]);
     return {
-      learn: `새 단어 ${D.words.length}개 · 듣고 따라 쓰기`,
+      learn: `새 단어 ${D.words.length}개 · ${Speech.mute ? "" : "듣고 "}따라 쓰기`,
       quiz: `방금 배운 ${D.words.length}개 맞히기`,
       grammar: g ? `${g.title}` : "문법 10문제",
       talk: s ? `${s.emoji} ${s.title}` : "상황 대화",
@@ -957,7 +961,7 @@
       const typed = w.de.replace(/\s*\(.*?\)\s*/g, " ").trim();
       view.innerHTML = `
         <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / words.length) * 100}%"></i></div><span class="count">${i + 1}/${words.length}</span></div>
-        <div class="q-label">새 단어 · 듣고 따라 써 보세요</div>
+        <div class="q-label">새 단어 · ${Speech.mute ? "" : "듣고 "}따라 써 보세요</div>
         <div class="q-card learn-card">${starBtn(w, "corner")}
           <div class="q-word">${esc(w.de)}${rd(w)}</div>${sayBtn(w.de, "lg")}
           <div class="learn-ko">${esc(w.ko)}</div>
@@ -1557,7 +1561,7 @@
     const base = { kind: "choice", answer, word: w, notes, onAnswer: (ok) => recordWord(w, ok), explain: `<div class="row" style="gap:8px"><div style="flex:1"><b>${esc(w.de)}${rd(w)}</b> = ${esc(w.ko)}</div>${starBtn(w)}</div>${exHtml}` };
     if (mode === "word")
       return { ...base, label: `알맞은 ${L.name} 단어를 골라 주세요`, prompt: `<div class="q-word sm">${esc(w.ko)}</div>`, options: opts.map((o) => esc(o.de)), sayAfter: w.de };
-    if (mode === "listen")
+    if (mode === "listen" && Speech.can(w.de))
       return { ...base, label: "잘 듣고 뜻을 골라 주세요", prompt: `${sayBtn(w.de, "lg", "다시 듣기")}<div class="q-sub">버튼을 눌러 다시 들을 수 있어요</div>`, options: opts.map((o) => esc(o.ko)), sayFirst: w.de };
     return { ...base, label: "뜻을 골라 주세요", prompt: `<div class="q-word">${esc(w.de)}${rd(w)}</div>${sayBtn(w.de)}`, options: opts.map((o) => esc(o.ko)), sayFirst: w.de };
   }
@@ -1983,8 +1987,8 @@
     const cell = (c) => `<button class="kc-cell lt-cell" data-say="${esc(c.s)}"><b lang="${D.lang}">${esc(c.t)}</b>${c.f ? `<span class="lt-f" lang="${D.lang}">${esc(c.f)}</span>` : ""}<small>${esc(c.r)} · ${esc(c.k)}</small>${c.ex ? `<small class="lt-ex">${esc(c.ex)}</small>` : ""}</button>`;
     const ex = ([w, d, s]) => `<button class="kc-ex" data-say="${esc(s)}"><b lang="${D.lang}">${esc(w)}</b><small>${esc(d)}</small></button>`;
     view.innerHTML = `
-      <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${D.title}</h1><p>칸을 누르면 소리가 나요 · 한글은 비슷한 소리예요</p></div>
-      <a class="card kana-link lq-link" href="#/abc/quiz"><b>✏️</b><span><b>글자 퀴즈</b> · 보고 읽기, 듣고 고르기</span><i>›</i></a>
+      <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${D.title}</h1><p>${Speech.mute ? "" : "칸을 누르면 소리가 나요 · "}한글은 비슷한 소리예요</p></div>
+      <a class="card kana-link lq-link" href="#/abc/quiz"><b>✏️</b><span><b>글자 퀴즈</b> · ${Speech.mute ? "읽는 법 고르기" : "보고 읽기, 듣고 고르기"}</span><i>›</i></a>
       <div class="card kc-tip">${D.tip}</div>
       ${D.sections.map((sec) => `<h3 class="kc-h">${sec.h} <small>${sec.small || ""}</small></h3><div class="kc-grid" style="--n:${sec.n}">${sec.cells.map(cell).join("")}</div>`).join("")}
       <h3 class="kc-h">읽는 규칙</h3>
@@ -2379,7 +2383,7 @@
   function talkHome() {
     view.innerHTML = `
       <div class="page-head"><h1>실생활 회화</h1><p>상황마다 여러 대화를 직접 주고받아 봐요</p></div>
-      <div class="notice" style="margin-bottom:14px">🎧 표현 듣기·따라 쓰기 → 💬 상황별 대화 → ✍️ 받아쓰기 순서로 해 보세요. 대화에서는 🎤로 말하거나 타이핑으로 답하면 돼요.</div>
+      <div class="notice" style="margin-bottom:14px">${Speech.mute ? "✍️ 표현 따라 쓰기 → 💬 상황별 대화" : "🎧 표현 듣기·따라 쓰기 → 💬 상황별 대화 → ✍️ 받아쓰기"} 순서로 해 보세요. 대화에서는 🎤로 말하거나 타이핑으로 답하면 돼요.</div>
       ${[["life", "생활 회화"], ["art", "🎨 미술·공예 현장"]].map(([cat, label]) => `
       <div class="section-title">${label} <small>${SITUATIONS.filter((s) => (s.category || "life") === cat).length}개 상황</small></div>
       <div class="sit-grid">
@@ -2425,7 +2429,8 @@
   function situation(id, tab, sub) {
     const s = SITUATIONS.find((x) => x.id === id);
     if (!s) return (location.hash = "#/talk");
-    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"], ["listen", "듣고 뜻"], ["dictation", "받아쓰기"]];
+    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"]].concat(Speech.mute ? [] : [["listen", "듣고 뜻"], ["dictation", "받아쓰기"]]);
+    if (!tabs.some((t) => t[0] === tab) && tab !== "roleplay") tab = "dialog";
     if (tab === "roleplay") tab = "dialog";
     view.innerHTML = `
       <a class="back" href="#/talk">‹ 실생활 회화</a>
@@ -2464,7 +2469,7 @@
   }
 
   function talkPhrases(s, body) {
-    body.innerHTML = `<p class="small muted" style="margin:0 4px 10px">🔊 보통 속도 · 🐢 천천히 · <b>따라 쓰기</b>로 문장을 손에 익혀요 (연습용이라 기록은 남지 않아요)</p><div class="stack" id="phList"></div>`;
+    body.innerHTML = `<p class="small muted" style="margin:0 4px 10px">${Speech.mute ? "" : "🔊 보통 속도 · 🐢 천천히 · "}<b>따라 쓰기</b>로 문장을 손에 익혀요 (연습용이라 기록은 남지 않아요)</p><div class="stack" id="phList"></div>`;
     const list = $("#phList");
     s.phrases.forEach(([de, ko]) => {
       const card = document.createElement("div");
@@ -2552,7 +2557,7 @@
       <div class="card" style="margin-bottom:14px">
         <div class="row-between"><b style="font-size:17px">${di + 1}. ${esc(g.title)}</b><span class="chip">${di + 1} / ${s.dialogues.length}</span></div>
         <div class="scene">${esc(g.scene)}</div>
-        <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 <span style="font-weight:400">(누르면 들려요)</span></div>
+        <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 ${Speech.mute ? "" : `<span style="font-weight:400">(누르면 들려요)</span>`}</div>
         ${kwChips(g.keywords)}
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll">▶ 대화 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div>
         <button class="btn btn-ghost btn-sm btn-block" id="copyMine" style="margin-top:8px">✍️ 모든 대사 따라 쓰기</button>

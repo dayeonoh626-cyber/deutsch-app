@@ -3,7 +3,7 @@
 ## Now (2026-12-24)
 - [ ] 아랍어 B2: 단어 274/1300, 문법 8과(ar/grammar-b2.js) 됨 → 단어 1,026개 이상 더(ar/vocab-b2-4.js~), 문법 2과 이상 더, 그다음 C1(단어 1500·문법).
 - [ ] 폴란드어 A2부터: 단어 750·문법 10과·회화. A1은 단어 658·문법 10과·회화 8·피드 10 됨. 릴스와 실제 게시물(pl-real.js)은 비어 있음.
-- [ ] Fish 음성 녹음(.fish_key 있는 PC에서): 폴란드어 전체(목소리 정하기: tools/fish_voice.json, js/speech.js FISH_VOICES), 아랍어 B2. 그 전엔 폰 목소리로 읽음.
+- [ ] Fish 음성 녹음(.fish_key 있는 PC에서): 폴란드어 전체(목소리 정하기: tools/fish_voice.json, js/speech.js FISH_VOICES), 아랍어 B2. 사용자 요청으로 그 전엔 소리를 빼 둠(speech.js `can`): 녹음 후 폴란드어는 lang.js의 `mute: true`를 지우고, 아랍어 B2는 manifest에 들어가면 저절로 켜짐.
 - [x] Audio loudness:
   - Run `node tools/dev/normalize.mjs de|fr|hu`.
   - Re-measure with `loud.mjs`.

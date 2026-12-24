@@ -348,7 +348,21 @@ window.Speech = (function () {
       });
     });
   }
+  /* 녹음 전이라 소리를 빼 둔 내용: INFO 의 mute 언어(폴란드어) 전체 + 아랍어 B2 새 단어·문법.
+     녹음을 만들어 manifest 에 들어가면 아랍어는 저절로, 폴란드어는 lang.js 의 mute 를 지우면 소리가 나요. */
+  let hush = null;
+  function can(text, lang) {
+    if (LG.mute || lang === "pl-PL") return false;
+    if (LG.code !== "ar" || !window.VOCAB) return true;
+    if (!hush) {
+      hush = new Set();
+      (VOCAB.B2 || []).forEach((w) => { hush.add(w.de); hush.add(w.ex); });
+      (window.GRAMMAR || []).filter((g) => g.level === "B2").forEach((g) => g.sections.forEach((s) => (s.examples || []).forEach((e) => hush.add(e[0]))));
+    }
+    return !hush.has(text) || recorded.has(hashText(text));
+  }
   function speak(text, opts = {}) {
+    if (!can(text, opts.lang)) { stopAll(); return Promise.resolve(); }
     return speak0(text, opts).finally(releaseSession);
   }
   function speak0(text, opts = {}) {
@@ -530,6 +544,8 @@ window.Speech = (function () {
     isIOS,
     get mix() { return mix; },
     setMix(on) { mix = !!on; localStorage.setItem("deutsch-app-mix2", on ? "on" : "off"); stopAll(); applySession(); },
+    can,
+    get mute() { return !!LG.mute; },
     normalize,
     similarity,
     bestMatch,

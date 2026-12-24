@@ -1734,3 +1734,7 @@ body.in-quiz.kb-typing .view { top: calc(var(--vvt, 0px) + 56px); height: calc(v
 .tile:disabled { opacity: .22; }
 .tiles.off { opacity: .6; pointer-events: none; }
 .ro-hint { margin: 8px 4px 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+/* 녹음 전이라 소리를 빼 둔 내용 */
+.speak-btn.no-say, .mini-btn.no-say, .f-say.no-say, .f-cmsay.no-say, .sv-say.no-say, .hello.no-say svg { display: none !important; }
+.kw.no-say, .hello.no-say, .kc-ex.no-say, .kc-cell.no-say { cursor: default !important; }
+.mute-lang #playAll, .mute-lang #lqSay, .mute-lang #testVoice, .mute-lang [data-m="listen"], .mute-lang a[href$="/listen"] { display: none !important; }
