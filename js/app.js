@@ -853,7 +853,7 @@
         <div class="quiz-top"><a class="x" href="${exitHref}" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / items.length) * 100}%"></i></div><span class="count">${i + 1}/${items.length}</span></div>
         <div class="q-label">${title}</div>
         ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</span>${esc(it.ctx)}</div>` : ""}
-        <div class="q-card cp-card"><div class="row" style="justify-content:center;gap:10px">${sayBtn(it.say || it.de)}<button class="speak-btn" data-say="${esc(it.say || it.de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:17px">🐢</button>${it.say ? "" : keepBtn(it.de, it.k || it.ko, "따라 쓰기")}</div>
+        <div class="q-card cp-card"><div class="row" style="justify-content:center;gap:10px">${sayBtn(it.say || it.de)}<button class="speak-btn" data-say="${esc(it.say || it.de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:17px">🐢</button></div>${it.say ? "" : keepBtn(it.de, it.k || it.ko, "따라 쓰기")}
           <div class="cp-de">${esc(it.de)}</div>${it.alt || it.pr ? `<button class="cp-alt" id="cpAlt" type="button">${L.code === "ja" ? "읽기·발음 보기" : L.code === "zh" ? "병음 보기" : "읽는 법 보기"}</button>` : ""}<div class="q-sub">${esc(it.ko || "")}</div></div>
         <div id="cpIn"></div><div id="cpRes" class="cp-res"></div>
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-ghost btn-sm" id="cpPrev" ${i ? "" : "disabled"}>← 이전</button><button class="btn btn-ghost btn-sm" id="cpSkip">${i + 1 < items.length ? "건너뛰기 →" : doneLabel}</button></div>`;
@@ -908,8 +908,8 @@
       <div class="dlg" id="dlg">${lines.map((l, i) => `
         <div class="msg ${l.me ? "me" : "them"}" data-i="${i}">
           <div class="who">${l.me ? "🙋 나" : s.emoji + " 상대방"}</div>
-          <div class="bub">${markKw(l.de, forms)}</div>
-          <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button>${keepBtn(l.de, l.ko, "회화")}</div>
+          <div class="bub has-keep">${markKw(l.de, forms)}${keepBtn(l.de, l.ko, "회화")}</div>
+          <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button></div>
           <div class="tr">${esc(l.ko)}</div>
           ${l.me ? lineAlts(l.de) : ""}
         </div>`).join("")}</div>
@@ -2566,8 +2566,8 @@
       <div class="dlg" id="dlg">${lines.map((l, i) => `
         <div class="msg ${l.me ? "me" : "them"}" data-i="${i}">
           <div class="who">${l.me ? "🙋 나" : s.emoji + " 상대방"}</div>
-          <div class="bub">${markKw(l.de, forms)}</div>
-          <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button>${keepBtn(l.de, l.ko, "회화")}</div>
+          <div class="bub has-keep">${markKw(l.de, forms)}${keepBtn(l.de, l.ko, "회화")}</div>
+          <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button></div>
           <div class="tr">${esc(l.ko)}</div>
           ${l.me ? lineAlts(l.de) : ""}
         </div>`).join("")}</div>
@@ -2621,8 +2621,8 @@
           const sc = Speech.similarity(text, de);
           total += sc;
           if (sc >= 0.85) addXP(10);
-          $("#dicRes").innerHTML = `<div class="card">${scorePill(sc)}<div style="margin-top:10px;font-size:17px">${diffHtml(text, de)}</div>
-            <div class="row" style="margin-top:6px"><div class="muted small" style="flex:1">${esc(ko)}</div>${keepBtn(de, ko, "받아쓰기")}</div>
+          $("#dicRes").innerHTML = `<div class="card has-keep">${keepBtn(de, ko, "받아쓰기")}${scorePill(sc)}<div style="margin-top:10px;font-size:17px">${diffHtml(text, de)}</div>
+            <div class="muted small" style="margin-top:6px">${esc(ko)}</div>
             <button class="btn btn-block btn-mint" style="margin-top:12px" id="nx">${i === items.length - 1 ? "결과 보기" : "다음 문장 →"}</button></div>`;
           $("#nx").onclick = () => { i++; render(); };
           $("#nx").focus({ preventScroll: true });

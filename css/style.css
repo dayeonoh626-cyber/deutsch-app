@@ -1714,9 +1714,19 @@ body.in-quiz.kb-typing .view { top: calc(var(--vvt, 0px) + 56px); height: calc(v
 .keep-btn:active { transform: scale(.88); }
 .keep-btn.on { color: var(--accent, #C4532F); }
 .keep-btn.on svg { fill: currentColor; }
-.example > .keep-btn, .ex > .keep-btn, .ptop > .keep-btn, .l-alt-row > .keep-btn, .fixed > .keep-btn { margin-left: auto; }
-.msg .tools .keep-btn { width: 28px; height: 26px; }
-.f-cm .keep-btn { width: 26px; height: 22px; }
+/* 책갈피는 늘 칸의 오른쪽 위 구석 (글자·🔊 자리는 그대로 두고 띄워요) */
+.example, .ex, .fixed, .l-alt, .dict-ex, .f-cm, .card.phrase, .bub.has-keep, .card.has-keep, .f-kp { position: relative; }
+.example > .keep-btn, .ex > .keep-btn, .fixed > .keep-btn, .l-alt-row > .keep-btn, .dict-ex > .keep-btn, .f-cm > .keep-btn, .ptop > .keep-btn, .cp-card > .keep-btn, .has-keep > .keep-btn, .f-kp > .keep-btn { position: absolute; top: 3px; right: 3px; }
+.cp-card > .keep-btn, .ptop > .keep-btn, .card.has-keep > .keep-btn { top: 8px; right: 8px; }
+.example:has(> .keep-btn) { padding-right: 46px; }
+.ex:has(> .keep-btn), .fixed:has(> .keep-btn), .l-alt-row:has(> .keep-btn) { padding-right: 40px; }
+.ptop:has(> .keep-btn) { padding-right: 32px; }
+.dict-ex:has(> .keep-btn), .f-cm:has(> .keep-btn) { padding-right: 32px; }
+.dict-ex > .keep-btn, .f-cm > .keep-btn { top: 0; right: 0; }
+.bub.has-keep { padding-right: 40px !important; }
+.msg.me .bub > .keep-btn { color: #ffffff8c; } .msg.me .bub > .keep-btn.on { color: #FFB59E; }
+.f-kp { height: 0; } .f-kp > .keep-btn { top: -23px; right: 8px; height: 22px; }
+.f-cm .keep-btn { width: 28px; height: 28px; }
 .f-cm .keep-btn svg { width: 15px; height: 15px; }
 
 /* 🧩 눌러서 쓰기 · 로마자 입력 */
@@ -1773,3 +1783,4 @@ body.in-quiz.kb-typing .view { top: calc(var(--vvt, 0px) + 56px); height: calc(v
 .kt-cand .yes { background: #DDF3E8; border-color: #2E9D74; } .kt-cand .no { opacity: .35; }
 .kt-foot { display: flex; justify-content: space-between; align-items: center; margin: 12px 2px; }
 .kt-tip summary { cursor: pointer; font-weight: 700; font-size: 14px; } .kt-tip p { font-size: 13.5px; margin: 8px 0 0; line-height: 1.6; }
+.f-actions .f-slc { white-space: nowrap; flex: none; } .f-actions .f-src { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .f-actions .keep-btn { width: 30px; }

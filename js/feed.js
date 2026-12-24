@@ -165,11 +165,11 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
         <button class="f-like ${liked ? "on" : ""}" aria-label="좋아요">♥</button>
         <button class="f-cbtn" aria-label="댓글">💬</button>
         <button class="f-say" data-say="${esc(p.t.replace(/#[\p{L}\d_]+/gu, ""))}" aria-label="읽어 주기">🔊</button>
-        ${C.keepBtn(p.t.replace(/#[\p{L}\d_]+/gu, "").trim(), p.ko, "피드")}
         <span style="flex:1"></span>
         ${(p.sl || []).length ? `<span class="f-slc">🔤 표현 ${(p.sl || []).length}</span>` : ""}
       </div>
       <div class="f-likes">좋아요 ${fmtN((p.likes || 0) + (liked ? 1 : 0))}개</div>
+      <div class="f-kp">${C.keepBtn(p.t.replace(/#[\p{L}\d_]+/gu, "").trim(), p.ko, "피드")}</div>
       <div class="f-cap clamp"><b>${esc(p.u)}</b> ${highlight(p.t, p.sl)}</div>
       <button class="f-more">더 보기</button>
       <div class="f-ko" hidden>🇰🇷 ${esc(p.ko)}</div>
@@ -194,10 +194,10 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
       <div class="f-actions">
         <button class="f-like ${liked ? "on" : ""}" aria-label="좋아요">♥</button>
         <button class="f-say" data-say="${esc(p.t.replace(/#[\p{L}\d_]+/gu, ""))}" aria-label="읽어 주기">🔊</button>
-        ${C.keepBtn(p.t.replace(/#[\p{L}\d_]+/gu, "").trim(), p.ko, "피드")}
         <a class="f-src" href="${esc(link)}" target="_blank" rel="noopener">${ig ? "인스타그램에서 보기" : "원문 기사"} ↗</a>
         <span style="flex:1"></span>
         ${(p.sl || []).length ? `<span class="f-slc">🔤 표현 ${(p.sl || []).length}</span>` : ""}
+        ${C.keepBtn(p.t.replace(/#[\p{L}\d_]+/gu, "").trim(), p.ko, "피드")}
       </div>
       <div class="f-cap clamp">${ig ? `<b>${esc(p.u)}</b> ` : ""}${highlight(p.t, p.sl)}</div>
       <button class="f-more">더 보기</button>
