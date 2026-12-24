@@ -129,5 +129,5 @@
     return new RegExp("^" + re + "$").test(t);
   }
 
-  window.Kana = { pron, fromRomaji, matches, toHira, kata, BASE, DAKU, YOON };
+  window.Kana = { pron, fromRomaji, matches, toHira, kata, BASE, DAKU, YOON, EXTRA };
 })();

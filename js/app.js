@@ -540,7 +540,7 @@
         if (VARIANTS[parts[0]] && VARIANTS[parts[0]].lc === L.code && window[VARIANTS[parts[0]].data]) return austria(parts[1] || "words", parts[2], parts[0]);
         return home();
       case "lang": return langSoon(parts[1]);
-      case "kana": return L.code !== "ja" ? home() : parts[1] === "quiz" ? letterQuiz(parts[2]) : kanaChart(parts[1] || "hira");
+      case "kana": return L.code !== "ja" ? home() : parts[1] === "quiz" ? letterQuiz(parts[2]) : parts[1] === "type" ? KanaType.render({ view, esc, Speech, addXP, onCleanup, ALL_WORDS }) : kanaChart(parts[1] || "hira");
       case "abc": return L.code === "ja" ? kanaChart("hira") : parts[1] === "quiz" ? letterQuiz() : letterChart();
       case "game": return Games.render({ view, L, S, save, toast, esc, Speech, addXP, onCleanup, ALL_WORDS }, parts[1]);
       case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, keepBtn, onCleanup, addXP, lookup: wordsIn, sub: parts[1] });
@@ -1343,7 +1343,7 @@
       <div class="page-head"><h1>단어</h1><p>외운 단어 <b>${knownN.toLocaleString()}</b> / ${ALL_WORDS.length.toLocaleString()}</p></div>
       <a class="v-book" href="#/vocab/list"><span class="vb-ico">📖</span><div class="vb-t"><b>단어장</b><small>${ALL_WORDS.length.toLocaleString()}단어 · ${L.code === "ja" ? "あいう" : "ABC"}순 · 레벨별 · 주제별</small></div><span class="vb-go">›</span></a>
       ${window.LETTERS && LETTERS[L.code] ? `<a class="v-book" href="#/abc"><span class="vb-ico">${{ ru: "Я", ar: "ع", zh: "ā", pl: "Ł" }[L.code]}</span><div class="vb-t"><b>${LETTERS[L.code].title}</b><small>글자·발음부터 배우기</small></div></a>` : ""}
-      ${L.code === "ja" ? `<a class="v-book" href="#/kana"><span class="vb-ico">あ</span><div class="vb-t"><b>히라가나·가타카나 읽기</b><small>50음도 · 탁음 · 요음 · 읽는 규칙</small></div><span class="vb-go">›</span></a>` : ""}
+      ${L.code === "ja" ? `<a class="v-book" href="#/kana"><span class="vb-ico">あ</span><div class="vb-t"><b>히라가나·가타카나 읽기</b><small>50음도 · 탁음 · 요음 · 읽는 규칙</small></div><span class="vb-go">›</span></a><a class="v-book" href="#/kana/type"><span class="vb-ico">⌨️</span><div class="vb-t"><b>일본어 타자 연습</b><small>로마자 · 가나 키보드 · 한자 변환</small></div><span class="vb-go">›</span></a>` : ""}
       <div class="v-duo">
         <a href="#/vocab/saved" style="--c:#FFB547"><span class="e">★</span><span><b>${savedN}</b><small>내 단어장</small></span></a>
         <a href="#/vocab/wrong" style="--c:#FF7A59"><span class="e">📝</span><span><b>${wrongCount}</b><small>오답노트</small></span></a>
@@ -2010,6 +2010,7 @@
       <div class="page-head"><a class="back" href="#/vocab">‹ 단어</a><h1>${kk ? "가타카나" : "히라가나"} 읽기</h1><p>칸을 누르면 소리가 나요 · 아래 한글은 비슷한 소리예요</p></div>
       <div class="segmented" style="margin-bottom:12px"><button class="${kk ? "" : "on"}" onclick="location.hash='#/kana/hira'">히라가나 あ</button><button class="${kk ? "on" : ""}" onclick="location.hash='#/kana/kata'">가타카나 ア</button></div>
       <a class="card kana-link lq-link" href="#/kana/quiz/${kk ? "kata" : "hira"}"><b>✏️</b><span><b>${kk ? "가타카나" : "히라가나"} 퀴즈</b> · 보고 읽기, 듣고 고르기</span><i>›</i></a>
+      <a class="card kana-link lq-link" href="#/kana/type"><b>⌨️</b><span><b>타자 연습</b> · 로마자, 가나 키보드, 한자 변환</span><i>›</i></a>
       <div class="card kc-tip">${kk ? "가타카나는 히라가나와 소리가 같고 모양만 달라요. 주로 <b>외래어</b>(コーヒー 커피), 외국 이름, 강조할 때 써요." : "히라가나는 일본어의 기본 글자예요. 조사·어미, 한자 읽기를 쓸 때 써요. 한 글자 = 한 박자예요."}</div>
       <h3 class="kc-h">기본 50음</h3>${grid(ROWS, 5)}
       <h3 class="kc-h">탁음·반탁음 <small>゛ 붙이면 탁한 소리, ゜ 는 p 소리</small></h3>${grid(D, 5)}

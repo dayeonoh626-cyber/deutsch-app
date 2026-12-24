@@ -43,6 +43,7 @@ css/style.css               all styles; newer rules are appended at the end
 js/app.js                   router and every screen (vocab, grammar, talk, chat, daily, feed, settings)
 js/lang.js                  FILES[lang] = data files loaded in order; also the language menu
 js/speech.js                TTS playback, loudness gain, iOS audio unlock, mic
+js/kana.js, js/kanatype.js  Japanese kana/romaji conversion; typing practice screen (#/kana/type)
 js/categories.js            WORD_CATS topics {id,name,ex,re,pre} and catsOf(w)
 js/reels.js                 feed default screen: real YouTube Shorts (official youtube-nocookie embed) + 💬 learning sheet
 js/data/reels/<lang>.js     FEED_REELS: {id, yt, ch, lvl, topic, t, ko, q, w, x, g; optional s,e = clip seconds for long Shorts} written from each video's captions (zh adds pinyin)
