@@ -20,6 +20,7 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
    - Exception: the ComfyUI-portable pip under `C:\AI`.
    - ffmpeg (winget) and Playwright are already installed.
 7. Commit and push after each finished batch, once it's verified, using the push check in rule 2.
+   - The user asked (2026-12-24) for finished, verified work to go to `main` automatically, without asking each time.
 8. Be frugal with tokens, but everything must actually work. Test with Playwright before you say it's done.
 
 ## Languages and goals
