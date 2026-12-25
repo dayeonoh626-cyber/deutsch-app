@@ -333,6 +333,70 @@
         <path d="M41 51q-1 9-5 15M59 51q1 9 5 15" stroke="#5A4232" stroke-width="2.800" stroke-linecap="round" fill="none"/><path d="M45 60h10l-5 5z" fill="#5A4232"/>
         ${face(50, 47, 14, 68, m)}`;
     },
+    // 🦔 에스토니아 · 고슴도치 Siim — 조용하지만 속은 따뜻함
+    hedgehog(m) {
+      return `
+        <path d="M50 10l6 9 9-6 3 10 11-2-1 11 11 2-5 10 9 6-8 8 6 9-10 5 1 11H18l1-11-10-5 6-9-8-8 9-6-5-10 11-2-1-11 11 2 3-10 9 6z" fill="#7B5B47"/>
+        <circle cx="27" cy="38" r="7" fill="#C99C78"/><circle cx="73" cy="38" r="7" fill="#C99C78"/>
+        <path d="M50 30c-18 0-28 12-27 28 1 18 12 30 27 30s26-12 27-30c1-16-9-28-27-28z" fill="#F0D8BC"/>
+        <ellipse cx="50" cy="63" rx="5" ry="4" fill="#33363F"/>
+        ${face(50, 52, 13, 71, m)}`;
+    },
+    // 🐲 웨일스 · 빨간 용 Dewi — 노래를 사랑하는 용감함
+    dragon(m) {
+      return `
+        <path d="M30 30L20 8l20 14zM70 30l10-22-20 14z" fill="#F0D9A8"/>
+        <path d="M18 50L4 42l5 16-5 14 16-6zM82 50l14-8-5 16 5 14-16-6z" fill="#A93A34"/>
+        <path d="M50 16l5 8h-10zM50 18c-22 0-33 14-33 34 0 21 14 35 33 35s33-14 33-35c0-20-11-34-33-34z" fill="#D9534A"/>
+        <path d="M44 20l6-10 6 10z" fill="#A93A34"/>
+        <path d="M50 56c-14 0-23 6-23 15 3 9 12 16 23 16s20-7 23-16c0-9-9-15-23-15z" fill="#F6C9B4"/>
+        <ellipse cx="43" cy="64" rx="2.200" ry="2.800" fill="#A93A34"/><ellipse cx="57" cy="64" rx="2.200" ry="2.800" fill="#A93A34"/>
+        ${face(50, 46, 14, 71, m)}`;
+    },
+    // 🦓 남아프리카 공화국 · 얼룩말 Dube — 리듬을 잘 타고 다정함
+    zebra(m) {
+      return `
+        <path d="M27 34L22 10l16 12zM73 34l5-24-16 12z" fill="#33363F"/><path d="M29 29l-2-11 8 6zM71 29l2-11-8 6z" fill="#F1C9BE"/>
+        <path d="M42 22q8-18 16 0z" fill="#33363F"/>
+        <path d="M50 18c-20 0-28 14-27 32 1 22 11 38 27 38s26-16 27-38c1-18-7-32-27-32z" fill="#FBF9F5"/>
+        <path d="M46 19h8l-4 17zM33 24l9 13-14-6zM67 24l-9 13 14-6zM23 44l11 5-11 3zM77 44l-11 5 11 3zM25 59l10 0-8 6zM75 59l-10 0 8 6z" fill="#33363F"/>
+        <path d="M50 62c-11 0-18 5-18 12 2 9 9 14 18 14s16-5 18-14c0-7-7-12-18-12z" fill="#4A4D58"/><ellipse cx="44" cy="69" rx="2" ry="2.600" fill="#22252D"/><ellipse cx="56" cy="69" rx="2" ry="2.600" fill="#22252D"/>
+        ${face(50, 50, 12, null, m)}`;
+    },
+    // 🐆 카자흐스탄 · 눈표범 Barys — 손님 대접에 진심
+    snowleopard(m) {
+      return `
+        <circle cx="26" cy="27" r="11" fill="#AEB4BF"/><circle cx="74" cy="27" r="11" fill="#AEB4BF"/><circle cx="26" cy="28" r="6" fill="#F1D3CD"/><circle cx="74" cy="28" r="6" fill="#F1D3CD"/>
+        <path d="M50 17c-23 0-34 14-34 34 0 22 14 36 34 36s34-14 34-36c0-20-11-34-34-34z" fill="#E6E9EE"/>
+        <g fill="none" stroke="#7D8492" stroke-width="2.600" stroke-linecap="round"><path d="M44 24a4 4 0 1 0 4 4M58 22a4 4 0 1 1-4 5M33 31a3.500 3.500 0 1 0 4 3M67 31a3.500 3.500 0 1 1-4 3M22 52a3 3 0 1 0 3 3M78 52a3 3 0 1 1-3 3M27 68a3 3 0 1 0 3 2M73 68a3 3 0 1 1-3 2"/></g>
+        <ellipse cx="50" cy="68" rx="17" ry="12" fill="#FDFCFA"/><path d="M45 61h10l-5 6z" fill="#D98A86"/>
+        ${face(50, 48, 14, 72, m)}`;
+    },
+    // 🐐 파키스탄 · 마르코르염소 Shan — 시를 좋아하는 낭만파
+    markhor(m) {
+      return `
+        <path d="M38 28C30 24 40 18 32 13s4-7-4-11M62 28c8-4-2-10 6-15s-4-7 4-11" stroke="#7A5C44" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <ellipse cx="17" cy="43" rx="12" ry="6" fill="#B98A62" transform="rotate(18 17 43)"/><ellipse cx="83" cy="43" rx="12" ry="6" fill="#B98A62" transform="rotate(-18 83 43)"/>
+        <path d="M50 22c-20 0-29 12-28 29 1 19 11 31 28 31s27-12 28-31c1-17-8-29-28-29z" fill="#D3A67B"/>
+        <path d="M36 74q4 22 14 24 10-2 14-24z" fill="#F3E8D8"/><ellipse cx="50" cy="66" rx="18" ry="13" fill="#F3E8D8"/><path d="M45 59h10l-5 6z" fill="#5A4334"/>
+        ${face(50, 46, 14, 69, m)}`;
+    },
+    // 🐢 나이지리아 · 꾀돌이 거북 Ìjàpá — 옛이야기 속 꾀돌이
+    tortoise(m) {
+      return `
+        <ellipse cx="50" cy="44" rx="42" ry="34" fill="#7C9A4C"/><path d="M50 12l13 10-5 14H42l-5-14zM18 32l14-6 6 12-9 12-16-3zM82 32l-14-6-6 12 9 12 16-3z" fill="#5E7A36"/>
+        <path d="M50 34c-20 0-29 11-28 26 1 17 12 28 28 28s27-11 28-28c1-15-8-26-28-26z" fill="#C6D88B"/>
+        <ellipse cx="30" cy="66" rx="5" ry="3.500" fill="#F2B8A0"/><ellipse cx="70" cy="66" rx="5" ry="3.500" fill="#F2B8A0"/>
+        ${face(50, 56, 14, 71, m)}`;
+    },
+    // 🐻‍❄️ 그린란드 · 북극곰 Nanu — 느긋하고 든든함
+    polarbear(m) {
+      return `
+        <circle cx="25" cy="26" r="11" fill="#E9EEF4"/><circle cx="75" cy="26" r="11" fill="#E9EEF4"/><circle cx="25" cy="27" r="6" fill="#C9D4E0"/><circle cx="75" cy="27" r="6" fill="#C9D4E0"/>
+        <path d="M50 16c-23 0-34 15-34 35 0 22 14 35 34 35s34-13 34-35c0-20-11-35-34-35z" fill="#FDFDFD" stroke="#D5DEE8" stroke-width="1.500"/>
+        <ellipse cx="50" cy="66" rx="17" ry="13" fill="#EEF2F6"/><ellipse cx="50" cy="60" rx="6" ry="4.500" fill="#33363F"/>
+        ${face(50, 46, 15, 71, m)}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -360,6 +424,13 @@
     { id: "moose", more: true, code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", more: true, code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
+    { id: "polarbear", more: true, code: "kl", tts: "kl", native: "Kalaallisut", name: "Nanu", ko: "나누", animal: "북극곰", flag: "🇬🇱", country: "그린란드", lang: "그린란드어", trait: "느긋하고 든든함", bg: "#DCEBF7", hello: "Aluu! Uanga Nanu." },
+    { id: "tortoise", more: true, code: "yo", tts: "yo-NG", native: "Yorùbá", name: "Ìjàpá", ko: "이자파", animal: "꾀돌이 거북", flag: "🇳🇬", country: "나이지리아", lang: "요루바어", trait: "옛이야기 속 꾀돌이", bg: "#EAF2D8", hello: "Báwo ni! Orúkọ mi ni Ìjàpá." },
+    { id: "markhor", more: true, code: "ur", tts: "ur-PK", native: "اردو", name: "Shan", ko: "샨", animal: "마르코르염소", flag: "🇵🇰", country: "파키스탄", lang: "우르두어", trait: "시를 좋아하는 낭만파", bg: "#E2F2E6", hello: "السلام علیکم! میں شان ہوں۔" },
+    { id: "snowleopard", more: true, code: "kk", tts: "kk-KZ", native: "Қазақша", name: "Barys", ko: "바리스", animal: "눈표범", flag: "🇰🇿", country: "카자흐스탄", lang: "카자흐어", trait: "손님 대접에 진심", bg: "#DDF1F3", hello: "Сәлем! Мен Барыспын." },
+    { id: "zebra", more: true, code: "zu", tts: "zu-ZA", native: "isiZulu", name: "Dube", ko: "두베", animal: "얼룩말", flag: "🇿🇦", country: "남아프리카 공화국", lang: "줄루어", trait: "리듬을 잘 타고 다정함", bg: "#FCEBD3", hello: "Sawubona! NginguDube." },
+    { id: "dragon", more: true, code: "cy", tts: "cy-GB", native: "Cymraeg", name: "Dewi", ko: "데위", animal: "빨간 용", flag: "🏴󠁧󠁢󠁷󠁬󠁳󠁿", country: "웨일스", lang: "웨일스어", trait: "노래를 사랑하는 용감함", bg: "#E5F3E4", hello: "Shwmae! Dewi dw i." },
+    { id: "hedgehog", more: true, code: "et", tts: "et-EE", native: "Eesti", name: "Siim", ko: "시임", animal: "고슴도치", flag: "🇪🇪", country: "에스토니아", lang: "에스토니아어", trait: "조용하지만 속은 따뜻함", bg: "#E1EFF9", hello: "Tere! Mina olen Siim." },
     { id: "cheetah", more: true, code: "fa", tts: "fa-IR", native: "فارسی", name: "Yuz", ko: "유즈", animal: "아시아치타", flag: "🇮🇷", country: "이란", lang: "페르시아어", trait: "빠르지만 예의 바름", bg: "#FBF0D5", hello: "سلام! من یوز هستم." },
     { id: "dolphin", more: true, code: "bn", tts: "bn-BD", native: "বাংলা", name: "Shushuk", ko: "슈슈크", animal: "강돌고래", flag: "🇧🇩", country: "방글라데시·서벵골", lang: "벵골어", trait: "수다를 좋아하고 정이 많음", bg: "#DDEFF6", hello: "নমস্কার! আমি শুশুক।" },
     { id: "deer", more: true, code: "sa", tts: "hi-IN", native: "संस्कृतम्", name: "Mrigi", ko: "므리기", animal: "꽃사슴", flag: "🪷", country: "고대 인도", lang: "산스크리트어", trait: "차분하고 마음이 맑음", bg: "#F6E9F1", hello: "नमस्ते! अहं मृगी।" },
@@ -382,11 +453,21 @@
     { id: "swan", more: true, code: "da", tts: "da-DK", native: "Dansk", name: "Svend", ko: "스벤", animal: "백조", flag: "🇩🇰", country: "덴마크", lang: "덴마크어", trait: "포근하고 여유로움", bg: "#FBE4E4", hello: "Hej! Jeg hedder Svend." },
   ];
 
+  // 그림마다 [중심 x, 중심 y, 크기] — tools/dev/mascotfit.js 가 재서 넣어요
+  const FIT = {"eagle":[49.8,53,0.98],"rooster":[52.7,52.9,0.97],"bull":[49.8,47.8,0.81],"greycattle":[49.7,46,0.73],"bear":[49.7,50.5,1.04],"panda":[52,47.2,0.9],"crane":[44.7,61,1.04],"camel":[49.8,54,1.04],"cow":[50,42,0.89],"moose":[49.8,50.2,0.81],"swan":[50,55.4,0.97],"reindeer":[49.8,48,0.83],"hedgehog":[49.7,52.5,1.02],"bison":[49.9,52.5,0.85],"dragon":[49.7,50.1,0.87],"goat":[49.7,42.6,0.95],"vancat":[49.8,50.5,0.95],"snowleopard":[49.7,47.3,1.04],"cheetah":[49.8,45.6,1.04],"markhor":[49.7,47,0.84],"tiger":[49.7,45.5,1.04],"dolphin":[49.8,52.6,0.89],"peacock":[49.8,48.3,1.03],"elephant":[49.8,47.8,0.94],"buffalo":[49.8,42.6,0.88],"orangutan":[49.7,48.9,1.04],"giraffe":[49.8,46.4,1],"zebra":[49.7,46.5,0.97],"tortoise":[49.7,46.2,1.04],"polarbear":[49.7,46.3,1.02],"sheep":[49.7,45,0.89],"flamingo":[49.8,50.2,1],"kiwi":[53.2,48.5,0.97],"wolf":[49.8,45.2,0.99],"owl":[49.7,46,0.92],"deer":[49.7,40.9,0.88],"chameleon":[50.1,46.5,1.04]};
   function svg(id = "eagle", mood = "happy", bg) {
     const d = DRAW[id] || DRAW.eagle;
-    const back = bg ? `<circle cx="50" cy="52" r="48" fill="${bg}"/>` : "";
-    return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<g transform="translate(50 52) scale(.92) translate(-50 -52)">${d(mood)}</g></svg>`;
+    const f = FIT[id] || [50, 50, 0.9];
+    const back = bg ? `<circle cx="50" cy="50" r="49" fill="${bg}"/>` : "";
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<g transform="translate(50 50) scale(${f[2]}) translate(${-f[0]} ${-f[1]})">${d(mood)}</g></svg>`;
   }
 
-  window.Mascots = { svg, LIST, get: (id) => LIST.find((x) => x.id === id) || LIST[0], byCode: (c) => LIST.find((x) => x.code === c), READY: ["de"], current: "eagle" };
+  // 메뉴 순서: 주요 언어는 유럽 → 아시아 → 중동, 세계 한 바퀴는 지역별
+  const ORDER = "de fr es hu ru zh ja ar".split(" ");
+  const REGIONS = [["유럽", "nl sv da fi et pl cy ka"], ["아시아", "tr kk fa ur hi bn ta th vi id"], ["아프리카", "sw zu yo"], ["아메리카·오세아니아", "kl nv ht mi"], ["옛말과 만든 말", "la grc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
+  REGIONS.forEach((r) => ORDER.push(...r.codes));
+  const rank = (c) => { const i = ORDER.indexOf(c.code); return i < 0 ? 999 : i; };
+  LIST.sort((a, b) => rank(a) - rank(b));
+
+  window.Mascots = { REGIONS, svg, LIST, get: (id) => LIST.find((x) => x.id === id) || LIST[0], byCode: (c) => LIST.find((x) => x.code === c), READY: ["de"], current: "eagle" };
 })();

@@ -28,12 +28,13 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
 
 ## Languages and goals
 - Order: de → fr → hu → zh → es → ja → ru → ar → pl → sv. When one is finished, start the next without asking.
-- **Extra languages** (user, 2026-12-25): sv, pl, da, tr, id, sw, hi, vi, fi, th, ta, la, eo, grc, nv, mi, ht (Haitian Creole), ka, sa, bn, fa, nl sit together under one menu entry, "세계 한 바퀴" (`more: true` in `js/mascots.js`), not as separate tabs.
+- **Extra languages** (user, 2026-12-25): sv, pl, da, tr, id, sw, hi, vi, fi, th, ta, la, eo, grc, nv, mi, ht (Haitian Creole), ka, sa, bn, fa, nl, et, cy, zu, kk, ur, yo, kl sit together under one menu entry, "세계 한 바퀴" (`more: true` in `js/mascots.js`), not as separate tabs.
   - **All of them stay at the same level: one "가볍게" course only** (level `FUN`, `js/data/fun/<lang>.js`): first phrases, slang and idioms, art and crafts, history and culture, AI and digital words, 3–4 easy grammar lessons, 6 short conversations. Light, casual learning; not serious study and not absurd humor. No 7,500 target.
   - The old A1–C1 data of sv/pl/da and tr A1 is still in `js/data/<lang>/` but unregistered on purpose. Don't re-register it unless the user asks.
-  - Format: `fun/core.js`. `{읽기}` after a text = romanization (hi th ta grc ka sa bn fa). grc and nv pass their own situations to `FUN_TALK`. Navajo has only 3 situations, limited to phrases that are certain.
+  - Format: `fun/core.js`. `{읽기}` after a text = romanization (hi th ta grc ka sa bn fa kk ur). grc, nv and kl pass their own situations to `FUN_TALK`. Navajo has only 3 situations, limited to phrases that are certain.
 - A language counts as "ready" when it has a key in `FILES` in `js/lang.js`. `Mascots.READY` is legacy.
-- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar), Żubrek the bison (pl), Bosse the moose (sv), Svend the swan (da), Pamuk the cat (tr), Budi the orangutan (id), Twiga the giraffe (sw), Nghé the buffalo (vi), Poju the reindeer (fi), Sheru the tiger (hi), Chang the elephant (th), Mayil the peacock (ta), Remus the wolf (la), Verdo the chameleon (eo), Glauka the owl (grc), Dibé the sheep (nv), Kiri the kiwi (mi), Solèy the flamingo (ht), Gio the goat (ka), Mrigi the deer (sa), Shushuk the river dolphin (bn), Yuz the cheetah (fa), Bloem the cow (nl).
+- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar), Żubrek the bison (pl), Bosse the moose (sv), Svend the swan (da), Pamuk the cat (tr), Budi the orangutan (id), Twiga the giraffe (sw), Nghé the buffalo (vi), Poju the reindeer (fi), Sheru the tiger (hi), Chang the elephant (th), Mayil the peacock (ta), Remus the wolf (la), Verdo the chameleon (eo), Glauka the owl (grc), Dibé the sheep (nv), Kiri the kiwi (mi), Solèy the flamingo (ht), Gio the goat (ka), Mrigi the deer (sa), Shushuk the river dolphin (bn), Yuz the cheetah (fa), Bloem the cow (nl), Siim the hedgehog (et), Dewi the dragon (cy), Dube the zebra (zu), Barys the snow leopard (kk), Shan the markhor (ur), Ìjàpá the tortoise (yo), Nanu the polar bear (kl).
+  - After adding a mascot run `node tools/dev/mascotfit.js` (centres every drawing in its circle). Menu order and regions: `ORDER` / `REGIONS` in `js/mascots.js`. No flags in "세계 한 바퀴" (user).
 - Regional tabs:
   - de: 🇦🇹 / 🇨🇭.
   - fr: 🇧🇪 / 🇨🇭 romande / 🇨🇦 Québec.
@@ -54,6 +55,7 @@ js/speech.js                TTS playback, loudness gain, iOS audio unlock, mic
 js/kana.js, js/kanatype.js  Japanese kana/romaji conversion; typing practice screen (#/kana/type)
 js/categories.js            WORD_CATS topics {id,name,ex,re,pre} and catsOf(w)
 js/reels.js                 feed default screen: real YouTube Shorts (official youtube-nocookie embed) + 💬 learning sheet
+js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one file per main language
 js/data/reels/<lang>.js     FEED_REELS: {id, yt, ch, lvl, topic, t, ko, q, w, x, g; optional s,e = clip seconds for long Shorts} written from each video's captions (zh adds pinyin)
 js/feed.js, js/sync.js (Firebase), js/ai.js (Gemini/Claude chat), js/mascots.js, js/config.js
 js/data/*.js                German data; js/data/<lang>/*.js for other languages

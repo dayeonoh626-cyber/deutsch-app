@@ -1,0 +1,202 @@
+/* 웨일스어 가볍게 코스 */
+window.FUN_VOCAB(`
+# hello
+shwmae|안녕|Shwmae! Mina dw i.|안녕! 나는 미나야.
+bore da|좋은 아침이에요|Bore da! Sut dych chi?|좋은 아침이에요! 어떻게 지내세요?
+nos da|잘 자요|Nos da, cariad.|잘 자, 자기야.
+hwyl|잘 가|Hwyl! Wela i di fory.|잘 가! 내일 보자.
+diolch|고마워요|Diolch yn fawr!|정말 고마워요!
+croeso|환영해요, 천만에요|Croeso i Gymru!|웨일스에 오신 걸 환영해요!
+os gwelwch yn dda|부탁합니다|Te, os gwelwch yn dda.|차 한 잔 부탁합니다.
+esgusodwch fi|실례합니다|Esgusodwch fi, ble mae'r orsaf?|실례합니다, 역이 어디예요?
+mae'n ddrwg gen i|미안해요|Mae'n ddrwg gen i, dw i'n hwyr.|미안해요, 늦었어요.
+iechyd da|건배, 건강을 위하여|Iechyd da, bawb!|모두 건배!
+dŵr|물|Dw i eisiau dŵr.|물을 원해요.
+coffi|커피|Mae'r coffi'n boeth.|커피가 뜨거워요.
+bara|빵|Mae'r bara'n ffres.|빵이 신선해요.
+ffrind|친구|Mae hi'n ffrind da.|그녀는 좋은 친구예요.
+teulu|가족|Mae fy nheulu yng Nghaerdydd.|제 가족은 카디프에 있어요.
+tŷ|집|Mae'r tŷ'n fach.|집이 작아요.
+heddiw|오늘|Mae hi'n braf heddiw.|오늘 날씨가 좋아요.
+yfory|내일|Wela i chi yfory!|내일 봬요!
+da|좋은|Mae'r bwyd yn dda.|음식이 맛있어요.
+mawr|큰|Mae'r ci'n fawr.|개가 커요.
+glaw|비|Dw i ddim yn hoffi glaw.|저는 비를 안 좋아해요.
+# slang
+cwtsh|포근한 포옹|Dere 'ma am gwtsh!|이리 와, 안아 줄게!
+hiraeth|그리움, 고향 생각|Mae hiraeth arna i.|그리워요.
+lush|끝내주는, 정말 좋은|Mae'r gacen yn lush!|케이크 진짜 맛있어!
+ych a fi|으웩|Ych a fi! Mae'n ofnadwy.|으웩! 끔찍해.
+bendigedig|훌륭한, 멋진|Mae'r olygfa'n fendigedig.|경치가 정말 멋져요.
+popty ping|전자레인지 (장난스러운 말)|Ble mae'r popty ping?|전자레인지 어디 있어?
+cariad|자기, 사랑|Diolch, cariad.|고마워, 자기.
+wedi blino|피곤한|Dw i wedi blino'n lân.|완전히 지쳤어.
+bwrw hen wragedd a ffyn|비가 억수같이 온다 (할머니와 지팡이가 쏟아진다)|Mae hi'n bwrw hen wragedd a ffyn!|비가 억수같이 와요!
+dal dy ddŵr|좀 기다려 봐 (네 물을 붙잡아)|Dal dy ddŵr! Dw i'n dod.|좀 기다려! 가고 있어.
+rhoi'r ffidil yn y to|포기하다 (바이올린을 지붕에 얹다)|Paid â rhoi'r ffidil yn y to!|포기하지 마!
+dim problem|문제없어|Dim problem o gwbl.|전혀 문제없어.
+# craft
+llwy garu|사랑의 숟가락 (나무 조각 선물)|Mae'r llwy garu'n hen.|사랑의 숟가락이 오래됐어요.
+celf|미술|Dw i'n hoffi celf.|저는 미술을 좋아해요.
+llun|그림, 사진|Mae'r llun yn hardd.|그림이 아름다워요.
+lliw|색|Pa liw wyt ti'n hoffi?|무슨 색을 좋아해?
+gwlân|양털|Mae'r het o wlân.|모자는 양털로 만들었어요.
+crochenwaith|도자기|Dw i'n dysgu crochenwaith.|저는 도자기를 배워요.
+carthen|웨일스 전통 담요|Mae'r garthen yn gynnes.|담요가 따뜻해요.
+pren|나무 (재료)|Mae'r llwy o bren.|숟가락은 나무로 만들었어요.
+telyn|하프|Mae hi'n canu'r delyn.|그녀는 하프를 연주해요.
+côr|합창단|Mae'r côr yn canu heno.|오늘 밤 합창단이 노래해요.
+oriel|미술관, 화랑|Mae'r oriel ar agor.|미술관이 열려 있어요.
+llechen|점판암, 슬레이트|Mae'r to o lechen.|지붕은 점판암이에요.
+# hist
+castell|성|Mae'r castell yn hen iawn.|성이 아주 오래됐어요.
+draig|용|Mae'r ddraig yn goch.|용은 빨개요.
+Cymru|웨일스|Dw i'n caru Cymru.|저는 웨일스를 사랑해요.
+Cymraeg|웨일스어|Dw i'n dysgu Cymraeg.|저는 웨일스어를 배워요.
+eisteddfod|에이스테드보드 (시와 노래의 축제)|Mae'r Eisteddfod ym mis Awst.|에이스테드보드는 8월에 열려요.
+Dydd Gŵyl Dewi|성 데이비드의 날 (3월 1일)|Dydd Gŵyl Dewi hapus!|즐거운 성 데이비드의 날!
+cennin Pedr|수선화|Mae'r cennin Pedr yn felyn.|수선화는 노래요.
+pwll glo|탄광|Roedd pwll glo yma.|여기에 탄광이 있었어요.
+tywysog|왕자, 군주|Roedd Owain Glyndŵr yn dywysog.|오와인 글린두르는 군주였어요.
+chwedl|전설|Mae'n hen chwedl.|오래된 전설이에요.
+Mabinogi|마비노기 (중세 웨일스 이야기 모음)|Dw i'n darllen y Mabinogi.|저는 마비노기를 읽어요.
+mynydd|산|Yr Wyddfa yw'r mynydd uchaf.|어 위드바는 가장 높은 산이에요.
+# ai
+deallusrwydd artiffisial|인공지능|Dw i'n defnyddio deallusrwydd artiffisial.|저는 인공지능을 써요.
+cyfrifiadur|컴퓨터|Mae'r cyfrifiadur yn araf.|컴퓨터가 느려요.
+ffôn|전화기|Ble mae fy ffôn?|제 전화기 어디 있어요?
+cyfrinair|비밀번호|Dw i wedi anghofio'r cyfrinair.|비밀번호를 잊어버렸어요.
+gwefan|웹사이트|Mae'r wefan yn newydd.|웹사이트가 새로 나왔어요.
+rhyngrwyd|인터넷|Mae'r rhyngrwyd yn gyflym.|인터넷이 빨라요.
+ap|앱|Mae'r ap am ddim.|앱은 무료예요.
+lawrlwytho|내려받다|Dw i eisiau lawrlwytho'r ap.|앱을 내려받고 싶어요.
+cyfieithu|번역하다|Mae'r ap yn cyfieithu.|앱이 번역해요.
+neges|메시지|Mae neges newydd gyda fi.|새 메시지가 있어요.
+hunlun|셀카|Hunlun, bawb!|다 같이 셀카 찍자!
+data|데이터|Mae'r data ar y cyfrifiadur.|데이터는 컴퓨터에 있어요.
+`);
+window.FUN_TALK(`
+P Coffi, os gwelwch yn dda.|Faint yw e?|Ga i dalu â cherdyn?|Beth dych chi'n argymell?|Mae'n flasus!|Y bil, os gwelwch yn dda.
+K coffi|llaeth|cacen
+T Bore da! Beth hoffech chi?
+M Coffi, os gwelwch yn dda.|Un coffi, os gwelwch yn dda
+T Gyda llaeth?
+M Ie, tipyn bach.|Tipyn bach|Ie, gyda llaeth
+T Unrhyw beth arall?
+M Cacen hefyd, os gwelwch yn dda.|Cacen, os gwelwch yn dda
+T Dyma chi. Mwynhewch!
+M Diolch yn fawr!|Diolch
+P Braf cwrdd â ti!|Beth wyt ti'n hoffi gwneud?|Dw i'n hoffi cerddoriaeth.|Wir?|Gwych!|Hwyl!
+K enw|Corea|penwythnos
+T Shwmae! Beth yw dy enw di?
+M Mina dw i. A ti?|Mina dw i
+T Alex dw i. O ble wyt ti'n dod?
+M Dw i'n dod o Gorea.|O Gorea
+T Gwych! Wyt ti'n hoffi'r lle 'ma?
+M Ydw, dw i'n hoffi'r lle 'ma'n fawr.|Ydw, yn fawr|Ydw
+T Wyt ti'n rhydd dros y penwythnos?
+M Ydw, wela i di ddydd Sadwrn!|Wela i di ddydd Sadwrn
+P Un tocyn, os gwelwch yn dda.|Ga i dynnu llun?|Pwy beintiodd y llun 'ma?|Mae'r lliwiau'n hardd.|Dw i'n hoffi cerfluniau.|Ble mae'r siop?
+K llun|glas|lliw
+T Pa lun dych chi'n hoffi orau?
+M Dw i'n hoffi'r llun glas 'ma.|Y llun glas
+T A fi! Pam?
+M Mae'r lliwiau'n hardd iawn.|Mae'r lliwiau'n hardd
+T Dych chi'n gwybod pwy yw'r artist?
+M Nac ydw, dw i ddim yn gwybod.|Dw i ddim yn gwybod|Nac ydw
+T Mae'r llun 'ma'n gant oed.
+M Waw, anhygoel!|Anhygoel
+P Chi wnaeth hwn?|Gwaith llaw yw e.|O beth mae e wedi'i wneud?|Mae'n bert iawn.|Dw i eisiau dysgu.|Byddwch yn ofalus!
+K cwpan|gwneud|gwyrdd
+T Dyma'r tro cyntaf i chi?
+M Ie, y tro cyntaf.|Ie
+T Beth dych chi eisiau gwneud?
+M Dw i eisiau gwneud cwpan.|Cwpan
+T Iawn. Gwlychwch eich dwylo.
+M Fel hyn?
+T Perffaith! Pa liw?
+M Gwyrdd, os gwelwch yn dda.|Gwyrdd
+P Pryd cafodd e ei adeiladu?|Pwy adeiladodd e?|Beth ddigwyddodd yma?|Mae'n hen iawn.|Oes taith dywys?|Pryd mae'n cau?
+K castell|hen|brenin
+T Mae'r castell 'ma'n bum cant oed.
+M Waw, mae'n hen iawn!|Mae'n hen iawn
+T Oes cwestiwn gyda chi?
+M Pwy oedd yn byw yma?
+T Y brenin a'i deulu.
+M Ga i fynd i mewn?
+T Cewch, ond dim lluniau.
+M Iawn, diolch.|Diolch
+P Beth am ofyn i'r AI?|Sut mae'r ap 'ma'n gweithio?|Dw i wedi anghofio'r cyfrinair.|Oes wifi yma?|Cyfieitha hwn i fi.|Mae'r batri'n fflat.
+K cyfieithu|bob dydd|gwirio
+T Wyt ti'n defnyddio AI?
+M Ydw, bob dydd.|Bob dydd|Ydw
+T I beth?
+M I gyfieithu.|Dw i'n cyfieithu
+T Ydy e'n gywir bob amser?
+M Nac ydy, mae'n anghywir weithiau.|Mae'n anghywir weithiau
+T Beth wyt ti'n wneud wedyn?
+M Dw i'n gwirio eto.|Dw i'n gwirio
+`);
+window.NATIVE_GRAM(`
+= cy-f-dwi | 👤 | Dw i로 시작하는 문장 | 나는 ~해요, ~예요 | FUN
+h 동사가 맨 앞에 와요
+t 누가|~하고 있다, ~이다
+r 나|Dw i
+r 너|Wyt ti (질문) · Rwyt ti
+r 그·그녀|Mae e · Mae hi
+x Dw i'n dysgu Cymraeg. | 저는 웨일스어를 배워요.
+x Mina dw i. | 저는 미나예요.
+! 이름을 말할 때는 이름이 앞으로 와요: Mina dw i.
+c Dw ___'n hoffi te. | 저는 차를 좋아해요. | i | e ; ti ; hi | 나 = i
+c ___ hi'n hapus. | 그녀는 행복해요. | Mae | Dw ; Wyt ; Ble | 그·그녀 = mae
+c ___ ti'n hoffi coffi? | 너는 커피를 좋아해? | Wyt | Dw ; Mae ; Ydy | 너 = wyt
+c Dw i ___ yn hoffi glaw. | 저는 비를 안 좋아해요. | ddim | iawn ; dda ; hefyd | 안 = ddim
+c Mina dw i의 뜻은? | dw i = 나는 ~이다 | 저는 미나예요. | 미나를 알아요. ; 미나가 어디 있어요? ; 미나를 좋아해요. | 이름 + dw i
+c Dw i eisiau dŵr의 뜻은? | eisiau = 원하다 | 물을 원해요. | 물이 없어요. ; 물이 차가워요. ; 물을 마셨어요. | eisiau
+c Mae'n braf의 뜻은? | 날씨 이야기 | 날씨가 좋아요. | 비가 와요. ; 추워요. ; 바람이 불어요. | braf = 화창한
+w Dw i'n ___ Cymraeg. | 저는 웨일스어를 배워요. | dysgu | 배우다
+w Dw i eisiau ___ | 커피를 원해요. | coffi | 커피
+w Mina ___ i. | 저는 미나예요. | dw | 이름 + dw i
+= cy-f-mutation | 🦎 | 첫소리가 변신해요 | Cymru → i Gymru | FUN
+h 앞말에 따라 첫 글자가 부드러워져요
+t 원래|바뀐 뒤
+r c → g|Cymru → i Gymru
+r p → b|Pontypridd → i Bontypridd
+r t → d|Talybont → i Dalybont
+r b → f|Bangor → i Fangor
+r d → dd|draig → y ddraig
+x Croeso i Gymru! | 웨일스에 오신 걸 환영해요!
+x Dw i'n dod o Gorea. | 저는 한국에서 왔어요.
+! 안 바꿔도 다들 알아들어요. 처음엔 "이런 게 있구나" 정도면 충분해요.
+c Croeso i ___! | 웨일스에 오신 걸 환영해요! | Gymru | Cymru ; Nghymru ; Chymru | c → g
+c y ___ goch | 빨간 용 | ddraig | draig ; traig ; fraig | d → dd
+c Dw i'n dod o ___. | 저는 한국에서 왔어요. | Gorea | Corea ; Horea ; Chorea | c → g
+c Dw i'n mynd i ___. | 저는 방고르에 가요. | Fangor | Bangor ; Pangor ; Dangor | b → f
+c dydd → ddydd에서 바뀐 소리는? | wela i di ddydd Sadwrn | d → dd | c → g ; p → b ; t → d | 부드러워지기
+c i 뒤에서 p는? | Pontypridd | b | f ; d ; g | p → b
+c o 뒤에서 t는? | Talybont | d | b ; g ; f | t → d
+w Croeso i ___! | 웨일스에 오신 걸 환영해요! | Gymru | Cymru가 변신
+w y ddraig ___ | 빨간 용 | goch | coch가 변신
+w Dw i'n dod o ___ | 저는 한국에서 왔어요. | Gorea | Corea가 변신
+= cy-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 여행 가서 바로 쓰는 틀
+t 틀|뜻
+r …, os gwelwch yn dda|… 주세요
+r Ble mae …?|…는 어디예요?
+r Dw i'n hoffi …|…를 좋아해요
+r Ga i …?|…해도 돼요?, … 주시겠어요?
+x Te, os gwelwch yn dda. | 차 주세요.
+x Ble mae'r castell? | 성은 어디예요?
+x Ga i goffi? | 커피 주시겠어요?
+! os gwelwch yn dda는 "좋게 보신다면"이라는 뜻이에요.
+c ___ mae'r orsaf? | 역은 어디예요? | Ble | Pwy ; Pryd ; Faint | 어디 = ble
+c Te, os gwelwch yn ___. | 차 주세요. | dda | fawr ; hen ; bach | os gwelwch yn dda
+c Dw i'n ___ cerddoriaeth. | 저는 음악을 좋아해요. | hoffi | mynd ; dod ; byw | 좋아하다 = hoffi
+c ___ yw e? | 얼마예요? | Faint | Ble ; Pwy ; Pryd | 얼마 = faint
+c pwy의 뜻은? | Pwy yw hi? | 누구 | 언제 ; 어디 ; 왜 | 누구 = pwy
+c pryd의 뜻은? | Pryd mae'n cau? | 언제 | 누구 ; 얼마 ; 어디 | 언제 = pryd
+c Ga i dynnu llun?의 뜻은? | llun = 사진 | 사진 찍어도 돼요? | 그림을 샀어요? ; 사진이 어디 있어요? ; 그림이 얼마예요? | ga i = 해도 될까요
+w ___ mae'r castell? | 성은 어디예요? | Ble | 어디
+w Dw i'n ___ te. | 저는 차를 좋아해요. | hoffi | 좋아하다
+w ___ i dynnu llun? | 사진 찍어도 돼요? | Ga | 해도 돼요?
+`);

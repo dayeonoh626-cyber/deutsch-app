@@ -1613,8 +1613,8 @@ body.in-game .gm-sub { margin: 4px 2px 10px; }
 .kc-ex b { font-size: 17px; } .kc-ex small { color: var(--muted); font-size: 12px; }
 
 /* 아랍어: 오른쪽→왼쪽 글자는 문단마다 방향을 알아서 정해요 */
-html:is([lang="ar"], [lang="fa"]) body * { unicode-bidi: plaintext; }
-html:is([lang="ar"], [lang="fa"]) .py, html:is([lang="ar"], [lang="fa"]) small.py { direction: ltr; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"]) body * { unicode-bidi: plaintext; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"]) .py, html:is([lang="ar"], [lang="fa"], [lang="ur"]) small.py { direction: ltr; }
 
 /* 글자 배우기 (ru·ar·zh) */
 .lt-cell .lt-f { display:block; font-size: 15px; opacity:.75; letter-spacing: 2px; margin: 2px 0; direction: rtl; }
@@ -1893,7 +1893,7 @@ div.gm-card { flex-direction: column; align-items: stretch; text-align: left; } 
 body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card, body.in-quiz.kb-typing.kb-open .view:has(> #qAnswer .answer-box) > .q-card { flex: 0 1 auto !important; min-height: 132px !important; max-height: none; margin: 0 0 12px; padding: 22px 18px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
 body.in-quiz .view > #qAnswer:has(.answer-box), body.in-quiz.kb-typing.kb-open .view > #qAnswer:has(.answer-box) { margin: 0 !important; padding: 0 !important; }
 /* 아랍어 카드: 뜻도 오른쪽으로 맞춰요 */
-.wb-t:has(> [dir="rtl"]) { text-align: right; } html:is([lang="ar"], [lang="fa"]) .phrase .ko, .phrase:has(.de[dir="rtl"]) .ko { text-align: right; }
+.wb-t:has(> [dir="rtl"]) { text-align: right; } html:is([lang="ar"], [lang="fa"], [lang="ur"]) .phrase .ko, .phrase:has(.de[dir="rtl"]) .ko { text-align: right; }
 .msg .tools { gap: 5px; } .msg .tools .mini-btn { padding: 4px 8px; }
 .wb .ty-hint { gap: 4px 3px; } .wb .ty-hint span { padding: 1px 3px; }
 .v-chips button { padding-inline: 2px; } .v-chips button small { font-size: 10.5px; white-space: nowrap; letter-spacing: -.02em; }
@@ -1938,7 +1938,7 @@ body .lq-opt { font-size: 20px; }
 body .lq-score { font-size: 26px; }
 body .kt-show { font-size: 24px; }
 body .kt-out.big { font-size: 19px; }
-body .kc-cell b, body .kana-link b { font-size: 20px; }
+body .kc-cell b, body .kana-link > b { font-size: 20px; }
 body .v-book .vb-go { font-size: 22px; }
 body .v-book .vb-ico { font-size: 24px; }
 body .gm-top .x, body .quiz-top .x { font-size: 20px; }
@@ -1998,5 +1998,15 @@ small.rd-t { display: block; font-size: 12.5px; font-weight: 500; line-height: 1
 .lang-sub .li-pic { width: 34px; height: 34px; }
 .lang-sub .li-txt b { font-size: 13.5px; }
 .lang-sub .li-txt .muted { font-size: 11.5px; }
-html[lang="fa"] .phrase small.rd-t, html[lang="fa"] .rd-t { text-align: right; }
+html:is([lang="fa"], [lang="ur"]) .phrase small.rd-t, html:is([lang="fa"], [lang="ur"]) .rd-t { text-align: right; }
 .lang-more .li-txt .muted { letter-spacing: 0; }
+/* 언어 메뉴 지역 이름 */
+.lang-reg { grid-column: 1 / -1; font-size: 11.5px; font-weight: 700; color: #8A817A; padding: 8px 6px 2px; }
+/* 글자 배우기 카드: 제목은 본문 크기, 견본 글자는 살짝만 크게 */
+body .kana-link.abc-first { align-items: center; gap: 12px; padding: 12px 14px; }
+body .kana-link.abc-first > b { font-size: 15px; font-weight: 700; white-space: nowrap; min-width: 44px; text-align: center; }
+body .kana-link.abc-first span { font-size: 12.5px; font-weight: 500; line-height: 1.45; color: var(--muted); }
+body .kana-link.abc-first span b { font-size: 14px; font-weight: 700; color: var(--ink); }
+.lang-item .li-pic, .friend-pic { display: grid; place-items: center; line-height: 0; }
+.lang-item .li-pic svg { display: block; }
+body a.kana-link > b { font-size: 16px; } body a.kana-link > span { font-size: 13.5px; }

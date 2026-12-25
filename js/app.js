@@ -39,7 +39,7 @@
   const WL = { de: "Ä", fr: "É", hu: "Ő" }[L.code] || "A"; // 단어 고르기 버튼 글자
   const STORE = L.store;
   // 정답 입력칸 아래 특수문자 버튼 (언어별)
-  const SPECIAL_KEYS = { ht: ["è", "ò", "à", "È", "Ò"], mi: ["ā", "ē", "ī", "ō", "ū", "Ā", "Ō"], nv: ["ʼ", "ł", "á", "ą", "ą́", "é", "ę", "ę́", "í", "į", "į́", "ó", "ǫ", "ǫ́"], eo: ["ĉ", "ĝ", "ĥ", "ĵ", "ŝ", "ŭ", "Ĉ", "Ĝ", "Ŝ"], nl: ["ë", "é", "ï", "ö"], fi: ["ä", "ö", "å", "Ä", "Ö"], vi: ["ă", "â", "đ", "ê", "ô", "ơ", "ư", "á", "à", "ả", "ã", "ạ", "ế", "ề", "ệ", "ố", "ộ", "ớ", "ờ", "ợ", "ứ", "ừ", "ự", "í", "ì", "ị", "ú", "ụ", "ý"], tr: ["ç", "ğ", "ı", "ö", "ş", "ü", "Ç", "İ", "Ö", "Ş", "Ü"], da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
+  const SPECIAL_KEYS = { yo: ["ẹ", "ọ", "ṣ", "á", "à", "é", "è", "ẹ́", "ẹ̀", "í", "ì", "ó", "ò", "ọ́", "ọ̀", "ú", "ù", "ń"], cy: ["â", "ê", "î", "ô", "û", "ŵ", "ŷ"], et: ["ä", "ö", "õ", "ü", "š", "ž"], ht: ["è", "ò", "à", "È", "Ò"], mi: ["ā", "ē", "ī", "ō", "ū", "Ā", "Ō"], nv: ["ʼ", "ł", "á", "ą", "ą́", "é", "ę", "ę́", "í", "į", "į́", "ó", "ǫ", "ǫ́"], eo: ["ĉ", "ĝ", "ĥ", "ĵ", "ŝ", "ŭ", "Ĉ", "Ĝ", "Ŝ"], nl: ["ë", "é", "ï", "ö"], fi: ["ä", "ö", "å", "Ä", "Ö"], vi: ["ă", "â", "đ", "ê", "ô", "ơ", "ư", "á", "à", "ả", "ã", "ạ", "ế", "ề", "ệ", "ố", "ộ", "ớ", "ờ", "ợ", "ứ", "ừ", "ự", "í", "ì", "ị", "ú", "ụ", "ý"], tr: ["ç", "ğ", "ı", "ö", "ş", "ü", "Ç", "İ", "Ö", "Ş", "Ü"], da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
   const DEFAULTS = {
     xp: 0,
     today: { date: "", xp: 0 },
@@ -159,7 +159,7 @@
   // 자주 쓰는 언어는 그대로, 나머지는 '세계 한 바퀴' 한 묶음으로
   const langRow = (c) => `<button class="lang-item${c.code === curLang().code ? " on" : ""}${isReady(c) ? "" : " soon-item"}" role="menuitem" data-lang-code="${c.code}">
         <span class="li-pic">${Mascots.svg(c.id, "happy", c.bg)}</span>
-        <span class="li-txt"><b dir="auto">${c.native}</b><div class="muted">${c.flag} ${c.lang}</div></span>
+        <span class="li-txt"><b dir="auto">${c.native}</b><div class="muted">${c.more ? "" : c.flag + " "}${c.lang}</div></span>
         ${c.code === curLang().code ? `<span class="li-check" aria-label="공부 중">✓</span>` : ""}</button>`;
   let moreOpen = null;
   function renderLangMenu() {
@@ -169,7 +169,7 @@
         <span class="li-pic lm-globe" aria-hidden="true">🌍</span>
         <span class="li-txt"><b>세계 한 바퀴</b><div class="muted">${more.length}개 언어</div></span>
         <svg class="lm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="lang-sub" id="langMore" role="group" aria-label="세계 한 바퀴"${open ? "" : " hidden"}>${more.slice().sort((a, b) => a.lang.localeCompare(b.lang, "ko")).map(langRow).join("")}</div>`;
+      <div class="lang-sub" id="langMore" role="group" aria-label="세계 한 바퀴"${open ? "" : " hidden"}>${Mascots.REGIONS.map((r) => `<div class="lang-reg">${r.name}</div>` + more.filter((c) => r.codes.includes(c.code)).map(langRow).join("")).join("")}</div>`;
   }
   function openLangMenu(open) {
     if (open) { moreOpen = null; renderLangMenu(); }
@@ -246,8 +246,8 @@
     if (!b.classList.contains("on")) { b.textContent = b.dataset.pr; b.classList.add("on"); }
   }, true);
   // '발음' 켬/끔: 레슨의 단어·문장·조각에 읽는 법을 보일지 (언어별로 기억해요)
-  const RTL = L.code === "ar" || L.code === "fa"; // 오른쪽에서 왼쪽으로 쓰는 말
-  const TILE_LANGS = ["ja", "zh", "ru", "ar", "hi", "th", "ta", "ka", "bn", "sa", "fa", "grc"], PRK = "mallang-pron-" + L.code;
+  const RTL = ["ar", "fa", "ur"].includes(L.code); // 오른쪽에서 왼쪽으로 쓰는 말
+  const TILE_LANGS = ["ja", "zh", "ru", "ar", "hi", "th", "ta", "ka", "bn", "sa", "fa", "grc", "kk", "ur"], PRK = "mallang-pron-" + L.code;
   const pronOn = () => localStorage.getItem(PRK) !== "off";
   const pronTg = () => (TILE_LANGS.includes(L.code) ? `<button type="button" class="pr-tg" aria-pressed="${pronOn()}">발음 ${pronOn() ? "켬" : "끔"}</button>` : "");
   document.documentElement.dataset.pron = pronOn() ? "on" : "off";
@@ -565,7 +565,7 @@
   const TCOLS = (n) => (n <= 6 ? n : n <= 10 ? Math.ceil(n / 2) : n <= 18 ? 6 : 7);
   const PADN = (n) => { for (let k = n < 3 ? 3 : 2; k < 9; k++) if (n + k >= 5 && (n + k) % TCOLS(n + k) === 0) return k; return 2; };
   function tilePad(text, input, onUse, onDone) {
-    const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي", hi: "कनमसतरलपहद", th: "กนมรสตลอวย", ta: "கதநமபரலவசட", ka: "აეიოურსლმნდვ", bn: "কতনমরলপবসহদ", sa: "कनमसतरलपहद", fa: "ابتدرسلمنوی", grc: "αειουλνρστκμ" };
+    const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي", hi: "कनमसतरलपहद", th: "กนมรสตลอวย", ta: "கதநமபரலவசட", ka: "აეიოურსლმნდვ", bn: "কতনমরলপবসহদ", sa: "कनमसतरलपहद", fa: "ابتدرسلمنوی", grc: "αειουλνρστκμ", kk: "аеиоуынлрстқмд", ur: "ابتدرسلمنویک" };
     const extra = byChar ? shuffle([...EXTRA[L.code]].filter((c) => !ps.includes(c))).slice(0, PADN(ps.length)) : [];
     const all = shuffle(ps.map((t) => t).concat(extra)), box = document.createElement("div");
     let picked = [], mine = false;

@@ -1,0 +1,201 @@
+/* 줄루어 가볍게 코스 */
+window.FUN_VOCAB(`
+# hello
+sawubona|안녕 (한 사람에게)|Sawubona! NginguMina.|안녕! 나는 미나야.
+sanibonani|안녕하세요 (여러 사람에게)|Sanibonani nonke!|여러분 안녕하세요!
+yebo|네|Yebo, ngiyaphila.|네, 잘 지내요.
+cha|아니요|Cha, ngiyabonga.|아니요, 고맙습니다.
+unjani|어떻게 지내?|Sawubona, unjani?|안녕, 어떻게 지내?
+ngiyaphila|잘 지내요|Ngiyaphila, wena unjani?|잘 지내요, 당신은요?
+ngiyabonga|고마워요|Ngiyabonga kakhulu!|정말 고마워요!
+uxolo|실례해요, 미안해요|Uxolo, siphi isiteshi?|실례해요, 역이 어디예요?
+hamba kahle|잘 가 (떠나는 사람에게)|Hamba kahle, mngani wami!|잘 가, 내 친구!
+sala kahle|잘 있어 (남는 사람에게)|Sala kahle, Mina!|잘 있어, 미나!
+ngicela|부탁해요, 주세요|Ngicela itiye.|차 주세요.
+amanzi|물|Ngicela amanzi.|물 주세요.
+ikhofi|커피|Ngithanda ikhofi.|저는 커피를 좋아해요.
+isinkwa|빵|Isinkwa sishisa.|빵이 뜨거워요.
+umngani|친구|Ungumngani wami.|너는 내 친구야.
+umndeni|가족|Ngiyawuthanda umndeni wami.|저는 제 가족을 사랑해요.
+umama|어머니|Umama uyapheka.|어머니가 요리해요.
+ubaba|아버지|Ubaba usemsebenzini.|아버지는 직장에 계세요.
+ikhaya|집|Ngiya ekhaya.|집에 가요.
+namhlanje|오늘|Namhlanje kuyashisa.|오늘은 더워요.
+kusasa|내일|Sizobonana kusasa!|내일 봐요!
+# slang
+eish|아이고, 이런|Eish, ngikhathele!|아이고, 피곤해!
+haibo|헐, 말도 안 돼|Haibo! Uqinisile?|헐! 진짜야?
+sharp|좋아, 오케이|Sharp, sizobonana!|좋아, 또 봐!
+heyi|야, 이봐|Heyi, woza lapha!|야, 이리 와!
+ngiyakuthanda|사랑해|Ngiyakuthanda, mama.|사랑해요, 엄마.
+ngikhathele|피곤해요|Namhlanje ngikhathele.|오늘은 피곤해요.
+ngilambile|배고파요|Ngilambile! Asidle.|배고파! 먹자.
+asihambe|가자|Asihambe manje!|지금 가자!
+kancane|조금, 천천히|Ngikhuluma isiZulu kancane.|줄루어를 조금 해요.
+kakhulu|아주, 많이|Kuhle kakhulu!|아주 좋아요!
+ubuntu|우분투 (사람은 사람 덕분에 사람이다)|Ubuntu bubalulekile.|우분투는 소중해요.
+umuntu ngumuntu ngabantu|사람은 다른 사람이 있어 사람이 된다|Siyasho: umuntu ngumuntu ngabantu.|우리는 말해요. 사람은 다른 사람이 있어 사람이 된다고.
+# craft
+ubuhlalu|구슬|Ubuhlalu buhle.|구슬이 예뻐요.
+ubuciko|예술|Ngithanda ubuciko.|저는 예술을 좋아해요.
+umbala|색|Yimuphi umbala?|무슨 색이에요?
+isithombe|그림, 사진|Isithombe sihle.|그림이 아름다워요.
+ubhasikidi|바구니|Ubhasikidi mkhulu.|바구니가 커요.
+ukhamba|전통 흙 항아리|Ukhamba lumnyama.|항아리가 까매요.
+isicoco|결혼한 남자가 쓰던 머리 고리|Isicoco siyisiko.|이시코코는 풍습이에요.
+isicholo|결혼한 여자가 쓰는 넓은 모자|Isicholo sibomvu.|이시촐로는 빨개요.
+ingoma|노래|Ngithanda le ngoma.|이 노래가 좋아요.
+isigubhu|북|Isigubhu sikhulu.|북이 커요.
+bomvu|빨간|Ngithanda okubomvu.|저는 빨간 것을 좋아해요.
+umdansi|춤추는 사람|Umdansi muhle.|춤추는 사람이 멋져요.
+# hist
+amaZulu|줄루 사람들|AmaZulu ayacula.|줄루 사람들이 노래해요.
+isiZulu|줄루어|Ngifunda isiZulu.|저는 줄루어를 배워요.
+inkosi|왕, 추장|UShaka wayeyinkosi.|샤카는 왕이었어요.
+KwaZulu|줄루 사람들의 땅|Ngihlala KwaZulu-Natali.|저는 콰줄루나탈에 살아요.
+umlando|역사|Ngithanda umlando.|저는 역사를 좋아해요.
+isihlangu|방패|Isihlangu sikhulu.|방패가 커요.
+umkhonto|창|Umkhonto mude.|창이 길어요.
+umkhosi|축제|Umkhosi uqala kusasa.|축제는 내일 시작해요.
+uMkhosi woMhlanga|갈대 축제|UMkhosi woMhlanga ungoSepthemba.|갈대 축제는 9월이에요.
+izulu|하늘, 날씨|Izulu lihle namhlanje.|오늘 날씨가 좋아요.
+ibhubesi|사자|Ibhubesi liyalala.|사자가 자요.
+indlovu|코끼리|Indlovu inkulu.|코끼리가 커요.
+# ai
+ubuhlakani bokwenziwa|인공지능|Ngisebenzisa ubuhlakani bokwenziwa.|저는 인공지능을 써요.
+ikhompyutha|컴퓨터|Ikhompyutha yami intsha.|제 컴퓨터는 새것이에요.
+ucingo|전화기|Luphi ucingo lwami?|제 전화기 어디 있어요?
+i-inthanethi|인터넷|I-inthanethi iyashesha.|인터넷이 빨라요.
+iphasiwedi|비밀번호|Ngikhohlwe iphasiwedi.|비밀번호를 잊어버렸어요.
+i-app|앱|Le app imahhala.|이 앱은 무료예요.
+umyalezo|메시지|Nginomyalezo omusha.|새 메시지가 있어요.
+umbuzo|질문|Nginombuzo.|질문이 있어요.
+impendulo|대답|Impendulo iyiphi?|답이 뭐예요?
+ukuhumusha|번역하기|Ukuhumusha kulula manje.|이제 번역은 쉬워요.
+irobhothi|로봇|Irobhothi liyasebenza.|로봇이 일해요.
+iwebhusayithi|웹사이트|Iwebhusayithi intsha.|웹사이트가 새로 나왔어요.
+`);
+window.FUN_TALK(`
+P Ngicela ikhofi.|Yimalini?|Ngingakhokha ngekhadi?|Yini emnandi lapha?|Kumnandi!|Ngicela ukukhokha.
+K ikhofi|ubisi|ikhekhe
+T Sawubona! Ufunani?
+M Ngicela ikhofi.|Ikhofi, ngicela
+T Ufuna ubisi?
+M Yebo, kancane.|Kancane|Yebo
+T Ufuna okunye?
+M Ngicela nekhekhe.|Ngicela ikhekhe
+T Nansi. Ujabulele!
+M Ngiyabonga kakhulu!|Ngiyabonga
+P Ngiyajabula ukukwazi!|Uthanda ukwenzani?|Ngithanda umculo.|Ngempela?|Kuhle!|Sizobonana!
+K igama|iKorea|uMgqibelo
+T Sawubona! Ngubani igama lakho?
+M Igama lami nguMina. Wena?|Igama lami nguMina|NginguMina
+T NginguAlex. Uvelaphi?
+M Ngivela eKorea.|EKorea
+T Kuhle! Uyakuthanda lapha?
+M Yebo, ngiyakuthanda kakhulu.|Yebo, kakhulu|Yebo
+T Sibonane ngempelasonto?
+M Yebo, sizobonana ngoMgqibelo!|Sizobonana ngoMgqibelo
+P Ngicela ithikithi elilodwa.|Ngingathatha isithombe?|Ngubani odwebe lesi sithombe?|Imibala mihle.|Ngithanda ubuciko.|Siphi isitolo?
+K isithombe|umbala|kuhle
+T Uthanda siphi isithombe?
+M Ngithanda lesi sithombe.|Lesi sithombe|Lesi
+T Nami! Ngobani?
+M Imibala mihle kakhulu.|Imibala mihle
+T Uyamazi umdwebi?
+M Cha, angazi.|Angazi|Cha
+T Lesi sithombe sineminyaka eyikhulu.
+M Hawu, kuyamangaza!|Kuyamangaza
+P Ukwenze wena?|Kwenziwe ngezandla.|Kwenziwe ngani?|Kuhle kakhulu.|Ngifuna ukufunda.|Qaphela!
+K inkomishi|ukwenza|luhlaza
+T Uyaqala ukwenza lokhu?
+M Yebo, ngiyaqala.|Ngiyaqala|Yebo
+T Ufuna ukwenzani?
+M Ngifuna ukwenza inkomishi.|Inkomishi
+T Kulungile. Manzisa izandla.
+M Kanje?
+T Kuhle kakhulu! Ufuna muphi umbala?
+M Ngifuna oluhlaza.|Oluhlaza
+P Kwakhiwa nini?|Kwakhiwa ngubani?|Kwenzekani lapha?|Kudala kakhulu.|Ukhona umholi?|Kuvalwa nini?
+K inqaba|kudala|inkosi
+T Le nqaba ineminyaka engamakhulu amahlanu.
+M Hawu, kudala kakhulu!|Kudala kakhulu
+T Unombuzo?
+M Ngubani owayehlala lapha?
+T Inkosi nomndeni wayo.
+M Ngingangena?
+T Yebo, kodwa ungathathi izithombe.
+M Kulungile, ngiyabonga.|Ngiyabonga
+P Asibuze i-AI.|Isebenza kanjani le app?|Ngikhohlwe iphasiwedi.|Ikhona i-Wi-Fi?|Ngicela uhumushe lokhu.|Ibhethri liphelile.
+K ukuhumusha|nsuku zonke|ukuhlola
+T Uyayisebenzisa i-AI?
+M Yebo, nsuku zonke.|Nsuku zonke|Yebo
+T Uyisebenzisela ini?
+M Ukuhumusha.|Ngiyahumusha
+T Ihlala iqinisile?
+M Cha, ngezinye izikhathi iyaphutha.|Ngezinye izikhathi iyaphutha
+T Wenzani-ke?
+M Ngiyahlola futhi.|Ngiyahlola
+`);
+window.NATIVE_GRAM(`
+= zu-f-ngi | 👤 | 한 단어가 한 문장 | ngi- · u- · si- | FUN
+h 누가 하는지 앞에 붙여요
+t 누가|앞에 붙는 말
+r 나|ngi-
+r 너, 그·그녀|u-
+r 우리|si-
+x Ngithanda ikhofi. | 저는 커피를 좋아해요.
+x Uthanda ikhofi? | 너는 커피를 좋아해?
+x Sithanda umculo. | 우리는 음악을 좋아해요.
+! 질문은 말끝만 올리면 돼요.
+c ___thanda itiye. | 저는 차를 좋아해요. | Ngi | U ; Si ; Aba | 나 = ngi-
+c ___thanda itiye? | 너는 차를 좋아해? | U | Ngi ; Si ; Ka | 너 = u-
+c ___thanda umculo. | 우리는 음악을 좋아해요. | Si | Ngi ; U ; Ba | 우리 = si-
+c Ngifunda isiZulu의 뜻은? | funda = 배우다 | 저는 줄루어를 배워요. | 줄루어를 알아? ; 우리는 줄루어를 배워요. ; 줄루어가 어려워요. | ngi- = 나
+c Sihamba manje의 뜻은? | hamba = 가다 | 우리는 지금 가요. | 나는 지금 가요. ; 너는 지금 가니? ; 지금 가지 마. | si- = 우리
+c NginguMina의 뜻은? | ngingu- = 나는 ~이다 | 저는 미나예요. | 미나가 누구예요? ; 미나를 좋아해요. ; 너는 미나야. | ngingu + 이름
+c Uvelaphi?의 뜻은? | vela = 나오다, -phi = 어디 | 어디에서 왔어요? | 어디에 살아요? ; 누구예요? ; 뭐 해요? | -phi = 어디
+w ___thanda ikhofi. | 저는 커피를 좋아해요. | Ngi | 나
+w ___hamba manje. | 우리는 지금 가요. | Si | 우리
+w Ngi___ isiZulu. | 저는 줄루어를 배워요. | funda | 배우다
+= zu-f-class | 🧲 | 앞머리로 하나와 여럿 | umuntu → abantu | FUN
+h 앞부분만 바뀌어요
+t 하나|여럿
+r umuntu 사람|abantu 사람들
+r umngani 친구|abangani 친구들
+r isithombe 그림|izithombe 그림들
+r indlovu 코끼리|izindlovu 코끼리들
+x Abantu bayacula. | 사람들이 노래해요.
+x Izindlovu zinkulu. | 코끼리들이 커요.
+! isiZulu의 isi-는 "말"을, amaZulu의 ama-는 "사람들"을 만들어요.
+c ___ngani | 친구들 | aba | um ; isi ; in | um- → aba-
+c ___thombe | 그림들 | izi | isi ; um ; aba | isi- → izi-
+c ___ntu | 사람 (한 명) | umu | aba ; izi ; ama | 하나 = umu-
+c isiZulu의 뜻은? | isi- = 말 | 줄루어 | 줄루 사람들 ; 줄루 땅 ; 줄루 왕 | isi- + Zulu
+c amaZulu의 뜻은? | ama- = 여럿 | 줄루 사람들 | 줄루어 ; 줄루 땅 ; 줄루 노래 | ama- + Zulu
+c izindlovu의 뜻은? | indlovu = 코끼리 | 코끼리들 | 코끼리 한 마리 ; 사자들 ; 새들 | in- → izin-
+c abantu의 뜻은? | umuntu = 사람 | 사람들 | 사람 한 명 ; 친구들 ; 아이 | umu- → aba-
+w ___ntu | 사람들 | aba | 여럿
+w ___thombe | 그림 한 장 | isi | 하나
+w ___Zulu | 줄루어 | isi | 말
+= zu-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 여행 가서 바로 쓰는 틀
+t 틀|뜻
+r Ngicela …|… 주세요
+r Ngifuna …|…를 원해요
+r Ngithanda …|…를 좋아해요
+r Yimalini?|얼마예요?
+x Ngicela amanzi. | 물 주세요.
+x Ngifuna ikhofi. | 커피를 원해요.
+! ngicela는 "부탁해요"라는 뜻이라 붙이기만 하면 공손해져요.
+c ___ amanzi. | 물 주세요. | Ngicela | Ngiya ; Sala ; Hamba | 부탁 = ngicela
+c Ngi___ ikhofi. | 커피를 원해요. | funa | hamba ; vela ; phila | 원하다 = funa
+c Ngi___ umculo. | 음악을 좋아해요. | thanda | vela ; hamba ; phila | 좋아하다 = thanda
+c Yimalini?의 뜻은? | 가게에서 | 얼마예요? | 어디예요? ; 누구예요? ; 언제예요? | imali = 돈
+c nini의 뜻은? | Kuvalwa nini? | 언제 | 누구 ; 어디 ; 왜 | 언제 = nini
+c 떠나는 친구에게 하는 말은? | 친구가 가요 | Hamba kahle | Sala kahle ; Sawubona ; Unjani | hamba = 가다
+c 남아 있는 친구에게 하는 말은? | 내가 가요 | Sala kahle | Hamba kahle ; Yebo ; Uxolo | sala = 남다
+w Ngi___ itiye. | 차 주세요. | cela | 부탁하다
+w Yi___? | 얼마예요? | malini | 돈 = imali
+w Hamba ___ | 잘 가 | kahle | 잘, 좋게
+`);

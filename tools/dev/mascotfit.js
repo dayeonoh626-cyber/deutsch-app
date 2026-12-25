@@ -1,0 +1,10 @@
+// node tools/dev/mascotfit.js : 캐릭터의 실제 그림 범위를 재서 js/mascots.js 의 FIT(가운데 맞춤) 값을 다시 만들어요 (새 캐릭터를 넣은 뒤 실행)
+const ROOT=require('path').join(__dirname,'../..');const {chromium}=require('playwright');const cp=require('child_process');
+(async()=>{const srv=cp.spawn('python3',['-m','http.server','9121'],{cwd:ROOT,stdio:'ignore'});await new Promise(r=>setTimeout(r,600));const b=await chromium.launch();try{const p=await b.newPage({viewport:{width:1180,height:640},serviceWorkers:'block'});p.setDefaultTimeout(30000);await p.goto('http://localhost:9121/index.html');await p.waitForFunction(()=>window.Mascots);
+const R=await p.evaluate(async()=>{const out={};for(const m of Mascots.LIST){const raw=Mascots.svg(m.id,'happy').replace(/<g transform="[^"]*">/,'<g transform="translate(50 50)">').replace('viewBox="0 0 100 100"','xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400"');
+ const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(raw);await im.decode();const c=document.createElement('canvas');c.width=c.height=400;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,400,400).data;const pts=[];let sx=0,sy=0,n=0;
+ for(let j=0;j<400;j++){let l=-1,r=-1;for(let i=0;i<400;i++)if(d[(j*400+i)*4+3]>100){if(l<0)l=i;r=i;sx+=i;sy+=j;n++}if(l>=0)pts.push([l,j],[r,j])}
+ let cx=200,cy=200;for(let t=0;t<6000;t++){let q=null,mx=-1;for(const u of pts){const h=(u[0]-cx)**2+(u[1]-cy)**2;if(h>mx){mx=h;q=u}}const k=1/(t+2);cx+=(q[0]-cx)*k;cy+=(q[1]-cy)*k}
+ const rad=Math.sqrt(Math.max(...pts.map(u=>(u[0]-cx)**2+(u[1]-cy)**2)));out[m.id]=[cx/2-50,cy/2-50,rad/2,sx/n/2-50,sy/n/2-50].map(v=>+v.toFixed(1))}return out});
+const fs=require('fs'),F=ROOT+'/js/mascots.js',T={};for(const k in R){const [mx,my,r,gx,gy]=R[k],x=(mx+gx)/2,y=(my+gy)/2;T[k]=[+x.toFixed(1),+y.toFixed(1),+Math.min(1.04,45/(r+Math.hypot(mx-x,my-y))).toFixed(2)]}
+fs.writeFileSync(F,fs.readFileSync(F,'utf8').replace(/const FIT = .*;/,()=>'const FIT = '+JSON.stringify(T)+';'));console.log(Object.keys(T).length+'개 맞춤')}finally{await b.close();srv.kill()}})()
