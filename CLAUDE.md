@@ -39,6 +39,7 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
   - de: 🇦🇹 / 🇨🇭.
   - fr: 🇧🇪 / 🇨🇭 romande / 🇨🇦 Québec.
   - es: Spain is the default, plus 🇲🇽 Mexico.
+  - More (user, 2026-12-25), one file per main language in `js/data/regions/<lang>.js` (line format in `core.js`, keys `r-…`): ar 5, es 5, fr 3, de 4, hu 3, ru 4, ja 6, zh 5. `mute: true` hides sound (Arabic dialects, Shanghainese).
 - **Vocabulary target: at least 7,500 words per language across A1–C1** (deduped; SLANG/CULT/ART lists don't count).
   - Per-level floor: A1 650 · A2 750 · B1 1000 · B2 1300 · C1 1500.
   - Current order of work: zh and ja to B1 first, then fr to C1, then hu, and so on.
