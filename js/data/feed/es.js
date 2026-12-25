@@ -167,16 +167,21 @@ window.FEED_SEED = { lang: "es", posts: [
   sl: [["Ruptura", "이별", "romper con alguien = ~와 헤어지다"], ["a todo volumen", "최대 볼륨으로", "volumen = 소리 크기"], ["Tienen razón", "걔네 말이 맞아", "tener razón = 옳다"], ["finde", "주말 (구어)", "fin de semana의 줄임말"]],
   c: [["amiga.incondicional", "¡Esta noche voy con más helado! 🍫", "오늘 밤 아이스크림 더 들고 갈게! 🍫", 1260], ["despues.de.la.tormenta", "Todo pasa, ¡ánimo guapa!", "다 지나가, 힘내 예쁜아!", 590]] },
 ] };
-/* ===== 이번 주 실제 이슈 (2026년 12월 3주) — 매주 이 부분을 새로 바꿔요 ===== */
+/* ===== 이번 주 실제 이슈 (2026년 12월 4주) — 매주 이 부분을 새로 바꿔요 ===== */
 window.FEED_SEED.posts.push(
-{ id: "es-n2651-1", topic: "news", u: "el.tiempo.hoy", loc: "Madrid", img: "rainy_window", likes: 5200,
-  t: "Según la AEMET, esta Navidad será más suave de lo habitual 🌦️ Lluvias sobre todo en el norte, nieblas y alguna helada en el interior. ¿Nieve en Nochebuena? Mejor no hacerse ilusiones. #tiempo #navidad",
-  ko: "스페인 기상청(AEMET)에 따르면 이번 크리스마스는 평소보다 포근할 거래 🌦️ 비는 주로 북부에, 내륙엔 안개와 가끔 서리. 크리스마스이브에 눈? 기대 안 하는 게 좋겠어.",
-  sl: [["más suave de lo habitual", "평소보다 포근한", "lo habitual = 평소, 보통"], ["Nochebuena", "크리스마스이브", "스페인에선 24일 밤 가족 만찬이 중심"], ["hacerse ilusiones", "기대를 품다", "No te hagas ilusiones = 김칫국 마시지 마"]],
-  c: [["norte.lluvioso", "En Bilbao, como siempre: paraguas 🌂", "빌바오는 늘 그렇듯 우산 필수 🌂", 820]] },
-{ id: "es-n2651-2", topic: "news", u: "loteria.ilusion", loc: "Madrid", img: "money_coins", likes: 7400,
-  t: "El 22 de diciembre es el sorteo de la Lotería de Navidad 🎄 Los niños de San Ildefonso cantan los números en directo y medio país lo escucha en el trabajo. ¿Ya tenéis vuestro décimo? #loteríadenavidad #elgordo",
-  ko: "12월 22일은 크리스마스 복권 추첨날이야 🎄 산일데폰소 학교 아이들이 번호를 생중계로 노래하듯 부르고, 온 나라 사람 절반이 일하면서 그걸 들어. 다들 복권 한 장 샀어?",
-  sl: [["el sorteo", "추첨", "sortear = 추첨하다"], ["cantan los números", "번호를 노래하듯 부르다", "스페인 복권의 상징적인 장면"], ["vuestro décimo", "너희 복권 한 장", "décimo = 복권 한 장(1/10장)"]],
-  c: [["oficina.compi", "En mi oficina compramos uno entre todos 🤞", "우리 사무실은 다 같이 돈 모아서 한 장 샀어 🤞", 1300]] },
+{ id: "es-n2652-1", topic: "news", u: "loteria.ilusion", loc: "Aranda de Duero", img: "money_coins", likes: 11800,
+  t: "¡Ya tenemos Gordo! 🎉 El 11.076 ha repartido suerte en Aranda de Duero, Cádiz, Málaga y Plasencia, entre otros. Son 400.000 euros por décimo… antes de impuestos 😅 ¿Os ha tocado algo? #elgordo #loteríadenavidad",
+  ko: "드디어 엘 고르도가 나왔어! 🎉 11076번이 아란다 데 두에로, 카디스, 말라가, 플라센시아 같은 곳에 행운을 나눠 줬어. 복권 한 장에 40만 유로야… 세금 떼기 전에 😅 뭐라도 당첨됐어?",
+  sl: [["repartir suerte","행운을 나눠 주다","복권 뉴스의 단골 표현"],["¿Os ha tocado?","당첨됐어?","tocar la lotería = 복권에 당첨되다"],["antes de impuestos","세금 떼기 전","impuesto = 세금"]],
+  c: [["sin.suerte.otra.vez","A mí solo me ha tocado madrugar 🙃","나한테 당첨된 건 일찍 일어나기뿐 🙃",4200]] },
+{ id: "es-n2652-2", topic: "news", u: "nochevieja.info", loc: "Madrid", img: "champagne_party", likes: 7300,
+  t: "Cuenta atrás para Nochevieja 🍇 Doce campanadas, doce uvas. Mi truco: peladas y sin pepitas, o no llego viva a 2027 😂 ¿Sois de comerlas a tiempo o de reíros en la tercera? #nochevieja #uvas",
+  ko: "12월 31일 밤까지 카운트다운 🍇 종소리 열두 번에 포도 열두 알. 내 비결은 껍질 벗기고 씨 없는 걸로, 안 그러면 2027년을 못 맞아 😂 제때 다 먹는 편이야, 세 알째에 웃음이 터지는 편이야?",
+  sl: [["la cuenta atrás","카운트다운","중남미에서는 cuenta regresiva"],["las campanadas","종소리","새해를 알리는 열두 번의 종"],["ser de + 동사","~하는 편이다","Soy de madrugar = 일찍 일어나는 편이야"]],
+  c: [["uva.ocho","Siempre me atraganto en la ocho 🍇","나는 늘 여덟 번째에서 목이 막혀 🍇",1900]] },
+{ id: "es-n2652-3", topic: "news", u: "palabras.semana", loc: "Sevilla", img: "calendar_planner", likes: 3100,
+  t: "Palabras de la semana 🗓️ Nochevieja (12월 31일 밤), propósito (새해 결심), roscón (주현절 케이크), Reyes Magos (동방박사). ¡Feliz año nuevo! #aprenderespañol",
+  ko: "이번 주 단어 🗓️ 스페인 아이들은 1월 6일 동방박사의 날에도 선물을 받아!",
+  sl: [["el propósito","목표, 결심","propósitos de año nuevo = 새해 결심"],["los Reyes Magos","동방박사","1월 6일에 선물을 가져와요"]],
+  c: [["camello.cansado","Los camellos ya están en camino 🐪","낙타들이 벌써 오는 중이야 🐪",1200]] },
 );

@@ -52,3 +52,16 @@ window.FEED_SEED = { lang: "pl", posts: [
   sl: [["dwanaście potraw", "열두 가지 음식", "폴란드 크리스마스이브의 전통"], ["wolne miejsce przy stole", "식탁의 빈자리", "뜻밖의 손님을 위해 비워 두는 자리"], ["Wesołych Świąt", "메리 크리스마스", "życzę(빌어요)가 생략된 생격"]],
   c: [["barszcz.fan", "A barszcz z uszkami?", "우슈카 넣은 바르슈치는?", 870], ["seul.w.krakowie", "Wesołych Świąt wszystkim!", "모두 메리 크리스마스!", 640]] },
 ] };
+/* ===== 이번 주 실제 이슈 (2026년 12월 4주) — 매주 이 부분을 새로 바꿔요 ===== */
+window.FEED_SEED.posts.push(
+{ id: "pl-n2652-1", topic: "news", u: "sylwester.info", loc: "Warszawa", img: "champagne_party", likes: 5900,
+  t: "Odliczanie do sylwestra 🥂 Domówka, bal czy koc i serial? Ja głosuję na koc. O północy wyjdę tylko popatrzeć na niebo. #sylwester #2027",
+  ko: "12월 31일 밤까지 카운트다운 🥂 홈 파티, 무도회, 아니면 담요와 드라마? 나는 담요에 한 표. 자정에는 하늘만 보러 나갈 거야.",
+  sl: [["sylwester","12월 31일 밤","소문자로 쓰면 새해 전야 파티"],["domówka","홈 파티","dom(집)에서 온 말"],["głosować na","~에 투표하다","대격을 써요"]],
+  c: [["koc.team","Koc wygrywa co roku 😄","담요가 매년 이겨 😄",840]] },
+{ id: "pl-n2652-2", topic: "news", u: "polski.dzis", loc: "Gdańsk", img: "calendar_planner", likes: 2700,
+  t: "Słowa tygodnia 🗓️ postanowienie (새해 결심), fajerwerki (불꽃놀이), życzenia (소원, 축하 인사), Szczęśliwego Nowego Roku! (새해 복 많이 받으세요!) #językpolski",
+  ko: "이번 주 단어 🗓️ 네 새해 결심은 뭐야?",
+  sl: [["postanowienie","결심","postanowienie noworoczne = 새해 결심"],["Szczęśliwego Nowego Roku","새해 복 많이 받으세요","życzę가 생략된 생격"]],
+  c: [["mina.po.polsku","Codziennie dziesięć słów!","매일 단어 열 개!",510]] },
+);

@@ -1942,3 +1942,4 @@ body .kc-cell b, body .kana-link b { font-size: 20px; }
 body .v-book .vb-go { font-size: 22px; }
 body .v-book .vb-ico { font-size: 24px; }
 body .gm-top .x, body .quiz-top .x { font-size: 20px; }
+body #view .f-logo, body #view .ls-unit h1, body #view .ls-jump h1 { font-size: 20px !important; }
