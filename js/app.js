@@ -2592,10 +2592,12 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
   }
   const kwChips = (keywords) => `<div class="kw-box">${keywords.map(([de, ko]) => `<button class="kw" data-say="${esc(de.replace(/…/g, ""))}"><b>${esc(de)}</b><span>${esc(ko)}</span></button>`).join("")}</div>`;
 
+  // 녹음이 없어 소리를 뺀 상황인지 (첫 표현으로 판단)
+  const sitQuiet = (s) => Speech.mute || !Speech.can(s.phrases[0][0]);
   function situation(id, tab, sub) {
     const s = SITUATIONS.find((x) => x.id === id);
     if (!s) return (location.hash = "#/talk");
-    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"]].concat(Speech.mute ? [] : [["listen", "듣고 뜻"], ["dictation", "받아쓰기"]]);
+    const tabs = [["dialog", "상황별 대화"], ["phrases", "표현"]].concat(sitQuiet(s) ? [] : [["listen", "듣고 뜻"], ["dictation", "받아쓰기"]]);
     if (!tabs.some((t) => t[0] === tab) && tab !== "roleplay") tab = "dialog";
     if (tab === "roleplay") tab = "dialog";
     view.innerHTML = `
@@ -2722,9 +2724,9 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       <div class="card" style="margin-bottom:14px">
         <div class="row-between"><b style="font-size:17px">${di + 1}. ${esc(g.title)}</b><span class="chip">${di + 1} / ${s.dialogues.length}</span></div>
         <div class="scene">${esc(g.scene)}</div>
-        <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 ${Speech.mute ? "" : `<span style="font-weight:400">(누르면 들려요)</span>`}</div>
+        <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 ${sitQuiet(s) ? "" : `<span style="font-weight:400">(누르면 들려요)</span>`}</div>
         ${kwChips(g.keywords)}
-        <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll">▶ 대화 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div>
+        <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll"${sitQuiet(s) ? ' style="display:none"' : ""}>▶ 대화 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div>
         <button class="btn btn-ghost btn-sm btn-block" id="copyMine" style="margin-top:8px">✍️ 모든 대사 따라 쓰기</button>
       </div>
       <div class="dlg" id="dlg">${lines.map((l, i) => `

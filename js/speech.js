@@ -358,6 +358,7 @@ window.Speech = (function () {
       hush = new Set();
       [...(VOCAB.B2 || []), ...(VOCAB.C1 || [])].forEach((w) => { hush.add(w.de); hush.add(w.ex); });
       (window.GRAMMAR || []).filter((g) => g.level === "B2" || g.level === "C1").forEach((g) => g.sections.forEach((s) => (s.examples || []).forEach((e) => hush.add(e[0]))));
+      (window.SITUATIONS || []).filter((x) => x.level === "C1").forEach((x) => { x.phrases.forEach((e) => hush.add(e[0])); x.dialogues.forEach((d) => { d.keywords.forEach((k) => hush.add(k[0])); d.lines.forEach((l) => hush.add(l.de || l.model)); }); });
     }
     return !hush.has(text) || recorded.has(hashText(text));
   }
