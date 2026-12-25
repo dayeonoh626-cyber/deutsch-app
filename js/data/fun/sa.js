@@ -71,6 +71,60 @@ window.FUN_VOCAB(`
 भाषा|언어|संस्कृतं प्राचीना भाषा अस्ति। {sanskritam prachina bhasha asti}|산스크리트는 오래된 언어예요.|bhasha
 गणितम्|수학|गणितं कठिनम् अस्ति। {ganitam kathinam asti}|수학은 어려워요.|ganitam
 स्मृतिः|기억|मम स्मृतिः दुर्बला अस्ति। {mama smritih durbala asti}|제 기억력은 약해요.|smritih
+# day
+माता|어머니|एषा मम माता। {esha mama mata}|우리 어머니예요.|mata
+पिता|아버지|एषः मम पिता। {eshah mama pita}|우리 아버지예요.|pita
+बालः|아이|बालः स्वपिति। {balah svapiti}|아이가 자요.|balah
+नाम|이름|मम नाम मीना। {mama nama mina}|제 이름은 미나예요.|nama
+मनुष्यः|사람|सः उत्तमः मनुष्यः। {sah uttamah manushyah}|좋은 사람이에요.|manushyah
+चत्वारि|넷|चत्वारि मित्राणि {chatvari mitrani}|친구 네 명|chatvari
+पञ्च|다섯|पञ्च मित्राणि {pancha mitrani}|친구 다섯 명|pancha
+दश|열|दश मित्राणि {dasha mitrani}|친구 열 명|dasha
+रक्तम्|빨간|रक्तं पुष्पम् {raktam pushpam}|빨간 꽃|raktam
+नीलम्|파란|नीलम् आकाशम् {nilam akasham}|파란 하늘|nilam
+श्वेतम्|하얀|श्वेतं गृहम् {shvetam griham}|하얀 집|shvetam
+कृष्णः|검은|कृष्णः बिडालः {krishnah bidalah}|검은 고양이|krishnah
+हरितः|초록색의|हरितः वृक्षः {haritah vrikshah}|초록 나무|haritah
+विशालम्|큰|गृहं विशालम् अस्ति। {griham vishalam asti}|큰 집이에요.|vishalam
+लघु|작은|गृहं लघु अस्ति। {griham laghu asti}|작은 집이에요.|laghu
+नूतनम्|새로운|पुस्तकं नूतनम् अस्ति। {pustakam nutanam asti}|새 책이에요.|nutanam
+उष्णम्|뜨거운|जलम् उष्णम् अस्ति। {jalam ushnam asti}|물이 뜨거워요.|ushnam
+शीतलम्|차가운|जलं शीतलम् अस्ति। {jalam shitalam asti}|물이 차가워요.|shitalam
+चन्द्रः|달|चन्द्रः सुन्दरः अस्ति। {chandrah sundarah asti}|달이 아름다워요.|chandrah
+तारा|별|अहं तारां पश्यामि। {aham taram pashyami}|별이 보여요.|tara
+वर्षा|비|वर्षा भवति। {varsha bhavati}|비가 와요.|varsha
+वायुः|바람|वायुः वेगेन वहति। {vayuh vegena vahati}|바람이 세요.|vayuh
+आकाशम्|하늘|आकाशं नीलम् अस्ति। {akasham nilam asti}|하늘이 파래요.|akasham
+समुद्रः|바다|अहं समुद्रं पश्यामि। {aham samudram pashyami}|바다가 보여요.|samudrah
+पर्वतः|산|पर्वतः उन्नतः अस्ति। {parvatah unnatah asti}|산이 높아요.|parvatah
+वृक्षः|나무|वृक्षः विशालः अस्ति। {vrikshah vishalah asti}|나무가 커요.|vrikshah
+पुष्पम्|꽃|पुष्पं सुन्दरम् अस्ति। {pushpam sundaram asti}|꽃이 예뻐요.|pushpam
+कुक्कुरः|개|कुक्कुरः लघुः अस्ति। {kukkurah laghuh asti}|개가 작아요.|kukkurah
+बिडालः|고양이|बिडालः स्वपिति। {bidalah svapiti}|고양이가 자요.|bidalah
+खगः|새|खगः गायति। {khagah gayati}|새가 노래해요.|khagah
+मत्स्यः|물고기|मत्स्यः विशालः अस्ति। {matsyah vishalah asti}|물고기가 커요.|matsyah
+आम्रम्|망고|आम्रं मधुरम् अस्ति। {amram madhuram asti}|망고가 달아요.|amram
+दुग्धम्|우유|अहं दुग्धं पिबामि। {aham dugdham pibami}|저는 우유를 마셔요.|dugdham
+मधु|꿀|अहं मधु खादामि। {aham madhu khadami}|저는 꿀을 먹어요.|madhu
+लवणम्|소금|कृपया लवणं यच्छतु। {kripaya lavanam yachchhatu}|소금 주세요.|lavanam
+शर्करा|설탕|शर्करा मधुरा अस्ति। {sharkara madhura asti}|설탕이 달아요.|sharkara
+प्रभातम्|아침|प्रभातं सुन्दरम् अस्ति। {prabhatam sundaram asti}|아침이 아름다워요.|prabhatam
+रात्रिः|밤|रात्रिः शान्ता अस्ति। {ratrih shanta asti}|밤이 조용해요.|ratrih
+श्वः|내일|श्वः मिलामः। {shvah milamah}|내일 봐요.|shvah
+अधुना|지금|अहम् अधुना गच्छामि। {aham adhuna gachchhami}|저는 지금 가요.|adhuna
+हस्तः|손|मम हस्तः शीतलः अस्ति। {mama hastah shitalah asti}|손이 차가워요.|hastah
+नेत्रम्|눈 (신체)|तव नेत्रे सुन्दरे स्तः। {tava netre sundare stah}|눈이 예뻐요.|netram
+शिरः|머리|मम शिरसि वेदना अस्ति। {mama shirasi vedana asti}|머리가 아파요.|shirah
+हृदयम्|마음, 심장|तव हृदयं मृदु अस्ति। {tava hridayam mridu asti}|당신은 마음이 부드러워요.|hridayam
+द्वारम्|문|द्वारम् उद्घाटितम् अस्ति। {dvaram udghatitam asti}|문이 열려 있어요.|dvaram
+मार्गः|길|मार्गः दीर्घः अस्ति। {margah dirghah asti}|길이 길어요.|margah
+विद्यालयः|학교|अहं विद्यालयं गच्छामि। {aham vidyalayam gachchhami}|저는 학교에 가요.|vidyalayah
+शाटिका|사리, 여자 옷|शाटिका नूतना अस्ति। {shatika nutana asti}|사리가 새것이에요.|shatika
+गीतम्|노래|अहं गीतं शृणोमि। {aham gitam shrinomi}|저는 노래를 들어요.|gitam
+प्रेम|사랑|प्रेम सुन्दरम् अस्ति। {prema sundaram asti}|사랑은 아름다워요.|prema
+किमर्थम्|왜|किमर्थं हसति भवान्? {kimartham hasati bhavan}|왜 웃어요?|kimartham
+कः|누구|भवान् कः? {bhavan kah}|누구세요?|kah
+कदा|언제|भवान् कदा गच्छति? {bhavan kada gachchhati}|언제 가요?|kada
 `);
 window.FUN_TALK(`
 P कृपया काफीं ददातु। {kripaya kaphim dadatu}|मूल्यं कियत्? {mulyam kiyat}|पत्रेण दातुं शक्यते वा? {patrena datum shakyate va}|अत्र किम् उत्तमम्? {atra kim uttamam}|अति मधुरम्! {ati madhuram}|कृपया मूल्यपत्रं ददातु। {kripaya mulyapatram dadatu}

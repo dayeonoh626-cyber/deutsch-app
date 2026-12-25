@@ -73,6 +73,61 @@ window.FUN_VOCAB(`
 ترجمہ|번역|ترجمہ تیار ہے۔ {tarjuma tayyar hai}|번역이 다 됐어요.|tarjuma
 مشین|기계|مشین کام کر رہی ہے۔ {machine kaam kar rahi hai}|기계가 일하고 있어요.|machine
 تلاش|검색, 찾기|میری تلاش جاری ہے۔ {meri talash jari hai}|저는 아직 찾는 중이에요.|talash
+# day
+ماں|어머니|یہ میری ماں ہیں۔ {yeh meri maan hain}|우리 어머니예요.|maan
+باپ|아버지|یہ میرے باپ ہیں۔ {yeh mere baap hain}|우리 아버지예요.|baap
+بچہ|아이|بچہ سو رہا ہے۔ {bachcha so raha hai}|아이가 자요.|bachcha
+نام|이름|میرا نام مینا ہے۔ {mera naam Mina hai}|제 이름은 미나예요.|naam
+آدمی|사람|وہ اچھا آدمی ہے۔ {woh achcha aadmi hai}|좋은 사람이에요.|aadmi
+چار|넷|چار دوست {chaar dost}|친구 네 명|chaar
+پانچ|다섯|پانچ دوست {paanch dost}|친구 다섯 명|paanch
+دس|열|دس دوست {das dost}|친구 열 명|das
+لال|빨간|لال پھول {laal phool}|빨간 꽃|laal
+نیلا|파란|نیلا آسمان {neela aasman}|파란 하늘|neela
+سفید|하얀|سفید گھر {safed ghar}|하얀 집|safed
+کالا|검은|کالی بلی {kaali billi}|검은 고양이|kaala
+ہرا|초록색의|ہرا درخت {hara darakht}|초록 나무|hara
+بڑا|큰|یہ بڑا گھر ہے۔ {yeh bara ghar hai}|큰 집이에요.|bara
+چھوٹا|작은|یہ چھوٹا گھر ہے۔ {yeh chhota ghar hai}|작은 집이에요.|chhota
+نیا|새로운|یہ نئی کتاب ہے۔ {yeh nayi kitaab hai}|새 책이에요.|naya
+گرم|뜨거운|پانی گرم ہے۔ {pani garam hai}|물이 뜨거워요.|garam
+ٹھنڈا|차가운|پانی ٹھنڈا ہے۔ {pani thanda hai}|물이 차가워요.|thanda
+سورج|해|سورج چمک رہا ہے۔ {sooraj chamak raha hai}|해가 빛나요.|sooraj
+چاند|달|چاند خوبصورت ہے۔ {chaand khubsurat hai}|달이 아름다워요.|chaand
+ستارہ|별|مجھے ایک ستارہ نظر آ رہا ہے۔ {mujhe ek sitara nazar aa raha hai}|별이 보여요.|sitara
+بارش|비|بارش ہو رہی ہے۔ {baarish ho rahi hai}|비가 와요.|baarish
+ہوا|바람|ہوا تیز ہے۔ {hawa tez hai}|바람이 세요.|hawa
+آسمان|하늘|آسمان نیلا ہے۔ {aasman neela hai}|하늘이 파래요.|aasman
+سمندر|바다|مجھے سمندر نظر آ رہا ہے۔ {mujhe samandar nazar aa raha hai}|바다가 보여요.|samandar
+درخت|나무|درخت بڑا ہے۔ {darakht bara hai}|나무가 커요.|darakht
+پھول|꽃|پھول خوبصورت ہے۔ {phool khubsurat hai}|꽃이 예뻐요.|phool
+کتا|개|کتا چھوٹا ہے۔ {kutta chhota hai}|개가 작아요.|kutta
+بلی|고양이|بلی سو رہی ہے۔ {billi so rahi hai}|고양이가 자요.|billi
+پرندہ|새|پرندہ گا رہا ہے۔ {parinda ga raha hai}|새가 노래해요.|parinda
+مچھلی|물고기|مچھلی بڑی ہے۔ {machhli bari hai}|물고기가 커요.|machhli
+سیب|사과|سیب میٹھا ہے۔ {seb meetha hai}|사과가 달아요.|seb
+دودھ|우유|میں دودھ پیتی ہوں۔ {main doodh peeti hun}|저는 우유를 마셔요.|doodh
+انڈا|달걀|میں انڈا کھاتی ہوں۔ {main anda khaati hun}|저는 달걀을 먹어요.|anda
+نمک|소금|نمک دیجیے۔ {namak dijiye}|소금 주세요.|namak
+پھل|과일|پھل میٹھا ہے۔ {phal meetha hai}|과일이 달아요.|phal
+صبح|아침|صبح خوبصورت ہے۔ {subah khubsurat hai}|아침이 아름다워요.|subah
+رات|밤|رات خاموش ہے۔ {raat khamosh hai}|밤이 조용해요.|raat
+ابھی|지금|میں ابھی جا رہی ہوں۔ {main abhi ja rahi hun}|저는 지금 가요.|abhi
+ہاتھ|손|میرا ہاتھ ٹھنڈا ہے۔ {mera haath thanda hai}|손이 차가워요.|haath
+آنکھ|눈 (신체)|آپ کی آنکھیں خوبصورت ہیں۔ {aap ki aankhen khubsurat hain}|눈이 예뻐요.|aankh
+سر|머리|میرے سر میں درد ہے۔ {mere sar mein dard hai}|머리가 아파요.|sar
+دل|마음, 심장|آپ کا دل بہت اچھا ہے۔ {aap ka dil bahut achcha hai}|당신은 마음이 참 고와요.|dil
+کتاب|책|میں کتاب پڑھتی ہوں۔ {main kitaab parhti hun}|저는 책을 읽어요.|kitaab
+دروازہ|문|دروازہ کھلا ہے۔ {darwaza khula hai}|문이 열려 있어요.|darwaza
+راستہ|길|راستہ لمبا ہے۔ {raasta lamba hai}|길이 길어요.|raasta
+شہر|도시|شہر بڑا ہے۔ {shehr bara hai}|도시가 커요.|shehr
+اسکول|학교|میں اسکول جاتی ہوں۔ {main school jaati hun}|저는 학교에 가요.|school
+کپڑے|옷|کپڑے نئے ہیں۔ {kapre naye hain}|옷이 새것이에요.|kapre
+موسیقی|음악|میں موسیقی سنتی ہوں۔ {main mauseeqi sunti hun}|저는 음악을 들어요.|mauseeqi
+محبت|사랑|محبت خوبصورت ہے۔ {muhabbat khubsurat hai}|사랑은 아름다워요.|muhabbat
+کیوں|왜|آپ کیوں ہنس رہے ہیں؟ {aap kyun hans rahe hain}|왜 웃어요?|kyun
+کون|누구|آپ کون ہیں؟ {aap kaun hain}|누구세요?|kaun
+کب|언제|آپ کب جا رہے ہیں؟ {aap kab ja rahe hain}|언제 가요?|kab
 `);
 window.FUN_TALK(`
 P ایک کافی دیجیے۔ {ek coffee dijiye}|یہ کتنے کا ہے؟ {yeh kitne ka hai}|کیا کارڈ چلے گا؟ {kya card chalega}|آپ کیا تجویز کریں گے؟ {aap kya tajweez karenge}|بہت مزیدار ہے! {bahut mazedar hai}|بل دیجیے۔ {bill dijiye}

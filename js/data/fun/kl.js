@@ -62,6 +62,29 @@ assi|사진, 그림|Assi kusanarpoq.|사진이 예뻐요.
 oqaaseq|말, 단어|Oqaaseq takivoq.|단어가 길어요.
 timmisartoq|비행기 (나는 것)|Timmisartoq angivoq.|비행기가 커요.
 biili|자동차|Biili sukkavoq.|자동차가 빨라요.
+# day
+ataaseq|하나|Ataaseq, marluk, pingasut!|하나, 둘, 셋!
+marluk|둘|Kaffi marluk!|커피 둘이요!
+pingasut|셋|Qimmit pingasut|개 세 마리
+sisamat|넷|Qimmit sisamat|개 네 마리
+tallimat|다섯|Qimmit tallimat|개 다섯 마리
+qulit|열|Qimmit qulit|개 열 마리
+qaammat|달|Qaammat kusanarpoq.|달이 아름다워요.
+ulloriaq|별|Ulloriaq kusanarpoq.|별이 아름다워요.
+qaqqaq|산|Qaqqaq angivoq.|산이 커요.
+aalisagaq|물고기|Aalisagaq mamarpoq.|생선이 맛있어요.
+timmiaq|새|Timmiaq mikivoq.|새가 작아요.
+aput|눈 (날씨)|Aput qaqorpoq.|눈이 하얘요.
+anori|바람|Anorlerpoq.|바람이 불어요.
+sialuk|비|Siallerpoq.|비가 와요.
+ullumi|오늘|Ullumi seqinnerpoq.|오늘 해가 나요.
+aqagu|내일|Aqagu takuss!|내일 봐!
+naasoq|꽃|Naasoq kusanarpoq.|꽃이 예뻐요.
+illoqarfik|도시|Illoqarfik angivoq.|도시가 커요.
+atuarfik|학교|Atuarfik angivoq.|학교가 커요.
+immuk|우유|Immuk nillerpoq.|우유가 차가워요.
+matu|문|Matu ammavoq.|문이 열려 있어요.
+unnuaq|밤|Unnuaq kusanarpoq.|밤이 아름다워요.
 `);
 window.FUN_TALK(`
 P Aluu!|Qanoq ippit?|Ajunngilanga.|Qanoq ateqarpit?|Tikilluarit!|Takuss!

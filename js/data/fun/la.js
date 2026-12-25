@@ -75,6 +75,60 @@ imago|그림, 이미지|Imago clara est.|이미지가 선명해요.
 memoria|기억, 메모리|Memoria plena est.|메모리가 가득 찼어요.
 quaerere|찾다, 검색하다|Verbum quaerere volo.|단어를 찾고 싶어요.
 fons|샘, 출처|Fontem semper quaere.|항상 출처를 찾아봐.
+# day
+mater|어머니|Haec est mater mea.|우리 어머니예요.
+pater|아버지|Hic est pater meus.|우리 아버지예요.
+puer|소년|Puer dormit.|소년이 자요.
+nomen|이름|Nomen mihi est Mina.|제 이름은 미나예요.
+homo|사람|Homo bonus est.|좋은 사람이에요.
+quattuor|넷|quattuor amici|친구 네 명
+quinque|다섯|quinque amici|친구 다섯 명
+decem|열|decem amici|친구 열 명
+ruber|빨간|flos ruber|빨간 꽃
+caeruleus|파란|caelum caeruleum|파란 하늘
+albus|하얀|domus alba|하얀 집
+niger|검은|feles nigra|검은 고양이
+viridis|초록색의|arbor viridis|초록 나무
+magnus|큰|Domus magna est.|큰 집이에요.
+parvus|작은|Domus parva est.|작은 집이에요.
+novus|새로운|Liber novus est.|새 책이에요.
+calidus|뜨거운|Aqua calida est.|물이 뜨거워요.
+frigidus|차가운|Aqua frigida est.|물이 차가워요.
+sol|해|Sol lucet.|해가 빛나요.
+luna|달|Luna pulchra est.|달이 아름다워요.
+stella|별|Stellam video.|별이 보여요.
+pluvia|비|Pluit. Pluvia venit.|비가 내려요. 비가 와요.
+ventus|바람|Ventus magnus est.|바람이 세요.
+caelum|하늘|Caelum caeruleum est.|하늘이 파래요.
+mare|바다|Mare video.|바다가 보여요.
+mons|산|Mons altus est.|산이 높아요.
+arbor|나무|Arbor magna est.|나무가 커요.
+flos|꽃|Flos pulcher est.|꽃이 예뻐요.
+feles|고양이|Feles dormit.|고양이가 자요.
+avis|새|Avis cantat.|새가 노래해요.
+piscis|물고기|Piscis magnus est.|물고기가 커요.
+malum|사과|Malum dulce est.|사과가 달아요.
+lac|우유|Lac bibo.|저는 우유를 마셔요.
+ovum|달걀|Ovum edo.|저는 달걀을 먹어요.
+sal|소금|Da mihi salem, quaeso.|소금 주세요.
+fructus|과일|Fructus dulcis est.|과일이 달아요.
+mane|아침|Mane pulchrum est.|아침이 아름다워요.
+nox|밤|Nox tranquilla est.|밤이 조용해요.
+cras|내일|Cras te videbo.|내일 당신을 볼 거예요.
+nunc|지금|Nunc eo.|저는 지금 가요.
+manus|손|Manus mea frigida est.|손이 차가워요.
+oculus|눈 (신체)|Oculi tui pulchri sunt.|눈이 예뻐요.
+caput|머리|Caput mihi dolet.|머리가 아파요.
+cor|마음, 심장|Cor calidum habes.|마음이 따뜻해요.
+ianua|문|Ianua aperta est.|문이 열려 있어요.
+urbs|도시|Urbs magna est.|도시가 커요.
+schola|학교|Ad scholam eo.|저는 학교에 가요.
+vestis|옷|Vestis nova est.|옷이 새것이에요.
+musica|음악|Musicam audio.|저는 음악을 들어요.
+amor|사랑|Amor pulcher est.|사랑은 아름다워요.
+cur|왜|Cur rides?|왜 웃어요?
+quis|누구|Quis es?|누구세요?
+quando|언제|Quando is?|언제 가요?
 `);
 window.FUN_TALK(`
 P Da mihi cafeam, quaeso.|Quanti constat?|Licetne charta solvere?|Quid hic bonum est?|Optime sapit!|Rationem, quaeso.

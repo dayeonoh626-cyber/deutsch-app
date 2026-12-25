@@ -77,6 +77,63 @@ window.FUN_VOCAB(`
 अनुवाद|번역|इसका अनुवाद करो। {iska anuvaad karo}|이거 번역해 줘.|anuvaad
 डाउनलोड करना|내려받다|ऐप डाउनलोड करो। {aip daaunlod karo}|앱을 내려받아.|daaunlod karna
 स्रोत|출처|स्रोत देख लो। {srot dekh lo}|출처를 확인해.|srot
+# day
+माँ|어머니|यह मेरी माँ हैं। {yah meri maan hain}|우리 어머니예요.|maan
+पिता|아버지|यह मेरे पिता हैं। {yah mere pita hain}|우리 아버지예요.|pita
+बच्चा|아이|बच्चा सो रहा है। {bachcha so raha hai}|아이가 자요.|bachcha
+नाम|이름|मेरा नाम मीना है। {mera naam mina hai}|제 이름은 미나예요.|naam
+आदमी|사람|वह अच्छा आदमी है। {vah achchha aadmi hai}|좋은 사람이에요.|aadmi
+चार|넷|चार दोस्त {chaar dost}|친구 네 명|chaar
+पाँच|다섯|पाँच दोस्त {paanch dost}|친구 다섯 명|paanch
+दस|열|दस दोस्त {das dost}|친구 열 명|das
+लाल|빨간|लाल फूल {laal phool}|빨간 꽃|laal
+नीला|파란|नीला आसमान {neela aasmaan}|파란 하늘|neela
+सफ़ेद|하얀|सफ़ेद घर {safed ghar}|하얀 집|safed
+काला|검은|काली बिल्ली {kaali billi}|검은 고양이|kaala
+हरा|초록색의|हरा पेड़ {hara ped}|초록 나무|hara
+बड़ा|큰|यह बड़ा घर है। {yah bada ghar hai}|큰 집이에요.|bada
+छोटा|작은|यह छोटा घर है। {yah chhota ghar hai}|작은 집이에요.|chhota
+नया|새로운|यह नई किताब है। {yah nai kitaab hai}|새 책이에요.|naya
+गरम|뜨거운|पानी गरम है। {paani garam hai}|물이 뜨거워요.|garam
+ठंडा|차가운|पानी ठंडा है। {paani thanda hai}|물이 차가워요.|thanda
+सूरज|해|सूरज चमक रहा है। {sooraj chamak raha hai}|해가 빛나요.|sooraj
+चाँद|달|चाँद सुंदर है। {chaand sundar hai}|달이 아름다워요.|chaand
+तारा|별|मुझे एक तारा दिख रहा है। {mujhe ek taara dikh raha hai}|별이 보여요.|taara
+बारिश|비|बारिश हो रही है। {baarish ho rahi hai}|비가 와요.|baarish
+हवा|바람|हवा तेज़ है। {hava tez hai}|바람이 세요.|hava
+आसमान|하늘|आसमान नीला है। {aasmaan neela hai}|하늘이 파래요.|aasmaan
+समुद्र|바다|मुझे समुद्र दिख रहा है। {mujhe samudra dikh raha hai}|바다가 보여요.|samudra
+पहाड़|산|पहाड़ ऊँचा है। {pahaad ooncha hai}|산이 높아요.|pahaad
+पेड़|나무|पेड़ बड़ा है। {ped bada hai}|나무가 커요.|ped
+फूल|꽃|फूल सुंदर है। {phool sundar hai}|꽃이 예뻐요.|phool
+कुत्ता|개|कुत्ता छोटा है। {kutta chhota hai}|개가 작아요.|kutta
+बिल्ली|고양이|बिल्ली सो रही है। {billi so rahi hai}|고양이가 자요.|billi
+चिड़िया|새|चिड़िया गा रही है। {chidiya ga rahi hai}|새가 노래해요.|chidiya
+मछली|물고기|मछली बड़ी है। {machhli badi hai}|물고기가 커요.|machhli
+सेब|사과|सेब मीठा है। {seb meetha hai}|사과가 달아요.|seb
+दूध|우유|मैं दूध पीती हूँ। {main doodh peeti hoon}|저는 우유를 마셔요.|doodh
+अंडा|달걀|मैं अंडा खाती हूँ। {main anda khaati hoon}|저는 달걀을 먹어요.|anda
+नमक|소금|नमक दीजिए। {namak deejie}|소금 주세요.|namak
+फल|과일|फल मीठा है। {phal meetha hai}|과일이 달아요.|phal
+सुबह|아침|सुबह सुंदर है। {subah sundar hai}|아침이 아름다워요.|subah
+रात|밤|रात शांत है। {raat shaant hai}|밤이 조용해요.|raat
+आने वाला कल|내일 (다가오는 날)|कल मिलते हैं! {kal milte hain}|내일 봐요!|aane vaala kal
+अभी|지금|मैं अभी जा रही हूँ। {main abhi ja rahi hoon}|저는 지금 가요.|abhi
+हाथ|손|मेरा हाथ ठंडा है। {mera haath thanda hai}|손이 차가워요.|haath
+आँख|눈 (신체)|आपकी आँखें सुंदर हैं। {aapki aankhen sundar hain}|눈이 예뻐요.|aankh
+सिर|머리|मेरे सिर में दर्द है। {mere sir mein dard hai}|머리가 아파요.|sir
+दिल|마음, 심장|आपका दिल बहुत अच्छा है। {aapka dil bahut achchha hai}|당신은 마음이 참 고와요.|dil
+किताब|책|मैं किताब पढ़ती हूँ। {main kitaab padhti hoon}|저는 책을 읽어요.|kitaab
+दरवाज़ा|문|दरवाज़ा खुला है। {darvaaza khula hai}|문이 열려 있어요.|darvaaza
+रास्ता|길|रास्ता लंबा है। {raasta lamba hai}|길이 길어요.|raasta
+शहर|도시|शहर बड़ा है। {shahar bada hai}|도시가 커요.|shahar
+स्कूल|학교|मैं स्कूल जाती हूँ। {main skool jaati hoon}|저는 학교에 가요.|skool
+कपड़े|옷|कपड़े नए हैं। {kapde nae hain}|옷이 새것이에요.|kapde
+संगीत|음악|मैं संगीत सुनती हूँ। {main sangeet sunti hoon}|저는 음악을 들어요.|sangeet
+प्यार|사랑|प्यार सुंदर है। {pyaar sundar hai}|사랑은 아름다워요.|pyaar
+क्यों|왜|आप क्यों हँस रहे हैं? {aap kyon hans rahe hain}|왜 웃어요?|kyon
+कौन|누구|आप कौन हैं? {aap kaun hain}|누구세요?|kaun
+कब|언제|आप कब जा रहे हैं? {aap kab ja rahe hain}|언제 가요?|kab
 `);
 window.FUN_TALK(`
 P एक कॉफ़ी दीजिए। {ek kofi deejie}|कितने का है? {kitne ka hai}|कार्ड चलेगा? {kaard chalega}|यहाँ क्या अच्छा है? {yahaan kya achchha hai}|बहुत स्वादिष्ट! {bahut svaadisht}|बिल दीजिए। {bil deejie}

@@ -706,7 +706,9 @@
      레벨마다 레슨이 정해진 개수만큼 있어요 (새 단어 20개씩). A1을 다 끝내면 자동으로 A2로.
      레슨 하나 = 새 단어 → 단어 퀴즈 → 문법 → 회화 → 듣기 → 복습 (약 30분 정도 분량).
      단어·문법 탭에서 따로 공부한 건 레슨 진도에는 안 들어가고, 학습 기록(외운 단어·오답·문법 익힘)에만 남아요. */
-  const WPL = 20; // 레슨 하나에 새 단어 수 (예전 10 → 20)
+  // 레슨 하나에 새 단어 수 (예전 10 → 20). "가볍게" 코스는 5~8개씩 짧게, 레슨이 15개 이상 나오게
+  const LIGHT = !!(VOCAB.FUN || []).length;
+  const WPL = LIGHT ? Math.max(5, Math.min(8, Math.floor((VOCAB.FUN.length - 1) / 14))) : 20;
   /* 레슨 단계 선 아이콘 (탭바와 같은 굵기) */
   const STEP_ICO = {
     learn: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>`,
@@ -725,7 +727,7 @@
     { id: "talk", emo: "💬", t: "회화", min: 12, c: "#2FB57C" },
     { id: "listen", emo: "🎧", t: "듣기", min: 6, c: "#3A8DFF" },
     { id: "review", emo: "🔁", t: "복습", min: 8, c: "#E2559C" },
-  ].filter((st) => st.id !== "listen" || !Speech.mute);
+  ].filter((st) => st.id !== "listen" || !Speech.mute).map((st) => (LIGHT ? { ...st, min: Math.ceil(st.min / 2) } : st));
   const courseLevels = () => LEVELS.filter((l) => (VOCAB[l] || []).length);
   const lessonsIn = (lv) => Math.ceil((VOCAB[lv] || []).length / WPL);
   function course() {
@@ -874,7 +876,7 @@
       </section>
 
       ${(() => { const fin = lvs; return fin.length ? `<div class="lf-box"><div class="lf-h"><b>🏁 레벨 마무리 테스트</b></div><div class="lf-row">${fin.map((l) => `<a class="lf-chip" href="#/vocab/final/${l}"><b>${lvName(l)}</b><small>${(S.finalBest || {})[l] != null ? S.finalBest[l] + "%" : "도전"}</small></a>`).join("")}</div></div>` : ""; })()}
-      ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${C.lv} 코스를 모두 끝냈어요!</b><p class="small muted">위에서 다른 레벨을 골라 이어가세요.</p></div>` : `
+      ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${lvName(C.lv)} 코스를 모두 끝냈어요!</b><p class="small muted">위에서 다른 레벨을 골라 이어가세요.</p></div>` : `
       <div class="ls-path-h"><span>오늘의 순서</span><span>${STEPS.length}단계${left ? ` · 약 ${left}분` : ""}</span></div>
       <div class="ls-path">
         ${STEPS.map((st, i) => `
@@ -903,7 +905,7 @@
     $("#lsJump").onclick = () => {
       const back = document.createElement("div");
       back.className = "jump-sheet";
-      back.innerHTML = `<div class="js-card"><div class="row-between"><b>${C.lv} 레슨 고르기</b><button class="x" aria-label="닫기">✕</button></div>
+      back.innerHTML = `<div class="js-card"><div class="row-between"><b>${lvName(C.lv)} 레슨 고르기</b><button class="x" aria-label="닫기">✕</button></div>
         <p class="small muted" style="margin:4px 0 10px">✓ 끝낸 레슨 · 원하는 번호로 되돌아가거나 미리 갈 수 있어요</p>
         <div class="js-grid">${Array.from({ length: total }, (_, k) => `<button data-k="${k}" class="${k < doneN ? "done" : ""} ${k === atK ? "on" : ""}">${k < doneN ? "✓" : ""}${k + 1}</button>`).join("")}</div></div>`;
       document.body.appendChild(back);
@@ -967,7 +969,7 @@
           ${(x.examples || []).slice(0, 2).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div>${rdT(t)}<div class="small">${esc(k || "")}</div></div>${keepBtn(t, k, "문법 예문")}</div>`).join("")}</div>`).join("");
         view.innerHTML = `
           <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:0%"></i></div><span class="count">설명</span></div>
-          <div class="gi-head"><span class="gi-emo">${g.emoji || "🧠"}</span><div><small>오늘의 문법 · ${esc(g.level || "")}</small><h2>${esc(g.title)}</h2>${g.sub ? `<p class="muted">${esc(g.sub)}</p>` : ""}</div></div>
+          <div class="gi-head"><span class="gi-emo">${g.emoji || "🧠"}</span><div><small>오늘의 문법 · ${esc(lvName(g.level || ""))}</small><h2>${esc(g.title)}</h2>${g.sub ? `<p class="muted">${esc(g.sub)}</p>` : ""}</div></div>
           ${secs}
           <button class="btn btn-block" id="giGo" style="margin-top:14px">이해했어요, 예문 따라 쓰기 →</button>
           <a class="btn btn-ghost btn-block" href="#/grammar/${g.id}" style="margin-top:8px">자세한 설명 보기</a>`;

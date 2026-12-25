@@ -72,6 +72,59 @@ window.FUN_VOCAB(`
 μέγας|큰 (megabyte의 mega)|ὁ ἵππος μέγας ἐστίν. {ho hippos megas estin}|말이 커요.|megas
 σύστημα|짜임, 체계 (system의 뿌리)|τὸ σύστημα μέγα ἐστίν. {to sustema mega estin}|체계가 커요.|sustema
 κρυπτός|숨겨진 (암호 crypto의 뿌리)|ὁ λόγος κρυπτός ἐστιν. {ho logos kruptos estin}|말은 숨겨져 있어요.|kruptos
+# day
+μήτηρ|어머니|αὕτη ἐστὶν ἡ μήτηρ μου. {haute estin he meter mou}|우리 어머니예요.|meter
+πατήρ|아버지|οὗτός ἐστιν ὁ πατήρ μου. {houtos estin ho pater mou}|우리 아버지예요.|pater
+παιδίον|아이|τὸ παιδίον καθεύδει. {to paidion katheudei}|아이가 자요.|paidion
+ὄνομα|이름|ὄνομά μοί ἐστι Μίνα. {onoma moi esti Mina}|제 이름은 미나예요.|onoma
+ἄνθρωπος|사람|ἀγαθὸς ἄνθρωπός ἐστιν. {agathos anthropos estin}|좋은 사람이에요.|anthropos
+τέτταρες|넷|τέτταρες φίλοι {tettares philoi}|친구 네 명|tettares
+πέντε|다섯|πέντε φίλοι {pente philoi}|친구 다섯 명|pente
+δέκα|열|δέκα φίλοι {deka philoi}|친구 열 명|deka
+ἐρυθρός|빨간|ἄνθος ἐρυθρόν {anthos eruthron}|빨간 꽃|eruthros
+κυανοῦς|파란|οὐρανὸς κυανοῦς {ouranos kuanous}|파란 하늘|kuanous
+λευκός|하얀|οἰκία λευκή {oikia leuke}|하얀 집|leukos
+μέλας|검은|αἴλουρος μέλας {ailouros melas}|검은 고양이|melas
+χλωρός|초록색의|δένδρον χλωρόν {dendron chloron}|초록 나무|chloros
+καινός|새로운|τὸ βιβλίον καινόν ἐστιν. {to biblion kainon estin}|새 책이에요.|kainos
+θερμός|뜨거운|τὸ ὕδωρ θερμόν ἐστιν. {to hudor thermon estin}|물이 뜨거워요.|thermos
+ψυχρός|차가운|τὸ ὕδωρ ψυχρόν ἐστιν. {to hudor psuchron estin}|물이 차가워요.|psuchros
+σελήνη|달|ἡ σελήνη καλή ἐστιν. {he selene kale estin}|달이 아름다워요.|selene
+ἀστήρ|별|ἀστέρα ὁρῶ. {astera horo}|별이 보여요.|aster
+ὑετός|비|ὕει. ὁ ὑετὸς πολύς ἐστιν. {huei. ho huetos polus estin}|비가 내려요. 비가 많이 와요.|huetos
+ἄνεμος|바람|ὁ ἄνεμος μέγας ἐστίν. {ho anemos megas estin}|바람이 세요.|anemos
+οὐρανός|하늘|ὁ οὐρανὸς κυανοῦς ἐστιν. {ho ouranos kuanous estin}|하늘이 파래요.|ouranos
+ὄρος|산|τὸ ὄρος ὑψηλόν ἐστιν. {to oros hupselon estin}|산이 높아요.|oros
+δένδρον|나무|τὸ δένδρον μέγα ἐστίν. {to dendron mega estin}|나무가 커요.|dendron
+ἄνθος|꽃|τὸ ἄνθος καλόν ἐστιν. {to anthos kalon estin}|꽃이 예뻐요.|anthos
+κύων|개|ὁ κύων μικρός ἐστιν. {ho kuon mikros estin}|개가 작아요.|kuon
+αἴλουρος|고양이|ὁ αἴλουρος καθεύδει. {ho ailouros katheudei}|고양이가 자요.|ailouros
+ὄρνις|새|ὁ ὄρνις ᾄδει. {ho ornis aidei}|새가 노래해요.|ornis
+ἰχθύς|물고기|ὁ ἰχθὺς μέγας ἐστίν. {ho ichthus megas estin}|물고기가 커요.|ichthus
+μῆλον|사과|τὸ μῆλον γλυκύ ἐστιν. {to melon gluku estin}|사과가 달아요.|melon
+γάλα|우유|γάλα πίνω. {gala pino}|저는 우유를 마셔요.|gala
+ᾠόν|달걀|ᾠὸν ἐσθίω. {oion esthio}|저는 달걀을 먹어요.|oion
+ἅλς|소금|δός μοι ἅλας. {dos moi halas}|소금 주세요.|hals
+καρπός|과일|ὁ καρπὸς γλυκύς ἐστιν. {ho karpos glukus estin}|과일이 달아요.|karpos
+ἕως|새벽, 아침|ἡ ἕως καλή ἐστιν. {he heos kale estin}|새벽이 아름다워요.|heos
+νύξ|밤|ἡ νὺξ ἥσυχός ἐστιν. {he nux hesuchos estin}|밤이 조용해요.|nux
+αὔριον|내일|αὔριον σε ὄψομαι. {aurion se opsomai}|내일 당신을 볼 거예요.|aurion
+νῦν|지금|νῦν ἄπειμι. {nun apeimi}|저는 지금 가요.|nun
+χείρ|손|ἡ χείρ μου ψυχρά ἐστιν. {he cheir mou psuchra estin}|손이 차가워요.|cheir
+ὀφθαλμός|눈 (신체)|οἱ ὀφθαλμοί σου καλοί εἰσιν. {hoi ophthalmoi sou kaloi eisin}|눈이 예뻐요.|ophthalmos
+κεφαλή|머리|τὴν κεφαλὴν ἀλγῶ. {ten kephalen algo}|머리가 아파요.|kephale
+καρδία|마음, 심장|ἡ καρδία σου θερμή ἐστιν. {he kardia sou therme estin}|마음이 따뜻해요.|kardia
+βιβλίον|책|βιβλίον ἀναγιγνώσκω. {biblion anagignosko}|저는 책을 읽어요.|biblion
+θύρα|문|ἡ θύρα ἀνοικτή ἐστιν. {he thura anoikte estin}|문이 열려 있어요.|thura
+ὁδός|길|ἡ ὁδὸς μακρά ἐστιν. {he hodos makra estin}|길이 길어요.|hodos
+ἄστυ|시내, 도시|τὸ ἄστυ μέγα ἐστίν. {to astu mega estin}|도시가 커요.|astu
+διδασκαλεῖον|학교|εἰς τὸ διδασκαλεῖον ἔρχομαι. {eis to didaskaleion erchomai}|저는 학교에 가요.|didaskaleion
+ἱμάτιον|겉옷|τὸ ἱμάτιον καινόν ἐστιν. {to himation kainon estin}|겉옷이 새것이에요.|himation
+μέλος|노래, 가락|τοῦ μέλους ἀκούω. {tou melous akouo}|저는 노래를 들어요.|melos
+ἔρως|사랑 (에로스)|ὁ ἔρως καλός ἐστιν. {ho eros kalos estin}|사랑은 아름다워요.|eros
+διὰ τί|왜|διὰ τί γελᾷς; {dia ti gelais}|왜 웃어요?|dia ti
+τίς|누구|τίς εἶ; {tis ei}|누구세요?|tis
+πότε|언제|πότε ἄπει; {pote apei}|언제 가요?|pote
 `);
 window.FUN_TALK(`
 P οἶνον δός μοι. {oinon dos moi}|πόσου ἐστίν; {posou estin}|τί ἐστι τοῦτο; {ti esti touto}|τί ἀγαθόν ἐστιν ἐνθάδε; {ti agathon estin enthade}|ἡδύ ἐστιν! {hedu estin}|ἅλις. {halis}

@@ -77,6 +77,63 @@ bijwerken|업데이트하다|Ik moet mijn telefoon bijwerken.|휴대폰을 업�
 scherm|화면|Het scherm is kapot.|화면이 깨졌어요.
 zoeken|찾다, 검색하다|Ik zoek het even op internet.|인터넷에서 잠깐 찾아볼게요.
 bron|출처, 샘|Controleer altijd de bron.|출처를 항상 확인해.
+# day
+de moeder|어머니|Dit is mijn moeder.|우리 어머니예요.
+de vader|아버지|Dit is mijn vader.|우리 아버지예요.
+het kind|아이|Het kind slaapt.|아이가 자요.
+de naam|이름|Mijn naam is Mina.|제 이름은 미나예요.
+de mens|사람|Hij is een goed mens.|좋은 사람이에요.
+vier|넷|vier vrienden|친구 네 명
+vijf|다섯|vijf vrienden|친구 다섯 명
+tien|열|tien vrienden|친구 열 명
+rood|빨간|een rode bloem|빨간 꽃
+blauw|파란|een blauwe lucht|파란 하늘
+wit|하얀|een wit huis|하얀 집
+zwart|검은|een zwarte kat|검은 고양이
+groen|초록색의|een groene boom|초록 나무
+groot|큰|Het is een groot huis.|큰 집이에요.
+klein|작은|Het is een klein huis.|작은 집이에요.
+nieuw|새로운|Het is een nieuw boek.|새 책이에요.
+heet|뜨거운|Het water is heet.|물이 뜨거워요.
+koud|차가운|Het water is koud.|물이 차가워요.
+de zon|해|De zon schijnt.|해가 빛나요.
+de maan|달|De maan is mooi.|달이 아름다워요.
+de ster|별|Ik zie een ster.|별이 보여요.
+de regen|비|Het regent. Wat een regen!|비가 와요. 비가 참 많이 오네요!
+de wind|바람|De wind is sterk.|바람이 세요.
+de lucht|하늘|De lucht is blauw.|하늘이 파래요.
+de zee|바다|Ik zie de zee.|바다가 보여요.
+de berg|산|De berg is hoog.|산이 높아요.
+de boom|나무|De boom is groot.|나무가 커요.
+de bloem|꽃|De bloem is mooi.|꽃이 예뻐요.
+de hond|개|De hond is klein.|개가 작아요.
+de kat|고양이|De kat slaapt.|고양이가 자요.
+de vogel|새|De vogel zingt.|새가 노래해요.
+de vis|물고기|De vis is groot.|물고기가 커요.
+de appel|사과|De appel is zoet.|사과가 달아요.
+de melk|우유|Ik drink melk.|저는 우유를 마셔요.
+het ei|달걀|Ik eet een ei.|저는 달걀을 먹어요.
+het zout|소금|Mag ik het zout?|소금 주세요.
+het fruit|과일|Het fruit is zoet.|과일이 달아요.
+de ochtend|아침|De ochtend is mooi.|아침이 아름다워요.
+de nacht|밤|De nacht is stil.|밤이 조용해요.
+morgen|내일|Tot morgen!|내일 봐요.
+nu|지금|Ik ga nu.|저는 지금 가요.
+de hand|손|Mijn hand is koud.|손이 차가워요.
+het oog|눈 (신체)|Je hebt mooie ogen.|눈이 예뻐요.
+het hoofd|머리|Mijn hoofd doet pijn.|머리가 아파요.
+het hart|마음, 심장|Je hebt een warm hart.|마음이 따뜻해요.
+het boek|책|Ik lees een boek.|저는 책을 읽어요.
+de deur|문|De deur is open.|문이 열려 있어요.
+de weg|길|De weg is lang.|길이 길어요.
+de stad|도시|De stad is groot.|도시가 커요.
+de school|학교|Ik ga naar school.|저는 학교에 가요.
+de kleren|옷|De kleren zijn nieuw.|옷이 새것이에요.
+de muziek|음악|Ik luister naar muziek.|저는 음악을 들어요.
+de liefde|사랑|De liefde is mooi.|사랑은 아름다워요.
+waarom|왜|Waarom lach je?|왜 웃어요?
+wie|누구|Wie ben je?|누구세요?
+wanneer|언제|Wanneer ga je?|언제 가요?
 `);
 window.FUN_TALK(`
 P Een koffie, alsjeblieft.|Hoeveel kost het?|Kan ik pinnen?|Wat is hier lekker?|Heerlijk!|Mag ik de rekening?

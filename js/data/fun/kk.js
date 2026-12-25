@@ -73,6 +73,60 @@ window.FUN_VOCAB(`
 жауап|대답|Жауап дұрыс. {zhauap durys}|대답이 맞아요.|zhauap
 аударма|번역|Аударма дайын. {audarma dayyn}|번역이 다 됐어요.|audarma
 робот|로봇|Робот жұмыс істеп тұр. {robot zhumys istep tur}|로봇이 일하고 있어요.|robot
+# day
+ана|어머니|Бұл — менің анам. {bul mening anam}|우리 어머니예요.|ana
+әке|아버지|Бұл — менің әкем. {bul mening äkem}|우리 아버지예요.|äke
+бала|아이|Бала ұйықтап жатыр. {bala uyyqtap zhatyr}|아이가 자요.|bala
+ат (есім)|이름|Менің атым — Мина. {mening atym Mina}|제 이름은 미나예요.|at
+адам|사람|Ол — жақсы адам. {ol zhaqsy adam}|좋은 사람이에요.|adam
+төрт|넷|төрт дос {tört dos}|친구 네 명|tört
+бес|다섯|бес дос {bes dos}|친구 다섯 명|bes
+он|열|он дос {on dos}|친구 열 명|on
+қызыл|빨간|қызыл гүл {qyzyl gül}|빨간 꽃|qyzyl
+көк|파란|көк аспан {kök aspan}|파란 하늘|kök
+ақ|하얀|ақ үй {aq üy}|하얀 집|aq
+қара|검은|қара мысық {qara mysyq}|검은 고양이|qara
+жасыл|초록색의|жасыл ағаш {zhasyl aghash}|초록 나무|zhasyl
+кішкентай|작은|Бұл — кішкентай үй. {bul kishkentay üy}|작은 집이에요.|kishkentay
+жаңа|새로운|Бұл — жаңа кітап. {bul zhanga kitap}|새 책이에요.|zhanga
+ыстық|뜨거운|Су ыстық. {su ystyq}|물이 뜨거워요.|ystyq
+суық|차가운|Су суық. {su suyq}|물이 차가워요.|suyq
+күн|해|Күн жарқырап тұр. {kün zharqyrap tur}|해가 빛나요.|kün
+ай|달|Ай әдемі. {ay ädemi}|달이 아름다워요.|ay
+жұлдыз|별|Мен жұлдызды көріп тұрмын. {men zhuldyzdy körip turmyn}|별이 보여요.|zhuldyz
+жаңбыр|비|Жаңбыр жауып тұр. {zhangbyr zhauyp tur}|비가 와요.|zhangbyr
+жел|바람|Жел қатты. {zhel qatty}|바람이 세요.|zhel
+аспан|하늘|Аспан көк. {aspan kök}|하늘이 파래요.|aspan
+теңіз|바다|Мен теңізді көріп тұрмын. {men tengizdi körip turmyn}|바다가 보여요.|tengiz
+тау|산|Тау биік. {tau biik}|산이 높아요.|tau
+ағаш|나무|Ағаш үлкен. {aghash ülken}|나무가 커요.|aghash
+гүл|꽃|Гүл әдемі. {gül ädemi}|꽃이 예뻐요.|gül
+ит|개|Ит кішкентай. {it kishkentay}|개가 작아요.|it
+мысық|고양이|Мысық ұйықтап жатыр. {mysyq uyyqtap zhatyr}|고양이가 자요.|mysyq
+құс|새|Құс сайрап тұр. {qus sayrap tur}|새가 노래해요.|qus
+балық|물고기|Балық үлкен. {balyq ülken}|물고기가 커요.|balyq
+сүт|우유|Мен сүт ішемін. {men süt ishemin}|저는 우유를 마셔요.|süt
+жұмыртқа|달걀|Мен жұмыртқа жеймін. {men zhumyrtqa zheymin}|저는 달걀을 먹어요.|zhumyrtqa
+тұз|소금|Тұз беріңізші. {tuz beringizshi}|소금 주세요.|tuz
+жеміс|과일|Жеміс тәтті. {zhemis tätti}|과일이 달아요.|zhemis
+таң|아침|Таң әдемі. {tang ädemi}|아침이 아름다워요.|tang
+түн|밤|Түн тыныш. {tün tynysh}|밤이 조용해요.|tün
+қазір|지금|Мен қазір барамын. {men qazir baramyn}|저는 지금 가요.|qazir
+қол|손|Қолым суық. {qolym suyq}|손이 차가워요.|qol
+көз|눈 (신체)|Көзің әдемі. {közing ädemi}|눈이 예뻐요.|köz
+бас|머리|Басым ауырып тұр. {basym auyryp tur}|머리가 아파요.|bas
+жүрек|마음, 심장|Жүрегің жылы. {zhüreging zhyly}|마음이 따뜻해요.|zhürek
+кітап|책|Мен кітап оқимын. {men kitap oqimyn}|저는 책을 읽어요.|kitap
+есік|문|Есік ашық. {esik ashyq}|문이 열려 있어요.|esik
+жол|길|Жол ұзақ. {zhol uzaq}|길이 길어요.|zhol
+қала|도시|Қала үлкен. {qala ülken}|도시가 커요.|qala
+мектеп|학교|Мен мектепке барамын. {men mektepke baramyn}|저는 학교에 가요.|mektep
+киім|옷|Киім жаңа. {kiim zhanga}|옷이 새것이에요.|kiim
+музыка|음악|Мен музыка тыңдаймын. {men muzyka tyngdaymyn}|저는 음악을 들어요.|muzyka
+махаббат|사랑|Махаббат әдемі. {makhabbat ädemi}|사랑은 아름다워요.|makhabbat
+неге|왜|Неге күлесің? {nege külesing}|왜 웃어요?|nege
+кім|누구|Сен кімсің? {sen kimsing}|누구세요?|kim
+қашан|언제|Қашан барасың? {qashan barasyng}|언제 가요?|qashan
 `);
 window.FUN_TALK(`
 P Бір кофе беріңізші. {bir kofe beringizshi}|Қанша тұрады? {qansha turady}|Картамен төлеуге бола ма? {kartamen töleuge bola ma}|Не ұсынасыз? {ne usynasyz}|Өте дәмді! {öte dämdi}|Есепшотты беріңізші. {esepshotty beringizshi}

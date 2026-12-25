@@ -75,6 +75,63 @@ window.FUN_VOCAB(`
 الگوریتم|알고리즘 (학자 알콰리즈미의 이름에서)|الگوریتم چیست؟ {algoritm chist}|알고리즘이 뭐예요?|algoritm
 رایانه|컴퓨터|رایانه‌ی من جدید است. {rayane-ye man jadid ast}|제 컴퓨터는 새것이에요.|rayane
 منبع|출처|منبع را ببین. {manba ra bebin}|출처를 봐.|manba
+# day
+مادر|어머니|این مادر من است. {in madar-e man ast}|우리 어머니예요.|madar
+پدر|아버지|این پدر من است. {in pedar-e man ast}|우리 아버지예요.|pedar
+بچه|아이|بچه خواب است. {bache khab ast}|아이가 자요.|bache
+اسم|이름|اسم من مینا است. {esm-e man Mina ast}|제 이름은 미나예요.|esm
+آدم|사람|او آدم خوبی است. {u adam-e khubi ast}|좋은 사람이에요.|adam
+چهار|넷|چهار دوست {chahar dust}|친구 네 명|chahar
+پنج|다섯|پنج دوست {panj dust}|친구 다섯 명|panj
+ده|열|ده دوست {dah dust}|친구 열 명|dah
+قرمز|빨간|گل قرمز {gol-e ghermez}|빨간 꽃|ghermez
+آبی|파란|آسمان آبی {aseman-e abi}|파란 하늘|abi
+سفید|하얀|خانه‌ی سفید {khane-ye sefid}|하얀 집|sefid
+سیاه|검은|گربه‌ی سیاه {gorbe-ye siyah}|검은 고양이|siyah
+سبز|초록색의|درخت سبز {derakht-e sabz}|초록 나무|sabz
+بزرگ|큰|خانه بزرگ است. {khane bozorg ast}|큰 집이에요.|bozorg
+کوچک|작은|خانه کوچک است. {khane kuchak ast}|작은 집이에요.|kuchak
+جدید|새로운|این کتاب جدید است. {in ketab jadid ast}|새 책이에요.|jadid
+داغ|뜨거운|آب داغ است. {ab dagh ast}|물이 뜨거워요.|dagh
+سرد|차가운|آب سرد است. {ab sard ast}|물이 차가워요.|sard
+خورشید|해|خورشید می‌درخشد. {khorshid miderakhshad}|해가 빛나요.|khorshid
+ماه|달|ماه زیبا است. {mah ziba ast}|달이 아름다워요.|mah
+ستاره|별|یک ستاره می‌بینم. {yek setare mibinam}|별이 보여요.|setare
+باران|비|باران می‌آید. {baran miayad}|비가 와요.|baran
+باد|바람|باد شدید است. {bad shadid ast}|바람이 세요.|bad
+آسمان|하늘|آسمان آبی است. {aseman abi ast}|하늘이 파래요.|aseman
+دریا|바다|دریا را می‌بینم. {darya ra mibinam}|바다가 보여요.|darya
+کوه|산|کوه بلند است. {kuh boland ast}|산이 높아요.|kuh
+درخت|나무|درخت بزرگ است. {derakht bozorg ast}|나무가 커요.|derakht
+گل|꽃|گل زیبا است. {gol ziba ast}|꽃이 예뻐요.|gol
+سگ|개|سگ کوچک است. {sag kuchak ast}|개가 작아요.|sag
+گربه|고양이|گربه خواب است. {gorbe khab ast}|고양이가 자요.|gorbe
+پرنده|새|پرنده آواز می‌خواند. {parande avaz mikhanad}|새가 노래해요.|parande
+ماهی|물고기|ماهی بزرگ است. {mahi bozorg ast}|물고기가 커요.|mahi
+سیب|사과|سیب شیرین است. {sib shirin ast}|사과가 달아요.|sib
+شیر|우유|شیر می‌نوشم. {shir minusham}|저는 우유를 마셔요.|shir
+تخم مرغ|달걀|تخم مرغ می‌خورم. {tokhm-e morgh mikhoram}|저는 달걀을 먹어요.|tokhm-e morgh
+نمک|소금|نمک، لطفاً. {namak, lotfan}|소금 주세요.|namak
+میوه|과일|میوه شیرین است. {mive shirin ast}|과일이 달아요.|mive
+صبح|아침|صبح زیبا است. {sobh ziba ast}|아침이 아름다워요.|sobh
+شب|밤|شب آرام است. {shab aram ast}|밤이 조용해요.|shab
+فردا|내일|فردا می‌بینمت! {farda mibinamet}|내일 봐요.|farda
+الان|지금|الان می‌روم. {alan miravam}|저는 지금 가요.|alan
+دست|손|دستم سرد است. {dastam sard ast}|손이 차가워요.|dast
+چشم|눈 (신체)|چشم‌هایت زیبا است. {cheshmhayat ziba ast}|눈이 예뻐요.|cheshm
+سر|머리|سرم درد می‌کند. {saram dard mikonad}|머리가 아파요.|sar
+قلب|마음, 심장|قلبت گرم است. {ghalbat garm ast}|마음이 따뜻해요.|ghalb
+کتاب|책|کتاب می‌خوانم. {ketab mikhanam}|저는 책을 읽어요.|ketab
+در|문|در باز است. {dar baz ast}|문이 열려 있어요.|dar
+راه|길|راه طولانی است. {rah tulani ast}|길이 길어요.|rah
+شهر|도시|شهر بزرگ است. {shahr bozorg ast}|도시가 커요.|shahr
+مدرسه|학교|به مدرسه می‌روم. {be madrese miravam}|저는 학교에 가요.|madrese
+لباس|옷|لباس جدید است. {lebas jadid ast}|옷이 새것이에요.|lebas
+موسیقی|음악|موسیقی گوش می‌دهم. {musighi gush midaham}|저는 음악을 들어요.|musighi
+عشق|사랑|عشق زیبا است. {eshgh ziba ast}|사랑은 아름다워요.|eshgh
+چرا|왜|چرا می‌خندی؟ {chera mikhandi}|왜 웃어요?|chera
+کی (چه کسی)|누구|تو کی هستی؟ {to ki hasti}|누구세요?|ki
+چه وقت|언제|چه وقت می‌روی؟ {che vaght miravi}|언제 가요?|che vaght
 `);
 window.FUN_TALK(`
 P یک قهوه، لطفاً. {yek ghahve, lotfan}|چند است؟ {chand ast}|با کارت می‌شود؟ {ba kart mishavad}|چی پیشنهاد می‌کنید؟ {chi pishnahad mikonid}|خیلی خوشمزه است! {kheyli khoshmaze ast}|صورت‌حساب، لطفاً. {surathesab, lotfan}

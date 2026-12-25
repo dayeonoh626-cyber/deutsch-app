@@ -77,6 +77,63 @@ window.FUN_VOCAB(`
 பதிவிறக்கம்|내려받기|பதிவிறக்கம் இலவசம். {padhivirakkam ilavasam}|내려받기는 무료예요.|padhivirakkam
 கைபேசி|휴대폰|என் கைபேசி எங்கே? {en kaipesi enge}|내 휴대폰 어디 있지?|kaipesi
 ஆதாரம்|근거, 출처|ஆதாரம் என்ன? {aadhaaram enna}|근거가 뭐예요?|aadhaaram
+# day
+அம்மா|어머니|இவர் என் அம்மா. {ivar en amma}|우리 어머니예요.|amma
+அப்பா|아버지|இவர் என் அப்பா. {ivar en appa}|우리 아버지예요.|appa
+குழந்தை|아이|குழந்தை தூங்குகிறது. {kuzhandhai thoongugiradhu}|아이가 자요.|kuzhandhai
+பெயர்|이름|என் பெயர் மீனா. {en peyar mina}|제 이름은 미나예요.|peyar
+மனிதர்|사람|அவர் நல்ல மனிதர். {avar nalla manidhar}|좋은 사람이에요.|manidhar
+நான்கு|넷|நான்கு நண்பர்கள் {naangu nanbargal}|친구 네 명|naangu
+ஐந்து|다섯|ஐந்து நண்பர்கள் {aindhu nanbargal}|친구 다섯 명|aindhu
+பத்து|열|பத்து நண்பர்கள் {paththu nanbargal}|친구 열 명|paththu
+சிவப்பு|빨간|சிவப்பு பூ {sivappu poo}|빨간 꽃|sivappu
+நீலம்|파란|நீல வானம் {neela vaanam}|파란 하늘|neelam
+வெள்ளை|하얀|வெள்ளை வீடு {vellai veedu}|하얀 집|vellai
+கருப்பு|검은|கருப்பு பூனை {karuppu poonai}|검은 고양이|karuppu
+பச்சை|초록색의|பச்சை மரம் {pachchai maram}|초록 나무|pachchai
+பெரிய|큰|இது பெரிய வீடு. {idhu periya veedu}|큰 집이에요.|periya
+சிறிய|작은|இது சிறிய வீடு. {idhu siriya veedu}|작은 집이에요.|siriya
+புதிய|새로운|இது புதிய புத்தகம். {idhu pudhiya puththagam}|새 책이에요.|pudhiya
+சூடான|뜨거운|தண்ணீர் சூடாக இருக்கிறது. {thanneer soodaaga irukkiradhu}|물이 뜨거워요.|soodaana
+குளிர்ந்த|차가운|தண்ணீர் குளிராக இருக்கிறது. {thanneer kuliraaga irukkiradhu}|물이 차가워요.|kulirndha
+சூரியன்|해|சூரியன் பிரகாசிக்கிறது. {sooriyan piragaasikkiradhu}|해가 빛나요.|sooriyan
+நிலா|달|நிலா அழகாக இருக்கிறது. {nila azhagaaga irukkiradhu}|달이 아름다워요.|nila
+நட்சத்திரம்|별|ஒரு நட்சத்திரம் தெரிகிறது. {oru natchaththiram therigiradhu}|별이 보여요.|natchaththiram
+மழை|비|மழை பெய்கிறது. {mazhai peygiradhu}|비가 와요.|mazhai
+காற்று|바람|காற்று பலமாக வீசுகிறது. {kaatru palamaaga veesugiradhu}|바람이 세요.|kaatru
+வானம்|하늘|வானம் நீலமாக இருக்கிறது. {vaanam neelamaaga irukkiradhu}|하늘이 파래요.|vaanam
+கடல்|바다|கடல் தெரிகிறது. {kadal therigiradhu}|바다가 보여요.|kadal
+மலை|산|மலை உயரமாக இருக்கிறது. {malai uyaramaaga irukkiradhu}|산이 높아요.|malai
+மரம்|나무|மரம் பெரியது. {maram periyadhu}|나무가 커요.|maram
+பூ|꽃|பூ அழகாக இருக்கிறது. {poo azhagaaga irukkiradhu}|꽃이 예뻐요.|poo
+நாய்|개|நாய் சிறியது. {naay siriyadhu}|개가 작아요.|naay
+பூனை|고양이|பூனை தூங்குகிறது. {poonai thoongugiradhu}|고양이가 자요.|poonai
+பறவை|새|பறவை பாடுகிறது. {paravai paadugiradhu}|새가 노래해요.|paravai
+மீன்|물고기|மீன் பெரியது. {meen periyadhu}|물고기가 커요.|meen
+ஆப்பிள்|사과|ஆப்பிள் இனிப்பாக இருக்கிறது. {aappil inippaaga irukkiradhu}|사과가 달아요.|aappil
+பால்|우유|நான் பால் குடிக்கிறேன். {naan paal kudikkiren}|저는 우유를 마셔요.|paal
+முட்டை|달걀|நான் முட்டை சாப்பிடுகிறேன். {naan muttai saappidugiren}|저는 달걀을 먹어요.|muttai
+உப்பு|소금|உப்பு கொடுங்கள். {uppu kodungal}|소금 주세요.|uppu
+பழம்|과일|பழம் இனிப்பாக இருக்கிறது. {pazham inippaaga irukkiradhu}|과일이 달아요.|pazham
+காலை|아침|காலை அழகாக இருக்கிறது. {kaalai azhagaaga irukkiradhu}|아침이 아름다워요.|kaalai
+இரவு|밤|இரவு அமைதியாக இருக்கிறது. {iravu amaidhiyaaga irukkiradhu}|밤이 조용해요.|iravu
+நாளை|내일|நாளை சந்திப்போம்! {naalai sandhippom}|내일 봐요.|naalai
+இப்போது|지금|நான் இப்போது போகிறேன். {naan ippodhu pogiren}|저는 지금 가요.|ippodhu
+கை|손|என் கை குளிராக இருக்கிறது. {en kai kuliraaga irukkiradhu}|손이 차가워요.|kai
+கண்|눈 (신체)|உங்கள் கண்கள் அழகு. {ungal kangal azhagu}|눈이 예뻐요.|kan
+தலை|머리|எனக்குத் தலை வலிக்கிறது. {enakkuth thalai valikkiradhu}|머리가 아파요.|thalai
+இதயம்|심장, 마음|உங்களுக்கு நல்ல இதயம். {ungalukku nalla idhayam}|당신은 마음이 고와요.|idhayam
+புத்தகம்|책|நான் புத்தகம் படிக்கிறேன். {naan puththagam padikkiren}|저는 책을 읽어요.|puththagam
+கதவு|문|கதவு திறந்திருக்கிறது. {kadhavu thirandhirukkiradhu}|문이 열려 있어요.|kadhavu
+சாலை|길|சாலை நீளமாக இருக்கிறது. {saalai neelamaaga irukkiradhu}|길이 길어요.|saalai
+நகரம்|도시|நகரம் பெரியது. {nagaram periyadhu}|도시가 커요.|nagaram
+பள்ளி|학교|நான் பள்ளிக்குப் போகிறேன். {naan pallikkup pogiren}|저는 학교에 가요.|palli
+உடை|옷|உடை புதியது. {udai pudhiyadhu}|옷이 새것이에요.|udai
+இசை|음악|நான் இசை கேட்கிறேன். {naan isai ketkiren}|저는 음악을 들어요.|isai
+காதல்|사랑|காதல் அழகானது. {kaadhal azhagaanadhu}|사랑은 아름다워요.|kaadhal
+ஏன்|왜|ஏன் சிரிக்கிறீர்கள்? {en sirikkireergal}|왜 웃어요?|en
+யார்|누구|நீங்கள் யார்? {neengal yaar}|누구세요?|yaar
+எப்போது|언제|எப்போது போகிறீர்கள்? {eppodhu pogireergal}|언제 가요?|eppodhu
 `);
 window.FUN_TALK(`
 P ஒரு காபி கொடுங்கள். {oru kaapi kodungal}|எவ்வளவு? {evvalavu}|கார்டு எடுப்பீர்களா? {kaardu eduppeergalaa}|இங்கே எது நல்லா இருக்கும்? {inge edhu nallaa irukkum}|ரொம்ப சுவை! {romba suvai}|பில் கொடுங்கள். {bil kodungal}

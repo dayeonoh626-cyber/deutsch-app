@@ -95,6 +95,63 @@ mật khẩu|비밀번호|Tôi quên mật khẩu rồi.|비밀번호를 잊어�
 tải xuống|내려받다|Bạn có thể tải xuống miễn phí.|무료로 내려받을 수 있어.
 cập nhật|업데이트하다|Tôi phải cập nhật điện thoại.|휴대폰을 업데이트해야 해요.
 nguồn|출처|Hãy kiểm tra nguồn.|출처를 확인해.
+# day
+mẹ|어머니|Đây là mẹ tôi.|우리 어머니예요.
+bố|아버지|Đây là bố tôi.|우리 아버지예요.
+em bé|아이|Em bé đang ngủ.|아이가 자요.
+tên|이름|Tên tôi là Mina.|제 이름은 미나예요.
+người|사람|Cô ấy là người tốt.|좋은 사람이에요.
+bốn|넷|bốn người bạn|친구 네 명
+năm|다섯|năm người bạn|친구 다섯 명
+mười|열|mười người bạn|친구 열 명
+đỏ|빨간|bông hoa đỏ|빨간 꽃
+xanh dương|파란|bầu trời xanh dương|파란 하늘
+trắng|하얀|ngôi nhà trắng|하얀 집
+đen|검은|con mèo đen|검은 고양이
+xanh lá|초록색의|cái cây xanh lá|초록 나무
+to|큰|Đây là ngôi nhà to.|큰 집이에요.
+nhỏ|작은|Đây là ngôi nhà nhỏ.|작은 집이에요.
+mới|새로운|Đây là quyển sách mới.|새 책이에요.
+nóng|뜨거운|Nước nóng quá.|물이 뜨거워요.
+lạnh|차가운|Nước lạnh quá.|물이 차가워요.
+mặt trời|해|Mặt trời tỏa sáng.|해가 빛나요.
+mặt trăng|달|Mặt trăng đẹp quá.|달이 아름다워요.
+ngôi sao|별|Tôi thấy một ngôi sao.|별이 보여요.
+mưa|비|Trời đang mưa.|비가 와요.
+gió|바람|Gió mạnh quá.|바람이 세요.
+bầu trời|하늘|Bầu trời màu xanh.|하늘이 파래요.
+biển|바다|Tôi thấy biển.|바다가 보여요.
+núi|산|Núi cao quá.|산이 높아요.
+cây|나무|Cái cây này to.|나무가 커요.
+hoa|꽃|Hoa đẹp quá.|꽃이 예뻐요.
+chó con|강아지|Chó con nhỏ xíu.|강아지가 조그매요.
+mèo con|새끼 고양이|Mèo con đang ngủ.|새끼 고양이가 자고 있어요.
+chim|새|Con chim đang hót.|새가 노래해요.
+cá|물고기|Con cá này to.|물고기가 커요.
+táo|사과|Quả táo này ngọt.|사과가 달아요.
+sữa|우유|Tôi uống sữa.|저는 우유를 마셔요.
+trứng|달걀|Tôi ăn trứng.|저는 달걀을 먹어요.
+muối|소금|Cho tôi xin muối.|소금 주세요.
+trái cây|과일|Trái cây này ngọt.|과일이 달아요.
+buổi sáng|아침|Buổi sáng thật đẹp.|아침이 아름다워요.
+ban đêm|밤|Ban đêm thật yên tĩnh.|밤이 조용해요.
+ngày mai|내일|Hẹn gặp lại ngày mai!|내일 봐요.
+bây giờ|지금|Bây giờ tôi đi đây.|저는 지금 가요.
+tay|손|Tay tôi lạnh.|손이 차가워요.
+mắt|눈 (신체)|Mắt bạn đẹp quá.|눈이 예뻐요.
+đầu|머리|Tôi bị đau đầu.|머리가 아파요.
+trái tim|마음, 심장|Bạn có trái tim ấm áp.|마음이 따뜻해요.
+sách|책|Tôi đọc sách.|저는 책을 읽어요.
+cửa|문|Cửa đang mở.|문이 열려 있어요.
+đường|길|Con đường này dài.|길이 길어요.
+thành phố|도시|Thành phố này lớn.|도시가 커요.
+trường học|학교|Tôi đi đến trường học.|저는 학교에 가요.
+quần áo|옷|Quần áo này mới.|옷이 새것이에요.
+âm nhạc|음악|Tôi nghe âm nhạc.|저는 음악을 들어요.
+tình yêu|사랑|Tình yêu thật đẹp.|사랑은 아름다워요.
+tại sao|왜|Tại sao bạn cười?|왜 웃어요?
+ai|누구|Bạn là ai?|누구세요?
+khi nào|언제|Khi nào bạn đi?|언제 가요?
 `);
 window.FUN_TALK(`
 P Cho tôi một ly cà phê.|Bao nhiêu tiền?|Trả bằng thẻ được không?|Ở đây có gì ngon?|Ngon quá!|Tính tiền nhé.

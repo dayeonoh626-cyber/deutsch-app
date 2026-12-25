@@ -79,6 +79,63 @@ window.FUN_VOCAB(`
 ดาวน์โหลด|내려받다|ดาวน์โหลดฟรี {dao lot fri}|무료로 내려받아요.|dao lot
 มือถือ|휴대폰|มือถือแบตหมด {mue thue baet mot}|휴대폰 배터리가 다 됐어요.|mue thue
 แหล่งที่มา|출처|เช็กแหล่งที่มาด้วย {chek laeng thi ma duai}|출처도 확인해요.|laeng thi ma
+# day
+แม่|어머니|นี่คือแม่ของฉัน {ni khue mae khong chan}|우리 어머니예요.|mae
+พ่อ|아버지|นี่คือพ่อของฉัน {ni khue pho khong chan}|우리 아버지예요.|pho
+เด็ก|아이|เด็กกำลังนอน {dek kamlang non}|아이가 자요.|dek
+ชื่อ|이름|ฉันชื่อมีนา {chan chue mina}|제 이름은 미나예요.|chue
+คน|사람|เขาเป็นคนดี {khao pen khon di}|좋은 사람이에요.|khon
+สี่|넷|เพื่อนสี่คน {phuean si khon}|친구 네 명|si
+ห้า|다섯|เพื่อนห้าคน {phuean ha khon}|친구 다섯 명|ha
+สิบ|열|เพื่อนสิบคน {phuean sip khon}|친구 열 명|sip
+สีแดง|빨간|ดอกไม้สีแดง {dokmai si daeng}|빨간 꽃|si daeng
+สีฟ้า|파란|ท้องฟ้าสีฟ้า {thongfa si fa}|파란 하늘|si fa
+สีขาว|하얀|บ้านสีขาว {ban si khao}|하얀 집|si khao
+สีดำ|검은|แมวสีดำ {maeo si dam}|검은 고양이|si dam
+สีเขียว|초록색의|ต้นไม้สีเขียว {tonmai si khiao}|초록 나무|si khiao
+ใหญ่|큰|นี่คือบ้านหลังใหญ่ {ni khue ban lang yai}|큰 집이에요.|yai
+เล็ก|작은|นี่คือบ้านหลังเล็ก {ni khue ban lang lek}|작은 집이에요.|lek
+ใหม่|새로운|นี่คือหนังสือเล่มใหม่ {ni khue nangsue lem mai}|새 책이에요.|mai
+ร้อน|뜨거운|น้ำร้อน {nam ron}|물이 뜨거워요.|ron
+เย็น|차가운|น้ำเย็น {nam yen}|물이 차가워요.|yen
+พระอาทิตย์|해|พระอาทิตย์ส่องแสง {phra athit song saeng}|해가 빛나요.|phra athit
+พระจันทร์|달|พระจันทร์สวย {phra chan suai}|달이 아름다워요.|phra chan
+ดาว|별|ฉันเห็นดาว {chan hen dao}|별이 보여요.|dao
+ฝน|비|ฝนกำลังตก {fon kamlang tok}|비가 와요.|fon
+ลม|바람|ลมแรง {lom raeng}|바람이 세요.|lom
+ท้องฟ้า|하늘|ท้องฟ้าเป็นสีฟ้า {thongfa pen si fa}|하늘이 파래요.|thongfa
+ทะเล|바다|ฉันเห็นทะเล {chan hen thale}|바다가 보여요.|thale
+ภูเขา|산|ภูเขาสูง {phukhao sung}|산이 높아요.|phukhao
+ต้นไม้|나무|ต้นไม้ใหญ่ {tonmai yai}|나무가 커요.|tonmai
+ดอกไม้|꽃|ดอกไม้สวย {dokmai suai}|꽃이 예뻐요.|dokmai
+หมา|개|หมาตัวเล็ก {ma tua lek}|개가 작아요.|ma
+แมว|고양이|แมวกำลังนอน {maeo kamlang non}|고양이가 자요.|maeo
+นก|새|นกกำลังร้องเพลง {nok kamlang rong phleng}|새가 노래해요.|nok
+ปลา|물고기|ปลาตัวใหญ่ {pla tua yai}|물고기가 커요.|pla
+แอปเปิล|사과|แอปเปิลหวาน {aeppoen wan}|사과가 달아요.|aeppoen
+นม|우유|ฉันดื่มนม {chan duem nom}|저는 우유를 마셔요.|nom
+ไข่|달걀|ฉันกินไข่ {chan kin khai}|저는 달걀을 먹어요.|khai
+เกลือ|소금|ขอเกลือหน่อย {kho kluea noi}|소금 주세요.|kluea
+ผลไม้|과일|ผลไม้หวาน {phonlamai wan}|과일이 달아요.|phonlamai
+ตอนเช้า|아침|ตอนเช้าสวยงาม {ton chao suai ngam}|아침이 아름다워요.|ton chao
+กลางคืน|밤|กลางคืนเงียบ {klang khuen ngiap}|밤이 조용해요.|klang khuen
+พรุ่งนี้|내일|เจอกันพรุ่งนี้ {choe kan phrung ni}|내일 봐요.|phrung ni
+ตอนนี้|지금|ฉันไปตอนนี้ {chan pai ton ni}|저는 지금 가요.|ton ni
+มือ|손|มือฉันเย็น {mue chan yen}|손이 차가워요.|mue
+ตา|눈 (신체)|ตาของคุณสวย {ta khong khun suai}|눈이 예뻐요.|ta
+หัว|머리|ฉันปวดหัว {chan puat hua}|머리가 아파요.|hua
+หัวใจ|마음, 심장|คุณมีหัวใจที่อบอุ่น {khun mi huachai thi op un}|마음이 따뜻해요.|huachai
+หนังสือ|책|ฉันอ่านหนังสือ {chan an nangsue}|저는 책을 읽어요.|nangsue
+ประตู|문|ประตูเปิดอยู่ {pratu poet yu}|문이 열려 있어요.|pratu
+ถนน|길|ถนนยาว {thanon yao}|길이 길어요.|thanon
+เมือง|도시|เมืองใหญ่ {mueang yai}|도시가 커요.|mueang
+โรงเรียน|학교|ฉันไปโรงเรียน {chan pai rongrian}|저는 학교에 가요.|rongrian
+เสื้อผ้า|옷|เสื้อผ้าใหม่ {suea pha mai}|옷이 새것이에요.|suea pha
+ดนตรี|음악|ฉันฟังดนตรี {chan fang dontri}|저는 음악을 들어요.|dontri
+ความรัก|사랑|ความรักสวยงาม {khwam rak suai ngam}|사랑은 아름다워요.|khwam rak
+ทำไม|왜|คุณหัวเราะทำไม {khun huaro thammai}|왜 웃어요?|thammai
+ใคร|누구|คุณคือใคร {khun khue khrai}|누구세요?|khrai
+เมื่อไหร่|언제|คุณจะไปเมื่อไหร่ {khun cha pai muearai}|언제 가요?|muearai
 `);
 window.FUN_TALK(`
 P ขอกาแฟหนึ่งแก้ว {kho kafae nueng kaeo}|เท่าไรคะ {thao rai kha}|จ่ายด้วยบัตรได้ไหม {chai duai bat dai mai}|มีอะไรแนะนำไหม {mi arai naenam mai}|อร่อยมาก! {aroi mak}|เก็บเงินด้วย {kep ngoen duai}

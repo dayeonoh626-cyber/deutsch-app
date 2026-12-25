@@ -75,6 +75,62 @@ telefòn|전화기|Telefòn mwen an nèf.|제 전화기는 새것이에요.
 òdinatè|컴퓨터|Òdinatè a limen.|컴퓨터가 켜져 있어요.
 chèche|찾다, 검색하다|M ap chèche yon mo.|단어를 찾고 있어요.
 sous|출처, 샘|Toujou verifye sous la.|출처를 항상 확인해.
+# day
+manman|어머니|Se manman mwen.|우리 어머니예요.
+papa|아버지|Se papa mwen.|우리 아버지예요.
+timoun|아이|Timoun nan ap dòmi.|아이가 자요.
+moun|사람|Li se yon bon moun.|좋은 사람이에요.
+kat|넷|kat zanmi|친구 네 명
+senk|다섯|senk zanmi|친구 다섯 명
+dis|열|dis zanmi|친구 열 명
+wouj|빨간|yon flè wouj|빨간 꽃
+ble|파란|yon syèl ble|파란 하늘
+blan|하얀|yon kay blan|하얀 집
+nwa|검은|yon chat nwa|검은 고양이
+vèt|초록색의|yon pyebwa vèt|초록 나무
+gwo|큰|Se yon gwo kay.|큰 집이에요.
+piti|작은|Se yon ti kay piti.|작은 집이에요.
+nèf|새로운|Se yon liv nèf.|새 책이에요.
+cho|뜨거운|Dlo a cho.|물이 뜨거워요.
+frèt|차가운|Dlo a frèt.|물이 차가워요.
+solèy|해|Solèy la klere.|해가 빛나요.
+lalin|달|Lalin nan bèl.|달이 아름다워요.
+zetwal|별|Mwen wè yon zetwal.|별이 보여요.
+lapli|비|Lapli ap tonbe.|비가 와요.
+van|바람|Van an fò.|바람이 세요.
+syèl|하늘|Syèl la ble.|하늘이 파래요.
+lanmè|바다|Mwen wè lanmè a.|바다가 보여요.
+mòn|산|Mòn nan wo.|산이 높아요.
+pyebwa|나무|Pyebwa a gwo.|나무가 커요.
+flè|꽃|Flè a bèl.|꽃이 예뻐요.
+chen|개|Chen an piti.|개가 작아요.
+chat|고양이|Chat la ap dòmi.|고양이가 자요.
+zwazo|새|Zwazo a ap chante.|새가 노래해요.
+pwason|물고기|Pwason an gwo.|물고기가 커요.
+mango|망고|Mango a dous.|망고가 달아요.
+lèt|우유|Mwen bwè lèt.|저는 우유를 마셔요.
+ze|달걀|Mwen manje yon ze.|저는 달걀을 먹어요.
+sèl|소금|Ban m sèl, tanpri.|소금 주세요.
+fwi|과일|Fwi a dous.|과일이 달아요.
+maten|아침|Maten an bèl.|아침이 아름다워요.
+lannwit|밤|Lannwit lan trankil.|밤이 조용해요.
+demen|내일|N a wè demen!|내일 봐요.
+kounye a|지금|Mwen prale kounye a.|저는 지금 가요.
+men (kò)|손|Men mwen frèt.|손이 차가워요.
+je|눈 (신체)|Je ou bèl.|눈이 예뻐요.
+tèt|머리|Tèt mwen ap fè m mal.|머리가 아파요.
+kè|마음, 심장|Ou gen yon kè cho.|마음이 따뜻해요.
+liv|책|Mwen ap li yon liv.|저는 책을 읽어요.
+pòt|문|Pòt la louvri.|문이 열려 있어요.
+wout|길|Wout la long.|길이 길어요.
+vil|도시|Vil la gwo.|도시가 커요.
+lekòl|학교|Mwen pral lekòl.|저는 학교에 가요.
+rad|옷|Rad la nèf.|옷이 새것이에요.
+mizik|음악|Mwen ap koute mizik.|저는 음악을 들어요.
+lanmou|사랑|Lanmou bèl.|사랑은 아름다워요.
+poukisa|왜|Poukisa w ap ri?|왜 웃어요?
+ki moun|누구|Ki moun ou ye?|누구세요?
+kilè|언제|Kilè ou prale?|언제 가요?
 `);
 window.FUN_TALK(`
 P Ban m yon kafe, tanpri.|Konbyen li koute?|Èske m ka peye ak kat?|Kisa ki bon isit la?|Li bon anpil!|Ban m bòdwo a, tanpri.

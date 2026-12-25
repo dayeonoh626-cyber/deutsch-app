@@ -74,6 +74,61 @@ allkirjastama|서명하다|Ma allkirjastan selle telefonis.|이건 휴대폰으�
 alla laadima|내려받다|Laadi äpp alla.|앱을 내려받아.
 ekraanipilt|화면 캡처|Saada mulle ekraanipilt.|화면 캡처를 보내 줘.
 võrk|네트워크, 그물|Siin pole võrku.|여기는 신호가 안 잡혀요.
+# day
+ema|어머니|See on minu ema.|우리 어머니예요.
+isa|아버지|See on minu isa.|우리 아버지예요.
+laps|아이|Laps magab.|아이가 자요.
+nimi|이름|Minu nimi on Mina.|제 이름은 미나예요.
+inimene|사람|Ta on hea inimene.|좋은 사람이에요.
+neli|넷|neli sõpra|친구 네 명
+viis|다섯|viis sõpra|친구 다섯 명
+kümme|열|kümme sõpra|친구 열 명
+punane|빨간|punane lill|빨간 꽃
+sinine|파란|sinine taevas|파란 하늘
+valge|하얀|valge maja|하얀 집
+must|검은|must kass|검은 고양이
+roheline|초록색의|roheline puu|초록 나무
+suur|큰|See on suur maja.|큰 집이에요.
+väike|작은|See on väike maja.|작은 집이에요.
+uus|새로운|See on uus raamat.|새 책이에요.
+kuum|뜨거운|Vesi on kuum.|물이 뜨거워요.
+külm|차가운|Vesi on külm.|물이 차가워요.
+päike|해|Päike paistab.|해가 빛나요.
+kuu|달|Kuu on ilus.|달이 아름다워요.
+täht|별|Ma näen tähte.|별이 보여요.
+vihm|비|Vihma sajab.|비가 와요.
+tuul|바람|Tuul on tugev.|바람이 세요.
+taevas|하늘|Taevas on sinine.|하늘이 파래요.
+meri|바다|Ma näen merd.|바다가 보여요.
+mägi|산|Mägi on kõrge.|산이 높아요.
+lill|꽃|Lill on ilus.|꽃이 예뻐요.
+koer|개|Koer on väike.|개가 작아요.
+kass|고양이|Kass magab.|고양이가 자요.
+lind|새|Lind laulab.|새가 노래해요.
+kala|물고기|Kala on suur.|물고기가 커요.
+õun|사과|Õun on magus.|사과가 달아요.
+piim|우유|Ma joon piima.|저는 우유를 마셔요.
+muna|달걀|Ma söön muna.|저는 달걀을 먹어요.
+sool|소금|Palun soola.|소금 주세요.
+puuvili|과일|Puuvili on magus.|과일이 달아요.
+hommik|아침|Hommik on ilus.|아침이 아름다워요.
+öö|밤|Öö on vaikne.|밤이 조용해요.
+nüüd|지금|Ma lähen nüüd.|저는 지금 가요.
+käsi|손|Mu käsi on külm.|손이 차가워요.
+silm|눈 (신체)|Sul on ilusad silmad.|눈이 예뻐요.
+pea|머리|Mu pea valutab.|머리가 아파요.
+süda|마음, 심장|Sul on soe süda.|마음이 따뜻해요.
+raamat|책|Ma loen raamatut.|저는 책을 읽어요.
+uks|문|Uks on lahti.|문이 열려 있어요.
+tee|길|Tee on pikk.|길이 길어요.
+linn|도시|Linn on suur.|도시가 커요.
+kool|학교|Ma lähen kooli.|저는 학교에 가요.
+riided|옷|Riided on uued.|옷이 새것이에요.
+muusika|음악|Ma kuulan muusikat.|저는 음악을 들어요.
+armastus|사랑|Armastus on ilus.|사랑은 아름다워요.
+miks|왜|Miks sa naerad?|왜 웃어요?
+kes|누구|Kes sa oled?|누구세요?
+millal|언제|Millal sa lähed?|언제 가요?
 `);
 window.FUN_TALK(`
 P Üks kohv, palun.|Kui palju see maksab?|Kas kaardiga saab maksta?|Mida te soovitate?|Väga maitsev!|Arve, palun.

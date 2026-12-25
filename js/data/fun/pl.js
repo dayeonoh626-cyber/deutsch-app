@@ -107,6 +107,63 @@ hasło|비밀번호|Nie pamiętam hasła.|비밀번호가 기억 안 나요.
 pobrać|내려받다|Możesz pobrać to za darmo.|무료로 내려받을 수 있어.
 zaktualizować|업데이트하다|Muszę zaktualizować telefon.|휴대폰을 업데이트해야 해요.
 sprawdzić źródło|출처를 확인하다|Zawsze sprawdzaj źródło.|항상 출처를 확인해.
+# day
+mama|엄마|To moja mama.|우리 엄마예요.
+tata|아빠|To mój tata.|우리 아빠예요.
+dziecko|아이|Dziecko śpi.|아이가 자요.
+imię|이름|Mam na imię Mina.|제 이름은 미나예요.
+człowiek|사람|To dobry człowiek.|좋은 사람이에요.
+cztery|넷|cztery koleżanki|(여자) 친구 네 명
+pięć|다섯|pięć koleżanek|(여자) 친구 다섯 명
+dziesięć|열|dziesięć koleżanek|(여자) 친구 열 명
+czerwony|빨간|czerwony kwiat|빨간 꽃
+niebieski|파란|niebieskie niebo|파란 하늘
+biały|하얀|biały dom|하얀 집
+czarny|검은|czarny kot|검은 고양이
+zielony|초록색의|zielone drzewo|초록 나무
+duży|큰|To duży dom.|큰 집이에요.
+mały|작은|To mały dom.|작은 집이에요.
+nowy|새로운|To nowa książka.|새 책이에요.
+gorący|뜨거운|Woda jest gorąca.|물이 뜨거워요.
+zimny|차가운|Woda jest zimna.|물이 차가워요.
+słońce|해|Słońce świeci.|해가 빛나요.
+księżyc|달|Księżyc jest piękny.|달이 아름다워요.
+gwiazda|별|Widzę gwiazdę.|별이 보여요.
+deszcz|비|Pada deszcz.|비가 와요.
+wiatr|바람|Wiatr jest silny.|바람이 세요.
+niebo|하늘|Niebo jest niebieskie.|하늘이 파래요.
+morze|바다|Widzę morze.|바다가 보여요.
+góra|산|Góra jest wysoka.|산이 높아요.
+drzewo|나무|Drzewo jest duże.|나무가 커요.
+kwiat|꽃|Kwiat jest ładny.|꽃이 예뻐요.
+pies|개|Pies jest mały.|개가 작아요.
+kot|고양이|Kot śpi.|고양이가 자요.
+ptak|새|Ptak śpiewa.|새가 노래해요.
+ryba|물고기|Ryba jest duża.|물고기가 커요.
+jabłko|사과|Jabłko jest słodkie.|사과가 달아요.
+mleko|우유|Piję mleko.|저는 우유를 마셔요.
+jajko|달걀|Jem jajko.|저는 달걀을 먹어요.
+sól|소금|Poproszę sól.|소금 주세요.
+owoc|과일|Owoc jest słodki.|과일이 달아요.
+poranek|아침|Poranek jest piękny.|아침이 아름다워요.
+noc|밤|Noc jest cicha.|밤이 조용해요.
+jutro|내일|Do jutra! Jutro też przyjdę.|내일 봐요! 내일도 올게요.
+teraz|지금|Idę teraz.|저는 지금 가요.
+ręka|손|Moja ręka jest zimna.|손이 차가워요.
+oko|눈 (신체)|Masz ładne oczy.|눈이 예뻐요.
+głowa|머리|Boli mnie głowa.|머리가 아파요.
+serce|마음, 심장|Masz ciepłe serce.|마음이 따뜻해요.
+książka|책|Czytam książkę.|저는 책을 읽어요.
+drzwi|문|Drzwi są otwarte.|문이 열려 있어요.
+droga|길|Droga jest długa.|길이 길어요.
+miasto|도시|Miasto jest duże.|도시가 커요.
+szkoła|학교|Idę do szkoły.|저는 학교에 가요.
+ubranie|옷|Ubranie jest nowe.|옷이 새것이에요.
+muzyka|음악|Słucham muzyki.|저는 음악을 들어요.
+miłość|사랑|Miłość jest piękna.|사랑은 아름다워요.
+dlaczego|왜|Dlaczego się śmiejesz?|왜 웃어요?
+kto|누구|Kim jesteś? Kto to?|당신은 누구예요? 누구예요?
+kiedy|언제|Kiedy idziesz?|언제 가요?
 `);
 window.FUN_TALK(`
 P Poproszę kawę.|Ile to kosztuje?|Czy można zapłacić kartą?|Co pan poleca?|Pyszne!|Poproszę rachunek.

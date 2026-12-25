@@ -74,6 +74,57 @@ cyfieithu|번역하다|Mae'r ap yn cyfieithu.|앱이 번역해요.
 neges|메시지|Mae neges newydd gyda fi.|새 메시지가 있어요.
 hunlun|셀카|Hunlun, bawb!|다 같이 셀카 찍자!
 data|데이터|Mae'r data ar y cyfrifiadur.|데이터는 컴퓨터에 있어요.
+# day
+mam|어머니|Dyma fy mam.|우리 어머니예요.
+tad|아버지|Dyma fy nhad.|우리 아버지예요.
+plentyn|아이|Mae'r plentyn yn cysgu.|아이가 자요.
+enw|이름|Fy enw i yw Mina.|제 이름은 미나예요.
+person|사람|Mae hi'n berson da.|좋은 사람이에요.
+pedwar|넷|pedwar ffrind|친구 네 명
+pump|다섯|pum ffrind|친구 다섯 명
+deg|열|deg ffrind|친구 열 명
+coch|빨간|blodyn coch|빨간 꽃
+glas|파란|awyr las|파란 하늘
+gwyn|하얀|tŷ gwyn|하얀 집
+du|검은|cath ddu|검은 고양이
+gwyrdd|초록색의|coeden werdd|초록 나무
+bach|작은|Mae'n dŷ bach.|작은 집이에요.
+newydd|새로운|Mae'n llyfr newydd.|새 책이에요.
+poeth|뜨거운|Mae'r dŵr yn boeth.|물이 뜨거워요.
+oer|차가운|Mae'r dŵr yn oer.|물이 차가워요.
+haul|해|Mae'r haul yn tywynnu.|해가 빛나요.
+lleuad|달|Mae'r lleuad yn hardd.|달이 아름다워요.
+seren|별|Dw i'n gweld seren.|별이 보여요.
+gwynt|바람|Mae'r gwynt yn gryf.|바람이 세요.
+awyr|하늘|Mae'r awyr yn las.|하늘이 파래요.
+môr|바다|Dw i'n gweld y môr.|바다가 보여요.
+blodyn|꽃|Mae'r blodyn yn hardd.|꽃이 예뻐요.
+ci|개|Mae'r ci yn fach.|개가 작아요.
+cath|고양이|Mae'r gath yn cysgu.|고양이가 자요.
+aderyn|새|Mae'r aderyn yn canu.|새가 노래해요.
+pysgodyn|물고기|Mae'r pysgodyn yn fawr.|물고기가 커요.
+afal|사과|Mae'r afal yn felys.|사과가 달아요.
+llaeth|우유|Dw i'n yfed llaeth.|저는 우유를 마셔요.
+wy|달걀|Dw i'n bwyta wy.|저는 달걀을 먹어요.
+halen|소금|Halen, os gwelwch yn dda.|소금 주세요.
+ffrwyth|과일|Mae'r ffrwyth yn felys.|과일이 달아요.
+bore|아침|Mae'r bore yn hardd.|아침이 아름다워요.
+nos|밤|Mae'r nos yn dawel.|밤이 조용해요.
+nawr|지금|Dw i'n mynd nawr.|저는 지금 가요.
+llaw|손|Mae fy llaw i'n oer.|손이 차가워요.
+llygad|눈 (신체)|Mae dy lygaid di'n hardd.|눈이 예뻐요.
+pen|머리|Mae pen tost gyda fi.|머리가 아파요.
+calon|마음, 심장|Mae calon gynnes gyda ti.|마음이 따뜻해요.
+llyfr|책|Dw i'n darllen llyfr.|저는 책을 읽어요.
+drws|문|Mae'r drws ar agor.|문이 열려 있어요.
+ffordd|길|Mae'r ffordd yn hir.|길이 길어요.
+dinas|도시|Mae'r ddinas yn fawr.|도시가 커요.
+ysgol|학교|Dw i'n mynd i'r ysgol.|저는 학교에 가요.
+dillad|옷|Mae'r dillad yn newydd.|옷이 새것이에요.
+cerddoriaeth|음악|Dw i'n gwrando ar gerddoriaeth.|저는 음악을 들어요.
+pam|왜|Pam wyt ti'n chwerthin?|왜 웃어요?
+pwy|누구|Pwy wyt ti?|누구세요?
+pryd|언제|Pryd wyt ti'n mynd?|언제 가요?
 `);
 window.FUN_TALK(`
 P Coffi, os gwelwch yn dda.|Faint yw e?|Ga i dalu â cherdyn?|Beth dych chi'n argymell?|Mae'n flasus!|Y bil, os gwelwch yn dda.

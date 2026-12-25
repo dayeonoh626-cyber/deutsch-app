@@ -1,5 +1,5 @@
 /* "세계 한 바퀴" 언어의 가볍게 코스 — 공통 뼈대. 언어별 내용은 fun/<언어>.js
-   FUN_VOCAB(`# 주제(hello·slang·craft·hist·ai) / 단어|뜻|예문|해석[|읽기]`) → VOCAB.FUN
+   FUN_VOCAB(`# 주제(hello·slang·craft·hist·ai·day) / 단어|뜻|예문|해석[|읽기]`) → VOCAB.FUN
    FUN_TALK(…) → 가벼운 회화 6개 · 문법은 NATIVE_GRAM 에 레벨 FUN 으로
    글 뒤에 {읽기} 를 붙이면(힌디어·태국어·타밀어) 읽기로 따로 빼서 FUN_READ 에 넣고, 읽기로 쳐도 정답이 돼요. */
 window.VOCAB = window.VOCAB || {}; window.VOCAB_LEVELS = window.VOCAB_LEVELS || []; window.GRAMMAR = window.GRAMMAR || [];
@@ -18,7 +18,7 @@ window.FUN_VOCAB = function (src) {
     out.push({ id: add ? "LH-" + h++ : "LT-" + n++, level: "FUN", theme: add ? "hello" : theme, de: r[0], ko: r[1], ex: cut(r[2]), exKo: r[3], py: r[4] || "" });
   });
   window.VOCAB.FUN = out;
-  window.VOCAB_LEVELS.unshift({ id: "FUN", name: "가볍게", desc: "첫마디·슬랭·미술·역사·AI" });
+  window.VOCAB_LEVELS.unshift({ id: "FUN", name: "가볍게", desc: "첫마디·슬랭·미술·역사·AI·일상" });
 };
 (function () {
   const SITS = [

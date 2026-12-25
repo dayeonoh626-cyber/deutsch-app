@@ -74,6 +74,63 @@ window.FUN_VOCAB(`
 কম্পিউটার|컴퓨터|কম্পিউটারটা নতুন। {kompiutarta notun}|컴퓨터는 새것이에요.|kompiutar
 খোঁজা|찾다, 검색하다|আমি একটা শব্দ খুঁজছি। {ami ekta shobdo khunjchhi}|저는 단어를 찾고 있어요.|khonja
 উৎস|출처, 근원|উৎসটা দেখো। {utshota dekho}|출처를 봐.|utsho
+# day
+মা|어머니|ইনি আমার মা। {ini amar ma}|우리 어머니예요.|ma
+বাবা|아버지|ইনি আমার বাবা। {ini amar baba}|우리 아버지예요.|baba
+শিশু|아이|শিশু ঘুমাচ্ছে। {shishu ghumachchhe}|아이가 자요.|shishu
+নাম|이름|আমার নাম মিনা। {amar nam mina}|제 이름은 미나예요.|nam
+মানুষ|사람|তিনি ভালো মানুষ। {tini bhalo manush}|좋은 사람이에요.|manush
+চার|넷|চারজন বন্ধু {charjon bondhu}|친구 네 명|char
+পাঁচ|다섯|পাঁচজন বন্ধু {panchjon bondhu}|친구 다섯 명|panch
+দশ|열|দশজন বন্ধু {doshjon bondhu}|친구 열 명|dosh
+লাল|빨간|লাল ফুল {lal phul}|빨간 꽃|lal
+নীল|파란|নীল আকাশ {nil akash}|파란 하늘|nil
+সাদা|하얀|সাদা বাড়ি {shada bari}|하얀 집|shada
+কালো|검은|কালো বিড়াল {kalo biral}|검은 고양이|kalo
+সবুজ|초록색의|সবুজ গাছ {shobuj gachh}|초록 나무|shobuj
+বড়|큰|এটা বড় বাড়ি। {eta boro bari}|큰 집이에요.|boro
+ছোট|작은|এটা ছোট বাড়ি। {eta chhoto bari}|작은 집이에요.|chhoto
+নতুন|새로운|এটা নতুন বই। {eta notun boi}|새 책이에요.|notun
+গরম|뜨거운|জল গরম। {jol gorom}|물이 뜨거워요.|gorom
+ঠান্ডা|차가운|জল ঠান্ডা। {jol thanda}|물이 차가워요.|thanda
+সূর্য|해|সূর্য উঠেছে। {shurjo uthechhe}|해가 떴어요.|shurjo
+চাঁদ|달|চাঁদ সুন্দর। {chand shundor}|달이 아름다워요.|chand
+তারা|별|আমি একটা তারা দেখছি। {ami ekta tara dekhchhi}|별이 보여요.|tara
+বৃষ্টি|비|বৃষ্টি হচ্ছে। {brishti hochchhe}|비가 와요.|brishti
+বাতাস|바람|বাতাস খুব জোরে বইছে। {batash khub jore boichhe}|바람이 세요.|batash
+আকাশ|하늘|আকাশ নীল। {akash nil}|하늘이 파래요.|akash
+সমুদ্র|바다|আমি সমুদ্র দেখছি। {ami shomudro dekhchhi}|바다가 보여요.|shomudro
+পাহাড়|산|পাহাড়টা উঁচু। {paharta unchu}|산이 높아요.|pahar
+গাছ|나무|গাছটা বড়। {gachhta boro}|나무가 커요.|gachh
+ফুল|꽃|ফুলটা সুন্দর। {phulta shundor}|꽃이 예뻐요.|phul
+কুকুর|개|কুকুরটা ছোট। {kukurta chhoto}|개가 작아요.|kukur
+বিড়াল|고양이|বিড়ালটা ঘুমাচ্ছে। {biralta ghumachchhe}|고양이가 자요.|biral
+পাখি|새|পাখি গান গাইছে। {pakhi gan gaichhe}|새가 노래해요.|pakhi
+ইলিশ|힐사 (벵골 사람들이 사랑하는 생선)|ইলিশটা বড়। {ilishta boro}|힐사가 커요.|ilish
+আপেল|사과|আপেলটা মিষ্টি। {apelta mishti}|사과가 달아요.|apel
+দুধ|우유|আমি দুধ খাই। {ami dudh khai}|저는 우유를 마셔요.|dudh
+ডিম|달걀|আমি ডিম খাই। {ami dim khai}|저는 달걀을 먹어요.|dim
+লবণ|소금|লবণ দিন। {lobon din}|소금 주세요.|lobon
+ফল|과일|ফলটা মিষ্টি। {pholta mishti}|과일이 달아요.|phol
+সকাল|아침|সকালটা সুন্দর। {shokalta shundor}|아침이 아름다워요.|shokal
+রাত|밤|রাতটা শান্ত। {ratta shanto}|밤이 조용해요.|rat
+আগামীকাল|내일|আগামীকাল দেখা হবে! {agamikal dekha hobe}|내일 봐요.|agamikal
+এখন|지금|আমি এখন যাচ্ছি। {ami ekhon jachchhi}|저는 지금 가요.|ekhon
+হাত|손|আমার হাত ঠান্ডা। {amar hat thanda}|손이 차가워요.|hat
+চোখ|눈 (신체)|তোমার চোখ সুন্দর। {tomar chokh shundor}|눈이 예뻐요.|chokh
+মাথা|머리|আমার মাথা ব্যথা করছে। {amar matha betha korchhe}|머리가 아파요.|matha
+মন|마음|তোমার মন খুব ভালো। {tomar mon khub bhalo}|당신은 마음이 참 고와요.|mon
+বই|책|আমি বই পড়ি। {ami boi pori}|저는 책을 읽어요.|boi
+দরজা|문|দরজা খোলা। {dorja khola}|문이 열려 있어요.|dorja
+রাস্তা|길|রাস্তাটা লম্বা। {rastata lomba}|길이 길어요.|rasta
+শহর|도시|শহরটা বড়। {shohorta boro}|도시가 커요.|shohor
+স্কুল|학교|আমি স্কুলে যাই। {ami skule jai}|저는 학교에 가요.|skul
+কাপড়|옷|কাপড়টা নতুন। {kaporta notun}|옷이 새것이에요.|kapor
+সঙ্গীত|음악|আমি সঙ্গীত শুনি। {ami shongit shuni}|저는 음악을 들어요.|shongit
+ভালোবাসা|사랑|ভালোবাসা সুন্দর। {bhalobasha shundor}|사랑은 아름다워요.|bhalobasha
+কেন|왜|তুমি হাসছ কেন? {tumi hashchho keno}|왜 웃어요?|keno
+কে|누구|আপনি কে? {apni ke}|누구세요?|ke
+কখন|언제|আপনি কখন যাবেন? {apni kokhon jaben}|언제 가요?|kokhon
 `);
 window.FUN_TALK(`
 P এক কাপ কফি দিন। {ek kap kofi din}|কত দাম? {koto dam}|কার্ডে দেওয়া যাবে? {karde deoya jabe}|এখানে কী ভালো? {ekhane ki bhalo}|খুব মজা! {khub moja}|বিলটা দিন। {bilta din}

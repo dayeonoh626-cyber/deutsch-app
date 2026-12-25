@@ -96,6 +96,63 @@ salasana|비밀번호 (비밀 단어)|Unohdin salasanan.|비밀번호를 잊어�
 ladata|내려받다, 충전하다|Voit ladata sen ilmaiseksi.|무료로 내려받을 수 있어.
 päivittää|업데이트하다|Minun täytyy päivittää puhelin.|휴대폰을 업데이트해야 해요.
 lähde|출처, 샘|Tarkista aina lähde.|출처를 항상 확인해.
+# day
+äiti|어머니|Tässä on äitini.|우리 어머니예요.
+isä|아버지|Tässä on isäni.|우리 아버지예요.
+lapsi|아이|Lapsi nukkuu.|아이가 자요.
+nimi|이름|Nimeni on Mina.|제 이름은 미나예요.
+ihminen|사람|Hän on hyvä ihminen.|좋은 사람이에요.
+neljä|넷|neljä ystävää|친구 네 명
+viisi|다섯|viisi ystävää|친구 다섯 명
+kymmenen|열|kymmenen ystävää|친구 열 명
+punainen|빨간|punainen kukka|빨간 꽃
+sininen|파란|sininen taivas|파란 하늘
+valkoinen|하얀|valkoinen talo|하얀 집
+musta|검은|musta kissa|검은 고양이
+vihreä|초록색의|vihreä puu|초록 나무
+iso|큰|Se on iso talo.|큰 집이에요.
+pieni|작은|Se on pieni talo.|작은 집이에요.
+uusi|새로운|Se on uusi kirja.|새 책이에요.
+kuuma|뜨거운|Vesi on kuumaa.|물이 뜨거워요.
+kylmä|차가운|Vesi on kylmää.|물이 차가워요.
+aurinko|해|Aurinko paistaa.|해가 빛나요.
+kuu|달|Kuu on kaunis.|달이 아름다워요.
+tähti|별|Näen tähden.|별이 보여요.
+sade|비|Ulkona on sade.|밖에 비가 와요.
+tuuli|바람|Tuuli on kova.|바람이 세요.
+taivas|하늘|Taivas on sininen.|하늘이 파래요.
+meri|바다|Näen meren.|바다가 보여요.
+vuori|산|Vuori on korkea.|산이 높아요.
+puu|나무|Puu on iso.|나무가 커요.
+kukka|꽃|Kukka on kaunis.|꽃이 예뻐요.
+koira|개|Koira on pieni.|개가 작아요.
+kissa|고양이|Kissa nukkuu.|고양이가 자요.
+lintu|새|Lintu laulaa.|새가 노래해요.
+kala|물고기|Kala on iso.|물고기가 커요.
+omena|사과|Omena on makea.|사과가 달아요.
+maito|우유|Juon maitoa.|저는 우유를 마셔요.
+kananmuna|달걀|Syön kananmunan.|저는 달걀을 먹어요.
+suola|소금|Saisinko suolaa?|소금 주세요.
+hedelmä|과일|Hedelmä on makea.|과일이 달아요.
+aamu|아침|Aamu on kaunis.|아침이 아름다워요.
+yö|밤|Yö on hiljainen.|밤이 조용해요.
+huomenna|내일|Nähdään huomenna!|내일 봐요.
+nyt|지금|Lähden nyt.|저는 지금 가요.
+käsi|손|Käteni on kylmä.|손이 차가워요.
+silmä|눈 (신체)|Sinulla on kauniit silmät.|눈이 예뻐요.
+pää|머리|Päähän sattuu.|머리가 아파요.
+sydän|마음, 심장|Sinulla on lämmin sydän.|마음이 따뜻해요.
+kirja|책|Luen kirjaa.|저는 책을 읽어요.
+ovi|문|Ovi on auki.|문이 열려 있어요.
+tie|길|Tie on pitkä.|길이 길어요.
+kaupunki|도시|Kaupunki on suuri.|도시가 커요.
+koulu|학교|Menen kouluun.|저는 학교에 가요.
+vaatteet|옷|Vaatteet ovat uudet.|옷이 새것이에요.
+musiikki|음악|Kuuntelen musiikkia.|저는 음악을 들어요.
+rakkaus|사랑|Rakkaus on kaunista.|사랑은 아름다워요.
+miksi|왜|Miksi naurat?|왜 웃어요?
+kuka|누구|Kuka sinä olet?|누구세요?
+milloin|언제|Milloin lähdet?|언제 가요?
 `);
 window.FUN_TALK(`
 P Yksi kahvi, kiitos.|Paljonko se maksaa?|Voinko maksaa kortilla?|Mitä suosittelet?|Tosi hyvää!|Saisinko laskun?

@@ -105,6 +105,63 @@ en adgangskode|비밀번호|Jeg har glemt min adgangskode.|비밀번호를 잊�
 at downloade|내려받다|Du kan downloade appen gratis.|앱은 무료로 내려받을 수 있어.
 at opdatere|업데이트하다|Jeg skal opdatere min mobil.|휴대폰을 업데이트해야 해요.
 kildekritik|출처 따져 보기|Kildekritik er vigtigt.|출처를 따져 보는 게 중요해요.
+# day
+mor|어머니|Det er min mor.|우리 어머니예요.
+far|아버지|Det er min far.|우리 아버지예요.
+barn|아이|Barnet sover.|아이가 자요.
+navn|이름|Mit navn er Mina.|제 이름은 미나예요.
+menneske|사람|Hun er et godt menneske.|좋은 사람이에요.
+fire|넷|fire venner|친구 네 명
+fem|다섯|fem venner|친구 다섯 명
+ti|열|ti venner|친구 열 명
+rød|빨간|en rød blomst|빨간 꽃
+blå|파란|en blå himmel|파란 하늘
+hvid|하얀|et hvidt hus|하얀 집
+sort|검은|en sort kat|검은 고양이
+grøn|초록색의|et grønt træ|초록 나무
+stor|큰|Det er et stort hus.|큰 집이에요.
+lille|작은|Det er et lille hus.|작은 집이에요.
+ny|새로운|Det er en ny bog.|새 책이에요.
+varm|따뜻한, 뜨거운|Vandet er varmt.|물이 따뜻해요.
+kold|차가운|Vandet er koldt.|물이 차가워요.
+sol|해|Solen skinner.|해가 빛나요.
+måne|달|Månen er smuk.|달이 아름다워요.
+stjerne|별|Jeg ser en stjerne.|별이 보여요.
+regn|비|Det regner. Sikke en regn!|비가 와요. 비가 참 많이 오네요!
+vind|바람|Vinden er stærk.|바람이 세요.
+himmel|하늘|Himlen er blå.|하늘이 파래요.
+hav|바다|Jeg kan se havet.|바다가 보여요.
+bjerg|산|Bjerget er højt.|산이 높아요.
+træ|나무|Træet er stort.|나무가 커요.
+blomst|꽃|Blomsten er smuk.|꽃이 예뻐요.
+hund|개|Hunden er lille.|개가 작아요.
+kat|고양이|Katten sover.|고양이가 자요.
+fugl|새|Fuglen synger.|새가 노래해요.
+fisk|물고기|Fisken er stor.|물고기가 커요.
+æble|사과|Æblet er sødt.|사과가 달아요.
+mælk|우유|Jeg drikker mælk.|저는 우유를 마셔요.
+æg|달걀|Jeg spiser et æg.|저는 달걀을 먹어요.
+salt|소금|Må jeg få saltet?|소금 주세요.
+frugt|과일|Frugten er sød.|과일이 달아요.
+morgen|아침|Morgenen er smuk.|아침이 아름다워요.
+nat|밤|Natten er stille.|밤이 조용해요.
+i morgen|내일|Vi ses i morgen!|내일 봐요.
+nu|지금|Jeg går nu.|저는 지금 가요.
+hånd|손|Min hånd er kold.|손이 차가워요.
+øje|눈 (신체)|Du har smukke øjne.|눈이 예뻐요.
+hoved|머리|Jeg har ondt i hovedet.|머리가 아파요.
+hjerte|마음, 심장|Du har et varmt hjerte.|마음이 따뜻해요.
+bog|책|Jeg læser en bog.|저는 책을 읽어요.
+dør|문|Døren er åben.|문이 열려 있어요.
+vej|길|Vejen er lang.|길이 길어요.
+by|도시|Byen er stor.|도시가 커요.
+skole|학교|Jeg går i skole.|저는 학교에 다녀요.
+tøj|옷|Tøjet er nyt.|옷이 새것이에요.
+musik|음악|Jeg lytter til musik.|저는 음악을 들어요.
+kærlighed|사랑|Kærlighed er smukt.|사랑은 아름다워요.
+hvorfor|왜|Hvorfor griner du?|왜 웃어요?
+hvem|누구|Hvem er du?|누구세요?
+hvornår|언제|Hvornår går du?|언제 가요?
 `);
 window.FUN_TALK(`
 P En kaffe, tak.|Hvad koster det?|Kan jeg betale med kort?|Hvad kan du anbefale?|Det smager rigtig godt!|Må jeg bede om regningen?

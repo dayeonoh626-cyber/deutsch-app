@@ -29,7 +29,7 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
 ## Languages and goals
 - Order: de → fr → hu → zh → es → ja → ru → ar → pl → sv. When one is finished, start the next without asking.
 - **Extra languages** (user, 2026-12-25): sv, pl, da, tr, id, sw, hi, vi, fi, th, ta, la, eo, grc, nv, mi, ht (Haitian Creole), ka, sa, bn, fa, nl, et, cy, zu, kk, ur, yo, kl sit together under one menu entry, "세계 한 바퀴" (`more: true` in `js/mascots.js`), not as separate tabs.
-  - **All of them stay at the same level: one "가볍게" course only** (level `FUN`, `js/data/fun/<lang>.js`): first phrases, slang and idioms, art and crafts, history and culture, AI and digital words, 3–4 easy grammar lessons, 6 short conversations. Light, casual learning; not serious study and not absurd humor. No 7,500 target.
+  - **All of them stay at the same level: one "가볍게" course only** (level `FUN`, `js/data/fun/<lang>.js`): first phrases, slang and idioms, art and crafts, history and culture, AI and digital words, 3–4 easy grammar lessons, 6 short conversations. Light, casual learning; not serious study and not absurd humor. No 7,500 target. At least 15 daily lessons per language (user, 2026-12-25): 5–8 new words each, `WPL` in `js/app.js`; new words go at the end of `FUN_VOCAB`.
   - The old A1–C1 data of sv/pl/da and tr A1 is still in `js/data/<lang>/` but unregistered on purpose. Don't re-register it unless the user asks.
   - Format: `fun/core.js`. `{읽기}` after a text = romanization (hi th ta grc ka sa bn fa kk ur). grc, nv and kl pass their own situations to `FUN_TALK`. Navajo has only 3 situations, limited to phrases that are certain.
 - A language counts as "ready" when it has a key in `FILES` in `js/lang.js`. `Mascots.READY` is legacy.

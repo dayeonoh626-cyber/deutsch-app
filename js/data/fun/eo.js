@@ -76,6 +76,63 @@ elŝuti|내려받다|Mi volas elŝuti la libron.|그 책을 내려받고 싶어�
 reto|인터넷, 그물|La reto estas malrapida.|인터넷이 느려요.
 komputilo|컴퓨터|Mia komputilo estas nova.|제 컴퓨터는 새것이에요.
 fonto|출처, 샘|Kontrolu la fonton.|출처를 확인해.
+# day
+patrino|어머니|Jen mia patrino.|우리 어머니예요.
+patro|아버지|Jen mia patro.|우리 아버지예요.
+infano|아이|La infano dormas.|아이가 자요.
+nomo|이름|Mia nomo estas Mina.|제 이름은 미나예요.
+homo|사람|Li estas bona homo.|좋은 사람이에요.
+kvar|넷|kvar amikoj|친구 네 명
+kvin|다섯|kvin amikoj|친구 다섯 명
+dek|열|dek amikoj|친구 열 명
+ruĝa|빨간|ruĝa floro|빨간 꽃
+blua|파란|blua ĉielo|파란 하늘
+blanka|하얀|blanka domo|하얀 집
+nigra|검은|nigra kato|검은 고양이
+verda|초록색의|verda arbo|초록 나무
+granda|큰|Ĝi estas granda domo.|큰 집이에요.
+malgranda|작은|Ĝi estas malgranda domo.|작은 집이에요.
+nova|새로운|Ĝi estas nova libro.|새 책이에요.
+varmega|뜨거운|La akvo estas varmega.|물이 뜨거워요.
+malvarma|차가운|La akvo estas malvarma.|물이 차가워요.
+suno|해|La suno brilas.|해가 빛나요.
+luno|달|La luno estas bela.|달이 아름다워요.
+stelo|별|Mi vidas stelon.|별이 보여요.
+pluvo|비|Pluvas. Kia pluvo!|비가 와요. 비가 참 많이 오네요!
+vento|바람|La vento estas forta.|바람이 세요.
+ĉielo|하늘|La ĉielo estas blua.|하늘이 파래요.
+maro|바다|Mi vidas la maron.|바다가 보여요.
+monto|산|La monto estas alta.|산이 높아요.
+arbo|나무|La arbo estas granda.|나무가 커요.
+floro|꽃|La floro estas bela.|꽃이 예뻐요.
+hundo|개|La hundo estas malgranda.|개가 작아요.
+kato|고양이|La kato dormas.|고양이가 자요.
+birdo|새|La birdo kantas.|새가 노래해요.
+fiŝo|물고기|La fiŝo estas granda.|물고기가 커요.
+pomo|사과|La pomo estas dolĉa.|사과가 달아요.
+lakto|우유|Mi trinkas lakton.|저는 우유를 마셔요.
+ovo|달걀|Mi manĝas ovon.|저는 달걀을 먹어요.
+salo|소금|Salon, mi petas.|소금 주세요.
+frukto|과일|La frukto estas dolĉa.|과일이 달아요.
+mateno|아침|La mateno estas bela.|아침이 아름다워요.
+nokto|밤|La nokto estas kvieta.|밤이 조용해요.
+morgaŭ|내일|Ĝis morgaŭ!|내일 봐요.
+nun|지금|Mi iras nun.|저는 지금 가요.
+mano|손|Mia mano estas malvarma.|손이 차가워요.
+okulo|눈 (신체)|Viaj okuloj estas belaj.|눈이 예뻐요.
+kapo|머리|Mia kapo doloras.|머리가 아파요.
+koro|마음, 심장|Via koro estas varma.|마음이 따뜻해요.
+libro|책|Mi legas libron.|저는 책을 읽어요.
+pordo|문|La pordo estas malfermita.|문이 열려 있어요.
+vojo|길|La vojo estas longa.|길이 길어요.
+urbo|도시|La urbo estas granda.|도시가 커요.
+lernejo|학교|Mi iras al la lernejo.|저는 학교에 가요.
+vestoj|옷|La vestoj estas novaj.|옷이 새것이에요.
+muziko|음악|Mi aŭskultas muzikon.|저는 음악을 들어요.
+amo|사랑|Amo estas bela.|사랑은 아름다워요.
+kial|왜|Kial vi ridas?|왜 웃어요?
+kiu|누구|Kiu vi estas?|누구세요?
+kiam|언제|Kiam vi iras?|언제 가요?
 `);
 window.FUN_TALK(`
 P Unu kafon, mi petas.|Kiom ĝi kostas?|Ĉu mi povas pagi per karto?|Kion vi rekomendas?|Tre bongusta!|La kalkulon, mi petas.

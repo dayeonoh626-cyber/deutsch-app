@@ -74,6 +74,58 @@ impendulo|대답|Impendulo iyiphi?|답이 뭐예요?
 ukuhumusha|번역하기|Ukuhumusha kulula manje.|이제 번역은 쉬워요.
 irobhothi|로봇|Irobhothi liyasebenza.|로봇이 일해요.
 iwebhusayithi|웹사이트|Iwebhusayithi intsha.|웹사이트가 새로 나왔어요.
+# day
+ingane|아이|Ingane ilele.|아이가 자요.
+igama|이름|Igama lami nguMina.|제 이름은 미나예요.
+umuntu|사람|Ungumuntu omuhle.|좋은 사람이에요.
+-ne|넷|abangani abane|친구 네 명
+-hlanu|다섯|abangani abahlanu|친구 다섯 명
+ishumi|열|abangani abayishumi|친구 열 명
+-luhlaza okwesibhakabhaka|파란 (하늘색)|isibhakabhaka esiluhlaza|파란 하늘
+-mhlophe|하얀|indlu emhlophe|하얀 집
+-mnyama|검은|ikati elimnyama|검은 고양이
+-luhlaza|초록색의, 파란|isihlahla esiluhlaza|초록 나무
+-khulu|큰|Yindlu enkulu.|큰 집이에요.
+-ncane|작은|Yindlu encane.|작은 집이에요.
+-sha|새로운|Yincwadi entsha.|새 책이에요.
+-shisayo|뜨거운|Amanzi ayashisa.|물이 뜨거워요.
+-bandayo|차가운|Amanzi ayabanda.|물이 차가워요.
+ilanga|해|Ilanga liyakhanya.|해가 빛나요.
+inyanga|달|Inyanga yinhle.|달이 아름다워요.
+inkanyezi|별|Ngibona inkanyezi.|별이 보여요.
+imvula|비|Imvula iyana.|비가 와요.
+umoya|바람|Umoya unamandla.|바람이 세요.
+ulwandle|바다|Ngibona ulwandle.|바다가 보여요.
+intaba|산|Intaba inkulu.|산이 커요.
+isihlahla|나무|Isihlahla sikhulu.|나무가 커요.
+imbali|꽃|Imbali yinhle.|꽃이 예뻐요.
+inja|개|Inja incane.|개가 작아요.
+ikati|고양이|Ikati lilele.|고양이가 자요.
+inyoni|새|Inyoni iyacula.|새가 노래해요.
+inhlanzi|물고기|Inhlanzi inkulu.|물고기가 커요.
+i-apula|사과|I-apula limnandi.|사과가 달아요.
+ubisi|우유|Ngiphuza ubisi.|저는 우유를 마셔요.
+iqanda|달걀|Ngidla iqanda.|저는 달걀을 먹어요.
+usawoti|소금|Ngicela usawoti.|소금 주세요.
+isithelo|과일|Isithelo simnandi.|과일이 달아요.
+ekuseni|아침에|Kuhle ekuseni.|아침이 좋아요.
+ubusuku|밤|Ubusuku buthule.|밤이 조용해요.
+manje|지금|Ngiyahamba manje.|저는 지금 가요.
+isandla|손|Isandla sami siyabanda.|손이 차가워요.
+iso|눈 (신체)|Unamehlo amahle.|눈이 예뻐요.
+ikhanda|머리|Ngiphethwe yikhanda.|머리가 아파요.
+inhliziyo|마음, 심장|Unenhliziyo enhle.|당신은 마음이 고와요.
+incwadi|책|Ngifunda incwadi.|저는 책을 읽어요.
+umnyango|문|Umnyango uvuliwe.|문이 열려 있어요.
+indlela|길|Indlela yinde.|길이 길어요.
+idolobha|도시|Idolobha likhulu.|도시가 커요.
+isikole|학교|Ngiya esikoleni.|저는 학교에 가요.
+izingubo|옷|Izingubo zintsha.|옷이 새것이에요.
+umculo|음악|Ngilalela umculo.|저는 음악을 들어요.
+uthando|사랑|Uthando luhle.|사랑은 아름다워요.
+kungani|왜|Kungani uhleka?|왜 웃어요?
+ubani|누구|Ungubani?|누구세요?
+nini|언제|Uhamba nini?|언제 가요?
 `);
 window.FUN_TALK(`
 P Ngicela ikhofi.|Yimalini?|Ngingakhokha ngekhadi?|Yini emnandi lapha?|Kumnandi!|Ngicela ukukhokha.

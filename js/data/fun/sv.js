@@ -112,6 +112,63 @@ ett lösenord|비밀번호|Jag har glömt mitt lösenord.|비밀번호를 잊어
 ladda ner|내려받다|Du kan ladda ner appen gratis.|앱은 무료로 내려받을 수 있어.
 uppdatera|업데이트하다|Jag måste uppdatera mobilen.|휴대폰을 업데이트해야 해요.
 källkritik|출처 따져 보기|Källkritik är viktigt.|출처를 따져 보는 게 중요해요.
+# day
+mamma|엄마|Det här är min mamma.|우리 엄마예요.
+pappa|아빠|Det här är min pappa.|우리 아빠예요.
+ett barn|아이|Barnet sover.|아이가 자요.
+ett namn|이름|Mitt namn är Mina.|제 이름은 미나예요.
+en människa|사람|Hon är en god människa.|좋은 사람이에요.
+fyra|넷|fyra vänner|친구 네 명
+fem|다섯|fem vänner|친구 다섯 명
+tio|열|tio vänner|친구 열 명
+röd|빨간|en röd blomma|빨간 꽃
+blå|파란|en blå himmel|파란 하늘
+vit|하얀|ett vitt hus|하얀 집
+svart|검은|en svart katt|검은 고양이
+grön|초록색의|ett grönt träd|초록 나무
+stor|큰|Det är ett stort hus.|큰 집이에요.
+liten|작은|Det är ett litet hus.|작은 집이에요.
+ny|새로운|Det är en ny bok.|새 책이에요.
+het|뜨거운|Vattnet är hett.|물이 뜨거워요.
+kall|차가운|Vattnet är kallt.|물이 차가워요.
+en sol|해|Solen skiner.|해가 빛나요.
+en måne|달|Månen är vacker.|달이 아름다워요.
+en stjärna|별|Jag ser en stjärna.|별이 보여요.
+ett regn|비|Det regnar. Vilket regn!|비가 와요. 비가 참 많이 오네요!
+en vind|바람|Vinden är stark.|바람이 세요.
+en himmel|하늘|Himlen är blå.|하늘이 파래요.
+ett hav|바다|Jag ser havet.|바다가 보여요.
+ett berg|산|Berget är högt.|산이 높아요.
+ett träd|나무|Trädet är stort.|나무가 커요.
+en blomma|꽃|Blomman är fin.|꽃이 예뻐요.
+en hund|개|Hunden är liten.|개가 작아요.
+en katt|고양이|Katten sover.|고양이가 자요.
+en fågel|새|Fågeln sjunger.|새가 노래해요.
+en fisk|물고기|Fisken är stor.|물고기가 커요.
+ett äpple|사과|Äpplet är sött.|사과가 달아요.
+en mjölk|우유|Jag dricker mjölk.|저는 우유를 마셔요.
+ett ägg|달걀|Jag äter ett ägg.|저는 달걀을 먹어요.
+ett salt|소금|Kan jag få saltet?|소금 주세요.
+en frukt|과일|Frukten är söt.|과일이 달아요.
+en morgon|아침|Morgonen är vacker.|아침이 아름다워요.
+en natt|밤|Natten är tyst.|밤이 조용해요.
+i morgon|내일|Vi ses i morgon!|내일 봐요.
+nu|지금|Jag går nu.|저는 지금 가요.
+en hand|손|Min hand är kall.|손이 차가워요.
+ett öga|눈 (신체)|Du har fina ögon.|눈이 예뻐요.
+ett huvud|머리|Jag har ont i huvudet.|머리가 아파요.
+ett hjärta|마음, 심장|Du har ett varmt hjärta.|마음이 따뜻해요.
+en bok|책|Jag läser en bok.|저는 책을 읽어요.
+en dörr|문|Dörren är öppen.|문이 열려 있어요.
+en väg|길|Vägen är lång.|길이 길어요.
+en stad|도시|Staden är stor.|도시가 커요.
+en skola|학교|Jag går till skolan.|저는 학교에 가요.
+kläder|옷|Kläderna är nya.|옷이 새것이에요.
+musik|음악|Jag lyssnar på musik.|저는 음악을 들어요.
+kärlek|사랑|Kärlek är vackert.|사랑은 아름다워요.
+varför|왜|Varför skrattar du?|왜 웃어요?
+vem|누구|Vem är du?|누구세요?
+när|언제|När går du?|언제 가요?
 `);
 window.FUN_TALK(`
 P En kaffe, tack.|Vad kostar det?|Kan jag betala med kort?|Vad rekommenderar du?|Det är jättegott!|Kan jag få betala?

@@ -98,6 +98,63 @@ kata sandi|비밀번호|Saya lupa kata sandi.|비밀번호를 잊어버렸어요
 mengunduh|내려받다|Kamu bisa mengunduhnya gratis.|무료로 내려받을 수 있어.
 memperbarui|업데이트하다|Saya harus memperbarui ponsel.|휴대폰을 업데이트해야 해요.
 sumber|출처|Selalu cek sumbernya.|출처를 항상 확인해.
+# day
+ibu|어머니|Ini ibu saya.|우리 어머니예요.
+ayah|아버지|Ini ayah saya.|우리 아버지예요.
+anak|아이|Anak itu tidur.|아이가 자요.
+nama|이름|Nama saya Mina.|제 이름은 미나예요.
+orang|사람|Dia orang baik.|좋은 사람이에요.
+empat|넷|empat teman|친구 네 명
+lima|다섯|lima teman|친구 다섯 명
+sepuluh|열|sepuluh teman|친구 열 명
+merah|빨간|bunga merah|빨간 꽃
+biru|파란|langit biru|파란 하늘
+putih|하얀|rumah putih|하얀 집
+hitam|검은|kucing hitam|검은 고양이
+hijau|초록색의|pohon hijau|초록 나무
+besar|큰|Ini rumah besar.|큰 집이에요.
+kecil|작은|Ini rumah kecil.|작은 집이에요.
+baru|새로운|Ini buku baru.|새 책이에요.
+panas|뜨거운|Airnya panas.|물이 뜨거워요.
+dingin|차가운|Airnya dingin.|물이 차가워요.
+sinar matahari|햇빛|Sinar matahari terang sekali.|햇빛이 정말 밝아요.
+bulan|달|Bulannya indah.|달이 아름다워요.
+bintang|별|Saya melihat bintang.|별이 보여요.
+hujan|비|Sedang hujan.|비가 와요.
+angin|바람|Anginnya kencang.|바람이 세요.
+langit|하늘|Langitnya biru.|하늘이 파래요.
+laut|바다|Saya melihat laut.|바다가 보여요.
+gunung|산|Gunungnya tinggi.|산이 높아요.
+pohon|나무|Pohonnya besar.|나무가 커요.
+bunga|꽃|Bunganya cantik.|꽃이 예뻐요.
+anjing|개|Anjingnya kecil.|개가 작아요.
+kucing|고양이|Kucingnya tidur.|고양이가 자요.
+burung|새|Burungnya bernyanyi.|새가 노래해요.
+ikan|물고기|Ikannya besar.|물고기가 커요.
+apel|사과|Apelnya manis.|사과가 달아요.
+susu|우유|Saya minum susu.|저는 우유를 마셔요.
+telur|달걀|Saya makan telur.|저는 달걀을 먹어요.
+garam|소금|Minta garam, ya.|소금 주세요.
+buah|과일|Buahnya manis.|과일이 달아요.
+pagi|아침|Pagi ini indah.|아침이 아름다워요.
+malam|밤|Malam ini tenang.|밤이 조용해요.
+besok|내일|Sampai besok!|내일 봐요.
+sekarang|지금|Saya pergi sekarang.|저는 지금 가요.
+tangan|손|Tangan saya dingin.|손이 차가워요.
+mata|눈 (신체)|Matamu indah.|눈이 예뻐요.
+kepala|머리|Kepala saya sakit.|머리가 아파요.
+hati|마음, 심장|Hatimu hangat.|마음이 따뜻해요.
+buku|책|Saya membaca buku.|저는 책을 읽어요.
+pintu|문|Pintunya terbuka.|문이 열려 있어요.
+jalan|길|Jalannya panjang.|길이 길어요.
+kota|도시|Kotanya besar.|도시가 커요.
+sekolah|학교|Saya pergi ke sekolah.|저는 학교에 가요.
+baju|옷|Bajunya baru.|옷이 새것이에요.
+musik|음악|Saya mendengarkan musik.|저는 음악을 들어요.
+cinta|사랑|Cinta itu indah.|사랑은 아름다워요.
+kenapa|왜|Kenapa kamu tertawa?|왜 웃어요?
+siapa|누구|Kamu siapa?|누구세요?
+kapan|언제|Kapan kamu pergi?|언제 가요?
 `);
 window.FUN_TALK(`
 P Saya mau kopi satu.|Berapa harganya?|Bisa pakai kartu?|Apa yang enak di sini?|Enak sekali!|Minta bonnya.

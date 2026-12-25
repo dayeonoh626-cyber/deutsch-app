@@ -93,6 +93,61 @@ simu janja|스마트폰 (꾀돌이 전화)|Simu janja yangu imezima.|내 스마�
 kutafuta|검색하다, 찾다|Natafuta jibu mtandaoni.|인터넷에서 답을 찾고 있어요.
 ujumbe|메시지|Nitumie ujumbe!|나한테 메시지 보내!
 chanzo|출처|Angalia chanzo kila mara.|출처를 항상 확인해.
+# day
+mama|어머니|Huyu ni mama yangu.|우리 어머니예요.
+baba|아버지|Huyu ni baba yangu.|우리 아버지예요.
+mtoto|아이|Mtoto analala.|아이가 자요.
+jina|이름|Jina langu ni Mina.|제 이름은 미나예요.
+mtu|사람|Yeye ni mtu mzuri.|좋은 사람이에요.
+nne|넷|marafiki wanne|친구 네 명
+tano|다섯|marafiki watano|친구 다섯 명
+kumi|열|marafiki kumi|친구 열 명
+nyekundu|빨간|ua jekundu|빨간 꽃
+bluu|파란|anga la bluu|파란 하늘
+nyeupe|하얀|nyumba nyeupe|하얀 집
+nyeusi|검은|paka mweusi|검은 고양이
+kijani|초록색의|mti wa kijani|초록 나무
+kubwa|큰|Ni nyumba kubwa.|큰 집이에요.
+ndogo|작은|Ni nyumba ndogo.|작은 집이에요.
+mpya|새로운|Ni kitabu kipya.|새 책이에요.
+moto|뜨거운|Maji ni ya moto.|물이 뜨거워요.
+baridi|차가운|Maji ni baridi.|물이 차가워요.
+jua|해|Jua linawaka.|해가 빛나요.
+mwezi|달|Mwezi ni mzuri.|달이 아름다워요.
+nyota|별|Ninaona nyota.|별이 보여요.
+mvua|비|Mvua inanyesha.|비가 와요.
+upepo|바람|Upepo ni mkali.|바람이 세요.
+anga|하늘|Anga ni la bluu.|하늘이 파래요.
+bahari|바다|Ninaona bahari.|바다가 보여요.
+mti|나무|Mti ni mkubwa.|나무가 커요.
+ua|꽃|Ua ni zuri.|꽃이 예뻐요.
+mbwa|개|Mbwa ni mdogo.|개가 작아요.
+ndege|새|Ndege anaimba.|새가 노래해요.
+samaki mkubwa|큰 물고기|Samaki mkubwa yuko baharini.|큰 물고기가 바다에 있어요.
+tufaha|사과|Tufaha ni tamu.|사과가 달아요.
+maziwa|우유|Ninakunywa maziwa.|저는 우유를 마셔요.
+yai|달걀|Ninakula yai.|저는 달걀을 먹어요.
+chumvi|소금|Naomba chumvi.|소금 주세요.
+tunda|과일|Tunda ni tamu.|과일이 달아요.
+asubuhi|아침|Asubuhi ni nzuri.|아침이 아름다워요.
+usiku|밤|Usiku ni mtulivu.|밤이 조용해요.
+kesho|내일|Tutaonana kesho!|내일 봐요.
+sasa|지금|Ninaenda sasa.|저는 지금 가요.
+mkono|손|Mkono wangu ni baridi.|손이 차가워요.
+jicho|눈 (신체)|Una macho mazuri.|눈이 예뻐요.
+kichwa|머리|Kichwa kinaniuma.|머리가 아파요.
+moyo|마음, 심장|Una moyo mzuri.|당신은 마음이 고와요.
+kitabu|책|Ninasoma kitabu.|저는 책을 읽어요.
+mlango|문|Mlango uko wazi.|문이 열려 있어요.
+njia|길|Njia ni ndefu.|길이 길어요.
+mji|도시|Mji ni mkubwa.|도시가 커요.
+shule|학교|Ninaenda shuleni.|저는 학교에 가요.
+nguo|옷|Nguo ni mpya.|옷이 새것이에요.
+muziki|음악|Ninasikiliza muziki.|저는 음악을 들어요.
+upendo|사랑|Upendo ni mzuri.|사랑은 아름다워요.
+kwa nini|왜|Kwa nini unacheka?|왜 웃어요?
+nani|누구|Wewe ni nani?|누구세요?
+lini|언제|Unaenda lini?|언제 가요?
 `);
 window.FUN_TALK(`
 P Naomba kahawa moja.|Ni bei gani?|Naweza kulipa kwa kadi?|Unapendekeza nini?|Tamu sana!|Naomba bili.

@@ -73,6 +73,63 @@ window.FUN_VOCAB(`
 ჩამოტვირთვა|내려받기|ჩამოტვირთვა უფასოა. {chamotvirtva upasoa}|내려받기는 무료예요.|chamotvirtva
 ტელეფონი|전화기|ტელეფონი სად არის? {teleponi sad aris}|전화기가 어디 있어요?|teleponi
 წყარო|출처, 샘|წყარო რა არის? {tsqaro ra aris}|출처가 뭐예요?|tsqaro
+# day
+დედა|어머니|ეს დედაჩემია. {es dedachemia}|우리 어머니예요.|deda
+მამა|아버지|ეს მამაჩემია. {es mamachemia}|우리 아버지예요.|mama
+ბავშვი|아이|ბავშვს სძინავს. {bavshvs sdzinavs}|아이가 자요.|bavshvi
+სახელი|이름|ჩემი სახელია მინა. {chemi sakhelia mina}|제 이름은 미나예요.|sakheli
+ადამიანი|사람|ის კარგი ადამიანია. {is kargi adamiania}|좋은 사람이에요.|adamiani
+ოთხი|넷|ოთხი მეგობარი {otkhi megobari}|친구 네 명|otkhi
+ხუთი|다섯|ხუთი მეგობარი {khuti megobari}|친구 다섯 명|khuti
+ათი|열|ათი მეგობარი {ati megobari}|친구 열 명|ati
+წითელი|빨간|წითელი ყვავილი {tsiteli qvavili}|빨간 꽃|tsiteli
+ლურჯი|파란|ლურჯი ცა {lurji tsa}|파란 하늘|lurji
+თეთრი|하얀|თეთრი სახლი {tetri sakhli}|하얀 집|tetri
+შავი|검은|შავი კატა {shavi kata}|검은 고양이|shavi
+მწვანე|초록색의|მწვანე ხე {mtsvane khe}|초록 나무|mtsvane
+დიდი|큰|ეს დიდი სახლია. {es didi sakhlia}|큰 집이에요.|didi
+პატარა|작은|ეს პატარა სახლია. {es patara sakhlia}|작은 집이에요.|patara
+ახალი|새로운|ეს ახალი წიგნია. {es akhali tsignia}|새 책이에요.|akhali
+ცხელი|뜨거운|წყალი ცხელია. {tsqali tskhelia}|물이 뜨거워요.|tskheli
+ცივი|차가운|წყალი ცივია. {tsqali tsivia}|물이 차가워요.|tsivi
+მზე|해|მზე ანათებს. {mze anatebs}|해가 빛나요.|mze
+მთვარე|달|მთვარე ლამაზია. {mtvare lamazia}|달이 아름다워요.|mtvare
+ვარსკვლავი|별|ვარსკვლავს ვხედავ. {varskvlavs vkhedav}|별이 보여요.|varskvlavi
+წვიმა|비|წვიმს. რა წვიმაა! {tsvims. ra tsvimaa}|비가 와요. 비가 참 많이 오네요!|tsvima
+ქარი|바람|ქარი ძლიერია. {kari dzlieria}|바람이 세요.|kari
+ცა|하늘|ცა ლურჯია. {tsa lurjia}|하늘이 파래요.|tsa
+ზღვა|바다|ზღვას ვხედავ. {zghvas vkhedav}|바다가 보여요.|zghva
+მთა|산|მთა მაღალია. {mta maghalia}|산이 높아요.|mta
+ხე|나무|ხე დიდია. {khe didia}|나무가 커요.|khe
+ყვავილი|꽃|ყვავილი ლამაზია. {qvavili lamazia}|꽃이 예뻐요.|qvavili
+ძაღლი|개|ძაღლი პატარაა. {dzaghli pataraa}|개가 작아요.|dzaghli
+კატა|고양이|კატას სძინავს. {katas sdzinavs}|고양이가 자요.|kata
+ჩიტი|새|ჩიტი მღერის. {chiti mgheris}|새가 노래해요.|chiti
+თევზი|물고기|თევზი დიდია. {tevzi didia}|물고기가 커요.|tevzi
+ვაშლი|사과|ვაშლი ტკბილია. {vashli tkbilia}|사과가 달아요.|vashli
+რძე|우유|რძეს ვსვამ. {rdzes vsvam}|저는 우유를 마셔요.|rdze
+კვერცხი|달걀|კვერცხს ვჭამ. {kvertskhs vcham}|저는 달걀을 먹어요.|kvertskhi
+მარილი|소금|მარილი, თუ შეიძლება. {marili, tu sheidzleba}|소금 주세요.|marili
+ხილი|과일|ხილი ტკბილია. {khili tkbilia}|과일이 달아요.|khili
+დილა|아침|დილა ლამაზია. {dila lamazia}|아침이 아름다워요.|dila
+ღამე|밤|ღამე წყნარია. {ghame tsqnaria}|밤이 조용해요.|ghame
+ხვალ|내일|ხვალამდე! ხვალ გნახავ. {khvalamde! khval gnakhav}|내일까지 안녕! 내일 볼게요.|khval
+ახლა|지금|ახლა მივდივარ. {akhla mivdivar}|저는 지금 가요.|akhla
+ხელი|손|ხელი ცივი მაქვს. {kheli tsivi makvs}|손이 차가워요.|kheli
+თვალი|눈 (신체)|ლამაზი თვალები გაქვს. {lamazi tvalebi gakvs}|눈이 예뻐요.|tvali
+თავი|머리|თავი მტკივა. {tavi mtkiva}|머리가 아파요.|tavi
+გული|마음, 심장|თბილი გული გაქვს. {tbili guli gakvs}|마음이 따뜻해요.|guli
+წიგნი|책|წიგნს ვკითხულობ. {tsigns vkitkhulob}|저는 책을 읽어요.|tsigni
+კარი|문|კარი ღიაა. {kari ghiaa}|문이 열려 있어요.|kari
+გზა|길|გზა გრძელია. {gza grdzelia}|길이 길어요.|gza
+ქალაქი|도시|ქალაქი დიდია. {kalaki didia}|도시가 커요.|kalaki
+სკოლა|학교|სკოლაში მივდივარ. {skolashi mivdivar}|저는 학교에 가요.|skola
+ტანსაცმელი|옷|ტანსაცმელი ახალია. {tansatsmeli akhalia}|옷이 새것이에요.|tansatsmeli
+მუსიკა|음악|მუსიკას ვუსმენ. {musikas vusmen}|저는 음악을 들어요.|musika
+სიყვარული|사랑|სიყვარული ლამაზია. {siqvaruli lamazia}|사랑은 아름다워요.|siqvaruli
+რატომ|왜|რატომ იცინი? {ratom itsini}|왜 웃어요?|ratom
+ვინ|누구|ვინ ხარ? {vin khar}|누구세요?|vin
+როდის|언제|როდის მიდიხარ? {rodis midikhar}|언제 가요?|rodis
 `);
 window.FUN_TALK(`
 P ერთი ყავა, თუ შეიძლება. {erti qava, tu sheidzleba}|რა ღირს? {ra ghirs}|ბარათით შეიძლება? {baratit sheidzleba}|რას მირჩევთ? {ras mirchevt}|ძალიან გემრიელია! {dzalian gemrielia}|ანგარიში, თუ შეიძლება. {angarishi, tu sheidzleba}

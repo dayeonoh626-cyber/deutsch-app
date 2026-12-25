@@ -44,7 +44,7 @@ window.WORD_CATS = (function () {
     { id: "verb", name: "🏃 기본 동사", ex: [], re: null, verb: true },
   ];
   // "세계 한 바퀴" 가볍게 코스의 주제 (fun/<언어>.js 단어의 theme)
-  [["hello", "👋 첫마디"], ["slang", "🔥 슬랭·표현"], ["craft", "🎨 미술·공예"], ["hist", "🏛️ 역사·문화"], ["ai", "🤖 AI·디지털"]].forEach(([id, name]) => C.push({ id: "t-" + id, name, ex: [], theme: id }));
+  [["hello", "👋 첫마디"], ["slang", "🔥 슬랭·표현"], ["craft", "🎨 미술·공예"], ["hist", "🏛️ 역사·문화"], ["ai", "🤖 AI·디지털"], ["day", "🌿 일상"]].forEach(([id, name]) => C.push({ id: "t-" + id, name, ex: [], theme: id }));
   const parts = (ko) => String(ko).replace(/\(.*?\)/g, "").split(/[,·/;]/).map((s) => s.trim()).filter(Boolean);
   C.forEach((c) => (c.exSet = new Set(c.ex)));
   const rawParts = (ko) => String(ko).split(/[,/;]/).map((s) => s.trim()).filter(Boolean);

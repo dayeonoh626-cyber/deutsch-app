@@ -69,6 +69,31 @@ béésh|쇠, 금속|Díí béésh átʼé.|이것은 쇠예요.
 chidí|자동차|Chidí łichííʼ.|자동차가 빨개요.
 chidí naatʼaʼí|비행기 (나는 자동차)|Chidí naatʼaʼí nitsaa.|비행기가 커요.
 haʼátʼíí|무엇|Díí haʼátʼíí átʼé?|이것은 무엇이에요?
+# day
+shash|곰|Shash yishʼį́.|곰이 보여요.
+gah|토끼|Gah yishʼį́.|토끼가 보여요.
+maʼii|코요테|Maʼii yishʼį́.|코요테가 보여요.
+béégashii|소|Béégashii yishʼį́.|소가 보여요.
+tłʼízí|염소|Tłʼízí yishʼį́.|염소가 보여요.
+tsídii|새|Tsídii yishʼį́.|새가 보여요.
+łóóʼ|물고기|Łóóʼ yishʼį́.|물고기가 보여요.
+jóhonaaʼéí|해|Jóhonaaʼéí yishʼį́.|해가 보여요.
+tłʼéhonaaʼéí|달|Tłʼéhonaaʼéí nizhóní.|달이 아름다워요.
+sǫʼ|별|Sǫʼ yishʼį́.|별이 보여요.
+tsin|나무|Tsin yishʼį́.|나무가 보여요.
+yá|하늘|Yá nizhóní.|하늘이 아름다워요.
+níłtsą́|비|Níłtsą́ nizhóní.|비가 아름다워요.
+naadą́ą́ʼ|옥수수|Naadą́ą́ʼ nisin.|옥수수 주세요.
+abeʼ|우유|Abeʼ nisin.|우유 주세요.
+áshįįh|소금|Áshįįh nisin.|소금 주세요.
+atsįʼ|고기|Atsįʼ nisin.|고기 주세요.
+bilasáana|사과|Bilasáana nisin.|사과 주세요.
+dį́į́ʼ|넷|Dibé dį́į́ʼ.|양 네 마리.
+ashdlaʼ|다섯|Dibé ashdlaʼ.|양 다섯 마리.
+neeznáá|열|Dibé neeznáá.|양 열 마리.
+łigai|하얀|Dibé łigai.|하얀 양.
+ashkii|소년|Ashkii yishʼį́.|소년이 보여요.
+atʼééd|소녀|Atʼééd yishʼį́.|소녀가 보여요.
 `);
 window.FUN_TALK(`
 P Haash yinilyé?|Shí éí Mina yinishyé.|Korea dę́ę́ʼ naashá.|Áłchʼį́į́dígo shił bééhózin.|Hágoshį́į́.|Hágoóneeʼ!

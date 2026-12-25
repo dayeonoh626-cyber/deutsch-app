@@ -77,6 +77,63 @@ taupānga|앱|He hou te taupānga.|앱이 새것이에요.
 rapu|찾다, 검색하다|Kei te rapu ahau i te kupu.|단어를 찾고 있어요.
 whakamāori|마오리어로 옮기다|Whakamāoritia tēnei.|이걸 마오리어로 옮겨 줘.
 mata|화면, 얼굴|He nui te mata.|화면이 커요.
+# day
+māmā|어머니|Ko tōku māmā tēnei.|우리 어머니예요.
+pāpā|아버지|Ko tōku pāpā tēnei.|우리 아버지예요.
+tamaiti|아이|Kei te moe te tamaiti.|아이가 자요.
+ingoa|이름|Ko Mina tōku ingoa.|제 이름은 미나예요.
+tangata|사람|He tangata pai ia.|좋은 사람이에요.
+whā|넷|e whā ngā hoa|친구 네 명
+rima|다섯|e rima ngā hoa|친구 다섯 명
+tekau|열|tekau ngā hoa|친구 열 명
+whero|빨간|he putiputi whero|빨간 꽃
+kikorangi|파란|he rangi kikorangi|파란 하늘
+mā|하얀|he whare mā|하얀 집
+pango|검은|he ngeru pango|검은 고양이
+kākāriki|초록색의|he rākau kākāriki|초록 나무
+nui|큰|He whare nui tēnei.|큰 집이에요.
+iti|작은|He whare iti tēnei.|작은 집이에요.
+hou|새로운|He pukapuka hou tēnei.|새 책이에요.
+wera|뜨거운|He wera te wai.|물이 뜨거워요.
+makariri|차가운|He makariri te wai.|물이 차가워요.
+rā|해|Kei te whiti te rā.|해가 빛나요.
+marama|달|He ātaahua te marama.|달이 아름다워요.
+whetū|별|Ka kite au i te whetū.|별이 보여요.
+ua|비|Kei te ua.|비가 와요.
+hau|바람|He kaha te hau.|바람이 세요.
+rangi|하늘|He kikorangi te rangi.|하늘이 파래요.
+moana|바다|Ka kite au i te moana.|바다가 보여요.
+maunga|산|He teitei te maunga.|산이 높아요.
+rākau|나무|He nui te rākau.|나무가 커요.
+putiputi|꽃|He ātaahua te putiputi.|꽃이 예뻐요.
+kurī|개|He iti te kurī.|개가 작아요.
+ngeru|고양이|Kei te moe te ngeru.|고양이가 자요.
+manu|새|Kei te waiata te manu.|새가 노래해요.
+ika|물고기|He nui te ika.|물고기가 커요.
+āporo|사과|He reka te āporo.|사과가 달아요.
+miraka|우유|Kei te inu miraka au.|저는 우유를 마셔요.
+hēki|달걀|Kei te kai hēki au.|저는 달걀을 먹어요.
+tote|소금|Homai te tote.|소금 주세요.
+huarākau|과일|He reka te huarākau.|과일이 달아요.
+ata|아침|He ātaahua te ata.|아침이 아름다워요.
+pō|밤|He mārire te pō.|밤이 조용해요.
+āpōpō|내일|Ka kite anō āpōpō!|내일 봐요.
+ināianei|지금|Kei te haere au ināianei.|저는 지금 가요.
+ringa|손|He makariri tōku ringa.|손이 차가워요.
+karu|눈 (신체)|He ātaahua ō karu.|눈이 예뻐요.
+upoko|머리|Kei te mamae taku upoko.|머리가 아파요.
+ngākau|마음, 심장|He ngākau mahana tōu.|마음이 따뜻해요.
+pukapuka|책|Kei te pānui pukapuka au.|저는 책을 읽어요.
+tatau|문|Kei te tuwhera te tatau.|문이 열려 있어요.
+huarahi|길|He roa te huarahi.|길이 길어요.
+tāone|도시|He nui te tāone.|도시가 커요.
+kura|학교|Kei te haere au ki te kura.|저는 학교에 가요.
+pōtae|모자|He hou te pōtae.|모자가 새것이에요.
+puoro|음악|Kei te whakarongo au ki te puoro.|저는 음악을 들어요.
+aroha nui|깊은 사랑|He ātaahua te aroha nui.|깊은 사랑은 아름다워요.
+he aha ai|왜|He aha ai koe e kata ana?|왜 웃어요?
+wai (pātai)|누구|Ko wai koe?|누구세요?
+āhea|언제|Āhea koe haere ai?|언제 가요?
 `);
 window.FUN_TALK(`
 P He kawhe māku.|He aha te utu?|Ka taea te utu mā te kāri?|He aha te kai pai i konei?|He tino reka!|Homai te pire.

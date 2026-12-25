@@ -104,6 +104,63 @@ uygulama|앱|Hangi uygulamayı kullanıyorsun?|어떤 앱을 써?
 indirmek|내려받다|Uygulamayı ücretsiz indirebilirsin.|앱은 무료로 내려받을 수 있어.
 güncellemek|업데이트하다|Telefonumu güncellemem lazım.|휴대폰을 업데이트해야 해요.
 kaynak|출처|Kaynağı her zaman kontrol et.|출처를 항상 확인해.
+# day
+anne|어머니|Bu benim annem.|우리 어머니예요.
+baba|아버지|Bu benim babam.|우리 아버지예요.
+çocuk|아이|Çocuk uyuyor.|아이가 자요.
+isim|이름|Benim ismim Mina.|제 이름은 미나예요.
+insan|사람|O iyi bir insan.|좋은 사람이에요.
+dört|넷|dört arkadaş|친구 네 명
+beş|다섯|beş arkadaş|친구 다섯 명
+on|열|on arkadaş|친구 열 명
+kırmızı|빨간|kırmızı çiçek|빨간 꽃
+mavi|파란|mavi gökyüzü|파란 하늘
+beyaz|하얀|beyaz ev|하얀 집
+siyah|검은|siyah kedi|검은 고양이
+yeşil|초록색의|yeşil ağaç|초록 나무
+büyük|큰|Bu büyük bir ev.|큰 집이에요.
+küçük|작은|Bu küçük bir ev.|작은 집이에요.
+yeni|새로운|Bu yeni bir kitap.|새 책이에요.
+sıcak|뜨거운|Su sıcak.|물이 뜨거워요.
+soğuk|차가운|Su soğuk.|물이 차가워요.
+güneş|해|Güneş parlıyor.|해가 빛나요.
+ay|달|Ay çok güzel.|달이 아름다워요.
+yıldız|별|Bir yıldız görüyorum.|별이 보여요.
+yağmur|비|Yağmur yağıyor.|비가 와요.
+rüzgâr|바람|Rüzgâr kuvvetli.|바람이 세요.
+gökyüzü|하늘|Gökyüzü mavi.|하늘이 파래요.
+deniz|바다|Denizi görüyorum.|바다가 보여요.
+dağ|산|Dağ yüksek.|산이 높아요.
+ağaç|나무|Ağaç büyük.|나무가 커요.
+çiçek|꽃|Çiçek güzel.|꽃이 예뻐요.
+köpek|개|Köpek küçük.|개가 작아요.
+kedi|고양이|Kedi uyuyor.|고양이가 자요.
+kuş|새|Kuş ötüyor.|새가 노래해요.
+balık|물고기|Balık büyük.|물고기가 커요.
+elma|사과|Elma tatlı.|사과가 달아요.
+süt|우유|Süt içiyorum.|저는 우유를 마셔요.
+yumurta|달걀|Yumurta yiyorum.|저는 달걀을 먹어요.
+tuz|소금|Tuz, lütfen.|소금 주세요.
+meyve|과일|Meyve tatlı.|과일이 달아요.
+sabah|아침|Sabah çok güzel.|아침이 아름다워요.
+gece|밤|Gece sessiz.|밤이 조용해요.
+yarın|내일|Yarın görüşürüz!|내일 봐요.
+şimdi|지금|Şimdi gidiyorum.|저는 지금 가요.
+el|손|Elim soğuk.|손이 차가워요.
+göz|눈 (신체)|Gözlerin güzel.|눈이 예뻐요.
+baş|머리|Başım ağrıyor.|머리가 아파요.
+kalp|마음, 심장|Kalbin sıcacık.|마음이 따뜻해요.
+kitap|책|Kitap okuyorum.|저는 책을 읽어요.
+kapı|문|Kapı açık.|문이 열려 있어요.
+yol|길|Yol uzun.|길이 길어요.
+şehir|도시|Şehir büyük.|도시가 커요.
+okul|학교|Okula gidiyorum.|저는 학교에 가요.
+kıyafet|옷|Kıyafet yeni.|옷이 새것이에요.
+müzik|음악|Müzik dinliyorum.|저는 음악을 들어요.
+aşk|사랑|Aşk güzeldir.|사랑은 아름다워요.
+neden|왜|Neden gülüyorsun?|왜 웃어요?
+kim|누구|Sen kimsin?|누구세요?
+ne zaman|언제|Ne zaman gidiyorsun?|언제 가요?
 `);
 window.FUN_TALK(`
 P Bir kahve, lütfen.|Ne kadar?|Kart geçiyor mu?|Ne tavsiye edersiniz?|Çok lezzetli!|Hesap, lütfen.

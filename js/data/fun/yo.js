@@ -73,6 +73,57 @@ fóònù|전화기|Níbo ni fóònù mi wà?|제 전화기는 어디 있어요?
 ìròyìn|소식, 뉴스|Kí ni ìròyìn?|무슨 소식 있어요?
 ìwé|책, 종이|Mo ń ka ìwé.|저는 책을 읽어요.
 èdè|언어|Èdè wo ni o ń sọ?|무슨 언어를 해?
+# day
+ọmọ|아이|Ọmọ náà ń sùn.|아이가 자요.
+ènìyàn|사람|Ó jẹ́ ènìyàn rere.|좋은 사람이에요.
+mẹ́rin|넷|ọ̀rẹ́ mẹ́rin|친구 네 명
+márùn-ún|다섯|ọ̀rẹ́ márùn-ún|친구 다섯 명
+mẹ́wàá|열|ọ̀rẹ́ mẹ́wàá|친구 열 명
+pupa|빨간|òdòdó pupa|빨간 꽃
+búlúù|파란|ojú ọ̀run búlúù|파란 하늘
+funfun|하얀|ilé funfun|하얀 집
+dúdú|검은|ológbò dúdú|검은 고양이
+àwọ̀ ewé|초록색|igi aláwọ̀ ewé|초록 나무
+ńlá|큰|Ilé ńlá ni.|큰 집이에요.
+kékeré|작은|Ilé kékeré ni.|작은 집이에요.
+tuntun|새로운|Ìwé tuntun ni.|새 책이에요.
+gbóná|뜨거운|Omi náà gbóná.|물이 뜨거워요.
+tutù|차가운|Omi náà tutù.|물이 차가워요.
+oòrùn|해|Oòrùn ń ràn.|해가 빛나요.
+òṣùpá|달|Òṣùpá náà lẹ́wà.|달이 아름다워요.
+ìràwọ̀|별|Mo rí ìràwọ̀ kan.|별이 보여요.
+òjò|비|Òjò ń rọ̀.|비가 와요.
+afẹ́fẹ́|바람|Afẹ́fẹ́ náà lágbára.|바람이 세요.
+ojú ọ̀run|하늘|Ojú ọ̀run lẹ́wà, ó ní àwọ̀ búlúù.|하늘이 아름답고 파란색이에요.
+òkun|바다|Mo rí òkun.|바다가 보여요.
+òkè|산|Òkè náà ga.|산이 높아요.
+igi|나무|Igi náà tóbi.|나무가 커요.
+òdòdó|꽃|Òdòdó náà lẹ́wà.|꽃이 예뻐요.
+ajá|개|Ajá náà kéré.|개가 작아요.
+ológbò|고양이|Ológbò náà ń sùn.|고양이가 자요.
+ẹyẹ|새|Ẹyẹ náà ń kọrin.|새가 노래해요.
+ẹja|물고기|Ẹja náà tóbi.|물고기가 커요.
+ọsàn|오렌지|Ọsàn náà dùn.|오렌지가 달아요.
+wàrà|우유|Mò ń mu wàrà.|저는 우유를 마셔요.
+ẹyin|달걀|Mò ń jẹ ẹyin.|저는 달걀을 먹어요.
+iyọ̀|소금|Ẹ jọ̀ọ́, ẹ fún mi ní iyọ̀.|소금 주세요.
+èso|과일|Èso náà dùn.|과일이 달아요.
+àárọ̀|아침|Àárọ̀ yìí lẹ́wà.|아침이 아름다워요.
+òru|밤|Òru náà dákẹ́.|밤이 조용해요.
+nísinsìnyí|지금|Mò ń lọ nísinsìnyí.|저는 지금 가요.
+ọwọ́|손|Ọwọ́ mi tutù.|손이 차가워요.
+ojú|눈 (신체)|Ojú rẹ lẹ́wà.|눈이 예뻐요.
+orí|머리|Orí ń fọ́ mi.|머리가 아파요.
+ọkàn|마음, 심장|Ọkàn rẹ dára.|당신은 마음이 좋아요.
+ilẹ̀kùn|문|Ilẹ̀kùn náà ṣí sílẹ̀.|문이 열려 있어요.
+ọ̀nà|길|Ọ̀nà náà gùn.|길이 길어요.
+ilé-ìwé|학교|Mò ń lọ sí ilé-ìwé.|저는 학교에 가요.
+aṣọ|옷|Aṣọ náà jẹ́ tuntun.|옷이 새것이에요.
+orin aládùn|듣기 좋은 음악|Mò ń gbọ́ orin aládùn.|저는 듣기 좋은 음악을 들어요.
+ìfẹ́|사랑|Ìfẹ́ lẹ́wà.|사랑은 아름다워요.
+kí ló dé|왜|Kí ló dé tí o ń rẹ́rìn-ín?|왜 웃어요?
+ta ni|누구|Ta ni ẹ́?|누구세요?
+nígbà wo|언제|Nígbà wo ni o máa lọ?|언제 가요?
 `);
 window.FUN_TALK(`
 P Ẹ jọ̀ọ́, ẹ fún mi ní kọfí.|Èló ni?|Ṣé mo lè fi káàdì sanwó?|Kí ni ó dára níbí?|Ó dùn!|Mo fẹ́ sanwó.

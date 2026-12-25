@@ -2021,4 +2021,4 @@ body .list-item .ico { width: 40px; height: 40px; font-size: 18px; }
 body .list-item .t { font-size: 14.5px; line-height: 1.45; } body .list-item .s { font-size: 12px; } body .list-item .chev { font-size: 18px; }
 body div.gm-card .row-between b { font-size: 14px; }
 body .card > h2 { font-size: 16px; }
-body .page-head h1 { font-size: 18px; } body .dict-word .hw { font-size: 16.5px; }
+body .page-head h1, body .page-head h1[style] { font-size: 18px !important; } body .dict-word .hw { font-size: 16.5px; }
