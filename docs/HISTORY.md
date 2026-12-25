@@ -213,3 +213,5 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 스웨덴어 B2: 단어 1,302개, 문법 10과, 회화 상황 6개.
 - 스웨덴어 C1: 단어 1,508개, 문법 10과, 회화 상황 6개. 모든 언어가 A1~C1을 갖췄어요.
 - 원어민 회화(js/data/native/): de·fr·ja·zh·hu·es 에 친한 사이 회화 상황 6개(대화 12개)씩. 뼈대는 native/core.js, 언어별 문장은 native/<언어>.js.
+- 슬랭·문화 단어: de·fr·hu 슬랭 약 65~70개씩 추가(vocab-slang-2.js), ja·zh·es 슬랭·문화 단어장 새로 만듦(<언어>/vocab-slang-culture.js).
+- 원어민 말투 문법: 6개 언어 4과씩(js/data/native/gram-<언어>.js, 형식 설명은 native/gram.js 첫머리).
