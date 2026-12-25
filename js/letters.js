@@ -596,5 +596,93 @@
     ],
   };
 
-  window.LETTERS = { ru, ar, zh, pl, sv, da, tr, id, sw, vi, fi, hi, th, ta, nl, eo, la, grc, nv, mi, ht, ka, sa, bn, fa, et, cy, zu, kk, ur, yo, kl };
+  /* ---------- 이탈리아어 ---------- */
+  const it = {
+    title: "이탈리아어 읽기", lang: "it",
+    tip: "거의 <b>쓴 대로</b> 읽어요. c와 g만 조심하면 돼요.",
+    sections: [
+      { h: "① c와 g", small: "뒤에 오는 모음을 봐요", n: 3, cells: [
+        C("CI ce", "ch", "ㅊ", "ciao", "ciao 안녕"), C("CH ch", "k", "ㅋ", "chi", "chi 누구"), C("GI ge", "j", "ㅈ", "gelato", "gelato 젤라토"), C("GH gh", "g", "ㄱ", "spaghetti", "spaghetti 스파게티") ] },
+      { h: "② 이탈리아다운 소리", small: "천천히 따라 해 보세요", n: 3, cells: [
+        C("GLI gli", "ly", "리 (혀를 넓게)", "famiglia", "famiglia 가족"), C("GN gn", "ny", "ㄴ + 야", "bagno", "bagno 화장실"), C("SC sci", "sh", "슈", "pesce", "pesce 물고기"), C("Z z", "ts", "ㅊ·ㅈ", "pizza", "pizza 피자"), C("R r", "r", "혀를 굴려요", "Roma", "Roma 로마"), C("H h", "-", "소리 없음", "hotel", "hotel 호텔") ] },
+    ],
+    rules: [
+      {"p": "같은 글자가 겹치면 <b>꾹 눌러</b> 읽어요.", "ex": [["nonno", "논-노 · 할아버지", "nonno"], ["mamma", "맘-마 · 엄마", "mamma"]]},
+      {"p": "힘은 보통 <b>뒤에서 두 번째</b> 모음에 줘요. 부호가 있으면 거기에 줘요.", "ex": [["amico", "아미코 · 친구", "amico"], ["città", "치타(↗) · 도시", "città"]]},
+    ],
+  };
+
+  /* ---------- 포르투갈어 ---------- */
+  const pt = {
+    title: "포르투갈어 읽기", lang: "pt",
+    tip: "포르투갈 발음 기준이에요. 힘이 없는 모음은 <b>작게 삼켜요</b>.",
+    sections: [
+      { h: "① 부호가 붙은 글자", small: "자주 나와요", n: 3, cells: [
+        C("Ã ã", "an", "앙 (콧소리)", "maçã", "maçã 사과"), C("ÃO ão", "aun", "앙우 (콧소리)", "pão", "pão 빵"), C("Ç ç", "s", "ㅅ", "coração", "coração 마음"), C("Á á", "a", "아 (또렷하게)", "olá", "olá 안녕"), C("Ê ê", "e", "에", "português", "português 포르투갈어") ] },
+      { h: "② 두 글자 한 소리", small: "짝으로 외워요", n: 3, cells: [
+        C("LH lh", "ly", "리 (혀를 넓게)", "filho", "filho 아들"), C("NH nh", "ny", "ㄴ + 야", "vinho", "vinho 포도주"), C("CH ch", "sh", "슈", "chá", "chá 차"), C("RR rr", "rr", "목에서 굴리는 ㅎ", "carro", "carro 자동차") ] },
+      { h: "③ 자리에 따라 변해요", small: "포르투갈다운 소리", n: 3, cells: [
+        C("-S s", "sh", "슈 (끝에서)", "dois", "dois 둘"), C("-O o", "u", "우 (끝에서)", "gato", "gato 고양이"), C("J j", "zh", "ㅈ", "hoje", "hoje 오늘"), C("X x", "sh", "슈", "peixe", "peixe 물고기") ] },
+    ],
+    rules: [
+      {"p": "끝의 <b>e</b>는 거의 안 들려요.", "ex": [["noite", "노이트 · 밤", "noite"], ["fixe", "피슈 · 멋진", "fixe"]]},
+      {"p": "부호가 있으면 <b>거기에</b> 힘을 줘요.", "ex": [["café", "카페(↗) · 커피", "café"], ["água", "아과 · 물", "água"]]},
+    ],
+  };
+
+  /* ---------- 노르웨이어 ---------- */
+  const no = {
+    title: "노르웨이어 읽기", lang: "no",
+    tip: "말끝이 <b>올라갔다 내려갔다</b> 노래하듯 들려요.",
+    sections: [
+      { h: "① 세 개의 특별한 글자", small: "알파벳 맨 끝에 있어요", n: 3, cells: [
+        C("Æ æ", "ae", "애", "være", "være 이다"), C("Ø ø", "oe", "외", "brød", "brød 빵"), C("Å å", "o", "오", "blå", "blå 파란") ] },
+      { h: "② 두 글자 한 소리", small: "짝으로 외워요", n: 3, cells: [
+        C("KJ kj", "ch", "ㅎ + 이 (휘)", "kjærlighet", "kjærlighet 사랑"), C("SKJ skj", "sh", "슈", "skjorte", "skjorte 셔츠"), C("HV hv", "v", "ㅂ (h는 소리 없음)", "hva", "hva 무엇"), C("GJ gj", "y", "야·이", "gjerne", "gjerne 기꺼이"), C("EI ei", "ai", "애이", "hei", "hei 안녕"), C("ØY øy", "oy", "외이", "øye", "øye 눈") ] },
+      { h: "③ 영어와 다른 글자", small: "조심할 소리", n: 3, cells: [
+        C("J j", "y", "야·유", "ja", "ja 네"), C("O o", "u", "우에 가까운 오", "bok", "bok 책"), C("U u", "yu", "위에 가까운 우", "hus", "hus 집"), C("Y y", "yu", "위", "by", "by 도시") ] },
+    ],
+    rules: [
+      {"p": "끝의 <b>d</b>는 자주 사라져요.", "ex": [["god", "구 · 좋은", "god"], ["rød", "뢰 · 빨간", "rød"]]},
+      {"p": "그것을 뜻하는 꼬리 <b>-et</b>의 t는 소리가 없어요.", "ex": [["huset", "후세 · 그 집", "huset"]]},
+    ],
+  };
+
+  /* ---------- 그리스어 ---------- */
+  const el = {
+    title: "그리스 글자 읽기", lang: "el",
+    tip: "수학 시간에 보던 글자들이에요. <b>쓴 대로</b> 읽고, 부호가 있는 곳에 힘을 줘요.",
+    sections: [
+      { h: "① 모양이 낯선 글자", small: "먼저 익혀요", n: 3, cells: [
+        C("Γ γ", "g/y", "ㄱ·야", "γάλα", "gala 우유"), C("Δ δ", "d", "혀를 무는 ㄷ", "δέντρο", "dendro 나무"), C("Θ θ", "th", "혀를 무는 ㅅ", "θάλασσα", "thalassa 바다"), C("Λ λ", "l", "ㄹ", "λουλούδι", "louloudi 꽃"), C("Ξ ξ", "x", "ㅋㅅ", "ξέρω", "xero 알다"), C("Π π", "p", "ㅃ", "πόλη", "poli 도시"), C("Σ σ ς", "s", "ㅅ", "σπίτι", "spiti 집"), C("Φ φ", "f", "ㅍ", "φίλος", "filos 친구"), C("Ψ ψ", "ps", "ㅍㅅ", "ψωμί", "psomi 빵"), C("Ω ω", "o", "오", "ωραία", "orea 좋아") ] },
+      { h: "② 영어와 모양은 같은데", small: "소리가 달라요", n: 3, cells: [
+        C("Β β", "v", "ㅂ (v)", "βιβλίο", "vivlio 책"), C("Η η", "i", "이", "ήλιος", "ilios 해"), C("Ν ν", "n", "ㄴ", "νερό", "nero 물"), C("Ρ ρ", "r", "ㄹ", "ρούχα", "roucha 옷"), C("Υ υ", "i", "이", "νύχτα", "nichta 밤"), C("Χ χ", "ch", "ㅎ", "χέρι", "cheri 손") ] },
+      { h: "③ 두 글자 한 소리", small: "짝으로 외워요", n: 3, cells: [
+        C("ΑΙ αι", "e", "에", "και", "ke 그리고"), C("ΕΙ ΟΙ", "i", "이", "είμαι", "ime 나는 ~이다"), C("ΟΥ ου", "ou", "우", "πού", "pou 어디"), C("ΜΠ μπ", "b", "ㅂ", "μπράβο", "bravo 잘했어"), C("ΝΤ ντ", "d", "ㄷ", "αντίο", "adio 안녕히") ] },
+    ],
+    rules: [
+      {"p": "<b>αυ, ευ</b>는 아프(브), 에프(브)로 읽어요.", "ex": [["ευχαριστώ", "에프하리스토 · 고마워요", "efcharisto"], ["αύριο", "아브리오 · 내일", "avrio"]]},
+      {"p": "물음표는 <b>;</b> 모양이에요.", "ex": [["Τι κάνεις;", "띠 까니스? · 어떻게 지내?", "ti kanis"]]},
+    ],
+  };
+
+  /* ---------- 케추아어 ---------- */
+  const qu = {
+    title: "케추아어 읽기", lang: "qu",
+    tip: "모음은 <b>a, i, u</b> 셋이에요. q 옆에서는 i가 에, u가 오처럼 들려요.",
+    sections: [
+      { h: "① 목에서 나는 소리", small: "천천히 따라 해 보세요", n: 3, cells: [
+        C("Q q", "q", "목 깊은 ㄲ·ㅎ", "qam", "qam 너"), C("K k", "k", "ㄲ", "killa", "killa 달"), C("H h", "h", "ㅎ", "hatun", "hatun 큰") ] },
+      { h: "② 두 글자 한 소리", small: "스페인어와 비슷해요", n: 3, cells: [
+        C("LL ll", "ly", "랴 (혀를 넓게)", "llama", "llama 라마"), C("CH ch", "ch", "ㅊ", "chullu", "chullu 털모자"), C("Ñ ñ", "ny", "냐", "ñan", "ñan 길") ] },
+      { h: "③ 모음", small: "셋뿐이에요", n: 3, cells: [
+        C("A a", "a", "아", "wasi", "wasi 집"), C("I i", "i/e", "이 (q 옆에서 에)", "inti", "inti 해"), C("U u", "u/o", "우 (q 옆에서 오)", "sunqu", "sunqu 마음") ] },
+    ],
+    rules: [
+      {"p": "힘은 늘 <b>뒤에서 두 번째</b> 모음에 줘요.", "ex": [["wasi", "와시 · 집", "wasi"], ["Pachamama", "파차마마 · 어머니 대지", "Pachamama"]]},
+      {"p": "콘도르, 퓨마, 라마는 모두 <b>케추아어</b>에서 왔어요.", "ex": [["kuntur", "쿤투르 · 콘도르", "kuntur"], ["puma", "푸마 · 퓨마", "puma"]]},
+    ],
+  };
+
+  window.LETTERS = { ru, ar, zh, pl, sv, da, tr, id, sw, vi, fi, hi, th, ta, nl, eo, la, grc, nv, mi, ht, ka, sa, bn, fa, et, cy, zu, kk, ur, yo, kl, it, pt, no, el, qu };
 })();
