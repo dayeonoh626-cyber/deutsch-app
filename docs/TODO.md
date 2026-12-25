@@ -5,7 +5,8 @@
 - [x] 아랍어 B2: 단어 1,303 · 문법 10과.
 - [x] 아랍어 C1: 단어 1,506 · 문법 10과 (전체 6,564).
 - [ ] 아랍어 전체 7,500까지 약 940개 더. C1 회화는 8개 언어 모두 됨(js/data/c1talk/). PC에서 C1 회화 녹음하기.
-- [ ] 폴란드어 C1(다음 할 일): 단어 1,500·문법 10과·회화(`c1talk/pl.js`). A1 658 · A2 888 · B1 1,029 · B2 1,319단어, 문법 40과, 회화 상황 26개 됨. 릴스와 실제 게시물(pl-real.js)은 비어 있음.
+- [x] 폴란드어 A1~C1 채움(5,403단어, 문법 50과, 회화 상황 32개). 남은 것: 전체 목표 7,500개까지 약 2,100개. 릴스와 실제 게시물(pl-real.js)은 비어 있음.
+- [ ] 스웨덴어(sv, 다음 할 일): A1부터 C1까지.
 - [ ] Fish 음성 녹음(.fish_key 있는 PC에서): 폴란드어 전체(목소리 정하기: tools/fish_voice.json, js/speech.js FISH_VOICES), 아랍어 B2. 사용자 요청으로 그 전엔 소리를 빼 둠(speech.js `can`): 녹음 후 폴란드어는 lang.js의 `mute: true`를 지우고, 아랍어 B2는 manifest에 들어가면 저절로 켜짐.
 - [x] Audio loudness:
   - Run `node tools/dev/normalize.mjs de|fr|hu`.
