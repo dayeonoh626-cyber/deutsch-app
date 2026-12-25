@@ -21,6 +21,7 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
    - ffmpeg (winget) and Playwright are already installed.
 7. Commit and push after each finished batch, once it's verified, using the push check in rule 2.
    - The user asked (2026-12-24) for finished, verified work to go to `main` automatically, without asking each time.
+   - Keep filling content level after level in one go (2026-12-25). Don't stop after each level to wait for "계속".
 8. Be frugal with tokens, but everything must actually work. Test with Playwright before you say it's done.
 9. **Never put the user's instructions into the app as copy.** (2026-12-24) No text such as "누적 랜덤", "할 때마다 새 문제", "연습용이라 기록은 남지 않아요". Screens carry short labels only; don't explain how a feature was specified.
 10. **Keep type small, titles included.** (2026-12-24) Page titles ≤20px, the study word ≤24–26px, scores ≤36px. The caps sit in the last block of `css/style.css`.
