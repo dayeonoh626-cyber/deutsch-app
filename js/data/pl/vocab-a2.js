@@ -31,7 +31,7 @@ strach|두려움|Ze strachu nie mogłam mówić.|무서워서 말을 못 했어�
 złość|화|Powiedział to ze złości.|그는 화가 나서 그렇게 말했어요.
 nadzieja|희망|Mam nadzieję, że zdążymy.|시간 맞춰 가기를 바라요.
 marzenie|꿈, 소망|Moim marzeniem jest podróż do Azji.|제 꿈은 아시아 여행이에요.
-niespodzianka|깜짝 선물|Mam dla ciebie niespodziankę.|깜짝 선물이 있어요.
+niespodzianka|깜짝 선물|Mam dla ciebie niespodziankę.|너한테 줄 깜짝 선물이 있어.
 cierpliwy|참을성 있는|Nasza nauczycielka jest bardzo cierpliwa.|우리 선생님은 참을성이 많아요.
 uprzejmy|친절한, 공손한|Kelner był bardzo uprzejmy.|웨이터가 아주 친절했어요.
 grzeczny|얌전한, 예의 바른|To grzeczne dziecko.|얌전한 아이예요.

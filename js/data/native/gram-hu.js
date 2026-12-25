@@ -134,3 +134,43 @@ c Szerintem ez nem ___ jó ötlet. | 이건 별로 좋은 생각이 아닌 것 �
 c Akkor ___ tegezzük egymást! | 그럼 편하게 말 놓아요! | nyugodtan | sajnos ; soha ; alig | <b>nyugodtan</b>
 c Megtenné, hogy ___? | 조금만 기다려 주시겠어요? | vár egy kicsit | várt volna ; várj egy kicsit ; várni egy kicsit | <b>Megtenné, hogy …</b>
 `);
+window.NATIVE_GRAM(`
+= hu-n-register | 🙇 | 반말과 존댓말 | te, ti, ön, önök | A2
+h 누구에게 어떤 말을 쓸까요
+t 말|누구에게
+r te|친구, 가족, 또래
+r ti|te로 부르는 사람이 여럿일 때
+r ön|처음 만난 어른, 손님, 관공서
+r önök|ön의 여럿
+h ön은 그/그녀와 같은 동사 꼴을 써요
+t 반말|존댓말
+r Hogy vagy?|Hogy van?
+r Jössz?|Jön?
+r Van időd?|Van ideje?
+r Gyere be!|Jöjjön be!
+r Ez a te könyved?|Ez az ön könyve?
+r Segíthetek neked?|Segíthetek önnek?
+h 인사도 달라요
+t 반말|존댓말
+r Szia!|Jó napot kívánok!
+r Szia! / Helló!|Viszontlátásra!
+r Kösz!|Köszönöm szépen!
+x Tegeződhetünk? | 우리 말 놓을까요?
+! 여러 명에게 반말 인사는 Sziasztok!이에요.
+c Jó napot! Hogy ___? | 안녕하세요, 어떻게 지내세요? | van | vagy ; vagyok ; vagytok | 존댓말은 3인칭 <b>van</b>
+c Szia! Hogy ___? | 안녕! 어떻게 지내? | vagy | van ; vannak ; vagyunk | 반말 <b>vagy</b>
+c Segíthetek ___? | (가게에서) 도와드릴까요? | önnek | neked ; nekem ; nektek | <b>önnek</b>
+c Anna, ez a te ___? | 안나, 이거 네 가방이야? | táskád | táskája ; táskám ; táskánk | 반말 <b>-d</b>
+w Jössz? → ___ ön is? | 선생님도 오세요? | jön | <b>jön</b>
+w Hogy van? → Hogy ___? | 어떻게 지내? | vagy | <b>vagy</b>
+c Hivatalban köszönünk: | 관공서에서 인사할 때 | Jó napot kívánok! | Szia! ; Helló, mizu? ; Csá! | 격식 있는 인사
+c ___ be, kérem! | 들어오세요! | Jöjjön | Gyere ; Jössz ; Gyertek | 존댓말 부탁 <b>Jöjjön</b>
+c Gyerekek, mit ___? | 얘들아, 너희 뭐 해? | csináltok | csinál ; csinálsz ; csinálnak | 여럿에게 <b>-tok</b>
+c „Tegeződhetünk?” jelentése: | 무슨 뜻일까요? | 우리 말 놓을까요? | 우리 만날까요? ; 우리 앉을까요? ; 우리 존댓말 할까요? | <b>tegeződik</b> = te로 부르다
+c ___, sziasztok! (barátoknak) | 얘들아, 안녕! | Srácok | Uram ; Hölgyem ; Tanárnő | <b>sziasztok</b>은 친한 여럿에게
+w Gyere be! → ___ be! | 들어오세요! | jöjjön | <b>Jöjjön be!</b>
+c Beszél ___ angolul? | 영어 하세요? | ön | te ; ti ; mi | 동사가 3인칭이면 <b>ön</b>
+w Van ideje? → Van ___? | 시간 있어? | időd | <b>időd</b>
+c Boltból távozva: | 가게를 나올 때 | Viszontlátásra! | Na, csá! ; Puszi! ; Szevasz! | 격식 있는 인사
+c Ez az ön ___? | 이거 선생님 책이에요? | könyve | könyved ; könyvem ; könyvetek | <b>ön könyve</b>
+`);

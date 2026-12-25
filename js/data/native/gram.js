@@ -1,5 +1,5 @@
 /* 원어민 말투 문법의 공통 읽기 도구. 언어별 내용은 native/gram-<언어>.js 가 줄글로 넣어요.
-   = id | 이모지 | 제목 | 부제        새 레슨
+   = id | 이모지 | 제목 | 부제 [| 레벨]   새 레슨 (레벨을 안 쓰면 C1)
    h 소제목 / p 설명 / x 예문 | 해석 / ! 팁
    t 머리|머리 (표 시작), r 칸|칸 (표의 줄)
    c 문제 | 뜻 | 정답 | 오답 ; 오답 ; 오답 | 해설
@@ -11,7 +11,7 @@ window.NATIVE_GRAM = function (src) {
   src.trim().split("\n").forEach((line) => {
     const k = line[0], v = line.slice(2).split(" | ").map((x) => x.trim());
     const list = (x) => x.split(" ; ").map((y) => y.trim());
-    if (k === "=") { L = { id: v[0], level: "C1", emoji: v[1], title: v[2], sub: v[3], sections: [], q: [] }; out.push(L); }
+    if (k === "=") { L = { id: v[0], level: v[4] || "C1", emoji: v[1], title: v[2], sub: v[3], sections: [], q: [] }; out.push(L); }
     else if (k === "h") { S = { h: v[0], p: [] }; L.sections.push(S); }
     else if (k === "p") S.p.push(v[0]);
     else if (k === "x") (S.examples = S.examples || []).push([v[0], v[1]]);

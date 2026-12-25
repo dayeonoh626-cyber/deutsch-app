@@ -436,7 +436,7 @@
       ],
       baseInfo: { title: "중고 헤드폰 직거래", scene: "지하철역 앞에서 판매자를 만나 노이즈캔슬링 헤드폰을 확인해요", keywords: [["kipróbál", "시험해 보다"], ["zajszűrés", "노이즈캔슬링"], ["karcolás", "흠집"], ["blokk", "영수증"], ["garancia", "보증"]] },
       dialogue: [
-        T("Szia, te vagy Mina? Itt a fejhallgató.", "안녕, 미나 맞죠? 여기 헤드폰이요."),
+        T("Szia, te vagy Mina? Itt a fejhallgató.", "안녕, 네가 미나 맞지? 여기 헤드폰."),
         M("맞다고 하고, 한번 써 봐도 되는지 물어보세요", "Szia, igen! Kipróbálhatom?", ["Igen, én vagyok. Kipróbálhatom?", "Szia! Megnézhetem és kipróbálhatom?"],
           [["늦어서 사과하려면", "Szia, igen, bocsi a késésért! Kipróbálhatom gyorsan?", "안녕, 응, 늦어서 미안해요! 얼른 써 봐도 돼요?"]]),
         T("Persze. Párosítsd a telefonoddal, már be van kapcsolva.", "그럼요. 폰이랑 연결해 봐요, 이미 켜 놨어요."),

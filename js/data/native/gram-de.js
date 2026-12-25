@@ -133,3 +133,42 @@ c Da bin ich mir nicht so ___. | 그건 잘 모르겠는데. | sicher | klar ; g
 c Das kann man so ___. | 그렇게 볼 수도 있지. | sehen | gucken ; wissen ; meinen | <b>so sehen</b>
 c Wie sagt man es netter? „Das schmeckt nicht.“ | 더 부드럽게 말하면? | Das ist nicht so mein Fall. | Das ist eklig. ; Iss das selbst. ; Das mag niemand. | <b>nicht so mein Fall</b>
 `);
+window.NATIVE_GRAM(`
+= de-n-register | 🙇 | 반말과 존댓말 | du, ihr, Sie | A2
+h 누구에게 어떤 말을 쓸까요
+t 말|누구에게
+r du|친구, 가족, 아이, 학생끼리
+r ihr|du로 부르는 사람이 여럿일 때
+r Sie|처음 만난 어른, 손님, 관공서
+h 바꿔 보세요
+t 반말|존댓말
+r Wie heißt du?|Wie heißen Sie?
+r Kommst du?|Kommen Sie?
+r Hast du Zeit?|Haben Sie Zeit?
+r Komm rein!|Kommen Sie rein!
+r Ist das dein Buch?|Ist das Ihr Buch?
+r Ich helfe dir.|Ich helfe Ihnen.
+h 인사도 달라요
+t 반말|존댓말
+r Hallo! / Hi!|Guten Tag!
+r Tschüss!|Auf Wiedersehen!
+r Wie geht's dir?|Wie geht es Ihnen?
+x Wollen wir uns duzen? | 우리 말 놓을까요?
+! 존댓말 Sie, Ihnen, Ihr는 문장 가운데에서도 대문자로 써요.
+c Wie heißen ___? | 성함이 어떻게 되세요? | Sie | du ; ihr ; dich | 존댓말 <b>Sie</b>
+c ___ du morgen Zeit? | 내일 시간 있어? | Hast | Haben ; Habt ; Hat | 반말 <b>du hast</b>
+c Wie geht es ___, Frau Klein? | 클라인 씨, 어떻게 지내세요? | Ihnen | dir ; dich ; Sie | 존댓말 <b>Ihnen</b>
+c Ist das ___ Hund, Tim? | 팀, 이거 네 개야? | dein | Ihr ; Ihnen ; dir | 반말 <b>dein</b>
+w Kommst du? → ___ Sie? | 오세요? | Kommen | <b>Kommen Sie?</b>
+w Haben Sie Hunger? → ___ du Hunger? | 배고파? | Hast | <b>Hast du …?</b>
+c Zum Chef am ersten Tag: | 첫 출근 날 상사에게 | Guten Tag, freut mich, Sie kennenzulernen. | Hi, wie heißt du? ; Na, alles klar bei dir? ; Tschüss, bis dann! | 처음 만난 어른에게는 <b>Sie</b>
+c ___ Sie bitte Platz! | 앉으세요! | Nehmen | Nimm ; Nehmt ; Nimmst | 존댓말 부탁은 <b>Nehmen Sie</b>
+c Kinder, was macht ___ da? | 얘들아, 너희 거기서 뭐 해? | ihr | Sie ; du ; euch | 여럿에게 반말 <b>ihr</b>
+c „Wollen wir uns duzen?“ heißt … | 무슨 뜻일까요? | 우리 말 놓을까요? | 우리 존댓말 할까요? ; 우리 춤출까요? ; 우리 헤어질까요? | <b>duzen</b> = du로 부르다
+c Kann ich ___ helfen? | (가게에서) 도와드릴까요? | Ihnen | dir ; dich ; euch | <b>Ihnen</b>
+w Ich rufe dich an. → Ich rufe ___ an. | 제가 전화드릴게요. | Sie | dich → <b>Sie</b>
+c ___ mal her, Leo! | 레오, 이리 와 봐! | Komm | Kommen Sie ; Kommt ihr ; Kommst | 반말 부탁 <b>Komm!</b>
+w Wie heißt du? → Wie ___ Sie? | 성함이 어떻게 되세요? | heißen | <b>heißen Sie</b>
+c Auf der Behörde beim Gehen: | 관공서에서 나올 때 | Auf Wiedersehen! | Ciao, Süße! ; Mach's gut, Alter! ; Hau rein! | 격식 있는 인사
+c Ist das ___ Tasche, Herr Wolf? | 볼프 씨, 이거 선생님 가방이에요? | Ihre | deine ; dein ; eure | <b>Ihre</b>
+`);

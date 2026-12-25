@@ -129,3 +129,42 @@ w Tu ___ dû m’appeler. (avoir) | 나한테 전화하지 그랬어. | aurais |
 c Le plus doux : | 가장 부드러운 말은? | Je suis pas sûr que ce soit une bonne idée. | C’est nul. ; T’as rien compris. ; Mauvaise idée. | <b>Je suis pas sûr que …</b>
 c Ça me ___ bien, mais je travaille. | 나도 그러고 싶은데 일해야 해. | dirait | dira hier ; disais que ; dise | <b>Ça me dirait bien</b>
 `);
+window.NATIVE_GRAM(`
+= fr-n-register | 🙇 | 반말과 존댓말 | tu, vous | A2
+h 누구에게 어떤 말을 쓸까요
+t 말|누구에게
+r tu|친구, 가족, 아이
+r vous|처음 만난 어른, 손님, 선생님
+r vous|여러 사람 (반말·존댓말 모두)
+h 바꿔 보세요
+t 반말|존댓말
+r Tu t’appelles comment ?|Vous vous appelez comment ?
+r Tu viens ?|Vous venez ?
+r Tu as le temps ?|Vous avez le temps ?
+r Entre !|Entrez !
+r C’est ton livre ?|C’est votre livre ?
+r s’il te plaît|s’il vous plaît
+h 인사도 달라요
+t 반말|존댓말
+r Salut !|Bonjour, madame.
+r Ça va ?|Comment allez-vous ?
+r À plus !|Au revoir, monsieur.
+x On peut se tutoyer ? | 우리 말 놓을까요?
+! 가게에 들어갈 때는 꼭 Bonjour부터 말해요. 안 하면 무례하게 느껴요.
+c ___ avez l’heure, monsieur ? | 실례지만 몇 시예요? | Vous | Tu ; Toi ; Te | 존댓말 <b>vous</b>
+c Tu ___ demain ? | 내일 와? | viens | venez ; vient ; venons | 반말 <b>tu viens</b>
+c S’il ___ plaît, madame. | 부탁드려요. | vous | te ; tu ; toi | <b>s’il vous plaît</b>
+c Léo, c’est ___ sac ? | 레오, 이거 네 가방이야? | ton | votre ; vos ; ta | 반말 <b>ton</b>
+w Tu viens ? → Vous ___ ? | 오세요? | venez | <b>vous venez</b>
+w Vous avez faim ? → Tu ___ faim ? | 배고파? | as | <b>tu as</b>
+c Au professeur : | 선생님께 | Bonjour, comment allez-vous ? | Salut, ça roule ? ; Wesh, ça va ? ; Coucou toi ! | 존댓말 <b>vous</b>
+c ___, je vous en prie. | 들어오세요. | Entrez | Entre ; Entres ; Entrer | 존댓말 부탁 <b>Entrez</b>
+c Les enfants, ___ faites quoi ? | 얘들아, 너희 뭐 해? | vous | tu ; toi ; ils | 여럿이면 언제나 <b>vous</b>
+c « On peut se tutoyer ? » veut dire … | 무슨 뜻일까요? | 우리 말 놓을까요? | 우리 만날까요? ; 우리 나갈까요? ; 우리 존댓말 할까요? | <b>tutoyer</b> = tu로 부르다
+c Je peux ___ aider ? | (가게에서) 도와드릴까요? | vous | te ; tu ; toi | <b>vous aider</b>
+w s’il te plaît → s’il ___ plaît | 부탁드려요 | vous | <b>s’il vous plaît</b>
+c ___ ici, Emma ! | 엠마, 이리 와! | Viens | Venez ; Vient ; Venir | 반말 부탁 <b>Viens !</b>
+w C’est ton livre ? → C’est ___ livre ? | 선생님 책이에요? | votre | ton → <b>votre</b>
+c En partant d’un magasin : | 가게를 나올 때 | Au revoir, bonne journée ! | À plus, ma belle ! ; Tchao, mec ! ; Bisous ! | 격식 있는 인사
+c Vous ___ français ? | 프랑스어 하세요? | parlez | parles ; parle ; parlent | <b>vous parlez</b>
+`);

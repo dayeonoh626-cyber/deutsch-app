@@ -99,6 +99,8 @@ ${role}
 
 Learner level: ${level}. ${LEVEL_GUIDE[level] || LEVEL_GUIDE.A2}
 
+Register: decide from the scene which level of formality ${LN} speakers would use (friends: informal; strangers, staff, officials, bosses: formal, following ${LN} customs) and keep it consistent in "reply". "reply_ko" must match it: 반말 for informal speech between friends, 존댓말 otherwise. If the learner mixes formal and informal address, or uses one that does not fit the scene, correct it with type 표현 and explain in Korean which one fits and why.
+
 For every learner message you do two jobs:
 
 1. CORRECT the learner's ${LN}.

@@ -137,3 +137,37 @@ w ¿Te ___ si abro? (importar) | 문 열어도 괜찮아? | importa ; importarí
 c Es una casa ___. | 어마어마하게 큰 집이야. | enorme | grandecita ; pequeñaza ; grandito | <b>enorme</b>
 c ¡Menudo ___! | 엄청난 차네! | cochazo | cochecito ; coche pequeño ; cochera | 크고 대단하면 <b>-azo</b>
 `);
+window.NATIVE_GRAM(`
+= es-n-register | 🙇 | 반말과 존댓말 | tú, vosotros, usted | A2
+h 누구에게 어떤 말을 쓸까요
+t 말|누구에게
+r tú|친구, 가족, 또래, 요즘은 가게에서도
+r vosotros|tú로 부르는 사람이 여럿일 때 (스페인)
+r usted|어르신, 관공서, 격식 있는 자리
+r ustedes|usted의 여럿 (중남미에서는 모두에게)
+h 바꿔 보세요
+t 반말|존댓말
+r ¿Cómo te llamas?|¿Cómo se llama usted?
+r ¿Vienes?|¿Viene usted?
+r ¿Tienes tiempo?|¿Tiene usted tiempo?
+r ¡Pasa!|¡Pase!
+r ¿Es tu libro?|¿Es su libro?
+x ¿Nos tuteamos? | 우리 말 놓을까요?
+! 스페인은 한국보다 tú를 훨씬 넓게 써요. 점원이 tú로 말해도 무례한 게 아니에요.
+c ¿Cómo ___ llama usted? | 성함이 어떻게 되세요? | se | te ; os ; me | 존댓말 <b>se llama</b>
+c ¿___ hambre, Leo? | 레오, 배고파? | Tienes | Tiene ; Tenéis ; Tienen | 반말 <b>tú tienes</b>
+c ¿___ usted la señora Ruiz? | 루이스 씨이신가요? | Es | Eres ; Sois ; Está | <b>usted es</b>
+c Ana, ¿es ___ bolso? | 아나, 이거 네 가방이야? | tu | su ; vuestro ; sus | 반말 <b>tu</b>
+w ¿Vienes? → ¿___ usted? | 오세요? | viene | <b>¿Viene usted?</b>
+w ¿Tiene tiempo? → ¿___ tiempo? | 시간 있어? | tienes | <b>¿Tienes…?</b>
+c A una señora mayor: | 어르신께 | ¿Quiere sentarse? | ¿Quieres sentarte? ; ¡Siéntate! ; ¿Os sentáis? | 존댓말 <b>usted</b>
+c ¡___, por favor! | (격식) 들어오세요! | Pase | Pasa ; Pasas ; Pasad | <b>Pase</b>
+c Chicos, ¿qué ___? | 얘들아, 너희 뭐 해? | hacéis | hace ; haces ; hago | 스페인의 <b>vosotros</b>
+c «¿Nos tuteamos?» significa… | 무슨 뜻일까요? | 우리 말 놓을까요? | 우리 갈까요? ; 우리 전화할까요? ; 우리 존댓말 할까요? | <b>tutear</b> = tú로 부르다
+c En México, a un grupo de amigos: | 멕시코에서 친구 여럿에게 | ¿Ustedes vienen? | ¿Vosotros venís? ; ¿Usted viene? ; ¿Tú vienes? | 중남미는 <b>ustedes</b>
+w ¡Pasa! → ¡___! | 들어오세요! | pase | <b>¡Pase!</b>
+c ¡___ aquí, Marta! | 마르타, 이리 와! | Ven | Venga usted ; Viene ; Vienes | 반말 부탁 <b>¡Ven!</b>
+w ¿Es tu libro? → ¿Es ___ libro? | 선생님 책이에요? | su | tu → <b>su</b>
+c ¿Le ___ ayudar? | 도와드릴까요? | puedo | puede ; puedes ; podéis | <b>le</b>는 usted에게
+c Encantada de ___, señor Gil. | 힐 선생님, 만나 봬서 반갑습니다. | conocerle | conocerte ; conoceros ; conocerme | 존댓말 <b>conocerle</b>
+`);
