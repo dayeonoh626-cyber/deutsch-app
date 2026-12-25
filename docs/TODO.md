@@ -1,12 +1,12 @@
 # TODO (keep this list current: tick items off and add new requests)
 
 ## Now (2026-12-24)
-- 목표(사용자 요청): 모든 언어를 C1까지 → 그다음 스웨덴어(sv) 새로 추가. 끝난 언어(단어 7,500+, C1 문법): de fr hu zh es ja ru ar pl. 남은 언어: sv(약 2,230개). 단어 수 세기: tools/dev/catcount.js 는 PC 경로라 클라우드에선 경로를 바꿔야 함.
+- 목표(사용자 요청): 모든 언어를 C1까지 → 그다음 스웨덴어(sv) 새로 추가. 끝난 언어(단어 7,500+, C1 문법): de fr hu zh es ja ru ar pl. 남은 언어: sv(약 1,730개). 단어 수 세기: tools/dev/catcount.js 는 PC 경로라 클라우드에선 경로를 바꿔야 함.
 - [x] 아랍어 B2: 단어 1,303 · 문법 10과.
 - [x] 아랍어 C1: 단어 1,506 · 문법 10과 (전체 6,564).
 - [x] 아랍어 7,534단어 완료. C1 회화는 8개 언어 모두 됨(js/data/c1talk/). PC에서 C1 회화 녹음하기.
 - [x] 폴란드어 A1~C1 채움(7,521단어, 문법 50과, 회화 상황 32개). 목표 완료. 릴스와 실제 게시물(pl-real.js)은 비어 있음.
-- [ ] 스웨덴어(sv): A1~C1 완료(5,266단어). 녹음(PC)·릴스·실제 게시물도 비어 있음.
+- [ ] 스웨덴어(sv): A1~C1 완료(5,769단어). 녹음(PC)·릴스·실제 게시물도 비어 있음.
 - [ ] Fish 음성 녹음(.fish_key 있는 PC에서): 폴란드어 전체(목소리 정하기: tools/fish_voice.json, js/speech.js FISH_VOICES), 아랍어 B2. 사용자 요청으로 그 전엔 소리를 빼 둠(speech.js `can`): 녹음 후 폴란드어는 lang.js의 `mute: true`를 지우고, 아랍어 B2는 manifest에 들어가면 저절로 켜짐.
 - [x] Audio loudness:
   - Run `node tools/dev/normalize.mjs de|fr|hu`.
