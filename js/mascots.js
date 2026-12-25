@@ -203,6 +203,34 @@
         <path d="M25 78c14 9 36 9 50 0l1 8c-15 9-37 9-52 0z" fill="#2E66B8"/><path d="M36 82.500v8M31 87h45" stroke="#fff" stroke-width="2.400"/>
         ${face(50, 48, 14, 70, m)}`;
     },
+    // 🐯 인도 · 호랑이 Sheru — 호기심 많고 씩씩함
+    tiger(m) {
+      return `
+        <circle cx="25" cy="27" r="10" fill="#EE9A3A"/><circle cx="75" cy="27" r="10" fill="#EE9A3A"/><circle cx="25" cy="27" r="5" fill="#FFD9C2"/><circle cx="75" cy="27" r="5" fill="#FFD9C2"/>
+        <ellipse cx="50" cy="52" rx="32" ry="31" fill="#F6A945"/>
+        <path d="M50 21v13M42 23l2 9M58 23l-2 9M19 47l10 2M19 57l10-1M81 47l-10 2M81 57l-10-1" stroke="#3A2B26" stroke-width="3.400" stroke-linecap="round"/>
+        <ellipse cx="50" cy="66" rx="17" ry="12" fill="#FFF3E2"/><path d="M46 60h8l-4 5z" fill="#D9655B"/>
+        ${face(50, 49, 13, 69, m)}`;
+    },
+    // 🐘 태국 · 코끼리 Chang — 온화하고 웃음이 많음
+    elephant(m) {
+      return `
+        <ellipse cx="18" cy="48" rx="16" ry="21" fill="#8F9DB8"/><ellipse cx="82" cy="48" rx="16" ry="21" fill="#8F9DB8"/><ellipse cx="19" cy="49" rx="9.500" ry="14" fill="#F3C3C6"/><ellipse cx="81" cy="49" rx="9.500" ry="14" fill="#F3C3C6"/>
+        <path d="M50 17c-19 0-27 14-26 30 1 17 11 28 26 28s25-11 26-28c1-16-7-30-26-30z" fill="#A9B6CE"/>
+        <path d="M43 56q-1 22 3 30 4 6 9 2 4-4-1-6 2-10 3-26z" fill="#98A6C1"/><path d="M45 66h10M45.500 73h8" stroke="#8291AD" stroke-width="1.800" stroke-linecap="round"/>
+        <path d="M34 22q16-10 32 0l-3 7q-13-7-26 0z" fill="#F2B84B"/><circle cx="50" cy="20" r="3" fill="#D8343F"/>
+        ${face(50, 47, 13, null, m)}`;
+    },
+    // 🦚 타밀나두·스리랑카 · 공작새 Mayil — 우아하고 춤을 좋아함
+    peacock(m) {
+      return `
+        <path d="M50 92C10 86 2 48 14 24 26 12 40 8 50 8s24 4 36 16c12 24 4 62-36 68z" fill="#2E8B74"/>
+        <g fill="#F2C24F"><circle cx="17" cy="44" r="6"/><circle cx="25" cy="25" r="6"/><circle cx="41" cy="15" r="6"/><circle cx="59" cy="15" r="6"/><circle cx="75" cy="25" r="6"/><circle cx="83" cy="44" r="6"/></g><g fill="#1F5FA8"><circle cx="17" cy="44" r="3"/><circle cx="25" cy="25" r="3"/><circle cx="41" cy="15" r="3"/><circle cx="59" cy="15" r="3"/><circle cx="75" cy="25" r="3"/><circle cx="83" cy="44" r="3"/></g>
+        <path d="M50 32c-17 0-24 12-24 26 0 18 9 32 24 32s24-14 24-32c0-14-7-26-24-26z" fill="#2F78C4"/><path d="M50 33v-8M45 34l-3-7M55 34l3-7" stroke="#2F78C4" stroke-width="2.400" stroke-linecap="round"/>
+        <circle cx="50" cy="24" r="2.600" fill="#F2C24F"/><circle cx="41.500" cy="26" r="2.600" fill="#F2C24F"/><circle cx="58.500" cy="26" r="2.600" fill="#F2C24F"/>
+        <circle cx="39" cy="55" r="8" fill="#fff"/><circle cx="61" cy="55" r="8" fill="#fff"/><path d="M44 63q6-4 12 0l-6 9z" fill="#F2A33C"/>
+        ${face(50, 55, 11, null, m)}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -230,6 +258,9 @@
     { id: "moose", more: true, code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", more: true, code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
+    { id: "peacock", more: true, code: "ta", tts: "ta-IN", native: "தமிழ்", name: "Mayil", ko: "마일", animal: "공작새", flag: "🇮🇳", country: "타밀나두·스리랑카", lang: "타밀어", trait: "우아하고 춤을 좋아함", bg: "#DDF0EE", hello: "வணக்கம்! நான் மயில்." },
+    { id: "elephant", more: true, code: "th", tts: "th-TH", native: "ไทย", name: "Chang", ko: "창", animal: "코끼리", flag: "🇹🇭", country: "태국", lang: "태국어", trait: "온화하고 웃음이 많음", bg: "#E6E8F7", hello: "สวัสดีครับ! ผมชื่อช้าง" },
+    { id: "tiger", more: true, code: "hi", tts: "hi-IN", native: "हिन्दी", name: "Sheru", ko: "셰루", animal: "호랑이", flag: "🇮🇳", country: "인도", lang: "힌디어", trait: "호기심 많고 씩씩함", bg: "#FFE9CF", hello: "नमस्ते! मैं शेरू हूँ।" },
     { id: "reindeer", more: true, code: "fi", tts: "fi-FI", native: "Suomi", name: "Poju", ko: "포유", animal: "순록", flag: "🇫🇮", country: "핀란드", lang: "핀란드어", trait: "조용하지만 듬직함", bg: "#E0EBF7", hello: "Moi! Olen Poju." },
     { id: "buffalo", more: true, code: "vi", tts: "vi-VN", native: "Tiếng Việt", name: "Nghé", ko: "응애", animal: "물소", flag: "🇻🇳", country: "베트남", lang: "베트남어", trait: "성실하고 수줍음", bg: "#E3F0DC", hello: "Xin chào! Mình là Nghé." },
     { id: "giraffe", more: true, code: "sw", tts: "sw-KE", native: "Kiswahili", name: "Twiga", ko: "트위가", animal: "기린", flag: "🇹🇿", country: "탄자니아·케냐", lang: "스와힐리어", trait: "밝고 넉살 좋음", bg: "#FFF0CC", hello: "Jambo! Mimi ni Twiga." },

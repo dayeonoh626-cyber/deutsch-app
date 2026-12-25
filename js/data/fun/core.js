@@ -4,13 +4,15 @@
    글 뒤에 {읽기} 를 붙이면(힌디어·태국어·타밀어) 읽기로 따로 빼서 FUN_READ 에 넣고, 읽기로 쳐도 정답이 돼요. */
 window.VOCAB = window.VOCAB || {}; window.VOCAB_LEVELS = window.VOCAB_LEVELS || []; window.GRAMMAR = window.GRAMMAR || [];
 window.FUN_READ = {};
+window.FUN_CUT = (x) => { const m = x.match(/^(.*?)\s*\{(.*)\}\s*$/); if (!m) return x; FUN_READ[m[1]] = m[2]; return m[1]; };
 window.FUN_VOCAB = function (src) {
+  const cut = window.FUN_CUT;
   let theme = "";
   const out = [];
   src.trim().split("\n").forEach((x) => {
     if (x[0] === "#") return (theme = x.slice(1).trim());
     const r = x.split("|");
-    out.push({ id: "LT-" + out.length, level: "FUN", theme, de: r[0], ko: r[1], ex: r[2], exKo: r[3], py: r[4] || "" });
+    out.push({ id: "LT-" + out.length, level: "FUN", theme, de: r[0], ko: r[1], ex: cut(r[2]), exKo: r[3], py: r[4] || "" });
   });
   window.VOCAB.FUN = out;
   window.VOCAB_LEVELS.unshift({ id: "FUN", name: "가볍게", desc: "첫마디·슬랭·미술·역사·AI" });
@@ -66,7 +68,7 @@ window.FUN_VOCAB = function (src) {
       "항상 맞아?", ["아니, 가끔 틀린다고 말해 보세요", "아니, 가끔 틀려."],
       "그럼 어떻게 해?", ["다시 확인한다고 말해 보세요", "다시 확인해."]]] },
   ]);
-  const cut = (x) => { const m = x.match(/^(.*?)\s*\{(.*)\}\s*$/); if (!m) return x; FUN_READ[m[1]] = m[2]; return m[1]; };
+  const cut = window.FUN_CUT;
   window.FUN_TALK = (src) => fill(src.trim().split("\n").map((line) => {
     const cells = line.slice(2).split("|").map((x) => cut(x.trim()));
     if (line[0] === "M") cells.slice().forEach((x) => FUN_READ[x] && cells.push(FUN_READ[x]));

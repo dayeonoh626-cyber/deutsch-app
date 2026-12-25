@@ -14,7 +14,7 @@ window.NATIVE_GRAM = function (src) {
     if (k === "=") { L = { id: v[0], level: v[4] || "C1", emoji: v[1], title: v[2], sub: v[3], sections: [], q: [] }; out.push(L); }
     else if (k === "h") { S = { h: v[0], p: [] }; L.sections.push(S); }
     else if (k === "p") S.p.push(v[0]);
-    else if (k === "x") (S.examples = S.examples || []).push([v[0], v[1]]);
+    else if (k === "x") (S.examples = S.examples || []).push([window.FUN_CUT ? FUN_CUT(v[0]) : v[0], v[1]]);
     else if (k === "!") S.tip = v[0];
     else if (k === "t") S.table = { head: v[0].split("|"), rows: [] };
     else if (k === "r") S.table.rows.push(v[0].split("|"));

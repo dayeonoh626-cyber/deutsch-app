@@ -474,8 +474,8 @@ window.Speech = (function () {
       .trim();
   }
   // 중국어·일본어는 띄어쓰기가 없어서 글자 단위로 비교해요
-  const CJK = /[぀-ヿ㐀-鿿]/;
-  const CJK_TOKENS = /[぀-ヿ㐀-鿿]|[^\s぀-ヿ㐀-鿿]+/g;
+  const CJK = /[぀-ヿ㐀-鿿฀-๿]/;
+  const CJK_TOKENS = /[぀-ヿ㐀-鿿฀-๿]|[^\s぀-ヿ㐀-鿿฀-๿]+/g;
   function words(s) {
     const n = normalize(s);
     if (CJK.test(n)) return n.match(CJK_TOKENS) || [];
@@ -492,6 +492,10 @@ window.Speech = (function () {
   }
   // 0~1 유사도 (단어 단위)
   function similarity(said, target) {
+    const r = window.FUN_READ && FUN_READ[target]; // 읽는 법으로 써도 정답
+    return r ? Math.max(simOf(said, target), simOf(said, r)) : simOf(said, target);
+  }
+  function simOf(said, target) {
     const a = words(said), b = words(target);
     if (!a.length || !b.length) return 0;
     const l = lcsTable(a, b)[0][0];
@@ -508,6 +512,13 @@ window.Speech = (function () {
   }
   // 목표 문장의 각 단어가 맞았는지 표시
   function diffTarget(said, target) {
+    const rd = window.FUN_READ && FUN_READ[target];
+    if (rd && /[a-z]/i.test(said)) target = rd; // 읽는 법으로 쓴 답은 읽는 법과 견줘요
+    if (/[\u0e00-\u0e7f]/.test(target)) { // 태국어: 낱말 단위로 들어 있는지
+      const has = normalize(said).replace(/\s/g, "");
+      const ws = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter("th", { granularity: "word" }).segment(target)].map((x) => x.segment) : target.split(/\s+/);
+      return ws.filter((w) => w.trim()).map((w) => ({ w, ok: has.includes(normalize(w).replace(/\s/g, "")) }));
+    }
     const raw = CJK.test(target) ? String(target).match(/[぀-ヿ㐀-鿿][，。！？、：；」』）]?|[^\s぀-ヿ㐀-鿿]+/g) || [] : String(target).split(/\s+/).filter(Boolean);
     const tw = raw.map((w) => normalize(w));
     const sw = words(said);

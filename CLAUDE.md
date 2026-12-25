@@ -30,7 +30,7 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
 - Order: de → fr → hu → zh → es → ja → ru → ar → pl → sv. When one is finished, start the next without asking.
 - **Extra languages** (2026-12-25, user): sv, da, tr, id, sw, hi, vi, fi, th, ta go **only up to A2** for now, no 7,500 target. They and pl sit together under one menu entry, "세계 한 바퀴" (`more: true` in `js/mascots.js`), not as separate tabs. **These languages (pl included) are for light, casual learning, not serious study and not absurd humor** (2026-12-25): each gets one "가볍게" course, level `FUN`, in `js/data/fun/<lang>.js`: first phrases, slang and idioms, art and crafts, history and culture, AI and digital words, 3–4 easy grammar lessons, and the 6 shared conversations from `fun/core.js`. No A1/A2 course needed for new ones. Build order: da → tr → id → sw → hi → vi → fi → th → ta.
 - A language counts as "ready" when it has a key in `FILES` in `js/lang.js`. `Mascots.READY` is legacy.
-- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar), Żubrek the bison (pl), Bosse the moose (sv), Svend the swan (da), Pamuk the cat (tr), Budi the orangutan (id), Twiga the giraffe (sw), Nghé the buffalo (vi), Poju the reindeer (fi).
+- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar), Żubrek the bison (pl), Bosse the moose (sv), Svend the swan (da), Pamuk the cat (tr), Budi the orangutan (id), Twiga the giraffe (sw), Nghé the buffalo (vi), Poju the reindeer (fi), Sheru the tiger (hi), Chang the elephant (th), Mayil the peacock (ta).
 - Regional tabs:
   - de: 🇦🇹 / 🇨🇭.
   - fr: 🇧🇪 / 🇨🇭 romande / 🇨🇦 Québec.

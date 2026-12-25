@@ -79,7 +79,7 @@
     if (h[0] === "daily") return "오늘의 레슨 · " + (DAILY_T[h[1]] || "");
     if (h[0] === "vocab" && h[1] === "sent") return "예문 쓰기 · " + (h[2] === "mine" ? "내 단어장" : h[2] || "");
     if (h[0] === "vocab" && h[1] === "trace") return "단어장 · 따라 쓰기";
-    if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체"));
+    if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체").replace("FUN", "가볍게"));
     if (h[0] === "grammar") return "문법 · " + (G ? G.title : "연습");
     if (h[0] === "talk") return "회화 · 듣고 뜻 고르기";
     if (h[0] === "regions") return "나라별 " + L.name;
@@ -169,7 +169,7 @@
         <span class="li-pic lm-globe" aria-hidden="true">🌍</span>
         <span class="li-txt"><b>세계 한 바퀴</b><div class="muted">${more.map((c) => c.flag).join(" ")}</div></span>
         <svg class="lm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="lang-sub" id="langMore" role="group" aria-label="세계 한 바퀴"${open ? "" : " hidden"}>${more.map(langRow).join("")}</div>`;
+      <div class="lang-sub" id="langMore" role="group" aria-label="세계 한 바퀴"${open ? "" : " hidden"}>${more.slice().sort((a, b) => a.lang.localeCompare(b.lang, "ko")).map(langRow).join("")}</div>`;
   }
   function openLangMenu(open) {
     if (open) { moreOpen = null; renderLangMenu(); }
@@ -235,6 +235,9 @@
     const pr = jaPron(w);
     return (w.py ? `<small class="py">${esc(w.py)}</small>` : "") + (pr ? `<button type="button" class="ja-pr" data-pr="${esc(pr)}">발음</button>` : "");
   };
+  // 힌디어·태국어·타밀어 문장의 읽는 법 (FUN_READ 에 있을 때만)
+  const readOf = (t) => (window.FUN_READ && FUN_READ[t]) || "";
+  const rdT = (t) => (readOf(t) ? `<small class="py rd-t">${esc(readOf(t))}</small>` : "");
   // '발음' 칩: 누르면 로마자·한글 발음이 나와요 (목록 항목을 여는 클릭과 겹치지 않게 막아요)
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest(".ja-pr");
@@ -243,7 +246,7 @@
     if (!b.classList.contains("on")) { b.textContent = b.dataset.pr; b.classList.add("on"); }
   }, true);
   // '발음' 켬/끔: 레슨의 단어·문장·조각에 읽는 법을 보일지 (언어별로 기억해요)
-  const TILE_LANGS = ["ja", "zh", "ru", "ar"], PRK = "mallang-pron-" + L.code;
+  const TILE_LANGS = ["ja", "zh", "ru", "ar", "hi", "th", "ta"], PRK = "mallang-pron-" + L.code;
   const pronOn = () => localStorage.getItem(PRK) !== "off";
   const pronTg = () => (TILE_LANGS.includes(L.code) ? `<button type="button" class="pr-tg" aria-pressed="${pronOn()}">발음 ${pronOn() ? "켬" : "끔"}</button>` : "");
   document.documentElement.dataset.pron = pronOn() ? "on" : "off";
@@ -490,7 +493,7 @@
 
   /* 🧩 눌러서 쓰기: 섞인 조각을 차례로 눌러 문장을 만들어요 (키보드 없이) */
   function tileParts(text) {
-    const cjk = L.code === "ja" || L.code === "zh", strip = (s) => s.replace(/[\s、。，！？!?.,;:：；؟،؛「」『』《》（）()"“”«»…—]/g, "");
+    const cjk = ["ja", "zh", "th"].includes(L.code), strip = (s) => s.replace(/[\s、。，！？!?.,;:：；؟،؛「」『』《》（）()"“”«»…—]/g, "");
     let ps;
     if (!cjk) ps = text.split(/\s+/);
     else if (window.Intl && Intl.Segmenter) ps = [...new Intl.Segmenter(L.code, { granularity: "word" }).segment(text)].map((x) => x.segment);
@@ -561,7 +564,7 @@
   const TCOLS = (n) => (n <= 6 ? n : n <= 10 ? Math.ceil(n / 2) : n <= 18 ? 6 : 7);
   const PADN = (n) => { for (let k = n < 3 ? 3 : 2; k < 9; k++) if (n + k >= 5 && (n + k) % TCOLS(n + k) === 0) return k; return 2; };
   function tilePad(text, input, onUse, onDone) {
-    const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي" };
+    const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي", hi: "कनमसतरलपहद", th: "กนมรสตลอวย", ta: "கதநமபரலவசட" };
     const extra = byChar ? shuffle([...EXTRA[L.code]].filter((c) => !ps.includes(c))).slice(0, PADN(ps.length)) : [];
     const all = shuffle(ps.map((t) => t).concat(extra)), box = document.createElement("div");
     let picked = [], mine = false;
@@ -858,7 +861,7 @@
     view.innerHTML = `
       ${abcNew ? `<a class="card kana-link abc-first" href="#/${L.code === "ja" ? "kana" : "abc"}"><b lang="${L.code}">${{ ja: "あ ア", ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code] || L.abc}</b><span><b>먼저 글자부터!</b><br>${L.code === "ja" ? "히라가나·가타카나" : LETTERS[L.code].title.replace(/ 읽기$/, "")} 읽는 법을 배워요</span><i>›</i></a>` : ""}
       <section class="ls-hero lv-${C.lv}">
-        <div class="ls-top"><span class="ls-eyebrow">${C.lv} 코스 · 오늘의 레슨</span><span class="ls-pill">🔥 ${streakNow()}일</span></div>
+        <div class="ls-top"><span class="ls-eyebrow">${lvName(C.lv)} 코스 · 오늘의 레슨</span><span class="ls-pill">🔥 ${streakNow()}일</span></div>
         <div class="ls-unit">
           <div class="ls-unit-l"><span class="ls-hello">${hello}</span>
             <button class="ls-jump" id="lsJump" aria-label="레슨 번호 고르기"><h1>Lesson ${atK + 1}<em>/${total}</em></h1><span class="ls-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
@@ -866,10 +869,10 @@
           <div class="ls-mascot">${mascot(today ? "wow" : "happy")}</div>
         </div>
         <div class="ls-bar"><i style="width:${(doneN / Math.max(1, total)) * 100}%"></i></div>
-        <div class="ls-levels" id="lsLv">${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${l}</b><small>${d >= n ? "완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
+        <div class="ls-levels" id="lsLv">${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${lvName(l)}</b><small>${d >= n ? "완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
       </section>
 
-      ${(() => { const fin = lvs; return fin.length ? `<div class="lf-box"><div class="lf-h"><b>🏁 레벨 마무리 테스트</b></div><div class="lf-row">${fin.map((l) => `<a class="lf-chip" href="#/vocab/final/${l}"><b>${l}</b><small>${(S.finalBest || {})[l] != null ? S.finalBest[l] + "%" : "도전"}</small></a>`).join("")}</div></div>` : ""; })()}
+      ${(() => { const fin = lvs; return fin.length ? `<div class="lf-box"><div class="lf-h"><b>🏁 레벨 마무리 테스트</b></div><div class="lf-row">${fin.map((l) => `<a class="lf-chip" href="#/vocab/final/${l}"><b>${lvName(l)}</b><small>${(S.finalBest || {})[l] != null ? S.finalBest[l] + "%" : "도전"}</small></a>`).join("")}</div></div>` : ""; })()}
       ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${C.lv} 코스를 모두 끝냈어요!</b><p class="small muted">위에서 다른 레벨을 골라 이어가세요.</p></div>` : `
       <div class="ls-path-h"><span>오늘의 순서</span><span>${STEPS.length}단계${left ? ` · 약 ${left}분` : ""}</span></div>
       <div class="ls-path">
@@ -892,7 +895,7 @@
       ${w ? `<div class="section-title">오늘의 단어 ${lvlBadge(w.level)}</div>
       <div class="card">
         <div class="wotd">${sayBtn(w.de)}<div style="flex:1"><div class="w">${esc(w.de)}${rd(w)}</div><div class="m">${esc(w.ko)}</div></div>${starBtn(w)}</div>
-        <div class="example" style="margin-top:12px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}${tone(w.ex, w.exKo)}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>
+        <div class="example" style="margin-top:12px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div>${rdT(w.ex)}<div class="ko">${esc(w.exKo)}${tone(w.ex, w.exKo)}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>
       </div>` : ""}`;
     $$("#lsLv button").forEach((b) => (b.onclick = () => { S.course.lv = b.dataset.l; S.settings.dailyLevel = b.dataset.l; save(); home(); }));
     // 레슨 번호로 점프 (되돌아가기·미리 가기)
@@ -960,7 +963,7 @@
         const tbl = (t) => t && t.rows ? `<div class="gi-tbl"><table>${t.head ? `<tr>${t.head.map((h) => `<th>${h}</th>`).join("")}</tr>` : ""}${t.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>` : "";
         const secs = (g.sections || []).map((x) => `
           <div class="card gi-sec"><b class="gi-h">${x.h || ""}</b>${(x.p || []).map((p) => `<p>${p}</p>`).join("")}${tbl(x.table)}${x.tip ? `<p class="gi-tip">💡 ${x.tip}</p>` : ""}
-          ${(x.examples || []).slice(0, 2).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div><div class="small">${esc(k || "")}</div></div>${keepBtn(t, k, "문법 예문")}</div>`).join("")}</div>`).join("");
+          ${(x.examples || []).slice(0, 2).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div>${rdT(t)}<div class="small">${esc(k || "")}</div></div>${keepBtn(t, k, "문법 예문")}</div>`).join("")}</div>`).join("");
         view.innerHTML = `
           <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:0%"></i></div><span class="count">설명</span></div>
           <div class="gi-head"><span class="gi-emo">${g.emoji || "🧠"}</span><div><small>오늘의 문법 · ${esc(g.level || "")}</small><h2>${esc(g.title)}</h2>${g.sub ? `<p class="muted">${esc(g.sub)}</p>` : ""}</div></div>
@@ -986,7 +989,7 @@
   const wbHtml = ({ de, html = "", pr = "", ko = "", say = de, slow = false, end = "", big = false, sub = false }) => `
     <section class="wb${big ? " big" : ""}${sub ? " sub" : ""}">
       <div class="wb-q"><div class="wb-say">${sayBtn(say)}${slow ? `<button class="speak-btn" data-say="${esc(say)}" data-rate="0.6" title="천천히" aria-label="천천히 듣기">🐢</button>` : ""}</div>
-        <div class="wb-t"><div class="wb-de" lang="${L.code}"${L.code === "ar" ? ' dir="rtl"' : ""}>${html || esc(de)}</div>${pr ? `<div class="pr-tx wb-pr">${esc(pr)}</div>` : ""}<div class="wb-ko">${esc(ko)}</div></div>${end}</div>
+        <div class="wb-t"><div class="wb-de" lang="${L.code}"${L.code === "ar" ? ' dir="rtl"' : ""}>${html || esc(de)}</div>${pr || readOf(de) ? `<div class="pr-tx wb-pr">${esc(pr || readOf(de))}</div>` : ""}<div class="wb-ko">${esc(ko)}</div></div>${end}</div>
       <div class="wb-in"></div><div class="wb-res"></div>
     </section>`;
   // 칸에 입력기를 붙이고, 맞으면 onOk. 틀리면 쓴 글은 그대로 두고 틀린 곳만 알려 줘요
@@ -1068,7 +1071,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
           <div class="who">${l.me ? "🙋 나" : s.emoji + " 상대방"}</div>
           <div class="bub has-keep">${markKw(l.de, forms)}${keepBtn(l.de, l.ko, "회화")}</div>
           <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button></div>
-          <div class="tr">${esc(l.ko)}</div>
+          ${rdT(l.de)}<div class="tr">${esc(l.ko)}</div>
           ${l.me ? lineAlts(l.de) : ""}
         </div>`).join("")}</div>
       <button class="btn btn-block" id="toCopy" style="margin-top:10px">✍️ 모든 대사 따라 쓰기 →</button>`;
@@ -1185,7 +1188,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     view.innerHTML = `
       <div class="gift-page">
         <div class="gift-top">
-          <span class="gift-eyebrow">${lv} 코스 · ${num} / ${total}</span>
+          <span class="gift-eyebrow">${lvName(lv)} 코스 · ${num} / ${total}</span>
           <h1 class="gift-h">레슨 ${num} 완료!</h1>
           <div class="gift-prog"><i style="width:${Math.round((num / total) * 100)}%"></i></div>
         </div>
@@ -1498,7 +1501,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     const wrongCount = Object.keys(S.wrong).length, knownN = Object.keys(S.vocab.known).length;
     const savedN = Object.keys(S.saved).length + Object.keys(S.phrases || {}).length;
     const main = VOCAB_LEVELS.filter((l) => !l.special), special = VOCAB_LEVELS.filter((l) => l.special);
-    const TABS = [["level", "레벨별"], ["cum", "여러 레벨"], ["cat", "주제별"]];
+    const TABS = [["level", "레벨별"], ["cum", "여러 레벨"], ["cat", "주제별"]].filter((t) => t[0] !== "cum" || courseLevels().length > 1);
     let vt = TABS.some((t) => t[0] === S.settings.vtab) ? S.settings.vtab : S.settings.vtab === "special" ? "cat" : "level";
     view.innerHTML = `
       <div class="page-head"><h1>단어</h1><p>외운 단어 <b>${knownN.toLocaleString()}</b> / ${ALL_WORDS.length.toLocaleString()}</p></div>
@@ -1537,18 +1540,18 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       let key = "", desc = "";
       if (vt === "level") {
         const cur = main.find((l) => l.id === S.settings.vLevel) || main[0];
-        body.innerHTML = `<div class="v-chips">${main.map((l) => { const f = lvInfo(l); return chip(l.id, l.id, `${f.k}/${f.n}`, f.pct); }).join("")}</div>`;
+        body.innerHTML = `<div class="v-chips">${main.map((l) => { const f = lvInfo(l); return chip(l.id, lvName(l.id), `${f.k}/${f.n}`, f.pct); }).join("")}</div>`;
         $$(".v-chips button", body).forEach((b) => { b.classList.toggle("on", b.dataset.k === cur.id); b.onclick = () => { S.settings.vLevel = b.dataset.k; draw(); }; });
         const f = lvInfo(cur);
         key = cur.id;
         desc = `<b>${esc(cur.name)}</b> · ${f.n}단어 중 ${f.k}개 외움`;
       } else if (vt === "cum") {
         const cur = S.settings.cumLevel || "A2";
-        body.innerHTML = `<div class="v-chips">${LEVELS.filter((l) => (VOCAB[l] || []).length).map((l) => chip(l, "~" + l, LEVELS.slice(0, LEVELS.indexOf(l) + 1).reduce((n, x) => n + (VOCAB[x] || []).length, 0) + "단어")).join("")}</div>`;
+        body.innerHTML = `<div class="v-chips">${LEVELS.filter((l) => (VOCAB[l] || []).length).map((l) => chip(l, "~" + lvName(l), LEVELS.slice(0, LEVELS.indexOf(l) + 1).reduce((n, x) => n + (VOCAB[x] || []).length, 0) + "단어")).join("")}</div>`;
         $$(".v-chips button", body).forEach((b) => { b.classList.toggle("on", b.dataset.k === cur); b.onclick = () => { S.settings.cumLevel = b.dataset.k; draw(); }; });
         key = "cum-" + cur;
         const ls = LEVELS.slice(0, LEVELS.indexOf(cur) + 1);
-        desc = `<b>${ls.join(" + ")}</b>`;
+        desc = `<b>${ls.map(lvName).join(" + ")}</b>`;
       } else {
         const ts = tiles();
         const cur = ts.find((t) => t.k === S.settings.catKey) || ts[0];
@@ -1590,7 +1593,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       <div class="sx-chips">${lv.concat(MINE).map((k) => `<a class="chip ${k === key ? "active on" : ""}" href="#/vocab/sent/${k}">${k === MINE ? "⭐ 내 단어장" : k}</a>`).join("")}</div>
       ${ws.length ? `<a class="btn btn-block" href="${back}/go">${start ? `이어서 쓰기 (${start + 1}번부터)` : "쓰기 시작"} →</a>
       <div class="muted small" style="margin:12px 2px 8px">예문 ${ws.length.toLocaleString()}개 · ${start.toLocaleString()}개까지 했어요 · 이번에 쓸 문장</div>
-      <div class="card" style="padding:0">${part.map((w) => `<div class="sx-row">${sayBtn(w.ex)}<div><b>${esc(w.ex)}</b><small>${esc(w.exKo || "")}</small></div></div>`).join("")}</div>` : `<div class="card center muted">단어장에서 ⭐를 누른 단어의 예문이 여기 모여요</div>`}`;
+      <div class="card" style="padding:0">${part.map((w) => `<div class="sx-row">${sayBtn(w.ex)}<div><b>${esc(w.ex)}</b>${rdT(w.ex)}<small>${esc(w.exKo || "")}</small></div></div>`).join("")}</div>` : `<div class="card center muted">단어장에서 ⭐를 누른 단어의 예문이 여기 모여요</div>`}`;
   }
 
   /* ---------- 사전 (단어장) ---------- */
@@ -1663,7 +1666,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       return `<div class="dict-entry">
         <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)}${rd(w)} <span class="lv-tag">${lvName(w.level)}</span>${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div><button class="trace-btn" data-trace="${w.id}" aria-label="따라 쓰기" title="따라 쓰기">${TRACE_ICO}</button>${starBtn(w)}</div>
         <div class="dict-ko">${esc(w.ko)}</div>
-        ${w.ex ? `<div class="dict-ex"><button class="mini-btn" data-say="${esc(w.ex)}">🔊</button> <span class="de">${esc(w.ex)}</span>${keepBtn(w.ex, w.exKo, "단어 예문")}<div class="ko">${esc(w.exKo || "")}${tone(w.ex, w.exKo)}</div></div>` : ""}
+        ${w.ex ? `<div class="dict-ex"><button class="mini-btn" data-say="${esc(w.ex)}">🔊</button> <span class="de">${esc(w.ex)}</span>${keepBtn(w.ex, w.exKo, "단어 예문")}${rdT(w.ex)}<div class="ko">${esc(w.exKo || "")}${tone(w.ex, w.exKo)}</div></div>` : ""}
       </div>`;
     };
     const pills = (items, cur, attr) => `<div class="pill-group dict-pills">${items.map(([k, l]) => `<button data-${attr}="${k}" class="${k === cur ? "on" : ""}">${l}</button>`).join("")}</div>`;
@@ -1740,7 +1743,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     const distract = shuffle(pool.filter((x) => x.id !== w.id && x.ko !== w.ko && x.de !== w.de)).slice(0, 3);
     const opts = shuffle([w, ...distract]);
     const answer = opts.indexOf(w);
-    const exHtml = `<div class="ex">${sayBtn(w.ex)}<div><div style="font-weight:700;color:var(--ink)">${esc(w.ex)}</div><div class="small">${esc(w.exKo)}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>`;
+    const exHtml = `<div class="ex">${sayBtn(w.ex)}<div><div style="font-weight:700;color:var(--ink)">${esc(w.ex)}</div>${rdT(w.ex)}<div class="small">${esc(w.exKo)}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>`;
     const notes = opts.map((o) => (mode === "word" ? o.ko : o.de + (o.py ? " · " + o.py : "")));
     const base = { kind: "choice", answer, word: w, notes, onAnswer: (ok) => recordWord(w, ok), explain: `<div class="row" style="gap:8px"><div style="flex:1"><b>${esc(w.de)}${rd(w)}</b> = ${esc(w.ko)}</div>${starBtn(w)}</div>${exHtml}` };
     if (mode === "word")
@@ -1792,7 +1795,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       const unknown = shuffle(pool.filter((w) => !S.vocab.known[w.id]));
       const known = shuffle(pool.filter((w) => S.vocab.known[w.id]));
       words = shuffle([...unknown, ...known].slice(0, VQ));
-      title = level;
+      title = lvName(level);
       }
     }
     // 나갔다 다시 들어와도 이어서 · 다 풀고 다시 들어오면 50문제 더(→100, 150…) · 하루 지나면 처음부터
@@ -1893,7 +1896,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
           ${items.map((w) => `<div class="list-item" data-lv="${w.level}" data-kind="w" style="flex-direction:column;align-items:stretch;gap:8px">
             <div class="row">${sayBtn(w.de)}<div class="body"><div class="t">${esc(w.de)}${rd(w)}</div><div class="s">${esc(w.ko)}</div></div>${lvlBadge(w.level)}${starBtn(w)}</div>
             ${w.ex ? `<details><summary class="small muted" style="cursor:pointer;font-weight:700">예문</summary>
-              <div class="example" style="margin-top:6px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div><div class="ko">${esc(w.exKo)}${tone(w.ex, w.exKo)}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>
+              <div class="example" style="margin-top:6px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div>${rdT(w.ex)}<div class="ko">${esc(w.exKo)}${tone(w.ex, w.exKo)}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>
             </details>` : ""}
           </div>`).join("")}
           ${phr.map((x) => `<div class="list-item" data-kind="p"><button class="speak-btn" data-say="${esc(x.t)}"${x.l ? ` data-lang="${esc(x.l)}"` : ""} aria-label="듣기">${ICON.speaker}</button><div class="body"><div class="t">${esc(x.t)}</div><div class="s">${esc(x.ko || "")}</div>${x.n ? `<div class="small muted">🔖 ${esc(x.n)}</div>` : ""}</div><button class="mini-btn" data-pdel="${esc(x.k)}" aria-label="저장 취소">✕</button></div>`).join("")}
@@ -1923,7 +1926,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
         if (k && !/\s/.test(k) && !WIDX.has(k)) WIDX.set(k, w);
       });
     }
-    (text.match(/[\p{L}'’-]+/gu) || []).forEach((t) => {
+    (text.match(L.code === "hi" || L.code === "ta" ? /[\p{L}\p{M}]+/gu : /[\p{L}'’-]+/gu) || []).forEach((t) => {
       const f = foldDe(t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, ""));
       // 기본형이 아니어도 비슷하게 (gehst → gehen, maisons → maison)
       // 짧은 단어는 정확히 같을 때만 (Ein → das Ei 같은 엉뚱한 뜻 막기)
@@ -2247,7 +2250,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
             ${(s.p || []).map((p) => `<p>${p}</p>`).join("")}
             ${s.table ? `<div class="tbl-w"><table class="tbl"><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
               <tbody>${s.table.rows.map((r) => `<tr>${r.map((c, k) => `<td class="${k > 0 ? "hl" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
-            ${s.examples ? `<div class="examples">${s.examples.map(([de, ko]) => `<div class="example">${sayBtn(de)}<div><div class="de">${esc(de)}</div><div class="ko">${esc(ko)}${tone(de, ko)}</div></div>${keepBtn(de, ko, "문법 예문")}</div>`).join("")}</div>` : ""}
+            ${s.examples ? `<div class="examples">${s.examples.map(([de, ko]) => `<div class="example">${sayBtn(de)}<div><div class="de">${esc(de)}</div>${rdT(de)}<div class="ko">${esc(ko)}${tone(de, ko)}</div></div>${keepBtn(de, ko, "문법 예문")}</div>`).join("")}</div>` : ""}
             ${s.tip ? `<div class="tip">${s.tip}</div>` : ""}
           </div>`).join("")}
       </div>
@@ -2350,7 +2353,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       gq.push(q); k++;
     }
     const qs = shuffle(vq.concat(gq));
-    const title = `🏁 ${lvs.length > 1 ? "A1~" : ""}${lv} 마무리 테스트`;
+    const title = `🏁 ${lvs.length > 1 ? lvName(lvs[0]) + "~" : ""}${lvName(lv)} 마무리 테스트`;
     runQuiz({
       questions: qs, backHref: "#/", xpPer: 10,
       onDone: (r) => {
@@ -2603,14 +2606,14 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       if (!f) return;
       const q = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       if (/\s/.test(f)) forms.push({ re: q(f) });
-      else forms.push({ re: q(f.slice(0, Math.max(4, f.length - 3))) + "[\\p{L}]*" });
+      else forms.push({ re: q(f.slice(0, Math.max(4, f.length - 3))) + "[\\p{L}\\p{M}]*" });
     }));
     return forms;
   }
   function markKw(text, forms) {
     let html = esc(text);
     if (!forms.length) return html;
-    const re = new RegExp("(^|[^\\p{L}])(" + forms.map((f) => f.re).join("|") + ")(?![\\p{L}])", "giu");
+    const re = new RegExp("(^|[^\\p{L}])(" + forms.map((f) => f.re).join("|") + ")(?![\\p{L}\\p{M}])", "giu");
     return html.replace(re, (m, pre, w) => `${pre}<mark class="kwm">${w}</mark>`);
   }
   const kwChips = (keywords) => `<div class="kw-box">${keywords.map(([de, ko]) => `<button class="kw" data-say="${esc(de.replace(/…/g, ""))}"><b>${esc(de)}</b><span>${esc(ko)}</span></button>`).join("")}</div>`;
@@ -2666,7 +2669,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       const card = document.createElement("div");
       card.className = "card phrase";
       card.innerHTML = `
-        <div class="ptop"><div style="flex:1;min-width:0"><div class="de">${esc(de)}</div><div class="ko">${esc(ko)}${tone(de, ko)}</div></div>${keepBtn(de, ko, "회화 표현")}</div>
+        <div class="ptop"><div style="flex:1;min-width:0"><div class="de">${esc(de)}</div>${rdT(de)}<div class="ko">${esc(ko)}${tone(de, ko)}</div></div>${keepBtn(de, ko, "회화 표현")}</div>
         <div class="p-act">${sayBtn(de)}<button class="speak-btn" data-say="${esc(de)}" data-rate="0.6" title="천천히 듣기" aria-label="천천히 듣기">🐢</button><button class="btn btn-ghost btn-sm toggle">✍️ 따라 쓰기</button></div>
         <div class="practice"><div class="res" style="margin-bottom:8px"></div></div>`;
       const practice = $(".practice", card), res = $(".res", card);
@@ -2731,7 +2734,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     return `<h3 class="section-title" style="margin-top:18px">🔀 약간 다른 상황이라면?</h3>
       <div class="stack">${vs.map((v) => `<details class="card var-card"><summary><b>${esc(v.q)}</b></summary>
         ${v.tip ? `<p class="small">${v.tip}</p>` : ""}
-        ${(v.phrases || []).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div><div class="small muted">${esc(k || "")}</div></div>${keepBtn(t, k, "회화 표현")}</div>`).join("")}</details>`).join("")}</div>`;
+        ${(v.phrases || []).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div>${rdT(t)}<div class="small muted">${esc(k || "")}</div></div>${keepBtn(t, k, "회화 표현")}</div>`).join("")}</details>`).join("")}</div>`;
   }
 
   function talkDialog(s, body, di) {
@@ -2758,7 +2761,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
           <div class="who">${l.me ? "🙋 나" : s.emoji + " 상대방"}${dt === "섞임" ? tone(l.de, l.ko) : ""}</div>
           <div class="bub has-keep">${markKw(l.de, forms)}${keepBtn(l.de, l.ko, "회화")}</div>
           <div class="tools"><button class="mini-btn" data-say="${esc(l.de)}">🔊</button><button class="mini-btn" data-say="${esc(l.de)}" data-rate="0.6">🐢</button></div>
-          <div class="tr">${esc(l.ko)}</div>
+          ${rdT(l.de)}<div class="tr">${esc(l.ko)}</div>
           ${l.me ? lineAlts(l.de) : ""}
         </div>`).join("")}</div>
       <div class="grid-2" style="margin-top:6px">
