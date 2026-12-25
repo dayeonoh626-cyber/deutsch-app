@@ -110,6 +110,18 @@
         <path d="M43 90v4M57 90v4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
     },
     // 🐻 러시아 · 곰 Misha — 씩씩하고 따뜻함 (빨간 털모자)
+    // 🫎 스웨덴 · 무스(älg) Bosse — 느긋하고 다정함 (노랑·파랑 목도리)
+    moose(m) {
+      return `
+        <path d="M34 28C22 28 14 24 9 14c-3 8-1 15 4 19-4 0-7-1-9-3 1 9 9 14 28 11zM66 28c12 0 20-4 25-14 3 8 1 15-4 19 4 0 7-1 9-3-1 9-9 14-28 11z" fill="#E2C49A"/>
+        <ellipse cx="22" cy="48" rx="8" ry="4.4" transform="rotate(14 22 48)" fill="#7A5237"/><ellipse cx="78" cy="48" rx="8" ry="4.4" transform="rotate(-14 78 48)" fill="#7A5237"/>
+        <path d="M50 24c17 0 26 11 26 27 0 12-3 34-26 34S24 63 24 51c0-16 9-27 26-27z" fill="#96694A"/>
+        <path d="M43 26q7-8 14 0l-3 7h-8z" fill="#7A5237"/>
+        <ellipse cx="50" cy="69" rx="21" ry="15" fill="#C9A27E"/>
+        <ellipse cx="42" cy="63.5" rx="2.4" ry="1.8" fill="#2B2420"/><ellipse cx="58" cy="63.5" rx="2.4" ry="1.8" fill="#2B2420"/>
+        <path d="M26 82c13 8 35 8 48 0l1 7c-14 8-36 8-50 0z" fill="#2A66B0"/><path d="M61 87l9-2 3 11-9 1z" fill="#F4C430"/>
+        ${face(50, 49, 12, 72, m)}`;
+    },
     bear(m) {
       return `
         <circle cx="25" cy="34" r="11" fill="#9A6A45"/><circle cx="75" cy="34" r="11" fill="#9A6A45"/>
@@ -158,6 +170,7 @@
     { id: "panda", code: "zh", tts: "zh-CN", native: "中文", name: "Bao", ko: "바오", animal: "판다", flag: "🇨🇳", country: "중국", lang: "중국어", trait: "친근하고 느긋함", bg: "#E5F3E0", hello: "你好！我是包包。" },
     { id: "bull", code: "es", tts: "es-ES", native: "Español", name: "Toro", ko: "토로", animal: "황소", flag: "🇪🇸", country: "스페인", lang: "스페인어", trait: "열정적이고 활발함", bg: "#FCE3DC", hello: "¡Hola! Soy Toro." },
     { id: "bear", code: "ru", tts: "ru-RU", native: "Русский", name: "Misha", ko: "미샤", animal: "곰", flag: "🇷🇺", country: "러시아", lang: "러시아어", trait: "씩씩하고 따뜻함", bg: "#F6E4DA", hello: "Привет! Я Миша." },
+    { id: "moose", code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
   ];

@@ -352,7 +352,7 @@ window.Speech = (function () {
      녹음을 만들어 manifest 에 들어가면 아랍어는 저절로, 폴란드어는 lang.js 의 mute 를 지우면 소리가 나요. */
   let hush = null;
   function can(text, lang) {
-    if (LG.mute || lang === "pl-PL") return false;
+    if (LG.mute || lang === "pl-PL" || lang === "sv-SE") return false;
     if (LG.code !== "ar" || !window.VOCAB) return true;
     if (!hush) {
       hush = new Set();

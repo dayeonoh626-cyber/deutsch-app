@@ -26,9 +26,9 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
 10. **Keep type small, titles included.** (2026-12-24) Page titles ≤20px, the study word ≤24–26px, scores ≤36px. The caps sit in the last block of `css/style.css`.
 
 ## Languages and goals
-- Order: de → fr → hu → zh → es → ja → ru → ar → pl. When one is finished, start the next without asking.
+- Order: de → fr → hu → zh → es → ja → ru → ar → pl → sv. When one is finished, start the next without asking.
 - A language counts as "ready" when it has a key in `FILES` in `js/lang.js`. `Mascots.READY` is legacy.
-- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar), Żubrek the bison (pl).
+- Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar), Żubrek the bison (pl), Bosse the moose (sv).
 - Regional tabs:
   - de: 🇦🇹 / 🇨🇭.
   - fr: 🇧🇪 / 🇨🇭 romande / 🇨🇦 Québec.
