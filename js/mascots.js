@@ -466,7 +466,7 @@
         <ellipse cx="50" cy="68" rx="7" ry="5" fill="#33363F"/>
         ${face(50, 50, 14, 76, m)}`;
     },
-    // 🦁 북아프리카 · 바르바리사자 Izem — 산마을을 지키는 낮잠꾸러기
+    // 🦁 북아프리카 · 바르바리사자 Izem — 아틀라스산의 낮잠꾸러기
     lion(m) {
       return `
         <path d="M50 6l9 7 11-3 5 10 11 3 0 12 8 8-5 10 4 11-9 7-1 12-11 2-7 9-15-3-15 3-7-9-11-2-1-12-9-7 4-11-5-10 8-8 0-12 11-3 5-10 11 3z" fill="#A9622C"/>
@@ -568,7 +568,7 @@
     { id: "horse", more: true, code: "mn", tts: "mn-MN", native: "Монгол", name: "Moril", ko: "모릴", animal: "몽골말", flag: "🇲🇳", country: "몽골", lang: "몽골어", trait: "바람보다 먼저 초원을 달림", bg: "#E4F0DC", hello: "Сайн байна уу! Би Морил." },
     { id: "takin", more: true, code: "dz", tts: "dz-BT", native: "རྫོང་ཁ", name: "Dorji", ko: "도르지", animal: "타킨", flag: "🇧🇹", country: "부탄", lang: "종카어", trait: "행복을 모으는 산친구", bg: "#FFF0D2", hello: "ཀུ་ཟུ་བཟང་པོ་ལགས།" },
     { id: "yak", more: true, code: "bo", tts: "bo-CN", native: "བོད་སྐད", name: "Yakpo", ko: "약포", animal: "야크", flag: "🏔️", country: "티베트", lang: "티베트어", trait: "버터차를 좋아하는 털북숭이", bg: "#E3EBF7", hello: "བཀྲ་ཤིས་བདེ་ལེགས།" },
-    { id: "lion", more: true, code: "kab", tts: "kab-DZ", native: "Taqbaylit", name: "Izem", ko: "이젬", animal: "바르바리사자", flag: "🇩🇿", country: "북아프리카", lang: "베르베르어", trait: "산마을을 지키는 낮잠꾸러기", bg: "#FBEBD0", hello: "Azul! Nekk d Izem." },
+    { id: "lion", more: true, code: "shi", tts: "shi-MA", native: "Tacelḥit", name: "Izem", ko: "이젬", animal: "바르바리사자", flag: "🇲🇦", country: "모로코", lang: "베르베르어", trait: "아틀라스산의 낮잠꾸러기", bg: "#FBEBD0", hello: "Azul! Nkki giɣ Izem." },
     { id: "lemur", more: true, code: "mg", tts: "mg-MG", native: "Malagasy", name: "Gidro", ko: "기드로", animal: "여우원숭이", flag: "🇲🇬", country: "마다가스카르", lang: "말라가시어", trait: "햇볕 쬐기가 취미", bg: "#E3F2EE", hello: "Salama! Gidro no anarako." },
     { id: "tapir", more: true, code: "ms", tts: "ms-MY", native: "Bahasa Melayu", name: "Tompok", ko: "톰폭", animal: "맥", flag: "🇲🇾", country: "말레이시아", lang: "말레이어", trait: "간식 앞에서 \"Boleh!\"", bg: "#E4F0E0", hello: "Helo! Nama saya Tompok." },
     { id: "alpaca", more: true, code: "qu", tts: "qu-PE", native: "Runasimi", name: "Paqucha", ko: "파쿠차", animal: "알파카", flag: "🇵🇪", country: "페루", lang: "케추아어", trait: "폭신하고 사이좋게", bg: "#F9E7E1", hello: "Allinllachu! Ñuqaqa Paqucha kani." },
@@ -616,7 +616,7 @@
 
   // 메뉴 순서: 주요 언어는 유럽 → 아시아 → 중동, 세계 한 바퀴는 지역별
   const ORDER = "de fr es hu ru zh ja ar".split(" ");
-  const REGIONS = [["유럽", "it pt el nl sv da no fi et pl cy ka"], ["아시아", "tr he fa kk uz ug mn ur hi bn bo dz ta th vi id ms"], ["아프리카", "kab sw zu yo mg"], ["아메리카·오세아니아", "kl nv ht qu mi"], ["옛말과 만든 말", "la grc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
+  const REGIONS = [["유럽", "it pt el nl sv da no fi et pl cy ka"], ["아시아", "tr he fa kk uz ug mn ur hi bn bo dz ta th vi id ms"], ["아프리카", "shi sw zu yo mg"], ["아메리카·오세아니아", "kl nv ht qu mi"], ["옛말과 만든 말", "la grc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
   REGIONS.forEach((r) => ORDER.push(...r.codes));
   const rank = (c) => { const i = ORDER.indexOf(c.code); return i < 0 ? 999 : i; };
   LIST.sort((a, b) => rank(a) - rank(b));

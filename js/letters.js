@@ -717,17 +717,17 @@
   };
 
   /* ---------- 베르베르어 ---------- */
-  const kab = {
-    title: "카빌어 읽기", lang: "kab",
-    tip: "알제리 북쪽 산마을의 베르베르 말이에요. <b>점이 찍힌 글자</b>는 목과 혀에 힘을 줘요.",
+  const shi = {
+    title: "타슐히트어 읽기", lang: "shi",
+    tip: "모로코 남쪽과 아틀라스산의 베르베르 말이에요. 모음은 <b>a, i, u</b> 셋뿐이라 자음이 이어지면 짧은 '으'를 넣어 읽어요.",
     sections: [
       { h: "① 특별한 글자", small: "천천히 따라 해 보세요", n: 3, cells: [
-        C("Ɣ ɣ", "gh", "가글하는 ㄱ", "aɣrum", "aɣrum 빵"), C("Ḥ ḥ", "h", "깊은 ㅎ", "lebḥer", "lebḥer 바다"), C("Ḍ ḍ", "d", "힘준 ㄷ", "aḍu", "aḍu 바람"), C("Ṭ ṭ", "t", "힘준 ㅌ", "iṭij", "iṭij 해"), C("Q q", "q", "목 깊은 ㄲ", "aqjun", "aqjun 개"), C("X x", "kh", "긁는 ㅎ", "axxam", "axxam 집") ] },
+        C("Ɣ ɣ", "gh", "가글하는 ㄱ", "aɣrum", "aɣrum 빵"), C("Ḥ ḥ", "h", "깊은 ㅎ", "lbḥr", "lbḥr 바다"), C("Ḍ ḍ", "d", "힘준 ㄷ", "kraḍ", "kraḍ 셋"), C("Ẓ ẓ", "z", "힘준 ㅈ (z)", "aẓrf", "aẓrf 은"), C("Ɛ ε", "'", "목을 조이는 아", "εafak", "εafak 부탁해요"), C("X x", "kh", "긁는 ㅎ", "waxxa", "waxxa 좋아") ] },
       { h: "② 영어와 다른 글자", small: "모양은 익숙해요", n: 3, cells: [
-        C("C c", "sh", "슈", "amcic", "amcic 고양이"), C("Č č", "ch", "ㅊ", "kečč", "kečč 너"), C("Ǧ ǧ", "j", "ㅈ", "ajeǧǧig", "ajeǧǧig 꽃"), C("E e", "e", "으 (약하게)", "isem", "isem 이름") ] },
+        C("C c", "sh", "슈", "amucc", "amucc 고양이"), C("J j", "zh", "ㅈ (부드럽게)", "ajddig", "ajddig 꽃"), C("Q q", "q", "목 깊은 ㄲ", "imqqur", "imqqur 커요") ] },
     ],
     rules: [
-      {"p": "<b>t-…-t</b>로 감싸면 여성이나 작은 것이 돼요.", "ex": [["aqcic", "아크시시 · 남자아이", "aqcic"], ["taqcict", "타크시시트 · 여자아이", "taqcict"]]},
+      {"p": "<b>t-</b>로 시작하면 대부분 여성이에요.", "ex": [["afrux", "아프루흐 · 남자아이", "afrux"], ["tafruxt", "타프루흐트 · 여자아이", "tafruxt"]]},
       {"p": "옛 글자 티피나그의 <b>ⵣ</b>는 '자유로운 사람'의 상징이에요.", "ex": [["azul", "아줄 · 안녕", "azul"]]},
     ],
   };
@@ -834,5 +834,5 @@
     ],
   };
 
-  window.LETTERS = { ru, ar, zh, pl, sv, da, tr, id, sw, vi, fi, hi, th, ta, nl, eo, la, grc, nv, mi, ht, ka, sa, bn, fa, et, cy, zu, kk, ur, yo, kl, it, pt, no, el, qu, ms, mg, kab, bo, dz, mn, uz, he, ug };
+  window.LETTERS = { ru, ar, zh, pl, sv, da, tr, id, sw, vi, fi, hi, th, ta, nl, eo, la, grc, nv, mi, ht, ka, sa, bn, fa, et, cy, zu, kk, ur, yo, kl, it, pt, no, el, qu, ms, mg, shi, bo, dz, mn, uz, he, ug };
 })();
