@@ -233,3 +233,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - hi·th·ta 가볍게 코스 추가 → "세계 한 바퀴" 11개 언어 완성(sv·da·pl 은 예전 레벨을 그대로 두고 맨 앞에 가볍게 코스). 글 뒤 {읽기} → FUN_READ: 문장 밑에 읽는 법이 보이고, 읽는 법으로 쳐도 정답. 언어 메뉴는 두 줄. 녹음·릴스는 아직 없음.
 - **2026-12-25**: 사용자 "세계 한 바퀴의 언어들은 모두 같은 수준으로" → sv·pl·da 의 A1~C1, tr 의 A1 을 앱에서 뺌(파일은 js/data/{sv,pl,da,tr}/ 에 남아 있고 lang.js·sw.js 등록만 지움). 넷 다 첫마디(# hello+, 번호 LH-) 추가. 다음: la eo grc nv mi ht ka sa bn fa nl 11개 추가.
 - **2026-12-25**: 새 언어 11개(la eo grc nv mi ht ka sa bn fa nl) 가볍게 코스 추가. "크레올"은 아이티 크레올어로 봄. 나바호어는 확실한 표현만(상황 3개). 페르시아어 오른쪽→왼쪽, 고유 글자 언어는 읽기로 써도 정답. 상황이 없는 회화 칸은 숨김.
+- **2026-12-25**: 주요 8개 언어에 생활 회화 12개 상황(A1 6·A2 4·B1 2, 대화 24개) 추가(js/data/life/). ru·ar 에 친한 사이 회화 6개(js/data/native/ru.js, ar.js). 언어 메뉴 "세계 한 바퀴" 밑의 국기 줄은 사용자 요청으로 뺌.

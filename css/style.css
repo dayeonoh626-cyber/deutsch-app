@@ -1999,3 +1999,4 @@ small.rd-t { display: block; font-size: 12.5px; font-weight: 500; line-height: 1
 .lang-sub .li-txt b { font-size: 13.5px; }
 .lang-sub .li-txt .muted { font-size: 11.5px; }
 html[lang="fa"] .phrase small.rd-t, html[lang="fa"] .rd-t { text-align: right; }
+.lang-more .li-txt .muted { letter-spacing: 0; }

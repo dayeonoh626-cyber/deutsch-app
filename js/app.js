@@ -167,7 +167,7 @@
     langMenu.innerHTML = Mascots.LIST.filter((c) => !c.more).map(langRow).join("") + `
       <button type="button" class="lang-item lang-more" aria-expanded="${open}" aria-controls="langMore">
         <span class="li-pic lm-globe" aria-hidden="true">🌍</span>
-        <span class="li-txt"><b>세계 한 바퀴</b><div class="muted">${more.map((c) => c.flag).join(" ")}</div></span>
+        <span class="li-txt"><b>세계 한 바퀴</b><div class="muted">${more.length}개 언어</div></span>
         <svg class="lm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="lang-sub" id="langMore" role="group" aria-label="세계 한 바퀴"${open ? "" : " hidden"}>${more.slice().sort((a, b) => a.lang.localeCompare(b.lang, "ko")).map(langRow).join("")}</div>`;
   }
