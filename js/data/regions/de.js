@@ -1,23 +1,23 @@
 /* 지역별 독일어 — 바이에른 · 베를린 · 함부르크 · 쾰른 (오스트리아·스위스는 austria.js, swiss.js) */
 (function () {
   const R = (key, m, t) => REGION(key, Object.assign({ lc: "de", std: "🇩🇪", stdName: "독일", lang: "de-DE" }, m), t);
-  R("r-by", { flag: "🥨", name: "바이에른 독일어", where: "바이에른", bg: "#E1EFFB", tag: "Servus! 뮌헨과 알프스의 말", card: "Griaß di! 뮌헨의 단어·표현·대화", note: "오스트리아 말과 많이 닮았어요!" }, `
+  R("r-by", { area: true, flag: "🥨", name: "바이에른 독일어", where: "바이에른", bg: "#E1EFFB", tag: "Servus! 뮌헨과 알프스의 말", card: "Griaß di! 뮌헨의 단어·표현·대화", note: "오스트리아 말과 많이 닮았어요!" }, `
 w die Semmel|das Brötchen|작은 빵|음식|Zwei Semmeln, bittschön.|작은 빵 두 개 주세요.
 w die Brezn|die Brezel|브레첼|음식|A Brezn zum Bier.|맥주에 브레첼 하나.
 w die Maß|ein Liter Bier|맥주 일 리터|음식|A Maß, bitte!|맥주 일 리터요!
-w der Obazda|der angemachte Käse|오바츠다 (양념한 치즈)|음식|Obazda schmeckt guad.|오바츠다 맛있어.
+w der Obazda|der angemachte Käse|오바츠다 · 양념한 치즈|음식|Obazda schmeckt guad.|오바츠다 맛있어.
 w das Hendl|das Hähnchen|통닭구이|음식|A halbs Hendl, bitte.|통닭 반 마리요.
 w der Bua|der Junge|남자아이|사람|Der Bua is brav.|그 남자아이는 착해.
 w das Madl|das Mädchen|여자아이|사람|Des Madl lacht.|그 여자아이가 웃어.
 w fesch|schick|멋진, 예쁜|기본|Du schaust fesch aus!|너 멋져 보인다!
 w narrisch|verrückt|미친 듯한|기본|Bist du narrisch?|너 제정신이야?
 w die Gaudi|der Spaß|재미, 신나는 일|생활|Des war a Gaudi!|정말 신났어!
-w das Dirndl|das Trachtenkleid|디른들 (전통 원피스)|생활|A neus Dirndl für die Wiesn.|옥토버페스트에 입을 새 디른들.
+w das Dirndl|das Trachtenkleid|디른들 · 전통 원피스|생활|A neus Dirndl für die Wiesn.|옥토버페스트에 입을 새 디른들.
 w die Wiesn|das Oktoberfest|옥토버페스트|생활|Gemma auf d'Wiesn!|옥토버페스트 가자!
 w i|ich|나|기본|I mog di.|나는 네가 좋아.
 w net|nicht|안|기본|Des is net schlimm.|그거 별일 아니야.
 w a bisserl|ein bisschen|조금|기본|Nur a bisserl.|조금만.
-p Griaß di!|Hallo!|안녕!|만났을 때 (여러 명에게는 Griaß eich)
+p Griaß di!|Hallo!|안녕!|만났을 때 · 여러 명에게는 Griaß eich
 p Servus!|Hallo! / Tschüss!|안녕! / 잘 가!|만날 때도 헤어질 때도
 p Pfiat di!|Tschüss!|잘 가!|헤어질 때
 p Wia geht's da?|Wie geht's dir?|잘 지내?|인사할 때
@@ -45,7 +45,7 @@ g ③ 작게 말할 때 -erl|<b>-chen</b> 대신 <b>-erl</b>이나 <b>-l</b>을 
 e das Stückerl|das Stückchen|작은 조각
 e das Hunderl|das Hündchen|강아지
 `);
-  R("r-bln", { flag: "🐻", name: "베를린 독일어", where: "베를린", bg: "#FBE3E3", tag: "Icke, dette, kieke mal! 툭툭 던지는 말", card: "Na, allet jut? 베를린의 단어·표현·대화", note: "무뚝뚝해 보여도 정이 있는 말투예요!" }, `
+  R("r-bln", { area: true, flag: "🐻", name: "베를린 독일어", where: "베를린", bg: "#FBE3E3", tag: "Icke, dette, kieke mal! 툭툭 던지는 말", card: "Na, allet jut? 베를린의 단어·표현·대화", note: "무뚝뚝해 보여도 정이 있는 말투예요!" }, `
 w icke / ick|ich|나|기본|Ick bin Berlina.|나는 베를린 사람이야.
 w dit|das|그것, 이것|기본|Wat is'n dit?|이게 뭐야?
 w wat|was|무엇|기본|Wat willste?|뭐 원해?
@@ -53,7 +53,7 @@ w jut|gut|좋은|기본|Allet jut!|다 좋아!
 w keen|kein|~없는|기본|Ick hab keene Zeit.|나 시간 없어.
 w uff|auf|위에|기본|Uff'm Tisch.|탁자 위에.
 w die Schrippe|das Brötchen|작은 빵|음식|Zwee Schrippen, bitte.|작은 빵 두 개요.
-w der Pfannkuchen|der Berliner (Krapfen)|잼 든 도넛|음식|Een Pfannkuchen mit Marmelade.|잼 도넛 하나요.
+w der Pfannkuchen|der Berliner · Krapfen|잼 든 도넛|음식|Een Pfannkuchen mit Marmelade.|잼 도넛 하나요.
 w die Bulette|die Frikadelle|고기 완자|음식|Bulette mit Senf.|겨자 곁들인 고기 완자요.
 w die Stulle|das belegte Brot|샌드위치, 빵 한 쪽|음식|Ick nehm 'ne Stulle mit.|샌드위치 하나 챙겨 가.
 w der Kiez|das Viertel|우리 동네|생활|Dit is mein Kiez.|여기가 우리 동네야.
@@ -88,13 +88,13 @@ g ③ s가 t로|<b>das, was, alles</b>의 끝이 t로 바뀌어요.
 e wat|was|무엇
 e allet|alles|모두
 `);
-  R("r-hh", { flag: "⚓", name: "북독일 말 (함부르크)", where: "북독일", bg: "#E3ECFB", tag: "Moin! 항구 도시의 짧고 시원한 말", card: "Moin Moin! 함부르크의 단어·표현·대화", note: "말수는 적어도 뜻은 분명해요!" }, `
-w moin|hallo|안녕 (하루 종일)|기본|Moin, wie geht's?|안녕, 잘 지내?
+  R("r-hh", { area: true, flag: "⚓", name: "함부르크 독일어", where: "함부르크", bg: "#E3ECFB", tag: "Moin! 항구 도시의 짧고 시원한 말", card: "Moin Moin! 함부르크의 단어·표현·대화", note: "말수는 적어도 뜻은 분명해요!" }, `
+w moin|hallo|안녕 · 하루 종일|기본|Moin, wie geht's?|안녕, 잘 지내?
 w das Fischbrötchen|das Brötchen mit Fisch|생선 샌드위치|음식|Ein Fischbrötchen mit Matjes.|청어 샌드위치 하나요.
-w das Franzbrötchen|die Zimtschnecke|프란츠브뢰트헨 (계피 빵)|음식|Kaffee und Franzbrötchen, bitte.|커피와 계피 빵이요.
+w das Franzbrötchen|die Zimtschnecke|프란츠브뢰트헨 · 계피 빵|음식|Kaffee und Franzbrötchen, bitte.|커피와 계피 빵이요.
 w das Rundstück|das Brötchen|작은 빵|음식|Zwei Rundstücke, bitte.|작은 빵 두 개요.
 w das Alsterwasser|das Radler|맥주와 레모네이드|음식|Ein Alster, bitte.|알스터 한 잔이요.
-w der Labskaus|der Eintopf aus Rindfleisch und Kartoffeln|랍스카우스 (선원들의 고기 감자 요리)|음식|Labskaus mit Spiegelei.|달걀프라이 얹은 랍스카우스.
+w der Labskaus|der Eintopf aus Rindfleisch und Kartoffeln|랍스카우스 · 선원들의 고기 감자 요리|음식|Labskaus mit Spiegelei.|달걀프라이 얹은 랍스카우스.
 w schnacken|sich unterhalten|수다 떨다|기본|Wir schnacken nachher.|이따 얘기하자.
 w lütt|klein|작은|기본|Der Lütte schläft.|꼬마가 자.
 w die Deern|das Mädchen|여자아이, 아가씨|사람|Na, mien Deern?|안녕, 아가씨?
@@ -123,22 +123,22 @@ m Danke! — Da nich für, ne?|고마워요! "별말씀을", 이렇게 말하죠
 g ① 말끝의 ne?|<b>nicht wahr?</b>를 줄여 맞장구를 구해요.
 e Schön hier, ne?|Schön hier, nicht wahr?|여기 좋지?
 g ② s-t, s-p를 그대로|나이 든 분들은 '슈트' 대신 <b>스트</b>로 읽어요.
-e spitzer Stein [스피처 스타인]|spitzer Stein [슈피처 슈타인]|뾰족한 돌
+e spitzer Stein · 스피처 스타인|spitzer Stein · 슈피처 슈타인|뾰족한 돌
 g ③ 저지 독일어에서 온 말|옛 북쪽 말 <b>Platt</b>이 섞여 있어요.
 e dat|das|그것
 e lütt|klein|작은
 `);
-  R("r-kln", { flag: "🎭", name: "쾰른 독일어 (쾰슈)", where: "쾰른", bg: "#FDE2E2", tag: "Alaaf! 카니발의 도시", card: "Et hätt noch immer jot jejange! 쾰른의 단어·표현·대화", note: "쾰슈는 말 이름이자 맥주 이름이에요!" }, `
+  R("r-kln", { area: true, flag: "🎭", name: "쾰른 독일어", where: "쾰른", bg: "#FDE2E2", tag: "Alaaf! 카니발의 도시", card: "Et hätt noch immer jot jejange! 쾰른의 단어·표현·대화", note: "쾰슈는 말 이름이자 맥주 이름이에요!" }, `
 w dat|das|그것|기본|Dat is lecker.|그거 맛있어.
 w jot|gut|좋은|기본|Alles jot?|다 좋아?
 w et|es|그것이|기본|Et rähnt.|비가 와.
 w kölsch|kölnisch|쾰른의, 쾰슈 말|기본|Mir spreche Kölsch.|우리는 쾰슈를 써요.
-w das Kölsch|das helle Kölner Bier|쾰슈 맥주 (작은 잔)|음식|Noch e Kölsch, bitte!|쾰슈 한 잔 더요!
+w das Kölsch|das helle Kölner Bier|쾰슈 맥주 · 작은 잔|음식|Noch e Kölsch, bitte!|쾰슈 한 잔 더요!
 w der Köbes|der Kellner im Brauhaus|양조장 식당 종업원|사람|Der Köbes bringt noch eins.|종업원이 한 잔 더 가져와요.
 w das Röggelchen|das Roggenbrötchen|호밀 빵|음식|Röggelche met Kies.|호밀 빵에 치즈요.
-w der halve Hahn|das Roggenbrötchen mit Käse|반쪽 수탉 (사실은 치즈 빵!)|음식|Ein halver Hahn, bitte.|할버 한 하나요.
-w Himmel un Ääd|Kartoffeln mit Apfelmus und Blutwurst|하늘과 땅 (사과와 감자 요리)|음식|Ich nehme Himmel un Ääd.|저는 하늘과 땅으로 할게요.
-w die Kamelle|die Bonbons|사탕 (카니발 때 던져요)|생활|Kamelle! Kamelle!|사탕! 사탕!
+w der halve Hahn|das Roggenbrötchen mit Käse|반쪽 수탉. 사실은 치즈 빵!|음식|Ein halver Hahn, bitte.|할버 한 하나요.
+w Himmel un Ääd|Kartoffeln mit Apfelmus und Blutwurst|하늘과 땅 · 사과와 감자 요리|음식|Ich nehme Himmel un Ääd.|저는 하늘과 땅으로 할게요.
+w die Kamelle|die Bonbons|사탕 · 카니발 때 던져요|생활|Kamelle! Kamelle!|사탕! 사탕!
 w das Bützchen|das Küsschen|가벼운 뽀뽀|생활|E Bützche op de Back.|볼에 뽀뽀 한 번.
 w der Jeck|der Karnevalsnarr|카니발 광대, 별난 사람|사람|Jeder Jeck is anders.|별난 사람도 다 제각각이야.
 w das Veedel|das Viertel|우리 동네|생활|Dat is mie Veedel.|여기가 우리 동네야.
@@ -174,7 +174,7 @@ e Et is am rähne.|Es regnet gerade.|비가 오는 중이야
 REGION_MORE("r-by", `
 die Weißwurst|die weiße Kalbswurst|흰 소시지|음식|Weißwurst mit süßem Senf.|달콤한 겨자 곁들인 흰 소시지.
 der Radi|der Rettich|무|음식|Radi zum Bier.|맥주에 무 안주.
-der Leberkas|der Fleischkäse|레버케제 (구운 고기 반죽)|음식|A Leberkassemmel, bitte.|레버케제 샌드위치 하나요.
+der Leberkas|der Fleischkäse|레버케제 · 구운 고기 반죽|음식|A Leberkassemmel, bitte.|레버케제 샌드위치 하나요.
 das Reherl|der Pfifferling|꾀꼬리버섯|음식|Reherl mit Knödel.|경단 곁들인 꾀꼬리버섯.
 der Erdapfel|die Kartoffel|감자|음식|Erdäpfel aus'm Garten.|텃밭에서 난 감자.
 der Topfen|der Quark|부드러운 생치즈|음식|A Topfenstrudel, bitte.|치즈 슈트루델 하나요.
@@ -191,8 +191,8 @@ ratschen|plaudern|수다 떨다|기본|Mia ratschen a bisserl.|우리 수다 좀
 `);
 REGION_MORE("r-bln", `
 die Currywurst|die Bratwurst mit Currysoße|커리부어스트|음식|Eene Currywurst mit Pommes.|커리부어스트랑 감자튀김이요.
-dit Eisbein|das gekochte Schweinebein|아이스바인 (삶은 돼지 다리)|음식|Eisbein mit Sauerkraut.|양배추 절임 곁들인 아이스바인.
-die Berliner Weiße|das Weißbier mit Sirup|베를리너 바이세 (시럽 맥주)|음식|Rot oder jrün?|빨간 시럽, 초록 시럽?
+dit Eisbein|das gekochte Schweinebein|아이스바인 · 삶은 돼지 다리|음식|Eisbein mit Sauerkraut.|양배추 절임 곁들인 아이스바인.
+die Berliner Weiße|das Weißbier mit Sirup|베를리너 바이세 · 시럽 맥주|음식|Rot oder jrün?|빨간 시럽, 초록 시럽?
 die Jöre|das Kind, das freche Mädchen|말괄량이, 꼬마|사람|So 'ne freche Jöre!|정말 말괄량이네!
 der Kumpel|der Freund|친구|사람|Dit is mein Kumpel.|얘는 내 친구야.
 die Olle / der Olle|die Partnerin / der Partner|우리 집사람, 바깥양반|사람|Meene Olle kocht jut.|우리 집사람 요리 잘해.
@@ -204,14 +204,14 @@ die Schnauze|der Mund|입, 말투|생활|Berliner Schnauze, aber Herz.|말투는
 loofen|laufen|걷다, 뛰다|기본|Wir loofen nach Hause.|우리는 집에 걸어가.
 koofen|kaufen|사다|기본|Ick koof mir 'n Eis.|나 아이스크림 살래.
 kleen|klein|작은|기본|Meine kleene Schwester.|내 여동생.
-knorke|toll|끝내주는 (옛말)|기본|Dit is knorke!|끝내준다!
+knorke|toll|끝내주는 · 옛말|기본|Dit is knorke!|끝내준다!
 nüscht|nichts|아무것도|기본|Ick weeß nüscht.|난 아무것도 몰라.
 `);
 REGION_MORE("r-hh", `
 die Scholle|der Plattfisch|가자미|음식|Scholle mit Speck.|베이컨 곁들인 가자미.
 der Matjes|der junge Hering|절인 청어|음식|Matjes mit Zwiebeln.|양파 곁들인 청어.
 der Krabbensalat|der Salat mit Nordseekrabben|북해 새우 샐러드|음식|Krabbensalat auf Brot.|빵에 얹은 새우 샐러드.
-der Grünkohl|der Winterkohl|그륀콜 (겨울 케일 요리)|음식|Grünkohl mit Wurst.|소시지 곁들인 그륀콜.
+der Grünkohl|der Winterkohl|그륀콜 · 겨울 케일 요리|음식|Grünkohl mit Wurst.|소시지 곁들인 그륀콜.
 die Rote Grütze|das Beerendessert|빨간 베리 디저트|음식|Rote Grütze mit Sahne.|크림 얹은 베리 디저트.
 der Pharisäer|der Kaffee mit Rum und Sahne|럼 크림 커피|음식|Einen Pharisäer, bitte.|럼 크림 커피 한 잔이요.
 der Hafen|der Hafen|항구|생활|Wir gehen an den Hafen.|항구로 가자.
@@ -228,12 +228,12 @@ sabbeln|viel reden|떠들다|기본|Der sabbelt den ganzen Tag.|쟤는 온종일
 `);
 REGION_MORE("r-kln", `
 der Rievkooche|der Kartoffelpuffer|감자전|음식|Rievkooche met Apfelmus.|사과 소스 곁들인 감자전.
-der Sauerbraten|der marinierte Rinderbraten|자우어브라텐 (새콤한 소고기)|음식|Sauerbraten mit Rosinen.|건포도 넣은 자우어브라텐.
+der Sauerbraten|der marinierte Rinderbraten|자우어브라텐 · 새콤한 소고기|음식|Sauerbraten mit Rosinen.|건포도 넣은 자우어브라텐.
 de Flönz|die Blutwurst|쾰른식 피순대|음식|Flönz met Zwiebele.|양파 곁들인 피순대.
-der Berliner|der Krapfen|잼 도넛 (카니발 간식)|음식|Zu Karneval gibt's Berliner.|카니발에는 잼 도넛을 먹어.
-die Strüßjer|die Blumensträußchen|꽃다발 (카니발 때 나눠 줘요)|생활|Strüßjer für die Damen!|숙녀분들께 꽃다발!
+der Berliner|der Krapfen|잼 도넛 · 카니발 간식|음식|Zu Karneval gibt's Berliner.|카니발에는 잼 도넛을 먹어.
+die Strüßjer|die Blumensträußchen|꽃다발 · 카니발 때 나눠 줘요|생활|Strüßjer für die Damen!|숙녀분들께 꽃다발!
 der Zoch|der Karnevalszug|카니발 행렬|생활|D'r Zoch kütt!|행렬이 온다!
-der Rosenmontag|der Karnevalsmontag|장미의 월요일 (카니발 절정)|생활|Rosenmontag haben wir frei.|장미의 월요일은 쉬는 날이야.
+der Rosenmontag|der Karnevalsmontag|장미의 월요일 · 카니발 절정|생활|Rosenmontag haben wir frei.|장미의 월요일은 쉬는 날이야.
 der Dom|der Kölner Dom|쾰른 대성당|생활|Der Dom ist unser Zuhause.|대성당은 우리의 고향이야.
 der Rhing|der Rhein|라인강|생활|Mer jonn am Rhing spaziere.|라인강을 산책하자.
 et Büdche|der Kiosk|동네 매점|생활|Ich jonn nohm Büdche.|매점 다녀올게.

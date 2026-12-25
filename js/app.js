@@ -246,7 +246,7 @@
     if (!b.classList.contains("on")) { b.textContent = b.dataset.pr; b.classList.add("on"); }
   }, true);
   // '발음' 켬/끔: 레슨의 단어·문장·조각에 읽는 법을 보일지 (언어별로 기억해요)
-  const RGN = L.code === "ja" ? "지역별 " : "나라별 ";
+  let RGN = "나라별 "; // 나라·지역 구성에 따라 아래 VARIANTS 에서 정해요
   const RTL = ["ar", "fa", "ur", "he", "ug"].includes(L.code); // 오른쪽에서 왼쪽으로 쓰는 말
   const TILE_LANGS = ["ja", "zh", "ru", "ar", "hi", "th", "ta", "ka", "bn", "sa", "fa", "grc", "kk", "ur", "el", "bo", "dz", "mn", "he", "ug"], PRK = "mallang-pron-" + L.code;
   const pronOn = () => localStorage.getItem(PRK) !== "off";
@@ -1393,10 +1393,11 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     return `<nav class="subtabs">${items.map(([k, l]) => `<a href="#/${k}" class="${k === active ? "on" : ""}">${l}</a>`).join("")}</nav>`;
   }
   function regionsHome() {
-    const vs = Object.entries(VARIANTS).filter(([, v]) => v.lc === L.code && window[v.data]);
+    const secs = [["나라별", RKIND(false)], ["지역별", RKIND(true)]].filter(([, vs]) => vs.length);
+    const card = ([k, v]) => `<a class="menu-card wide" href="#/${k}"><span class="emo" style="font-size:24px">${v.flag}</span><div><h3>${v.name}</h3><p>${v.card}</p></div></a>`;
     view.innerHTML = `
-      <div class="page-head"><h1>${RGN}${L.name}</h1><p>같은 언어, 다른 표현 — 나라와 지역마다 쓰는 말을 배워요</p></div>
-      ${vs.length ? `<div class="stack">${vs.map(([k, v]) => `<a class="menu-card wide" href="#/${k}"><span class="emo" style="font-size:24px">${v.flag}</span><div><h3>${v.name}</h3><p>${v.card}</p></div></a>`).join("")}</div>`
+      <div class="page-head"><h1>${RGN}${L.name}</h1><p>같은 언어, 다른 표현</p></div>
+      ${secs.length ? secs.map(([t, vs]) => `${secs.length > 1 ? `<div class="section-title">${t}</div>` : ""}<div class="stack">${vs.map(card).join("")}</div>`).join("")
         : `<div class="card center muted" style="padding:28px">${L.name}는 나라별 차이가 거의 없어요. 다른 언어에서 만나요! 🌍</div>`}`;
   }
 
@@ -2458,14 +2459,16 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     at: { lc: "de", data: "AUSTRIA", flag: "🇦🇹", name: "오스트리아 독일어", where: "오스트리아", lang: "de-AT", bg: "#FBE3E3", tag: "같은 독일어, 다른 단어 · Servus aus Wien!", card: "Servus! 빈에서 쓰는 단어·표현·대화", std: "🇩🇪", stdName: "독일", note: "독일 사람도 대부분 알아들어요!" },
     ch: { lc: "de", data: "SWISS", flag: "🇨🇭", name: "스위스 독일어", where: "스위스", lang: "de-CH", bg: "#FDE2E2", tag: "Grüezi! 말은 방언, 글은 표준어 · Merci vielmal!", card: "Grüezi! 스위스에서 쓰는 단어·표현·대화", std: "🇩🇪", stdName: "독일", note: "독일 사람도 대부분 알아들어요!" },
     be: { lc: "fr", data: "BELGIQUE", flag: "🇧🇪", name: "벨기에 프랑스어", where: "벨기에", lang: "fr-BE", bg: "#FDF1C9", tag: "Septante, nonante! 브뤼셀·왈롱의 프랑스어", card: "Une fois! 브뤼셀에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "프랑스 사람도 대부분 알아들어요!" },
-    chfr: { lc: "fr", data: "SUISSE_FR", flag: "🇨🇭", name: "스위스 프랑스어", where: "스위스", lang: "fr-CH", bg: "#FDE2E2", tag: "Ça joue? 제네바·로잔의 프랑스어 (Suisse romande)", card: "Ça joue! 제네바·로잔에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "프랑스 사람도 대부분 알아들어요!" },
+    chfr: { lc: "fr", data: "SUISSE_FR", flag: "🇨🇭", name: "스위스 프랑스어", where: "스위스", lang: "fr-CH", bg: "#FDE2E2", tag: "Ça joue? 제네바·로잔의 프랑스어", card: "Ça joue! 제네바·로잔에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "프랑스 사람도 대부분 알아들어요!" },
     tw: { lc: "zh", data: "TAIWAN", flag: "🇹🇼", name: "대만 중국어", where: "대만", lang: "zh-TW", bg: "#E3E9FB", tag: "번체자 · 不會! 好喔~ 타이베이의 중국어", card: "你好！타이베이에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "중국 대륙", note: "글자는 번체자지만 말은 대부분 통해요!" },
-    hk: { lc: "zh", data: "HONGKONG", flag: "🇭🇰", name: "홍콩·마카오 광둥어", where: "홍콩·마카오", lang: "zh-HK", bg: "#FDE2E2", tag: "唔該! 홍콩·마카오의 광둥어 (발음 Jyutping)", card: "你好！홍콩·마카오에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "보통화", note: "보통화와 발음이 많이 달라서 처음엔 낯설 수 있어요!" },
+    hk: { area: true, lc: "zh", data: "HONGKONG", flag: "🇭🇰", name: "홍콩·마카오 광둥어", where: "홍콩·마카오", lang: "zh-HK", bg: "#FDE2E2", tag: "唔該! 홍콩·마카오의 광둥어 · 발음은 Jyutping", card: "你好！홍콩·마카오에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "보통화", note: "보통화와 발음이 많이 달라서 처음엔 낯설 수 있어요!" },
     sg: { lc: "zh", data: "SINGAPORE", flag: "🇸🇬", name: "싱가포르 중국어", where: "싱가포르", lang: "zh-CN", bg: "#FDE7E3", tag: "可以啦! 말레이어·영어가 섞인 싱가포르 화어", card: "你好！싱가포르에서 쓰는 단어·표현·대화", std: "🇨🇳", stdName: "중국 대륙", note: "중국 사람도 대부분 알아들어요!" },
-    qc: { lc: "fr", data: "QUEBEC", flag: "🇨🇦", name: "캐나다 프랑스어 (퀘벡)", where: "퀘벡", lang: "fr-CA", bg: "#E3ECFB", tag: "Bienvenue! 몬트리올·퀘벡시티의 프랑스어", card: "Tu veux-tu? 퀘벡에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "발음 차이가 커서 처음엔 낯설 수 있어요!" },
+    qc: { lc: "fr", data: "QUEBEC", flag: "🇨🇦", name: "캐나다 프랑스어", where: "퀘벡", lang: "fr-CA", bg: "#E3ECFB", tag: "Bienvenue! 몬트리올·퀘벡시티의 프랑스어", card: "Tu veux-tu? 퀘벡에서 쓰는 단어·표현·대화", std: "🇫🇷", stdName: "프랑스", note: "발음 차이가 커서 처음엔 낯설 수 있어요!" },
     mx: { lc: "es", data: "MEXICO", flag: "🇲🇽", name: "멕시코 스페인어", where: "멕시코", lang: "es-MX", bg: "#E3F4EA", tag: "¡Qué onda! 멕시코시티의 스페인어", card: "¿Mande? 멕시코에서 쓰는 단어·표현·대화", std: "🇪🇸", stdName: "스페인", note: "vosotros 대신 ustedes를 쓰고, z·c를 s처럼 발음해요!" },
   };
   Object.assign(VARIANTS, window.REGION_LIST || {}); // js/data/regions/<언어>.js
+  const RKIND = (area) => Object.entries(VARIANTS).filter(([, v]) => v.lc === L.code && window[v.data] && !!v.area === area);
+  if (RKIND(true).length) RGN = RKIND(false).length ? "나라·지역별 " : "지역별 ";
   function austria(tab, sub, key = "at") {
     const V = VARIANTS[key], A = window[V.data];
     const tabs = [["words", "단어"], ["phrases", "표현"], ["dialog", "대화"], ["grammar", "문법·발음"], ["quiz", "퀴즈"]];
@@ -2566,7 +2569,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     const qs = shuffle(items).map((it) => {
       if (it.kind === "phrase") {
         const [at, de, ko] = it.p;
-        const opts = shuffle([ko, ...shuffle(A.phrases.filter((x) => x !== it.p)).slice(0, 3).map((x) => x[2])]);
+        const opts = shuffle([ko, ...shuffle([...new Set(A.phrases.map((x) => x[2]))].filter((x) => x !== ko)).slice(0, 3)]);
         return { kind: "choice", label: `이 ${V.where} 표현의 뜻은?`, prompt: `<div class="q-word sm">${esc(at)}</div>`, sayFirst: V.mute ? "" : at, sayLang: V.lang, options: opts.map(esc), answer: opts.indexOf(ko), explain: `${V.flag} <b>${esc(at)}</b> = ${V.std} ${esc(de)} · ${esc(ko)}` };
       }
       const [at, de, ko, , ex, exKo] = it.w;
