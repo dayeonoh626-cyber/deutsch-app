@@ -170,3 +170,78 @@ e Ich bin am Kochen.|Ich koche gerade.|요리하는 중이야
 e Et is am rähne.|Es regnet gerade.|비가 오는 중이야
 `);
 })();
+/* ===== 단어 더 ===== */
+REGION_MORE("r-by", `
+die Weißwurst|die weiße Kalbswurst|흰 소시지|음식|Weißwurst mit süßem Senf.|달콤한 겨자 곁들인 흰 소시지.
+der Radi|der Rettich|무|음식|Radi zum Bier.|맥주에 무 안주.
+der Leberkas|der Fleischkäse|레버케제 (구운 고기 반죽)|음식|A Leberkassemmel, bitte.|레버케제 샌드위치 하나요.
+das Reherl|der Pfifferling|꾀꼬리버섯|음식|Reherl mit Knödel.|경단 곁들인 꾀꼬리버섯.
+der Erdapfel|die Kartoffel|감자|음식|Erdäpfel aus'm Garten.|텃밭에서 난 감자.
+der Topfen|der Quark|부드러운 생치즈|음식|A Topfenstrudel, bitte.|치즈 슈트루델 하나요.
+die Lederhosn|die Lederhose|가죽 반바지|생활|Er tragt a Lederhosn.|그는 가죽 바지를 입었어.
+das Haferl|der Becher|머그잔|생활|A Haferl Kaffee.|커피 한 잔.
+der Spezi|der gute Freund|단짝 친구|사람|Des is mei Spezi.|얘는 내 단짝이야.
+heid|heute|오늘|기본|Heid is schee.|오늘 날씨 좋다.
+moang|morgen|내일|기본|Bis moang!|내일 봐!
+schee|schön|예쁜, 좋은|기본|Mei, is des schee!|와, 예쁘다!
+kloa|klein|작은|기본|A kloans Bier.|작은 맥주 하나.
+gscheid|klug, richtig|똑똑한, 제대로|기본|Iss gscheid!|제대로 먹어!
+dahoam|daheim|집에|기본|I bin dahoam.|나 집이야.
+ratschen|plaudern|수다 떨다|기본|Mia ratschen a bisserl.|우리 수다 좀 떨게.
+`);
+REGION_MORE("r-bln", `
+die Currywurst|die Bratwurst mit Currysoße|커리부어스트|음식|Eene Currywurst mit Pommes.|커리부어스트랑 감자튀김이요.
+dit Eisbein|das gekochte Schweinebein|아이스바인 (삶은 돼지 다리)|음식|Eisbein mit Sauerkraut.|양배추 절임 곁들인 아이스바인.
+die Berliner Weiße|das Weißbier mit Sirup|베를리너 바이세 (시럽 맥주)|음식|Rot oder jrün?|빨간 시럽, 초록 시럽?
+die Jöre|das Kind, das freche Mädchen|말괄량이, 꼬마|사람|So 'ne freche Jöre!|정말 말괄량이네!
+der Kumpel|der Freund|친구|사람|Dit is mein Kumpel.|얘는 내 친구야.
+die Olle / der Olle|die Partnerin / der Partner|우리 집사람, 바깥양반|사람|Meene Olle kocht jut.|우리 집사람 요리 잘해.
+die Öffis|Bus und Bahn|대중교통|교통|Nimm lieber die Öffis.|대중교통이 나아.
+der Ring|die Ringbahn|순환 전철|교통|Mit'm Ring sind's zehn Minuten.|순환선으로 십 분이야.
+die Laube|das Gartenhäuschen|텃밭 오두막|생활|Wochenende in der Laube.|주말은 텃밭 오두막에서.
+der Hinterhof|der Hof hinter dem Haus|뒷마당|생활|Dit Café is im Hinterhof.|그 카페는 뒷마당에 있어.
+die Schnauze|der Mund|입, 말투|생활|Berliner Schnauze, aber Herz.|말투는 거칠어도 마음은 따뜻해.
+loofen|laufen|걷다, 뛰다|기본|Wir loofen nach Hause.|우리는 집에 걸어가.
+koofen|kaufen|사다|기본|Ick koof mir 'n Eis.|나 아이스크림 살래.
+kleen|klein|작은|기본|Meine kleene Schwester.|내 여동생.
+knorke|toll|끝내주는 (옛말)|기본|Dit is knorke!|끝내준다!
+nüscht|nichts|아무것도|기본|Ick weeß nüscht.|난 아무것도 몰라.
+`);
+REGION_MORE("r-hh", `
+die Scholle|der Plattfisch|가자미|음식|Scholle mit Speck.|베이컨 곁들인 가자미.
+der Matjes|der junge Hering|절인 청어|음식|Matjes mit Zwiebeln.|양파 곁들인 청어.
+der Krabbensalat|der Salat mit Nordseekrabben|북해 새우 샐러드|음식|Krabbensalat auf Brot.|빵에 얹은 새우 샐러드.
+der Grünkohl|der Winterkohl|그륀콜 (겨울 케일 요리)|음식|Grünkohl mit Wurst.|소시지 곁들인 그륀콜.
+die Rote Grütze|das Beerendessert|빨간 베리 디저트|음식|Rote Grütze mit Sahne.|크림 얹은 베리 디저트.
+der Pharisäer|der Kaffee mit Rum und Sahne|럼 크림 커피|음식|Einen Pharisäer, bitte.|럼 크림 커피 한 잔이요.
+der Hafen|der Hafen|항구|생활|Wir gehen an den Hafen.|항구로 가자.
+der Deich|der Damm am Meer|바닷가 둑|생활|Schafe stehen auf dem Deich.|둑 위에 양들이 있어.
+die Barkasse|das kleine Hafenboot|항구 유람선|교통|Die Barkasse fährt um drei.|유람선은 세 시에 떠나.
+die Buddel|die Flasche|병|생활|Eine Buddel Wasser.|물 한 병.
+der Schietkram|der Mist, der Ärger|성가신 일|생활|So 'n Schietkram!|에이, 성가셔!
+der Fischmarkt|der Fischmarkt|일요일 어시장|생활|Um fünf auf den Fischmarkt!|다섯 시에 어시장으로!
+de Jung|der Junge|남자아이, 녀석|사람|Na, mien Jung?|안녕, 녀석?
+klönen|plaudern|수다 떨다|기본|Wir klönen bei Tee.|차 마시며 수다 떨어.
+kieken|gucken|보다|기본|Kiek mal, ein Schiff!|봐, 배야!
+büschen|ein bisschen|조금|기본|Büschen kalt heute.|오늘 좀 춥네.
+sabbeln|viel reden|떠들다|기본|Der sabbelt den ganzen Tag.|쟤는 온종일 떠들어.
+`);
+REGION_MORE("r-kln", `
+der Rievkooche|der Kartoffelpuffer|감자전|음식|Rievkooche met Apfelmus.|사과 소스 곁들인 감자전.
+der Sauerbraten|der marinierte Rinderbraten|자우어브라텐 (새콤한 소고기)|음식|Sauerbraten mit Rosinen.|건포도 넣은 자우어브라텐.
+de Flönz|die Blutwurst|쾰른식 피순대|음식|Flönz met Zwiebele.|양파 곁들인 피순대.
+der Berliner|der Krapfen|잼 도넛 (카니발 간식)|음식|Zu Karneval gibt's Berliner.|카니발에는 잼 도넛을 먹어.
+die Strüßjer|die Blumensträußchen|꽃다발 (카니발 때 나눠 줘요)|생활|Strüßjer für die Damen!|숙녀분들께 꽃다발!
+der Zoch|der Karnevalszug|카니발 행렬|생활|D'r Zoch kütt!|행렬이 온다!
+der Rosenmontag|der Karnevalsmontag|장미의 월요일 (카니발 절정)|생활|Rosenmontag haben wir frei.|장미의 월요일은 쉬는 날이야.
+der Dom|der Kölner Dom|쾰른 대성당|생활|Der Dom ist unser Zuhause.|대성당은 우리의 고향이야.
+der Rhing|der Rhein|라인강|생활|Mer jonn am Rhing spaziere.|라인강을 산책하자.
+et Büdche|der Kiosk|동네 매점|생활|Ich jonn nohm Büdche.|매점 다녀올게.
+et Mädche|das Mädchen|여자아이|사람|Et Mädche laach.|여자아이가 웃어.
+der Jung|der Junge|남자아이|사람|Der Jung es sechs.|그 남자아이는 여섯 살이야.
+lecker|lecker, hübsch|맛있는, 예쁜|기본|E lecker Kölsch!|맛있는 쾰슈!
+kütt|kommt|오다|기본|Wä kütt met?|누가 같이 가?
+hück|heute|오늘|기본|Hück es schön Wedder.|오늘 날씨 좋다.
+morje|morgen|내일, 아침|기본|Bes morje!|내일 봐!
+klaafe|plaudern|수다 떨다|기본|Mer klaafe e bessche.|우리 수다 좀 떨어.
+`);

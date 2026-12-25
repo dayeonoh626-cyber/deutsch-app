@@ -18,3 +18,8 @@ window.REGION = function (key, meta, text) {
   window["REGION_" + key] = D;
   window.REGION_LIST[key] = Object.assign({ data: "REGION_" + key }, meta);
 };
+// 단어를 뒤에 더 붙여요 (w 줄만)
+window.REGION_MORE = function (key, text) {
+  const W = window["REGION_" + key].words;
+  text.trim().split("\n").forEach((line) => W.push(line.replace(/^w /, "").split("|").map((x) => x.trim())));
+};

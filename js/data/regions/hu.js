@@ -116,3 +116,49 @@ e gyerök|gyerek|아이
 e tehén|tehén (같음)|소
 `);
 })();
+/* ===== 단어 더 ===== */
+REGION_MORE("r-erd", `
+a padlizsánkrém|a padlizsánkrém|가지 크림 (빵에 발라 먹어요)|음식|Kenyér padlizsánkrémmel.|가지 크림 바른 빵.
+a zakuszka|a sült zöldségkrém|자쿠스카 (구운 채소 스프레드)|음식|Télire zakuszkát teszünk el.|겨울에 먹을 자쿠스카를 만들어 둬요.
+a miccs|a fűszeres húsrudacska|미치 (숯불 고기 완자)|음식|Kérek öt miccset.|미치 다섯 개 주세요.
+az ordás palacsinta|a túrós palacsinta|양젖 치즈 팬케이크|음식|Ordás palacsinta van.|치즈 팬케이크가 있어요.
+az orda|a juhtejből készült lágy sajt|오르더 (부드러운 양젖 치즈)|음식|Friss az orda.|오르더가 신선해요.
+a tokány|a szaftos húsétel|토카니 (고기 스튜)|음식|Tokány puliszkával.|옥수수죽을 곁들인 토카니.
+az áfonya|az áfonya|블루베리|음식|Áfonyát szedünk az erdőn.|숲에서 블루베리를 따요.
+a szekér|a kocsi (lóval)|말 수레|교통|Szekérrel megyünk.|말 수레를 타고 가요.
+a maxitaxi|a kisbusz|합승 미니버스|교통|Jön a maxitaxi.|미니버스가 와요.
+a székely kapu|a faragott fakapu|세케이 문 (조각한 나무 대문)|생활|Szép a székely kapu.|세케이 문이 아름다워요.
+a kaláka|a közös segítség|품앗이|생활|Kalákában építünk házat.|품앗이로 집을 지어요.
+az esztena|a pásztorszállás|산속 양치기 집|생활|Az esztenán sajt készül.|양치기 집에서 치즈를 만들어요.
+a medve|a medve|곰 (이곳 숲에 많아요)|생활|Medve jár a faluban.|마을에 곰이 돌아다녀요.
+a leányka|a kislány|여자아이|사람|A leányka táncol.|여자아이가 춤춰요.
+a legény|a fiatalember|청년|사람|Ügyes legény.|솜씨 좋은 청년이에요.
+`);
+REGION_MORE("r-felv", `
+a sztrapacska|a krumplinokedli káposztával|스트러퍼치커 (양배추 감자 뇨키)|음식|Sztrapacska szalonnával.|베이컨 넣은 스트러퍼치커.
+a lángos|a lángos|랑고시 (튀긴 빵)|음식|Sajtos lángost kérek.|치즈 랑고시 주세요.
+a lokse|a krumplis lepény|록셰 (감자 전병)|음식|Libamáj és lokse.|거위 간과 록셰.
+a treska|a majonézes halsaláta|트레스커 (생선 마요 샐러드)|음식|Kiflit veszek és treskát.|빵이랑 트레스커를 살게요.
+a horalka|a nápolyi|호럴커 (땅콩 웨이퍼)|음식|Horalkát viszek a túrára.|등산에 웨이퍼를 가져가요.
+a kifli|a kifli|키플리 (초승달 빵)|음식|Két kiflit kérek.|키플리 두 개 주세요.
+a Duna|a Duna|도나우강 (국경의 강)|생활|A Duna két part között folyik.|도나우강이 두 기슭 사이를 흘러요.
+az alapiskola|az általános iskola|초·중학교|생활|Magyar alapiskolába jár.|헝가리어 초등학교에 다녀요.
+a falunap|a falunap|마을 잔치|생활|Szombaton falunap lesz.|토요일에 마을 잔치가 있어요.
+az euró|a forint|유로 (여기는 유로를 써요)|생활|Öt euró lesz.|오 유로예요.
+`);
+REGION_MORE("r-sze", `
+a gyerök|a gyerek|아이|사람|Alszik a gyerök.|아이가 자고 있어.
+röggel|reggel|아침에|기본|Röggel kávét iszok.|아침에 커피를 마셔.
+löhet|lehet|될 수 있다|기본|Löhet, hogy esik.|비가 올지도 몰라.
+köll|kell|필요하다|기본|Köll még só.|소금이 더 필요해.
+lösz|lesz|~일 것이다|기본|Jó lösz!|좋을 거야!
+föst|fest|칠하다|기본|Képet föst.|그림을 그려.
+tögnap|tegnap|어제|기본|Tögnap itt vót.|어제 여기 있었어.
+vót|volt|있었다, ~였다|기본|Jó vót a leves.|수프가 맛있었어.
+a Tisza|a Tisza|티서강|생활|A Tisza partján ülünk.|티서 강가에 앉아 있어.
+a ponty|a ponty|잉어|음식|Friss a ponty.|잉어가 싱싱해.
+a harcsa|a harcsa|메기|음식|Harcsát is teszünk bele.|메기도 넣어.
+a bogrács|a bogrács|야외 냄비|생활|Bográcsban fő a halászlé.|야외 냄비에 할라슬레가 끓어.
+a Dóm tér|a Dóm tér|돔 광장 (여름 공연장)|생활|A Dóm téren játszanak.|돔 광장에서 공연해.
+a napfény|a napfény|햇빛 (세게드의 별명은 햇빛의 도시)|생활|Szöged a napfény városa.|세게드는 햇빛의 도시야.
+`);

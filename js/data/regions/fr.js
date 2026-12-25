@@ -123,3 +123,55 @@ g ③ tarpin = 아주|<b>très</b> 자리에 넣어요.
 e Il fait tarpin chaud.|Il fait très chaud.|아주 더워
 `);
 })();
+/* ===== 단어 더 ===== */
+REGION_MORE("r-ci", `
+le foutou|la pâte de banane ou d'igname|푸투 (바나나·얌 반죽)|음식|Foutou avec sauce graine.|야자 소스를 곁들인 푸투.
+la sauce graine|la sauce de noix de palme|야자 열매 소스|음식|La sauce graine est épaisse.|야자 소스가 걸쭉해.
+le kedjenou|le poulet mijoté|케제누 (약한 불에 찐 닭)|음식|Le kedjenou cuit doucement.|케제누는 천천히 익어.
+le placali|la pâte de manioc|플라칼리 (카사바 반죽)|음식|Je prends du placali.|플라칼리로 할게요.
+le bangui|le vin de palme|야자 술|음식|Le bangui est sucré.|야자 술은 달아.
+le gnamankoudji|le jus de gingembre|생강 주스|음식|Un gnamankoudji bien frais.|시원한 생강 주스요.
+le pagne|le tissu imprimé|파뉴 (화려한 무늬 천)|생활|Ce pagne est joli.|이 천 예쁘다.
+la tontine|l'épargne en groupe|계 모임|생활|Ma tante fait une tontine.|이모는 계를 해.
+gâter|abîmer|망가뜨리다|기본|Mon téléphone est gâté.|내 전화기가 망가졌어.
+les jetons|l'argent|돈 (편한 말)|생활|J'ai pas les jetons.|나 돈 없어.
+le coupé-décalé|la danse d'Abidjan|쿠페데칼레 (아비장 춤)|생활|On danse le coupé-décalé.|우리는 쿠페데칼레를 춰.
+la lagune|la lagune d'Abidjan|석호 (아비장의 물가)|생활|Le bateau traverse la lagune.|배가 석호를 건너가.
+le bateau-bus|le ferry urbain|수상 버스|교통|On prend le bateau-bus.|수상 버스 타자.
+`);
+REGION_MORE("r-sn", `
+le mafé|la viande à la sauce d'arachide|마페 (땅콩 소스 고기)|음식|Le mafé de ma mère.|우리 엄마의 마페.
+l'arachide|la cacahuète|땅콩|음식|Un sachet d'arachides.|땅콩 한 봉지요.
+le bouye|le jus de baobab|부이 (바오바브 주스)|음식|Le bouye est crémeux.|부이는 부드러워.
+le café Touba|le café épicé|투바 커피 (향신료 커피)|음식|Un café Touba, s'il vous plaît.|투바 커피 한 잔 주세요.
+le thiakry|le mil au lait caillé|차크리 (좁쌀 요거트)|음식|Du thiakry pour le dessert.|후식은 차크리로.
+le fataya|le petit chausson frit|파타야 (튀긴 만두빵)|음식|Trois fatayas au poisson.|생선 파타야 세 개요.
+le ndiaga ndiaye|le grand minibus blanc|흰 중형 버스|교통|Le ndiaga ndiaye va à Thiès.|흰 버스는 티에스로 가요.
+la pirogue|la barque en bois|나무배|교통|Les pirogues sont colorées.|나무배들이 알록달록해.
+le baobab|le baobab|바오바브나무|생활|Le baobab est très vieux.|바오바브나무는 아주 오래됐어.
+le griot|le conteur-musicien|그리오 (이야기꾼 악사)|사람|Le griot chante l'histoire.|그리오가 역사를 노래해.
+la kora|la harpe-luth|코라 (스물한 줄 악기)|생활|Il joue de la kora.|그는 코라를 연주해.
+le sabar|le tambour et sa danse|사바르 (북과 춤)|생활|On danse le sabar.|우리는 사바르를 춰.
+la lutte|le laamb|세네갈 씨름|생활|La lutte passe à la télé.|텔레비전에서 씨름을 해.
+le gris-gris|le porte-bonheur|부적|생활|Le lutteur porte un gris-gris.|씨름 선수가 부적을 달았어.
+xaalis|l'argent|돈 (월로프어)|생활|Amul xaalis !|돈이 없어!
+ndox|l'eau|물 (월로프어)|음식|Ndox, s'il te plaît.|물 좀 줘.
+`);
+REGION_MORE("r-mrs", `
+la bouillabaisse|la soupe de poissons|부야베스 (생선 스튜)|음식|La bouillabaisse du port.|항구의 부야베스.
+la panisse|la galette de pois chiches frite|파니스 (병아리콩 튀김)|음식|Des panisses bien chaudes.|따끈한 파니스.
+la navette|le biscuit à la fleur d'oranger|나베트 (오렌지꽃 과자)|음식|Une boîte de navettes.|나베트 한 상자요.
+la fougasse|le pain plat provençal|푸가스 (남프랑스 납작빵)|음식|Une fougasse aux olives.|올리브 푸가스 하나요.
+la tapenade|la purée d'olives|타프나드 (올리브 페이스트)|음식|De la tapenade sur du pain.|빵에 바른 타프나드.
+le pistou|le basilic à l'ail et à l'huile|피스투 (바질 마늘 소스)|음식|La soupe au pistou, c'est l'été.|피스투 수프는 여름의 맛이야.
+le cabanon|la petite maison au bord de mer|바닷가 작은 집|생활|On mange au cabanon.|바닷가 집에서 밥 먹어.
+la calanque|la crique rocheuse|칼랑크 (바위 절벽 만)|생활|On nage dans la calanque.|칼랑크에서 수영해.
+la garrigue|la lande méditerranéenne|가리그 (허브 덤불 땅)|생활|Ça sent bon la garrigue.|가리그 냄새가 좋다.
+la cigale|la cigale|매미 (남쪽의 상징)|생활|Les cigales chantent.|매미가 울어.
+le santon|la figurine de crèche|상통 (크리스마스 점토 인형)|생활|Un santon peint à la main.|손으로 칠한 상통.
+la galéjade|la blague exagérée|허풍 섞인 농담|생활|C'est une galéjade !|그건 허풍이야!
+la castagne|la bagarre|싸움|생활|Pas de castagne ici !|여기서 싸우지 마!
+l'estrasse|le chiffon|걸레|생활|Passe-moi une estrasse.|걸레 좀 줘.
+se languir de|avoir hâte de|손꼽아 기다리다|기본|Je me languis des vacances.|방학이 너무 기다려져.
+ensuqué|fatigué, endormi|멍한, 졸린|기본|Je suis tout ensuqué.|나 완전 멍해.
+`);

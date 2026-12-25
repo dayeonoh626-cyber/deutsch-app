@@ -2487,7 +2487,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
         $("#atList").innerHTML = list.map(([at, de, ko, c, ex, exKo, rd, exRd]) => `
           <div class="card at-word">
             <div class="at-pair"><div><span class="at-tag">${V.flag}</span> <b class="at-de">${esc(at)}</b>${rd ? ` <span class="at-rd">${esc(rd)}</span>` : ""} ${atSay(at)}</div>
-              <div class="muted"><span class="at-tag de">${V.std}</span> ${esc(de)}</div></div>
+              ${at === de ? "" : `<div class="muted"><span class="at-tag de">${V.std}</span> ${esc(de)}</div>`}</div>
             <div class="dict-ko">${esc(ko)}</div>
             <div class="dict-ex">${atSay(ex)} <span class="de">${esc(ex)}</span>${keepBtn(ex, exKo, V.where, V.lang)}${exRd ? `<div class="at-rd">${esc(exRd)}</div>` : ""}<div class="ko">${esc(exKo)}</div></div>
           </div>`).join("");
@@ -2560,7 +2560,8 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
 
   function austriaQuiz(key = "at") {
     const V = VARIANTS[key], A = window[V.data];
-    const items = shuffle(A.words).slice(0, 8).map((w) => ({ w, kind: Math.random() < 0.5 ? "at2de" : "ko2at" }))
+    const quizWords = A.words.filter((w) => w[0] !== w[1]);
+    const items = shuffle(quizWords).slice(0, 8).map((w) => ({ w, kind: Math.random() < 0.5 ? "at2de" : "ko2at" }))
       .concat(shuffle(A.phrases).slice(0, 4).map((p) => ({ p, kind: "phrase" })));
     const qs = shuffle(items).map((it) => {
       if (it.kind === "phrase") {
@@ -2569,7 +2570,8 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
         return { kind: "choice", label: `이 ${V.where} 표현의 뜻은?`, prompt: `<div class="q-word sm">${esc(at)}</div>`, sayFirst: V.mute ? "" : at, sayLang: V.lang, options: opts.map(esc), answer: opts.indexOf(ko), explain: `${V.flag} <b>${esc(at)}</b> = ${V.std} ${esc(de)} · ${esc(ko)}` };
       }
       const [at, de, ko, , ex, exKo] = it.w;
-      const others = shuffle(A.words.filter((x) => x !== it.w)).slice(0, 3);
+      const others = [];
+      for (const x of shuffle(quizWords)) if (others.length < 3 && x !== it.w && ![it.w, ...others].some((y) => y[0] === x[0] || y[1] === x[1] || y[2] === x[2])) others.push(x);
       const exp = `${V.flag} <b>${esc(at)}</b> = ${V.std} ${esc(de)} · ${esc(ko)}<div class="ex"><div><div style="font-weight:700">${esc(ex)}</div><div class="small">${esc(exKo)}</div></div>${keepBtn(ex, exKo, V.where, V.lang)}</div>`;
       if (it.kind === "at2de") {
         const opts = shuffle([de, ...others.map((x) => x[1])]);
