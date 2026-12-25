@@ -1943,3 +1943,34 @@ body .v-book .vb-go { font-size: 22px; }
 body .v-book .vb-ico { font-size: 24px; }
 body .gm-top .x, body .quiz-top .x { font-size: 20px; }
 body #view .f-logo, body #view .ls-unit h1, body #view .ls-jump h1 { font-size: 20px !important; }
+
+/* ===== 단어·예문 쓰기 화면: 단어 카드 → 예문 카드 → 글자판 한자리 → 이전/다음 ===== */
+.wcard { background: none; border: 0; border-radius: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.wb { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; transition: border-color .15s; } .wb + .wb { border-top: 1px solid var(--line); }
+.wb.on { border-color: #C9C7BE; }
+.wb-q { gap: 12px; margin-bottom: 14px; }
+body .wb.big .wb-de { font-size: 24px; } body .wb.sub .wb-de { font-size: 17px; font-weight: 500; line-height: 1.5; } .wb.sub .wb-ko { font-size: 13.5px; color: var(--muted); }
+.wb-say .speak-btn { width: 34px; height: 34px; }
+.wb .answer-box { background: var(--bg); border-color: transparent; } .wb.on .answer-box { background: #fff; border-color: var(--line); } .wb .answer-box:focus-within { background: #fff; border-color: var(--ink); }
+.wdock { margin-top: auto; padding-top: 14px; } .wd:not(.on) { display: none; } .wd .tile-bank, .wd .umlauts { margin-top: 0; }
+.wd .umlauts { justify-content: center; } body:not(.kb-typing) .wd .umlauts { display: none; }
+.wd .ro-hint { margin: 8px 0 0; text-align: center; } .wd:has(.tile-bank) .ro-hint { display: none; } .wd .tile-bank.off { opacity: .35; pointer-events: none; }
+.wdock + .wnav { margin-top: 0; padding-top: 14px; }
+body.kb-typing.kb-open .wb:not(.on) .wb-in, body.kb-typing.kb-open .wb:not(.on) .wb-res { display: none; } body.kb-typing.kb-open .wb:not(.on) { padding: 10px 16px; } body.kb-typing.kb-open .wb:not(.on) .wb-q { margin: 0; }
+body.kb-typing.kb-open .wdock { position: sticky; bottom: -10px; z-index: 2; background: var(--bg); padding: 8px 0 10px; }
+body.kb-typing.kb-open .wcard { gap: 8px; } body.kb-typing.kb-open .wdock + .wnav { padding-top: 0; }
+/* 아이패드 · 컴퓨터: 한 덩어리로 가운데에 */
+@media (min-width: 700px) and (min-height: 600px) {
+  body.in-quiz:not(.kb-open) .view > .wcard { margin-top: auto; gap: 14px; } body:not(.kb-open) .wdock { margin-top: 0; padding-top: 18px; } body:not(.kb-open) .wdock + .wnav { margin-bottom: auto; padding-top: 18px; }
+  .wb { padding: 22px; } body .wb.sub .wb-de { font-size: 18px; }
+}
+@media (min-width: 1000px) {
+  body.in-quiz .view:has(> .wcard > .wb + .wb) { max-width: 960px; }
+  .wcard:has(> .wb + .wb) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wcard:has(> .wb + .wb) > .wb { display: flex; flex-direction: column; } .wcard:has(> .wb + .wb) .wb-in { margin-top: auto; }
+  .wdock, .wdock + .wnav { width: 100%; max-width: 640px; margin-inline: auto; }
+}
+/* 키보드가 올라왔는데 보여 줄 글자판이 없으면 자리를 비우고, 아주 낮은 화면에서는 쓰는 카드만 */
+body.kb-typing.kb-open .wdock:has(.wd.on .umlauts:empty) { display: none; }
+body.kb-low .wb:not(.on), body.kb-low .wb .wb-pr { display: none; } body.kb-low .wb { padding: 8px 12px; } body.kb-low .wb.big .wb-de { font-size: 19px; } body.kb-low .wb.sub .wb-de { font-size: 16px; line-height: 1.35; }
+body.kb-low .wdock { padding: 4px 0 8px !important; }
+body.kb-typing.kb-open .wdock:has(.wd.on .umlauts:empty) + .wnav { padding-top: 12px; }

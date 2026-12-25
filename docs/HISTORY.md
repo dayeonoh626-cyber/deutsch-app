@@ -216,3 +216,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 슬랭·문화 단어: de·fr·hu 슬랭 약 65~70개씩 추가(vocab-slang-2.js), ja·zh·es 슬랭·문화 단어장 새로 만듦(<언어>/vocab-slang-culture.js).
 - 원어민 말투 문법: 6개 언어 4과씩(js/data/native/gram-<언어>.js, 형식 설명은 native/gram.js 첫머리).
 - 관용 표현(C1): <언어>/vocab-native.js — 겹치는 말을 빼고 6개 언어에 88개 늘어남.
+- 단어·예문 쓰기 화면 정리: 단어 카드와 예문 카드를 나누고, 조각·특수 글자는 `.wdock` 한자리에 모음. 폰은 아래쪽, 아이패드·컴퓨터는 가운데, 넓은 화면은 두 카드가 나란히.

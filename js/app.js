@@ -966,11 +966,10 @@
   }
 
   /* ✍️ 쓰기 칸 한 벌: 위에 보고 쓸 말, 바로 아래 쓰는 칸 (단어·예문·대사 모두 같은 모양) */
-  const wbHtml = ({ de, pr = "", ko = "", say = de, slow = false, end = "", big = false, label = "" }) => `
-    <section class="wb${big ? " big" : ""}">
-      ${label ? `<div class="wb-lab">${label}</div>` : ""}
+  const wbHtml = ({ de, html = "", pr = "", ko = "", say = de, slow = false, end = "", big = false, sub = false }) => `
+    <section class="wb${big ? " big" : ""}${sub ? " sub" : ""}">
       <div class="wb-q"><div class="wb-say">${sayBtn(say)}${slow ? `<button class="speak-btn" data-say="${esc(say)}" data-rate="0.6" title="천천히" aria-label="천천히 듣기">🐢</button>` : ""}</div>
-        <div class="wb-t"><div class="wb-de" lang="${L.code}"${L.code === "ar" ? ' dir="rtl"' : ""}>${esc(de)}</div>${pr ? `<div class="pr-tx wb-pr">${esc(pr)}</div>` : ""}<div class="wb-ko">${esc(ko)}</div></div>${end}</div>
+        <div class="wb-t"><div class="wb-de" lang="${L.code}"${L.code === "ar" ? ' dir="rtl"' : ""}>${html || esc(de)}</div>${pr ? `<div class="pr-tx wb-pr">${esc(pr)}</div>` : ""}<div class="wb-ko">${esc(ko)}</div></div>${end}</div>
       <div class="wb-in"></div><div class="wb-res"></div>
     </section>`;
   // 칸에 입력기를 붙이고, 맞으면 onOk. 틀리면 쓴 글은 그대로 두고 틀린 곳만 알려 줘요
@@ -985,6 +984,10 @@
     inp.input.placeholder = placeholder;
     inp.input.addEventListener("input", (e) => { if (e.isTrusted || inp.input.value) res.innerHTML = ""; });
     $(".wb-in", sec).appendChild(inp.el);
+    // 조각·특수 글자는 아래 한자리에 모아 둬요 (쓰는 칸이 바뀌어도 카드가 밀리지 않게)
+    const d = document.createElement("div"); d.className = "wd";
+    $$(".umlauts, .tile-bank, .ro-hint", inp.el).forEach((x) => d.appendChild(x));
+    $(".wdock").appendChild(d); inp.dock = d;
     return inp;
   }
   // 다음 카드로 넘어갈 때: 치고 있었으면 키보드를 그대로 이어 가요 (컴퓨터는 늘 바로 칠 수 있게)
@@ -1004,12 +1007,14 @@
         <div class="quiz-top"><a class="x" href="${exitHref}" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / items.length) * 100}%"></i></div><span class="count">${i + 1}/${items.length}</span>${pronTg()}</div>
 ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</span>${esc(it.ctx)}</div>` : ""}
         <div class="wcard">${wbHtml({ de: it.de, pr: it.pr || it.alt, ko: it.ko, say: it.say || it.de, slow: true, big: !!it.say, end: it.say ? "" : keepBtn(it.de, it.k || it.ko, "따라 쓰기") })}</div>
+        <div class="wdock"></div>
         ${wNav(i > 0, i + 1 < items.length ? "다음 →" : doneLabel)}`;
       const sec = $(".wb"); sec.classList.add("on");
       setTimeout(() => Speech.speak(it.say || it.de, { btn: $(".wb .speak-btn") }), 200);
       const inp = wbInput(sec, { target: it.de, reading: it.alt, placeholder: "여기에 따라 써 보세요",
         ok: (t) => Math.max(Speech.similarity(t, it.de), it.alt ? Speech.similarity(t, it.alt) : 0) >= 0.99,
         onOk: () => { addXP(2); setTimeout(() => { if (document.body.contains(sec)) { i++; draw(); } }, 650); } });
+      inp.dock.classList.add("on");
       if (keep) inp.focus();
       $("#wPrev").onclick = () => { if (i) { i--; draw(); } };
       $("#wNext").onclick = () => { i++; draw(); };
@@ -1099,13 +1104,14 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
         <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / words.length) * 100}%"></i></div><span class="count">${i + 1}/${words.length}</span>${pronTg()}</div>
         <div class="wcard">
           ${wbHtml({ de: w.de, pr: [w.py, jaPron(w)].filter(Boolean).join(" · "), ko: w.ko, big: true, end: starBtn(w) })}
-          ${w.ex ? wbHtml({ de: w.ex, ko: w.exKo, label: "예문", end: keepBtn(w.ex, w.exKo, "단어 예문") }) : ""}
+          ${w.ex ? wbHtml({ de: w.ex, ko: w.exKo, html: markKw(w.ex, kwForms([[typed, w.ko]])), sub: true, end: keepBtn(w.ex, w.exKo, "단어 예문") }) : ""}
         </div>
+        <div class="wdock"></div>
         ${wNav(i > 0, i + 1 < words.length ? "다음 →" : "퀴즈로 🎯")}`;
       const secs = $$(".wb"), inps = [];
       const go = () => { if (i + 1 < words.length) { i++; draw(); } else finish(); };
       const same = (a, b) => Speech.similarity(a, b) >= 0.99;
-      const turnOn = (k) => secs.forEach((x, j) => x.classList.toggle("on", j === k)); // 쓰는 칸만 조각·특수 글자를 펼쳐요
+      const turnOn = (k) => secs.forEach((x, j) => { x.classList.toggle("on", j === k); if (inps[j]) inps[j].dock.classList.toggle("on", j === k); }); // 쓰는 칸의 조각·특수 글자만 보여요
       const okd = (k) => {
         if (k) addXP(2);
         const n = secs.findIndex((x) => !x.classList.contains("done"));
@@ -1118,7 +1124,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       };
       inps.push(wbInput(secs[0], { target: typed, reading: w.py, placeholder: "단어를 여기에 써 보세요", ok: (t) => same(t, typed) || !!(w.py && same(t, w.py)), onOk: () => okd(0) }));
       if (secs[1]) inps.push(wbInput(secs[1], { target: w.ex, placeholder: "예문을 여기에 써 보세요", ok: (t) => same(t, w.ex), onOk: () => okd(1) }));
-      secs.forEach((x, k) => { x.addEventListener("focusin", () => turnOn(k)); x.addEventListener("click", (e) => { if (!e.target.closest("button")) turnOn(k); }); });
+      secs.forEach((x, k) => { x.addEventListener("focusin", () => turnOn(k)); x.addEventListener("click", (e) => { if (e.target.closest("button, textarea")) return; turnOn(k); if (document.body.classList.contains("kb-typing")) inps[k].focus(); }); });
       turnOn(0);
       setTimeout(() => Speech.speak(w.de, { btn: $(".wb .speak-btn") }), 200);
       if (keep) inps[0].focus();
