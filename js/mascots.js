@@ -446,6 +446,56 @@
         <path d="M27 82q23 12 46 0l2 7q-25 13-50 0z" fill="#D8443F"/><path d="M34 88l3-4 3 5zM48 91l3-5 3 5zM62 88l3-4 3 4z" fill="#F5C542"/>
         ${face(50, 52, 12, 70, m)}`;
     },
+    // 🌴 말레이시아 · 맥 Tompok — 간식 앞에서 "Boleh!"
+    tapir(m) {
+      return `
+        <ellipse cx="25" cy="27" rx="10" ry="12" fill="#2F323B"/><ellipse cx="75" cy="27" rx="10" ry="12" fill="#2F323B"/><path d="M17 22q8-9 16 0" stroke="#FBFAF7" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M67 22q8-9 16 0" stroke="#FBFAF7" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+        <path d="M50 18c-22 0-32 15-32 33 0 22 14 37 32 37s32-15 32-37c0-18-10-33-32-33z" fill="#3A3D47"/>
+        <path d="M22 70c4 11 15 18 28 18s24-7 28-18c-8 5-17 7-28 7s-20-2-28-7z" fill="#FBFAF7"/>
+        <path d="M41 52q9-8 18 0 4 14 1 24-4 7-10 7t-10-7q-3-10 1-24z" fill="#565A67"/><ellipse cx="46" cy="77" rx="1.900" ry="2.600" fill="#23252C"/><ellipse cx="54" cy="77" rx="1.900" ry="2.600" fill="#23252C"/>
+        <circle cx="35" cy="48" r="7" fill="#FBFAF7"/><circle cx="65" cy="48" r="7" fill="#FBFAF7"/>
+        ${face(50, 48, 15, null, m)}`;
+    },
+    // 🌿 마다가스카르 · 여우원숭이 Gidro — 햇볕 쬐기가 취미
+    lemur(m) {
+      return `
+        <circle cx="25" cy="27" r="12" fill="#A9ADB8"/><circle cx="75" cy="27" r="12" fill="#A9ADB8"/><circle cx="25" cy="28" r="7" fill="#FBFAF7"/><circle cx="75" cy="28" r="7" fill="#FBFAF7"/>
+        <path d="M50 16c-21 0-33 15-33 34 0 21 14 36 33 36s33-15 33-36c0-19-12-34-33-34z" fill="#A9ADB8"/>
+        <path d="M50 38c-7-8-25-7-26 10-1 20 12 33 26 33s27-13 26-33c-1-17-19-18-26-10z" fill="#FBFAF7"/>
+        <ellipse cx="36" cy="50" rx="10" ry="11" fill="#33363F"/><ellipse cx="64" cy="50" rx="10" ry="11" fill="#33363F"/><circle cx="36" cy="50" r="6.500" fill="#F2B23E"/><circle cx="64" cy="50" r="6.500" fill="#F2B23E"/>
+        <ellipse cx="50" cy="68" rx="7" ry="5" fill="#33363F"/>
+        ${face(50, 50, 14, 76, m)}`;
+    },
+    // 🦁 북아프리카 · 바르바리사자 Izem — 산마을을 지키는 낮잠꾸러기
+    lion(m) {
+      return `
+        <path d="M50 6l9 7 11-3 5 10 11 3 0 12 8 8-5 10 4 11-9 7-1 12-11 2-7 9-15-3-15 3-7-9-11-2-1-12-9-7 4-11-5-10 8-8 0-12 11-3 5-10 11 3z" fill="#A9622C"/>
+        <circle cx="28" cy="31" r="8" fill="#EDB868"/><circle cx="72" cy="31" r="8" fill="#EDB868"/><circle cx="28" cy="31" r="4" fill="#C97F44"/><circle cx="72" cy="31" r="4" fill="#C97F44"/>
+        <path d="M50 26c-18 0-27 12-27 26 0 17 12 28 27 28s27-11 27-28c0-14-9-26-27-26z" fill="#F2C47B"/>
+        <ellipse cx="50" cy="66" rx="14" ry="10" fill="#FFF4DF"/><path d="M44 59h12l-6 6z" fill="#5B3A29"/>
+        ${face(50, 50, 13, 70, m)}`;
+    },
+    // 🏔️ 티베트 · 야크 Yakpo — 버터차를 좋아하는 털북숭이
+    yak(m) {
+      return `
+        <path d="M24 34C10 32 6 20 10 8c5 10 12 14 22 16zM76 34c14-2 18-14 14-26-5 10-12 14-22 16z" fill="#E9DCC4"/>
+        <path d="M20 42L8 50q8 6 15 2zM80 42l12 8q-8 6-15 2z" fill="#4A3A35"/>
+        <path d="M50 18c-21 0-31 14-31 32 0 15 3 28 9 37l4-6 4 9 5-6 4 8 5-7 5 7 4-8 5 6 4-9 4 6c6-9 9-22 9-37 0-18-10-32-31-32z" fill="#5B4740"/>
+        <path d="M30 34q4-20 20-20t20 20q-5-4-9-1-3-6-11-2-8-4-11 2-4-3-9 1z" fill="#40312C"/>
+        <ellipse cx="50" cy="69" rx="17" ry="12" fill="#EAD9C6"/><ellipse cx="44" cy="66" rx="2.200" ry="2.800" fill="#40312C"/><ellipse cx="56" cy="66" rx="2.200" ry="2.800" fill="#40312C"/>
+        <circle cx="36" cy="48" r="7" fill="#FBF6EE"/><circle cx="64" cy="48" r="7" fill="#FBF6EE"/>
+        ${face(50, 48, 14, 73, m)}`;
+    },
+    // 🐉 부탄 · 타킨 Dorji — 행복을 모으는 산친구
+    takin(m) {
+      return `
+        <path d="M44 24C36 12 22 10 14 20c8 0 12 6 14 14 6 0 12-3 16-10zM56 24c8-12 22-14 30-4-8 0-12 6-14 14-6 0-12-3-16-10z" fill="#4B4038"/>
+        <path d="M22 44L9 46q4 10 15 9zM78 44l13 2q-4 10-15 9z" fill="#A87B45"/>
+        <path d="M50 22c-19 0-28 13-28 30 0 21 12 37 28 37s28-16 28-37c0-17-9-30-28-30z" fill="#D9A85C"/>
+        <path d="M50 44c-10 0-15 9-15 21 0 14 6 22 15 22s15-8 15-22c0-12-5-21-15-21z" fill="#5A4636"/>
+        <ellipse cx="50" cy="75" rx="13" ry="10" fill="#76604C"/><ellipse cx="45" cy="72" rx="2" ry="2.600" fill="#2F261F"/><ellipse cx="55" cy="72" rx="2" ry="2.600" fill="#2F261F"/>
+        ${face(50, 48, 18, 78, m)}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -473,6 +523,11 @@
     { id: "moose", more: true, code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", more: true, code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
+    { id: "takin", more: true, code: "dz", tts: "dz-BT", native: "རྫོང་ཁ", name: "Dorji", ko: "도르지", animal: "타킨", flag: "🇧🇹", country: "부탄", lang: "종카어", trait: "행복을 모으는 산친구", bg: "#FFF0D2", hello: "ཀུ་ཟུ་བཟང་པོ་ལགས།" },
+    { id: "yak", more: true, code: "bo", tts: "bo-CN", native: "བོད་སྐད", name: "Yakpo", ko: "약포", animal: "야크", flag: "🏔️", country: "티베트", lang: "티베트어", trait: "버터차를 좋아하는 털북숭이", bg: "#E3EBF7", hello: "བཀྲ་ཤིས་བདེ་ལེགས།" },
+    { id: "lion", more: true, code: "kab", tts: "kab-DZ", native: "Taqbaylit", name: "Izem", ko: "이젬", animal: "바르바리사자", flag: "🇩🇿", country: "북아프리카", lang: "베르베르어", trait: "산마을을 지키는 낮잠꾸러기", bg: "#FBEBD0", hello: "Azul! Nekk d Izem." },
+    { id: "lemur", more: true, code: "mg", tts: "mg-MG", native: "Malagasy", name: "Gidro", ko: "기드로", animal: "여우원숭이", flag: "🇲🇬", country: "마다가스카르", lang: "말라가시어", trait: "햇볕 쬐기가 취미", bg: "#E3F2EE", hello: "Salama! Gidro no anarako." },
+    { id: "tapir", more: true, code: "ms", tts: "ms-MY", native: "Bahasa Melayu", name: "Tompok", ko: "톰폭", animal: "맥", flag: "🇲🇾", country: "말레이시아", lang: "말레이어", trait: "간식 앞에서 \"Boleh!\"", bg: "#E4F0E0", hello: "Helo! Nama saya Tompok." },
     { id: "alpaca", more: true, code: "qu", tts: "qu-PE", native: "Runasimi", name: "Paqucha", ko: "파쿠차", animal: "알파카", flag: "🇵🇪", country: "페루", lang: "케추아어", trait: "폭신하고 사이좋게", bg: "#F9E7E1", hello: "Allinllachu! Ñuqaqa Paqucha kani." },
     { id: "donkey", more: true, code: "el", tts: "el-GR", native: "Ελληνικά", name: "Fistiki", ko: "피스티키", animal: "당나귀", flag: "🇬🇷", country: "그리스", lang: "그리스어", trait: "느긋하고 고집 있는 섬 친구", bg: "#DDEBF8", hello: "Γεια σου! Είμαι ο Φιστίκι." },
     { id: "puffin", more: true, code: "no", tts: "nb-NO", native: "Norsk", name: "Lunde", ko: "룬데", animal: "바다오리", flag: "🇳🇴", country: "노르웨이", lang: "노르웨이어", trait: "비가 와도 산책은 필수", bg: "#E0ECF8", hello: "Hei! Jeg er Lunde." },
@@ -508,7 +563,7 @@
   ];
 
   // 그림마다 [중심 x, 중심 y, 크기] — tools/dev/mascotfit.js 가 재서 넣어요
-  const FIT = {"eagle":[49.8,53,0.98],"rooster":[52.7,52.9,0.97],"bull":[49.8,47.8,0.81],"greycattle":[49.7,46,0.73],"bear":[49.7,50.5,1.04],"panda":[52,47.2,0.9],"crane":[44.7,61,1.04],"camel":[49.8,54,1.04],"fox":[49.8,46,0.94],"lynx":[49.7,46.6,0.79],"donkey":[49.8,46.5,0.92],"cow":[50,42,0.89],"moose":[49.8,50.2,0.81],"swan":[50,55.4,0.97],"puffin":[49.7,54.3,0.95],"reindeer":[49.8,48,0.83],"hedgehog":[49.7,52.5,1.02],"bison":[49.9,52.5,0.85],"dragon":[49.7,50.1,0.87],"goat":[49.7,42.6,0.95],"vancat":[49.8,50.5,0.95],"snowleopard":[49.7,47.3,1.04],"cheetah":[49.8,45.6,1.04],"markhor":[49.7,47,0.84],"tiger":[49.7,45.5,1.04],"dolphin":[49.8,52.6,0.89],"peacock":[49.8,48.3,1.03],"elephant":[49.8,47.8,0.94],"buffalo":[49.8,42.6,0.88],"orangutan":[49.7,48.9,1.04],"giraffe":[49.8,46.4,1],"zebra":[49.7,46.5,0.97],"tortoise":[49.7,46.2,1.04],"polarbear":[49.7,46.3,1.02],"sheep":[49.7,45,0.89],"flamingo":[49.8,50.2,1],"alpaca":[49.8,50.4,0.92],"kiwi":[53.2,48.5,0.97],"wolf":[49.8,45.2,0.99],"owl":[49.7,46,0.92],"deer":[49.7,40.9,0.88],"chameleon":[50.1,46.5,1.04]};
+  const FIT = {"eagle":[49.8,53,0.98],"rooster":[52.7,52.9,0.97],"bull":[49.8,47.8,0.81],"greycattle":[49.7,46,0.73],"bear":[49.7,50.5,1.04],"panda":[52,47.2,0.9],"crane":[44.7,61,1.04],"camel":[49.8,54,1.04],"fox":[49.8,46,0.94],"lynx":[49.7,46.6,0.79],"donkey":[49.8,46.5,0.92],"cow":[50,42,0.89],"moose":[49.8,50.2,0.81],"swan":[50,55.4,0.97],"puffin":[49.7,54.3,0.95],"reindeer":[49.8,48,0.83],"hedgehog":[49.7,52.5,1.02],"bison":[49.9,52.5,0.85],"dragon":[49.7,50.1,0.87],"goat":[49.7,42.6,0.95],"vancat":[49.8,50.5,0.95],"snowleopard":[49.7,47.3,1.04],"cheetah":[49.8,45.6,1.04],"markhor":[49.7,47,0.84],"tiger":[49.7,45.5,1.04],"dolphin":[49.8,52.6,0.89],"yak":[49.8,44.8,0.81],"takin":[49.8,47.1,0.98],"peacock":[49.8,48.3,1.03],"elephant":[49.8,47.8,0.94],"buffalo":[49.8,42.6,0.88],"orangutan":[49.7,48.9,1.04],"tapir":[49.8,47.3,1.02],"lion":[49.8,51,0.99],"giraffe":[49.8,46.4,1],"zebra":[49.7,46.5,0.97],"tortoise":[49.7,46.2,1.04],"lemur":[49.7,45.5,1.02],"polarbear":[49.7,46.3,1.02],"sheep":[49.7,45,0.89],"flamingo":[49.8,50.2,1],"alpaca":[49.8,50.4,0.92],"kiwi":[53.2,48.5,0.97],"wolf":[49.8,45.2,0.99],"owl":[49.7,46,0.92],"deer":[49.7,40.9,0.88],"chameleon":[50.1,46.5,1.04]};
   function svg(id = "eagle", mood = "happy", bg) {
     const d = DRAW[id] || DRAW.eagle;
     const f = FIT[id] || [50, 50, 0.9];
@@ -518,7 +573,7 @@
 
   // 메뉴 순서: 주요 언어는 유럽 → 아시아 → 중동, 세계 한 바퀴는 지역별
   const ORDER = "de fr es hu ru zh ja ar".split(" ");
-  const REGIONS = [["유럽", "it pt el nl sv da no fi et pl cy ka"], ["아시아", "tr kk fa ur hi bn ta th vi id"], ["아프리카", "sw zu yo"], ["아메리카·오세아니아", "kl nv ht qu mi"], ["옛말과 만든 말", "la grc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
+  const REGIONS = [["유럽", "it pt el nl sv da no fi et pl cy ka"], ["아시아", "tr kk fa ur hi bn bo dz ta th vi id ms"], ["아프리카", "kab sw zu yo mg"], ["아메리카·오세아니아", "kl nv ht qu mi"], ["옛말과 만든 말", "la grc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
   REGIONS.forEach((r) => ORDER.push(...r.codes));
   const rank = (c) => { const i = ORDER.indexOf(c.code); return i < 0 ? 999 : i; };
   LIST.sort((a, b) => rank(a) - rank(b));

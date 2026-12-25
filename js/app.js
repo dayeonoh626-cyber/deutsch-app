@@ -39,7 +39,7 @@
   const WL = { de: "Ä", fr: "É", hu: "Ő" }[L.code] || "A"; // 단어 고르기 버튼 글자
   const STORE = L.store;
   // 정답 입력칸 아래 특수문자 버튼 (언어별)
-  const SPECIAL_KEYS = { qu: ["ñ"], no: ["æ", "ø", "å"], pt: ["ã", "á", "à", "â", "é", "ê", "í", "ó", "ô", "õ", "ú", "ç"], it: ["à", "è", "é", "ì", "ò", "ù"], yo: ["ẹ", "ọ", "ṣ", "á", "à", "é", "è", "ẹ́", "ẹ̀", "í", "ì", "ó", "ò", "ọ́", "ọ̀", "ú", "ù", "ń"], cy: ["â", "ê", "î", "ô", "û", "ŵ", "ŷ"], et: ["ä", "ö", "õ", "ü", "š", "ž"], ht: ["è", "ò", "à", "È", "Ò"], mi: ["ā", "ē", "ī", "ō", "ū", "Ā", "Ō"], nv: ["ʼ", "ł", "á", "ą", "ą́", "é", "ę", "ę́", "í", "į", "į́", "ó", "ǫ", "ǫ́"], eo: ["ĉ", "ĝ", "ĥ", "ĵ", "ŝ", "ŭ", "Ĉ", "Ĝ", "Ŝ"], nl: ["ë", "é", "ï", "ö"], fi: ["ä", "ö", "å", "Ä", "Ö"], vi: ["ă", "â", "đ", "ê", "ô", "ơ", "ư", "á", "à", "ả", "ã", "ạ", "ế", "ề", "ệ", "ố", "ộ", "ớ", "ờ", "ợ", "ứ", "ừ", "ự", "í", "ì", "ị", "ú", "ụ", "ý"], tr: ["ç", "ğ", "ı", "ö", "ş", "ü", "Ç", "İ", "Ö", "Ş", "Ü"], da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
+  const SPECIAL_KEYS = { kab: ["č", "ḍ", "ɛ", "ǧ", "ɣ", "ḥ", "ṛ", "ṣ", "ṭ", "ẓ"], mg: ["à"], qu: ["ñ"], no: ["æ", "ø", "å"], pt: ["ã", "á", "à", "â", "é", "ê", "í", "ó", "ô", "õ", "ú", "ç"], it: ["à", "è", "é", "ì", "ò", "ù"], yo: ["ẹ", "ọ", "ṣ", "á", "à", "é", "è", "ẹ́", "ẹ̀", "í", "ì", "ó", "ò", "ọ́", "ọ̀", "ú", "ù", "ń"], cy: ["â", "ê", "î", "ô", "û", "ŵ", "ŷ"], et: ["ä", "ö", "õ", "ü", "š", "ž"], ht: ["è", "ò", "à", "È", "Ò"], mi: ["ā", "ē", "ī", "ō", "ū", "Ā", "Ō"], nv: ["ʼ", "ł", "á", "ą", "ą́", "é", "ę", "ę́", "í", "į", "į́", "ó", "ǫ", "ǫ́"], eo: ["ĉ", "ĝ", "ĥ", "ĵ", "ŝ", "ŭ", "Ĉ", "Ĝ", "Ŝ"], nl: ["ë", "é", "ï", "ö"], fi: ["ä", "ö", "å", "Ä", "Ö"], vi: ["ă", "â", "đ", "ê", "ô", "ơ", "ư", "á", "à", "ả", "ã", "ạ", "ế", "ề", "ệ", "ố", "ộ", "ớ", "ờ", "ợ", "ứ", "ừ", "ự", "í", "ì", "ị", "ú", "ụ", "ý"], tr: ["ç", "ğ", "ı", "ö", "ş", "ü", "Ç", "İ", "Ö", "Ş", "Ü"], da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
   const DEFAULTS = {
     xp: 0,
     today: { date: "", xp: 0 },
@@ -247,7 +247,7 @@
   }, true);
   // '발음' 켬/끔: 레슨의 단어·문장·조각에 읽는 법을 보일지 (언어별로 기억해요)
   const RTL = ["ar", "fa", "ur"].includes(L.code); // 오른쪽에서 왼쪽으로 쓰는 말
-  const TILE_LANGS = ["ja", "zh", "ru", "ar", "hi", "th", "ta", "ka", "bn", "sa", "fa", "grc", "kk", "ur", "el"], PRK = "mallang-pron-" + L.code;
+  const TILE_LANGS = ["ja", "zh", "ru", "ar", "hi", "th", "ta", "ka", "bn", "sa", "fa", "grc", "kk", "ur", "el", "bo", "dz"], PRK = "mallang-pron-" + L.code;
   const pronOn = () => localStorage.getItem(PRK) !== "off";
   const pronTg = () => (TILE_LANGS.includes(L.code) ? `<button type="button" class="pr-tg" aria-pressed="${pronOn()}">발음 ${pronOn() ? "켬" : "끔"}</button>` : "");
   document.documentElement.dataset.pron = pronOn() ? "on" : "off";
@@ -494,9 +494,10 @@
 
   /* 🧩 눌러서 쓰기: 섞인 조각을 차례로 눌러 문장을 만들어요 (키보드 없이) */
   function tileParts(text) {
-    const cjk = ["ja", "zh", "th"].includes(L.code), strip = (s) => s.replace(/[\s、。，！？!?.,;:：；؟،؛「」『』《》（）()"“”«»…—]/g, "");
+    const cjk = ["ja", "zh", "th"].includes(L.code), tib = ["bo", "dz"].includes(L.code), strip = (s) => s.replace(/[\s、。，！？!?.,;:：；؟،؛「」『』《》（）()"“”«»…—]/g, "");
     let ps;
-    if (!cjk) ps = text.split(/\s+/);
+    if (tib) ps = text.split(/[\u0f0b\u0f0d\s]+/);
+    else if (!cjk) ps = text.split(/\s+/);
     else if (window.Intl && Intl.Segmenter) ps = [...new Intl.Segmenter(L.code, { granularity: "word" }).segment(text)].map((x) => x.segment);
     else ps = [...text];
     ps = ps.map(strip).filter(Boolean);
@@ -505,9 +506,9 @@
     while (ps.length > 12) { // 너무 많으면 짧은 이웃끼리 붙여요
       let k = 0;
       for (let i = 1; i < ps.length - 1; i++) if (ps[i].length + ps[i + 1].length < ps[k].length + ps[k + 1].length) k = i;
-      ps.splice(k, 2, ps[k] + (cjk ? "" : " ") + ps[k + 1]);
+      ps.splice(k, 2, ps[k] + (cjk ? "" : tib ? "་" : " ") + ps[k + 1]);
     }
-    return { ps, sep: cjk || byChar ? "" : " ", byChar };
+    return { ps, sep: cjk || byChar ? "" : tib ? "་" : " ", byChar };
   }
   /* 문장 읽기: 단어장의 읽기로 한자를 가나로 바꿔요. 확실하지 않은 한자는 그대로 둬요 → [[글자, 읽기|null], ...] */
   let RIDX = null;
@@ -565,7 +566,7 @@
   const TCOLS = (n) => (n <= 6 ? n : n <= 10 ? Math.ceil(n / 2) : n <= 18 ? 6 : 7);
   const PADN = (n) => { for (let k = n < 3 ? 3 : 2; k < 9; k++) if (n + k >= 5 && (n + k) % TCOLS(n + k) === 0) return k; return 2; };
   function tilePad(text, input, onUse, onDone) {
-    const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي", hi: "कनमसतरलपहद", th: "กนมรสตลอวย", ta: "கதநமபரலவசட", ka: "აეიოურსლმნდვ", bn: "কতনমরলপবসহদ", sa: "कनमसतरलपहद", fa: "ابتدرسلمنوی", grc: "αειουλνρστκμ", kk: "аеиоуынлрстқмд", ur: "ابتدرسلمنویک", el: "αειουλνρστκμ" };
+    const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي", hi: "कनमसतरलपहद", th: "กนมรสตลอวย", ta: "கதநமபரலவசட", ka: "აეიოურსლმნდვ", bn: "কতনমরলপবসহদ", sa: "कनमसतरलपहद", fa: "ابتدرسلمنوی", grc: "αειουλνρστκμ", kk: "аеиоуынлрстқмд", ur: "ابتدرسلمنویک", el: "αειουλνρστκμ", bo: "ཀཁགངཆཇདནཔམརལས", dz: "ཀཁགངཆཇདནཔམརལས" };
     const extra = byChar ? shuffle([...EXTRA[L.code]].filter((c) => !ps.includes(c))).slice(0, PADN(ps.length)) : [];
     const all = shuffle(ps.map((t) => t).concat(extra)), box = document.createElement("div");
     let picked = [], mine = false;
@@ -1936,7 +1937,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
         if (k && !/\s/.test(k) && !WIDX.has(k)) WIDX.set(k, w);
       });
     }
-    (text.match(L.code === "hi" || L.code === "ta" ? /[\p{L}\p{M}]+/gu : /[\p{L}'’-]+/gu) || []).forEach((t) => {
+    (text.match(["hi", "ta"].includes(L.code) ? /[\p{L}\p{M}]+/gu : /[\p{L}'’-]+/gu) || []).forEach((t) => {
       const f = foldDe(t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, ""));
       // 기본형이 아니어도 비슷하게 (gehst → gehen, maisons → maison)
       // 짧은 단어는 정확히 같을 때만 (Ein → das Ei 같은 엉뚱한 뜻 막기)
