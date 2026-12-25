@@ -234,3 +234,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - **2026-12-25**: 사용자 "세계 한 바퀴의 언어들은 모두 같은 수준으로" → sv·pl·da 의 A1~C1, tr 의 A1 을 앱에서 뺌(파일은 js/data/{sv,pl,da,tr}/ 에 남아 있고 lang.js·sw.js 등록만 지움). 넷 다 첫마디(# hello+, 번호 LH-) 추가. 다음: la eo grc nv mi ht ka sa bn fa nl 11개 추가.
 - **2026-12-25**: 새 언어 11개(la eo grc nv mi ht ka sa bn fa nl) 가볍게 코스 추가. "크레올"은 아이티 크레올어로 봄. 나바호어는 확실한 표현만(상황 3개). 페르시아어 오른쪽→왼쪽, 고유 글자 언어는 읽기로 써도 정답. 상황이 없는 회화 칸은 숨김.
 - **2026-12-25**: 주요 8개 언어에 생활 회화 12개 상황(A1 6·A2 4·B1 2, 대화 24개) 추가(js/data/life/). ru·ar 에 친한 사이 회화 6개(js/data/native/ru.js, ar.js). 언어 메뉴 "세계 한 바퀴" 밑의 국기 줄은 사용자 요청으로 뺌.
+- 생활 단어 추가(vocab-a2-life.js, vocab-b1-life.js): 8개 언어 합계 1,256개. 집안 물건, 몸, 동식물, 놀이터, 교통, 하늘, 문장 부호, 수학, 무늬, 공예, 운동, 바다, 휴대폰.
