@@ -39,7 +39,7 @@
   const WL = { de: "Ä", fr: "É", hu: "Ő" }[L.code] || "A"; // 단어 고르기 버튼 글자
   const STORE = L.store;
   // 정답 입력칸 아래 특수문자 버튼 (언어별)
-  const SPECIAL_KEYS = { sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
+  const SPECIAL_KEYS = { da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
   const DEFAULTS = {
     xp: 0,
     today: { date: "", xp: 0 },
@@ -156,7 +156,7 @@
   document.body.append(langBack, langMenu);
   const isReady = (c) => L.READY.includes(c.code);
   const curLang = () => Mascots.byCode(L.code) || Mascots.LIST[0];
-  // 자주 쓰는 언어는 그대로, 나머지는 '더 많은 언어' 한 묶음으로
+  // 자주 쓰는 언어는 그대로, 나머지는 '세계 한 바퀴' 한 묶음으로
   const langRow = (c) => `<button class="lang-item${c.code === curLang().code ? " on" : ""}${isReady(c) ? "" : " soon-item"}" role="menuitem" data-lang-code="${c.code}">
         <span class="li-pic">${Mascots.svg(c.id, "happy", c.bg)}</span>
         <span class="li-txt"><b dir="auto">${c.native}</b><div class="muted">${c.flag} ${c.lang}</div></span>
@@ -167,9 +167,9 @@
     langMenu.innerHTML = Mascots.LIST.filter((c) => !c.more).map(langRow).join("") + `
       <button type="button" class="lang-item lang-more" aria-expanded="${open}" aria-controls="langMore">
         <span class="li-pic lm-globe" aria-hidden="true">🌍</span>
-        <span class="li-txt"><b>더 많은 언어</b><div class="muted">${more.map((c) => c.flag).join(" ")}</div></span>
+        <span class="li-txt"><b>세계 한 바퀴</b><div class="muted">${more.map((c) => c.flag).join(" ")}</div></span>
         <svg class="lm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="lang-sub" id="langMore" role="group" aria-label="더 많은 언어"${open ? "" : " hidden"}>${more.map(langRow).join("")}</div>`;
+      <div class="lang-sub" id="langMore" role="group" aria-label="세계 한 바퀴"${open ? "" : " hidden"}>${more.map(langRow).join("")}</div>`;
   }
   function openLangMenu(open) {
     if (open) { moreOpen = null; renderLangMenu(); }

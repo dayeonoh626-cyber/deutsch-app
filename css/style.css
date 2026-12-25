@@ -1979,7 +1979,7 @@ body.kb-typing.kb-open .wdock:has(.wd.on .umlauts:empty) + .wnav { padding-top: 
 .tone.hi { background: rgba(60, 90, 140, .12); color: #3C5A8C; }
 .msg .who .tone { margin-left: 0; }
 
-/* 언어 메뉴: 더 많은 언어 묶음 */
+/* 언어 메뉴: 세계 한 바퀴 묶음 */
 .lm-globe { display: grid; place-items: center; font-size: 21px; border-radius: 50%; background: #F1EEEA; }
 .lang-more .lm-arrow { color: #8A817A; margin-right: 3px; flex: none; transition: transform .2s; }
 .lang-more[aria-expanded="true"] .lm-arrow { transform: rotate(180deg); }

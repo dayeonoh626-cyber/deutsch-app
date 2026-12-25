@@ -146,6 +146,15 @@
         <path d="M24 80c14 9 38 9 52 0l1 7c-15 9-39 9-54 0z" fill="#D8344A"/><path d="M62 87l9-2 3 12-9 1z" fill="#D8344A"/>
         ${face(50, 54, 12, 75, m)}`;
     },
+    // 🦢 덴마크 · 백조(svane) Svend — 포근하고 여유로움 (빨간 목도리에 흰 십자)
+    swan(m) {
+      return `
+        <path d="M47 21q-2-9 5-12 0 5 3 7 1-4 5-5-1 7-5 11z" fill="#fff"/>
+        <ellipse cx="50" cy="51" rx="29" ry="31" fill="#fff"/><path d="M23 63c-9 3-12 12-8 20 6-1 11-5 14-10zM77 63c9 3 12 12 8 20-6-1-11-5-14-10z" fill="#F1EEF0"/>
+        <path d="M43 57q7-6 14 0l5 7q-12 9-24 0z" fill="#F2913D"/><path d="M42 57q8-9 16 0-3-2-8-2t-8 2z" fill="#2B2420"/>
+        <path d="M25 76c14 9 36 9 50 0l1 8c-15 9-37 9-52 0z" fill="#D0263C"/><path d="M61 82l10-2 3 13-10 1z" fill="#D0263C"/><path d="M63.5 86l9-1M66 81.500l1.500 12" stroke="#fff" stroke-width="2"/>
+        ${face(50, 47, 13, null, m)}${m === "wow" ? '<ellipse cx="50" cy="71" rx="3" ry="2.600" fill="#2B2420"/>' : ""}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -173,6 +182,7 @@
     { id: "moose", more: true, code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", more: true, code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
+    { id: "swan", more: true, code: "da", tts: "da-DK", native: "Dansk", name: "Svend", ko: "스벤", animal: "백조", flag: "🇩🇰", country: "덴마크", lang: "덴마크어", trait: "포근하고 여유로움", bg: "#FBE4E4", hello: "Hej! Jeg hedder Svend." },
   ];
 
   function svg(id = "eagle", mood = "happy", bg) {
