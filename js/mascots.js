@@ -155,6 +155,54 @@
         <path d="M25 76c14 9 36 9 50 0l1 8c-15 9-37 9-52 0z" fill="#D0263C"/><path d="M61 82l10-2 3 13-10 1z" fill="#D0263C"/><path d="M63.5 86l9-1M66 81.500l1.500 12" stroke="#fff" stroke-width="2"/>
         ${face(50, 47, 13, null, m)}${m === "wow" ? '<ellipse cx="50" cy="71" rx="3" ry="2.600" fill="#2B2420"/>' : ""}`;
     },
+    // 🐱 튀르키예 · 고양이 Pamuk — 새침하지만 다정함
+    vancat(m) {
+      return `
+        <path d="M24 38L22 13 42 24zM76 38L78 13 58 24z" fill="#fff"/><path d="M27 31l-1-11 9 6zM73 31l1-11-9 6z" fill="#FFC9C0"/>
+        <ellipse cx="50" cy="52" rx="31" ry="30" fill="#fff"/><path d="M38 23q12-6 24 0l-6 11q-6-3-12 0z" fill="#E9A15B"/>
+        <circle cx="37" cy="48" r="8" fill="#7CC7E8"/><circle cx="63" cy="48" r="8" fill="#F2B84B"/>
+        <path d="M47 57h6l-3 4z" fill="#F08A7C"/><path d="M50 61q-4 5-8 2M50 61q4 5 8 2" fill="none" stroke="#2B2420" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 77c15 9 37 9 52 0l1 8c-16 9-38 9-54 0z" fill="#D8343F"/><circle cx="50" cy="86" r="6" fill="#2E66B8"/><circle cx="50" cy="86" r="3.600" fill="#fff"/><circle cx="50" cy="86" r="1.800" fill="#2B2420"/>
+        ${face(50, 48, 13, null, m)}`;
+    },
+    // 🦧 인도네시아 · 오랑우탄 Budi — 느긋하고 잘 웃음
+    orangutan(m) {
+      return `
+        <path d="M50 14c-26 0-37 20-35 42 1 18 15 30 35 30s34-12 35-30c2-22-9-42-35-42z" fill="#C8622E"/><path d="M42 16q3-8 8-5 5-3 8 5z" fill="#C8622E"/>
+        <ellipse cx="25" cy="54" rx="10" ry="16" fill="#8A5A45"/><ellipse cx="75" cy="54" rx="10" ry="16" fill="#8A5A45"/>
+        <ellipse cx="50" cy="48" rx="23" ry="18" fill="#F0C6A4"/><ellipse cx="50" cy="65" rx="19" ry="14" fill="#F7D9BF"/><circle cx="47" cy="59" r="1.500" fill="#6B4433"/><circle cx="53" cy="59" r="1.500" fill="#6B4433"/>
+        ${face(50, 46, 11, 67, m)}`;
+    },
+    // 🦒 탄자니아·케냐 · 기린 Twiga — 밝고 넉살 좋음
+    giraffe(m) {
+      return `
+        <path d="M37 24L35 9M63 24l2-15" stroke="#B9783A" stroke-width="4" stroke-linecap="round"/><circle cx="35" cy="9" r="4.500" fill="#6B4433"/><circle cx="65" cy="9" r="4.500" fill="#6B4433"/>
+        <ellipse cx="20" cy="37" rx="10" ry="6" transform="rotate(20 20 37)" fill="#F3BF55"/><ellipse cx="80" cy="37" rx="10" ry="6" transform="rotate(-20 80 37)" fill="#F3BF55"/>
+        <path d="M50 18c-19 0-28 13-27 30 1 24 11 40 27 40s26-16 27-40c1-17-8-30-27-30z" fill="#F8CC66"/>
+        <path d="M44 21l10-1 3 8-8 4-7-4zM27 42l5-4 3 7-6 5zM73 42l-5-4-3 7 6 5z" fill="#C98438"/>
+        <ellipse cx="50" cy="71" rx="20" ry="16" fill="#FFE9BC"/><ellipse cx="44" cy="66" rx="2" ry="1.500" fill="#8A5A2B"/><ellipse cx="56" cy="66" rx="2" ry="1.500" fill="#8A5A2B"/>
+        ${face(50, 48, 14, 73, m)}`;
+    },
+    // 🐃 베트남 · 물소 Nghé — 성실하고 수줍음
+    buffalo(m) {
+      return `
+        <path d="M27 34C10 32 6 20 12 10c3 9 11 13 21 15zM73 34c17-2 21-14 15-24-3 9-11 13-21 15z" fill="#D9CDB8"/>
+        <ellipse cx="19" cy="46" rx="10" ry="6" transform="rotate(14 19 46)" fill="#5E626E"/><ellipse cx="81" cy="46" rx="10" ry="6" transform="rotate(-14 81 46)" fill="#5E626E"/>
+        <path d="M50 22c-20 0-28 13-27 29 1 22 11 36 27 36s26-14 27-36c1-16-7-29-27-29z" fill="#7B808E"/>
+        <path d="M24 28L50 8l26 20q-26 10-52 0z" fill="#EBCB86"/><path d="M24 28q26 10 52 0" fill="none" stroke="#C9A35A" stroke-width="2"/>
+        <ellipse cx="50" cy="71" rx="21" ry="15" fill="#C9C3C6"/><ellipse cx="43" cy="66" rx="2.600" ry="2" fill="#5E626E"/><ellipse cx="57" cy="66" rx="2.600" ry="2" fill="#5E626E"/>
+        ${face(50, 49, 14, 73, m)}`;
+    },
+    // 🦌 핀란드 · 순록 Poju — 조용하지만 듬직함
+    reindeer(m) {
+      return `
+        <path d="M37 26C30 20 26 14 27 5M30 15q-8 0-10-8M63 26c7-6 11-12 10-21M70 15q8 0 10-8" fill="none" stroke="#9A6F4A" stroke-width="4.500" stroke-linecap="round"/>
+        <ellipse cx="20" cy="42" rx="10" ry="6" transform="rotate(16 20 42)" fill="#A97C58"/><ellipse cx="80" cy="42" rx="10" ry="6" transform="rotate(-16 80 42)" fill="#A97C58"/>
+        <path d="M50 21c-20 0-28 13-27 29 1 21 11 35 27 35s26-14 27-35c1-16-7-29-27-29z" fill="#B98A64"/>
+        <ellipse cx="50" cy="68" rx="19" ry="15" fill="#F2E3D2"/><ellipse cx="50" cy="61" rx="5" ry="3.600" fill="#3A2B26"/>
+        <path d="M25 78c14 9 36 9 50 0l1 8c-15 9-37 9-52 0z" fill="#2E66B8"/><path d="M36 82.500v8M31 87h45" stroke="#fff" stroke-width="2.400"/>
+        ${face(50, 48, 14, 70, m)}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -182,6 +230,11 @@
     { id: "moose", more: true, code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", more: true, code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
+    { id: "reindeer", more: true, code: "fi", tts: "fi-FI", native: "Suomi", name: "Poju", ko: "포유", animal: "순록", flag: "🇫🇮", country: "핀란드", lang: "핀란드어", trait: "조용하지만 듬직함", bg: "#E0EBF7", hello: "Moi! Olen Poju." },
+    { id: "buffalo", more: true, code: "vi", tts: "vi-VN", native: "Tiếng Việt", name: "Nghé", ko: "응애", animal: "물소", flag: "🇻🇳", country: "베트남", lang: "베트남어", trait: "성실하고 수줍음", bg: "#E3F0DC", hello: "Xin chào! Mình là Nghé." },
+    { id: "giraffe", more: true, code: "sw", tts: "sw-KE", native: "Kiswahili", name: "Twiga", ko: "트위가", animal: "기린", flag: "🇹🇿", country: "탄자니아·케냐", lang: "스와힐리어", trait: "밝고 넉살 좋음", bg: "#FFF0CC", hello: "Jambo! Mimi ni Twiga." },
+    { id: "orangutan", more: true, code: "id", tts: "id-ID", native: "Bahasa Indonesia", name: "Budi", ko: "부디", animal: "오랑우탄", flag: "🇮🇩", country: "인도네시아", lang: "인도네시아어", trait: "느긋하고 잘 웃음", bg: "#FBE6D6", hello: "Halo! Aku Budi." },
+    { id: "vancat", more: true, code: "tr", tts: "tr-TR", native: "Türkçe", name: "Pamuk", ko: "파묵", animal: "고양이", flag: "🇹🇷", country: "튀르키예", lang: "터키어", trait: "새침하지만 다정함", bg: "#DDEFF3", hello: "Merhaba! Ben Pamuk." },
     { id: "swan", more: true, code: "da", tts: "da-DK", native: "Dansk", name: "Svend", ko: "스벤", animal: "백조", flag: "🇩🇰", country: "덴마크", lang: "덴마크어", trait: "포근하고 여유로움", bg: "#FBE4E4", hello: "Hej! Jeg hedder Svend." },
   ];
 

@@ -43,13 +43,15 @@ window.WORD_CATS = (function () {
       re: /(위|아래|앞|뒤|옆|안|밖|속|사이|가운데|근처|맞은편|건너편)(에|에서|으로|로|쪽)(\s|$)|왼쪽|오른쪽|동쪽|서쪽|남쪽|북쪽|방향|위치|위층|아래층|위로|아래로|똑바로|직진|모퉁이|가까이|멀리|구석|가장자리|꼭대기|안쪽|바깥|위쪽|아래쪽|위아래|앞뒤|좌우|가로|세로|수평|수직/ },
     { id: "verb", name: "🏃 기본 동사", ex: [], re: null, verb: true },
   ];
+  // "세계 한 바퀴" 가볍게 코스의 주제 (fun/<언어>.js 단어의 theme)
+  [["hello", "👋 첫마디"], ["slang", "🔥 슬랭·표현"], ["craft", "🎨 미술·공예"], ["hist", "🏛️ 역사·문화"], ["ai", "🤖 AI·디지털"]].forEach(([id, name]) => C.push({ id: "t-" + id, name, ex: [], theme: id }));
   const parts = (ko) => String(ko).replace(/\(.*?\)/g, "").split(/[,·/;]/).map((s) => s.trim()).filter(Boolean);
   C.forEach((c) => (c.exSet = new Set(c.ex)));
   const rawParts = (ko) => String(ko).split(/[,/;]/).map((s) => s.trim()).filter(Boolean);
   function catsOf(w) {
     const ps = parts(w.ko), raw = rawParts(w.ko), all = ps.join(" ");
-    if (/^[0-9]+$/.test(ps[0] || "")) return ["num"]; // 숫자 (예: "10, 열")
-    return C.filter((c) => (c.verb ? /다$/.test(ps[0] || "") && !/[한운은른인된]$/.test(ps[0]) : raw.some((p) => c.exSet.has(p)) || (c.re && c.re.test(all)) || (c.pre && ps.some((p) => c.pre.test(p))))).map((c) => c.id);
+    if (/^[0-9]+$/.test(ps[0] || "")) return ["num", ...(w.theme ? ["t-" + w.theme] : [])]; // 숫자 (예: "10, 열")
+    return C.filter((c) => (c.theme ? w.theme === c.theme : c.verb ? /다$/.test(ps[0] || "") && !/[한운은른인된]$/.test(ps[0]) : raw.some((p) => c.exSet.has(p)) || (c.re && c.re.test(all)) || (c.pre && ps.some((p) => c.pre.test(p))))).map((c) => c.id);
   }
   return { list: C, catsOf };
 })();

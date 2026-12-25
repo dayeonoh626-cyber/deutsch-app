@@ -1,29 +1,19 @@
-/* 폴란드어 재미 코스 */
+/* 폴란드어 가볍게 코스 */
 window.FUN_VOCAB(`
+# slang
 masakra|완전 망함, 대박|Ale masakra!|완전 망했다!
-żubr|들소|Żubr nie lubi selfie.|들소는 셀카를 안 좋아해요.
 pierogi|피에로기 (만두)|Ile pierogów zjadłeś?|피에로기 몇 개 먹었어?
-ogórek|오이|Ogórek kiszony leczy wszystko.|오이지는 만병통치약이에요.
 pączek|도넛, 꽃봉오리|W tłusty czwartek jem pięć pączków.|기름진 목요일에는 도넛을 다섯 개 먹어요.
 tłusty czwartek|도넛 먹는 날 (기름진 목요일)|Dziś tłusty czwartek, dieta jutro!|오늘은 도넛의 날, 다이어트는 내일!
 imieniny|이름 축일|Mam urodziny i imieniny – dwa torty!|생일도 있고 이름 축일도 있어요. 케이크가 두 개!
 kombinować|꼼수를 짜내다|Co ty kombinujesz?|너 무슨 꿍꿍이야?
 załatwić|어떻게든 해결하다|Spokojnie, ja to załatwię.|걱정 마, 내가 해결할게.
-przedwczoraj|그저께|Przedwczoraj byłem mądry.|그저께는 내가 똑똑했는데.
-kanapka|샌드위치 (작은 소파)|Kanapka leży na kanapie.|샌드위치가 소파 위에 있어요.
 śpioch|잠꾸러기|Wstawaj, śpiochu!|일어나, 잠꾸러기야!
 łasuch|단것 좋아하는 사람|Mój kot to łasuch.|우리 고양이는 먹보예요.
-leń|게으름뱅이|Mam dzisiaj lenia.|오늘은 게으름이 왔어요.
-guzdrała|꾸물이|Szybciej, guzdrało!|빨리, 꾸물아!
 gaduła|수다쟁이|Moja babcia to gaduła.|우리 할머니는 수다쟁이예요.
-bałaganiarz|어지르기 대장|W tym pokoju mieszka bałaganiarz.|이 방에는 어지르기 대장이 살아요.
-wariat|미치광이, 괴짜|Ty wariacie!|이 괴짜야!
-głuptas|바보 (귀엽게)|Mój ty głuptasie!|요 바보야!
 żabka|아기 개구리, 편의점 이름|Idę do Żabki po bułki.|빵 사러 '아기 개구리' 편의점에 가요.
-misiu|곰돌아 (애칭)|Misiu, gdzie są klucze?|곰돌아, 열쇠 어디 있어?
 kotku|고양아 (애칭)|Kotku, zrób herbatę.|자기야, 차 좀 끓여 줘.
 słoneczko|햇살아 (애칭)|Dzień dobry, słoneczko!|좋은 아침, 햇살아!
-kac|숙취|Kac i ogórki – stara przyjaźń.|숙취와 오이지는 오랜 친구예요.
 spoko|괜찮아, 좋아|Spoko, nie ma sprawy.|괜찮아, 문제없어.
 super|최고인|Jesteś super!|너 최고야!
 czad|끝내준다|Ale czad!|완전 끝내준다!
@@ -33,112 +23,130 @@ nuda|지루함|Nuda! Idziemy tańczyć.|지루해! 춤추러 가자.
 Ojej!|어머나!|Ojej, wylałem zupę!|어머나, 수프를 쏟았어!
 O rany!|세상에!|O rany, ale drogo!|세상에, 정말 비싸다!
 Kurczę!|에잇! (병아리)|Kurczę, znowu pada!|에잇, 또 비 와!
-Kurka wodna!|에구머니! (물닭)|Kurka wodna, zapomniałem kluczy!|에구머니, 열쇠를 깜빡했네!
-Fuj!|윽!|Fuj, co to jest?|윽, 이게 뭐야?
+Fuj!|윽!|Fuj, to jest za słone!|윽, 너무 짜!
 Mniam!|냠냠!|Mniam, pierogi!|냠냠, 피에로기다!
-Au!|아야!|Au, mój palec!|아야, 내 손가락!
-No nie!|말도 안 돼!|No nie, znowu poniedziałek!|말도 안 돼, 또 월요일이야!
-Serio?|진짜?|Serio? Kot umie gotować?|진짜? 고양이가 요리를 해?
+No nie!|말도 안 돼!|No nie, autobus odjechał!|말도 안 돼, 버스가 가 버렸어!
+Serio?|진짜?|Serio? Nie wiedziałam!|진짜? 몰랐어!
 Dawaj!|어서, 가자!|Dawaj, dasz radę!|어서, 넌 할 수 있어!
 Dasz radę!|넌 할 수 있어!|Jeszcze jeden pieróg, dasz radę!|피에로기 하나만 더, 넌 할 수 있어!
-miau|야옹|Kot robi miau.|고양이는 야옹 해요.
-hau|멍멍|Pies robi hau hau.|개는 멍멍 해요.
-kukuryku|꼬끼오|Kogut robi kukuryku.|수탉은 꼬끼오 해요.
-chrum|꿀꿀|Świnia robi chrum chrum.|돼지는 꿀꿀 해요.
-kwa|꽥꽥|Kaczka robi kwa kwa.|오리는 꽥꽥 해요.
-muu|음매|Krowa robi muu.|소는 음매 해요.
-kum kum|개굴개굴|Żaba robi kum kum.|개구리는 개굴개굴 해요.
-jeż|고슴도치|Nie przytulaj jeża.|고슴도치는 껴안지 마세요.
-ślimak|달팽이|Ślimak się spieszy.|달팽이가 서둘러요.
-żółw|거북이|Żółw wygrał wyścig.|거북이가 경주에서 이겼어요.
-leniwiec|나무늘보|W poniedziałek jestem leniwcem.|월요일이면 난 나무늘보예요.
-nosorożec|코뿔소 (코 뿔난 것)|W kuchni stoi nosorożec.|부엌에 코뿔소가 서 있어요.
-hipopotam|하마|Hipopotam tańczy w balecie.|하마가 발레를 해요.
-chrząszcz|딱정벌레 (발음 시험용)|Chrząszcz brzmi w trzcinie.|딱정벌레가 갈대밭에서 윙윙거려요.
-kaczka|오리|Kaczka czyta gazetę.|오리가 신문을 읽어요.
-bocian|황새|Bocian ma długie nogi.|황새는 다리가 길어요.
-smok|용|Smok wawelski zjadł za dużo.|바벨성의 용이 너무 많이 먹었어요.
-duch|유령|Duch zapomniał powiedzieć „buu".|유령이 '우' 하는 걸 깜빡했어요.
-czarownica|마녀|Czarownica ma nową miotłę.|마녀가 새 빗자루를 샀어요.
-kosmita|외계인|Kosmita pyta o drogę.|외계인이 길을 물어요.
-miotła|빗자루|Zaparkuj miotłę tutaj.|빗자루는 여기 세우세요.
-skarpetka|양말|Gdzie jest druga skarpetka?|양말 한 짝 어디 있지?
 nie mój cyrk, nie moje małpy|내 알 바 아님 (내 서커스도, 내 원숭이도 아님)|Kłócą się? Nie mój cyrk, nie moje małpy.|싸운다고? 내 알 바 아니야.
 bułka z masłem|식은 죽 먹기 (버터 바른 빵)|Ten test to bułka z masłem.|이 시험은 식은 죽 먹기예요.
 robić z igły widły|침소봉대 (바늘로 쇠스랑 만들기)|Nie rób z igły widły.|별것 아닌 걸 부풀리지 마.
 mieć muchy w nosie|심술 나다 (코에 파리가 있다)|Szef ma dziś muchy w nosie.|사장님이 오늘 심술이 났어요.
 nawijać makaron na uszy|거짓말로 속이다 (귀에 국수 감기)|Nie nawijaj mi makaronu na uszy!|나 속이려고 하지 마!
 dzielić skórę na niedźwiedziu|김칫국 마시다 (곰 가죽 나누기)|Nie dziel skóry na niedźwiedziu.|김칫국부터 마시지 마.
-spaść z księżyca|딴 세상 사람 같다 (달에서 떨어지다)|Spadłeś z księżyca?|너 달에서 떨어졌어?
 z deszczu pod rynnę|엎친 데 덮친 격 (비 피해 홈통 밑으로)|Trafiliśmy z deszczu pod rynnę.|엎친 데 덮친 격이었어요.
-gdzie raki zimują|혼쭐 (가재가 겨울 나는 곳)|Pokażę ci, gdzie raki zimują!|너 혼쭐날 줄 알아!
 co ma piernik do wiatraka|그게 무슨 상관이야 (생강빵과 풍차가 무슨 상관)|A co ma piernik do wiatraka?|그게 도대체 무슨 상관이야?
-wziąć nogi za pas|줄행랑치다 (다리를 허리띠에 끼다)|Kot wziął nogi za pas.|고양이가 줄행랑쳤어요.
 raz na ruski rok|어쩌다 한 번|Sprzątam raz na ruski rok.|청소는 어쩌다 한 번 해요.
 kupować kota w worku|보지도 않고 사다 (자루 속 고양이)|Nie kupuj kota w worku!|안 보고 덥석 사지 마!
 mądry Polak po szkodzie|소 잃고 외양간 고치기|No cóż, mądry Polak po szkodzie.|뭐, 소 잃고 외양간 고치기지.
+# craft
+dzieło sztuki|예술 작품|To prawdziwe dzieło sztuki!|진정한 예술 작품이에요!
+obraz|그림|Ten obraz bardzo mi się podoba.|이 그림이 정말 마음에 들어요.
+szkic|스케치|Najpierw robię szkic.|먼저 스케치를 해요.
+pędzel|붓|Potrzebuję cienkiego pędzla.|가는 붓이 필요해요.
+farba|물감|Farba jeszcze nie wyschła.|물감이 아직 안 말랐어요.
+rzeźba|조각|Rzeźba jest z drewna.|조각은 나무로 만들었어요.
+ceramika|도자기|Ceramika z Bolesławca jest niebieska.|볼레스와비에츠 도자기는 파란색이에요.
+glina|점토, 흙|Glina jest miękka.|점토가 부드러워요.
+haft|자수|Ten haft ma sto lat.|이 자수는 백 년 됐어요.
+wycinanka|종이 오리기 공예|Wycinanka przedstawia koguta.|종이 공예에 수탉이 있어요.
+plakat|포스터|Polski plakat jest znany na świecie.|폴란드 포스터는 세계적으로 유명해요.
+bursztyn|호박 (보석)|Kupiłam pierścionek z bursztynem.|호박 반지를 샀어요.
+bombka|유리 장식 공 (크리스마스)|Bombki maluje się ręcznie.|유리 장식 공은 손으로 색칠해요.
+rękodzieło|수공예품|Na rynku sprzedają rękodzieło.|광장에서 수공예품을 팔아요.
+# hist
+zamek|성, 지퍼|Zamek stoi na wzgórzu.|성은 언덕 위에 있어요.
+król|왕|Król mieszkał w Krakowie.|왕은 크라쿠프에 살았어요.
+królowa|여왕, 왕비|Królowa Jadwiga wspierała uniwersytet.|야드비가 여왕은 대학을 후원했어요.
+rycerz|기사|Rycerz nosił ciężką zbroję.|기사는 무거운 갑옷을 입었어요.
+średniowiecze|중세|Rynek pochodzi ze średniowiecza.|광장은 중세에 생겼어요.
+wiek|세기, 나이|Kościół jest z piętnastego wieku.|교회는 15세기 것이에요.
+powstanie|봉기|Muzeum opowiada o powstaniu.|박물관은 봉기 이야기를 들려줘요.
+niepodległość|독립|Polska odzyskała niepodległość w 1918 roku.|폴란드는 1918년에 독립을 되찾았어요.
+stare miasto|구시가지|Stare miasto odbudowano po wojnie.|구시가지는 전쟁 뒤에 다시 지었어요.
+hejnał|나팔 신호|Hejnał słychać co godzinę.|나팔 소리가 매시간 들려요.
+kopalnia soli|소금 광산|Kopalnia soli ma własną kaplicę.|소금 광산 안에는 예배당이 있어요.
+odkrycie|발견|To było wielkie odkrycie.|위대한 발견이었어요.
+astronom|천문학자|Kopernik był astronomem.|코페르니쿠스는 천문학자였어요.
+legenda|전설|Znasz legendę o smoku?|용의 전설을 알아?
+# ai
+sztuczna inteligencja|인공지능|Sztuczna inteligencja szybko tłumaczy.|인공지능은 빠르게 번역해요.
+model językowy|언어 모델|Model językowy pisze tekst.|언어 모델이 글을 써요.
+czatbot|챗봇|Zapytaj czatbota!|챗봇한테 물어봐!
+polecenie|지시문, 명령|Napisz jasne polecenie.|지시문을 분명하게 써.
+uczenie maszynowe|머신러닝 (기계 학습)|Uczenie maszynowe wymaga danych.|머신러닝에는 데이터가 필요해요.
+trenować model|모델을 학습시키다|Trenują nowy model.|새 모델을 학습시키고 있어요.
+algorytm|알고리즘|Algorytm wybiera następny film.|알고리즘이 다음 영상을 골라요.
+dane|데이터|Gdzie są moje dane?|내 데이터는 어디 있어요?
+robot|로봇|Robot odkurza podłogę.|로봇이 바닥을 청소해요.
+aplikacja|앱|Jakiej aplikacji używasz?|어떤 앱을 써?
+hasło|비밀번호|Nie pamiętam hasła.|비밀번호가 기억 안 나요.
+pobrać|내려받다|Możesz pobrać to za darmo.|무료로 내려받을 수 있어.
+zaktualizować|업데이트하다|Muszę zaktualizować telefon.|휴대폰을 업데이트해야 해요.
+sprawdzić źródło|출처를 확인하다|Zawsze sprawdzaj źródło.|항상 출처를 확인해.
 `);
 window.FUN_TALK(`
-P Dzień dobry, szefie!|Gdzie jest mój przysmak?|Chcę jechać na urlop.|Teraz czas na drzemkę.|Przyniosłem rybę.|Dostajesz awans!
-K szef|ryba|drzemka
-T Miau. Znowu spóźnienie.
-M Przepraszam, szefie.|Bardzo przepraszam, szefie|Przepraszam
-T Gdzie jest mój przysmak?
-M Tu jest ryba.|Proszę, oto ryba|Proszę, ryba
-T Dobrze. Czego chcesz?
-M Chcę jechać na urlop.|Chcę urlop|Chcę iść na urlop
-T Dobrze. Teraz idę spać.
-M Dobranoc, szefie!|Miłych snów, szefie
-P Jestem z Marsa.|Czy to jest Ziemia?|Co to jest?|To jest do jedzenia.|Kto jest waszym szefem?|Gdzie można zaparkować statek kosmiczny?
-K Ziemia|Mars|jeść
-T Dzień dobry! Czy to jest Ziemia?
-M Tak, witamy na Ziemi!|Witamy na Ziemi|Tak, witaj na Ziemi
-T Jestem z Marsa. A ty?
-M Jestem z Korei.|Ja jestem z Korei|Z Korei
-T Czy to małe zwierzę jest waszym szefem?
-M Nie, to jest kot.|Nie, to kot
-T Jestem głodny. Czy mogę to zjeść?
-M Nie! To mój telefon.|Nie, to jest mój telefon
-P Ile kosztuje ta skarpetka?|To za drogo!|Dlaczego jest tylko jedna?|Ona jest bardzo wyjątkowa.|Czy może być taniej?|To moja ostatnia cena!
-K skarpetka|drogi|tylko jedna
-T Zapraszam! Proszę zobaczyć tę skarpetkę!
-M Ile kosztuje?|Ile to kosztuje|Ile kosztuje ta skarpetka
-T Milion. Jest bardzo wyjątkowa.
-M To za drogo!|Za drogo|To jest za drogie
-T Król nosił tę skarpetkę!
-M Ale dlaczego jest tylko jedna?|Dlaczego jest tylko jedna|A dlaczego tylko jedna
-T Hm… no dobrze, proszę ją wziąć.
-M Dziękuję, do zobaczenia!|Dziękuję, do widzenia|Dzięki, do zobaczenia
-P Czy ktoś tu jest?|Nie bój się.|Mam trzysta lat.|W nocy jesteś za głośno.|Twoja kolej na zmywanie.|Zgaś światło, proszę.
-K duch|głośno|zmywać
-T Buuu… Jestem duchem!
-M Cześć, jestem Mina.|Cześć, mam na imię Mina
-T Nie boisz się?
-M Nie, chce mi się spać.|Nie, tylko chce mi się spać|Nie boję się, chce mi się spać
-T Mieszkam tu od trzystu lat.
-M To twoja kolej na zmywanie!|W takim razie ty zmywasz|Więc ty zmywasz
-T Jestem duchem. Nie mam rąk!
-M Dobranoc i bądź cicho!|Dobranoc, bądź cicho|Dobranoc, tylko cicho
-P Skąd to spóźnienie?|Spotkałem pingwina.|Pies zjadł moją pracę domową.|To nieprawda.|Przysięgam!|Jutro przyjdę wcześnie.
-K pingwin|praca domowa|spóźnienie
-T Znowu spóźnienie! Co się stało?
-M W autobusie był pingwin.|Był pingwin w autobusie|W autobusie siedział pingwin
-T Pingwin? A gdzie jest praca domowa?
-M Pingwin zjadł moją pracę domową.|Pingwin zjadł pracę domową
-T Pingwiny jedzą ryby.
-M Ten pingwin jest wegetarianinem.|Ten pingwin to wegetarianin
-T Proszę usiąść.
-M Dziękuję. Jutro przyjdę wcześnie.|Dziękuję, jutro będę wcześnie
-P Miło cię poznać!|Jakie masz hobby?|To jest moja kaczka.|Kiedy bierzemy ślub?|Niestety muszę już iść.|Dzwonił mój kot.
-K kaczka|hobby|dzwonić
-T Cześć! To jest moja kaczka.
-M Cześć, miło cię poznać.|Cześć, miło mi
-T Jakie masz hobby?
-M Lubię czytać książki.|Lubię czytać|Bardzo lubię czytać
-T Moja kaczka też lubi książki! Kiedy bierzemy ślub?
-M Przepraszam, ale muszę już iść.|Niestety muszę już iść|Przepraszam, muszę iść
-T Już? Dlaczego?
-M Dzwonił mój kot.|Mój kot dzwonił|Kot dzwonił
+P Poproszę kawę.|Ile to kosztuje?|Czy można zapłacić kartą?|Co pan poleca?|Pyszne!|Poproszę rachunek.
+K kawa|mleko|ciasto
+T Dzień dobry! Co podać?
+M Poproszę kawę.|Kawę poproszę|Jedną kawę poproszę
+T Z mlekiem?
+M Tak, trochę.|Tak, poproszę trochę|Tak, odrobinę
+T Coś jeszcze?
+M Poproszę też ciasto.|I ciasto poproszę|Jeszcze ciasto poproszę
+T Proszę bardzo. Smacznego!
+M Dziękuję!|Dziękuję bardzo
+P Miło cię poznać!|Co lubisz robić?|Lubię muzykę.|Naprawdę?|Super!|Do zobaczenia!
+K imię|Korea|weekend
+T Cześć! Jak masz na imię?
+M Mam na imię Mina. A ty?|Jestem Mina, a ty|Mina, a ty
+T Jestem Alex. Skąd jesteś?
+M Jestem z Korei.|Z Korei
+T Super! Podoba ci się tutaj?
+M Tak, bardzo mi się podoba.|Tak, bardzo
+T Spotkamy się w weekend?
+M Chętnie, do zobaczenia w sobotę!|Tak, do zobaczenia w sobotę|Dobrze, w sobotę
+P Poproszę jeden bilet.|Czy można robić zdjęcia?|Kto namalował ten obraz?|Kolory są piękne.|Lubię rzeźby.|Gdzie jest sklep z pamiątkami?
+K obraz|niebieski|kolor
+T Który obraz podoba się pani najbardziej?
+M Podoba mi się ten niebieski obraz.|Ten niebieski obraz|Ten niebieski
+T Mnie też! Dlaczego?
+M Kolory są takie piękne.|Kolory są bardzo piękne|Bo kolory są piękne
+T Wie pani, kto jest autorem?
+M Nie, nie wiem.|Nie wiem
+T Ten obraz ma sto lat.
+M O, to niesamowite!|Niesamowite|Wow, niesamowite
+P Czy to pani praca?|To ręczna robota.|Z czego to jest zrobione?|Bardzo ładne.|Chcę się tego nauczyć.|Ostrożnie, łatwo się tłucze.
+K kubek|robić|zielony
+T Czy to pierwszy raz?
+M Tak, pierwszy raz.|Tak, to pierwszy raz
+T Co chce pani zrobić?
+M Chcę zrobić kubek.|Kubek|Chciałabym zrobić kubek|Chciałbym zrobić kubek
+T Dobrze. Proszę zmoczyć ręce.
+M Tak?|W ten sposób|O tak
+T Idealnie! Jaki kolor?
+M Wybieram zielony.|Zielony|Poproszę zielony
+P Kiedy to zbudowano?|Kto to zbudował?|Co się tutaj stało?|To naprawdę stare.|Czy jest zwiedzanie z przewodnikiem?|O której zamykacie?
+K zamek|stary|król
+T Ten zamek ma pięćset lat.
+M O, jaki stary!|Wow, jaki stary|Jest naprawdę stary
+T Czy są pytania?
+M Kto tu mieszkał?|A kto tu mieszkał
+T Król z rodziną.
+M Czy można wejść do środka?|Można wejść do środka|Czy można wejść
+T Tak, ale bez zdjęć.
+M Rozumiem, dziękuję.|Dobrze, dziękuję
+P Zapytajmy AI.|Jak działa ta aplikacja?|Nie pamiętam hasła.|Czy jest wifi?|Przetłumacz mi to.|Bateria mi padła.
+K tłumaczyć|codziennie|sprawdzać
+T Używasz AI?
+M Tak, codziennie.|Tak, używam codziennie
+T Do czego?
+M Do tłumaczenia.|Używam do tłumaczenia
+T Zawsze ma rację?
+M Nie, czasem się myli.|Nie zawsze|Nie, czasami się myli
+T I co wtedy robisz?
+M Sprawdzam jeszcze raz.|Sprawdzam ponownie
 `);
 window.NATIVE_GRAM(`
 = pl-f-tiny | 🐣 | 뭐든지 귀엽게 줄이기 | -ek, -ka, -ko | FUN
@@ -186,26 +194,26 @@ c żaba의 첫소리는? | 개구리 | 쥬 | 즈 ; 츠 ; 드 | ż = rz
 w 딱정벌레: ch-rz-ą-___ | 마지막 네 글자 | szcz | sz + cz
 w 강: ___eka | 강 (쥬 소리) | rz | rzeka
 w 학교: ___koła | 학교 (슈 소리) | sz | szkoła
-= pl-f-excuse | 🐧 | 변명의 기술 | 과거형과 muszę | FUN
-h 어제 있었던 일로 둘러대기
-p 과거형은 누가 했는지에 따라 끝이 달라져요.
-t 누가|먹었다
-r pies (남성)|zjadł
-r kaczka (여성)|zjadła
-r zwierzę (중성)|zjadło
-r 나 (남자 / 여자)|zjadłem / zjadłam
-x Pies zjadł moją pracę domową. | 개가 제 숙제를 먹었어요.
-h 빠져나가기: muszę
-x Muszę iść. Dzwonił mój kot. | 가야 해요. 고양이가 전화했어요.
-! muszę 뒤에는 동사 원형!
-c Pies ___ moją pracę domową. | 개가 숙제를 먹었어요. | zjadł | zjadła ; zjadło ; zjeść | pies는 남성
-c Kaczka ___ mój bilet. | 오리가 제 표를 먹었어요. | zjadła | zjadł ; zjadło ; zjadłem | kaczka는 여성
-c Muszę już ___. | 이제 가야 해요. | iść | idę ; szedł ; idzie | muszę + 원형
-c Kot ___ do mnie. | 고양이가 저한테 전화했어요. | dzwonił | dzwoniła ; dzwoniło ; dzwonić | kot는 남성
-c To nie ja, to ___! | 제가 아니라 고양이예요! | kot | kota ; kotem ; kotu | to 뒤는 기본형
-c Czarownica ___ miotłę. | 마녀가 빗자루를 샀어요. | kupiła | kupił ; kupiło ; kupić | czarownica는 여성
-c Smok ___ za dużo. | 용이 너무 많이 먹었어요. | zjadł | zjadła ; zjadło ; je | smok은 남성
-w ___ już iść. | 이제 가야 해요. | Muszę | muszę = 나는 ~해야 한다
-w Pingwin ___ rybę. (zjeść) | 펭귄이 생선을 먹었어요. | zjadł | 남성 과거
-w Żaba ___ muchę. (zjeść) | 개구리가 파리를 먹었어요. | zjadła | 여성 과거
+= pl-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 여행 가서 바로 쓰는 틀
+t 틀|뜻
+r Poproszę …|… 주세요
+r Gdzie jest …?|…는 어디예요?
+r Chcę …|…하고 싶어요
+r Czy można …?|…해도 돼요?
+x Poproszę kawę. | 커피 주세요.
+x Gdzie jest zamek? | 성은 어디예요?
+h chcę, można 뒤에는 동사 원형
+x Chcę zrobić kubek. | 컵을 만들고 싶어요.
+! Poproszę 뒤에서는 -a로 끝나는 말이 -ę로 바뀌어요: kawa → kawę.
+c ___ kawę. | 커피 주세요. | Poproszę | Gdzie ; Można ; Jest | 주세요 = poproszę
+c Poproszę ___. | 커피 주세요. | kawę | kawa ; kawy ; kawie | -a → -ę
+c ___ jest zamek? | 성은 어디예요? | Gdzie | Kto ; Co ; Kiedy | 어디 = gdzie
+c ___ zrobić kubek. | 컵을 만들고 싶어요. | Chcę | Jest ; Gdzie ; Mam | 하고 싶다 = chcę
+c Czy ___ robić zdjęcia? | 사진 찍어도 돼요? | można | jest ; chcę ; mam | 해도 되나 = można
+c Chcę się ___ polskiego. | 폴란드어를 배우고 싶어요. | uczyć | uczę ; uczył ; uczy | chcę + 원형
+c ___ to kosztuje? | 얼마예요? | Ile | Gdzie ; Kto ; Kiedy | Ile to kosztuje?
+w ___ rachunek. | 계산서 주세요. | Poproszę | 주세요
+w ___ jest muzeum? | 박물관은 어디예요? | Gdzie | 어디
+w Czy ___ wejść? | 들어가도 돼요? | można | 해도 되나
 `);

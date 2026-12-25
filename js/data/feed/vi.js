@@ -1,0 +1,8 @@
+/* 피드 기본 게시물 — 베트남어 (직접 쓴 창작 글 · 실제 인물 아님) */
+window.FEED_SEED = { lang: "vi", posts: [
+{"id":"vi1","topic":"food","u":"an.sang.di","loc":"Hà Nội","img":"late_night_ramen","likes":9120,"t":"Trời lạnh, phở nóng. Không cần gì thêm 🍜","ko":"날은 춥고 쌀국수는 뜨거워. 더 필요한 게 없어 🍜","sl":[["phở nóng","뜨거운 쌀국수","nóng = 뜨거운"],["Không cần gì thêm","더 필요한 게 없다","cần = 필요하다"]],"c":[["doi.bung","Cho mình một tô!","나도 한 그릇!",430]]},
+{"id":"vi2","topic":"life","u":"ca.phe.via.he","loc":"TP. Hồ Chí Minh","img":"morning_coffee_bed","likes":6480,"t":"Cà phê sữa đá trước, nói chuyện sau ☕","ko":"아이스 연유 커피 먼저, 얘기는 나중에 ☕","sl":[["trước","먼저","앞, 먼저"],["nói chuyện sau","얘기는 나중에","sau = 뒤, 나중"]],"c":[["buon.ngu.qua","Đúng rồi!","맞아!",210]]},
+{"id":"vi3","topic":"travel","u":"di.choi.nhe","loc":"Hội An","img":"night_walk_city","likes":8350,"t":"Tối nay cả phố sáng đèn lồng. Đi bộ thôi! 🏮","ko":"오늘 밤 온 거리가 등불로 환해. 걷자! 🏮","sl":[["đèn lồng","등불","호이안의 상징"],["Đi bộ thôi","걷자","thôi = ~하자"]],"c":[["thich.chup.anh","Đẹp quá!","정말 예쁘다!",300]]},
+{"id":"vi4","topic":"art","u":"gom.nho","loc":"Bát Tràng","img":"flea_market","likes":2760,"t":"Cái bát đầu tiên của mình hơi méo, nhưng rất đáng yêu 🎨","ko":"내 첫 그릇은 좀 찌그러졌지만 정말 사랑스러워 🎨","sl":[["đầu tiên","첫 번째의","첫"],["hơi méo","조금 찌그러진","hơi = 조금"]],"c":[["thich.gom","Giỏi quá!","잘했다!",140]]},
+{"id":"vi5","topic":"tech","u":"hoc.cung.ai","loc":"Đà Nẵng","img":"laptop_cafe","likes":2390,"t":"AI dịch nhanh, nhưng mình vẫn kiểm tra lại 🤖","ko":"AI는 번역이 빠르지만 난 그래도 다시 확인해 🤖","sl":[["vẫn","여전히, 그래도","동사 앞에"],["kiểm tra lại","다시 확인하다","lại = 다시"]],"c":[["ban.hoc","Chuẩn luôn!","완전 맞는 말!",90]]}
+] };

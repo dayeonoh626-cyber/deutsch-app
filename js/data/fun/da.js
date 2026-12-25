@@ -1,28 +1,19 @@
-/* 덴마크어 재미 코스 */
+/* 덴마크어 가볍게 코스 */
 window.FUN_VOCAB(`
+# slang
 hygge|포근하고 아늑한 시간|Lys, kage og hygge!|촛불, 케이크, 그리고 휘게!
 råhygge|제대로 휘게하다|Vi råhygger hele weekenden.|우리는 주말 내내 제대로 휘게해요.
 fredagsslik|금요일에 먹는 사탕|Børnene venter på fredagsslik.|아이들은 금요일 사탕을 기다려요.
 kagemand|사람 모양 생일 케이크|Hvem spiser kagemandens hoved?|케이크 사람의 머리는 누가 먹어?
-kagekone|여자 모양 생일 케이크|Først skærer vi halsen over på kagekonen!|먼저 케이크 아가씨의 목부터 잘라요!
 wienerbrød|데니시 페이스트리 (빈 빵)|I Danmark hedder det wienerbrød.|덴마크에서는 그걸 '빈 빵'이라고 불러요.
 rødgrød med fløde|크림 얹은 빨간 과일죽 (발음 시험용)|Kan du sige rødgrød med fløde?|'뢰그뢰 메 플뢰'라고 말할 수 있어?
-pålægschokolade|빵에 얹는 납작 초콜릿|Pålægschokolade er morgenmad!|빵 초콜릿은 아침밥이에요!
 smørrebrød|덴마크식 오픈 샌드위치|Smørrebrød spiser man med kniv og gaffel.|스뫼레브뢰는 칼과 포크로 먹어요.
 koldskål|차가운 버터밀크 디저트|Om sommeren lever jeg af koldskål.|여름에는 콜드스콜로 버텨요.
-tandsmør|이 자국이 날 만큼 두꺼운 버터|Mere smør! Jeg vil have tandsmør.|버터 더! 이 자국 날 만큼 발라 줘.
-snegl|달팽이, 달팽이 빵|Jeg spiser en snegl hver morgen.|나는 매일 아침 달팽이(빵)를 먹어요.
 kanelsnegl|시나몬 롤 (계피 달팽이)|En kanelsnegl, tak!|시나몬 롤 하나 주세요!
-arbejdsglæde|일하는 기쁨|Mandag og arbejdsglæde? Ha!|월요일에 일하는 기쁨이라고? 하!
+arbejdsglæde|일하는 기쁨|Arbejdsglæde er vigtigt i Danmark.|덴마크에서는 일하는 기쁨을 중요하게 여겨요.
 sofahygge|소파에서 뒹굴기|I aften står den på sofahygge.|오늘 밤은 소파에서 뒹굴기예요.
-døgenigt|게으름뱅이|Stå op, din døgenigt!|일어나, 이 게으름뱅이야!
-fjollehoved|바보, 장난꾸러기|Dit lille fjollehoved!|요 장난꾸러기!
-fjols|바보|Jeg er et fjols, jeg glemte nøglen.|난 바보야, 열쇠를 깜빡했어.
-klovn|광대, 웃긴 애|Du er en klovn!|너 진짜 웃긴다!
-skattebasse|우리 보물|Godnat, skattebasse.|잘 자, 우리 보물.
 syvsover|잠꾸러기|Min søster er en syvsover.|내 동생은 잠꾸러기예요.
 lyseslukker|분위기 깨는 사람 (불 끄는 사람)|Vær nu ikke en lyseslukker!|분위기 깨지 마!
-frisk pust|신선한 바람|Du er et frisk pust!|넌 신선한 바람 같아!
 morgensur|아침에 심술 난|Tal ikke til hende, hun er morgensur.|말 걸지 마, 아침이라 심술 났어.
 tømmermænd|숙취 (목수들)|Av, jeg har tømmermænd.|아야, 머릿속에 목수들이 있어. (숙취야.)
 kanongod|끝내주게 좋은|Filmen var kanongod!|영화 끝내줬어!
@@ -30,118 +21,131 @@ fed|멋진, 뚱뚱한|Hvor er det fedt!|완전 멋지다!
 mega|완전, 엄청|Det er mega sjovt.|완전 재밌어.
 sej|멋진, 질긴|Du er sej!|너 멋지다!
 nederen|별로인, 김빠지는|Øv, det er nederen.|에이, 김빠진다.
-klam|축축하고 징그러운|Ad, hvor klamt!|윽, 징그러워!
-tosset|정신 나간|Er du tosset?|너 정신 나갔어?
 skør|미친, 깨지기 쉬운|Du er lidt skør, men sød.|넌 좀 미쳤지만 귀여워.
 Øv!|에이, 아쉬워!|Øv, det regner igen!|에이, 또 비 와!
 Ups!|앗!|Ups, det var din kop!|앗, 네 컵이었네!
-Av!|아야!|Av, min tå!|아야, 내 발가락!
-Ad!|윽!|Ad, der er en snegl i salaten!|윽, 샐러드에 달팽이가 있어!
 Uha!|어머, 무서워!|Uha, hvad var det?|으, 방금 뭐였어?
 Hold da op!|세상에!|Hold da op, hvor er den stor!|세상에, 정말 크다!
 Nå!|아 그렇구나, 자!|Nå! Skal vi gå?|자! 갈까?
 Nårh ja!|아 맞다!|Nårh ja, det glemte jeg!|아 맞다, 깜빡했어!
 Kom så!|가자, 힘내!|Kom så, Danmark!|힘내라, 덴마크!
 Pyt!|괜찮아, 그까짓 거!|Pyt med det!|그까짓 거 괜찮아!
-Så for søren!|에잇, 젠장!|Så for søren, bussen kørte!|에잇, 버스 가 버렸네!
-Tillykke!|축하해!|Tillykke, du overlevede mandagen!|축하해, 월요일을 살아남았네!
-miav|야옹|Katten siger miav.|고양이는 야옹 해요.
-vov|멍멍|Hunden siger vov vov.|개는 멍멍 해요.
-kykeliky|꼬끼오|Hanen siger kykeliky.|수탉은 꼬끼오 해요.
-øf|꿀꿀|Grisen siger øf øf.|돼지는 꿀꿀 해요.
-rap|꽥꽥|Anden siger rap rap.|오리는 꽥꽥 해요.
-muh|음매|Koen siger muh.|소는 음매 해요.
-pip|삐약, 찍찍|Kyllingen siger pip.|병아리는 삐약 해요.
-næsehorn|코뿔소 (코 뿔)|Der står et næsehorn i køkkenet.|부엌에 코뿔소가 서 있어요.
-flodhest|하마 (강의 말)|Flodhesten danser ballet.|하마가 발레를 해요.
-skildpadde|거북이 (방패 두꺼비)|Skildpadden vandt løbet.|거북이가 경주에서 이겼어요.
-dovendyr|나무늘보 (게으른 동물)|Om mandagen er jeg et dovendyr.|월요일이면 난 나무늘보예요.
-bæltedyr|아르마딜로 (벨트 동물)|Bæltedyret ruller sig sammen.|아르마딜로가 몸을 말아요.
-vaskebjørn|라쿤 (빨래 곰)|Vaskebjørnen stjal min mad.|라쿤이 내 음식을 훔쳤어요.
-næbdyr|오리너구리 (부리 동물)|Er et næbdyr en and?|오리너구리는 오리야?
-flagermus|박쥐 (퍼덕이는 쥐)|Flagermusen sover med hovedet nedad.|박쥐는 거꾸로 매달려 자요.
-støvsuger|진공청소기 (먼지 빠는 것)|Katten hader støvsugeren.|고양이는 청소기를 싫어해요.
-nisse|집 요정|Nissen vil have risengrød.|니세는 쌀죽을 원해요.
-trold|트롤|Trolden bor under broen.|트롤은 다리 밑에 살아요.
-havfrue|인어|Den lille havfrue er meget lille.|인어공주 동상은 아주 작아요.
-spøgelse|유령|Spøgelset glemte at sige bøh.|유령이 '우' 하는 걸 깜빡했어요.
-rumskib|우주선|Hvor parkerer man et rumskib?|우주선은 어디에 주차해요?
-sok|양말|Hvor er min anden sok?|내 양말 한 짝 어디 갔지?
+Tillykke!|축하해!|Tillykke med fødselsdagen!|생일 축하해!
 der er ingen ko på isen|급할 것 없다 (얼음 위에 소 없음)|Bare rolig, der er ingen ko på isen.|걱정 마, 급할 것 없어.
 ugler i mosen|수상한 낌새 (늪의 부엉이)|Der er ugler i mosen.|뭔가 수상해요.
-at have rotter på loftet|제정신이 아니다 (다락에 쥐가 있다)|Han har rotter på loftet.|그는 제정신이 아니에요.
-at gå agurk|미쳐 날뛰다 (오이가 되다)|Publikum gik agurk!|관객이 열광했어요!
 at sluge en kamel|싫은 걸 억지로 받아들이다 (낙타 삼키기)|Vi måtte sluge en kamel.|우리는 울며 겨자 먹기로 받아들였어요.
-det blæser en halv pelikan|바람이 엄청 분다 (펠리컨 반 마리만큼)|Tag hue på, det blæser en halv pelikan!|모자 써, 바람이 엄청 불어!
 klap lige hesten|진정해 (말을 토닥여)|Klap lige hesten, vi har god tid.|진정해, 시간 많아.
 så er den ged barberet|일이 다 끝났다 (염소 면도 끝)|Sådan! Så er den ged barberet.|좋아! 이제 다 끝났다.
 at træde i spinaten|실수하다 (시금치를 밟다)|Ups, jeg trådte i spinaten.|앗, 내가 실수했네.
-at have en pind i øret|못 알아듣다 (귀에 막대가 있다)|Har du en pind i øret?|너 귀에 뭐 들어갔어?
 at slå to fluer med ét smæk|일석이조 (파리 두 마리 한 방에)|Vi slår to fluer med ét smæk.|일석이조예요.
 at købe katten i sækken|보지도 않고 사다 (자루 속 고양이)|Køb ikke katten i sækken!|안 보고 덥석 사지 마!
-halvtreds|50 (세 번째 반 곱하기 스물)|Halvtreds? Hvem fandt på det?|50이 '할트레스'라고? 누가 생각해 낸 거야?
+# craft
+et kunstværk|예술 작품|Sikke et smukt kunstværk!|정말 아름다운 작품이네요!
+et maleri|그림 (물감)|Maleriet hænger i stuen.|그림은 거실에 걸려 있어요.
+en skitse|스케치|Jeg laver først en skitse.|먼저 스케치를 해요.
+en pensel|붓|Jeg mangler en tynd pensel.|가는 붓이 필요해요.
+en skulptur|조각|Skulpturen står i haven.|조각은 정원에 있어요.
+keramik|도자기|Vi går til keramik om tirsdagen.|우리는 화요일마다 도자기를 배워요.
+ler|점토, 흙|Leret er blødt.|점토가 부드러워요.
+porcelæn|자기, 도자기 그릇|Dansk porcelæn er tit blåt og hvidt.|덴마크 자기는 파랗고 흰 것이 많아요.
+at strikke|뜨개질하다|Jeg strikker en sweater.|나는 스웨터를 떠요.
+at væve|천을 짜다|Hun lærer at væve.|그녀는 천 짜는 법을 배워요.
+at hækle|코바늘뜨기하다|Min mormor kan hækle.|우리 외할머니는 코바늘뜨기를 하세요.
+møbeldesign|가구 디자인|Dansk møbeldesign er berømt.|덴마크 가구 디자인은 유명해요.
+et værksted|작업실, 공방|Værkstedet ligger i kælderen.|공방은 지하에 있어요.
+håndlavet|손으로 만든|Koppen er håndlavet.|이 컵은 손으로 만들었어요.
+# hist
+en viking|바이킹|Vikingerne sejlede langt.|바이킹은 멀리까지 항해했어요.
+en runesten|룬 문자 비석|Runestenen står i Jelling.|룬 비석은 옐링에 있어요.
+et kongerige|왕국|Danmark er et gammelt kongerige.|덴마크는 오래된 왕국이에요.
+et slot|성|Kronborg er et berømt slot.|크론보르는 유명한 성이에요.
+en konge|왕|Kongen bor i København.|왕은 코펜하겐에 살아요.
+en dronning|여왕, 왕비|Dronningen malede også billeder.|여왕은 그림도 그렸어요.
+middelalderen|중세|Byen er fra middelalderen.|그 도시는 중세에 생겼어요.
+et århundrede|세기, 100년|Huset er tre århundreder gammelt.|집은 300년 됐어요.
+et eventyr|동화, 모험|H.C. Andersen skrev mange eventyr.|안데르센은 동화를 많이 썼어요.
+et flag|깃발|Det danske flag hedder Dannebrog.|덴마크 국기는 단네브로라고 해요.
+en havn|항구|Den gamle havn hedder Nyhavn.|옛 항구 이름은 뉘하운이에요.
+et museum|박물관|Museet åbner klokken ti.|박물관은 10시에 열어요.
+en opfindelse|발명품|LEGO er en dansk opfindelse.|레고는 덴마크 발명품이에요.
+en tradition|전통|Det er en gammel tradition.|오래된 전통이에요.
+# ai
+kunstig intelligens|인공지능|Kunstig intelligens kan oversætte hurtigt.|인공지능은 빠르게 번역할 수 있어요.
+en sprogmodel|언어 모델|Sprogmodellen skriver en tekst.|언어 모델이 글을 써요.
+en chatbot|챗봇|Spørg chatbotten!|챗봇한테 물어봐!
+en prompt|프롬프트, 지시문|Skriv en klar prompt.|프롬프트를 분명하게 써.
+maskinlæring|머신러닝 (기계 학습)|Maskinlæring kræver mange data.|머신러닝에는 데이터가 많이 필요해요.
+at træne en model|모델을 학습시키다|Det tager tid at træne en model.|모델을 학습시키는 데는 시간이 걸려요.
+en algoritme|알고리즘|Algoritmen vælger den næste video.|알고리즘이 다음 영상을 골라요.
+data|데이터|Hvor bliver mine data gemt?|내 데이터는 어디에 저장돼요?
+en robot|로봇|Robotten støvsuger gulvet.|로봇이 바닥을 청소해요.
+en app|앱|Hvilken app bruger du?|어떤 앱을 써?
+en adgangskode|비밀번호|Jeg har glemt min adgangskode.|비밀번호를 잊어버렸어요.
+at downloade|내려받다|Du kan downloade appen gratis.|앱은 무료로 내려받을 수 있어.
+at opdatere|업데이트하다|Jeg skal opdatere min mobil.|휴대폰을 업데이트해야 해요.
+kildekritik|출처 따져 보기|Kildekritik er vigtigt.|출처를 따져 보는 게 중요해요.
 `);
 window.FUN_TALK(`
-P Hej, chef!|Hvor er min godbid?|Jeg vil gerne have ferie.|Nu er det tid til en lur.|Jeg har en fisk med.|Du er forfremmet!
-K en chef|en fisk|en lur
-T Miav. Du kommer for sent.
-M Undskyld, chef.|Undskyld|Det må du undskylde, chef
-T Hvor er min godbid?
-M Her er en fisk.|Her er fisken|Værsgo, en fisk
-T Godt. Hvad vil du have?
-M Jeg vil gerne have ferie.|Jeg vil have ferie|Jeg vil gerne på ferie
-T Okay. Nu skal jeg sove.
-M Godnat, chef!|Sov godt, chef
-P Jeg kommer fra Mars.|Er det her Jorden?|Hvad er det her?|Det her er mad.|Hvem er jeres leder?|Hvor parkerer man et rumskib?
-K Jorden|Mars|at spise
-T Hej! Er det her Jorden?
-M Ja, velkommen til Jorden!|Velkommen til Jorden|Ja, velkommen
-T Jeg kommer fra Mars. Hvad med dig?
-M Jeg kommer fra Korea.|Jeg er fra Korea|Fra Korea
-T Er det lille dyr der jeres leder?
-M Nej, det er en kat.|Nej, det der er en kat|Nej, en kat
-T Jeg er sulten. Må jeg spise den her?
-M Nej! Det er min telefon.|Nej, det er min mobil|Nej, det der er min telefon
-P Hvad koster sokken?|Det er for dyrt!|Hvorfor er der kun én?|Den er meget speciel.|Kan jeg få rabat?|Det er min sidste pris!
-K en sok|dyr|kun én
-T Velkommen! Se lige den her sok!
-M Hvad koster den?|Hvor meget koster den|Hvad koster sokken
-T En million. Den er meget speciel.
-M Det er for dyrt!|Den er for dyr|For dyrt
-T Kongen har haft den her sok på!
-M Men hvorfor er der kun én?|Hvorfor er der kun én|Hvorfor kun én
-T Hm… okay, bare tag den.
-M Tak, vi ses!|Mange tak, vi ses|Tak, hej hej
-P Er der nogen?|Du skal ikke være bange.|Jeg er tre hundrede år gammel.|Du larmer for meget om natten.|Det er din tur til at vaske op.|Sluk lige lyset.
-K et spøgelse|at larme|at vaske op
-T Bøh! Jeg er et spøgelse!
-M Hej, jeg hedder Mina.|Hej, jeg er Mina
-T Er du ikke bange?
-M Nej, jeg er træt.|Nej, bare træt|Nej, jeg er bare træt
-T Jeg har boet her i tre hundrede år.
-M Så er det din tur til at vaske op!|Så skal du vaske op|Det er din tur til at vaske op
-T Jeg er et spøgelse. Jeg har ingen hænder!
-M Godnat, og vær stille!|Godnat, vær stille|Sov godt og vær stille
-P Hvorfor kommer du for sent?|Jeg mødte en pingvin.|Hunden spiste mine lektier.|Det passer ikke.|Jeg lover det!|Jeg kommer tidligt i morgen.
-K en pingvin|lektier|for sent
-T For sent igen! Hvorfor?
-M Jeg mødte en pingvin i bussen.|Jeg så en pingvin i bussen|Der var en pingvin i bussen
-T En pingvin? Og hvor er dine lektier?
-M Pingvinen spiste mine lektier.|Pingvinen har spist mine lektier
-T Pingviner spiser fisk.
-M Den her pingvin er vegetar.|Pingvinen er vegetar|Denne pingvin er vegetar
-T Sæt dig ned.
-M Tak. Jeg kommer tidligt i morgen.|Tak, i morgen kommer jeg tidligt
-P Hyggeligt at møde dig!|Hvad er din hobby?|Det her er min and.|Hvornår skal vi giftes?|Jeg er desværre nødt til at gå nu.|Min kat ringede.
-K en and|en hobby|at ringe
-T Hej! Det her er min and.
-M Hej, hyggeligt at møde dig.|Hej, rart at møde dig
-T Hvad er din hobby?
-M Jeg kan godt lide at læse bøger.|Jeg kan godt lide at læse|Jeg elsker at læse
-T Min and kan også lide bøger! Hvornår skal vi giftes?
-M Undskyld, men jeg skal gå nu.|Undskyld, jeg skal gå nu|Jeg er desværre nødt til at gå nu
-T Allerede? Hvorfor?
-M Min kat ringede.|Katten ringede|Min kat har ringet
+P En kaffe, tak.|Hvad koster det?|Kan jeg betale med kort?|Hvad kan du anbefale?|Det smager rigtig godt!|Må jeg bede om regningen?
+K kaffe|mælk|en kage
+T Hej! Hvad skulle det være?
+M En kaffe, tak.|Jeg vil gerne have en kaffe|Må jeg få en kaffe
+T Vil du have mælk i?
+M Ja tak, bare lidt.|Ja, lidt|Ja tak, lidt mælk
+T Ellers andet?
+M Også et stykke kage, tak.|Et stykke kage, tak|Og et stykke kage
+T Værsgo!
+M Mange tak!|Tak|Tusind tak
+P Hyggeligt at møde dig!|Hvad kan du lide at lave?|Jeg kan godt lide musik.|Virkelig?|Hvor fedt!|Vi ses!
+K et navn|Korea|en weekend
+T Hej! Hvad hedder du?
+M Jeg hedder Mina. Hvad med dig?|Jeg hedder Mina, og dig|Jeg hedder Mina. Og du
+T Jeg hedder Alex. Hvor kommer du fra?
+M Jeg kommer fra Korea.|Fra Korea|Jeg er fra Korea
+T Hvor fedt! Kan du lide at være her?
+M Ja, jeg er rigtig glad for det.|Ja, rigtig meget|Ja, jeg kan rigtig godt lide det
+T Skal vi ses i weekenden?
+M Ja, vi ses på lørdag!|Gerne, vi ses på lørdag|Det vil jeg gerne, på lørdag
+P En billet, tak.|Må man tage billeder?|Hvem har malet det?|Farverne er smukke.|Jeg kan godt lide skulpturer.|Hvor er museumsbutikken?
+K et maleri|blå|en farve
+T Hvilket maleri kan du bedst lide?
+M Jeg kan godt lide det blå maleri.|Det blå maleri|Jeg kan bedst lide det blå
+T Også mig! Hvorfor?
+M Farverne er så smukke.|Farven er så smuk|Farverne er meget smukke
+T Ved du, hvem kunstneren er?
+M Nej, det ved jeg ikke.|Nej, jeg ved det ikke|Nej
+T Maleriet er hundrede år gammelt.
+M Wow, hvor vildt!|Hold da op|Wow, fantastisk
+P Har du selv lavet den?|Den er håndlavet.|Hvad er den lavet af?|Den er rigtig flot.|Jeg vil gerne lære det.|Forsigtig, den går let i stykker.
+K en kop|at lave|grøn
+T Er det første gang?
+M Ja, det er første gang.|Ja, første gang
+T Hvad vil du gerne lave?
+M Jeg vil gerne lave en kop.|En kop|Jeg vil lave en kop
+T Godt. Gør hænderne våde.
+M Sådan her?|Er det sådan her|Sådan
+T Perfekt! Hvilken farve vil du have?
+M Jeg tager grøn.|Grøn, tak|Jeg vil gerne have grøn
+P Hvornår blev det bygget?|Hvem byggede det?|Hvad skete der her?|Det er virkelig gammelt.|Er der en guidet tur?|Hvornår lukker I?
+K et slot|gammel|en konge
+T Slottet er fem hundrede år gammelt.
+M Wow, hvor er det gammelt!|Hold da op, hvor gammelt|Wow, det er gammelt
+T Har I spørgsmål?
+M Hvem boede her?|Hvem har boet her
+T Kongen og hans familie.
+M Må man gå ind?|Må vi gå ind|Kan man gå ind
+T Ja, men ingen billeder.
+M Okay, mange tak.|Det er i orden, tak|Okay, tak
+P Lad os spørge AI.|Hvordan bruger man appen?|Jeg har glemt min adgangskode.|Har I wifi?|Kan du oversætte det her?|Jeg er løbet tør for strøm.
+K at oversætte|hver dag|at tjekke
+T Bruger du AI?
+M Ja, hver dag.|Ja, jeg bruger det hver dag
+T Hvad bruger du det til?
+M Til at oversætte.|Jeg bruger det til at oversætte|At oversætte
+T Er det altid rigtigt?
+M Nej, nogle gange er det forkert.|Nej, ikke altid|Nej, det er forkert nogle gange
+T Hvad gør du så?
+M Jeg tjekker det igen.|Jeg tjekker en gang til|Så tjekker jeg det igen
 `);
 window.NATIVE_GRAM(`
 = da-f-numbers | 🧮 | 세상에서 제일 이상한 숫자 | 50부터는 수학 시간 | FUN
@@ -155,7 +159,7 @@ r 80|firs|4 × 20
 r 90|halvfems|4.5 × 20
 h 게다가 뒤에서부터 읽어요
 x enoghalvfems | 91 (하나 그리고 90)
-! 이웃 스웨덴과 노르웨이 사람도 여기서 포기해요.
+! 스웨덴어와 노르웨이어는 50을 그냥 "다섯 십"처럼 세요.
 c halvtreds = ? | 2.5 × 20 | 50 | 30 ; 35 ; 60 | 세 번째의 반(2.5) × 20
 c tres = ? | 3 × 20 | 60 | 3 ; 30 ; 13 | tre × 20
 c firs = ? | 4 × 20 | 80 | 4 ; 40 ; 14 | fire × 20
@@ -174,7 +178,7 @@ r støv (먼지) + suger (빠는 것)|støvsuger 청소기
 r vaske (씻다) + bjørn (곰)|vaskebjørn 라쿤
 r doven (게으른) + dyr (동물)|dovendyr 나무늘보
 x kanelsnegl | 계피 달팽이 = 시나몬 롤
-! 붙여 쓰지 않으면 덴마크 선생님이 슬퍼해요.
+! 긴 단어를 만나면 뒤에서부터 끊어 읽어 보세요.
 c støv (먼지) + suger (빠는 것) = ? | 무슨 물건? | 청소기 | 빨대 ; 모기 ; 걸레 | <b>støvsuger</b>
 c doven (게으른) + dyr (동물) = ? | 무슨 동물? | 나무늘보 | 고양이 ; 거북이 ; 하마 | <b>dovendyr</b>
 c vaske (씻다) + bjørn (곰) = ? | 무슨 동물? | 라쿤 | 판다 ; 북극곰 ; 수달 | <b>vaskebjørn</b>
@@ -185,25 +189,26 @@ c 박쥐 flagermus는 직역하면? | flagre 퍼덕이다, mus 쥐 | 퍼덕이�
 w flod + hest = ___ | 하마 | flodhest | 강 + 말
 w skild + padde = ___ | 거북이 | skildpadde | 방패 + 두꺼비
 w kanel + snegl = ___ | 시나몬 롤 | kanelsnegl | 계피 + 달팽이
-= da-f-excuse | 🐧 | 변명의 기술 | 과거형과 "~해야 해서" | FUN
-h 어제 있었던 일로 둘러대기
-t 지금|아까
-r spiser (먹는다)|spiste
-r møder (만난다)|mødte
-r ringer (전화한다)|ringede
-r er (이다)|var
-x Hunden spiste mine lektier. | 개가 제 숙제를 먹었어요.
-h 빠져나가기: skal / er nødt til at
-x Jeg skal gå nu. Min kat ringede. | 이제 가야 해요. 고양이가 전화했어요.
-! 누가 했든 동사 모양은 똑같아요. 핑계 대기 편하죠.
-c Hunden ___ mine lektier. | 개가 숙제를 먹었어요. | spiste | spiser ; spise ; spist | 과거 <b>spiste</b>
-c Jeg ___ en pingvin i bussen. | 버스에서 펭귄을 만났어요. | mødte | møder ; møde ; mødt | 과거 <b>mødte</b>
-c Min kat ___. | 고양이가 전화했어요. | ringede | ringer ; ringe ; ringet | 과거 <b>ringede</b>
-c Det ___ ikke mig, det var katten! | 제가 아니라 고양이였어요! | var | er ; være ; været | er → <b>var</b>
-c Jeg skal ___ nu. | 이제 가야 해요. | gå | går ; gik ; gået | skal + 원형
-c Jeg spiste ___ kagen! | 저는 케이크 안 먹었어요! | ikke | nej ; ingen ; aldrig ikke | 안 = <b>ikke</b>
-c Jeg er træt, ___ naboens hund synger. | 피곤해요, 옆집 개가 노래하거든요. | fordi | men ; eller ; så | 왜냐하면 = fordi
-w Pingvinen ___ min billet. (spise) | 펭귄이 제 표를 먹었어요. | spiste | spise → spiste
-w Jeg ___ træt i går. (være) | 어제 피곤했어요. | var | er → var
-w Jeg ___ gå nu. | 이제 가야 해요. | skal | skal = ~해야 한다
+= da-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 여행 가서 바로 쓰는 틀
+t 틀|뜻
+r Må jeg få …?|… 주시겠어요?
+r Hvor er …?|…는 어디예요?
+r Jeg vil gerne …|…하고 싶어요
+r Må man …?|…해도 돼요?
+x Må jeg få en kaffe? | 커피 한 잔 주시겠어요?
+x Hvor er museet? | 박물관은 어디예요?
+h vil gerne, må 뒤에는 동사 원형
+x Jeg vil gerne lære dansk. | 덴마크어를 배우고 싶어요.
+! gerne 하나면 "하고 싶다"가 부드러워져요.
+c ___ jeg få en kaffe? | 커피 한 잔 주시겠어요? | Må | Hvor ; Er ; Hvad | Må jeg få …?
+c ___ er museet? | 박물관은 어디예요? | Hvor | Hvem ; Hvad ; Hvornår | 어디 = hvor
+c Jeg vil ___ lave en kop. | 컵을 만들고 싶어요. | gerne | altid ; ikke ; meget | vil gerne = 하고 싶다
+c ___ man tage billeder? | 사진 찍어도 돼요? | Må | Hvor ; Er ; Har | 해도 되나 = må
+c Jeg vil gerne ___ dansk. | 덴마크어를 배우고 싶어요. | lære | lærer ; lærte ; lært | 원형
+c ___ koster det? | 얼마예요? | Hvad | Hvor ; Hvem ; Hvornår | Hvad koster det?
+c ___ åbner museet? | 박물관은 언제 열어요? | Hvornår | Hvem ; Hvad ; Hvilken | 언제 = hvornår
+w Må jeg ___ en billet? | 표 한 장 주시겠어요? | få | må jeg få
+w ___ er slottet? | 성은 어디예요? | Hvor | 어디
+w En kaffe, ___. | 커피 한 잔 주세요. | tak | 공손한 한마디
 `);

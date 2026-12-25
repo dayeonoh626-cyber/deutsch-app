@@ -1,0 +1,236 @@
+/* 터키어 가볍게 코스 */
+window.FUN_VOCAB(`
+# slang
+vay be|우와, 이럴 수가|Vay be, çok güzel!|우와, 정말 예쁘다!
+hadi ya|설마, 진짜?|Hadi ya! Ne zaman?|설마! 언제?
+aferin|잘했어, 기특하네|Aferin sana!|너 참 잘했어!
+eyvah|큰일 났다|Eyvah, çay bitti!|큰일 났다, 차가 떨어졌어!
+yok artık|말도 안 돼|Yok artık, bin lira mı?|말도 안 돼, 천 리라라고?
+of ya|아휴, 짜증 나|Of ya, yine pazartesi!|아휴, 또 월요일이야!
+aman|아이고, 됐어|Aman, boş ver!|아이고, 신경 쓰지 마!
+boş ver|신경 꺼, 됐어|Boş ver, çay içelim.|됐어, 차나 마시자.
+yavaş yavaş|천천히, 슬슬|Yavaş yavaş gidelim.|슬슬 가자.
+şıpır şıpır|뚝뚝 (물방울 소리)|Yağmur şıpır şıpır damlıyor.|비가 뚝뚝 떨어져요.
+çıtır çıtır|바삭바삭|Simit çıtır çıtır.|시미트가 바삭바삭해요.
+mışıl mışıl|쌔근쌔근|Bebek mışıl mışıl uyuyor.|아기가 쌔근쌔근 자요.
+kıpır kıpır|꼼지락꼼지락, 들썩들썩|Çocuklar kıpır kıpır.|아이들이 가만있지를 못해요.
+çay may|차 같은 거|Çay may içelim mi?|차 같은 거 한잔할까?
+canım|내 목숨, 자기야|Canım, nasılsın?|자기야, 잘 지내?
+hayatım|내 인생, 여보|Hayatım, anahtar nerede?|여보, 열쇠 어디 있어?
+şekerim|설탕 같은 자기|Merhaba şekerim!|안녕, 설탕 같은 자기!
+abicim|형님, 아저씨|Abicim, bir çay!|형님, 차 한 잔요!
+kanka|절친|Naber kanka?|절친, 별일 없어?
+keyif|여유로운 즐거움|Çay ve deniz, tam keyif!|차와 바다, 이게 바로 여유지!
+nazar|흉안, 시기하는 눈길|Nazar değmesin!|부정 타지 않기를!
+nazar boncuğu|파란 눈 부적|Nazar boncuğu kapıda.|파란 눈 부적은 문에 있어요.
+kahve falı|커피 점|Kahve falına bakalım mı?|커피 점 볼까?
+dedikodu|뒷담화, 수다|Çay var, dedikodu var!|차도 있고 뒷담화도 있어!
+uykucu|잠꾸러기|Benim kedim çok uykucu.|우리 고양이는 완전 잠꾸러기예요.
+tembel|게으른|Pazar günü çok tembelim.|일요일엔 정말 게을러요.
+çılgın|미친 듯한|Bu çılgın bir fikir!|이건 미친 생각이야!
+geveze|수다쟁이|Papağan çok geveze.|앵무새가 너무 수다스러워요.
+kulak misafiri olmak|엿듣게 되다 (귀 손님이 되다)|Kulak misafiri oldum.|어쩌다 엿들었어요.
+etekleri zil çalmak|신나서 들뜨다 (치맛자락에서 종이 울리다)|Eteklerim zil çalıyor!|신나서 어쩔 줄 모르겠어!
+armut piş, ağzıma düş|감나무 밑에서 입 벌리기 (배야 익어서 입에 떨어져라)|Armut piş, ağzıma düş yok!|거저먹으려고 하지 마!
+ağzından bal damlamak|말을 달콤하게 하다 (입에서 꿀이 떨어지다)|Ağzından bal damlıyor!|말을 어쩜 그렇게 예쁘게 해!
+balık kavağa çıkınca|절대 안 일어날 일 (물고기가 포플러에 오르면)|Ne zaman öder? Balık kavağa çıkınca!|언제 갚느냐고? 물고기가 나무에 오르면!
+pire için yorgan yakmak|빈대 잡으려고 초가삼간 태우기 (벼룩 때문에 이불 태우기)|Pire için yorgan yakma.|작은 일로 큰일 만들지 마.
+devede kulak|새 발의 피 (낙타에게 귀)|Bu para devede kulak.|이 돈은 새 발의 피예요.
+tuzlu kahve|신부가 신랑에게 주는 소금 커피|Damat tuzlu kahveyi içti!|신랑이 소금 커피를 마셨어요!
+# craft
+sanat eseri|예술 작품|Bu gerçek bir sanat eseri!|이건 진짜 예술 작품이에요!
+tablo|그림, 액자 그림|Tablo salonda asılı.|그림이 거실에 걸려 있어요.
+ressam|화가|Bu ressam çok ünlü.|이 화가는 아주 유명해요.
+fırça|붓, 솔|İnce bir fırça lazım.|가는 붓이 필요해요.
+heykel|조각상|Heykel mermerden yapılmış.|조각상은 대리석으로 만들었어요.
+çini|채색 타일, 도자기|İznik çinileri mavi ve beyaz.|이즈니크 타일은 파랗고 하얘요.
+kil|점토|Kil çok yumuşak.|점토가 아주 부드러워요.
+ebru|마블링 종이 공예|Ebru su üzerinde yapılır.|에브루는 물 위에서 만들어요.
+kilim|킬림 (평직 양탄자)|Bu kilim el dokuması.|이 킬림은 손으로 짰어요.
+hat sanatı|서예|Hat sanatı sabır ister.|서예에는 인내심이 필요해요.
+nakış|자수|Anneannem nakış işliyor.|외할머니가 수를 놓으세요.
+bakır|구리|Bu cezve bakırdan.|이 커피 주전자는 구리예요.
+el yapımı|수제의|Bu bardak el yapımı.|이 컵은 수제예요.
+atölye|공방, 작업실|Atölye ikinci katta.|공방은 2층에 있어요.
+# hist
+tarih|역사, 날짜|Tarih okumayı seviyorum.|역사 읽는 걸 좋아해요.
+kale|성, 요새|Kale çok eski.|성이 아주 오래됐어요.
+saray|궁전|Topkapı Sarayı'nı gezdik.|톱카프 궁전을 둘러봤어요.
+padişah|술탄, 황제|Padişah bu sarayda yaşadı.|술탄이 이 궁전에 살았어요.
+imparatorluk|제국|Osmanlı İmparatorluğu altı yüzyıl sürdü.|오스만 제국은 600년 이어졌어요.
+yüzyıl|세기|Cami on altıncı yüzyıldan.|모스크는 16세기 것이에요.
+antik kent|고대 도시|Efes antik bir kent.|에페소스는 고대 도시예요.
+kazı|발굴|Kazı hâlâ devam ediyor.|발굴이 아직 계속되고 있어요.
+efsane|전설|Truva efsanesini biliyor musun?|트로이 전설을 알아?
+kapalı çarşı|지붕 있는 시장|Kapalı Çarşı çok büyük.|그랜드 바자르는 아주 커요.
+hamam|튀르키예식 목욕탕|Hamam beş yüz yıllık.|목욕탕은 500년 됐어요.
+kervansaray|대상들의 숙소|Tüccarlar kervansarayda kalırdı.|상인들은 카라반사라이에 묵었어요.
+cumhuriyet|공화국|Cumhuriyet 1923'te kuruldu.|공화국은 1923년에 세워졌어요.
+gelenek|전통|Bu çok eski bir gelenek.|이건 아주 오래된 전통이에요.
+# ai
+yapay zekâ|인공지능|Yapay zekâ hızlı çeviri yapıyor.|인공지능은 빠르게 번역해요.
+dil modeli|언어 모델|Dil modeli metin yazıyor.|언어 모델이 글을 써요.
+sohbet robotu|챗봇|Sohbet robotuna sor!|챗봇한테 물어봐!
+komut|명령, 프롬프트|Açık bir komut yaz.|명령을 분명하게 써.
+makine öğrenmesi|머신러닝 (기계 학습)|Makine öğrenmesi çok veri ister.|머신러닝에는 데이터가 많이 필요해요.
+model eğitmek|모델을 학습시키다|Model eğitmek zaman alıyor.|모델을 학습시키는 데는 시간이 걸려요.
+algoritma|알고리즘|Algoritma yeni videoyu seçiyor.|알고리즘이 새 영상을 골라요.
+veri|데이터|Verilerim nerede saklanıyor?|내 데이터는 어디에 저장돼요?
+robot|로봇|Robot yerleri süpürüyor.|로봇이 바닥을 쓸어요.
+uygulama|앱|Hangi uygulamayı kullanıyorsun?|어떤 앱을 써?
+şifre|비밀번호|Şifremi unuttum.|비밀번호를 잊어버렸어요.
+indirmek|내려받다|Uygulamayı ücretsiz indirebilirsin.|앱은 무료로 내려받을 수 있어.
+güncellemek|업데이트하다|Telefonumu güncellemem lazım.|휴대폰을 업데이트해야 해요.
+kaynak|출처|Kaynağı her zaman kontrol et.|출처를 항상 확인해.
+`);
+window.FUN_TALK(`
+P Bir kahve, lütfen.|Ne kadar?|Kart geçiyor mu?|Ne tavsiye edersiniz?|Çok lezzetli!|Hesap, lütfen.
+K kahve|süt|kek
+T Hoş geldiniz! Ne alırsınız?
+M Bir kahve, lütfen.|Bir kahve alayım|Bir kahve istiyorum
+T Süt ister misiniz?
+M Evet, biraz.|Evet, biraz lütfen
+T Başka bir şey?
+M Bir de kek, lütfen.|Bir de kek|Bir de kek alayım
+T Buyurun, afiyet olsun!
+M Teşekkür ederim!|Teşekkürler|Sağ olun
+P Tanıştığımıza memnun oldum!|Ne yapmayı seversin?|Müzik seviyorum.|Gerçekten mi?|Harika!|Görüşürüz!
+K isim|Kore|hafta sonu
+T Selam! Adın ne?
+M Ben Mina. Senin adın ne?|Adım Mina, ya sen|Ben Mina, sen
+T Ben Alex. Nerelisin?
+M Koreliyim.|Kore'den geldim|Ben Koreliyim
+T Harika! Burayı sevdin mi?
+M Evet, çok sevdim.|Evet, çok|Evet, çok seviyorum
+T Hafta sonu buluşalım mı?
+M Olur, cumartesi görüşürüz!|Tamam, cumartesi görüşürüz|Evet, cumartesi görüşelim
+P Bir bilet, lütfen.|Fotoğraf çekebilir miyim?|Bu tabloyu kim yaptı?|Renkler çok güzel.|Heykelleri seviyorum.|Hediyelik eşya dükkânı nerede?
+K tablo|mavi|renk
+T En çok hangi tabloyu beğendiniz?
+M Bu mavi tabloyu beğendim.|Mavi tabloyu|Bu mavi tabloyu seviyorum
+T Ben de! Neden?
+M Renkleri çok güzel.|Renkler çok güzel|Rengi çok güzel
+T Ressamı biliyor musunuz?
+M Hayır, bilmiyorum.|Bilmiyorum
+T Bu tablo yüz yıllık.
+M Vay, inanılmaz!|İnanılmaz|Vay be
+P Bunu siz mi yaptınız?|El yapımı.|Bu neyden yapılmış?|Çok güzel.|Öğrenmek istiyorum.|Dikkat, kolay kırılır.
+K bardak|yapmak|yeşil
+T İlk defa mı?
+M Evet, ilk defa.|Evet, ilk kez
+T Ne yapmak istersiniz?
+M Bardak yapmak istiyorum.|Bir bardak yapmak istiyorum|Bardak
+T Güzel. Ellerinizi ıslatın.
+M Böyle mi?|Bu şekilde mi
+T Mükemmel! Hangi renk olsun?
+M Yeşil olsun.|Yeşil|Yeşil istiyorum
+P Ne zaman yapıldı?|Kim yaptırdı?|Burada ne oldu?|Gerçekten çok eski.|Rehberli tur var mı?|Kaçta kapanıyor?
+K kale|eski|kral
+T Bu kale beş yüz yıllık.
+M Vay, çok eski!|Vay, ne kadar eski|Gerçekten çok eski
+T Sorunuz var mı?
+M Burada kim yaşadı?|Burada kim yaşıyordu|Burada kimler yaşadı
+T Kral ve ailesi.
+M İçeri girebilir miyiz?|İçeri girebilir miyim|Girebilir miyiz
+T Evet, ama fotoğraf yasak.
+M Anladım, teşekkür ederim.|Tamam, teşekkürler|Anladım, teşekkürler
+P Yapay zekâya soralım.|Bu uygulama nasıl çalışıyor?|Şifremi unuttum.|Wifi var mı?|Bunu çevirir misin?|Şarjım bitti.
+K çeviri yapmak|her gün|kontrol etmek
+T Yapay zekâ kullanıyor musun?
+M Evet, her gün.|Evet, her gün kullanıyorum
+T Ne için?
+M Çeviri için.|Çeviri yapmak için|Çeviri için kullanıyorum
+T Hep doğru mu?
+M Hayır, bazen yanlış.|Hayır, her zaman değil|Hayır, bazen hata yapıyor
+T O zaman ne yapıyorsun?
+M Tekrar kontrol ediyorum.|Bir daha kontrol ediyorum
+`);
+window.NATIVE_GRAM(`
+= tr-f-be | 👤 | 나는 ~예요 | 꼬리 하나로 "~이다" | FUN
+h 한국어처럼 뒤에 붙여요
+p 터키어에는 "이다"라는 단어가 따로 없고, 꼬리가 누구인지 알려 줘요.
+t 누가|한국 사람이다
+r ben 나|Koreliyim
+r sen 너|Korelisin
+r o 그|Koreli
+r biz 우리|Koreliyiz
+x Ben öğrenciyim. | 나는 학생이에요.
+h 아니라면 değil
+x Ben doktor değilim. | 나는 의사가 아니에요.
+! 꼬리가 주어를 말해 주니까 ben은 빼도 돼요.
+c Ben Koreli___. | 나는 한국 사람이에요. | yim | sin ; yiz ; ler | 나 = -(y)im
+c Sen çok komik___. | 너 정말 웃겨. | sin | im ; iz ; ler | 너 = -sin
+c O öğrenci___ | 그는 학생이에요. | (아무것도 안 붙여요) | yım ; sın ; yız | 그·그녀는 꼬리가 없어요
+c Ben öğretmen ___. | 나는 선생님이 아니에요. | değilim | değil ; yok ; hayır | 아니다 + 나 = değilim
+c Biz aç___. | 우리는 배고파요. | ız | ım ; sın ; lar | 우리 = -ız
+c Yorgunum. 누가 피곤해요? | 꼬리를 보세요 | 나 | 너 ; 그 ; 우리 | -um = 나
+c Korelisin. 누가 한국 사람이에요? | 꼬리를 보세요 | 너 | 나 ; 그 ; 우리 | -sin = 너
+w Ben öğretmen___. (이다) | 나는 선생님이에요. | im | 나 = -im
+w Sen güzel___! (이다) | 너는 예뻐! | sin | 너 = -sin
+w Ben hasta ___. | 나는 아프지 않아요. | değilim | 아니다 + 나
+= tr-f-harmony | 🎵 | 모음은 끼리끼리 | 꼬리가 색깔을 바꿔요 | FUN
+h 여러 마리는 -ler / -lar
+p 앞 모음이 e i ö ü면 -ler, a ı o u면 -lar. 모음끼리 비슷한 소리로 맞춰요.
+t 한 마리|여러 마리
+r kedi 고양이|kediler
+r köpek 개|köpekler
+r at 말|atlar
+r kuş 새|kuşlar
+h "~에서"도 똑같아요
+t 장소|거기에서
+r ev 집|evde
+r dolap 옷장|dolapta
+! 규칙을 몰라도 입에 편한 쪽이 대개 정답이에요.
+c kedi → ? | 고양이들 | kediler | kedilar ; kedis ; kediyim | i 뒤에는 -ler
+c at → ? | 말들 | atlar | atler ; atım ; atta | a 뒤에는 -lar
+c defter → ? | 공책들 | defterler | defterlar ; defterde ; defterim | e 뒤에는 -ler
+c kapı → ? | 문들 | kapılar | kapıler ; kapım ; kapıda | ı 뒤에는 -lar
+c Kedi ev___. | 고양이가 집에 있어요. | de | da ; ler ; im | e 뒤에는 -de
+c Çocuk okul___. | 아이는 학교에 있어요. | da | de ; lar ; um | u 뒤에는 -da
+c Ceket dolap___. | 재킷은 옷장에 있어요. | ta | da ; te ; lar | p 뒤에서는 t로 세져요
+w kuş → kuş___ | 새들 | lar | u → -lar
+w köpek → köpek___ | 개들 | ler | e → -ler
+w ev → ev___ | 집에서 | de | e → -de
+= tr-f-my | 🧦 | 내 거야! | 있다 var, 없다 yok | FUN
+h 내 것에도 꼬리
+t 것|내|네
+r kedi|kedim|kedin
+r çorap 양말|çorabım|çorabın
+r telefon|telefonum|telefonun
+h 있다·없다
+x Kedim var. | 나는 고양이가 있어요.
+x Param yok. | 나는 돈이 없어요.
+! "가지다"라는 동사는 없어요. "내 고양이가 있다"라고 말해요.
+c Kedi___ var. | 나는 고양이가 있어요. | m | n ; ler ; de | 내 = -m
+c Param ___. | 돈이 없어요. | yok | var ; değil ; hayır | 없다 = yok
+c Biletim ___. | 저 표 있어요. | var | yok ; değil ; mi | 있다 = var
+c Telefon___ nerede? | 네 전화기 어디 있어? | un | um ; lar ; da | 네 = -un
+c Çorabım nerede? | 뜻은? | 내 양말 어디 있지? | 네 양말 어디 있지? ; 양말들 어디 있지? ; 양말 살래요? | -ım = 내
+c 나는 시간이 없어요. | zaman 시간 | Zamanım yok. | Zamanım var. ; Zaman değilim. ; Zamanın yok. | 내 시간 + 없다
+c Kedin var mı? | 뜻은? | 너 고양이 있어? | 나 고양이 있어. ; 고양이예요? ; 고양이 없어. | -n = 네, mı = 질문
+w Araba___ var. | 나는 차가 있어요. | m | 내 = -m
+w Zamanım ___. | 시간이 없어요. | yok | 없다
+w Bir fikrim ___! | 좋은 생각이 있어! | var | 있다
+= tr-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 여행 가서 바로 쓰는 틀
+t 틀|뜻
+r … lütfen|… 주세요
+r … nerede?|…는 어디예요?
+r … istiyorum|…를 원해요, 하고 싶어요
+r … var mı?|… 있어요?
+x Bir kahve, lütfen. | 커피 한 잔 주세요.
+x Müze nerede? | 박물관은 어디예요?
+h 동사 + istiyorum = ~하고 싶어요
+x Türkçe öğrenmek istiyorum. | 터키어를 배우고 싶어요.
+! 틀이 전부 뒤에 와서 한국어 순서 그대로 말하면 돼요.
+c Müze ___? | 박물관은 어디예요? | nerede | ne ; kim ; kaç | 어디 = nerede
+c Bir kahve, ___. | 커피 한 잔 주세요. | lütfen | nerede ; var mı ; değil | 주세요 = lütfen
+c Wifi ___? | 와이파이 있어요? | var mı | nerede ; lütfen ; istiyorum | 있어요? = var mı
+c Türkçe öğrenmek ___. | 터키어를 배우고 싶어요. | istiyorum | lütfen ; nerede ; var | 하고 싶다 = istiyorum
+c Bardak ___ istiyorum. | 컵을 만들고 싶어요. | yapmak | yapıyorum ; yaptım ; yap | 원형 -mak/-mek
+c Bu ne ___? | 이거 얼마예요? | kadar | zaman ; kim ; nerede | ne kadar = 얼마
+c Müze ne ___ açılıyor? | 박물관은 언제 열어요? | zaman | kadar ; kim ; var | ne zaman = 언제
+w Kale ___? | 성은 어디예요? | nerede | 어디
+w İki bilet, ___. | 표 두 장 주세요. | lütfen | 주세요
+w Süt var ___? | 우유 있어요? | mı | 질문
+`);

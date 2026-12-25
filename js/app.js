@@ -7,7 +7,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const LEVELS = [...(window.VOCAB && VOCAB.FUN ? ["FUN"] : []), "A1", "A2", "B1", "B2", "C1"]; // FUN: "세계 한 바퀴" 언어의 재미 코스
+  const LEVELS = [...(window.VOCAB && VOCAB.FUN ? ["FUN"] : []), "A1", "A2", "B1", "B2", "C1"]; // FUN: "세계 한 바퀴" 언어의 가볍게 코스
   const view = $("#view");
   const dayStr = (d = new Date()) => d.toLocaleDateString("sv-SE"); // YYYY-MM-DD (local)
   const ALL_WORDS = VOCAB_LEVELS.flatMap((l) => VOCAB[l.id] || []);
@@ -39,7 +39,7 @@
   const WL = { de: "Ä", fr: "É", hu: "Ő" }[L.code] || "A"; // 단어 고르기 버튼 글자
   const STORE = L.store;
   // 정답 입력칸 아래 특수문자 버튼 (언어별)
-  const SPECIAL_KEYS = { da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
+  const SPECIAL_KEYS = { fi: ["ä", "ö", "å", "Ä", "Ö"], vi: ["ă", "â", "đ", "ê", "ô", "ơ", "ư", "á", "à", "ả", "ã", "ạ", "ế", "ề", "ệ", "ố", "ộ", "ớ", "ờ", "ợ", "ứ", "ừ", "ự", "í", "ì", "ị", "ú", "ụ", "ý"], tr: ["ç", "ğ", "ı", "ö", "ş", "ü", "Ç", "İ", "Ö", "Ş", "Ü"], da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
   const DEFAULTS = {
     xp: 0,
     today: { date: "", xp: 0 },
@@ -269,7 +269,7 @@
     fitAll();
   }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener("resize", fitAll);
-  const LV_SHORT = { FUN: "재미", ART: "미술", SLANG: "슬랭", CULT: "문화" };
+  const LV_SHORT = { FUN: "가볍게", ART: "미술", SLANG: "슬랭", CULT: "문화" };
   const lvName = (l) => LV_SHORT[l] || l;
   const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "미술·공예" : lvName(l)}</span>`;
 
@@ -2573,7 +2573,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     view.innerHTML = `
       <div class="page-head"><h1>실생활 회화</h1><p>상황마다 여러 대화를 직접 주고받아 봐요</p></div>
       <div class="notice" style="margin-bottom:14px">${Speech.mute ? "✍️ 표현 따라 쓰기 → 💬 상황별 대화" : "🎧 표현 듣기·따라 쓰기 → 💬 상황별 대화 → ✍️ 받아쓰기"} 순서로 해 보세요. 대화에서는 🎤로 말하거나 타이핑으로 답하면 돼요.</div>
-      ${[["fun", "😂 웃긴 상황극"], ["life", "생활 회화"], ["art", "🎨 미술·공예 현장"]].filter(([k]) => k !== "fun" || VOCAB.FUN).map(([cat, label]) => `
+      ${[["fun", "☕ 가볍게 한마디"], ["life", "생활 회화"], ["art", "🎨 미술·공예 현장"]].filter(([k]) => k !== "fun" || VOCAB.FUN).map(([cat, label]) => `
       <div class="section-title">${label} <small>${SITUATIONS.filter((s) => (s.category || "life") === cat).length}개 상황</small></div>
       <div class="sit-grid">
         ${SITUATIONS.filter((s) => (s.category || "life") === cat).map((s) => {

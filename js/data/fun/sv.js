@@ -1,5 +1,6 @@
-/* 스웨덴어 재미 코스 */
+/* 스웨덴어 가볍게 코스 */
 window.FUN_VOCAB(`
+# slang
 fika|커피랑 빵 먹으며 노닥거리기|Ska vi fika?|커피 한잔하며 놀까?
 lagom|딱 적당한 만큼|Inte för mycket, inte för lite – lagom.|너무 많지도 적지도 않게, 딱 적당히.
 mysa|포근하게 뒹굴거리다|Vi stannar hemma och myser.|우리는 집에서 포근하게 뒹굴어요.
@@ -9,7 +10,6 @@ gökotta|새소리 들으러 새벽에 일어나기|Vi gick på gökotta klockan
 smultronställe|나만 아는 소중한 장소|Den här sjön är mitt smultronställe.|이 호수는 나만의 비밀 장소예요.
 orka|할 기운이 있다|Jag orkar inte!|나 기운 없어, 못 해!
 hinna|시간 안에 해내다|Jag hinner inte!|시간이 없어, 못 해!
-blunda|눈을 감다|Blunda och önska dig något!|눈 감고 소원 빌어!
 mångata|물 위에 비친 달빛 길|Titta på mångatan!|물 위의 달빛 길 좀 봐!
 resfeber|여행 전 두근거림|Jag har resfeber och kan inte sova.|여행 생각에 두근거려서 잠이 안 와요.
 badkruka|물에 못 들어가는 겁쟁이|Kom i, din badkruka!|들어와, 이 겁쟁이야!
@@ -17,135 +17,141 @@ tidsoptimist|늘 시간이 충분한 줄 아는 사람|Han är tidsoptimist och 
 klämdag|징검다리 휴일 사이의 날|Alla är lediga på klämdagen.|징검다리 날에는 다들 쉬어요.
 vobba|아픈 아이를 보며 재택근무하다|Pappa vobbar idag.|아빠는 오늘 아픈 아이를 보며 집에서 일해요.
 påtår|커피 한 잔 더|Vill du ha påtår?|커피 한 잔 더 할래?
-surströmming|냄새가 지독한 삭힌 청어|Öppna aldrig surströmming inomhus!|삭힌 청어는 절대 집 안에서 열지 마세요!
-knäckebröd|바삭한 납작빵|Knäckebröd låter mycket.|크네케브뢰드는 먹을 때 시끄러워요.
 semla|크림빵|En semla till, tack!|셈라 하나 더 주세요!
 köttbulle|미트볼|Hur många köttbullar åt du?|미트볼 몇 개나 먹었어?
-kebabpizza|케밥 피자|Kebabpizza är en svensk klassiker.|케밥 피자는 스웨덴의 명물이에요.
-kalsongbadare|팬티 바람으로 수영하는 사람|Där kommer en kalsongbadare!|저기 팬티 바람으로 수영하는 사람이 와요!
-snorunge|코흘리개|Vilken liten snorunge!|아주 꼬마 코흘리개네!
-dumbom|바보|Din dumbom!|이 바보야!
-sötnos|귀염둥이|Hej, sötnos!|안녕, 귀염둥이!
-pucko|멍청이|Jag är ett pucko, jag glömde nyckeln.|난 멍청이야, 열쇠를 깜빡했어.
-tråkmåns|지루한 사람|Var inte en tråkmåns!|재미없게 굴지 마!
 sjusovare|잠꾸러기|Min bror är en sjusovare.|내 동생은 잠꾸러기예요.
-kaffetant|커피 좋아하는 아줌마|Jag är en riktig kaffetant.|나는 진짜 커피 애호가예요.
-morgontrött|아침에 못 일어나는|Prata inte med mig, jag är morgontrött.|말 걸지 마, 나 아침에 약해.
-hangry|배고파서 화난|Ge honom mat, han är hangry.|먹을 것 좀 줘, 배고파서 예민해.
-bakis|숙취에 시달리는|Hela festen är bakis idag.|파티에 온 사람 모두 오늘 숙취예요.
+tråkmåns|지루한 사람|Var inte en tråkmåns!|재미없게 굴지 마!
+sötnos|귀염둥이|Hej, sötnos!|안녕, 귀염둥이!
 taggad|신난, 의욕 넘치는|Jag är så taggad!|나 완전 신났어!
 grym|끝내주는, 잔인한|Du är grym!|너 끝내준다!
 kanon|최고인, 대포|Det går kanon!|최고로 잘되고 있어!
 jättebra|엄청 좋은|Filmen var jättebra!|영화 진짜 좋았어!
 soft|편안한, 느긋한|En soft kväll hemma.|집에서 보내는 느긋한 저녁.
-läskig|으스스한|Det är läskigt i källaren.|지하실은 으스스해요.
 knasig|엉뚱한|Du är lite knasig, men snäll.|넌 좀 엉뚱하지만 착해.
 Oj!|어이쿠!|Oj, jag spillde kaffet!|어이쿠, 커피 쏟았다!
-Oj oj oj!|아이고야!|Oj oj oj, vilken röra!|아이고야, 엉망이네!
-Usch!|으악, 싫어!|Usch, en spindel!|으악, 거미다!
-Fy!|에잇, 못써!|Fy, hunden åt min sko!|에잇, 개가 내 신발을 먹었어!
+Usch!|으악, 싫어!|Usch, vilket väder!|으, 날씨가 왜 이래!
 Mums!|냠냠!|Mums, pannkakor!|냠냠, 팬케이크다!
 Hoppsan!|아이쿠!|Hoppsan, där var ett trappsteg!|아이쿠, 거기 계단이 있었네!
 Jösses!|세상에!|Jösses, vad dyrt!|세상에, 정말 비싸다!
 Nämen!|어머나!|Nämen, är det du?|어머나, 너야?
-Kära nån!|아이고 세상에!|Kära nån, så stor du har blivit!|아이고 세상에, 많이 컸네!
-Skärp dig!|정신 차려!|Skärp dig, det är måndag!|정신 차려, 월요일이야!
+Skärp dig!|정신 차려!|Skärp dig nu!|이제 정신 차려!
 Lägg av!|그만해, 설마!|Lägg av, är det sant?|설마, 진짜야?
 Kör hårt!|힘내서 달려!|Kör hårt på provet!|시험 잘 봐, 파이팅!
-Grattis!|축하해!|Grattis, du överlevde måndagen!|축하해, 월요일을 살아남았네!
-mjau|야옹|Katten säger mjau.|고양이는 야옹 해요.
-vov|멍멍|Hunden säger vov vov.|개는 멍멍 해요.
-kuckeliku|꼬끼오|Tuppen säger kuckeliku.|수탉은 꼬끼오 해요.
-nöff|꿀꿀|Grisen säger nöff nöff.|돼지는 꿀꿀 해요.
-kvack|꽥꽥, 개굴|Ankan säger kvack.|오리는 꽥꽥 해요.
-mu|음매|Kon säger mu.|소는 음매 해요.
-pip|찍찍, 삐약|Musen säger pip.|쥐는 찍찍 해요.
-snigel|달팽이|Snigeln har bråttom.|달팽이가 바빠요.
-sköldpadda|거북이 (방패 두꺼비)|Sköldpaddan vann loppet.|거북이가 경주에서 이겼어요.
-sengångare|나무늘보 (늦게 걷는 이)|På måndagar är jag en sengångare.|월요일이면 난 나무늘보예요.
-bältdjur|아르마딜로 (벨트 동물)|Bältdjuret rullar ihop sig.|아르마딜로가 몸을 동그랗게 말아요.
-tvättbjörn|너구리, 라쿤 (빨래 곰)|Tvättbjörnen tvättar sin mat.|라쿤이 먹이를 씻어요.
-noshörning|코뿔소 (코 뿔난 것)|Det står en noshörning i köket.|부엌에 코뿔소가 서 있어요.
-flodhäst|하마 (강의 말)|Flodhästen dansar balett.|하마가 발레를 해요.
-igelkott|고슴도치|Krama inte igelkotten.|고슴도치는 껴안지 마세요.
-troll|트롤|Trollet bor under bron.|트롤은 다리 밑에 살아요.
-tomte|집 요정, 산타|Ge tomten gröt, annars blir han arg.|톰테에게 죽을 줘, 안 그러면 화낸다.
-älg|무스, 엘크|Varning för älg!|무스 주의!
-spöke|유령|Spöket glömde att skrika.|유령이 소리 지르는 걸 깜빡했어요.
-rymdskepp|우주선|Var parkerar man ett rymdskepp?|우주선은 어디에 주차해요?
-strumpa|양말|Var är min andra strumpa?|내 양말 한 짝 어디 갔지?
+Grattis!|축하해!|Grattis på födelsedagen!|생일 축하해!
 ingen ko på isen|급할 것 없다 (얼음 위에 소 없음)|Lugn, det är ingen ko på isen.|진정해, 급할 것 하나도 없어.
 glida in på en räkmacka|날로 먹다 (새우 샌드위치 타고 미끄러져 들어오다)|Han gled in på en räkmacka.|그는 완전히 날로 먹었어요.
-nu är det kokta fläsket stekt|이제 큰일 났다 (삶은 고기가 구워졌다)|Oj, nu är det kokta fläsket stekt!|이런, 이제 큰일 났다!
 köpa grisen i säcken|보지도 않고 사다 (자루 속 돼지 사기)|Köp inte grisen i säcken!|안 보고 덥석 사지 마!
-ha tomtar på loftet|제정신이 아니다 (다락에 톰테가 있다)|Du har ju tomtar på loftet!|너 제정신이 아니구나!
 göra en höna av en fjäder|침소봉대하다 (깃털로 닭 만들기)|Gör inte en höna av en fjäder.|별것 아닌 걸 부풀리지 마.
-lägga benen på ryggen|줄행랑치다 (다리를 등에 얹다)|Vi lade benen på ryggen.|우리는 줄행랑쳤어요.
 bita i det sura äpplet|울며 겨자 먹기 (신 사과 깨물기)|Jag fick bita i det sura äpplet.|울며 겨자 먹기로 해야 했어요.
 klart som korvspad|불 보듯 뻔한 (소시지 국물처럼 맑은)|Det är klart som korvspad!|그거야 불 보듯 뻔하지!
 ropa inte hej förrän du är över bäcken|김칫국부터 마시지 마라|Ropa inte hej förrän du är över bäcken!|개울을 건너기 전에 환호하지 마!
+# craft
+ett konstverk|예술 작품|Vilket vackert konstverk!|정말 아름다운 작품이네요!
+en målning|그림 (물감)|Målningen hänger i hallen.|그림은 현관에 걸려 있어요.
+en skiss|스케치|Jag gör en skiss först.|먼저 스케치를 해요.
+en pensel|붓|Jag behöver en tunn pensel.|가는 붓이 필요해요.
+akvarell|수채화|Hon målar i akvarell.|그녀는 수채화를 그려요.
+keramik|도자기|Vi går en kurs i keramik.|우리는 도자기 수업을 들어요.
+lera|점토, 흙|Leran är mjuk.|점토가 부드러워요.
+glasblåsning|유리 불기 공예|Småland är känt för glasblåsning.|스몰란드는 유리공예로 유명해요.
+sticka|뜨개질하다|Jag stickar en halsduk.|나는 목도리를 떠요.
+väva|천을 짜다|Mormor lärde mig att väva.|외할머니가 천 짜는 법을 가르쳐 주셨어요.
+slöjd|손 공예, 학교 공예 수업|Vi hade slöjd i skolan.|학교에 공예 수업이 있었어요.
+en dalahäst|달라헤스트 (나무 말 인형)|Dalahästen är målad för hand.|달라헤스트는 손으로 색칠해요.
+formgivning|디자인|Svensk formgivning är enkel.|스웨덴 디자인은 단순해요.
+handgjord|손으로 만든|Koppen är handgjord.|이 컵은 손으로 만들었어요.
+# hist
+en viking|바이킹|Vikingarna var skickliga sjömän.|바이킹은 뛰어난 뱃사람이었어요.
+en runsten|룬 문자 비석|Runstenen är tusen år gammal.|룬 비석은 천 년 됐어요.
+ett kungarike|왕국|Sverige är ett kungarike.|스웨덴은 왕국이에요.
+ett slott|성, 궁전|Slottet ligger vid vattnet.|성은 물가에 있어요.
+en drottning|여왕, 왕비|Drottning Kristina älskade böcker.|크리스티나 여왕은 책을 사랑했어요.
+medeltiden|중세|Kyrkan är från medeltiden.|교회는 중세에 지어졌어요.
+ett århundrade|세기, 100년|Huset är två århundraden gammalt.|집은 200년 됐어요.
+ett regalskepp|왕의 군함|Regalskeppet Vasa sjönk 1628.|군함 바사호는 1628년에 가라앉았어요.
+ett museum|박물관|Museet öppnar klockan tio.|박물관은 10시에 열어요.
+ett krig|전쟁|Kriget varade i trettio år.|전쟁은 30년 동안 이어졌어요.
+fred|평화|Freden firades i hela landet.|온 나라가 평화를 기념했어요.
+en uppfinning|발명품|Dynamit är en svensk uppfinning.|다이너마이트는 스웨덴 발명품이에요.
+nobelpriset|노벨상|Nobelpriset delas ut i december.|노벨상은 12월에 수여해요.
+midsommar|하지 축제|På midsommar dansar vi runt stången.|하지에는 기둥 둘레에서 춤춰요.
+# ai
+artificiell intelligens|인공지능|Artificiell intelligens kan översätta snabbt.|인공지능은 빠르게 번역할 수 있어요.
+en språkmodell|언어 모델|Språkmodellen skriver en text.|언어 모델이 글을 써요.
+en chattbot|챗봇|Fråga chattboten!|챗봇한테 물어봐!
+en prompt|프롬프트, 지시문|Skriv en tydlig prompt.|프롬프트를 분명하게 써.
+maskininlärning|머신러닝 (기계 학습)|Maskininlärning kräver mycket data.|머신러닝에는 데이터가 많이 필요해요.
+träna en modell|모델을 학습시키다|Det tar tid att träna en modell.|모델을 학습시키는 데는 시간이 걸려요.
+en algoritm|알고리즘|Algoritmen väljer nästa video.|알고리즘이 다음 영상을 골라요.
+data|데이터|Var sparas mina data?|내 데이터는 어디에 저장돼요?
+en robot|로봇|Roboten dammsuger golvet.|로봇이 바닥을 청소해요.
+en app|앱|Vilken app använder du?|어떤 앱을 써?
+ett lösenord|비밀번호|Jag har glömt mitt lösenord.|비밀번호를 잊어버렸어요.
+ladda ner|내려받다|Du kan ladda ner appen gratis.|앱은 무료로 내려받을 수 있어.
+uppdatera|업데이트하다|Jag måste uppdatera mobilen.|휴대폰을 업데이트해야 해요.
+källkritik|출처 따져 보기|Källkritik är viktigt.|출처를 따져 보는 게 중요해요.
 `);
 window.FUN_TALK(`
-P Hej, chefen!|Var är mitt godis?|Jag vill ha semester.|Nu är det dags för en tupplur.|Jag har med mig fisk.|Du är befordrad!
-K chefen|en fisk|en tupplur
-T Mjau. Du är sen.
-M Förlåt, chefen.|Förlåt mig, chefen|Ursäkta, chefen
-T Var är mitt godis?
-M Här är en fisk.|Här är fisken|Här har du en fisk
-T Bra. Vad vill du?
-M Jag vill ha semester.|Jag vill gärna ha semester|Jag vill åka på semester
-T Okej. Nu ska jag sova.
-M God natt, chefen!|Sov gott, chefen
-P Jag kommer från Mars.|Är det här jorden?|Vad är det här?|Det här är mat.|Vem är er ledare?|Var parkerar man ett rymdskepp?
-K jorden|Mars|äta
-T Hej! Är det här jorden?
-M Ja, välkommen till jorden!|Välkommen till jorden|Ja, välkommen hit
-T Jag kommer från Mars. Och du?
-M Jag kommer från Korea.|Jag är från Korea|Från Korea
-T Är det där lilla djuret er ledare?
-M Nej, det är en katt.|Nej, det där är en katt|Nej, en katt
-T Jag är hungrig. Får jag äta det här?
-M Nej! Det är min telefon.|Nej, det är min mobil|Nej, det där är min telefon
-P Vad kostar strumpan?|Det är för dyrt!|Varför finns det bara en?|Den är väldigt speciell.|Kan jag få rabatt?|Det är mitt sista pris!
-K en strumpa|dyr|en enda
-T Välkommen! Titta på den här strumpan!
-M Vad kostar den?|Hur mycket kostar den|Vad kostar strumpan
-T En miljon. Den är väldigt speciell.
-M Det är för dyrt!|Den är för dyr|För dyrt
-T Kungen har haft den här strumpan!
-M Men varför finns det bara en?|Varför finns det bara en|Varför bara en
-T Hm… okej, ta den bara.
-M Tack, vi ses!|Tack så mycket, vi ses|Tack, hej då
-P Är det någon där?|Var inte rädd.|Jag är trehundra år gammal.|Du låter för mycket på natten.|Det är din tur att diska.|Släck lampan, tack.
-K ett spöke|högljudd|diska
-T Buuu… Jag är ett spöke!
-M Hej, jag heter Mina.|Hej, jag är Mina
-T Är du inte rädd?
-M Nej, jag är trött.|Nej, bara trött|Nej, jag är bara trött
-T Jag har bott här i trehundra år.
-M Då är det din tur att diska!|Då får du diska|Det är din tur att diska
-T Jag är ett spöke. Jag har inga händer!
-M God natt, och var tyst!|God natt, var tyst|Sov gott och var tyst
-P Varför är du sen?|Jag träffade en pingvin.|Hunden åt upp min läxa.|Det är inte sant.|Jag lovar!|Jag kommer tidigt i morgon.
-K en pingvin|en läxa|sen
-T Sen igen! Varför är du sen?
-M Jag träffade en pingvin på bussen.|Jag såg en pingvin på bussen|Det var en pingvin på bussen
-T En pingvin? Och var är din läxa?
-M Pingvinen åt upp min läxa.|Pingvinen åt min läxa|Pingvinen åt upp läxan
-T Pingviner äter fisk.
-M Den här pingvinen är vegetarian.|Pingvinen är vegetarian
-T Sätt dig.
-M Tack. Jag kommer tidigt i morgon.|Tack, i morgon kommer jag tidigt
-P Trevligt att träffas!|Vad har du för hobby?|Det här är min anka.|När ska vi gifta oss?|Tyvärr måste jag gå nu.|Min katt ringde.
-K en anka|en hobby|ringa
-T Hej! Det här är min anka.
-M Hej, trevligt att träffas.|Hej, trevligt att träffa dig
-T Vad har du för hobby?
-M Jag gillar att läsa böcker.|Jag tycker om att läsa|Jag gillar att läsa
-T Min anka gillar också böcker! När ska vi gifta oss?
-M Förlåt, men jag måste gå nu.|Tyvärr måste jag gå nu|Förlåt, jag måste gå
-T Redan? Varför?
-M Min katt ringde.|Katten ringde|Min katt har ringt
+P En kaffe, tack.|Vad kostar det?|Kan jag betala med kort?|Vad rekommenderar du?|Det är jättegott!|Kan jag få betala?
+K kaffe|mjölk|en kaka
+T Hej! Vad får det vara?
+M En kaffe, tack.|Jag tar en kaffe, tack|Kan jag få en kaffe
+T Vill du ha mjölk?
+M Ja, lite grann.|Ja tack, lite|Ja, lite mjölk
+T Något annat?
+M En kaka också, tack.|Och en kaka, tack|Jag tar en kaka också
+T Varsågod!
+M Tack så mycket!|Tack|Tack ska du ha
+P Kul att träffas!|Vad gillar du att göra?|Jag gillar musik.|På riktigt?|Vad kul!|Vi ses!
+K ett namn|Korea|en helg
+T Hej! Vad heter du?
+M Jag heter Mina. Och du?|Mina, och du|Jag heter Mina, och du
+T Jag heter Alex. Varifrån kommer du?
+M Jag kommer från Korea.|Från Korea|Jag är från Korea
+T Vad kul! Gillar du det här?
+M Ja, jag gillar det verkligen.|Ja, jättemycket|Ja, jag gillar det jättemycket
+T Ska vi ses i helgen?
+M Gärna, vi ses på lördag!|Ja, vi ses på lördag|Ja gärna, på lördag
+P En biljett, tack.|Får man fotografera?|Vem har målat tavlan?|Färgerna är vackra.|Jag gillar skulpturer.|Var är museibutiken?
+K en tavla|blå|en färg
+T Vilken tavla tycker du bäst om?
+M Jag gillar den blå tavlan.|Jag tycker om den blå|Den blå tavlan
+T Jag med! Varför?
+M Färgerna är så vackra.|Färgen är så vacker|Färgerna är jättefina
+T Vet du vem konstnären är?
+M Nej, det vet jag inte.|Nej, jag vet inte|Nej
+T Tavlan är hundra år gammal.
+M Oj, vad häftigt!|Wow, vad häftigt|Oj, fantastiskt
+P Har du gjort den själv?|Den är handgjord.|Vad är den gjord av?|Den är jättefin.|Jag vill lära mig.|Försiktigt, den är ömtålig.
+K en kopp|att göra|grön
+T Är det första gången?
+M Ja, det är första gången.|Ja, första gången
+T Vad vill du göra?
+M Jag vill göra en kopp.|En kopp|Jag skulle vilja göra en kopp
+T Bra. Blöt händerna.
+M Så här?|Är det så här|Gör man så här
+T Perfekt! Vilken färg vill du ha?
+M Jag tar grön.|Grön, tack|Jag vill ha grön
+P När byggdes det?|Vem byggde det?|Vad hände här?|Det är verkligen gammalt.|Finns det guidade turer?|När stänger ni?
+K ett slott|gammal|en kung
+T Slottet är femhundra år gammalt.
+M Oj, vad gammalt!|Wow, vad gammalt|Så gammalt
+T Har ni några frågor?
+M Vem bodde här?|Vilka bodde här
+T Kungen och hans familj.
+M Får man gå in?|Kan man gå in|Får vi gå in
+T Ja, men inga foton.
+M Okej, tack så mycket.|Jag förstår, tack|Okej, tack
+P Vi frågar AI:n.|Hur använder man appen?|Jag har glömt lösenordet.|Har ni wifi?|Kan du översätta det här?|Batteriet är slut.
+K översätta|varje dag|kontrollera
+T Använder du AI?
+M Ja, varje dag.|Ja, jag använder det varje dag
+T Till vad då?
+M För att översätta.|Till att översätta|Jag översätter med det
+T Har den alltid rätt?
+M Nej, ibland blir det fel.|Nej, den har fel ibland|Nej, inte alltid
+T Vad gör du då?
+M Jag kontrollerar en gång till.|Jag dubbelkollar|Jag kollar igen
 `);
 window.NATIVE_GRAM(`
 = sv-f-glue | 🚂 | 단어 기차놀이 | 붙이면 새 단어 | FUN
@@ -169,47 +175,26 @@ c ett djur → ___ bältdjur | 아르마딜로 한 마리 | ett | en ; de ; min 
 w flod + häst = ___ | 하마 | flodhäst | 붙여 써요
 w tvätt + björn = ___ | 라쿤 | tvättbjörn | 붙여 써요
 w lördag + s + godis = ___ | 토요일 사탕 | lördagsgodis | 사이에 s가 들어가기도 해요
-= sv-f-animals | 🦛 | 동물에게 이상한 일 시키기 | 현재형 하나로 끝 | FUN
-h 누가 해도 동사는 똑같아요
-p 나도 너도 하마도 동사 모양이 같아요. 대부분 -r로 끝나요.
-x Flodhästen dansar. | 하마가 춤춰요.
-x Jag dansar. | 나는 춤춰요.
-h "그"는 뒤에 붙어요
-t 하나|그
-r en katt|katten
-r ett spöke|spöket
-h "안 해요"는 inte
-x Katten arbetar inte. | 고양이는 일을 안 해요.
-! 순서는 누가 + 동사 + inte!
-c Flodhästen ___ balett. | 하마가 발레를 춰요. | dansar | dansa ; dansat ; dans | 현재형은 <b>-r</b>
-c Jag dansar, du ___, hon dansar. | 나는 춤추고, 너도 추고… | dansar | dansa ; danser ; dansade | 누구든 똑같아요
-c Katten ___ på datorn. | 고양이가 컴퓨터 위에서 자요. | sover | sova ; sovit ; sömn | sova → <b>sover</b>
-c en katt → ? | 그 고양이 | katten | den katt ; kattet ; en katten | en 단어는 뒤에 -en
-c ett spöke → ? | 그 유령 | spöket | spöken ; det spöke ; ett spöket | ett 단어는 뒤에 -t/-et
-c Katten arbetar ___. | 고양이는 일을 안 해요. | inte | nej ; ingen ; aldrigt | 안 하다 = <b>inte</b>
-c Snigeln ___ bråttom. | 달팽이가 바빠요. | har | är ; gör ; blir | ha bråttom = 바쁘다
-w Hunden ___ min sko. (äta) | 개가 내 신발을 먹어요. | äter | äta → äter
-w Trollet ___ under bron. (bo) | 트롤이 다리 밑에 살아요. | bor | bo → bor
-w Spöket diskar ___. | 유령은 설거지를 안 해요. | inte | 동사 뒤에 inte
-= sv-f-excuse | 🐧 | 변명의 기술 | 과거형과 "~해야 해서" | FUN
-h 어제 있었던 일로 둘러대기
-t 지금|아까
-r jag äter (먹는다)|jag åt
-r jag ser (본다)|jag såg
-r jag glömmer (잊는다)|jag glömde
-r jag är (이다)|jag var
-x Hunden åt upp min läxa. | 개가 제 숙제를 먹어 버렸어요.
-h 빠져나가기: måste
-x Jag måste gå. Min katt ringde. | 가야 해요. 고양이가 전화했어요.
-! måste 뒤에는 동사 원형을 써요.
-c Hunden ___ upp min läxa. | 개가 숙제를 먹어 버렸어요. | åt | äter ; äta ; ätit | äta → <b>åt</b>
-c Jag ___ en pingvin på bussen. | 버스에서 펭귄을 봤어요. | såg | ser ; se ; sett | se → <b>såg</b>
-c Jag ___ klockan. | 시계를 깜빡했어요. | glömde | glömmer ; glömma ; glömt | 과거는 <b>-de</b>
-c Jag måste ___. | 가야 해요. | gå | går ; gick ; gått | måste + 원형
-c Min katt ___. | 고양이가 전화했어요. | ringde | ringer ; ringa ; ringt | ringa → <b>ringde</b>
-c Jag är sen ___ bussen åt min väska. | 버스가 제 가방을 먹어서 늦었어요. | för att | men ; eller ; så | 왜냐하면 = för att
-c Det ___ inte jag, det var katten! | 제가 아니라 고양이였어요! | var | är ; vara ; varit | är → <b>var</b>
-w Jag ___ gå nu. | 이제 가야 해요. | måste | måste = ~해야 한다
-w Pingvinen ___ min biljett. (äta) | 펭귄이 제 표를 먹었어요. | åt | äta → åt
-w Jag ___ trött igår. (vara) | 어제 피곤했어요. | var | vara → var
+= sv-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 여행 가서 바로 쓰는 틀
+t 틀|뜻
+r Kan jag få …?|… 주시겠어요?
+r Var är …?|…는 어디예요?
+r Jag vill …|…하고 싶어요
+r Får man …?|…해도 돼요?
+x Kan jag få en kaffe? | 커피 한 잔 주시겠어요?
+x Var är museet? | 박물관은 어디예요?
+h vill, kan, får 뒤에는 동사 원형
+x Jag vill lära mig svenska. | 스웨덴어를 배우고 싶어요.
+! 부탁은 끝에 tack만 붙여도 공손해져요.
+c ___ jag få en kaffe? | 커피 한 잔 주시겠어요? | Kan | Var ; Vill ; Är | Kan jag få …?
+c ___ är museet? | 박물관은 어디예요? | Var | Vem ; När ; Vad | 어디 = var
+c Jag ___ göra en kopp. | 컵을 만들고 싶어요. | vill | är ; har ; var | 하고 싶다 = vill
+c ___ man fotografera? | 사진 찍어도 돼요? | Får | Var ; Har ; Är | 해도 되나 = får
+c Jag vill ___ svenska. | 스웨덴어를 배우고 싶어요. | lära mig | lär mig ; lärde mig ; lärt mig | vill + 원형
+c ___ kostar det? | 얼마예요? | Vad | Var ; Vem ; När | Vad kostar det?
+c ___ öppnar museet? | 박물관은 언제 열어요? | När | Var ; Vem ; Vad | 언제 = när
+w Kan jag ___ en biljett? | 표 한 장 주시겠어요? | få | kan jag få
+w ___ är slottet? | 성은 어디예요? | Var | 어디
+w En kaffe, ___. | 커피 한 잔 주세요. | tack | 공손한 한마디
 `);

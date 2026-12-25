@@ -389,5 +389,5 @@ ${COLORS.map((c, i) => `.c${i} { --bc: ${c}; }`).join(" ")}
   }
 
   window.GAME_EXT = window.GAME_EXT || {};
-  window.GAME_EXT["es"] = window.GAME_EXT["pl"] = window.GAME_EXT["sv"] = window.GAME_EXT["da"] = { meta: { id: "match3", emoji: "🍭", name: "단어 매치3", desc: "같은 색 단어 블록 3개를 한 줄로 맞춰 펑! 목표 단어를 모아요" }, run };
+  window.GAME_EXT["es"] = window.GAME_EXT["pl"] = window.GAME_EXT["sv"] = window.GAME_EXT["fi"] = window.GAME_EXT["vi"] = window.GAME_EXT["sw"] = window.GAME_EXT["id"] = window.GAME_EXT["tr"] = window.GAME_EXT["da"] = { meta: { id: "match3", emoji: "🍭", name: "단어 매치3", desc: "같은 색 단어 블록 3개를 한 줄로 맞춰 펑! 목표 단어를 모아요" }, run };
 })();

@@ -16,7 +16,7 @@
     zh: { id: "tiles", emoji: "🀄", name: "한자 타일 3개 맞추기", desc: "한자·병음·뜻 타일 3개를 트레이에 모으면 펑!" },
   };
   const gameOf = (code) => LIST[code] || (window.GAME_EXT && GAME_EXT[code] && GAME_EXT[code].meta) || null;
-  const LVS = ["A1", "A2", "B1", "B2", "C1"];
+  const LVS = [...(window.VOCAB && VOCAB.FUN ? ["FUN"] : []), "A1", "A2", "B1", "B2", "C1"];
   const levelPool = (words, lv, per = 3) => { const top = Math.min(LVS.length - 1, Math.floor((lv - 1) / per)); return words.filter((w) => { const i = LVS.indexOf(w.level); return i >= 0 && i <= top; }); };
 
   /* ---------- 공통: 효과음 ---------- */
