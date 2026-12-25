@@ -1,5 +1,27 @@
 /* 스웨덴어 가볍게 코스 */
 window.FUN_VOCAB(`
+# hello+
+hej|안녕|Hej! Jag heter Mina.|안녕! 난 미나야.
+hej då|잘 가|Hej då, vi ses!|잘 가, 또 봐!
+tack|고마워|Tack så mycket!|정말 고마워!
+förlåt|미안해|Förlåt, jag är sen.|미안, 늦었어.
+ursäkta|실례합니다|Ursäkta, var är stationen?|실례합니다, 역이 어디예요?
+ja|네|Ja, gärna!|네, 좋아요!
+nej|아니요|Nej tack.|아니요, 괜찮아요.
+jag|나|Jag kommer från Korea.|저는 한국에서 왔어요.
+du|너|Vad heter du?|너는 이름이 뭐야?
+vän|친구|Hon är min vän.|그녀는 내 친구예요.
+vatten|물|Ett glas vatten, tack.|물 한 잔 주세요.
+kaffe|커피|En kaffe, tack.|커피 한 잔 주세요.
+bröd|빵|Brödet är varmt.|빵이 따뜻해요.
+hus|집|Huset är rött.|집은 빨간색이에요.
+en|하나|En biljett, tack.|표 한 장 주세요.
+två|둘|Vi är två.|저희는 두 명이에요.
+tre|셋|Tre dagar i Stockholm.|스톡홀름에서 사흘.
+god|맛있는|Kakan är god!|케이크가 맛있어요!
+fin|예쁜, 멋진|Vilken fin stad!|정말 예쁜 도시네요!
+var|어디|Var är toaletten?|화장실이 어디예요?
+idag|오늘|Idag snöar det.|오늘은 눈이 와요.
 # slang
 fika|커피랑 빵 먹으며 노닥거리기|Ska vi fika?|커피 한잔하며 놀까?
 lagom|딱 적당한 만큼|Inte för mycket, inte för lite – lagom.|너무 많지도 적지도 않게, 딱 적당히.
@@ -154,6 +176,27 @@ T Vad gör du då?
 M Jag kontrollerar en gång till.|Jag dubbelkollar|Jag kollar igen
 `);
 window.NATIVE_GRAM(`
+= sv-f-en | 🔖 | 이름표는 en, 꼬리도 en | "그"는 뒤에 붙어요 | FUN
+h 하나는 앞, "그"는 뒤
+p 물건 이름 앞에 en이나 ett를 붙이면 "하나의"예요. 똑같은 것을 뒤에 붙이면 "그"가 돼요.
+t 하나의|그
+r en katt|katten
+r en bil|bilen
+r ett hus|huset
+r ett glas|glaset
+x En katt sover. | 고양이 한 마리가 자요.
+x Katten är söt. | 그 고양이는 귀여워요.
+! 새 단어는 en인지 ett인지 같이 외워 두면 편해요.
+c en katt → 그 고양이 | 뒤에 붙이기 | katten | kattet ; en katten ; den en katt | en → -en
+c ett hus → 그 집 | 뒤에 붙이기 | huset | husen ; ett huset ; det ett hus | ett → -et
+c ___ kaffe, tack. | 커피 한 잔 주세요. | En | Ett ; Den ; Är | 주문할 때는 en kaffe
+c Bil___ är röd. | 그 자동차는 빨개요. | en | et ; ett ; är | en bil → bilen
+c Glas___ är tomt. | 그 잔은 비었어요. | et | en ; er ; ar | ett glas → glaset
+c Jag har ___ hus. | 나는 집이 한 채 있어요. | ett | en ; et ; den | ett hus
+c katten의 뜻은? | en katt에서 | 그 고양이 | 고양이 한 마리 ; 고양이들 ; 고양이 없음 | 뒤의 -en = 그
+w ___ katt | 고양이 한 마리 | en | en katt
+w en stad → stad___ | 그 도시 | en | staden
+w ett museum → muse___ | 그 박물관 (-um을 떼고 -et) | et | museet
 = sv-f-glue | 🚂 | 단어 기차놀이 | 붙이면 새 단어 | FUN
 h 스웨덴어는 단어를 끝없이 붙여요
 p 뜻은 뒤 단어가 정하고, en/ett도 뒤 단어를 따라가요. 띄어 쓰면 뜻이 완전히 달라질 때가 있어요!

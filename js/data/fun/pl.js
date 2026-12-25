@@ -1,5 +1,27 @@
 /* 폴란드어 가볍게 코스 */
 window.FUN_VOCAB(`
+# hello+
+cześć|안녕|Cześć! Jestem Mina.|안녕! 난 미나야.
+dzień dobry|안녕하세요|Dzień dobry, poproszę kawę.|안녕하세요, 커피 주세요.
+do widzenia|안녕히 계세요|Do widzenia, miłego dnia!|안녕히 계세요, 좋은 하루 보내세요!
+dziękuję|고맙습니다|Dziękuję bardzo!|정말 고맙습니다!
+przepraszam|죄송합니다, 실례합니다|Przepraszam, gdzie jest dworzec?|실례합니다, 역이 어디예요?
+tak|네|Tak, chętnie!|네, 좋아요!
+nie|아니요|Nie, dziękuję.|아니요, 괜찮아요.
+ja|나|Ja jestem z Korei.|저는 한국에서 왔어요.
+ty|너|A ty?|너는?
+przyjaciel|친구|To mój przyjaciel.|이쪽은 내 친구예요.
+woda|물|Poproszę wodę.|물 주세요.
+kawa|커피|Kawa jest gorąca.|커피가 뜨거워요.
+chleb|빵|Ten chleb jest świeży.|이 빵은 갓 구웠어요.
+dom|집|Mój dom jest blisko.|우리 집은 가까워요.
+jeden|하나|Jeden bilet, proszę.|표 한 장 주세요.
+dwa|둘|Dwa bilety, proszę.|표 두 장 주세요.
+trzy|셋|Trzy dni w Krakowie.|크라쿠프에서 사흘.
+pyszny|맛있는|Obiad był pyszny!|점심이 맛있었어요!
+piękny|아름다운|Jaki piękny zamek!|정말 아름다운 성이네요!
+gdzie|어디|Gdzie jest toaleta?|화장실이 어디예요?
+dzisiaj|오늘|Dzisiaj jest zimno.|오늘은 추워요.
 # slang
 masakra|완전 망함, 대박|Ale masakra!|완전 망했다!
 pierogi|피에로기 (만두)|Ile pierogów zjadłeś?|피에로기 몇 개 먹었어?

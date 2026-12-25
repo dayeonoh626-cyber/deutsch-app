@@ -231,3 +231,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - "세계 한 바퀴" 재미 코스(레벨 FUN): 공통 뼈대 js/data/fun/core.js + 언어별 파일. sv·da·pl 에 먼저 추가(웃긴 단어·관용구 약 80개, 문법 3과, 상황극 6개). 예전 레벨은 그대로 둠.
 - **가볍게 코스로 다시 정리**(사용자: 웃기고 신기한 게 아니라 가볍게 배우는 느낌. 슬랭·미술공예·역사·AI 용어). 웃긴 상황극은 빼고 카페·새 친구·미술관·도자기 공방·옛 성·AI 이야기로 교체. 새 언어 tr·id·sw·vi·fi 추가. 남은 언어: hi·th·ta.
 - hi·th·ta 가볍게 코스 추가 → "세계 한 바퀴" 11개 언어 완성(sv·da·pl 은 예전 레벨을 그대로 두고 맨 앞에 가볍게 코스). 글 뒤 {읽기} → FUN_READ: 문장 밑에 읽는 법이 보이고, 읽는 법으로 쳐도 정답. 언어 메뉴는 두 줄. 녹음·릴스는 아직 없음.
+- **2026-12-25**: 사용자 "세계 한 바퀴의 언어들은 모두 같은 수준으로" → sv·pl·da 의 A1~C1, tr 의 A1 을 앱에서 뺌(파일은 js/data/{sv,pl,da,tr}/ 에 남아 있고 lang.js·sw.js 등록만 지움). 넷 다 첫마디(# hello+, 번호 LH-) 추가. 다음: la eo grc nv mi ht ka sa bn fa nl 11개 추가.

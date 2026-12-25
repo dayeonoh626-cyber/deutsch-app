@@ -8,11 +8,14 @@ window.FUN_CUT = (x) => { const m = x.match(/^(.*?)\s*\{(.*)\}\s*$/); if (!m) re
 window.FUN_VOCAB = function (src) {
   const cut = window.FUN_CUT;
   let theme = "";
+  let h = 0, n = 0;
   const out = [];
   src.trim().split("\n").forEach((x) => {
     if (x[0] === "#") return (theme = x.slice(1).trim());
     const r = x.split("|");
-    out.push({ id: "LT-" + out.length, level: "FUN", theme, de: r[0], ko: r[1], ex: cut(r[2]), exKo: r[3], py: r[4] || "" });
+    // "hello+": 이미 나간 코스 앞에 끼운 첫마디 — 뒤 단어의 번호(LT-)가 밀리지 않게 따로 세요
+    const add = theme === "hello+";
+    out.push({ id: add ? "LH-" + h++ : "LT-" + n++, level: "FUN", theme: add ? "hello" : theme, de: r[0], ko: r[1], ex: cut(r[2]), exKo: r[3], py: r[4] || "" });
   });
   window.VOCAB.FUN = out;
   window.VOCAB_LEVELS.unshift({ id: "FUN", name: "가볍게", desc: "첫마디·슬랭·미술·역사·AI" });

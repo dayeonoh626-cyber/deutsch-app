@@ -1,5 +1,26 @@
 /* 덴마크어 가볍게 코스 */
 window.FUN_VOCAB(`
+# hello+
+hej|안녕|Hej! Jeg hedder Mina.|안녕! 난 미나야.
+farvel|안녕히 계세요|Farvel, og tak for i dag!|안녕히 계세요, 오늘 고마웠어요!
+tak|고마워|Mange tak!|정말 고마워!
+undskyld|미안해요, 실례합니다|Undskyld, hvor er stationen?|실례합니다, 역이 어디예요?
+ja|네|Ja, gerne!|네, 좋아요!
+nej|아니요|Nej tak.|아니요, 괜찮아요.
+jeg|나|Jeg kommer fra Korea.|저는 한국에서 왔어요.
+du|너|Hvad hedder du?|너는 이름이 뭐야?
+ven|친구|Han er min ven.|그는 내 친구예요.
+vand|물|Et glas vand, tak.|물 한 잔 주세요.
+kaffe|커피|En kop kaffe, tak.|커피 한 잔 주세요.
+brød|빵|Brødet er varmt.|빵이 따뜻해요.
+hus|집|Huset er gult.|집은 노란색이에요.
+en|하나|En billet, tak.|표 한 장 주세요.
+to|둘|Vi er to.|저희는 두 명이에요.
+tre|셋|Tre dage i København.|코펜하겐에서 사흘.
+lækker|맛있는|Kagen er lækker!|케이크가 맛있어요!
+smuk|아름다운|Byen er smuk.|도시가 아름다워요.
+hvor|어디|Hvor er toilettet?|화장실이 어디예요?
+i dag|오늘|I dag regner det.|오늘은 비가 와요.
 # slang
 hygge|포근하고 아늑한 시간|Lys, kage og hygge!|촛불, 케이크, 그리고 휘게!
 råhygge|제대로 휘게하다|Vi råhygger hele weekenden.|우리는 주말 내내 제대로 휘게해요.

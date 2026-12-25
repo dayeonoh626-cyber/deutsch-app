@@ -1,5 +1,27 @@
 /* 터키어 가볍게 코스 */
 window.FUN_VOCAB(`
+# hello+
+merhaba|안녕하세요|Merhaba! Ben Mina.|안녕하세요! 저는 미나예요.
+günaydın|좋은 아침|Günaydın, nasılsınız?|좋은 아침이에요, 잘 지내세요?
+teşekkür ederim|고맙습니다|Çok teşekkür ederim!|정말 고맙습니다!
+özür dilerim|죄송합니다|Özür dilerim, geç kaldım.|죄송해요, 늦었어요.
+affedersiniz|실례합니다|Affedersiniz, istasyon nerede?|실례합니다, 역이 어디예요?
+evet|네|Evet, lütfen.|네, 부탁해요.
+hayır|아니요|Hayır, teşekkürler.|아니요, 괜찮아요.
+ben|나|Ben Kore'den geliyorum.|저는 한국에서 왔어요.
+sen|너|Sen kimsin?|너는 누구야?
+arkadaş|친구|O benim arkadaşım.|그는 내 친구예요.
+su|물|Bir su, lütfen.|물 하나 주세요.
+çay|차|Çay çok sıcak.|차가 아주 뜨거워요.
+ekmek|빵|Ekmek taze.|빵이 갓 나왔어요.
+ev|집|Evim çok yakın.|우리 집은 아주 가까워요.
+bir|하나|Bir bilet, lütfen.|표 한 장 주세요.
+iki|둘|İki kahve, lütfen.|커피 두 잔 주세요.
+üç|셋|Üç gün İstanbul'dayım.|저는 사흘 동안 이스탄불에 있어요.
+lezzetli|맛있는|Yemek çok lezzetli!|음식이 정말 맛있어요!
+güzel|아름다운|Ne güzel bir şehir!|정말 아름다운 도시네요!
+nerede|어디|Tuvalet nerede?|화장실이 어디예요?
+bugün|오늘|Bugün hava güzel.|오늘 날씨가 좋아요.
 # slang
 vay be|우와, 이럴 수가|Vay be, çok güzel!|우와, 정말 예쁘다!
 hadi ya|설마, 진짜?|Hadi ya! Ne zaman?|설마! 언제?
