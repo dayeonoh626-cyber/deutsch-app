@@ -156,17 +156,26 @@
   document.body.append(langBack, langMenu);
   const isReady = (c) => L.READY.includes(c.code);
   const curLang = () => Mascots.byCode(L.code) || Mascots.LIST[0];
-  function renderLangMenu() {
-    langMenu.innerHTML = Mascots.LIST.map((c) => `<button class="lang-item${c.code === curLang().code ? " on" : ""}${isReady(c) ? "" : " soon-item"}" role="menuitem" data-lang-code="${c.code}">
+  // 자주 쓰는 언어는 그대로, 나머지는 '더 많은 언어' 한 묶음으로
+  const langRow = (c) => `<button class="lang-item${c.code === curLang().code ? " on" : ""}${isReady(c) ? "" : " soon-item"}" role="menuitem" data-lang-code="${c.code}">
         <span class="li-pic">${Mascots.svg(c.id, "happy", c.bg)}</span>
-        <span class="li-txt"><b dir="auto">${c.native}</b><div class="muted">${c.flag} ${c.name}</div></span>
-        ${c.code === curLang().code ? `<span class="li-check" aria-label="공부 중">✓</span>` : ""}</button>`).join("");
+        <span class="li-txt"><b dir="auto">${c.native}</b><div class="muted">${c.flag} ${c.lang}</div></span>
+        ${c.code === curLang().code ? `<span class="li-check" aria-label="공부 중">✓</span>` : ""}</button>`;
+  let moreOpen = null;
+  function renderLangMenu() {
+    const more = Mascots.LIST.filter((c) => c.more), open = moreOpen == null ? !!curLang().more : moreOpen;
+    langMenu.innerHTML = Mascots.LIST.filter((c) => !c.more).map(langRow).join("") + `
+      <button type="button" class="lang-item lang-more" aria-expanded="${open}" aria-controls="langMore">
+        <span class="li-pic lm-globe" aria-hidden="true">🌍</span>
+        <span class="li-txt"><b>더 많은 언어</b><div class="muted">${more.map((c) => c.flag).join(" ")}</div></span>
+        <svg class="lm-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="lang-sub" id="langMore" role="group" aria-label="더 많은 언어"${open ? "" : " hidden"}>${more.map(langRow).join("")}</div>`;
   }
   function openLangMenu(open) {
-    if (open) renderLangMenu();
+    if (open) { moreOpen = null; renderLangMenu(); }
     langMenu.classList.toggle("show", open); langBack.classList.toggle("show", open);
     langBtn.setAttribute("aria-expanded", open);
-    if (open) setTimeout(() => { const f = $(".lang-item.on", langMenu); if (f) f.focus({ preventScroll: true }); }, 30);
+    if (open) setTimeout(() => { const f = $(".lang-item.on", langMenu); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: "nearest" }); } }, 30);
   }
   function syncLangBtn() {
     const c = curLang();
@@ -177,6 +186,13 @@
   langBack.onclick = () => openLangMenu(false);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && langMenu.classList.contains("show")) { openLangMenu(false); langBtn.focus(); } });
   langMenu.onclick = (e) => {
+    const m = e.target.closest(".lang-more");
+    if (m) {
+      moreOpen = m.getAttribute("aria-expanded") !== "true"; m.setAttribute("aria-expanded", moreOpen);
+      const sub = $(".lang-sub", langMenu); sub.hidden = !moreOpen;
+      if (moreOpen) sub.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      return;
+    }
     const b = e.target.closest("[data-lang-code]"); if (!b) return;
     const c = Mascots.byCode(b.dataset.langCode);
     openLangMenu(false);
@@ -830,7 +846,7 @@
     const done = STEPS.map((st) => stepDone(st.id));
     const cur = done.indexOf(false);
     const left = STEPS.reduce((a, st, i) => a + (done[i] ? 0 : st.min), 0);
-    const hello = (L.code === "es" ? ["¡Hola!", "¡Buenos días!", "¿Qué tal?", "¡Vamos!"] : L.code === "sv" ? ["Hej!", "God morgon!", "Hur mår du?", "Nu kör vi!"] : L.code === "pl" ? ["Cześć!", "Dzień dobry!", "Co słychać?", "Do dzieła!"] : L.code === "ru" ? ["Привет!", "Доброе утро!", "Как дела?", "Вперёд!"] : L.code === "ar" ? ["مرحبا!", "صباح الخير!", "كيف حالك؟", "هيا بنا!"] : L.code === "zh" ? ["你好！", "早上好！", "你好吗？", "加油！"] : L.code === "ja" ? ["こんにちは！", "おはよう！", "元気？", "がんばろう！"] : L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
+    const hello = (L.hellos ? L.hellos : L.code === "es" ? ["¡Hola!", "¡Buenos días!", "¿Qué tal?", "¡Vamos!"] : L.code === "sv" ? ["Hej!", "God morgon!", "Hur mår du?", "Nu kör vi!"] : L.code === "pl" ? ["Cześć!", "Dzień dobry!", "Co słychać?", "Do dzieła!"] : L.code === "ru" ? ["Привет!", "Доброе утро!", "Как дела?", "Вперёд!"] : L.code === "ar" ? ["مرحبا!", "صباح الخير!", "كيف حالك؟", "هيا بنا!"] : L.code === "zh" ? ["你好！", "早上好！", "你好吗？", "加油！"] : L.code === "ja" ? ["こんにちは！", "おはよう！", "元気？", "がんばろう！"] : L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
     const today = S.lessonsToday && S.lessonsToday.d === dayStr() ? S.lessonsToday.n : 0;
     const pool = VOCAB[C.lv] || [];
     const seed = [...dayStr()].reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -840,7 +856,7 @@
 
     const abcNew = (L.code === "ja" || (window.LETTERS && LETTERS[L.code])) && !localStorage.getItem("mallang-abc-" + L.code);
     view.innerHTML = `
-      ${abcNew ? `<a class="card kana-link abc-first" href="#/${L.code === "ja" ? "kana" : "abc"}"><b lang="${L.code}">${{ ja: "あ ア", ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code]}</b><span><b>먼저 글자부터!</b><br>${L.code === "ja" ? "히라가나·가타카나" : LETTERS[L.code].title.replace(/ 읽기$/, "")} 읽는 법을 배워요</span><i>›</i></a>` : ""}
+      ${abcNew ? `<a class="card kana-link abc-first" href="#/${L.code === "ja" ? "kana" : "abc"}"><b lang="${L.code}">${{ ja: "あ ア", ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code] || L.abc}</b><span><b>먼저 글자부터!</b><br>${L.code === "ja" ? "히라가나·가타카나" : LETTERS[L.code].title.replace(/ 읽기$/, "")} 읽는 법을 배워요</span><i>›</i></a>` : ""}
       <section class="ls-hero lv-${C.lv}">
         <div class="ls-top"><span class="ls-eyebrow">${C.lv} 코스 · 오늘의 레슨</span><span class="ls-pill">🔥 ${streakNow()}일</span></div>
         <div class="ls-unit">
@@ -1487,7 +1503,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     view.innerHTML = `
       <div class="page-head"><h1>단어</h1><p>외운 단어 <b>${knownN.toLocaleString()}</b> / ${ALL_WORDS.length.toLocaleString()}</p></div>
       <a class="v-book" href="#/vocab/list"><span class="vb-ico">📖</span><div class="vb-t"><b>단어장</b><small>${ALL_WORDS.length.toLocaleString()}단어 · ${L.code === "ja" ? "あいう" : "ABC"}순 · 레벨별 · 주제별</small></div><span class="vb-go">›</span></a>
-      ${window.LETTERS && LETTERS[L.code] ? `<a class="v-book" href="#/abc"><span class="vb-ico">${{ ru: "Я", ar: "ع", zh: "ā", pl: "Ł", sv: "Å" }[L.code]}</span><div class="vb-t"><b>${LETTERS[L.code].title}</b><small>글자·발음부터 배우기</small></div></a>` : ""}
+      ${window.LETTERS && LETTERS[L.code] ? `<a class="v-book" href="#/abc"><span class="vb-ico">${{ ru: "Я", ar: "ع", zh: "ā", pl: "Ł", sv: "Å" }[L.code] || L.abcIco}</span><div class="vb-t"><b>${LETTERS[L.code].title}</b><small>글자·발음부터 배우기</small></div></a>` : ""}
       <a class="v-book" href="#/vocab/sent"><span class="vb-ico">✍️</span><div class="vb-t"><b>예문 쓰기</b><small>단어 예문만 모아서 따라 써요</small></div><span class="vb-go">›</span></a>
       ${L.code === "ja" ? `<a class="v-book" href="#/kana"><span class="vb-ico">あ</span><div class="vb-t"><b>히라가나·가타카나 읽기</b><small>50음도 · 탁음 · 요음 · 읽는 규칙</small></div><span class="vb-go">›</span></a><a class="v-book" href="#/kana/type"><span class="vb-ico">⌨️</span><div class="vb-t"><b>일본어 타자 연습</b><small>로마자 · 가나 키보드 · 한자 변환</small></div><span class="vb-go">›</span></a>` : ""}
       <div class="v-duo">
@@ -1578,7 +1594,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
   }
 
   /* ---------- 사전 (단어장) ---------- */
-  const DICT_ART = L.code === "sv" ? /^(en|ett)\s+(?=\S)/i : L.code === "fr" ? /^(le|la|les|l'|l’|se|s'|s’)\s*/i : /^(der|die|das|sich)\s+/i;
+  const DICT_ART = L.code === "sv" || L.code === "da" ? /^(en|ett|et)\s+(?=\S)/i : L.code === "fr" ? /^(le|la|les|l'|l’|se|s'|s’)\s*/i : /^(der|die|das|sich)\s+/i;
   const foldDe = (t) => String(t).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const dictKey = (w) => w.py ? foldDe(w.py) : foldDe(w.de.replace(DICT_ART, "").replace(/^\(?(etw|jdn|jdm|jemandem|jemanden|etwas|qqn|qqch)\)?\s+/i, ""));
   let DICT = null;
@@ -1632,7 +1648,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     view.innerHTML = `
       <a class="back" href="#/vocab">‹ 단어</a>
       <div class="page-head"><h1>📖 단어장</h1><p>${all.length.toLocaleString()}단어 · ${L.name}나 한국어로 찾아보세요</p></div>
-      <div class="dict-search"><input id="dq" type="search" placeholder="예) ${{ fr: "maison, aller", hu: "ház, megy", zh: "家, jia", ja: "家, いえ", es: "casa, ir", ru: "дом, идти", pl: "dom, iść", sv: "hus, gå", ar: "بيت, bayt" }[L.code] || "Haus, gehen"}, 사랑, 미술" autocomplete="off" autocapitalize="off" spellcheck="false" /></div>
+      <div class="dict-search"><input id="dq" type="search" placeholder="예) ${{ fr: "maison, aller", hu: "ház, megy", zh: "家, jia", ja: "家, いえ", es: "casa, ir", ru: "дом, идти", pl: "dom, iść", sv: "hus, gå", ar: "بيت, bayt" }[L.code] || L.dictEx || "Haus, gehen"}, 사랑, 미술" autocomplete="off" autocapitalize="off" spellcheck="false" /></div>
       <div class="segmented" id="dView" style="margin-top:10px"><button data-v="abc">${ABC}</button><button data-v="level">레벨별</button><button data-v="cat">주제별</button></div>
       <div id="dSub" style="margin:10px 0 0"></div>
       <div class="small muted" id="dInfo" style="margin:8px 4px"></div>
@@ -2202,7 +2218,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     view.innerHTML = `
       <div class="page-head"><h1>문법</h1></div>
       ${L.code === "ja" ? `<a class="card kana-link" href="#/kana"><b>あ ア</b><span>히라가나·가타카나 읽는 법부터 보기</span><i>›</i></a>` : ""}
-      ${window.LETTERS && LETTERS[L.code] ? `<a class="card kana-link" href="#/abc"><b lang="${L.code}">${{ ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code]}</b><span>${LETTERS[L.code].title} — 글자부터 배우기</span><i>›</i></a>` : ""}
+      ${window.LETTERS && LETTERS[L.code] ? `<a class="card kana-link" href="#/abc"><b lang="${L.code}">${{ ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code] || L.abc}</b><span>${LETTERS[L.code].title} — 글자부터 배우기</span><i>›</i></a>` : ""}
       ${(() => { const t = GRAMMAR.reduce((a, g) => { const m = gMastery(g); a[0] += m.mastered; a[1] += m.total; return a; }, [0, 0]);
         return `<div class="card gm-card"><div class="row-between"><b>🧠 익힌 문법 문제</b><b>${t[0]} / ${t[1]}</b></div><div class="gm-bar"><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></div></div>`; })()}
       ${groups.map((g) => `

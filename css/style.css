@@ -1978,3 +1978,12 @@ body.kb-typing.kb-open .wdock:has(.wd.on .umlauts:empty) + .wnav { padding-top: 
 .tone { display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.5; white-space: nowrap; background: rgba(196, 83, 47, .1); color: #B0451F; }
 .tone.hi { background: rgba(60, 90, 140, .12); color: #3C5A8C; }
 .msg .who .tone { margin-left: 0; }
+
+/* 언어 메뉴: 더 많은 언어 묶음 */
+.lm-globe { display: grid; place-items: center; font-size: 21px; border-radius: 50%; background: #F1EEEA; }
+.lang-more .lm-arrow { color: #8A817A; margin-right: 3px; flex: none; transition: transform .2s; }
+.lang-more[aria-expanded="true"] .lm-arrow { transform: rotate(180deg); }
+.lang-more .muted { letter-spacing: 2px; }
+.lang-sub { margin: 2px 0 4px 20px; padding-left: 8px; border-left: 2px solid #EEE8E2; }
+.lang-sub[hidden] { display: none; }
+@media (min-width: 560px) { .lang-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; } }
