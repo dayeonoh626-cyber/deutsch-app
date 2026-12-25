@@ -236,3 +236,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - **2026-12-25**: 주요 8개 언어에 생활 회화 12개 상황(A1 6·A2 4·B1 2, 대화 24개) 추가(js/data/life/). ru·ar 에 친한 사이 회화 6개(js/data/native/ru.js, ar.js). 언어 메뉴 "세계 한 바퀴" 밑의 국기 줄은 사용자 요청으로 뺌.
 - 생활 단어 추가(vocab-a2-life.js, vocab-b1-life.js): 8개 언어 합계 1,256개. 집안 물건, 몸, 동식물, 놀이터, 교통, 하늘, 문장 부호, 수학, 무늬, 공예, 운동, 바다, 휴대폰.
 - 세계 한 바퀴에 et·cy·zu·kk·ur·yo·kl 추가(모두 29개). kl 은 확실한 표현만 써서 상황 3개. 국기 뺌, 지역별 정렬, 캐릭터 가운데 맞춤(tools/dev/mascotfit.js), "먼저 글자부터!" 카드 글자 줄임. 새 언어는 원어민 검수 전.
+- 단어·문법 탭 글자 줄임(카드 제목 15, 레슨 제목 14.5). 단어장 순서 수정: 일본어는 かな별, 스페인어는 관사(el/la)를 빼고 정렬.

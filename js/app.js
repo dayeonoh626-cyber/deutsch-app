@@ -1598,7 +1598,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
   }
 
   /* ---------- 사전 (단어장) ---------- */
-  const DICT_ART = L.code === "sv" || L.code === "da" ? /^(en|ett|et)\s+(?=\S)/i : L.code === "nl" ? /^(de|het|een)\s+(?=\S)/i : L.code === "fr" ? /^(le|la|les|l'|l’|se|s'|s’)\s*/i : /^(der|die|das|sich)\s+/i;
+  const DICT_ART = L.code === "sv" || L.code === "da" ? /^(en|ett|et)\s+(?=\S)/i : L.code === "nl" ? /^(de|het|een)\s+(?=\S)/i : L.code === "es" ? /^(el|la|los|las|un|una)(\/(el|la|los|las))?\s+(?=\S)/i: L.code === "fr" ? /^(le|la|les|l'|l’|se|s'|s’)\s*/i : /^(der|die|das|sich)\s+/i;
   const foldDe = (t) => String(t).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const dictKey = (w) => w.py ? foldDe(w.py) : foldDe(w.de.replace(DICT_ART, "").replace(/^\(?(etw|jdn|jdm|jemandem|jemanden|etwas|qqn|qqch)\)?\s+/i, ""));
   let DICT = null;
@@ -1606,7 +1606,14 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     if (!DICT) {
       DICT = ALL_WORDS.map((w) => ({ w, k: dictKey(w), s: foldDe(w.de) + " " + (w.py ? foldDe(w.py) + " " + foldDe(w.py).replace(/\s+/g, "") + " " : "") + String(w.ko).toLowerCase() }))
         .sort((x, y) => x.k.localeCompare(y.k, L.code));
-      DICT.forEach((d) => { const c = d.k.charAt(0).toUpperCase(); d.L = /[A-Z]/.test(c) ? c : "#"; });
+      // 첫 글자: 일본어는 かな 한 글자(ガ→か), 다른 문자는 그 문자의 첫 글자
+      const SMALL = { ぁ: "あ", ぃ: "い", ぅ: "う", ぇ: "え", ぉ: "お", っ: "つ", ゃ: "や", ゅ: "ゆ", ょ: "よ" }, AL = { أ: "ا", إ: "ا", آ: "ا", ٱ: "ا" };
+      DICT.forEach((d) => {
+        let c = (d.k.match(/[\p{L}\p{N}]/u) || ["#"])[0].toUpperCase();
+        if (/[ァ-ヶ]/.test(c)) c = String.fromCharCode(c.charCodeAt(0) - 96);
+        c = SMALL[c] || AL[c] || c;
+        d.L = L.code === "ja" ? (/[ぁ-ん]/.test(c) ? c : "#") : /\p{L}/u.test(c) && !/\p{Script=Han}/u.test(c) ? c : "#";
+      });
     }
     return DICT;
   }
@@ -1684,7 +1691,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       } else {
         sub.style.display = "";
         if (v === "abc") {
-          const letters = [...new Set(all.map((d) => d.L))].sort((x, y) => (x === "#") - (y === "#"));
+          const letters = [...new Set(all.map((d) => d.L))].sort((x, y) => (x === "#") - (y === "#") || x.localeCompare(y, L.code));
           if (!letters.includes(q0.letter)) q0.letter = letters[0];
           sub.innerHTML = `<div class="dict-az">${letters.map((x) => `<button data-a="${x}" class="${x === q0.letter ? "on" : ""}">${x}</button>`).join("")}</div>`;
           $$("[data-a]", sub).forEach((b) => (b.onclick = () => { q0.letter = b.dataset.a; draw(); }));

@@ -2010,3 +2010,15 @@ body .kana-link.abc-first span b { font-size: 14px; font-weight: 700; color: var
 .lang-item .li-pic, .friend-pic { display: grid; place-items: center; line-height: 0; }
 .lang-item .li-pic svg { display: block; }
 body a.kana-link > b { font-size: 16px; } body a.kana-link > span { font-size: 13.5px; }
+/* 단어·문법 탭: 카드 제목 15 · 설명 12 로 통일 */
+body .v-book { padding: 11px 14px; gap: 12px; border-radius: 16px; }
+body .v-book .vb-ico { width: 40px; height: 40px; border-radius: 12px; font-size: 18px; }
+body .v-book b { font-size: 15px; font-weight: 700; line-height: 1.4; }
+body .v-book small { font-size: 12px; }
+body .v-book .vb-go { font-size: 18px; }
+body .mode-btn { font-size: 12.5px; } body .mode-btn .e { font-size: 15px; }
+body .list-item .ico { width: 40px; height: 40px; font-size: 18px; }
+body .list-item .t { font-size: 14.5px; line-height: 1.45; } body .list-item .s { font-size: 12px; } body .list-item .chev { font-size: 18px; }
+body div.gm-card .row-between b { font-size: 14px; }
+body .card > h2 { font-size: 16px; }
+body .page-head h1 { font-size: 18px; } body .dict-word .hw { font-size: 16.5px; }
