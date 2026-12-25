@@ -1,0 +1,205 @@
+/* 네덜란드어 가볍게 코스 */
+window.FUN_VOCAB(`
+# hello
+hallo|안녕하세요|Hallo! Ik ben Mina.|안녕하세요! 저는 미나예요.
+doei|잘 가|Doei, tot morgen!|잘 가, 내일 봐!
+dank je wel|고마워|Dank je wel voor de koffie!|커피 고마워!
+alsjeblieft|부탁해, 여기 있어|Een koffie, alsjeblieft.|커피 한 잔 주세요.
+sorry|미안해, 실례합니다|Sorry, waar is het station?|실례합니다, 역이 어디예요?
+ja|네|Ja, graag!|네, 좋아요!
+nee|아니요|Nee, dank je.|아니요, 괜찮아요.
+ik|나|Ik kom uit Korea.|저는 한국에서 왔어요.
+jij|너|Hoe heet jij?|너는 이름이 뭐야?
+vriend|친구|Hij is mijn vriend.|그는 내 친구예요.
+water|물|Een glas water, alsjeblieft.|물 한 잔 주세요.
+kaas|치즈|Deze kaas is heerlijk.|이 치즈는 정말 맛있어요.
+brood|빵|Ik eet brood met kaas.|저는 치즈 넣은 빵을 먹어요.
+huis|집|Mijn huis staat aan de gracht.|우리 집은 운하 옆에 있어요.
+fiets|자전거|Mijn fiets is blauw.|내 자전거는 파란색이에요.
+een|하나|Eén kaartje, alsjeblieft.|표 한 장 주세요.
+twee|둘|Twee koffie, alsjeblieft.|커피 두 잔 주세요.
+drie|셋|Drie dagen in Amsterdam.|암스테르담에서 사흘.
+lekker|맛있는, 기분 좋은|Dat is lekker!|그거 맛있다!
+mooi|예쁜|Wat een mooie stad!|정말 예쁜 도시네요!
+waar|어디|Waar is het toilet?|화장실이 어디예요?
+vandaag|오늘|Vandaag regent het.|오늘은 비가 와요.
+# slang
+gezellig|아늑하고 정겨운|Het is hier zo gezellig!|여기 정말 정겹다!
+leuk|재미있는, 마음에 드는|Leuk je te zien!|만나서 반가워!
+gaaf|멋진|Wat gaaf!|진짜 멋지다!
+vet|엄청 (원래 뜻은 기름진)|Dat is vet cool!|그거 엄청 멋져!
+balen|속상하다, 아쉽다|Wat balen, de trein is weg.|아쉽다, 기차가 떠났어.
+borrel|퇴근 후 가볍게 한잔|Kom je naar de borrel?|한잔하러 올래?
+uitwaaien|바람 쐬며 머리 식히기|We gaan uitwaaien op het strand.|우리 바닷가에 바람 쐬러 가요.
+uitbuiken|배불리 먹고 늘어져 쉬기|Even uitbuiken op de bank.|소파에서 잠깐 배 꺼뜨리는 중이에요.
+lekker bezig|잘하고 있어|Lekker bezig, ga zo door!|잘하고 있어, 계속 그렇게 해!
+geen probleem|문제없어|Geen probleem, ik help je.|문제없어, 내가 도와줄게.
+doe normaal|유난 떨지 마|Doe normaal, joh!|야, 유난 떨지 마!
+appeltje-eitje|식은 죽 먹기 (사과 하나 달걀 하나)|Die toets was appeltje-eitje.|그 시험은 식은 죽 먹기였어.
+de kat uit de boom kijken|상황을 지켜보다 (고양이가 나무에서 내려오길 보다)|Ik kijk eerst de kat uit de boom.|나는 먼저 상황을 지켜볼래.
+helaas pindakaas|안타깝지만 할 수 없지 (아쉽네, 땅콩버터)|Helaas pindakaas, het is uitverkocht.|아쉽지만 할 수 없지, 매진이야.
+# craft
+schilderij|그림|Dit schilderij is van Vermeer.|이 그림은 페르메이르의 작품이에요.
+schilder|화가|Rembrandt was een beroemde schilder.|렘브란트는 유명한 화가였어요.
+penseel|붓|Ik zoek een dun penseel.|가는 붓을 찾고 있어요.
+kleur|색|Welke kleur vind je mooi?|어떤 색이 예뻐 보여?
+beeld|조각상, 이미지|Het beeld staat in het park.|조각상은 공원에 있어요.
+Delfts blauw|델프트 블루 도자기|Delfts blauw is wit met blauw.|델프트 도자기는 흰 바탕에 파란색이에요.
+tegel|타일|Op de tegel staat een molen.|타일에 풍차가 그려져 있어요.
+klei|점토|De klei is nog nat.|점토가 아직 젖어 있어요.
+klomp|나막신|Een klomp is van hout.|나막신은 나무로 만들어요.
+breien|뜨개질하다|Oma breit een sjaal.|할머니가 목도리를 떠요.
+handgemaakt|수제의|Deze kom is handgemaakt.|이 그릇은 수제예요.
+ontwerp|디자인|Een simpel ontwerp is mooi.|단순한 디자인이 예뻐요.
+# hist
+geschiedenis|역사|Ik hou van geschiedenis.|저는 역사를 좋아해요.
+kasteel|성|Het kasteel heeft een gracht.|성에는 해자가 있어요.
+koning|왕|De koning woont in Den Haag.|왕은 헤이그에 살아요.
+eeuw|세기|Dit huis is uit de zeventiende eeuw.|이 집은 17세기 것이에요.
+Gouden Eeuw|네덜란드의 황금기|De Gouden Eeuw was in de 17e eeuw.|황금기는 17세기였어요.
+gracht|운하|De grachten van Amsterdam zijn oud.|암스테르담의 운하는 오래됐어요.
+molen|풍차|De molen draait in de wind.|풍차가 바람에 돌아요.
+dijk|둑, 제방|De dijk houdt het water tegen.|둑이 물을 막아 줘요.
+schip|배|Het schip vaart naar zee.|배가 바다로 나가요.
+handel|무역|De handel maakte de stad rijk.|무역이 도시를 부유하게 했어요.
+tulp|튤립|De tulp komt uit Azië.|튤립은 아시아에서 왔어요.
+Koningsdag|왕의 날 (4월 27일)|Op Koningsdag draagt iedereen oranje.|왕의 날에는 모두 주황색 옷을 입어요.
+# ai
+kunstmatige intelligentie|인공지능|Kunstmatige intelligentie vertaalt snel.|인공지능은 빠르게 번역해요.
+taalmodel|언어 모델|Een taalmodel schrijft tekst.|언어 모델은 글을 써요.
+chatbot|챗봇|Vraag het aan de chatbot!|챗봇한테 물어봐!
+gegevens|데이터, 정보|Waar zijn mijn gegevens?|내 데이터는 어디 있어요?
+robot|로봇|De robot maakt schoon.|로봇이 청소해요.
+app|앱|Welke app gebruik je?|어떤 앱을 써?
+wachtwoord|비밀번호|Ik ben mijn wachtwoord vergeten.|비밀번호를 잊어버렸어요.
+downloaden|내려받다|Je kunt het gratis downloaden.|무료로 내려받을 수 있어.
+bijwerken|업데이트하다|Ik moet mijn telefoon bijwerken.|휴대폰을 업데이트해야 해요.
+scherm|화면|Het scherm is kapot.|화면이 깨졌어요.
+zoeken|찾다, 검색하다|Ik zoek het even op internet.|인터넷에서 잠깐 찾아볼게요.
+bron|출처, 샘|Controleer altijd de bron.|출처를 항상 확인해.
+`);
+window.FUN_TALK(`
+P Een koffie, alsjeblieft.|Hoeveel kost het?|Kan ik pinnen?|Wat is hier lekker?|Heerlijk!|Mag ik de rekening?
+K koffie|melk|taart
+T Hallo! Wat mag het zijn?
+M Een koffie, alsjeblieft.|Een koffie graag|Ik wil graag een koffie
+T Met melk?
+M Ja, een beetje.|Ja, een beetje graag|Ja, een klein beetje
+T Anders nog iets?
+M Ook een stuk taart, alsjeblieft.|Een stuk taart, alsjeblieft|Ook een stuk taart graag
+T Alsjeblieft. Eet smakelijk!
+M Dank je wel!|Bedankt|Dankjewel
+P Leuk je te ontmoeten!|Wat doe je graag?|Ik hou van muziek.|Echt waar?|Wat leuk!|Tot ziens!
+K naam|Korea|weekend
+T Hoi! Hoe heet je?
+M Ik ben Mina. En jij?|Ik heet Mina, en jij|Mijn naam is Mina, en jij
+T Ik ben Alex. Waar kom je vandaan?
+M Ik kom uit Korea.|Uit Korea
+T Wat leuk! Vind je het hier fijn?
+M Ja, heel fijn.|Ja, ik vind het heel fijn|Ja, heel leuk
+T Zullen we in het weekend afspreken?
+M Goed, tot zaterdag!|Ja, tot zaterdag|Oké, tot zaterdag
+P Een kaartje, alsjeblieft.|Mag ik een foto maken?|Wie heeft dit geschilderd?|De kleuren zijn mooi.|Ik hou van beelden.|Waar is de museumwinkel?
+K schilderij|blauw|kleur
+T Welk schilderij vind je het mooist?
+M Ik vind dit blauwe schilderij mooi.|Dit blauwe schilderij|Dit blauwe
+T Ik ook! Waarom?
+M De kleuren zijn zo mooi.|De kleur is zo mooi|Omdat de kleuren zo mooi zijn
+T Weet je wie de schilder is?
+M Nee, ik weet het niet.|Nee, dat weet ik niet|Ik weet het niet
+T Dit schilderij is honderd jaar oud.
+M Wauw, ongelooflijk!|Ongelooflijk|Wauw, wat bijzonder
+P Heb je dit zelf gemaakt?|Het is handgemaakt.|Waar is dit van gemaakt?|Heel mooi.|Ik wil het leren.|Voorzichtig, het is breekbaar.
+K kopje|maken|groen
+T Is dit je eerste keer?
+M Ja, de eerste keer.|Ja, mijn eerste keer|Ja, dit is mijn eerste keer
+T Wat wil je maken?
+M Ik wil een kopje maken.|Een kopje
+T Goed. Maak je handen nat.
+M Zo?|Op deze manier
+T Perfect! Welke kleur wil je?
+M Ik neem groen.|Groen|Ik wil groen
+P Wanneer is het gebouwd?|Wie heeft het gebouwd?|Wat is hier gebeurd?|Het is echt oud.|Is er een rondleiding?|Hoe laat sluit het?
+K kasteel|oud|koning
+T Dit kasteel is vijfhonderd jaar oud.
+M Wauw, zo oud!|Wauw, wat oud|Dat is echt oud
+T Heb je een vraag?
+M Wie woonde hier?|Wie heeft hier gewoond
+T De koning en zijn familie.
+M Mogen we naar binnen?|Mag ik naar binnen|Kunnen we naar binnen
+T Ja, maar geen foto's.
+M Oké, dank je wel.|Prima, dank je wel|Oké, bedankt
+P We vragen het aan AI.|Hoe werkt deze app?|Ik ben mijn wachtwoord vergeten.|Is er wifi?|Kun je dit vertalen?|Mijn batterij is leeg.
+K vertalen|elke dag|controleren
+T Gebruik je AI?
+M Ja, elke dag.|Ja, ik gebruik het elke dag
+T Waarvoor?
+M Om te vertalen.|Voor vertalingen|Ik gebruik het om te vertalen
+T Klopt het altijd?
+M Nee, soms is het fout.|Nee, niet altijd|Nee, soms klopt het niet
+T Wat doe je dan?
+M Ik controleer het nog een keer.|Dan controleer ik het nog een keer
+`);
+window.NATIVE_GRAM(`
+= nl-f-be | 👤 | 나는 ~예요 | ben · bent · is | FUN
+h 짧은 세 단어
+t 누가|이다
+r ik 나|ben
+r jij 너|bent
+r hij · zij 그·그녀|is
+r wij 우리|zijn
+x Ik ben student. | 나는 학생이에요.
+x Ik ben geen dokter. | 나는 의사가 아니에요.
+! 이름이나 물건을 부정할 때는 geen, 나머지는 niet이에요.
+c Ik ___ Mina. | 나는 미나예요. | ben | is ; bent ; zijn | ik → ben
+c Jij ___ aardig. | 너는 친절해. | bent | ben ; is ; zijn | jij → bent
+c Hij ___ mijn vriend. | 그는 내 친구예요. | is | ben ; bent ; zijn | hij → is
+c Wij ___ vrienden. | 우리는 친구예요. | zijn | is ; ben ; bent | wij → zijn
+c Ik ben ___ dokter. | 나는 의사가 아니에요. | geen | niet ; nee ; is | 명사 앞은 geen
+c Het is ___ duur. | 그건 안 비싸요. | niet | geen ; nee ; ben | 형용사 앞은 niet
+c ik kom uit Korea의 뜻은? | uit = ~에서 | 나는 한국에서 왔어요. | 나는 한국에 가요. ; 나는 한국이 좋아요. ; 한국은 어디예요? | kom = 오다
+w Ik ___ student. | 나는 학생이에요. | ben | ik → ben
+w Zij ___ hier. | 그녀는 여기 있어요. | is | zij → is
+w Ik ben ___ student. | 나는 학생이 아니에요. | geen | 명사 부정
+= nl-f-je | 🐣 | 뒤에 -je만 붙이면 귀여워져요 | 작고 정겨운 말 | FUN
+h 네덜란드 사람들이 정말 좋아하는 꼬리
+t 원래|작게
+r huis 집|huisje 작은 집
+r kat 고양이|katje 새끼 고양이
+r bier 맥주|biertje 맥주 한잔
+r kop 잔|kopje 작은 잔
+x Een kopje thee? | 차 한 잔 할래요?
+x Wat een leuk huisje! | 정말 귀여운 집이네요!
+! -je가 붙으면 모두 het 단어가 돼요: de kat → het katje.
+c huis → ? | 작은 집 | huisje | huizen ; huisen ; thuis | + je
+c kat → ? | 새끼 고양이 | katje | katten ; kater ; kats | + je
+c Een ___ thee? | 차 한 잔 할래요? | kopje | koppen ; kaap ; koopje | kop + je
+c biertje의 느낌은? | bier + tje | 가볍게 맥주 한잔 | 아주 큰 맥주 ; 맥주 없음 ; 맥주 가게 | 정겨운 느낌
+c de kat, 그럼 ___ katje는? | -je는 모두 | het | de ; een ; den | -je = het
+c -je가 붙으면 어떤 느낌이에요? | huisje, katje | 작고 정겨운 | 크고 무서운 ; 오래된 ; 비싼 | 작게 부르기
+c briefje는 무엇일까요? | brief = 편지 | 쪽지 | 우체국 ; 편지봉투 묶음 ; 책 | 작은 편지
+w boek → boek___ | 작은 책 | je | boekje
+w ___ huisje | 그 작은 집 (de / het) | het | -je = het
+w hond → hond___ | 강아지 | je | hondje
+= nl-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 여행 가서 바로 쓰는 틀
+t 틀|뜻
+r …, alsjeblieft|… 주세요
+r Waar is …?|…는 어디예요?
+r Ik wil …|…하고 싶어요
+r Mag ik …?|…해도 돼요?
+x Waar is het museum? | 박물관은 어디예요?
+x Ik wil Nederlands leren. | 네덜란드어를 배우고 싶어요.
+x Mag ik een foto maken? | 사진 찍어도 돼요?
+! wil이나 mag 다음의 동사는 문장 맨 뒤로 가요.
+c Een koffie, ___. | 커피 한 잔 주세요. | alsjeblieft | waar ; mag ; wil | 주세요
+c ___ is het museum? | 박물관은 어디예요? | Waar | Wie ; Wat ; Wanneer | 어디 = waar
+c Ik ___ Nederlands leren. | 네덜란드어를 배우고 싶어요. | wil | is ; waar ; ben | 하고 싶다 = wil
+c ___ ik een foto maken? | 사진 찍어도 돼요? | Mag | Waar ; Ben ; Wat | 해도 되나 = mag
+c Ik wil een kopje ___. | 컵을 만들고 싶어요. | maken | maak ; maakt ; gemaakt | 맨 뒤에 원형
+c ___ kost het? | 얼마예요? | Hoeveel | Waar ; Wie ; Mag | 얼마 = hoeveel
+c ___ gaat het museum open? | 박물관은 언제 열어요? | Wanneer | Wie ; Hoeveel ; Mag | 언제 = wanneer
+w ___ is het kasteel? | 성은 어디예요? | Waar | 어디
+w Twee kaartjes, ___. | 표 두 장 주세요. | alsjeblieft ; alstublieft | 주세요
+w ___ ik naar binnen? | 들어가도 돼요? | Mag | 해도 되나
+`);

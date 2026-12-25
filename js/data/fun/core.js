@@ -21,7 +21,7 @@ window.FUN_VOCAB = function (src) {
   window.VOCAB_LEVELS.unshift({ id: "FUN", name: "가볍게", desc: "첫마디·슬랭·미술·역사·AI" });
 };
 (function () {
-  const fill = window.TALK_FILL([
+  const SITS = [
   { id: "f-cafe", level: "FUN", category: "fun", emoji: "☕", color: "#FFF0D9", title: "카페에서", desc: "커피 한 잔 시키기",
     role: ["friendly barista", "손님", "음료와 디저트 주문하기"],
     p: ["커피 한 잔 주세요.", "얼마예요?", "카드로 돼요?", "추천해 주세요.", "맛있어요!", "계산할게요."],
@@ -70,9 +70,10 @@ window.FUN_VOCAB = function (src) {
       "뭐 할 때 써?", ["번역할 때 쓴다고 말해 보세요", "번역할 때 써."],
       "항상 맞아?", ["아니, 가끔 틀린다고 말해 보세요", "아니, 가끔 틀려."],
       "그럼 어떻게 해?", ["다시 확인한다고 말해 보세요", "다시 확인해."]]] },
-  ]);
+  ];
   const cut = window.FUN_CUT;
-  window.FUN_TALK = (src) => fill(src.trim().split("\n").map((line) => {
+  // sits: 상황을 바꿔야 하는 언어(고대 그리스어·나바호어)만 자기 뼈대를 넘겨요
+  window.FUN_TALK = (src, sits) => window.TALK_FILL(sits || SITS)(src.trim().split("\n").map((line) => {
     const cells = line.slice(2).split("|").map((x) => cut(x.trim()));
     if (line[0] === "M") cells.slice().forEach((x) => FUN_READ[x] && cells.push(FUN_READ[x]));
     return line[0] + " " + cells.join("|");

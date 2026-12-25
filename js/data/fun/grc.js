@@ -1,0 +1,251 @@
+/* 고대 그리스어(아티카) 가볍게 코스 — 글 뒤 {읽기}. 디지털 주제는 요즘 낱말의 그리스어 뿌리로 */
+window.FUN_VOCAB(`
+# hello
+χαῖρε|안녕하세요, 안녕히 (기뻐하세요)|χαῖρε, ὦ φίλε! {khaire, o phile}|안녕, 친구야!|khaire
+ἔρρωσο|잘 지내요 (건강하세요)|ἔρρωσο, ὦ φίλη! {erroso, o phile}|잘 지내, 친구야!|erroso
+χάριν ἔχω|고맙습니다|χάριν σοι ἔχω. {kharin soi ekho}|당신께 고마워요.|kharin ekho
+ναί|네|ναί, βούλομαι. {nai, boulomai}|네, 원해요.|nai
+οὔ|아니요|οὔ, οὐ βούλομαι. {ou, ou boulomai}|아니요, 원하지 않아요.|ou
+ἐγώ|나|ἐγὼ Μίνα εἰμί. {ego Mina eimi}|저는 미나예요.|ego
+σύ|너|σὺ τίς εἶ; {su tis ei}|너는 누구니?|su
+φίλος|친구|Σωκράτης φίλος ἐστίν. {Sokrates philos estin}|소크라테스는 친구예요.|philos
+ὕδωρ|물|τὸ ὕδωρ ψυχρόν ἐστιν. {to hudor psukhron estin}|물이 차가워요.|hudor
+οἶνος|포도주|ὁ οἶνος ἡδύς ἐστιν. {ho oinos hedus estin}|포도주가 달콤해요.|oinos
+ἄρτος|빵|ὁ ἄρτος θερμός ἐστιν. {ho artos thermos estin}|빵이 따뜻해요.|artos
+οἰκία|집|ἡ οἰκία μικρά ἐστιν. {he oikia mikra estin}|집은 작아요.|oikia
+εἷς|하나|εἷς, δύο, τρεῖς! {heis, duo, treis}|하나, 둘, 셋!|heis
+δύο|둘|δύο φίλους ἔχω. {duo philous ekho}|저는 친구가 둘 있어요.|duo
+τρεῖς|셋|τρεῖς ἡμέρας μένω. {treis hemeras meno}|저는 사흘 머물러요.|treis
+ἀγαθός|좋은, 훌륭한|ἀγαθὸς εἶ. {agathos ei}|너는 좋은 사람이야.|agathos
+καλός|아름다운|ἡ πόλις καλή ἐστιν. {he polis kale estin}|도시가 아름다워요.|kalos
+ποῦ|어디|ποῦ ἐστιν ἡ ἀγορά; {pou estin he agora}|시장이 어디예요?|pou
+τήμερον|오늘|τήμερον ὁ ἥλιος λάμπει. {temeron ho helios lampei}|오늘은 해가 빛나요.|temeron
+ἥλιος|해|ὁ ἥλιος λάμπει. {ho helios lampei}|해가 빛나요.|helios
+θάλαττα|바다|ἡ θάλαττα μεγάλη ἐστίν. {he thalatta megale estin}|바다는 커요.|thalatta
+# slang
+εὕρηκα!|찾았다!, 알아냈다!|εὕρηκα, ὦ φίλοι! {heureka, o philoi}|친구들아, 알아냈어!|heureka
+οἴμοι!|아이고!|οἴμοι, τί ποιῶ; {oimoi, ti poio}|아이고, 어떡하지?|oimoi
+εὖ γε!|잘했어!|εὖ γε, ὦ παῖ! {eu ge, o pai}|얘야, 잘했어!|eu ge
+νὴ τὸν Δία!|제우스께 맹세코, 정말로!|νὴ τὸν Δία, καλόν ἐστιν! {ne ton Dia, kalon estin}|정말로 아름답다!|ne ton Dia
+γνῶθι σεαυτόν|너 자신을 알라|γνῶθι σεαυτόν, ὦ φίλε. {gnothi seauton, o phile}|친구야, 너 자신을 알라.|gnothi seauton
+μηδὲν ἄγαν|무엇이든 지나치지 않게|οἱ σοφοὶ λέγουσιν· μηδὲν ἄγαν. {hoi sophoi legousin: meden agan}|현자들은 말해요. 지나치지 말라고.|meden agan
+πάντα ῥεῖ|모든 것은 흐른다|πάντα ῥεῖ, ὦ φίλε. {panta rhei, o phile}|친구야, 모든 것은 흘러가.|panta rhei
+σπεῦδε βραδέως|천천히 서둘러라|σπεῦδε βραδέως, ὦ παῖ. {speude bradeos, o pai}|얘야, 천천히 서둘러라.|speude bradeos
+χαλεπὰ τὰ καλά|아름다운 것은 어렵다|μανθάνω· χαλεπὰ τὰ καλά. {manthano: khalepa ta kala}|배우고 있어요. 아름다운 것은 어려운 법이죠.|khalepa ta kala
+κοινὰ τὰ τῶν φίλων|친구의 것은 함께 쓰는 것|λαβέ· κοινὰ τὰ τῶν φίλων. {labe: koina ta ton philon}|가져가. 친구 것은 다 같이 쓰는 거야.|koina ta ton philon
+γλαῦκ᾽ εἰς Ἀθήνας|아테네로 부엉이 (괜한 헛수고)|γλαῦκ᾽ εἰς Ἀθήνας φέρεις! {glauk eis Athenas phereis}|아테네로 부엉이를 가져가는구나!|glauk eis Athenas
+# craft
+τέχνη|기술, 예술|ἡ τέχνη μακρά ἐστιν. {he tekhne makra estin}|예술은 길어요.|tekhne
+ἀγγεῖον|그릇, 항아리|τὸ ἀγγεῖον μέλαν ἐστίν. {to angeion melan estin}|그릇은 검은색이에요.|angeion
+κεραμεύς|도공|ὁ κεραμεὺς ἐργάζεται. {ho kerameus ergazetai}|도공이 일하고 있어요.|kerameus
+πηλός|진흙, 점토|ὁ πηλὸς μαλακός ἐστιν. {ho pelos malakos estin}|점토가 부드러워요.|pelos
+ἀμφορεύς|암포라 (손잡이 둘 달린 항아리)|ὁ ἀμφορεὺς μέγας ἐστίν. {ho amphoreus megas estin}|암포라가 커요.|amphoreus
+γραφεύς|화가|ὁ γραφεὺς ἵππον γράφει. {ho grapheus hippon graphei}|화가가 말을 그려요.|grapheus
+γραφή|그림, 글|ἡ γραφὴ καλή ἐστιν. {he graphe kale estin}|그림이 아름다워요.|graphe
+χρῶμα|색|τὸ χρῶμα καλόν ἐστιν. {to khroma kalon estin}|색이 아름다워요.|khroma
+ἄγαλμα|조각상|τὸ ἄγαλμα λευκόν ἐστιν. {to agalma leukon estin}|조각상은 하얘요.|agalma
+λίθος|돌|ὁ λίθος βαρύς ἐστιν. {ho lithos barus estin}|돌이 무거워요.|lithos
+μουσική|음악 (무사 여신들의 기술)|τὴν μουσικὴν φιλῶ. {ten mousiken philo}|저는 음악을 사랑해요.|mousike
+θέατρον|극장|τὸ θέατρον μέγα ἐστίν. {to theatron mega estin}|극장이 커요.|theatron
+# hist
+ἱστορία|탐구, 역사|Ἡρόδοτος ἱστορίαν γράφει. {Herodotos historian graphei}|헤로도토스가 역사를 써요.|historia
+πόλις|도시 국가|Ἀθῆναι πόλις ἐστίν. {Athenai polis estin}|아테네는 도시 국가예요.|polis
+δημοκρατία|민주정 (시민의 힘)|ἐν Ἀθήναις δημοκρατία ἐστίν. {en Athenais demokratia estin}|아테네에는 민주정이 있어요.|demokratia
+ἀκρόπολις|아크로폴리스 (높은 도시)|ὁ νεὼς ἐν τῇ ἀκροπόλει ἐστίν. {ho neos en tei akropolei estin}|신전은 아크로폴리스에 있어요.|akropolis
+ἀγορά|시장, 광장|ἐν τῇ ἀγορᾷ εἰμι. {en tei agorai eimi}|저는 시장에 있어요.|agora
+νεώς|신전|ὁ νεὼς μέγας ἐστίν. {ho neos megas estin}|신전이 커요.|neos
+θεός|신|οἱ θεοὶ ἐν Ὀλύμπῳ εἰσίν. {hoi theoi en Olumpoi eisin}|신들은 올림포스에 있어요.|theos
+μῦθος|이야기, 신화|τὸν μῦθον ἀκούω. {ton muthon akouo}|저는 이야기를 들어요.|muthos
+φιλόσοφος|철학자 (지혜를 사랑하는 사람)|Πλάτων φιλόσοφός ἐστιν. {Platon philosophos estin}|플라톤은 철학자예요.|philosophos
+ἀγών|경기|ὁ ἀγὼν ἐν Ὀλυμπίᾳ ἐστίν. {ho agon en Olumpiai estin}|경기는 올림피아에서 열려요.|agon
+ναῦς|배|ἡ ναῦς ἐν τῷ λιμένι ἐστίν. {he naus en toi limeni estin}|배가 항구에 있어요.|naus
+γλαύξ|부엉이 (아테나의 새)|ἡ γλαὺξ σοφή ἐστιν. {he glaux sophe estin}|부엉이는 지혜로워요.|glaux
+# ai
+αὐτόματος|저절로 움직이는 (automatic의 뿌리)|αἱ θύραι αὐτόματοί εἰσιν. {hai thurai automatoi eisin}|문들이 저절로 움직여요.|automatos
+κυβερνήτης|배의 키잡이 (cyber의 뿌리)|ὁ κυβερνήτης τὴν ναῦν ἄγει. {ho kubernetes ten naun agei}|키잡이가 배를 이끌어요.|kubernetes
+μηχανή|기계, 장치 (machine의 뿌리)|ἡ μηχανὴ μεγάλη ἐστίν. {he mekhane megale estin}|기계가 커요.|mekhane
+ἀριθμός|수 (arithmetic의 뿌리)|τὸν ἀριθμὸν γράφω. {ton arithmon grapho}|저는 수를 써요.|arithmos
+λόγος|말, 이성 (logic의 뿌리)|τὸν λόγον ἀκούω. {ton logon akouo}|저는 말을 들어요.|logos
+τῆλε|멀리 (telephone의 tele)|ἡ πατρὶς τῆλέ ἐστιν. {he patris tele estin}|고향은 멀리 있어요.|tele
+φωνή|목소리 (telephone의 phone)|ἡ φωνὴ καλή ἐστιν. {he phone kale estin}|목소리가 아름다워요.|phone
+μικρός|작은 (microchip의 micro)|ὁ παῖς μικρός ἐστιν. {ho pais mikros estin}|아이는 작아요.|mikros
+μέγας|큰 (megabyte의 mega)|ὁ ἵππος μέγας ἐστίν. {ho hippos megas estin}|말이 커요.|megas
+σύστημα|짜임, 체계 (system의 뿌리)|τὸ σύστημα μέγα ἐστίν. {to sustema mega estin}|체계가 커요.|sustema
+κρυπτός|숨겨진 (암호 crypto의 뿌리)|ὁ λόγος κρυπτός ἐστιν. {ho logos kruptos estin}|말은 숨겨져 있어요.|kruptos
+`);
+window.FUN_TALK(`
+P οἶνον δός μοι. {oinon dos moi}|πόσου ἐστίν; {posou estin}|τί ἐστι τοῦτο; {ti esti touto}|τί ἀγαθόν ἐστιν ἐνθάδε; {ti agathon estin enthade}|ἡδύ ἐστιν! {hedu estin}|ἅλις. {halis}
+K οἶνος {oinos}|μέλι {meli}|ἄρτος {artos}
+T χαῖρε! τί βούλει; {khaire! ti boulei}
+M οἶνον δός μοι. {oinon dos moi}|οἶνον βούλομαι {oinon boulomai}
+T βούλει καὶ μέλι; {boulei kai meli}
+M ναί, ὀλίγον. {nai, oligon}|ὀλίγον {oligon}
+T ἄλλο τι; {allo ti}
+M καὶ ἄρτον δός μοι. {kai arton dos moi}|καὶ ἄρτον {kai arton}
+T ἰδού! {idou}
+M χάριν ἔχω. {kharin ekho}|χάριν σοι ἔχω {kharin soi ekho}
+P χαίρω ὁρῶν σε. {khairo horon se}|τί φιλεῖς; {ti phileis}|τὴν μουσικὴν φιλῶ. {ten mousiken philo}|ἀληθῶς; {alethos}|καλῶς! {kalos}|ἔρρωσο! {erroso}
+K ὄνομα {onoma}|Κορέα {Korea}|αὔριον {aurion}
+T χαῖρε! τί ἐστι τὸ ὄνομά σοι; {khaire! ti esti to onoma soi}
+M Μίνα εἰμί. σὺ δέ; {Mina eimi. su de}|ἐγὼ Μίνα εἰμί. σὺ δέ; {ego Mina eimi. su de}
+T Ἀλέξανδρός εἰμι. πόθεν ἥκεις; {Alexandros eimi. pothen hekeis}
+M ἀπὸ Κορέας ἥκω. {apo Koreas heko}|ἀπὸ Κορέας {apo Koreas}
+T καλῶς! ἀρέσκει σοι ἡ πόλις; {kalos! areskei soi he polis}
+M ναί, μάλα ἀρέσκει μοι. {nai, mala areskei moi}|μάλα ἀρέσκει μοι {mala areskei moi}
+T βούλει αὔριον βαδίζειν; {boulei aurion badizein}
+M ναί, αὔριον βαδίζωμεν! {nai, aurion badizomen}|ναί, αὔριον {nai, aurion}
+P τί γράφεις; {ti grapheis}|τίς ἔγραψε τοῦτο; {tis egrapse touto}|καλὸν τὸ χρῶμα. {kalon to khroma}|τὰ ἀγάλματα φιλῶ. {ta agalmata philo}|θαυμαστόν! {thaumaston}|εὖ γε! {eu ge}
+K γραφή {graphe}|ἵππος {hippos}|χρῶμα {khroma}
+T χαῖρε! ὁρᾷς τὴν γραφήν; {khaire! horais ten graphen}
+M ναί, ὁρῶ. {nai, horo}|ὁρῶ {horo}
+T τί ὁρᾷς; {ti horais}
+M ἵππον ὁρῶ. {hippon horo}|ἵππον {hippon}
+T ἀρέσκει σοι; {areskei soi}
+M ναί, καλὸν τὸ χρῶμα. {nai, kalon to khroma}|καλὸν τὸ χρῶμα {kalon to khroma}
+T χάριν σοι ἔχω. {kharin soi ekho}
+M εὖ γε! {eu ge}
+P τί ποιεῖς; {ti poieis}|ἐκ πηλοῦ ἐστιν. {ek pelou estin}|ἐγὼ ἐποίησα. {ego epoiesa}|μάλα καλόν ἐστιν. {mala kalon estin}|μανθάνειν βούλομαι. {manthanein boulomai}|εὐλαβοῦ! {eulabou}
+K πηλός {pelos}|ποιεῖν {poiein}|μέλας {melas}
+T χαῖρε! τί ποιεῖν βούλει; {khaire! ti poiein boulei}
+M ἀγγεῖον ποιεῖν βούλομαι. {angeion poiein boulomai}|ἀγγεῖον {angeion}
+T καλῶς. λαβὲ τὸν πηλόν. {kalos. labe ton pelon}
+M οὕτως; {houtos}
+T ναί, οὕτως. μέγα ἢ μικρόν; {nai, houtos. mega e mikron}
+M μικρὸν βούλομαι. {mikron boulomai}|μικρόν {mikron}
+T εὖ γε! καλόν ἐστιν. {eu ge! kalon estin}
+M χάριν ἔχω. {kharin ekho}|χάριν σοι ἔχω {kharin soi ekho}
+P ποῦ ἐστιν ὁ νεώς; {pou estin ho neos}|τίς ἐποίησε τοῦτο; {tis epoiese touto}|μάλα μέγας ἐστίν. {mala megas estin}|παλαιός ἐστιν. {palaios estin}|τίς ἐστιν ἡ θεός; {tis estin he theos}|ἔξεστιν εἰσιέναι; {exestin eisienai}
+K νεώς {neos}|θεός {theos}|μέγας {megas}
+T ὁρᾷς τὸν νεών; {horais ton neon}
+M ναί, μάλα μέγας ἐστίν! {nai, mala megas estin}|μάλα μέγας ἐστίν {mala megas estin}
+T καλός ἐστιν. {kalos estin}
+M τίς ἐστιν ἡ θεός; {tis estin he theos}
+T Ἀθηνᾶ ἐστιν. {Athena estin}
+M ἔξεστιν εἰσιέναι; {exestin eisienai}
+T ναί, ἔξεστιν. {nai, exestin}
+M χάριν ἔχω. {kharin ekho}|χάριν σοι ἔχω {kharin soi ekho}
+P ὅρα! {hora}|τί ἐστιν ἐκεῖνο; {ti estin ekeino}|πολλοί εἰσιν οἱ ἀστέρες. {polloi eisin hoi asteres}|οὐκ οἶδα. {ouk oida}|ἡ νὺξ καλή ἐστιν. {he nux kale estin}|εὕρηκα! {heureka}
+K ἀστήρ {aster}|σελήνη {selene}|νύξ {nux}
+T ὁρᾷς τοὺς ἀστέρας; {horais tous asteras}
+M ναί, ὁρῶ. {nai, horo}|ὁρῶ {horo}
+T καὶ τί ἐστιν ἐκεῖνο; {kai ti estin ekeino}
+M ἡ σελήνη ἐστίν. {he selene estin}|ἡ σελήνη {he selene}
+T πόσοι εἰσὶν οἱ ἀστέρες; {posoi eisin hoi asteres}
+M οὐκ οἶδα. {ouk oida}
+T καλὴ ἡ νύξ. {kale he nux}
+M ναί, μάλα καλή. {nai, mala kale}|μάλα καλή {mala kale}
+`, [
+  { id: "f-cafe", level: "FUN", category: "fun", emoji: "🍇", color: "#FFF0D9", title: "아고라 시장에서", desc: "포도주와 빵 사기",
+    role: ["friendly merchant at the agora in ancient Athens", "손님", "포도주와 빵 사기"],
+    p: ["포도주 주세요.", "얼마예요?", "이게 뭐예요?", "여기는 뭐가 좋아요?", "달콤해요!", "충분해요."],
+    d: [["포도주와 빵", "아테네 시장의 가게 앞이에요", ["포도주", "꿀", "빵"],
+      "안녕하세요! 뭘 원하세요?", ["포도주를 달라고 말해 보세요", "포도주 주세요."],
+      "꿀도 원하세요?", ["네, 조금만 달라고 말해 보세요", "네, 조금만요."],
+      "다른 것은요?", ["빵도 달라고 말해 보세요", "빵도 주세요."],
+      "여기 있어요!", ["고맙다고 말해 보세요", "고맙습니다."]]] },
+  { id: "f-friend", level: "FUN", category: "fun", emoji: "👋", color: "#DDF3E4", title: "새 친구와 수다", desc: "이름부터 내일 약속까지",
+    role: ["friendly young Athenian you just met", "여행 온 사람", "서로 소개하고 약속 잡기"],
+    p: ["만나서 반가워.", "뭘 좋아해?", "나는 음악을 좋아해.", "정말?", "좋아!", "잘 지내!"],
+    d: [["처음 만난 날", "광장에서 한 청년이 말을 걸어요", ["이름", "한국", "내일"],
+      "안녕! 이름이 뭐야?", ["나는 미나라고, 너는? 하고 물어보세요", "나는 미나야. 너는?"],
+      "나는 알렉산드로스야. 어디에서 왔어?", ["한국에서 왔다고 말해 보세요", "한국에서 왔어."],
+      "좋네! 이 도시가 마음에 들어?", ["응, 정말 마음에 든다고 말해 보세요", "응, 정말 마음에 들어."],
+      "내일 같이 걸을래?", ["응, 내일 걷자고 말해 보세요", "응, 내일 걷자!"]]] },
+  { id: "f-museum", level: "FUN", category: "fun", emoji: "🎨", color: "#E5E9FA", title: "화가의 작업실", desc: "그림을 보고 느낌 말하기",
+    role: ["vase painter in ancient Athens", "손님", "그림에 대한 느낌 나누기"],
+    p: ["뭘 그려요?", "누가 이걸 그렸어요?", "색이 아름다워요.", "저는 조각상을 좋아해요.", "놀라워요!", "잘했어요!"],
+    d: [["말 그림", "화가가 새 그림을 보여 줘요", ["그림", "말", "색"],
+      "안녕하세요! 그림이 보이세요?", ["네, 보인다고 말해 보세요", "네, 보여요."],
+      "무엇이 보이세요?", ["말이 보인다고 말해 보세요", "말이 보여요."],
+      "마음에 드세요?", ["네, 색이 아름답다고 말해 보세요", "네, 색이 아름다워요."],
+      "고마워요.", ["잘했다고 칭찬해 보세요", "잘했어요!"]]] },
+  { id: "f-craft", level: "FUN", category: "fun", emoji: "🏺", color: "#F6E6DA", title: "도공의 작업장", desc: "내 손으로 그릇 만들기",
+    role: ["potter in ancient Athens", "배우러 온 사람", "만들고 싶은 그릇 말하기"],
+    p: ["뭘 만들어요?", "점토로 만든 거예요.", "제가 만들었어요.", "정말 아름다워요.", "배우고 싶어요.", "조심하세요!"],
+    d: [["첫 그릇", "도공이 점토를 건네요", ["점토", "만들다", "검은색"],
+      "안녕하세요! 뭘 만들고 싶으세요?", ["그릇을 만들고 싶다고 말해 보세요", "그릇을 만들고 싶어요."],
+      "좋아요. 점토를 잡으세요.", ["이렇게 하냐고 물어보세요", "이렇게요?"],
+      "네, 그렇게요. 큰 거요, 작은 거요?", ["작은 것을 원한다고 말해 보세요", "작은 걸로 할게요."],
+      "잘했어요! 아름답네요.", ["고맙다고 말해 보세요", "고맙습니다."]]] },
+  { id: "f-history", level: "FUN", category: "fun", emoji: "🏛️", color: "#EDE7F8", title: "신전 둘러보기", desc: "안내인에게 물어보기",
+    role: ["guide at a temple in ancient Athens", "여행자", "신전에 대해 물어보기"],
+    p: ["신전이 어디예요?", "누가 이걸 만들었어요?", "정말 커요.", "오래됐어요.", "여신은 누구예요?", "들어가도 돼요?"],
+    d: [["아크로폴리스에서", "높은 언덕 위에 신전이 보여요", ["신전", "신", "큰"],
+      "신전이 보이세요?", ["네, 정말 크다고 말해 보세요", "네, 정말 커요!"],
+      "아름답죠.", ["여신이 누구냐고 물어보세요", "여신은 누구예요?"],
+      "아테나예요.", ["들어가도 되냐고 물어보세요", "들어가도 돼요?"],
+      "네, 돼요.", ["고맙다고 말해 보세요", "고맙습니다."]]] },
+  { id: "f-stars", level: "FUN", category: "fun", emoji: "✨", color: "#DDEFF8", title: "별 보는 밤", desc: "밤하늘을 보며 이야기하기",
+    role: ["young astronomer in ancient Greece", "친구", "별과 달 이야기하기"],
+    p: ["봐!", "저게 뭐야?", "별이 많아.", "몰라.", "밤이 아름다워.", "알아냈다!"],
+    d: [["언덕 위에서", "친구와 밤하늘을 올려다봐요", ["별", "달", "밤"],
+      "별들이 보여?", ["응, 보인다고 말해 보세요", "응, 보여."],
+      "그럼 저건 뭐야?", ["달이라고 말해 보세요", "달이야."],
+      "별은 몇 개야?", ["모른다고 말해 보세요", "몰라."],
+      "밤이 아름답다.", ["응, 정말 아름답다고 말해 보세요", "응, 정말 아름다워."]]] },
+]);
+window.NATIVE_GRAM(`
+= grc-f-be | 👤 | 나는 ~이다 | εἰμί · εἶ · ἐστίν | FUN
+h 끝소리가 누구인지 알려 줘요
+t 누가|이다
+r ἐγώ (ego) 나|εἰμί (eimi)
+r σύ (su) 너|εἶ (ei)
+r 그·그것|ἐστίν (estin)
+r 그들|εἰσίν (eisin)
+x ἐγὼ Μίνα εἰμί. {ego Mina eimi} | 나는 미나예요.
+x ὁ οἶνος ἡδύς ἐστιν. {ho oinos hedus estin} | 포도주가 달콤해요.
+! 물음표 대신 세미콜론(;)을 써요: τίς εἶ; 너는 누구니?
+c ἐγὼ Μίνα ___. | 나는 미나예요. | εἰμί | εἶ ; ἐστίν ; εἰσίν | 나 → eimi
+c σὺ τίς ___; | 너는 누구니? | εἶ | εἰμί ; ἐστίν ; εἰσίν | 너 → ei
+c ἡ πόλις καλή ___. | 도시가 아름다워요. | ἐστιν | εἰμί ; εἶ ; εἰσίν | 하나 → estin
+c 그리스어의 물음표는? | τίς εἶ | ; | ? ; ! ; : | 세미콜론 모양
+c ego의 뜻은? | ἐγώ | 나 | 너 ; 그 ; 우리 | 심리학의 에고와 같은 말
+c ouk oida의 뜻은? | οὐκ οἶδα | 나는 몰라요 | 나는 알아요 ; 너는 누구니 ; 나는 가요 | ouk = 아니
+c nai의 뜻은? | ναί | 네 | 아니요 ; 나 ; 어디 | "나이"지만 "네"예요
+w ego Mina ___ | 나는 미나예요. (읽기로 쓰세요) | eimi ; εἰμί | 나
+w ho oinos hedus ___ | 포도주가 달콤해요. | estin ; ἐστιν ; ἐστίν | 하나
+w ___ oida | 나는 몰라요. | ouk ; οὐκ | 부정
+= grc-f-roots | 🌱 | 단어 조각으로 맞히기 | 이미 아는 그리스어 | FUN
+h 조각을 붙이면 새 단어
+t 조각|뜻
+r φίλος (philos)|좋아하는, 친구
+r σοφία (sophia)|지혜
+r βιβλίον (biblion)|책
+r τῆλε (tele)|멀리
+r φωνή (phone)|소리, 목소리
+r γράφω (grapho)|쓰다, 그리다
+x φιλόσοφος {philosophos} | 지혜를 사랑하는 사람
+x δημοκρατία {demokratia} | 시민(demos)의 힘(kratos)
+! photo는 "빛"이라 photograph는 "빛으로 그린 것"이에요.
+c tele + phone은? | 멀리 + 소리 | 전화 | 텔레비전 ; 책 ; 망원경 | 먼 소리
+c philosophia의 원래 뜻은? | philos + sophia | 지혜를 사랑함 | 말을 잘함 ; 별을 봄 ; 책을 씀 | 철학
+c 영어 bibliography의 biblio는? | βιβλίον | 책 | 별 ; 물 ; 땅 | 책 목록
+c demokratia는 demos + kratos. demos는? | 힘을 가진 이들 | 시민들 | 왕 ; 신 ; 군인 | 시민의 힘
+c hippopotamos(하마)의 hippos는? | potamos = 강 | 말 | 돼지 ; 물고기 ; 새 | 강의 말
+c mikros와 megas 중 큰 것은? | micro, mega | megas | mikros ; 둘 다 ; 둘 다 아님 | 큰 = megas
+c astronomia의 aster는? | ἀστήρ | 별 | 땅 ; 나무 ; 배 | 별의 법칙
+w tele___ | 전화 (먼 소리) | phone ; φωνη | phone
+w philo___ | 지혜를 사랑함 | sophia ; σοφια | sophia
+w hippo___ | 강의 말, 하마 | potamos | potamos = 강
+= grc-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 시간 여행자를 위한 틀
+t 틀|뜻
+r … δός μοι (dos moi)|… 주세요
+r ποῦ ἐστιν …; (pou estin)|…는 어디예요?
+r … βούλομαι (boulomai)|…를 원해요, 하고 싶어요
+r ἔξεστιν …; (exestin)|…해도 돼요?
+x ὕδωρ δός μοι. {hudor dos moi} | 물 주세요.
+x ποῦ ἐστιν ὁ νεώς; {pou estin ho neos} | 신전은 어디예요?
+x μανθάνειν βούλομαι. {manthanein boulomai} | 배우고 싶어요.
+! 부를 때는 앞에 ὦ(o)를 붙여요: ὦ φίλε 친구야!
+c οἶνον δός ___. | 포도주 주세요. | μοι | ποῦ ; εἰμί ; τίς | 나에게 = moi
+c ___ ἐστιν ἡ ἀγορά; | 시장은 어디예요? | ποῦ | τίς ; τί ; ναί | 어디 = pou
+c μανθάνειν ___. | 배우고 싶어요. | βούλομαι | ἐστίν ; μοι ; ποῦ | 원하다 = boulomai
+c ti esti touto?의 뜻은? | τί ἐστι τοῦτο; | 이게 뭐예요? | 누구예요? ; 어디예요? ; 언제예요? | 무엇 = ti
+c tis의 뜻은? | τίς | 누구 | 어디 ; 왜 ; 언제 | 누구 = tis
+c o phile!의 뜻은? | ὦ φίλε! | 친구야! | 안녕히! ; 조심해! ; 고마워! | 부르는 말
+c khaire는 언제 써요? | χαῖρε | 만날 때와 헤어질 때 | 밥 먹을 때만 ; 잘 때만 ; 화날 때 | 둘 다
+w hudor dos ___ | 물 주세요. | moi ; μοι | 나에게
+w ___ estin ho neos? | 신전은 어디예요? | pou ; ποῦ | 어디
+w arton ___ | 빵을 원해요. | boulomai ; βούλομαι | 원하다
+`);

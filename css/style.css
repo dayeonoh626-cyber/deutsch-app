@@ -1613,8 +1613,8 @@ body.in-game .gm-sub { margin: 4px 2px 10px; }
 .kc-ex b { font-size: 17px; } .kc-ex small { color: var(--muted); font-size: 12px; }
 
 /* 아랍어: 오른쪽→왼쪽 글자는 문단마다 방향을 알아서 정해요 */
-html[lang="ar"] body * { unicode-bidi: plaintext; }
-html[lang="ar"] .py, html[lang="ar"] small.py { direction: ltr; }
+html:is([lang="ar"], [lang="fa"]) body * { unicode-bidi: plaintext; }
+html:is([lang="ar"], [lang="fa"]) .py, html:is([lang="ar"], [lang="fa"]) small.py { direction: ltr; }
 
 /* 글자 배우기 (ru·ar·zh) */
 .lt-cell .lt-f { display:block; font-size: 15px; opacity:.75; letter-spacing: 2px; margin: 2px 0; direction: rtl; }
@@ -1893,7 +1893,7 @@ div.gm-card { flex-direction: column; align-items: stretch; text-align: left; } 
 body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card, body.in-quiz.kb-typing.kb-open .view:has(> #qAnswer .answer-box) > .q-card { flex: 0 1 auto !important; min-height: 132px !important; max-height: none; margin: 0 0 12px; padding: 22px 18px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
 body.in-quiz .view > #qAnswer:has(.answer-box), body.in-quiz.kb-typing.kb-open .view > #qAnswer:has(.answer-box) { margin: 0 !important; padding: 0 !important; }
 /* 아랍어 카드: 뜻도 오른쪽으로 맞춰요 */
-.wb-t:has(> [dir="rtl"]) { text-align: right; } html[lang="ar"] .phrase .ko, .phrase:has(.de[dir="rtl"]) .ko { text-align: right; }
+.wb-t:has(> [dir="rtl"]) { text-align: right; } html:is([lang="ar"], [lang="fa"]) .phrase .ko, .phrase:has(.de[dir="rtl"]) .ko { text-align: right; }
 .msg .tools { gap: 5px; } .msg .tools .mini-btn { padding: 4px 8px; }
 .wb .ty-hint { gap: 4px 3px; } .wb .ty-hint span { padding: 1px 3px; }
 .v-chips button { padding-inline: 2px; } .v-chips button small { font-size: 10.5px; white-space: nowrap; letter-spacing: -.02em; }
@@ -1998,3 +1998,4 @@ small.rd-t { display: block; font-size: 12.5px; font-weight: 500; line-height: 1
 .lang-sub .li-pic { width: 34px; height: 34px; }
 .lang-sub .li-txt b { font-size: 13.5px; }
 .lang-sub .li-txt .muted { font-size: 11.5px; }
+html[lang="fa"] .phrase small.rd-t, html[lang="fa"] .rd-t { text-align: right; }

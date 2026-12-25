@@ -39,7 +39,7 @@
   const WL = { de: "Ä", fr: "É", hu: "Ő" }[L.code] || "A"; // 단어 고르기 버튼 글자
   const STORE = L.store;
   // 정답 입력칸 아래 특수문자 버튼 (언어별)
-  const SPECIAL_KEYS = { fi: ["ä", "ö", "å", "Ä", "Ö"], vi: ["ă", "â", "đ", "ê", "ô", "ơ", "ư", "á", "à", "ả", "ã", "ạ", "ế", "ề", "ệ", "ố", "ộ", "ớ", "ờ", "ợ", "ứ", "ừ", "ự", "í", "ì", "ị", "ú", "ụ", "ý"], tr: ["ç", "ğ", "ı", "ö", "ş", "ü", "Ç", "İ", "Ö", "Ş", "Ü"], da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
+  const SPECIAL_KEYS = { ht: ["è", "ò", "à", "È", "Ò"], mi: ["ā", "ē", "ī", "ō", "ū", "Ā", "Ō"], nv: ["ʼ", "ł", "á", "ą", "ą́", "é", "ę", "ę́", "í", "į", "į́", "ó", "ǫ", "ǫ́"], eo: ["ĉ", "ĝ", "ĥ", "ĵ", "ŝ", "ŭ", "Ĉ", "Ĝ", "Ŝ"], nl: ["ë", "é", "ï", "ö"], fi: ["ä", "ö", "å", "Ä", "Ö"], vi: ["ă", "â", "đ", "ê", "ô", "ơ", "ư", "á", "à", "ả", "ã", "ạ", "ế", "ề", "ệ", "ố", "ộ", "ớ", "ờ", "ợ", "ứ", "ừ", "ự", "í", "ì", "ị", "ú", "ụ", "ý"], tr: ["ç", "ğ", "ı", "ö", "ş", "ü", "Ç", "İ", "Ö", "Ş", "Ü"], da: ["æ", "ø", "å", "é", "Æ", "Ø", "Å"], sv: ["å", "ä", "ö", "é", "Å", "Ä", "Ö"], es: ["ñ", "á", "é", "í", "ó", "ú", "ü", "¿", "¡"], de: ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"], fr: ["é", "è", "ê", "à", "ç", "ù", "â", "î", "ô", "œ", "ë", "É"], pl: ["ą", "ć", "ę", "ł", "ń", "ó", "ś", "ź", "ż"], hu: ["á", "é", "í", "ó", "ö", "ő", "ú", "ü", "ű", "Á", "É", "Ö"] };
   const DEFAULTS = {
     xp: 0,
     today: { date: "", xp: 0 },
@@ -246,7 +246,8 @@
     if (!b.classList.contains("on")) { b.textContent = b.dataset.pr; b.classList.add("on"); }
   }, true);
   // '발음' 켬/끔: 레슨의 단어·문장·조각에 읽는 법을 보일지 (언어별로 기억해요)
-  const TILE_LANGS = ["ja", "zh", "ru", "ar", "hi", "th", "ta"], PRK = "mallang-pron-" + L.code;
+  const RTL = L.code === "ar" || L.code === "fa"; // 오른쪽에서 왼쪽으로 쓰는 말
+  const TILE_LANGS = ["ja", "zh", "ru", "ar", "hi", "th", "ta", "ka", "bn", "sa", "fa", "grc"], PRK = "mallang-pron-" + L.code;
   const pronOn = () => localStorage.getItem(PRK) !== "off";
   const pronTg = () => (TILE_LANGS.includes(L.code) ? `<button type="button" class="pr-tg" aria-pressed="${pronOn()}">발음 ${pronOn() ? "켬" : "끔"}</button>` : "");
   document.documentElement.dataset.pron = pronOn() ? "on" : "off";
@@ -347,7 +348,7 @@
     const el = document.createElement("div");
     el.innerHTML = `
       <div class="answer-box">
-        <textarea rows="1" enterkeyhint="send" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="${L.code === "ja" ? "none" : "sentences"}" autocorrect="off" spellcheck="false" lang="${L.code}"${L.code === "ar" ? ' dir="auto"' : ""}></textarea>
+        <textarea rows="1" enterkeyhint="send" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="${L.code === "ja" ? "none" : "sentences"}" autocorrect="off" spellcheck="false" lang="${L.code}"${RTL ? ' dir="auto"' : ""}></textarea>
         <button class="tile-back" type="button" tabindex="-1" aria-label="하나 지우기" hidden>⌫</button>
         ${useMic ? `<button class="mic-btn" type="button" aria-label="말하기">${ICON.mic}</button>` : ""}
         <button class="send-btn" type="button" aria-label="보내기">${ICON.send}</button>
@@ -564,7 +565,7 @@
   const TCOLS = (n) => (n <= 6 ? n : n <= 10 ? Math.ceil(n / 2) : n <= 18 ? 6 : 7);
   const PADN = (n) => { for (let k = n < 3 ? 3 : 2; k < 9; k++) if (n + k >= 5 && (n + k) % TCOLS(n + k) === 0) return k; return 2; };
   function tilePad(text, input, onUse, onDone) {
-    const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي", hi: "कनमसतरलपहद", th: "กนมรสตลอวย", ta: "கதநமபரலவசட" };
+    const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي", hi: "कनमसतरलपहद", th: "กนมรสตลอวย", ta: "கதநமபரலவசட", ka: "აეიოურსლმნდვ", bn: "কতনমরলপবসহদ", sa: "कनमसतरलपहद", fa: "ابتدرسلمنوی", grc: "αειουλνρστκμ" };
     const extra = byChar ? shuffle([...EXTRA[L.code]].filter((c) => !ps.includes(c))).slice(0, PADN(ps.length)) : [];
     const all = shuffle(ps.map((t) => t).concat(extra)), box = document.createElement("div");
     let picked = [], mine = false;
@@ -574,7 +575,7 @@
       const p = jaRead(t); if (p.some((x) => x[1] == null)) return ""; // 읽기를 모르는 한자는 비워 둬요
       return (Kana.pron(p.map((x) => x[1]).join("").replace(/^(こんにち|こんばん)は$/, "$1わ")) || "").split(" · ")[0];
     };
-    box.className = "tile-bank"; box.lang = L.code; if (L.code === "ar") box.dir = "rtl";
+    box.className = "tile-bank"; box.lang = L.code; if (RTL) box.dir = "rtl";
     // 줄 나누기: 글자 조각은 칸 수대로, 낱말 조각은 줄마다 길이가 비슷하게
     const ros = all.map(ro), rows = [];
     const same = byChar && all.length % TCOLS(all.length) === 0 && all.every((t) => t.length <= 3); if (same) box.classList.add("same");
@@ -989,7 +990,7 @@
   const wbHtml = ({ de, html = "", pr = "", ko = "", say = de, slow = false, end = "", big = false, sub = false }) => `
     <section class="wb${big ? " big" : ""}${sub ? " sub" : ""}">
       <div class="wb-q"><div class="wb-say">${sayBtn(say)}${slow ? `<button class="speak-btn" data-say="${esc(say)}" data-rate="0.6" title="천천히" aria-label="천천히 듣기">🐢</button>` : ""}</div>
-        <div class="wb-t"><div class="wb-de" lang="${L.code}"${L.code === "ar" ? ' dir="rtl"' : ""}>${html || esc(de)}</div>${pr || readOf(de) ? `<div class="pr-tx wb-pr">${esc(pr || readOf(de))}</div>` : ""}<div class="wb-ko">${esc(ko)}</div></div>${end}</div>
+        <div class="wb-t"><div class="wb-de" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${html || esc(de)}</div>${pr || readOf(de) ? `<div class="pr-tx wb-pr">${esc(pr || readOf(de))}</div>` : ""}<div class="wb-ko">${esc(ko)}</div></div>${end}</div>
       <div class="wb-in"></div><div class="wb-res"></div>
     </section>`;
   // 칸에 입력기를 붙이고, 맞으면 onOk. 틀리면 쓴 글은 그대로 두고 틀린 곳만 알려 줘요
@@ -1597,7 +1598,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
   }
 
   /* ---------- 사전 (단어장) ---------- */
-  const DICT_ART = L.code === "sv" || L.code === "da" ? /^(en|ett|et)\s+(?=\S)/i : L.code === "fr" ? /^(le|la|les|l'|l’|se|s'|s’)\s*/i : /^(der|die|das|sich)\s+/i;
+  const DICT_ART = L.code === "sv" || L.code === "da" ? /^(en|ett|et)\s+(?=\S)/i : L.code === "nl" ? /^(de|het|een)\s+(?=\S)/i : L.code === "fr" ? /^(le|la|les|l'|l’|se|s'|s’)\s*/i : /^(der|die|das|sich)\s+/i;
   const foldDe = (t) => String(t).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const dictKey = (w) => w.py ? foldDe(w.py) : foldDe(w.de.replace(DICT_ART, "").replace(/^\(?(etw|jdn|jdm|jemandem|jemanden|etwas|qqn|qqch)\)?\s+/i, ""));
   let DICT = null;
@@ -2576,7 +2577,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     view.innerHTML = `
       <div class="page-head"><h1>실생활 회화</h1><p>상황마다 여러 대화를 직접 주고받아 봐요</p></div>
       <div class="notice" style="margin-bottom:14px">${Speech.mute ? "✍️ 표현 따라 쓰기 → 💬 상황별 대화" : "🎧 표현 듣기·따라 쓰기 → 💬 상황별 대화 → ✍️ 받아쓰기"} 순서로 해 보세요. 대화에서는 🎤로 말하거나 타이핑으로 답하면 돼요.</div>
-      ${[["fun", "☕ 가볍게 한마디"], ["life", "생활 회화"], ["art", "🎨 미술·공예 현장"]].filter(([k]) => k !== "fun" || VOCAB.FUN).map(([cat, label]) => `
+      ${[["fun", "☕ 가볍게 한마디"], ["life", "생활 회화"], ["art", "🎨 미술·공예 현장"]].filter(([k]) => SITUATIONS.some((s) => (s.category || "life") === k)).map(([cat, label]) => `
       <div class="section-title">${label} <small>${SITUATIONS.filter((s) => (s.category || "life") === cat).length}개 상황</small></div>
       <div class="sit-grid">
         ${SITUATIONS.filter((s) => (s.category || "life") === cat).map((s) => {

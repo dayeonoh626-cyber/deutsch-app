@@ -1,0 +1,202 @@
+/* 페르시아어 가볍게 코스 — 글 뒤 {읽기} */
+window.FUN_VOCAB(`
+# hello
+سلام|안녕, 안녕하세요|سلام! من مینا هستم. {salam! man mina hastam}|안녕하세요! 저는 미나예요.|salam
+خداحافظ|안녕히 가세요|خداحافظ، تا فردا! {khodahafez, ta farda}|안녕히 가세요, 내일 봐요!|khodahafez
+ممنون|고맙습니다|خیلی ممنون! {kheyli mamnun}|정말 고맙습니다!|mamnun
+لطفاً|부탁해요|یک آب، لطفاً. {yek ab, lotfan}|물 하나 주세요.|lotfan
+ببخشید|실례합니다, 죄송합니다|ببخشید، ایستگاه کجاست؟ {bebakhshid, istgah kojast}|실례합니다, 역이 어디예요?|bebakhshid
+بله|네|بله، حتماً. {bale, hatman}|네, 물론이죠.|bale
+نه|아니요|نه، ممنون. {na, mamnun}|아니요, 괜찮아요.|na
+من|나|من از کره هستم. {man az kore hastam}|저는 한국에서 왔어요.|man
+تو|너|تو کی هستی؟ {to ki hasti}|너는 누구야?|to
+دوست|친구|او دوست من است. {u dust-e man ast}|그는 내 친구예요.|dust
+آب|물|آب سرد است. {ab sard ast}|물이 차가워요.|ab
+چای|차|یک چای، لطفاً. {yek chay, lotfan}|차 한 잔 주세요.|chay
+نان|빵|نان گرم است. {nan garm ast}|빵이 따뜻해요.|nan
+خانه|집|خانه‌ی من کوچک است. {khane-ye man kuchak ast}|우리 집은 작아요.|khane
+یک|하나|یک بلیت، لطفاً. {yek belit, lotfan}|표 한 장 주세요.|yek
+دو|둘|دو قهوه، لطفاً. {do ghahve, lotfan}|커피 두 잔 주세요.|do
+سه|셋|سه روز در شیراز. {se ruz dar shiraz}|시라즈에서 사흘.|se
+خوب|좋은|حالم خوب است. {halam khub ast}|저는 잘 지내요.|khub
+زیبا|아름다운|این شهر زیباست. {in shahr zibast}|이 도시는 아름다워요.|ziba
+خوشمزه|맛있는|غذا خوشمزه است. {ghaza khoshmaze ast}|음식이 맛있어요.|khoshmaze
+کجا|어디|کجا می‌روی؟ {koja miravi}|어디 가?|koja
+امروز|오늘|امروز هوا خوب است. {emruz hava khub ast}|오늘 날씨가 좋아요.|emruz
+# slang
+جان|소중한 이 (이름 뒤에 붙이는 다정한 말)|مینا جان، بیا! {mina jan, bia}|미나야, 이리 와!|jan
+دمت گرم!|고마워, 최고야! (네 숨이 따뜻하기를)|دمت گرم، رفیق! {damet garm, rafigh}|최고야, 친구!|damet garm
+خسته نباشید|수고하세요 (지치지 마세요)|سلام، خسته نباشید! {salam, khaste nabashid}|안녕하세요, 수고 많으세요!|khaste nabashid
+قربونت برم|정말 아껴요 (다정한 인사)|ممنون، قربونت برم! {mamnun, ghorbunet beram}|고마워, 정말 아끼는 사람아!|ghorbunet beram
+تعارف|타로프 (서로 사양하는 예절)|تعارف نکن، بخور! {taarof nakon, bokhor}|사양하지 말고 먹어!|taarof
+باشه|알았어, 그래|باشه، بریم! {bashe, berim}|그래, 가자!|bashe
+ای وای!|아이고!|ای وای، دیر شد! {ey vay, dir shod}|아이고, 늦었네!|ey vay
+عالی!|훌륭해!|غذا عالی بود! {ghaza ali bud}|음식이 훌륭했어요!|ali
+نوش جان|맛있게 드세요|بفرمایید، نوش جان! {befarmayid, nush-e jan}|드세요, 맛있게 드세요!|nush-e jan
+یواش یواش|천천히, 조금씩|یواش یواش یاد می‌گیرم. {yavash yavash yad migiram}|조금씩 배우고 있어요.|yavash yavash
+جات خالی|네가 없어 아쉬웠어 (네 자리가 비었어)|سفر خوب بود، جات خالی! {safar khub bud, jat khali}|여행 좋았어, 네가 없어서 아쉬웠어!|jat khali
+قطره قطره جمع گردد|한 방울 한 방울 모인다 (바다가 된다)|قطره قطره جمع گردد، وانگهی دریا شود. {ghatre ghatre jam gardad, vangahi darya shavad}|한 방울씩 모여 마침내 바다가 돼요.|ghatre ghatre jam gardad
+# craft
+هنر|예술|من هنر را دوست دارم. {man honar ra dust daram}|저는 예술을 좋아해요.|honar
+نقاشی|그림|این نقاشی زیباست. {in naghashi zibast}|이 그림은 아름다워요.|naghashi
+نقاش|화가|نقاش رنگ می‌خرد. {naghash rang mikharad}|화가가 물감을 사요.|naghash
+رنگ|색, 물감|چه رنگی دوست داری؟ {che rangi dust dari}|무슨 색을 좋아해?|rang
+فرش|양탄자|این فرش دستباف است. {in farsh dastbaf ast}|이 양탄자는 손으로 짰어요.|farsh
+خوشنویسی|서예|خوشنویسی سخت است. {khoshnevisi sakht ast}|서예는 어려워요.|khoshnevisi
+مینیاتور|세밀화|مینیاتور خیلی ظریف است. {miniator kheyli zarif ast}|세밀화는 아주 섬세해요.|miniator
+کاشی|타일|کاشی‌ها آبی هستند. {kashiha abi hastand}|타일들은 파란색이에요.|kashi
+سفال|도자기, 토기|من سفال یاد می‌گیرم. {man sofal yad migiram}|저는 도자기를 배워요.|sofal
+خاتم|하탐 (나무 상감 세공)|این جعبه خاتم است. {in jabe khatam ast}|이 상자는 상감 세공이에요.|khatam
+باغ|정원|باغ ایرانی آرام است. {bagh-e irani aram ast}|페르시아 정원은 고요해요.|bagh
+دست‌ساز|손으로 만든|این لیوان دست‌ساز است. {in livan dastsaz ast}|이 컵은 손으로 만들었어요.|dastsaz
+# hist
+تاریخ|역사, 날짜|تاریخ را دوست دارم. {tarikh ra dust daram}|역사를 좋아해요.|tarikh
+تخت جمشید|페르세폴리스 (잠시드의 왕좌)|تخت جمشید نزدیک شیراز است. {takht-e jamshid nazdik-e shiraz ast}|페르세폴리스는 시라즈 가까이에 있어요.|takht-e jamshid
+شاه|왕|شاه در کاخ زندگی می‌کرد. {shah dar kakh zendegi mikard}|왕은 궁전에 살았어요.|shah
+کاخ|궁전|کاخ گلستان در تهران است. {kakh-e golestan dar tehran ast}|골레스탄 궁전은 테헤란에 있어요.|kakh
+شاعر|시인|حافظ شاعر بزرگی است. {hafez shaer-e bozorgi ast}|하페즈는 위대한 시인이에요.|shaer
+شاهنامه|샤나메 (왕들의 책)|فردوسی شاهنامه را نوشت. {ferdowsi shahname ra nevesht}|피르다우시가 샤나메를 썼어요.|shahname
+جاده ابریشم|비단길|جاده ابریشم طولانی بود. {jadde-ye abrisham tulani bud}|비단길은 길었어요.|jadde-ye abrisham
+قرن|세기|این مسجد از قرن هفدهم است. {in masjed az gharn-e hefdahom ast}|이 모스크는 17세기 것이에요.|gharn
+نوروز|노루즈 (봄의 새해)|نوروز اول بهار است. {nowruz avval-e bahar ast}|노루즈는 봄의 첫날이에요.|nowruz
+شب یلدا|얄다의 밤 (동지)|شب یلدا انار می‌خوریم. {shab-e yalda anar mikhorim}|얄다의 밤에는 석류를 먹어요.|shab-e yalda
+موزه|박물관|موزه باز است. {muze baz ast}|박물관이 열려 있어요.|muze
+قدیمی|오래된|این پل قدیمی است. {in pol ghadimi ast}|이 다리는 오래됐어요.|ghadimi
+# ai
+هوش مصنوعی|인공지능|هوش مصنوعی سریع ترجمه می‌کند. {hush-e masnui sari tarjome mikonad}|인공지능은 빠르게 번역해요.|hush-e masnui
+مدل زبانی|언어 모델|مدل زبانی متن می‌نویسد. {model-e zabani matn minevisad}|언어 모델이 글을 써요.|model-e zabani
+داده|데이터 (주어진 것)|داده‌های من کجاست؟ {dadehaye man kojast}|내 데이터는 어디 있어요?|dade
+ربات|로봇|ربات کار می‌کند. {robat kar mikonad}|로봇이 일해요.|robat
+برنامه|앱, 프로그램|این برنامه رایگان است. {in barname raygan ast}|이 앱은 무료예요.|barname
+رمز|비밀번호, 암호|رمزم را فراموش کردم. {ramzam ra faramush kardam}|비밀번호를 잊어버렸어요.|ramz
+اینترنت|인터넷|اینترنت کند است. {internet kond ast}|인터넷이 느려요.|internet
+ترجمه|번역|ترجمه درست است؟ {tarjome dorost ast}|번역이 맞아요?|tarjome
+دانلود کردن|내려받다|می‌خواهم دانلود کنم. {mikhaham danlod konam}|내려받고 싶어요.|danlod kardan
+الگوریتم|알고리즘 (학자 알콰리즈미의 이름에서)|الگوریتم چیست؟ {algoritm chist}|알고리즘이 뭐예요?|algoritm
+رایانه|컴퓨터|رایانه‌ی من جدید است. {rayane-ye man jadid ast}|제 컴퓨터는 새것이에요.|rayane
+منبع|출처|منبع را ببین. {manba ra bebin}|출처를 봐.|manba
+`);
+window.FUN_TALK(`
+P یک قهوه، لطفاً. {yek ghahve, lotfan}|چند است؟ {chand ast}|با کارت می‌شود؟ {ba kart mishavad}|چی پیشنهاد می‌کنید؟ {chi pishnahad mikonid}|خیلی خوشمزه است! {kheyli khoshmaze ast}|صورت‌حساب، لطفاً. {surathesab, lotfan}
+K قهوه {ghahve}|شیر {shir}|کیک {keyk}
+T سلام! چی میل دارید؟ {salam! chi meyl darid}
+M یک قهوه، لطفاً. {yek ghahve, lotfan}|یک قهوه می‌خواهم {yek ghahve mikhaham}
+T با شیر؟ {ba shir}
+M بله، کمی. {bale, kami}|کمی {kami}
+T چیز دیگری؟ {chiz-e digari}
+M یک کیک هم، لطفاً. {yek keyk ham, lotfan}|یک کیک، لطفاً {yek keyk, lotfan}
+T بفرمایید، نوش جان! {befarmayid, nush-e jan}
+M خیلی ممنون! {kheyli mamnun}|ممنون {mamnun}
+P خوشوقتم! {khoshvaghtam}|چی دوست داری؟ {chi dust dari}|موسیقی دوست دارم. {musighi dust daram}|واقعاً؟ {vaghean}|چه عالی! {che ali}|می‌بینمت! {mibinamet}
+K اسم {esm}|کره {kore}|شنبه {shanbe}
+T سلام! اسمت چیه؟ {salam! esmet chie}
+M من مینا هستم. تو چی؟ {man mina hastam. to chi}|اسمم میناست. تو چی؟ {esmam minast. to chi}
+T من الکس هستم. اهل کجایی؟ {man aleks hastam. ahl-e kojai}
+M من از کره هستم. {man az kore hastam}|اهل کره هستم {ahl-e kore hastam}
+T چه عالی! اینجا رو دوست داری؟ {che ali! inja ro dust dari}
+M بله، خیلی دوست دارم. {bale, kheyli dust daram}|خیلی دوست دارم {kheyli dust daram}
+T شنبه همدیگه رو ببینیم؟ {shanbe hamdige ro bebinim}
+M باشه، شنبه می‌بینمت! {bashe, shanbe mibinamet}|بله، شنبه می‌بینمت {bale, shanbe mibinamet}
+P یک بلیت، لطفاً. {yek belit, lotfan}|می‌توانم عکس بگیرم؟ {mitavanam aks begiram}|این را کی کشیده؟ {in ra ki keshide}|رنگ‌ها زیبا هستند. {rangha ziba hastand}|مجسمه دوست دارم. {mojassame dust daram}|فروشگاه کجاست؟ {forushgah kojast}
+K نقاشی {naghashi}|آبی {abi}|رنگ {rang}
+T کدام نقاشی را بیشتر دوست دارید؟ {kodam naghashi ra bishtar dust darid}
+M این نقاشی آبی را دوست دارم. {in naghashi-ye abi ra dust daram}|این نقاشی آبی {in naghashi-ye abi}
+T من هم! چرا؟ {man ham! chera}
+M رنگ‌ها خیلی زیبا هستند. {rangha kheyli ziba hastand}|رنگ‌ها زیبا هستند {rangha ziba hastand}
+T می‌دانید نقاش کیست؟ {midanid naghash kist}
+M نه، نمی‌دانم. {na, nemidanam}|نمی‌دانم {nemidanam}
+T این نقاشی صد ساله است. {in naghashi sad sale ast}
+M وای، شگفت‌انگیز است! {vay, shegeftangiz ast}|شگفت‌انگیز است {shegeftangiz ast}
+P خودتان ساختید؟ {khodetan sakhtid}|دست‌ساز است. {dastsaz ast}|از چی ساخته شده؟ {az chi sakhte shode}|خیلی زیباست. {kheyli zibast}|می‌خواهم یاد بگیرم. {mikhaham yad begiram}|مواظب باشید، می‌شکند. {movazeb bashid, mishekanad}
+K لیوان {livan}|ساختن {sakhtan}|سبز {sabz}
+T بار اول است؟ {bar-e avval ast}
+M بله، بار اول است. {bale, bar-e avval ast}|بله، بار اول {bale, bar-e avval}
+T چی می‌خواهید بسازید؟ {chi mikhahid besazid}
+M می‌خواهم یک لیوان بسازم. {mikhaham yek livan besazam}|یک لیوان {yek livan}
+T خوب. دست‌هایتان را خیس کنید. {khub. dasthayetan ra khis konid}
+M این‌طوری؟ {intori}
+T عالی! چه رنگی می‌خواهید؟ {ali! che rangi mikhahid}
+M سبز می‌خواهم. {sabz mikhaham}|سبز {sabz}
+P کی ساخته شده؟ {key sakhte shode}|چه کسی ساخته؟ {che kasi sakhte}|اینجا چه شد؟ {inja che shod}|خیلی قدیمی است. {kheyli ghadimi ast}|راهنما دارید؟ {rahnama darid}|کی می‌بندید؟ {key mibandid}
+K قلعه {ghale}|قدیمی {ghadimi}|شاه {shah}
+T این قلعه پانصد ساله است. {in ghale pansad sale ast}
+M وای، خیلی قدیمی است! {vay, kheyli ghadimi ast}|خیلی قدیمی است {kheyli ghadimi ast}
+T سؤالی دارید؟ {soali darid}
+M چه کسی اینجا زندگی می‌کرد؟ {che kasi inja zendegi mikard}|کی اینجا زندگی می‌کرد {ki inja zendegi mikard}
+T شاه و خانواده‌اش. {shah va khanevadeash}
+M می‌توانیم داخل برویم؟ {mitavanim dakhel beravim}|می‌توانم داخل بروم {mitavanam dakhel beravam}
+T بله، ولی عکس ممنوع است. {bale, vali aks mamnu ast}
+M باشه، ممنون. {bashe, mamnun}|فهمیدم، ممنون {fahmidam, mamnun}
+P از هوش مصنوعی بپرسیم. {az hush-e masnui beporsim}|این برنامه چطور کار می‌کند؟ {in barname chetor kar mikonad}|رمزم را فراموش کردم. {ramzam ra faramush kardam}|وای‌فای دارید؟ {vayfay darid}|این را ترجمه کن. {in ra tarjome kon}|باتری‌ام تمام شد. {batriam tamam shod}
+K ترجمه {tarjome}|هر روز {har ruz}|چک کردن {chek kardan}
+T از هوش مصنوعی استفاده می‌کنی؟ {az hush-e masnui estefade mikoni}
+M بله، هر روز. {bale, har ruz}|هر روز {har ruz}
+T برای چی؟ {baraye chi}
+M برای ترجمه. {baraye tarjome}
+T همیشه درست می‌گه؟ {hamishe dorost mige}
+M نه، گاهی اشتباه می‌کند. {na, gahi eshtebah mikonad}|گاهی اشتباه می‌کند {gahi eshtebah mikonad}
+T پس چی کار می‌کنی؟ {pas chi kar mikoni}
+M دوباره چک می‌کنم. {dobare chek mikonam}
+`);
+window.NATIVE_GRAM(`
+= fa-f-be | 👤 | 나는 ~예요 | هستم · هستی · است | FUN
+h 한국어처럼 맨 뒤에
+t 누가|이다
+r من (man) 나|هستم (hastam)
+r تو (to) 너|هستی (hasti)
+r او (u) 그·그녀|است (ast)
+x من مینا هستم. {man mina hastam} | 나는 미나예요.
+x او دوست من است. {u dust-e man ast} | 그는 내 친구예요.
+! '그'와 '그녀'가 똑같이 u예요. 남자·여자 구분이 없어요.
+c من مینا ___. | 나는 미나예요. | هستم | هستی ; است ; نه | man → hastam
+c تو کی ___؟ | 너는 누구야? | هستی | هستم ; است ; بله | to → hasti
+c آب سرد ___. | 물이 차가워요. | است | هستم ; هستی ; من | 물건 → ast
+c u의 뜻은? | او | 그, 그녀 | 나 ; 너 ; 우리 | 남녀 구분 없음
+c man az kore hastam의 뜻은? | az = ~에서 | 저는 한국에서 왔어요. | 저는 한국에 가요. ; 한국은 커요. ; 저는 한국을 좋아해요. | az = ~에서
+c "아니다"는 hastam을 어떻게 바꿔요? | man doktor nistam | nistam | hastam na ; na hasti ; ast na | 아니다 = nistam
+c 페르시아어는 어느 쪽부터 써요? | سلام | 오른쪽부터 | 왼쪽부터 ; 위에서 아래로 ; 아무 데나 | 오른쪽 → 왼쪽
+w man mina ___ | 나는 미나예요. (읽기로 쓰세요) | hastam ; هستم | 나 → hastam
+w ghaza khub ___ | 음식이 좋아요. | ast ; است | 물건 → ast
+w to ki ___? | 너는 누구야? | hasti ; هستی | 너 → hasti
+= fa-f-ezafe | 🔗 | 작은 고리 -e | 단어와 단어를 이어요 | FUN
+h 뒤에서 꾸며 줘요
+t 연결|뜻
+r dust-e man|나의 친구
+r ketab-e khub|좋은 책
+r khane-ye bozorg|큰 집
+x کتاب خوب {ketab-e khub} | 좋은 책
+x دوست من {dust-e man} | 내 친구
+p 꾸미는 말이 뒤에 오고, 그 사이를 -e(모음 뒤에서는 -ye)로 이어요. 보통 글로는 안 쓰고 말로만 해요.
+! 순서가 한국어와 거꾸로예요: "책 -e 좋은".
+c dust-___ man | 내 친구 | e | a ; i ; u | 고리 = -e
+c khane-___ man | 내 집 (모음 뒤) | ye | e ; ra ; ha | 모음 뒤 = -ye
+c "좋은 책"은? | ketab = 책, khub = 좋은 | ketab-e khub | khub-e ketab ; khub ketab ; ketab khub-e | 꾸미는 말이 뒤
+c bagh-e irani의 뜻은? | bagh = 정원 | 페르시아(이란) 정원 | 정원의 이란 사람 ; 큰 정원 ; 정원에서 | 뒤에서 꾸며요
+c shab-e yalda의 뜻은? | shab = 밤 | 얄다의 밤 | 밤의 얄다 ; 긴 하루 ; 좋은 밤 | 고리 -e
+c -e는 글로 보통 어떻게 해요? | دوست من | 안 써요 | 크게 써요 ; 두 번 써요 ; 맨 앞에 써요 | 말로만 해요
+c esm-e man의 뜻은? | esm = 이름 | 내 이름 | 네 이름 ; 이름이 뭐예요 ; 좋은 이름 | 내 이름
+w ketab-___ man | 내 책 | e | 고리
+w dust-e ___ | 내 친구 | man ; من | 나
+w ab-e ___ | 찬물 (sard = 차가운) | sard ; سرد | 뒤에서 꾸며요
+= fa-f-frames | 🧩 | 틀 하나로 열 마디 | 단어만 바꿔 끼우기 | FUN
+h 여행 가서 바로 쓰는 틀
+t 틀|뜻
+r … لطفاً (lotfan)|… 주세요
+r … کجاست؟ (kojast)|…는 어디예요?
+r … می‌خواهم (mikhaham)|…를 원해요
+r … دوست دارم (dust daram)|…를 좋아해요
+x موزه کجاست؟ {muze kojast} | 박물관은 어디예요?
+x چای می‌خواهم. {chay mikhaham} | 차를 원해요.
+x موسیقی دوست دارم. {musighi dust daram} | 저는 음악을 좋아해요.
+! 말할 때는 mikhaham이 mikham으로 짧아져요.
+c یک چای، ___. | 차 한 잔 주세요. | لطفاً | کجاست ; نه ; من | 부탁 = lotfan
+c موزه ___؟ | 박물관은 어디예요? | کجاست | لطفاً ; هستم ; بله | 어디예요 = kojast
+c چای ___. | 차를 원해요. | می‌خواهم | کجاست ; هستی ; نه | 원하다 = mikhaham
+c dust daram의 뜻은? | دوست دارم | 좋아해요 | 원해요 ; 몰라요 ; 있어요 | 좋아하다
+c chand ast?의 뜻은? | چند است؟ | 얼마예요? | 어디예요? ; 언제예요? ; 누구예요? | 값 묻기
+c key의 뜻은? | کی | 언제 | 어디 ; 얼마 ; 왜 | 언제 = key
+c nemidanam의 뜻은? | نمی‌دانم | 몰라요 | 알아요 ; 싫어요 ; 있어요 | ne- = 부정
+w ghale ___? | 성은 어디예요? | kojast ; کجاست | 어디예요
+w ab ___ | 물을 원해요. | mikhaham ; mikham ; می‌خواهم | 원하다
+w yek belit, ___ | 표 한 장 주세요. | lotfan ; لطفاً ; لطفا | 부탁
+`);

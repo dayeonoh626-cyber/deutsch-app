@@ -352,7 +352,7 @@ window.Speech = (function () {
      녹음을 만들어 manifest 에 들어가면 아랍어는 저절로, 폴란드어는 lang.js 의 mute 를 지우면 소리가 나요. */
   let hush = null;
   function can(text, lang) {
-    if (LG.mute || /^(pl|sv|da|hi|id|sw|tr|vi|fi|th|ta)\b/.test(lang || "")) return false;
+    if (LG.mute || /^(pl|sv|da|hi|id|sw|tr|vi|fi|th|ta|nl|eo|la|grc|nv|mi|ht|ka|sa|bn|fa)\b/.test(lang || "")) return false;
     if (LG.code !== "ar" || !window.VOCAB) return true;
     if (!hush) {
       hush = new Set();
@@ -468,8 +468,8 @@ window.Speech = (function () {
     return String(s || "")
       .toLowerCase()
       .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/œ/g, "oe")
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/[\u064b-\u0652\u0670\u0640]/g, "") // 아랍어 모음 부호는 안 써도 돼요
-      .replace(/[.,!?;:"'„“”‚‘’«»()\-–—…¿¡，。！？、：；（）《》〈〉·「」『』【】・]/g, " ")
+      .normalize("NFD").replace(/[\u0300-\u036f\u02bc\u200c]/g, "").replace(/ł/g, "l").replace(/[\u064b-\u0652\u0670\u0640]/g, "") // 아랍어 모음 부호는 안 써도 돼요
+      .replace(/[.,!?;:"'„“”‚‘’«»()\-–—…¿¡؟،؛।·，。！？、：；（）《》〈〉·「」『』【】・]/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   }

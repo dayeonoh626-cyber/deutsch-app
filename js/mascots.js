@@ -231,6 +231,108 @@
         <circle cx="39" cy="55" r="8" fill="#fff"/><circle cx="61" cy="55" r="8" fill="#fff"/><path d="M44 63q6-4 12 0l-6 9z" fill="#F2A33C"/>
         ${face(50, 55, 11, null, m)}`;
     },
+    // 🐮 네덜란드 · 젖소 Bloem — 솔직하고 느긋함
+    cow(m) {
+      return `
+        <path d="M27 24q-12-8-9-17 9 3 14 13zM73 24q12-8 9-17-9 3-14 13z" fill="#E9DCC0"/>
+        <ellipse cx="15" cy="37" rx="12" ry="7" fill="#33363F" transform="rotate(-14 15 37)"/><ellipse cx="85" cy="37" rx="12" ry="7" fill="#F4F1EC" stroke="#D9D3CA" transform="rotate(14 85 37)"/>
+        <path d="M50 17c-20 0-29 13-28 32 1 20 11 34 28 34s27-14 28-34c1-19-8-32-28-32z" fill="#FBF9F5"/>
+        <path d="M50 17c-20 0-29 13-28 32 0 5 1 9 2 12 12 2 20-6 19-19-1-9 3-16 7-25z" fill="#33363F"/><circle cx="39" cy="46" r="7" fill="#FBF9F5"/>
+        <ellipse cx="50" cy="69" rx="23" ry="14" fill="#F4B9B4"/><ellipse cx="42" cy="65" rx="2.400" ry="3" fill="#B9736F"/><ellipse cx="58" cy="65" rx="2.400" ry="3" fill="#B9736F"/>
+        ${face(50, 46, 11, null, m)}`;
+    },
+    // 🦎 온 세계 · 카멜레온 Verdo — 누구와도 잘 어울림
+    chameleon(m) {
+      return `
+        <path d="M28 34C30 14 44 6 58 9c14 3 20 14 17 27z" fill="#4E9E4A"/><path d="M34 28l5-9M45 21l4-9M57 20l4-8" stroke="#3E8540" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="50" cy="56" rx="33" ry="27" fill="#6DBB5E"/><path d="M24 66q26 20 52 0-6 17-26 17T24 66z" fill="#A9DB8E"/>
+        <circle cx="33" cy="46" r="13" fill="#8FCF78"/><circle cx="67" cy="46" r="13" fill="#8FCF78"/><circle cx="33" cy="46" r="8" fill="#FBFDF6"/><circle cx="67" cy="46" r="8" fill="#FBFDF6"/>
+        <path d="M50 20l2.500 5 5.500.8-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.8z" fill="#F3D65B"/>
+        ${face(50, 46, 17, 66, m)}`;
+    },
+    // 🐺 고대 로마 · 늑대 Remus — 의젓하고 의리 있음
+    wolf(m) {
+      return `
+        <path d="M21 42l1-32 20 17zM79 42l-1-32-20 17z" fill="#7C8494"/><path d="M26 34l1-15 10 10zM74 34l-1-15-10 10z" fill="#E9C6C2"/>
+        <path d="M50 22c-21 0-34 14-32 32 2 17 15 28 32 32 17-4 30-15 32-32 2-18-11-32-32-32z" fill="#939BAB"/>
+        <path d="M50 50c-9-8-24-5-31 5 3 15 15 26 31 31 16-5 28-16 31-31-7-10-22-13-31-5z" fill="#F3F1EE"/>
+        <path d="M44 63h12l-6 7z" fill="#33363F"/>
+        <path d="M27 24q23-14 46 0" stroke="#5E9A52" fill="none" stroke-width="3" stroke-linecap="round"/><g fill="#6FAE5F"><ellipse cx="32" cy="20" rx="5" ry="2.600" transform="rotate(-40 32 20)"/><ellipse cx="42" cy="16" rx="5" ry="2.600" transform="rotate(-20 42 16)"/><ellipse cx="58" cy="16" rx="5" ry="2.600" transform="rotate(20 58 16)"/><ellipse cx="68" cy="20" rx="5" ry="2.600" transform="rotate(40 68 20)"/></g>
+        ${face(50, 48, 14, 71, m)}`;
+    },
+    // 🦉 고대 그리스 · 부엉이 Glauka — 지혜롭고 질문이 많음
+    owl(m) {
+      return `
+        <path d="M20 34L18 10l18 11zM80 34l2-24-18 11z" fill="#8A6A4C"/>
+        <path d="M50 16c-24 0-34 16-34 37s13 35 34 35 34-14 34-35-10-37-34-37z" fill="#A98560"/><path d="M50 58c-13 0-20 8-20 17 5 8 12 13 20 13s15-5 20-13c0-9-7-17-20-17z" fill="#F0E0C6"/>
+        <path d="M40 70l3 4 3-4M54 70l3 4 3-4M47 78l3 4 3-4" stroke="#B99A74" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="34" cy="44" r="15" fill="#F7EBD6"/><circle cx="66" cy="44" r="15" fill="#F7EBD6"/><circle cx="34" cy="44" r="9.500" fill="#F2C24F"/><circle cx="66" cy="44" r="9.500" fill="#F2C24F"/>
+        <path d="M45 52h10l-5 9z" fill="#E08A3C"/>
+        ${face(50, 44, 16, null, m)}`;
+    },
+    // 🐑 나바호 네이션 · 추로양 Dibé — 포근하고 든든함
+    sheep(m) {
+      return `
+        <path d="M22 42C6 40 4 20 18 18c9-1 12 9 6 13M78 42c16-2 18-22 4-24-9-1-12 9-6 13" stroke="#B79B78" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <g fill="#F4EBDD"><circle cx="50" cy="24" r="15"/><circle cx="33" cy="30" r="13"/><circle cx="67" cy="30" r="13"/><circle cx="25" cy="46" r="12"/><circle cx="75" cy="46" r="12"/><circle cx="28" cy="64" r="12"/><circle cx="72" cy="64" r="12"/><circle cx="50" cy="78" r="13"/><circle cx="37" cy="75" r="12"/><circle cx="63" cy="75" r="12"/></g>
+        <path d="M50 32c-14 0-20 9-19 22 1 14 9 24 19 24s18-10 19-24c1-13-5-22-19-22z" fill="#6E5647"/><path d="M36 33q14-11 28 0-5 7-14 6-9 1-14-6z" fill="#F4EBDD"/>
+        <path d="M46 62h8l-4 4z" fill="#3A2B26"/>
+        ${face(50, 51, 9, 68, m)}`;
+    },
+    // 🥝 뉴질랜드 · 키위새 Kiri — 수줍지만 호기심 많음
+    kiwi(m) {
+      return `
+        <path d="M50 17c-23 0-34 16-34 36s13 34 34 34 34-14 34-34-11-36-34-36z" fill="#8B6A4F"/>
+        <path d="M30 28l-3-7M40 21l-2-7M50 19v-8M60 21l2-7M70 28l3-7" stroke="#7A5B42" stroke-width="3" stroke-linecap="round"/><path d="M26 66l4 6M36 76l3 5M74 66l-4 6M64 76l-3 5M50 79v6" stroke="#7A5B42" stroke-width="2.600" stroke-linecap="round"/>
+        <ellipse cx="50" cy="51" rx="26" ry="19" fill="#B08C6C"/><path d="M46 55h8l-2 28q-2 5-4 0z" fill="#EBD9B8"/>
+        <path d="M74 20q8-8 14-2-2 9-14 8z" fill="#5E9A52"/>
+        ${face(50, 48, 13, null, m)}`;
+    },
+    // 🦩 아이티 · 홍학 Solèy — 흥이 많고 따뜻함
+    flamingo(m) {
+      return `
+        <path d="M43 10q7-9 14 0 8-3 7 6-7 7-14 6-8 1-14-6 0-9 7-6z" fill="#F0808A"/>
+        <path d="M50 18c-20 0-31 14-31 33s13 35 31 35 31-16 31-35-11-33-31-33z" fill="#F799A2"/><path d="M20 56q-10 8-6 22 10-1 15-10zM80 56q10 8 6 22-10-1-15-10z" fill="#EE7A86"/>
+        <circle cx="35" cy="45" r="10" fill="#FFE4E4"/><circle cx="65" cy="45" r="10" fill="#FFE4E4"/>
+        <path d="M39 57q11-7 22 0 2 12-11 21-13-9-11-21z" fill="#FFF0E2"/><path d="M43 69q7 4 14 0-2 5-7 9-5-4-7-9z" fill="#33363F"/>
+        ${face(50, 45, 15, null, m)}`;
+    },
+    // 🐐 조지아 · 산염소 Gio — 씩씩하고 손님을 좋아함
+    goat(m) {
+      return `
+        <path d="M35 28C26 16 18 14 10 20c4-14 20-18 32 2zM65 28c9-12 17-14 25-8-4-14-20-18-32 2z" fill="#6E5A48"/>
+        <ellipse cx="16" cy="44" rx="12" ry="6" fill="#B58C66" transform="rotate(16 16 44)"/><ellipse cx="84" cy="44" rx="12" ry="6" fill="#B58C66" transform="rotate(-16 84 44)"/>
+        <path d="M50 20c-18 0-26 13-25 30 1 18 12 31 25 31s24-13 25-31c1-17-7-30-25-30z" fill="#C79D74"/><path d="M50 20c-5 0-7 14-6 28l-9 14c1 12 8 19 15 19s14-7 15-19l-9-14c1-14-1-28-6-28z" fill="#F5E9D8"/>
+        <path d="M44 80q6 15 12 0z" fill="#E4D2B8"/><path d="M45 61h10l-5 5z" fill="#5B463A"/>
+        ${face(50, 46, 13, 68, m)}`;
+    },
+    // 🦌 고대 인도 · 꽃사슴 Mrigi — 차분하고 마음이 맑음
+    deer(m) {
+      return `
+        <path d="M37 24q-3-14-14-18M31 14l-9 3M63 24q3-14 14-18M69 14l9 3" stroke="#8A6242" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <ellipse cx="17" cy="38" rx="14" ry="7.500" fill="#C98A56" transform="rotate(18 17 38)"/><ellipse cx="83" cy="38" rx="14" ry="7.500" fill="#C98A56" transform="rotate(-18 83 38)"/><ellipse cx="18" cy="38" rx="8" ry="4" fill="#F6D9C6" transform="rotate(18 18 38)"/><ellipse cx="82" cy="38" rx="8" ry="4" fill="#F6D9C6" transform="rotate(-18 82 38)"/>
+        <path d="M50 20c-19 0-28 13-27 30 1 19 12 33 27 33s26-14 27-33c1-17-8-30-27-30z" fill="#D99A63"/><ellipse cx="50" cy="69" rx="17" ry="13" fill="#FBEBDC"/>
+        <g fill="#FBEBDC"><circle cx="42" cy="30" r="2.400"/><circle cx="58" cy="30" r="2.400"/><circle cx="50" cy="26" r="2.400"/></g><path d="M50 32c4 2 4 6 0 9-4-3-4-7 0-9z" fill="#E77FA5"/>
+        <path d="M45 61h10l-5 5z" fill="#4A332A"/>
+        ${face(50, 50, 14, 69, m)}`;
+    },
+    // 🐬 방글라데시·서벵골 · 강돌고래 Shushuk — 수다를 좋아하고 정이 많음
+    dolphin(m) {
+      return `
+        <path d="M44 24Q46 6 62 5q-5 9 0 20z" fill="#5B8FAF"/><path d="M18 58Q4 60 5 76q12 0 19-9zM82 58q14 2 13 18-12 0-19-9z" fill="#5B8FAF"/>
+        <path d="M50 18c-23 0-33 15-33 34s13 34 33 34 33-15 33-34-10-34-33-34z" fill="#7DB0CC"/><path d="M50 54c-15 0-26 7-28 15 6 11 16 17 28 17s22-6 28-17c-2-8-13-15-28-15z" fill="#EAF4F8"/>
+        <path d="M38 58q12-7 24 0l-8 18q-4 5-8 0z" fill="#9CC5DA"/><path d="M44 65q6 4 12 0" stroke="#4F7F9C" stroke-width="2" stroke-linecap="round"/>
+        ${face(50, 48, 16, null, m)}`;
+    },
+    // 🐆 이란 · 아시아치타 Yuz — 빠르지만 예의 바름
+    cheetah(m) {
+      return `
+        <circle cx="24" cy="27" r="9.500" fill="#DDA94E"/><circle cx="76" cy="27" r="9.500" fill="#DDA94E"/><circle cx="24" cy="28" r="5" fill="#5A4232"/><circle cx="76" cy="28" r="5" fill="#5A4232"/>
+        <ellipse cx="50" cy="52" rx="32" ry="31" fill="#EFC06A"/><ellipse cx="50" cy="67" rx="17" ry="12" fill="#FFF6E4"/>
+        <g fill="#5A4232"><circle cx="42" cy="28" r="2.300"/><circle cx="50" cy="25" r="2.300"/><circle cx="58" cy="28" r="2.300"/><circle cx="46" cy="34" r="2"/><circle cx="54" cy="34" r="2"/><circle cx="24" cy="46" r="2.300"/><circle cx="22" cy="55" r="2.300"/><circle cx="26" cy="63" r="2.300"/><circle cx="76" cy="46" r="2.300"/><circle cx="78" cy="55" r="2.300"/><circle cx="74" cy="63" r="2.300"/></g>
+        <path d="M41 51q-1 9-5 15M59 51q1 9 5 15" stroke="#5A4232" stroke-width="2.800" stroke-linecap="round" fill="none"/><path d="M45 60h10l-5 5z" fill="#5A4232"/>
+        ${face(50, 47, 14, 68, m)}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -258,6 +360,17 @@
     { id: "moose", more: true, code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", more: true, code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
+    { id: "cheetah", more: true, code: "fa", tts: "fa-IR", native: "فارسی", name: "Yuz", ko: "유즈", animal: "아시아치타", flag: "🇮🇷", country: "이란", lang: "페르시아어", trait: "빠르지만 예의 바름", bg: "#FBF0D5", hello: "سلام! من یوز هستم." },
+    { id: "dolphin", more: true, code: "bn", tts: "bn-BD", native: "বাংলা", name: "Shushuk", ko: "슈슈크", animal: "강돌고래", flag: "🇧🇩", country: "방글라데시·서벵골", lang: "벵골어", trait: "수다를 좋아하고 정이 많음", bg: "#DDEFF6", hello: "নমস্কার! আমি শুশুক।" },
+    { id: "deer", more: true, code: "sa", tts: "hi-IN", native: "संस्कृतम्", name: "Mrigi", ko: "므리기", animal: "꽃사슴", flag: "🪷", country: "고대 인도", lang: "산스크리트어", trait: "차분하고 마음이 맑음", bg: "#F6E9F1", hello: "नमस्ते! अहं मृगी।" },
+    { id: "goat", more: true, code: "ka", tts: "ka-GE", native: "ქართული", name: "Gio", ko: "기오", animal: "산염소", flag: "🇬🇪", country: "조지아", lang: "조지아어", trait: "씩씩하고 손님을 좋아함", bg: "#EFE9E0", hello: "გამარჯობა! მე გიო ვარ." },
+    { id: "flamingo", more: true, code: "ht", tts: "fr-FR", native: "Kreyòl ayisyen", name: "Solèy", ko: "솔레이", animal: "홍학", flag: "🇭🇹", country: "아이티", lang: "아이티 크레올어", trait: "흥이 많고 따뜻함", bg: "#FDE3E4", hello: "Bonjou! Mwen rele Solèy." },
+    { id: "kiwi", more: true, code: "mi", tts: "mi-NZ", native: "te reo Māori", name: "Kiri", ko: "키리", animal: "키위새", flag: "🇳🇿", country: "뉴질랜드", lang: "마오리어", trait: "수줍지만 호기심 많음", bg: "#E2F1E8", hello: "Kia ora! Ko Kiri ahau." },
+    { id: "sheep", more: true, code: "nv", tts: "nv", native: "Diné bizaad", name: "Dibé", ko: "디베", animal: "추로양", flag: "🏜️", country: "나바호 네이션", lang: "나바호어", trait: "포근하고 든든함", bg: "#FBE9DC", hello: "Yáʼátʼééh! Shí éí Dibé yinishyé." },
+    { id: "owl", more: true, code: "grc", tts: "el-GR", native: "Ἑλληνική", name: "Glauka", ko: "글라우카", animal: "부엉이", flag: "🏺", country: "고대 그리스", lang: "고대 그리스어", trait: "지혜롭고 질문이 많음", bg: "#E6EEF7", hello: "χαῖρε! ἐγὼ Γλαῦκά εἰμι." },
+    { id: "wolf", more: true, code: "la", tts: "it-IT", native: "Latina", name: "Remus", ko: "레무스", animal: "늑대", flag: "🏛️", country: "고대 로마", lang: "라틴어", trait: "의젓하고 의리 있음", bg: "#ECE8F4", hello: "Salve! Ego sum Remus." },
+    { id: "chameleon", more: true, code: "eo", tts: "eo", native: "Esperanto", name: "Verdo", ko: "베르도", animal: "카멜레온", flag: "🟩", country: "온 세계", lang: "에스페란토", trait: "누구와도 잘 어울림", bg: "#E4F4DF", hello: "Saluton! Mi estas Verdo." },
+    { id: "cow", more: true, code: "nl", tts: "nl-NL", native: "Nederlands", name: "Bloem", ko: "블룸", animal: "젖소", flag: "🇳🇱", country: "네덜란드", lang: "네덜란드어", trait: "솔직하고 느긋함", bg: "#E3F0FA", hello: "Hallo! Ik ben Bloem." },
     { id: "peacock", more: true, code: "ta", tts: "ta-IN", native: "தமிழ்", name: "Mayil", ko: "마일", animal: "공작새", flag: "🇮🇳", country: "타밀나두·스리랑카", lang: "타밀어", trait: "우아하고 춤을 좋아함", bg: "#DDF0EE", hello: "வணக்கம்! நான் மயில்." },
     { id: "elephant", more: true, code: "th", tts: "th-TH", native: "ไทย", name: "Chang", ko: "창", animal: "코끼리", flag: "🇹🇭", country: "태국", lang: "태국어", trait: "온화하고 웃음이 많음", bg: "#E6E8F7", hello: "สวัสดีครับ! ผมชื่อช้าง" },
     { id: "tiger", more: true, code: "hi", tts: "hi-IN", native: "हिन्दी", name: "Sheru", ko: "셰루", animal: "호랑이", flag: "🇮🇳", country: "인도", lang: "힌디어", trait: "호기심 많고 씩씩함", bg: "#FFE9CF", hello: "नमस्ते! मैं शेरू हूँ।" },
