@@ -228,3 +228,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 묶음 이름을 "세계 한 바퀴"로 바꿈(사용자가 더 나은 말을 원함).
 - 덴마크어(da) A1 새로 추가: 단어 657, 문법 10과, 회화 8상황(대화 16), 글자, 피드 10, 마스코트 백조 Svend. 소리는 녹음 전이라 mute.
 - 덴마크어(da) A2: 단어 753, 문법 10과, 회화 6상황(대화 12). 모두 1,410단어·문법 20과·회화 14상황. 새 언어 등록은 INFO 의 hellos/abc/abcIco/dictEx 로(app.js 를 고치지 않아도 됨).
+- "세계 한 바퀴" 재미 코스(레벨 FUN): 공통 뼈대 js/data/fun/core.js + 언어별 파일. sv·da·pl 에 먼저 추가(웃긴 단어·관용구 약 80개, 문법 3과, 상황극 6개). 예전 레벨은 그대로 둠.

@@ -28,7 +28,7 @@ Read before working: `docs/TODO.md` (what to do next), `docs/HISTORY.md` (everyt
 
 ## Languages and goals
 - Order: de → fr → hu → zh → es → ja → ru → ar → pl → sv. When one is finished, start the next without asking.
-- **Extra languages** (2026-12-25, user): sv, da, hi, id, sw, tr go **only up to A2** for now, no 7,500 target. They and pl sit together under one menu entry, "세계 한 바퀴" (`more: true` in `js/mascots.js`), not as separate tabs. Build order: da → tr → id → sw → hi.
+- **Extra languages** (2026-12-25, user): sv, da, tr, id, sw, hi, vi, fi, th, ta go **only up to A2** for now, no 7,500 target. They and pl sit together under one menu entry, "세계 한 바퀴" (`more: true` in `js/mascots.js`), not as separate tabs. **These languages (pl included) are for fun, not serious study** (2026-12-25): each gets one 재미 course, level `FUN`, in `js/data/fun/<lang>.js` (funny words and idioms, playful grammar, the 6 shared comedy skits from `fun/core.js`). Build order: da → tr → id → sw → hi → vi → fi → th → ta.
 - A language counts as "ready" when it has a key in `FILES` in `js/lang.js`. `Mascots.READY` is legacy.
 - Mascots: Bärli (de), Coco (fr), Szürki (hu), Bao (zh), Toro (es), Tsuru (ja), Misha the bear (ru), Jamal the camel (ar), Żubrek the bison (pl), Bosse the moose (sv), Svend the swan (da).
 - Regional tabs:

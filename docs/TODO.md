@@ -1,7 +1,7 @@
 # TODO (keep this list current: tick items off and add new requests)
 
 ## Now (2026-12-24)
-- 목표(사용자 요청): 모든 언어를 C1까지 → 그다음 스웨덴어(sv) 새로 추가. 끝난 언어(단어 7,500+, C1 문법): de fr hu zh es ja ru ar pl. 남은 일(2026-12-25 사용자): "세계 한 바퀴" 묶음에 tr → id → sw → hi 를 **A2까지만** 추가(da 는 A2까지 끝남). sv 도 더 늘리지 않음. 단어 수 세기: tools/dev/catcount.js 는 PC 경로라 클라우드에선 경로를 바꿔야 함.
+- 목표(사용자 요청): 모든 언어를 C1까지 → 그다음 스웨덴어(sv) 새로 추가. 끝난 언어(단어 7,500+, C1 문법): de fr hu zh es ja ru ar pl. 남은 일(2026-12-25 사용자): "세계 한 바퀴" 묶음에 tr → id → sw → hi → vi → fi → th → ta 를 **A2까지만** 추가(da 는 A2까지 끝남). sv 도 더 늘리지 않음. 단어 수 세기: tools/dev/catcount.js 는 PC 경로라 클라우드에선 경로를 바꿔야 함.
 - [x] 아랍어 B2: 단어 1,303 · 문법 10과.
 - [x] 아랍어 C1: 단어 1,506 · 문법 10과 (전체 6,564).
 - [x] 아랍어 7,534단어 완료. C1 회화는 8개 언어 모두 됨(js/data/c1talk/). PC에서 C1 회화 녹음하기.

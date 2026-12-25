@@ -1987,3 +1987,4 @@ body.kb-typing.kb-open .wdock:has(.wd.on .umlauts:empty) + .wnav { padding-top: 
 .lang-sub { margin: 2px 0 4px 20px; padding-left: 8px; border-left: 2px solid #EEE8E2; }
 .lang-sub[hidden] { display: none; }
 @media (min-width: 560px) { .lang-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; } }
+.lvl-FUN { background: #FFE3EC; color: #C2406B; }

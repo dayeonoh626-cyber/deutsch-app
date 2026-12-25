@@ -7,7 +7,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+  const LEVELS = [...(window.VOCAB && VOCAB.FUN ? ["FUN"] : []), "A1", "A2", "B1", "B2", "C1"]; // FUN: "세계 한 바퀴" 언어의 재미 코스
   const view = $("#view");
   const dayStr = (d = new Date()) => d.toLocaleDateString("sv-SE"); // YYYY-MM-DD (local)
   const ALL_WORDS = VOCAB_LEVELS.flatMap((l) => VOCAB[l.id] || []);
@@ -269,7 +269,7 @@
     fitAll();
   }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener("resize", fitAll);
-  const LV_SHORT = { ART: "미술", SLANG: "슬랭", CULT: "문화" };
+  const LV_SHORT = { FUN: "재미", ART: "미술", SLANG: "슬랭", CULT: "문화" };
   const lvName = (l) => LV_SHORT[l] || l;
   const lvlBadge = (l) => `<span class="lvl lvl-${l}">${l === "ART" ? "미술·공예" : lvName(l)}</span>`;
 
@@ -750,7 +750,7 @@
     if (!gs.length) gs = GRAMMAR.filter((g) => LEVELS.indexOf(g.level) <= up);
     if (!gs.length) gs = GRAMMAR;
     const g = gs[k % Math.max(1, gs.length)];
-    const life = (s) => (s.category || "life") === "life";
+    const life = (s) => (s.category || "life") !== "art";
     let sits = SITUATIONS.filter((s) => s.level === lv && life(s));
     if (!sits.length) sits = SITUATIONS.filter((s) => LEVELS.indexOf(s.level) <= up && life(s));
     if (!sits.length) sits = SITUATIONS;
@@ -1573,7 +1573,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
 
   /* ---------- ✍️ 예문 쓰기: 단어 예문만 모아서 (레벨별 · 내 단어장), 10개씩, 하던 곳부터 ---------- */
   function sentWrite(key, go) {
-    const lv = ["A1", "A2", "B1", "B2", "C1"].filter((l) => ALL_WORDS.some((w) => w.level === l && w.ex));
+    const lv = LEVELS.filter((l) => ALL_WORDS.some((w) => w.level === l && w.ex));
     const P = (S.sentPos = S.sentPos || {}), MINE = "mine";
     const pool = (k) => ALL_WORDS.filter((w) => w.ex && (k === MINE ? S.saved[w.id] : w.level === k));
     if (!key || (key !== MINE && !lv.includes(key))) key = P.last && (P.last === MINE || lv.includes(P.last)) ? P.last : lv[0];
@@ -1775,7 +1775,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       if (upto < 0) return (location.hash = "#/vocab");
       pool = LEVELS.slice(0, upto + 1).flatMap((L) => VOCAB[L] || []);
       words = shuffle(pool).slice(0, VQ);
-      title = upto ? `A1~${LEVELS[upto]}` : "A1";
+      title = upto ? `${LEVELS[0]}~${LEVELS[upto]}` : LEVELS[0];
     } else if (level.startsWith("cat-")) {
       // 주제별 테스트: 같은 주제 단어끼리 (보기도 같은 주제에서)
       const c = level === "cat-all" ? { id: "all", name: "🎲 전체 단어" } : CAT.list.find((x) => x.id === level.slice(4));
@@ -2573,7 +2573,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     view.innerHTML = `
       <div class="page-head"><h1>실생활 회화</h1><p>상황마다 여러 대화를 직접 주고받아 봐요</p></div>
       <div class="notice" style="margin-bottom:14px">${Speech.mute ? "✍️ 표현 따라 쓰기 → 💬 상황별 대화" : "🎧 표현 듣기·따라 쓰기 → 💬 상황별 대화 → ✍️ 받아쓰기"} 순서로 해 보세요. 대화에서는 🎤로 말하거나 타이핑으로 답하면 돼요.</div>
-      ${[["life", "생활 회화"], ["art", "🎨 미술·공예 현장"]].map(([cat, label]) => `
+      ${[["fun", "😂 웃긴 상황극"], ["life", "생활 회화"], ["art", "🎨 미술·공예 현장"]].filter(([k]) => k !== "fun" || VOCAB.FUN).map(([cat, label]) => `
       <div class="section-title">${label} <small>${SITUATIONS.filter((s) => (s.category || "life") === cat).length}개 상황</small></div>
       <div class="sit-grid">
         ${SITUATIONS.filter((s) => (s.category || "life") === cat).map((s) => {
@@ -2887,7 +2887,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
             <div class="t">${sit ? `${sit.emoji} ${esc(sit.title)} 역할극` : `${L.buddy || "AI"}와 수다 떨기`}</div>
             <div class="s">${sit ? esc(sit.roleplay.user) + " 역할 · " : ""}틀리면 바로 고쳐 드려요</div>
           </div>
-          <div class="ch-side"><button class="mini-btn new-chat" id="resetChat">🔄 새 대화</button><div class="pill-group" id="lvlPills" title="내 레벨 (AI 말투 난이도)">${LEVELS.map((L) => `<button data-l="${L}" class="${L === level ? "on" : ""}" style="padding:4px 9px;font-size:12px">${L}</button>`).join("")}</div></div>
+          <div class="ch-side"><button class="mini-btn new-chat" id="resetChat">🔄 새 대화</button><div class="pill-group" id="lvlPills" title="내 레벨 (AI 말투 난이도)">${LEVELS.filter((x) => x !== "FUN").map((L) => `<button data-l="${L}" class="${L === level ? "on" : ""}" style="padding:4px 9px;font-size:12px">${L}</button>`).join("")}</div></div>
         </div>
         <div class="chat-log" id="log"></div>
         <div class="chat-input">

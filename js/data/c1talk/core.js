@@ -101,9 +101,9 @@
     const KO = (window.ME_KO = window.ME_KO || {});
     const have = new Set((window.SITUATIONS || []).map((s) => s.id));
     window.SITUATIONS = (window.SITUATIONS || []).concat(SITS.map((s) => {
-      const phrases = take("P", 8).map((x, k) => [x, s.p[k]]);
+      const phrases = take("P", s.p.length).map((x, k) => [x, s.p[k]]);
       const dialogues = s.d.map(([title, scene, kw, ...rows]) => {
-        const keywords = take("K", 4).map((x, k) => [x, kw[k]]);
+        const keywords = take("K", kw.length).map((x, k) => [x, kw[k]]);
         const lines = rows.map((row) => {
           if (typeof row === "string") return { who: "them", de: take("T", 1)[0], ko: row };
           const v = take("M"); KO[v[0]] = row[1];
@@ -111,7 +111,7 @@
         });
         return { title, scene, keywords, lines };
       });
-      return { id: s.id, emoji: s.emoji, color: s.color, title: s.title, desc: s.desc, level: "C1", phrases, dialogue: dialogues[0].lines, dialogues, roleplay: { ai: s.role[0], user: s.role[1], goal: s.role[2] } };
+      return { id: s.id, emoji: s.emoji, color: s.color, title: s.title, desc: s.desc, level: s.level || "C1", ...(s.category ? { category: s.category } : {}), phrases, dialogue: dialogues[0].lines, dialogues, roleplay: { ai: s.role[0], user: s.role[1], goal: s.role[2] } };
     }).filter((s) => !have.has(s.id)));
     if (i !== L.length) throw new Error("c1talk: 남는 줄이 있어요 (" + i + "/" + L.length + ")");
   };
