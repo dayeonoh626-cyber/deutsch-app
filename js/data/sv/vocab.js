@@ -6,7 +6,7 @@ window.VOCAB_LEVELS = [
   { id: "B1", name: "B1 · 중급", desc: "일, 사회, 의견 표현에 필요한 단어" },
   { id: "B2", name: "B2 · 중상급", desc: "토론·뉴스·글쓰기 수준의 단어" },
   { id: "C1", name: "C1 · 고급", desc: "학술·업무·시사, 미묘한 뉘앙스까지 표현하는 단어" },
-  { id: "SLANG", name: "😎 슬랭·구어", desc: "현지 친구들이 진짜 쓰는 말 · 업데이트마다 추가돼요", special: true, short: "슬랭" },
+  { id: "SLANG", name: "😎 슬랭·구어", desc: "현지 친구들이 진짜 쓰는 말", special: true, short: "슬랭" },
   { id: "CULT", name: "🏛️ 문화 단어", desc: "음식·명절·생활 습관처럼 스웨덴 사람들이 공유하는 가치가 담긴 말", special: true, short: "문화" },
 ];
 window.VOCAB = (function () {

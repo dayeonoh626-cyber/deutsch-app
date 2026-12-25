@@ -61,3 +61,4 @@
 - [x] Save sentences (🔖) everywhere a sentence appears; louder playback with a slider that really changes loudness.
 - [ ] Verify on the user's phone: loudness at 5–10, 🐢 slow playback quality (WSOLA), silent mode.
 - **2026-12-25 사용자 요청**: 스웨덴어를 C1까지 끝낸 다음 de·fr·ja·zh·hu 를 원어민처럼 말할 수 있는 수준으로 더 발전시키기 (관용구, 구어체, 뉘앙스, C1 이상 회화·문법).
+- **사용자 요청**: 스페인어(es)도 원어민 수준으로 (de·fr·ja·zh·hu 와 함께). 순서: 회화(완료) → 슬랭·문화 단어 → 말투·뉘앙스 문법.

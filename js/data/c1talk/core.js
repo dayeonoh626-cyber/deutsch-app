@@ -94,7 +94,7 @@
       ] },
   ];
 
-  window.C1_TALK = function (src) {
+  window.TALK_FILL = (SITS) => function (src) {
     const L = src.trim().split("\n").map((l) => [l[0], l.slice(2).trim().split("|").map((x) => x.trim())]);
     let i = 0;
     const take = (k, n) => { const [t, v] = L[i++] || []; if (t !== k || (n && v.length !== n)) throw new Error("c1talk " + i + "번째 줄: " + k + (n || "") + " 이 와야 해요 — " + (v || []).join("|")); return v; };
@@ -115,4 +115,5 @@
     }).filter((s) => !have.has(s.id)));
     if (i !== L.length) throw new Error("c1talk: 남는 줄이 있어요 (" + i + "/" + L.length + ")");
   };
+  window.C1_TALK = window.TALK_FILL(SITS);
 })();
