@@ -834,5 +834,23 @@
     ],
   };
 
-  window.LETTERS = { ru, ar, zh, pl, sv, da, tr, id, sw, vi, fi, hi, th, ta, nl, eo, la, grc, nv, mi, ht, ka, sa, bn, fa, et, cy, zu, kk, ur, yo, kl, it, pt, no, el, qu, ms, mg, shi, bo, dz, mn, uz, he, ug };
+  /* ---------- 카탈루냐어 ---------- */
+  const ca = {
+    title: "카탈루냐어 읽기", lang: "ca",
+    tip: "스페인어와 닮았지만 <b>x, ny, ç</b>가 달라요. 힘이 없는 a와 e는 <b>어</b>처럼 약해져요.",
+    sections: [
+      { h: "① 카탈루냐다운 글자", small: "눈에 익혀 두세요", n: 3, cells: [
+        C("Ç ç", "s", "ㅅ", "plaça", "plaça 광장"), C("NY ny", "ny", "ㄴ + 야", "Catalunya", "Catalunya 카탈루냐"), C("L·L l·l", "ll", "ㄹ을 길게", "novel·la", "novel·la 소설"), C("LL ll", "ly", "리, 혀를 넓게", "lluna", "lluna 달"), C("À à", "a", "아, 또렷하게", "català", "català 카탈루냐어") ] },
+      { h: "② 두 글자 한 소리", small: "짝으로 외워요", n: 3, cells: [
+        C("IX ix", "sh", "슈", "peix", "peix 물고기"), C("IG ig", "ch", "끝에서 ㅊ", "maig", "maig 5월"), C("TX tx", "ch", "ㅊ", "cotxe", "cotxe 자동차"), C("QU qu", "k", "e와 i 앞에서 ㅋ", "què", "què 무엇") ] },
+      { h: "③ 스페인어와 달라요", small: "조심할 소리", n: 3, cells: [
+        C("J j", "zh", "ㅈ", "jo", "jo 나"), C("X x", "sh", "낱말 앞에서 슈", "xocolata", "xocolata 초콜릿"), C("V v", "b", "ㅂ", "vent", "vent 바람"), C("H h", "-", "소리 없음", "hola", "hola 안녕") ] },
+    ],
+    rules: [
+      {"p": "끝의 <b>r</b>는 자주 사라져요.", "ex": [["carrer", "카레 · 길", "carrer"], ["parlar", "파를라 · 말하다", "parlar"]]},
+      {"p": "힘이 없는 <b>o</b>는 <b>우</b>처럼 읽어요.", "ex": [["Barcelona", "바르설로나 · 바르셀로나", "Barcelona"], ["bonic", "부닉 · 예쁜", "bonic"]]},
+    ],
+  };
+
+  window.LETTERS = { ru, ar, zh, pl, sv, da, tr, id, sw, vi, fi, hi, th, ta, nl, eo, la, grc, nv, mi, ht, ka, sa, bn, fa, et, cy, zu, kk, ur, yo, kl, it, pt, no, el, qu, ms, mg, shi, bo, dz, mn, uz, he, ug, ca };
 })();

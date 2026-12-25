@@ -535,6 +535,16 @@
         <path d="M30 71l-14-3M30 75l-13 2M70 71l14-3M70 75l13 2" stroke="#8A6F50" stroke-width="1.600" stroke-linecap="round"/>
         ${face(50, 57, 14, 74, m)}`;
     },
+    // 🦎 카탈루냐 · 도롱뇽 Nil — 햇볕 쬐며 반짝이는 걸 좋아함
+    salamander(m) {
+      return `
+        <path d="M76 74c14 2 18-8 12-15-3-3-8-1-7 3" fill="none" stroke="#3E9BB0" stroke-width="7" stroke-linecap="round"/>
+        <path d="M22 76l-8 8M78 78l7 8M30 84l-3 8M70 84l3 8" stroke="#3E9BB0" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="50" cy="55" rx="35" ry="32" fill="#4FB3C6"/>
+        <g stroke="#FBF7EA" stroke-width="1.400" stroke-linejoin="round"><path d="M35 27l9-4 3 8-8 4z" fill="#F2B632"/><path d="M45 23l10-1 1 9-8 1z" fill="#E8663C"/><path d="M57 22l9 5-5 8-5-4z" fill="#F7D25A"/><path d="M27 34l7-6 5 7-7 6z" fill="#2F6FB3"/><path d="M67 28l7 7-6 6-6-6z" fill="#7CC36A"/><path d="M42 34l7-1 2 6-6 2z" fill="#7CC36A"/><path d="M52 33l7 2-3 5-5-1z" fill="#2F6FB3"/></g>
+        <path d="M22 65q28 22 56 0-6 22-28 22T22 65z" fill="#FBEBC4"/>
+        ${face(50, 53, 17, 69, m)}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -562,6 +572,7 @@
     { id: "moose", more: true, code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", more: true, code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
+    { id: "salamander", more: true, code: "ca", tts: "ca-ES", native: "Català", name: "Nil", ko: "닐", animal: "도롱뇽", flag: "🦎", country: "카탈루냐", lang: "카탈루냐어", trait: "햇볕 쬐며 반짝이는 걸 좋아함", bg: "#E1F1F4", hello: "Hola! Sóc en Nil." },
     { id: "hare", more: true, code: "ug", tts: "ug-CN", native: "ئۇيغۇرچە", name: "Toshqan", ko: "토시칸", animal: "토끼", flag: "🍈", country: "위구르", lang: "위구르어", trait: "멜론이라면 어디든 깡충", bg: "#F3EAD9", hello: "ياخشىمۇسىز! مەن توشقان." },
     { id: "hoopoe", more: true, code: "he", tts: "he-IL", native: "עברית", name: "Duchi", ko: "두치", animal: "후투티", flag: "🇮🇱", country: "이스라엘", lang: "히브리어", trait: "멋진 머리 깃이 자랑", bg: "#FBE9D8", hello: "שלום! אני דוכי." },
     { id: "stork", more: true, code: "uz", tts: "uz-UZ", native: "Oʻzbekcha", name: "Laylak", ko: "라이락", animal: "황새", flag: "🇺🇿", country: "우즈베키스탄", lang: "우즈베크어", trait: "파란 지붕 위에 집 짓기", bg: "#DDEFF4", hello: "Salom! Men Laylakman." },
@@ -606,7 +617,7 @@
   ];
 
   // 그림마다 [중심 x, 중심 y, 크기] — tools/dev/mascotfit.js 가 재서 넣어요
-  const FIT = {"eagle":[49.8,53,0.98],"rooster":[52.7,52.9,0.97],"bull":[49.8,47.8,0.81],"greycattle":[49.7,46,0.73],"bear":[49.7,50.5,1.04],"panda":[52,47.2,0.9],"crane":[44.7,61,1.04],"camel":[49.8,54,1.04],"fox":[49.8,46,0.94],"lynx":[49.7,46.6,0.79],"donkey":[49.8,46.5,0.92],"cow":[50,42,0.89],"moose":[49.8,50.2,0.81],"swan":[50,55.4,0.97],"puffin":[49.7,54.3,0.95],"reindeer":[49.8,48,0.83],"hedgehog":[49.7,52.5,1.02],"bison":[49.9,52.5,0.85],"dragon":[49.7,50.1,0.87],"goat":[49.7,42.6,0.95],"vancat":[49.8,50.5,0.95],"hoopoe":[49.8,44.6,0.94],"cheetah":[49.8,45.6,1.04],"snowleopard":[49.7,47.3,1.04],"stork":[49.8,51.3,0.93],"hare":[49.8,47.9,0.9],"horse":[49.8,46.5,0.96],"markhor":[49.7,47,0.84],"tiger":[49.7,45.5,1.04],"dolphin":[49.8,52.6,0.89],"yak":[49.8,44.8,0.81],"takin":[49.8,47.1,0.98],"peacock":[49.8,48.3,1.03],"elephant":[49.8,47.8,0.94],"buffalo":[49.8,42.6,0.88],"orangutan":[49.7,48.9,1.04],"tapir":[49.8,47.3,1.02],"lion":[49.8,51,0.99],"giraffe":[49.8,46.4,1],"zebra":[49.7,46.5,0.97],"tortoise":[49.7,46.2,1.04],"lemur":[49.7,45.5,1.02],"polarbear":[49.7,46.3,1.02],"sheep":[49.7,45,0.89],"flamingo":[49.8,50.2,1],"alpaca":[49.8,50.4,0.92],"kiwi":[53.2,48.5,0.97],"wolf":[49.8,45.2,0.99],"owl":[49.7,46,0.92],"deer":[49.7,40.9,0.88],"chameleon":[50.1,46.5,1.04]};
+  const FIT = {"eagle":[49.8,53,0.98],"rooster":[52.7,52.9,0.97],"bull":[49.8,47.8,0.81],"greycattle":[49.7,46,0.73],"bear":[49.7,50.5,1.04],"panda":[52,47.2,0.9],"crane":[44.7,61,1.04],"camel":[49.8,54,1.04],"fox":[49.8,46,0.94],"lynx":[49.7,46.6,0.79],"salamander":[50.6,61.4,0.94],"donkey":[49.8,46.5,0.92],"cow":[50,42,0.89],"moose":[49.8,50.2,0.81],"swan":[50,55.4,0.97],"puffin":[49.7,54.3,0.95],"reindeer":[49.8,48,0.83],"hedgehog":[49.7,52.5,1.02],"bison":[49.9,52.5,0.85],"dragon":[49.7,50.1,0.87],"goat":[49.7,42.6,0.95],"vancat":[49.8,50.5,0.95],"hoopoe":[49.8,44.6,0.94],"cheetah":[49.8,45.6,1.04],"snowleopard":[49.7,47.3,1.04],"stork":[49.8,51.3,0.93],"hare":[49.8,47.9,0.9],"horse":[49.8,46.5,0.96],"markhor":[49.7,47,0.84],"tiger":[49.7,45.5,1.04],"dolphin":[49.8,52.6,0.89],"yak":[49.8,44.8,0.81],"takin":[49.8,47.1,0.98],"peacock":[49.8,48.3,1.03],"elephant":[49.8,47.8,0.94],"buffalo":[49.8,42.6,0.88],"orangutan":[49.7,48.9,1.04],"tapir":[49.8,47.3,1.02],"lion":[49.8,51,0.99],"giraffe":[49.8,46.4,1],"zebra":[49.7,46.5,0.97],"tortoise":[49.7,46.2,1.04],"lemur":[49.7,45.5,1.02],"polarbear":[49.7,46.3,1.02],"sheep":[49.7,45,0.89],"flamingo":[49.8,50.2,1],"alpaca":[49.8,50.4,0.92],"kiwi":[53.2,48.5,0.97],"wolf":[49.8,45.2,0.99],"owl":[49.7,46,0.92],"deer":[49.7,40.9,0.88],"chameleon":[50.1,46.5,1.04]};
   function svg(id = "eagle", mood = "happy", bg) {
     const d = DRAW[id] || DRAW.eagle;
     const f = FIT[id] || [50, 50, 0.9];
@@ -616,7 +627,7 @@
 
   // 메뉴 순서: 주요 언어는 유럽 → 아시아 → 중동, 세계 한 바퀴는 지역별
   const ORDER = "de fr es hu ru zh ja ar".split(" ");
-  const REGIONS = [["유럽", "it pt el nl sv da no fi et pl cy ka"], ["아시아", "tr he fa kk uz ug mn ur hi bn bo dz ta th vi id ms"], ["아프리카", "shi sw zu yo mg"], ["아메리카·오세아니아", "kl nv ht qu mi"], ["옛말과 만든 말", "la grc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
+  const REGIONS = [["유럽", "it pt ca el nl sv da no fi et pl cy ka"], ["아시아", "tr he fa kk uz ug mn ur hi bn bo dz ta th vi id ms"], ["아프리카", "shi sw zu yo mg"], ["아메리카·오세아니아", "kl nv ht qu mi"], ["옛말과 만든 말", "la grc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
   REGIONS.forEach((r) => ORDER.push(...r.codes));
   const rank = (c) => { const i = ORDER.indexOf(c.code); return i < 0 ? 999 : i; };
   LIST.sort((a, b) => rank(a) - rank(b));
