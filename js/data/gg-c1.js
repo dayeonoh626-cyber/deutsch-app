@@ -372,7 +372,7 @@
     D.forEach(([q, a, v, p, ko]) => {
       items.push(choice(q, ko, a, others(DA, a), `${v} <b>${p}</b> → da(r) + ${p} = <b>${a}</b>`));
       items.push(write(q, ko, a, `${v} <b>${p}</b> → <b>${a}</b>`));
-      items.push(choice(`${v} ___ (+ dass / zu 부정사)`, ko, p, others(PR, p), `${v} + <b>${p}</b>`));
+      items.push(choice(`${v} ___ (+ dass / zu 부정사)`, ko, p, others(PR, p).map((x) => (v === "sprechen" && x === "von" ? "auf" : x)), `${v} + <b>${p}</b>`));
     });
     ES.forEach(([q, ko]) => {
       const A = q.startsWith("___") ? "Es" : "es";

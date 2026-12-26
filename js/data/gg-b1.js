@@ -336,7 +336,11 @@
     PT.forEach(([q, ko, ok, bad, e], i) => {
       const r = ok[0];
       const extra = ["doch", "mal", "ja", "denn", "eben", "schon", "bloß", "wohl"].filter((x) => !ok.includes(x));
-      items.push(choice(q, ko, r, [...bad, ...shuffle(extra)].filter((x) => !ok.includes(x)).slice(0, 3), e + (ok.length > 1 ? ` (${ok.join(", ")} 모두 가능)` : "")));
+      // 이 문장에서는 이것도 말이 돼요 → 틀린 보기로 내지 않아요
+      const also = { "Das ist ___ schade.": "schon doch", "Er ist ___ ein netter Kerl.": "wohl schon eben", "Das wird ___ klappen.": "wohl ja doch", "Das ist ___ die Frage.": "doch ja", "Das kann ___ passieren.": "doch", "Ach, das ist ___ egal.": "eben schon", "Das ist ___ so.": "schon ja doch wohl", "Du hättest ___ anrufen können!": "schon", "Kannst du mir ___ helfen?": "eben", "Ist ___ egal.": "schon ja", "Er hat ___ recht.": "schon doch wohl", "Das ist ___ toll!": "doch schon", "Das schaffst du ___!": "doch", "Das weiß ich ___ nicht.": "doch ja", "Das habe ich mir ___ gedacht.": "ja eben" }[q] || "";
+      const no = [...bad, ...shuffle(extra)].filter((x) => !ok.includes(x)).slice(0, 3); // 보기 수는 그대로 두고 말만 바꿔요 (문제 순서가 밀리지 않게)
+      const spare = ["denn", "mal", "bloß", "wohl"].filter((x) => !no.includes(x) && !ok.includes(x) && !also.split(" ").includes(x));
+      items.push(choice(q, ko, r, no.map((x) => (also.split(" ").includes(x) ? spare.shift() || x : x)), e + (ok.length > 1 ? ` (${ok.join(", ")} 모두 가능)` : "")));
       items.push(write(q, ko, ok, e));
     });
     add("partikeln", take(items, 110));

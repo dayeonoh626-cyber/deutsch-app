@@ -130,7 +130,7 @@
       items.push(choice(`___ ${c1} du ${v1}, ___ ${c2} ${v2} ${tail}.`, ko, "Je / desto", ["Desto / je", "Wenn / dann", "Je / als"], "~할수록 더 ~ → <b>je</b> + 비교급 (동사 끝), <b>desto</b> + 비교급 + 동사"));
       items.push(choice(`Je ${c1} du ${v1}, desto ___.`, ko, `${c2} ${v2} ${tail}`, [`${tail} ${v2} ${c2}`.replace(/^du/, "du"), `${c2} ${tail} ${v2}`, `${v2} ${c2} ${tail}`], "desto + 비교급 바로 뒤에 <b>동사</b>가 와요"));
     });
-    const ADV = [["Es regnet", "Wir bleiben zu Hause", "비가 와서 집에 있는다", "비가 오는데도 산책한다", "Wir gehen spazieren"], ["Ich bin müde", "Ich gehe früh ins Bett", "피곤해서 일찍 잔다", "피곤한데도 계속 일한다", "Ich arbeite weiter"], ["Der Zug hat Verspätung", "Ich komme zu spät", "기차가 늦어서 지각한다", "기차가 늦었는데도 제때 도착한다", "Ich komme pünktlich an"], ["Das Bild ist teuer", "Ich kaufe es nicht", "그림이 비싸서 안 산다", "그림이 비싼데도 산다", "Ich kaufe es"], ["Sie ist krank", "Sie bleibt im Bett", "그녀는 아파서 누워 있다", "그녀는 아픈데도 수업에 간다", "Sie geht zum Unterricht"], ["Wir haben wenig Zeit", "Wir nehmen ein Taxi", "시간이 없어서 택시를 탄다", "시간이 없는데도 걸어간다", "Wir gehen zu Fuß"], ["Der Kurs ist voll", "Ich melde mich nächstes Semester an", "수업이 꽉 차서 다음 학기에 신청한다", "수업이 꽉 찼는데도 들어간다", "Ich gehe trotzdem hin"], ["Es ist kalt", "Ich ziehe einen Mantel an", "추워서 코트를 입는다", "추운데도 반팔을 입는다", "Ich trage ein T-Shirt"]];
+    const ADV = [["Es regnet", "Wir bleiben zu Hause", "비가 와서 집에 있는다", "비가 오는데도 산책한다", "Wir gehen spazieren"], ["Ich bin müde", "Ich gehe früh ins Bett", "피곤해서 일찍 잔다", "피곤한데도 계속 일한다", "Ich arbeite weiter"], ["Der Zug hat Verspätung", "Ich komme zu spät", "기차가 늦어서 지각한다", "기차가 늦었는데도 제때 도착한다", "Ich komme pünktlich an"], ["Das Bild ist teuer", "Ich kaufe es nicht", "그림이 비싸서 안 산다", "그림이 비싼데도 산다", "Ich kaufe es"], ["Sie ist krank", "Sie bleibt im Bett", "그녀는 아파서 누워 있다", "그녀는 아픈데도 수업에 간다", "Sie geht zum Unterricht"], ["Wir haben wenig Zeit", "Wir nehmen ein Taxi", "시간이 없어서 택시를 탄다", "시간이 없는데도 걸어간다", "Wir gehen zu Fuß"], ["Der Kurs ist voll", "Ich melde mich nächstes Semester an", "수업이 꽉 차서 다음 학기에 신청한다", "수업이 꽉 찼는데도 들어간다", "Ich gehe hin"], ["Es ist kalt", "Ich ziehe einen Mantel an", "추워서 코트를 입는다", "추운데도 반팔을 입는다", "Ich trage ein T-Shirt"]];
     const inv = (s) => { const w = s.split(" "); return `${w[1]} ${w[0].replace(/^(Ich|Wir|Sie|Er)$/, (x) => (x === "Sie" || x === "Er" ? x.toLowerCase() : x === "Ich" ? "ich" : "wir"))} ${w.slice(2).join(" ")}`; };
     ADV.forEach(([a, b, kd, kt, c]) => {
       items.push(choice(`${a}, ___ ${inv(b)}.`, kd + ".", "deshalb", ["trotzdem", "obwohl", "weil"], "결과·이유(그래서) → <b>deshalb</b> + 동사 먼저(도치)"));
@@ -192,7 +192,7 @@
     FV.forEach(([np, v, pc, aux, ko, simple], i) => {
       const s = aux === "s";
       const wrongV = VERBS.filter((x) => x !== v);
-      const pick3 = [0, 1, 2].map((k) => wrongV[(i * 3 + k * 5) % wrongV.length]);
+      const pick3 = [0, 1, 2].map((k) => wrongV[(i * 3 + k * 5) % wrongV.length]).map((x) => (np === "einen Fehler" && x === "machen" ? "stellen" : x)); // Fehler machen 도 맞는 말
       const p = P[i % P.length], p2 = P[(i + 3) % P.length];
       const subj = s ? "Das neue Gesetz" : p.de;
       if (s) {
