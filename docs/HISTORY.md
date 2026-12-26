@@ -251,3 +251,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - **2026-12-26**: 주요 8개 언어에 생활 회화 10상황(대화 20개)씩 추가(js/data/life/core2.js, <언어>2.js, id y-…): 꽃집·세탁소·콘서트·치과·렌터카·이사·층간 소음·결혼식·AI·문화 차이. 문제가 적던 문법 52과에 416문제 추가(js/data/ggplus/). 원어민 확인·녹음 없음.
 - **2026-12-26**: 주요 8개 언어에 새 회화 상황(꽃집·세탁소·콘서트·치과·렌터카·이사·소음·결혼식·AI·문화 차이) 단어 347개(vocab-b1-scene.js), 피드 글 3개씩(id <언어>-m1~3). ar·fa·ur·he·ug 피드 본문의 어순이 뒤섞이던 문제 고침(누르는 단어 span 이 isolate 였음). `.f-cml`·`.f-who` 정렬.
 - **2026-12-26**: 오늘의 레슨에 "작문" 단계 추가(회화 다음, `lessonWrite`·`writeItems`·`correctWriting` in js/app.js). 뜻 보고 5문장(세계 한 바퀴 3문장) 쓰기 → 무료 Gemini(`AI.generateJSON`)가 첨삭. Claude 키는 쓰지 않음(요금). 모범 문장과 같으면 AI를 부르지 않고 바로 정답, AI 실패 시 모범 문장과 비교. 클라우드에서는 gstatic 이 막혀 실제 Gemini 응답은 확인 못 함.
+- 작문 문장 수: 주요 언어 10, 세계 한 바퀴 6. 인터넷이 없거나 AI가 20초 안에 답이 없으면 모범 문장과 비교(다른 부분 표시). 오프라인에서도 동작 확인.

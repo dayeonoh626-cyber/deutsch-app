@@ -728,7 +728,7 @@
     { id: "quiz", emo: "🎯", t: "단어 퀴즈", min: 8, c: "#FF7A59" },
     { id: "grammar", emo: "🧠", t: "문법", min: 15, c: "#8C6CF2" },
     { id: "talk", emo: "💬", t: "회화", min: 12, c: "#2FB57C" },
-    { id: "write", emo: "✏️", t: "작문", min: 10, c: "#C4532F" },
+    { id: "write", emo: "✏️", t: "작문", min: 15, c: "#C4532F" },
     { id: "listen", emo: "🎧", t: "듣기", min: 6, c: "#3A8DFF" },
     { id: "review", emo: "🔁", t: "복습", min: 8, c: "#E2559C" },
   ].filter((st) => st.id !== "listen" || !Speech.mute).map((st) => (LIGHT ? { ...st, min: Math.ceil(st.min / 2) } : st));
@@ -1195,14 +1195,15 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     const out = [], seen = new Set();
     const add = (t, k) => { t = plain(t); k = plain(k).replace(/^[^가-힣]+ · /, ""); if (!good(t, k) || seen.has(t)) return false; seen.add(t); out.push({ de: t, ko: k }); return true; };
     const ws = D.words.map(wordById).filter((w) => w && good(plain(w.ex), plain(w.exKo)));
-    const n = LIGHT ? 2 : 3, gap = Math.max(1, Math.floor(ws.length / n));
+    const N = LIGHT ? 6 : 10, n = N / 2, gap = Math.max(1, Math.floor(ws.length / n));
     for (let i = 0; i < ws.length && out.length < n; i += gap) add(ws[i].ex, ws[i].exKo);
     const g = GRAMMAR.find((x) => x.id === D.gid);
     const exs = g ? (g.sections || []).flatMap((x) => x.examples || []) : [];
-    for (let i = 0; i < exs.length; i++) if (add(...exs[(i + D.k) % exs.length])) break;
-    const s = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]), d = s && (s.dialogues[D.sit[1]] || s.dialogues[0]);
-    const mine = d ? d.lines.filter((l) => l.who !== "them") : [];
-    for (const l of mine) if (LIGHT && out.length >= 3) break; else if (add(l.model, myKo(l)) && !LIGHT) break;
+    let gn = LIGHT ? 1 : 2; // 문법 예문
+    for (let i = 0; i < exs.length && gn; i++) if (add(...exs[(i + D.k) % exs.length])) gn--;
+    const s = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]), ds = s ? [s.dialogues[D.sit[1]] || s.dialogues[0], ...s.dialogues] : [];
+    ds.forEach((d) => d.lines.forEach((l) => { if (l.who !== "them" && out.length < N) add(l.model, myKo(l)); })); // 회화의 내 대사
+    ws.forEach((w) => { if (out.length < N) add(w.ex, w.exKo); }); // 모자라면 단어 예문으로 채워요
     return out;
   }
   async function correctWriting(it, text) {
@@ -1251,7 +1252,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       A.onclick = next;
       B.onclick = () => { if (inp.input.value.trim()) $(".send-btn", inp.el).click(); else inp.input.focus(); };
       const same = (a, b) => Speech.similarity(a, b) >= 0.99;
-      const model = (title) => `<div class="wr-model"><small>${title}</small><div class="fixed">${sayBtn(it.de)}<span lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(it.de)}</span>${keepBtn(it.de, it.ko, "작문")}</div>${rdT(it.de)}</div>`;
+      const model = (title, html = "", latin = false) => // latin: 읽는 법으로 쓴 답은 읽는 법과 견줘요
+         `<div class="wr-model"><small>${title}</small><div class="fixed">${sayBtn(it.de)}<span lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${html && !latin ? html : esc(it.de)}</span>${keepBtn(it.de, it.ko, "작문")}</div>${html && latin ? `<div class="wr-rd">${html}</div>` : rdT(it.de)}</div>`;
       const after = (text) => {
         inp.setDisabled(true); $(".wr").classList.add("done");
         A.textContent = "다시 쓰기"; A.disabled = false; A.onclick = () => { draw(text); $(".wr textarea").focus({ preventScroll: true }); };
@@ -1277,14 +1279,14 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         inp.setDisabled(true); A.disabled = B.disabled = true; B.textContent = "첨삭 중…";
         out.innerHTML = `<div class="wr-wait"><i></i><i></i><i></i></div>`;
         try {
-          if (!AI.isReady("gemini")) throw new Error("AI 연결이 아직 없어요.");
-          const f = await correctWriting(it, text);
+          if (!navigator.onLine || !AI.isReady("gemini")) throw new Error("offline"); // 인터넷이 없으면 기다리지 않고 바로 비교
+          const f = await Promise.race([correctWriting(it, text), new Promise((_, no) => setTimeout(() => no(new Error("늦음")), 20000))]);
           if (alive()) show(text, f);
         } catch (e) {
           if (!alive()) return;
           out.innerHTML = `<div class="fix-card wr-fix"><div class="fix-title">모범 문장과 비교</div>
-            <div class="wr-me"><small>내 문장</small><div lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(text)}</div></div>${model("모범 문장")}
-            <div class="tip">지금은 첨삭을 못 받았어요. ${esc(e.code ? e.message : navigator.onLine ? "잠시 후 다시 해 보세요." : "인터넷 연결을 확인해 주세요.")}</div>
+            <div class="wr-me"><small>내 문장</small><div lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(text)}</div></div>${model("모범 문장", diffHtml(text, it.de), !!readOf(it.de) && /[a-z]/i.test(text))}
+            <div class="tip">빨간 부분이 내 문장과 달라요.${navigator.onLine ? " " + esc(e.code === "RATE" ? e.message : "지금은 AI 첨삭을 못 받았어요.") : ""}</div>
             <button type="button" class="btn btn-sm btn-ghost wr-re">첨삭 다시 받기</button></div>`;
           after(text);
           $(".wr-re").onclick = () => { B.disabled = false; check(text); };
