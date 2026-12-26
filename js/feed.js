@@ -248,7 +248,6 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     v.innerHTML = `${tabs ? `<nav class="subtabs"><a href="#/feed/reels">🎬 릴스</a><a href="#/feed/posts" class="on">📝 게시물</a></nav>` : ""}
       <div class="f-top"><h1 class="f-logo">피드</h1><a class="f-saved" href="#/vocab/saved">🔖 저장한 표현 ${Object.keys(C.S.phrases).length || ""}</a><button class="f-refresh" id="fRefresh" aria-label="새로고침">↻</button></div>
       <div class="f-stories" id="fStories"></div>
-      <div class="small muted" style="margin:4px 2px 10px">모르는 단어를 누르면 뜻이 나와요 · <mark class="sl">밑줄</mark>은 현지 표현 · 사진 두 번 ♥</div>
       <div id="fList"><div class="card center muted">불러오는 중…</div></div>
       <div id="feedAiStatus" class="f-ai" hidden><span class="dots"><i></i><i></i><i></i></span> 새 게시물 만드는 중…</div>
       <div id="fSentinel" style="height:40px"></div>`;

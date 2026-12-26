@@ -1271,7 +1271,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div class="ms-bad" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(m.bad)}</div>
         <div class="fixed">${sayBtn(m.de)}<span lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(m.de)}</span>${keepBtn(m.de, m.ko, "실수 노트")}</div>
         ${m.c.filter((c) => !type || c.type === type).map((c) => `<div class="fix-item"><div class="chg"><span class="tag">${esc(c.type)}</span>${c.wrong ? `<del>${esc(c.wrong)}</del> → ` : ""}<ins>${esc(c.right)}</ins></div><div class="why">${esc(c.reason)}</div></div>`).join("")}</div>`).join("")}</div>`
-        : `<div class="card center muted" style="padding:28px">아직 비어 있어요</div>`}`;
+        : `<div class="card center ms-empty"><div class="muted">아직 비어 있어요</div><div class="ms-go"><a class="btn btn-ghost" href="#/daily/write">✏️ 작문</a><a class="btn btn-ghost" href="#/chat">💬 AI 채팅</a></div></div>`}`;
     $$(".ms-types button").forEach((b) => (b.onclick = () => mistHome(b.dataset.ty)));
     $$(".ms-x").forEach((b) => (b.onclick = () => { const k = b.closest(".ms").dataset.k; mistAll()[k] = { n: 9, t: dayNo() }; save(); mistHome(type); }));
   }
