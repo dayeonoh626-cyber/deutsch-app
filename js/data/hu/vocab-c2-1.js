@@ -1,22 +1,22 @@
 /* 헝가리어 C2 단어 (1) 문어·관용·수사 — 한 줄에 하나: 단어|뜻|예문|예문 해석 */
 window.VOCAB_MORE = window.VOCAB_MORE || {};
 VOCAB_MORE.C2 = (VOCAB_MORE.C2 || []).concat(`
-a szőrszálhasogatás|지나치게 따지기|Hagyjuk ezt a szőrszálhasogatást!|이런 말꼬리 잡기는 그만하자!
-a délibáb|신기루, 허상|Délibábot kerget.|그는 허상을 쫓고 있다.
-a sorsforduló|운명의 전환점|A háború sorsfordulót jelentett a család életében.|전쟁은 가족의 삶에서 운명의 전환점이었다.
-az ármány|간계, 계략|A darab tele van szerelemmel és ármánnyal.|그 연극은 사랑과 간계로 가득하다.
-a pironkodás|부끄러워함|Pironkodás nélkül beismerte a hibáját.|그는 부끄러워하지 않고 잘못을 인정했다.
-a balsejtelem|불길한 예감|Balsejtelem fogott el.|불길한 예감이 들었다.
-a körmönfontság|교묘함|Körmönfontsága minden tárgyaláson segítette.|그의 교묘함은 협상 때마다 도움이 됐다.
-az elhivatottság|소명 의식|Nagy elhivatottsággal tanít.|그녀는 큰 소명 의식으로 가르친다.
-a kétkulacsosság|양다리 걸치기, 이중성|A kétkulacsosság sosem vezet jóra.|이중적인 태도는 결코 좋은 결과를 낳지 않는다.
-a mendemonda|뜬소문|Ne adj hitelt a mendemondáknak!|뜬소문을 믿지 마!
-a hordalék|퇴적물, 쌓인 찌꺼기|Az évszázadok hordaléka rakódott a falra.|수백 년의 찌꺼기가 벽에 쌓였다.
-a tündöklés|찬란함, 영화|A regény egy család tündöklését és bukását meséli el.|그 소설은 한 가문의 영화와 몰락을 그린다.
-az álszerénység|거짓 겸손|Álszerénység nélkül mondom: jó lett.|겸손 떨지 않고 말할게. 잘 나왔어.
-a szívósság|끈질김|Szívóssága példaértékű.|그녀의 끈질김은 본받을 만하다.
-a vesszőparipa|늘 꺼내는 관심사|A helyesírás a vesszőparipája.|맞춤법은 그가 늘 꺼내는 주제다.
-a szóvirág|미사여구|Kevesebb szóvirágot, több tényt!|미사여구는 줄이고 사실을 더!
+szőrszálhasogatás|지나치게 따지기|Hagyjuk ezt a szőrszálhasogatást!|이런 말꼬리 잡기는 그만하자!
+délibáb|신기루, 허상|Délibábot kerget.|그는 허상을 쫓고 있다.
+sorsforduló|운명의 전환점|A háború sorsfordulót jelentett a család életében.|전쟁은 가족의 삶에서 운명의 전환점이었다.
+ármány|간계, 계략|A darab tele van szerelemmel és ármánnyal.|그 연극은 사랑과 간계로 가득하다.
+pironkodás|부끄러워함|Pironkodás nélkül beismerte a hibáját.|그는 부끄러워하지 않고 잘못을 인정했다.
+balsejtelem|불길한 예감|Balsejtelem fogott el.|불길한 예감이 들었다.
+körmönfontság|교묘함|Körmönfontsága minden tárgyaláson segítette.|그의 교묘함은 협상 때마다 도움이 됐다.
+elhivatottság|소명 의식|Nagy elhivatottsággal tanít.|그녀는 큰 소명 의식으로 가르친다.
+kétkulacsosság|양다리 걸치기, 이중성|A kétkulacsosság sosem vezet jóra.|이중적인 태도는 결코 좋은 결과를 낳지 않는다.
+mendemonda|뜬소문|Ne adj hitelt a mendemondáknak!|뜬소문을 믿지 마!
+hordalék|퇴적물, 쌓인 찌꺼기|Az évszázadok hordaléka rakódott a falra.|수백 년의 찌꺼기가 벽에 쌓였다.
+tündöklés|찬란함, 영화|A regény egy család tündöklését és bukását meséli el.|그 소설은 한 가문의 영화와 몰락을 그린다.
+álszerénység|거짓 겸손|Álszerénység nélkül mondom: jó lett.|겸손 떨지 않고 말할게. 잘 나왔어.
+szívósság|끈질김|Szívóssága példaértékű.|그녀의 끈질김은 본받을 만하다.
+vesszőparipa|늘 꺼내는 관심사|A helyesírás a vesszőparipája.|맞춤법은 그가 늘 꺼내는 주제다.
+szóvirág|미사여구|Kevesebb szóvirágot, több tényt!|미사여구는 줄이고 사실을 더!
 fennkölt|고상한, 숭고한|Fennkölt szavakkal búcsúztak tőle.|사람들은 고상한 말로 그를 떠나보냈다.
 dölyfös|거만한|Dölyfös viselkedése mindenkit taszít.|그의 거만한 태도는 모두를 밀어낸다.
 kérlelhetetlen|가차 없는|Kérlelhetetlen kritikus hírében áll.|그는 가차 없는 비평가로 알려져 있다.

@@ -15,15 +15,15 @@ szimatol|킁킁거리다, 캐다|A kutya a bokor alatt szimatol.|개가 덤불 �
 tétovázik|머뭇거리다|Ne tétovázz, jelentkezz!|머뭇거리지 말고 지원해!
 vívódik|마음속으로 갈등하다|Sokáig vívódott magában.|그는 오랫동안 혼자 갈등했어요.
 borongós|흐리고 우중충한|Borongós reggel volt.|흐리고 우중충한 아침이었어요.
-a gőg|거만함|A gőgje miatt nem szeretik.|거만해서 사람들이 그를 좋아하지 않아요.
-a báj|매력, 사랑스러움|A kisvárosnak különös bája van.|그 작은 도시에는 독특한 매력이 있어요.
-a félhomály|어슴푸레함|Félhomály volt a szobában.|방 안은 어슴푸레했어요.
-az alkonyat|해 질 녘|Alkonyatkor sétáltunk a parton.|우리는 해 질 녘에 물가를 걸었어요.
-a szürkület|땅거미|Szürkületben indultak haza.|그들은 땅거미가 질 때 집으로 떠났어요.
-a dér|서리|Dér lepte be a füvet.|서리가 풀을 덮었어요.
-a harmat|이슬|Csillog a harmat a leveleken.|잎 위에서 이슬이 반짝여요.
-a kékfestő|쪽빛 염색천|Vettem egy kékfestő terítőt.|저는 쪽빛 염색 식탁보를 하나 샀어요.
-a zsűri|심사단|A zsűri még dönt.|심사단이 아직 결정하고 있어요.
+gőg|거만함|A gőgje miatt nem szeretik.|거만해서 사람들이 그를 좋아하지 않아요.
+báj|매력, 사랑스러움|A kisvárosnak különös bája van.|그 작은 도시에는 독특한 매력이 있어요.
+félhomály|어슴푸레함|Félhomály volt a szobában.|방 안은 어슴푸레했어요.
+alkonyat|해 질 녘|Alkonyatkor sétáltunk a parton.|우리는 해 질 녘에 물가를 걸었어요.
+szürkület|땅거미|Szürkületben indultak haza.|그들은 땅거미가 질 때 집으로 떠났어요.
+dér|서리|Dér lepte be a füvet.|서리가 풀을 덮었어요.
+harmat|이슬|Csillog a harmat a leveleken.|잎 위에서 이슬이 반짝여요.
+kékfestő|쪽빛 염색천|Vettem egy kékfestő terítőt.|저는 쪽빛 염색 식탁보를 하나 샀어요.
+zsűri|심사단|A zsűri még dönt.|심사단이 아직 결정하고 있어요.
 ósdi|낡아 빠진|Ez egy ósdi felfogás.|그건 낡아 빠진 생각이에요.
 légies|가뿐하고 여린|Légies mozdulatokkal táncolt.|그녀는 가뿐한 동작으로 춤췄어요.
 pocakos|배가 나온|Egy pocakos férfi nyitott ajtót.|배가 나온 남자가 문을 열었어요.

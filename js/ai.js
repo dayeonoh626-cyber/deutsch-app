@@ -97,7 +97,16 @@ window.AI = (function () {
     : LG.code !== "de"
     ? `Check grammar (everything that matters in ${LN}: word forms and agreement, particles or cases, tense and aspect, word order, register), vocabulary choice, spelling and script, and naturalness.`
     : "Check grammar (case, gender, verb conjugation, word order, separable verbs, tense), vocabulary choice, spelling (including umlauts and noun capitalisation), and naturalness.";
-  const EXAMPLE_REASON = LG.code === "hu" ? "látni + 정해진 목적어(a filmet)에는 정동사 활용을 써서 látok이 아니라 látom이에요." : LG.code === "fr" ? "aider는 직접목적어를 받아서 lui가 아니라 l'를 써요." : "helfen은 3격 동사라서 mich가 아니라 mir를 써요.";
+  const EXAMPLE_REASON = {
+    de: "helfen은 3격 동사라서 mich가 아니라 mir를 써요.",
+    fr: "aider는 직접목적어를 받아서 lui가 아니라 l'를 써요.",
+    hu: "látni + 정해진 목적어(a filmet)에는 정동사 활용을 써서 látok이 아니라 látom이에요.",
+    es: "gustar는 좋아하는 대상이 주어라서 gusto가 아니라 gusta를 써요.",
+    ru: "помогать는 여격을 받아서 меня가 아니라 мне를 써요.",
+    zh: "가격을 물을 때는 几가 아니라 多少를 써요.",
+    ja: "장소에서 하는 행동에는 に가 아니라 で를 써요.",
+    ar: "여성 명사 뒤의 형용사에는 ة를 붙여요.",
+  }[LG.code] || "조사나 어순이 뜻과 맞지 않아서 이렇게 고쳤어요.";
 
   function buildSystem({ level, scenario }) {
     const role = scenario
