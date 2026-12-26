@@ -545,6 +545,74 @@
         <path d="M22 65q28 22 56 0-6 22-28 22T22 65z" fill="#FBEBC4"/>
         ${face(50, 53, 17, 69, m)}`;
     },
+    // 🦭 아이슬란드 · 물범 Kópur — 온천물에 둥둥 떠 있는 걸 좋아함
+    seal(m) {
+      return `
+        <path d="M22 80q-10-6-14 4 8 6 18 2M78 80q10-6 14 4-8 6-18 2" fill="#7F93A6"/>
+        <ellipse cx="50" cy="55" rx="36" ry="35" fill="#A9BACA"/>
+        <g fill="#8497AA"><circle cx="34" cy="30" r="3"/><circle cx="46" cy="25" r="2.500"/><circle cx="60" cy="27" r="3.500"/><circle cx="70" cy="36" r="2.500"/></g>
+        <ellipse cx="50" cy="68" rx="19" ry="14" fill="#EEF3F7"/><ellipse cx="50" cy="60" rx="5" ry="3.500" fill="#3A4653"/>
+        <path d="M34 66l-14-3M34 70l-14 2M66 66l14-3M66 70l14 2" stroke="#6E8193" stroke-width="1.500" stroke-linecap="round"/>
+        ${face(50, 50, 16, 70, m)}`;
+    },
+    // 🐒 필리핀 · 안경원숭이 Kiko — 큰 눈으로 밤하늘 보는 걸 좋아함
+    tarsier(m) {
+      return `
+        <path d="M74 74q18 2 14-16" fill="none" stroke="#A9794B" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="20" cy="34" rx="12" ry="14" fill="#B98A5A"/><ellipse cx="80" cy="34" rx="12" ry="14" fill="#B98A5A"/><ellipse cx="20" cy="35" rx="7" ry="9" fill="#F0C9A8"/><ellipse cx="80" cy="35" rx="7" ry="9" fill="#F0C9A8"/>
+        <ellipse cx="50" cy="55" rx="35" ry="34" fill="#C99A68"/>
+        <circle cx="34" cy="50" r="14.500" fill="#FFF3DC"/><circle cx="66" cy="50" r="14.500" fill="#FFF3DC"/>
+        <ellipse cx="50" cy="72" rx="13" ry="9" fill="#F3D9B8"/><ellipse cx="50" cy="64" rx="3.500" ry="2.500" fill="#5B3B22"/>
+        ${face(50, 50, 16, 71, m)}`;
+    },
+    // 🐝 우크라이나 · 꿀벌 Medok — 해바라기밭을 날아다니는 걸 좋아함
+    bee(m) {
+      return `
+        <path d="M36 22Q30 8 22 10M64 22Q70 8 78 10" fill="none" stroke="#4A3524" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="10" r="4" fill="#4A3524"/><circle cx="78" cy="10" r="4" fill="#4A3524"/>
+        <ellipse cx="14" cy="50" rx="12" ry="18" fill="#D9EEF8" transform="rotate(-18 14 50)"/><ellipse cx="86" cy="50" rx="12" ry="18" fill="#D9EEF8" transform="rotate(18 86 50)"/>
+        <ellipse cx="50" cy="56" rx="34" ry="34" fill="#F7C53B"/>
+        <path d="M31 28q19-12 38 0l5 6q-24-10-48 0z" fill="#4A3524"/><path d="M19 70q31 12 62 0l-5 8q-26 9-52 0z" fill="#4A3524"/><path d="M34 85q16 7 32 0l-7 4q-9 2-18 0z" fill="#4A3524"/>
+        ${face(50, 50, 16, 61, m)}`;
+    },
+    // 🐏 아르메니아 · 산양 Aro — 살구나무 그늘에서 쉬는 걸 좋아함
+    mouflon(m) {
+      return `
+        <path d="M34 28C16 10 2 26 8 44c4 10 14 10 16 2 1-6-5-8-8-4M66 28c18-18 32-2 26 16-4 10-14 10-16 2-1-6 5-8 8-4" fill="none" stroke="#B58A5C" stroke-width="9" stroke-linecap="round"/>
+        <path d="M22 54l-12 6 13 5zM78 54l12 6-13 5z" fill="#A5653A"/>
+        <ellipse cx="50" cy="57" rx="31" ry="34" fill="#C47C48"/>
+        <path d="M38 27q12-10 24 0l-5 9q-7 4-14 0z" fill="#8E5530"/><ellipse cx="50" cy="74" rx="17" ry="14" fill="#F6E3CC"/><ellipse cx="50" cy="66" rx="5" ry="3.500" fill="#4B2F1E"/>
+        ${face(50, 53, 15, 74, m)}`;
+    },
+    // 🦌 자바섬 · 쥐사슴 Kancil — 꾀로 위기를 벗어나는 걸 좋아함
+    mousedeer(m) {
+      return `
+        <ellipse cx="18" cy="30" rx="9" ry="17" fill="#A8683C" transform="rotate(-32 18 30)"/><ellipse cx="82" cy="30" rx="9" ry="17" fill="#A8683C" transform="rotate(32 82 30)"/><ellipse cx="19" cy="31" rx="4.500" ry="11" fill="#F2C7A6" transform="rotate(-32 19 31)"/><ellipse cx="81" cy="31" rx="4.500" ry="11" fill="#F2C7A6" transform="rotate(32 81 31)"/>
+        <path d="M50 20C74 20 84 38 80 56 77 74 64 90 50 90S23 74 20 56C16 38 26 20 50 20z" fill="#BF7C4A"/>
+        <path d="M50 20q8 12 4 28h-8q-4-16 4-28z" fill="#8A5230"/><path d="M34 70q16-14 32 0-4 18-16 18T34 70z" fill="#FBEFE0"/><ellipse cx="50" cy="66" rx="5.500" ry="4" fill="#3E281A"/>
+        <path d="M43 84l-2 8M57 84l2 8" stroke="#FFF9EF" stroke-width="3" stroke-linecap="round"/>
+        ${face(50, 52, 18, 73, m)}`;
+    },
+    // 🐋 아이누모시르 · 범고래 Repun — 먼바다 이야기 들려주는 걸 좋아함
+    orca(m) {
+      return `
+        <path d="M44 24Q46 4 60 2q-2 12 4 24z" fill="#2B3440"/>
+        <path d="M16 66Q2 68 4 82q12 2 20-6zM84 66q14 2 12 16-12 2-20-6z" fill="#2B3440"/>
+        <ellipse cx="50" cy="55" rx="36" ry="35" fill="#35404D"/>
+        <ellipse cx="30" cy="40" rx="8" ry="5" fill="#fff" transform="rotate(-24 30 40)"/><ellipse cx="70" cy="40" rx="8" ry="5" fill="#fff" transform="rotate(24 70 40)"/>
+        <path d="M20 62q30-16 60 0-6 27-30 27T20 62z" fill="#F7FAFC"/>
+        <circle cx="33" cy="54" r="7" fill="#F7FAFC"/><circle cx="67" cy="54" r="7" fill="#F7FAFC"/>
+        ${face(50, 54, 17, 71, m)}`;
+    },
+    // 🕊️ 아람 · 비둘기 Yawna — 오래된 편지를 나르는 걸 좋아함
+    dove(m) {
+      return `
+        <path d="M18 60Q0 52 4 34q16 2 24 16zM82 60q18-8 14-26-16 2-24 16z" fill="#DCE3EA"/>
+        <path d="M46 22q-4-12 4-14 0 6 6 6-2 6-6 8z" fill="#EDF1F5"/>
+        <ellipse cx="50" cy="56" rx="34" ry="35" fill="#F7F9FB" stroke="#D3DBE3" stroke-width="1.500"/>
+        <path d="M43 60h14l-7 9z" fill="#E8955A"/><circle cx="28" cy="64" r="4" fill="#F8D3CE"/><circle cx="72" cy="64" r="4" fill="#F8D3CE"/>
+        <path d="M66 82q10-2 18-10" fill="none" stroke="#7E9A55" stroke-width="2.500" stroke-linecap="round"/><g fill="#93B168"><ellipse cx="73" cy="76" rx="5" ry="2.500" transform="rotate(20 73 76)"/><ellipse cx="80" cy="80" rx="5" ry="2.500" transform="rotate(10 80 80)"/><ellipse cx="83" cy="70" rx="5" ry="2.500" transform="rotate(-60 83 70)"/></g>
+        ${face(50, 51, 16, 72, m)}`;
+    },
     // 🐪 아랍 · 낙타 Jamal — 느긋하고 지혜로움 (모래빛 터번)
     camel(m) {
       return `
@@ -572,6 +640,13 @@
     { id: "moose", more: true, code: "sv", tts: "sv-SE", native: "Svenska", name: "Bosse", ko: "보세", animal: "무스", flag: "🇸🇪", country: "스웨덴", lang: "스웨덴어", trait: "느긋하고 다정함", bg: "#E1ECF7", hello: "Hej! Jag heter Bosse." },
     { id: "bison", more: true, code: "pl", tts: "pl-PL", native: "Polski", name: "Żubrek", ko: "주브레크", animal: "들소", flag: "🇵🇱", country: "폴란드", lang: "폴란드어", trait: "순하고 듬직함", bg: "#F9E3E4", hello: "Cześć! Jestem Żubrek." },
     { id: "camel", code: "ar", tts: "ar-SA", native: "العربية", name: "Jamal", ko: "자말", animal: "낙타", flag: "🇸🇦", country: "아랍", lang: "아랍어", trait: "느긋하고 지혜로움", bg: "#F8EEDC", hello: "مرحبا! أنا جمال." },
+    { id: "dove", more: true, code: "arc", tts: "syr-SY", native: "ܐܪܡܝܐ", name: "Yawna", ko: "야우나", animal: "비둘기", flag: "🕊️", country: "아람", lang: "아람어", trait: "오래된 편지를 나르는 걸 좋아함", bg: "#EAE6DA", hello: "ܫܠܡܐ! ܫܡܝ ܝܘܢܐ." },
+    { id: "orca", more: true, code: "ain", tts: "ain-JP", native: "Aynu itak", name: "Repun", ko: "레푼", animal: "범고래", flag: "🐋", country: "아이누모시르", lang: "아이누어", trait: "먼바다 이야기 들려주는 걸 좋아함", bg: "#D8E6F2", hello: "Irankarapte! Kuani Repun ku=ne." },
+    { id: "mousedeer", more: true, code: "jv", tts: "jv-ID", native: "Basa Jawa", name: "Kancil", ko: "칸칠", animal: "쥐사슴", flag: "🦌", country: "자바섬", lang: "자바어", trait: "꾀로 위기를 벗어나는 걸 좋아함", bg: "#EFE3D0", hello: "Halo! Aku Kancil." },
+    { id: "mouflon", more: true, code: "hy", tts: "hy-AM", native: "Հայերեն", name: "Aro", ko: "아로", animal: "산양", flag: "🐏", country: "아르메니아", lang: "아르메니아어", trait: "살구나무 그늘에서 쉬는 걸 좋아함", bg: "#FBE6D2", hello: "Բարև։ Ես Արոն եմ։" },
+    { id: "bee", more: true, code: "uk", tts: "uk-UA", native: "Українська", name: "Medok", ko: "메도크", animal: "꿀벌", flag: "🐝", country: "우크라이나", lang: "우크라이나어", trait: "해바라기밭을 날아다니는 걸 좋아함", bg: "#FFF3C9", hello: "Привіт! Я Медок." },
+    { id: "tarsier", more: true, code: "tl", tts: "fil-PH", native: "Tagalog", name: "Kiko", ko: "키코", animal: "안경원숭이", flag: "🐒", country: "필리핀", lang: "타갈로그어", trait: "큰 눈으로 밤하늘 보는 걸 좋아함", bg: "#F6EBD3", hello: "Kumusta! Ako si Kiko." },
+    { id: "seal", more: true, code: "is", tts: "is-IS", native: "Íslenska", name: "Kópur", ko: "코푸르", animal: "물범", flag: "🦭", country: "아이슬란드", lang: "아이슬란드어", trait: "온천물에 둥둥 떠 있는 걸 좋아함", bg: "#DCEBF5", hello: "Halló! Ég heiti Kópur." },
     { id: "salamander", more: true, code: "ca", tts: "ca-ES", native: "Català", name: "Nil", ko: "닐", animal: "도롱뇽", flag: "🦎", country: "카탈루냐", lang: "카탈루냐어", trait: "햇볕 쬐며 반짝이는 걸 좋아함", bg: "#E1F1F4", hello: "Hola! Sóc en Nil." },
     { id: "hare", more: true, code: "ug", tts: "ug-CN", native: "ئۇيغۇرچە", name: "Toshqan", ko: "토시칸", animal: "토끼", flag: "🍈", country: "위구르", lang: "위구르어", trait: "멜론이라면 어디든 깡충", bg: "#F3EAD9", hello: "ياخشىمۇسىز! مەن توشقان." },
     { id: "hoopoe", more: true, code: "he", tts: "he-IL", native: "עברית", name: "Duchi", ko: "두치", animal: "후투티", flag: "🇮🇱", country: "이스라엘", lang: "히브리어", trait: "멋진 머리 깃이 자랑", bg: "#FBE9D8", hello: "שלום! אני דוכי." },
@@ -617,7 +692,7 @@
   ];
 
   // 그림마다 [중심 x, 중심 y, 크기] — tools/dev/mascotfit.js 가 재서 넣어요
-  const FIT = {"eagle":[49.8,53,0.98],"rooster":[52.7,52.9,0.97],"bull":[49.8,47.8,0.81],"greycattle":[49.7,46,0.73],"bear":[49.7,50.5,1.04],"panda":[52,47.2,0.9],"crane":[44.7,61,1.04],"camel":[49.8,54,1.04],"fox":[49.8,46,0.94],"lynx":[49.7,46.6,0.79],"salamander":[50.6,61.4,0.94],"donkey":[49.8,46.5,0.92],"cow":[50,42,0.89],"moose":[49.8,50.2,0.81],"swan":[50,55.4,0.97],"puffin":[49.7,54.3,0.95],"reindeer":[49.8,48,0.83],"hedgehog":[49.7,52.5,1.02],"bison":[49.9,52.5,0.85],"dragon":[49.7,50.1,0.87],"goat":[49.7,42.6,0.95],"vancat":[49.8,50.5,0.95],"hoopoe":[49.8,44.6,0.94],"cheetah":[49.8,45.6,1.04],"snowleopard":[49.7,47.3,1.04],"stork":[49.8,51.3,0.93],"hare":[49.8,47.9,0.9],"horse":[49.8,46.5,0.96],"markhor":[49.7,47,0.84],"tiger":[49.7,45.5,1.04],"dolphin":[49.8,52.6,0.89],"yak":[49.8,44.8,0.81],"takin":[49.8,47.1,0.98],"peacock":[49.8,48.3,1.03],"elephant":[49.8,47.8,0.94],"buffalo":[49.8,42.6,0.88],"orangutan":[49.7,48.9,1.04],"tapir":[49.8,47.3,1.02],"lion":[49.8,51,0.99],"giraffe":[49.8,46.4,1],"zebra":[49.7,46.5,0.97],"tortoise":[49.7,46.2,1.04],"lemur":[49.7,45.5,1.02],"polarbear":[49.7,46.3,1.02],"sheep":[49.7,45,0.89],"flamingo":[49.8,50.2,1],"alpaca":[49.8,50.4,0.92],"kiwi":[53.2,48.5,0.97],"wolf":[49.8,45.2,0.99],"owl":[49.7,46,0.92],"deer":[49.7,40.9,0.88],"chameleon":[50.1,46.5,1.04]};
+  const FIT = {"eagle":[49.8,53,0.98],"rooster":[52.7,52.9,0.97],"bull":[49.8,47.8,0.81],"greycattle":[49.7,46,0.73],"bear":[49.7,50.5,1.04],"panda":[52,47.2,0.9],"crane":[44.7,61,1.04],"camel":[49.8,54,1.04],"fox":[49.8,46,0.94],"lynx":[49.7,46.6,0.79],"salamander":[50.6,61.4,0.94],"donkey":[49.8,46.5,0.92],"cow":[50,42,0.89],"moose":[49.8,50.2,0.81],"swan":[50,55.4,0.97],"puffin":[49.7,54.3,0.95],"seal":[49.8,60.8,0.9],"reindeer":[49.8,48,0.83],"hedgehog":[49.7,52.5,1.02],"bison":[49.9,52.5,0.85],"bee":[49.8,48.4,0.86],"dragon":[49.7,50.1,0.87],"goat":[49.7,42.6,0.95],"mouflon":[49.7,46,0.85],"vancat":[49.8,50.5,0.95],"hoopoe":[49.8,44.6,0.94],"cheetah":[49.8,45.6,1.04],"snowleopard":[49.7,47.3,1.04],"stork":[49.8,51.3,0.93],"hare":[49.8,47.9,0.9],"horse":[49.8,46.5,0.96],"markhor":[49.7,47,0.84],"tiger":[49.7,45.5,1.04],"dolphin":[49.8,52.6,0.89],"yak":[49.8,44.8,0.81],"takin":[49.8,47.1,0.98],"peacock":[49.8,48.3,1.03],"elephant":[49.8,47.8,0.94],"buffalo":[49.8,42.6,0.88],"orangutan":[49.7,48.9,1.04],"tapir":[49.8,47.3,1.02],"mousedeer":[49.8,46.3,0.85],"tarsier":[50.3,49.8,0.95],"orca":[49.8,54.5,0.84],"lion":[49.8,51,0.99],"giraffe":[49.8,46.4,1],"zebra":[49.7,46.5,0.97],"tortoise":[49.7,46.2,1.04],"lemur":[49.7,45.5,1.02],"polarbear":[49.7,46.3,1.02],"sheep":[49.7,45,0.89],"flamingo":[49.8,50.2,1],"alpaca":[49.8,50.4,0.92],"kiwi":[53.2,48.5,0.97],"wolf":[49.8,45.2,0.99],"owl":[49.7,46,0.92],"dove":[50,51,0.88],"deer":[49.7,40.9,0.88],"chameleon":[50.1,46.5,1.04]};
   function svg(id = "eagle", mood = "happy", bg) {
     const d = DRAW[id] || DRAW.eagle;
     const f = FIT[id] || [50, 50, 0.9];
@@ -627,7 +702,7 @@
 
   // 메뉴 순서: 주요 언어는 유럽 → 아시아 → 중동, 세계 한 바퀴는 지역별
   const ORDER = "de fr es hu ru zh ja ar".split(" ");
-  const REGIONS = [["유럽", "it pt ca el nl sv da no fi et pl cy ka"], ["아시아", "tr he fa kk uz ug mn ur hi bn bo dz ta th vi id ms"], ["아프리카", "shi sw zu yo mg"], ["아메리카·오세아니아", "kl nv ht qu mi"], ["옛말과 만든 말", "la grc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
+  const REGIONS = [["유럽", "it pt ca el nl sv da no is fi et pl uk cy ka hy"], ["아시아", "tr he fa kk uz ug mn ur hi bn bo dz ta th vi id ms jv tl ain"], ["아프리카", "shi sw zu yo mg"], ["아메리카·오세아니아", "kl nv ht qu mi"], ["옛말과 만든 말", "la grc arc sa eo"]].map(([name, c]) => ({ name, codes: c.split(" ") }));
   REGIONS.forEach((r) => ORDER.push(...r.codes));
   const rank = (c) => { const i = ORDER.indexOf(c.code); return i < 0 ? 999 : i; };
   LIST.sort((a, b) => rank(a) - rank(b));

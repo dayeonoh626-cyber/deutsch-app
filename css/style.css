@@ -1613,8 +1613,8 @@ body.in-game .gm-sub { margin: 4px 2px 10px; }
 .kc-ex b { font-size: 17px; } .kc-ex small { color: var(--muted); font-size: 12px; }
 
 /* 아랍어: 오른쪽→왼쪽 글자는 문단마다 방향을 알아서 정해요 */
-html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body * { unicode-bidi: plaintext; }
-html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) .py, html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) small.py { direction: ltr; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) body * { unicode-bidi: plaintext; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .py, html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) small.py { direction: ltr; }
 
 /* 글자 배우기 (ru·ar·zh) */
 .lt-cell .lt-f { display:block; font-size: 15px; opacity:.75; letter-spacing: 2px; margin: 2px 0; direction: rtl; }
@@ -1893,7 +1893,7 @@ div.gm-card { flex-direction: column; align-items: stretch; text-align: left; } 
 body.in-quiz .view:has(> #qAnswer .answer-box) > .q-card, body.in-quiz.kb-typing.kb-open .view:has(> #qAnswer .answer-box) > .q-card { flex: 0 1 auto !important; min-height: 132px !important; max-height: none; margin: 0 0 12px; padding: 22px 18px; background: #fff; border: 1px solid var(--line); border-radius: 20px; }
 body.in-quiz .view > #qAnswer:has(.answer-box), body.in-quiz.kb-typing.kb-open .view > #qAnswer:has(.answer-box) { margin: 0 !important; padding: 0 !important; }
 /* 아랍어 카드: 뜻도 오른쪽으로 맞춰요 */
-.wb-t:has(> [dir="rtl"]) { text-align: right; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) .phrase .ko, .phrase:has(.de[dir="rtl"]) .ko { text-align: right; }
+.wb-t:has(> [dir="rtl"]) { text-align: right; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .phrase .ko, .phrase:has(.de[dir="rtl"]) .ko { text-align: right; }
 .msg .tools { gap: 5px; } .msg .tools .mini-btn { padding: 4px 8px; }
 .wb .ty-hint { gap: 4px 3px; } .wb .ty-hint span { padding: 1px 3px; }
 .v-chips button { padding-inline: 2px; } .v-chips button small { font-size: 10.5px; white-space: nowrap; letter-spacing: -.02em; }
@@ -1998,7 +1998,7 @@ small.rd-t { display: block; font-size: 12.5px; font-weight: 500; line-height: 1
 .lang-sub .li-pic { width: 34px; height: 34px; }
 .lang-sub .li-txt b { font-size: 13.5px; }
 .lang-sub .li-txt .muted { font-size: 11.5px; }
-html:is([lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) .phrase small.rd-t, html:is([lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) .rd-t { text-align: right; }
+html:is([lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .phrase small.rd-t, html:is([lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .rd-t { text-align: right; }
 .lang-more .li-txt .muted { letter-spacing: 0; }
 /* 언어 메뉴 지역 이름 */
 .lang-reg { grid-column: 1 / -1; font-size: 11.5px; font-weight: 700; color: #8A817A; padding: 8px 6px 2px; }
@@ -2028,7 +2028,7 @@ html:is([lang="bo"], [lang="dz"], [lang="ug"], [lang="ur"], [lang="fa"], [lang="
 .at-de { font-size: 17px; } html[lang="ar"] .at-word, html[lang="ar"] .at-word .dict-ko { text-align: right; } html[lang="ar"] .at-word .at-pair { align-items: flex-end; } html[lang="ar"] .at-word .at-rd { direction: ltr; }
 .at-word .dict-ex .de { font-style: normal; }
 /* 오른쪽에서 왼쪽으로 쓰는 언어: 누르는 단어·표현은 문장 흐름을 그대로 따라요 */
-html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :is(span.w, mark.sl, span.ht) { unicode-bidi: normal; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) body :is(span.w, mark.sl, span.ht) { unicode-bidi: normal; }
 .f-who > * { text-align: left; }
 .f-cml { margin-inline: 6px; }
 /* ✏️ 작문 */
@@ -2096,7 +2096,7 @@ html[lang="ar"] body .rd-text { unicode-bidi: isolate; } html[lang="ar"] body .r
 .ms .fix-item { border-top: 1px dashed var(--line); line-height: 1.5; font-size: 14px; } .ms .chg { font-weight: 600; } .ms .fix-item del { color: #C23B55; } .ms .fix-item ins { color: #1E7553; text-decoration: none; background: var(--mint-soft); border-radius: 4px; padding: 0 3px; } .ms .why { color: var(--ink-2); font-size: 13.5px; margin-top: 2px; } .ms .tag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-2); margin-inline-end: 6px; }
 .wnav:has(> :only-child) { grid-template-columns: 1fr; } body.in-quiz .ear-in + .ear-out + .wnav { margin-top: 0; }
 /* 오른쪽에서 왼쪽으로 쓰는 말: 색칠한 낱말도 문장 순서대로 */
-html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :is(.diff, .tq-ex) { unicode-bidi: isolate; direction: rtl; display: block; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :is(.diff span, .tq-ex i) { unicode-bidi: normal; display: inline-block; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) body :is(.diff, .tq-ex) { unicode-bidi: isolate; direction: rtl; display: block; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) body :is(.diff span, .tq-ex i) { unicode-bidi: normal; display: inline-block; }
 /* 넓은 화면은 두 줄로 */
 .v-books { display: grid; gap: 10px; margin-bottom: 10px; } .v-books .v-book { margin: 0 !important; }
 @media (min-width: 700px) { .v-books { grid-template-columns: 1fr 1fr; gap: 12px; } .v-books .v-book:last-child:nth-child(odd) { grid-column: 1 / -1; } }

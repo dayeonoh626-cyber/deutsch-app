@@ -470,6 +470,7 @@ window.Speech = (function () {
       .toLowerCase()
       .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/œ/g, "oe")
       .normalize("NFD").replace(/[\u0300-\u036f\u02bc\u200c]/g, "").replace(/ł/g, "l").replace(/[\u064b-\u0652\u0670\u0640]/g, "") // 아랍어 모음 부호는 안 써도 돼요
+      .replace(/[\u055a-\u055c\u055e]/g, "").replace(/[\u055d\u0589=]/g, " ") // 아르메니아 문장 부호, 아이누어 =
       .replace(/[\u0f0b-\u0f14]/g, " ") // 티베트 글자: 소리마디 점과 문장 끝 줄
       .replace(/[.,!?;:"'„“”‚‘’«»()\-–—…¿¡؟،؛।·，。！？、：；（）《》〈〉·「」『』【】・]/g, " ")
       .replace(/\s+/g, " ")
