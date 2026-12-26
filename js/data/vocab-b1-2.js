@@ -195,7 +195,7 @@
   ["die Sehenswürdigkeit besichtigen", "명소를 구경하다", "Wir besichtigen heute das Schloss.", "우리는 오늘 성을 구경한다."],
   ["besichtigen", "관람하다", "Kann man die Kirche besichtigen?", "교회를 관람할 수 있나요?"],
   ["das Schloss", "성, 자물쇠", "Das Schloss liegt auf einem Hügel.", "그 성은 언덕 위에 있다."],
-  ["die Burg", "성채", "Die Burg ist aus dem Mittelalter.", "그 성채는 중세 시대 것이다."],
+  ["die Burg", "성", "Die Burg ist aus dem Mittelalter.", "그 성은 중세 시대에 지어졌다."],
   ["die Altstadt", "구시가지", "Die Altstadt ist sehr malerisch.", "구시가지는 아주 그림 같다."],
   ["das Denkmal", "기념비", "Das Denkmal erinnert an den Krieg.", "그 기념비는 전쟁을 기억하게 한다."],
   ["der Eintritt", "입장(료)", "Der Eintritt kostet zehn Euro.", "입장료는 10유로다."],
