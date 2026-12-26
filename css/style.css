@@ -2122,3 +2122,5 @@ html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :i
 /* 비어 있는 실수 노트 */
 .ms-empty { padding: 26px 16px !important; } .ms-go { display: flex; gap: 8px; justify-content: center; margin-top: 14px; } .ms-go .btn { padding: 9px 14px; font-size: 14px; }
 .f-logo { font-family: inherit !important; font-weight: 800 !important; font-size: 18px !important; } .f-top { margin-bottom: 8px; }
+/* 문법 섞어 풀기 */
+.mix-go { align-self: flex-start; font-size: 13.5px; padding: 8px 14px; } .mix-g { font-weight: 800; font-size: 13px; margin-bottom: 4px; }

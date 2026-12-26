@@ -681,6 +681,7 @@
         if (parts[1] === "sent") return sentWrite(parts[2], parts[3]);
         return withTabs(vocabHome);
       case "grammar":
+        if (parts[1] === "mix") return grammarMix();
         if (parts[1] && parts[2] === "practice") return grammarPractice(parts[1]);
         if (parts[1] && (parts[2] === "endless" || parts[2] === "weak")) return grammarPractice(parts[1], parts[2]);
         if (parts[1]) return grammarLesson(parts[1]);
@@ -2189,8 +2190,42 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
 
   /* 문장 속 단어를 단어장에서 찾아요 (AI 채팅 → 단어 저장) */
   let WIDX = null;
+  /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
+  let AIDX = null;
+  const arN = (t) => t.replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
+  function arWord(tok) {
+    if (!AIDX) {
+      AIDX = { w: new Map(), n: new Map(), v: new Map() }; // n: 동사가 아닌 말만 (ال 뒤, 같은 글자의 복수형)
+      const set = (m, k, w) => { if (k && !/\s/.test(k) && !m.has(k)) m.set(k, w); };
+      const put = (m, k, w) => { set(m, k, w); if (m === AIDX.w && !/현재:|하다$/.test(w.ko)) set(AIDX.n, k, w); };
+      const forms = (w, re) => [...String(w.ko).matchAll(re)].flatMap((m) => m[1].split(/\s*[،,/]\s*/));
+      ALL_WORDS.forEach((w) => put(AIDX.w, arN(w.de).replace(/\s*\(.*?\)/g, "").trim(), w));
+      ALL_WORDS.forEach((w) => {
+        put(AIDX.w, arN(w.de).replace(/^ال(?=\S{3})/, ""), w);
+        forms(w, /복(?:수)?: ([\u0600-\u06ff ،,/]+)/g).forEach((p) => put(AIDX.w, arN(p).trim(), w));
+        forms(w, /현재: ([\u0600-\u06ff ،,/]+)/g).forEach((p) => put(AIDX.v, arN(p).trim().split(" ")[0].replace(/^ي/, ""), w));
+        const v = arN(w.de).match(/^(\S+) (علي|الي|عن|في|من|ب|ل|مع)$/); if (v) put(AIDX.w, v[1], w); // اعتمد على
+      });
+    }
+    const t = arN(tok), SUF = ["", "ه", "ها", "هم", "هما", "ك", "كم", "نا", "ني", "ي", "ا", "ت", "تم", "وا", "ون", "ين", "ان", "ات"];
+    const pre = [""].concat(["و", "ف", "ال", "وال", "فال", "بال", "كال", "لل", "ولل", "ب", "ل", "ك", "وب", "ول"].filter((p) => t.startsWith(p) && t.length - p.length >= 3));
+    const hit = AIDX.w.get(t), noun = AIDX.n.get(t); if (hit) return noun && noun !== hit ? [noun, hit] : [hit];
+    for (const p of pre) for (const x of SUF) {
+      if (!t.endsWith(x)) continue;
+      const b = t.slice(p.length, t.length - x.length); if (b.length < 3) continue;
+      const M = /ال$|لل$/.test(p) ? AIDX.n : AIDX.w;
+      const w = M.get(b) || (x && M.get(b + "ة")) || (x && b.endsWith("ت") && M.get(b.slice(0, -1) + "ة")); if (w) return [w];
+    }
+    const v = t.match(/^[وف]?س?[ايتن](\S{2,})$/); // 현재형: اكتب تكتب نكتب يكتب
+    if (v) for (const x of SUF) if (v[1].endsWith(x) && v[1].length - x.length >= 2) { const w = AIDX.v.get(v[1].slice(0, v[1].length - x.length)); if (w) return [w]; }
+    return [];
+  }
   function wordsIn(text) {
     const out = [], seen = new Set();
+    if (L.code === "ar") {
+      (text.match(/[\u0620-\u065f\u0670\u0671]+/g) || []).forEach((t) => arWord(t).forEach((w) => { if (!seen.has(w.id)) { seen.add(w.id); out.push(w); } }));
+      return out;
+    }
     if (/[぀-ヿ㐀-鿿]/.test(text)) {
       ALL_WORDS.forEach((w) => { if (w.de && text.includes(w.de) && !seen.has(w.de)) { seen.add(w.de); out.push(w); } });
       return out.sort((a, b) => b.de.length - a.de.length).slice(0, 14);
@@ -2513,7 +2548,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       ${L.code === "ja" ? `<a class="card kana-link" href="#/kana"><b>あ ア</b><span>히라가나·가타카나 읽는 법부터 보기</span><i>›</i></a>` : ""}
       ${window.LETTERS && LETTERS[L.code] ? `<a class="card kana-link" href="#/abc"><b lang="${L.code}">${{ ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code] || L.abc}</b><span>${LETTERS[L.code].title} — 글자부터 배우기</span><i>›</i></a>` : ""}
       ${(() => { const t = GRAMMAR.reduce((a, g) => { const m = gMastery(g); a[0] += m.mastered; a[1] += m.total; return a; }, [0, 0]);
-        return `<div class="card gm-card"><div class="row-between"><b>🧠 익힌 문법 문제</b><b>${t[0]} / ${t[1]}</b></div><div class="gm-bar"><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></div></div>`; })()}
+        return `<div class="card gm-card"><div class="row-between"><b>🧠 익힌 문법 문제</b><b>${t[0]} / ${t[1]}</b></div><div class="gm-bar"><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></div>${GRAMMAR.length > 2 ? `<a class="btn btn-ghost btn-sm mix-go" href="#/grammar/mix">🔀 섞어 풀기</a>` : ""}</div>`; })()}
       ${lvBar(lvs, cur, (l) => groups.find((g) => g.L === l).items.length + "과")}
       ${groups.filter((g) => g.L === cur).map((g) => `
         <div class="list two">
@@ -2617,6 +2652,40 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     return out;
   }
 
+  function gQuestion(g, ex, tag, more = "") {
+    const blank = (t) => esc(t).replace(/___/g, '<span class="mark">&nbsp;?&nbsp;</span>'), full = fillSentence(ex);
+    const explain = `${more}${ex.e || ""}<div class="ex">${sayBtn(full)}<div><div style="font-weight:700;color:var(--ink)">${esc(full)}</div><div class="small">${esc(ex.ko || "")}</div></div>${keepBtn(full, ex.ko, "문법 문제")}</div>`;
+    const prompt = `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`;
+    const ord = ex.t === "c" ? shuffle(ex.o.map((_, j) => j)) : null;
+    const q = ord
+      ? { kind: "choice", label: "알맞은 것을 골라 주세요", prompt, options: ord.map((j) => esc(ex.o[j])), answer: ord.indexOf(ex.a), explain }
+      : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt, answers: ex.a, explain };
+    q.k = gKey(ex); q.gid = g.id; q.sayAfter = full; q.onAnswer = (ok) => gRecord(g.id, ex, ok);
+    return q;
+  }
+
+  /* 🔀 여러 과를 섞어 풀기: 공부한 과에서(모자라면 지금 레벨의 앞 과로 채움), 같은 과가 잇달아 나오지 않게. 어느 과인지는 답한 뒤에 보여요 */
+  const MIX_N = 12;
+  function grammarMix() {
+    const done = GRAMMAR.filter((g) => S.grammar[g.id] || (S.gm || {})[g.id]);
+    const lv = GRAMMAR.some((g) => g.level === course().lv) ? course().lv : GRAMMAR[0].level;
+    const fill = GRAMMAR.filter((g) => g.level === lv && !done.includes(g)).slice(0, Math.max(0, 4 - done.length));
+    const gs = shuffle(done.concat(fill)).sort((a, b) => gMastery(b).weak - gMastery(a).weak).slice(0, 6);
+    const per = Math.ceil(MIX_N / gs.length), byG = gs.map((g) => gPick(g, per).map((ex) => gQuestion(g, ex, "", `<div class="mix-g">${g.emoji} ${esc(g.title)}</div>`)));
+    const qs = [];
+    let last = null;
+    while (qs.length < MIX_N) {
+      const can = byG.filter((a) => a.length); if (!can.length) break;
+      const other = can.filter((a) => a[0].gid !== last), from = other.length ? other : can, max = Math.max(...from.map((a) => a.length));
+      const a = shuffle(from.filter((x) => x.length === max))[0];
+      last = a[0].gid; qs.push(a.shift());
+    }
+    runQuiz({ questions: qs, backHref: "#/grammar", xpPer: 10, onDone: (r) => {
+      const ok = r.results.filter((x) => x.ok).length;
+      quizResult({ r: { correct: ok, total: r.results.length, results: r.results }, title: "🔀 문법 섞어 풀기", again: "#/grammar/mix/" + Date.now().toString(36), back: "#/grammar", backLabel: "문법 목록으로" });
+    } });
+  }
+
   /* 🏁 레벨 마무리 테스트: A1부터 그 레벨까지 단어 + 문법을 섞어서, 할 때마다 새로 랜덤 */
   function levelFinal(lv) {
     const up = LEVELS.indexOf(lv);
@@ -2628,19 +2697,12 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const words = shuffle(cur).slice(0, nCur).concat(shuffle(before).slice(0, 20 - nCur));
     const vq = words.map((w, i) => vocabQuestion(w, i % 2 ? "word" : "meaning", pool));
     const gls = GRAMMAR.filter((g) => lvs.includes(g.level));
-    const blank = (t) => esc(t).replace(/___/g, '<span class="mark">&nbsp;?&nbsp;</span>');
     const gq = [];
     for (let k = 0, tries = 0; gls.length && k < 10 && tries < 60; tries++) {
       const g = gls[Math.floor(Math.random() * gls.length)], bank = gBank(g);
       const ex = bank[Math.floor(Math.random() * bank.length)];
       if (!ex || gq.some((q) => q.k === gKey(ex))) continue;
-      const full = fillSentence(ex);
-      const explain = `${ex.e || ""}<div class="ex">${sayBtn(full)}<div><div style="font-weight:700;color:var(--ink)">${esc(full)}</div><div class="small">${esc(ex.ko || "")}</div></div>${keepBtn(full, ex.ko, "문법 문제")}</div>`;
-      const tag = `<div class="again-tag" style="background:var(--sun-soft)">🧠 문법 · ${esc(g.title)}</div>`;
-      const q = ex.t === "c"
-        ? (() => { const ord = shuffle(ex.o.map((_, j) => j)); return { kind: "choice", label: "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, options: ord.map((j) => esc(ex.o[j])), answer: ord.indexOf(ex.a), explain }; })()
-        : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, answers: ex.a, explain };
-      q.k = gKey(ex); q.sayAfter = full; q.onAnswer = (ok) => gRecord(g.id, ex, ok);
+      const q = gQuestion(g, ex, `<div class="again-tag" style="background:var(--sun-soft)">🧠 문법 · ${esc(g.title)}</div>`);
       gq.push(q); k++;
     }
     const qs = shuffle(vq.concat(gq));

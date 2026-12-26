@@ -260,3 +260,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - **v365**: 일본어 C1 +78, 아랍어 C1 +68 단어. 아랍어 B2 회화 6개(life/core4.js + ar4.js, id `w-…`). 빈 실수 노트에 작문·AI 채팅 버튼, 피드 설명 문구 제거.
 - **v366**: life/core4.js 회화 6개(B2)를 de·fr·es·hu·ru·zh·ja 에도 추가. 단어 뜻 320개를 새로 뽑아 읽고 4개 수정. 회화 제목 옆으로 레벨 표시 이동.
 - **v367**: 읽기 세 번째 묶음(core3.js + <lang>3.js, READ_FILL3) → 언어마다 15편. C1 단어 vocab-c1-wit.js: de 17, fr 33, es 21, hu 43, ru 31, zh 26.
+- **v368**: 문법 섞어 풀기(#/grammar/mix, 12문제, 푼 과 최대 6개를 번갈아, 과 이름은 답한 뒤에). 아랍어 wordsIn: 접두·접미·복수·현재형을 떼고 찾기(arWord), 명사 우선.
