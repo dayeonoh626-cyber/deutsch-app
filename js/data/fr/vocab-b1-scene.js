@@ -19,7 +19,7 @@ la molaire|어금니|J'ai mal à une molaire.|어금니가 아파요.
 le plombage|충치 때운 것|Mon plombage est tombé.|때운 게 떨어졌어요.
 la dent de sagesse|사랑니|On m'a arraché une dent de sagesse.|사랑니를 하나 뽑았어요.
 l'appareil dentaire|치아 교정기|Ma sœur porte un appareil dentaire.|여동생은 교정기를 하고 있어요.
-engourdi|감각이 없는|J'ai encore la lèvre engourdie.|입술이 아직 얼얼해요.
+engourdi|감각이 없는|J'ai encore la lèvre engourdie.|입술에 아직 감각이 없어요.
 le bain de bouche|구강 청결제|Ce bain de bouche pique un peu.|이 구강 청결제는 좀 따가워요.
 le tartre|치석|Le dentiste enlève le tartre.|치과 의사가 치석을 제거해요.
 la voiture de location|렌터카|La voiture de location est sur le parking.|렌터카는 주차장에 있어요.

@@ -21,7 +21,7 @@ der Weisheitszahn|사랑니|Mir wurde ein Weisheitszahn gezogen.|사랑니를 �
 die Zahnspange|치아 교정기|Als Kind hatte ich eine Zahnspange.|어릴 때 교정기를 했어요.
 bohren|구멍을 뚫다|Der Nachbar bohrt schon wieder.|이웃이 또 드릴로 뚫고 있어요.
 betäuben|마취하다|Die Ärztin betäubt zuerst die Stelle.|의사 선생님이 먼저 그 부위를 마취해요.
-taub|감각이 없는|Meine Lippe ist noch taub.|입술이 아직 얼얼해요.
+taub|감각이 없는|Meine Lippe ist noch taub.|입술에 아직 감각이 없어요.
 die Mundspülung|구강 청결제|Diese Mundspülung schmeckt nach Minze.|이 구강 청결제는 민트 맛이 나요.
 der Zahnstein|치석|Der Zahnstein muss entfernt werden.|치석을 제거해야 해요.
 die Delle|움푹 들어간 자국|An der Tür ist eine kleine Delle.|문에 작게 움푹 들어간 데가 있어요.

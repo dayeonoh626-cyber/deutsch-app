@@ -16,7 +16,7 @@
   ["das Angebot einholen", "견적을 받다", "Wir holen drei Angebote ein.", "우리는 견적을 세 군데서 받는다."],
   ["die Bestellung", "주문", "Ihre Bestellung ist eingegangen.", "주문이 접수되었습니다."],
   ["die Reklamation", "클레임, 불만 제기", "Wir haben eine Reklamation erhalten.", "클레임이 하나 들어왔다."],
-  ["reklamieren", "불만을 제기하다", "Ich möchte die defekte Ware reklamieren.", "불량품에 대해 이의를 제기하고 싶습니다."],
+  ["reklamieren", "불만을 제기하다", "Ich möchte die defekte Ware reklamieren.", "불량품이 와서 교환이나 환불을 받고 싶습니다."],
   ["die Ware", "상품, 물건", "Die Ware kommt morgen an.", "상품은 내일 도착한다."],
   ["der Händler", "상인, 판매업자", "Der Händler gibt uns Rabatt.", "그 판매자가 할인해 준다."],
   ["der Verbraucher", "소비자", "Verbraucher achten mehr auf Qualität.", "소비자들은 품질에 더 신경 쓴다."],

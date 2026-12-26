@@ -1,4 +1,4 @@
-/* 생활 회화 더하기 4(B2)의 공통 뼈대. 형식은 life/core.js 와 같고, 언어별 문장은 life/<언어>4.js 가 채워요. 지금은 아랍어만 있어요. */
+/* 생활 회화 더하기 4(B2)의 공통 뼈대. 형식은 life/core.js 와 같고, 언어별 문장은 life/<언어>4.js 가 채워요. */
 window.LIFE_TALK4 = window.TALK_FILL([
   { id: "w-volunteer", emoji: "🤝", color: "#E4F3E6", level: "B2", title: "봉사 활동", desc: "지원하기, 첫날 일 배우기",
     role: ["volunteer coordinator at a community library", "봉사 단체 담당자", "지원 동기를 말하고 할 일을 정하기"],

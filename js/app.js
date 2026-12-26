@@ -3070,7 +3070,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     view.innerHTML = `
       <a class="back" href="#/talk">‹ 실생활 회화</a>
       <div class="page-head row"><div class="emo" style="font-size:30px;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:${s.color}">${s.emoji}</div>
-        <div><h1 style="font-size:24px">${esc(s.title)}</h1><p style="margin:0">${esc(s.desc)} · ${lvlBadge(s.level)}</p></div></div>
+        <div><h1 style="font-size:24px">${esc(s.title)} ${lvlBadge(s.level)}</h1><p style="margin:0">${esc(s.desc)}</p></div></div>
       <div class="segmented">${tabs.map(([k, l]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${l}</button>`).join("")}</div>
       <div id="talkBody"></div>`;
     $$(".segmented button").forEach((b) => (b.onclick = () => { location.hash = `#/talk/${id}/${b.dataset.t}`; }));

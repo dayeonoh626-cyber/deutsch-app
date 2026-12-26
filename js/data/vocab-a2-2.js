@@ -104,7 +104,7 @@
   ["der Pass", "여권", "Vergiss deinen Pass nicht!", "여권 잊지 마!"],
   ["das Visum", "비자", "Ich brauche ein Visum für die USA.", "미국에 가려면 비자가 필요하다."],
   ["der Flug", "비행", "Der Flug dauert zwölf Stunden.", "비행은 12시간 걸린다."],
-  ["fliegen", "날다, 비행기로 가다", "Morgen fliege ich nach Seoul.", "내일 나는 서울로 날아간다."],
+  ["fliegen", "날다, 비행기로 가다", "Morgen fliege ich nach Seoul.", "내일 비행기로 서울에 간다."],
   ["landen", "착륙하다", "Das Flugzeug landet um 18 Uhr.", "비행기는 18시에 착륙한다."],
   ["der Ausweis", "신분증", "Zeigen Sie bitte Ihren Ausweis.", "신분증을 보여 주세요."],
   ["die Unterkunft", "숙소", "Wir suchen eine günstige Unterkunft.", "우리는 저렴한 숙소를 찾고 있다."],
