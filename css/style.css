@@ -2124,3 +2124,10 @@ html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang=
 .f-logo { font-family: inherit !important; font-weight: 800 !important; font-size: 18px !important; } .f-top { margin-bottom: 8px; }
 /* 문법 섞어 풀기 */
 .mix-go { align-self: flex-start; font-size: 13.5px; padding: 8px 14px; } .mix-g { font-weight: 800; font-size: 13px; margin-bottom: 4px; }
+/* 익힌 문법 문제: 막대와 섞어 풀기 버튼을 한 줄에 */
+body div.gm-card:has(> .gm-main) { flex-direction: row; align-items: center; gap: 14px; }
+.gm-main { flex: 1; min-width: 0; }
+.gm-main .gm-bar { margin-top: 8px; }
+.gm-card .mix-go { flex: none; align-self: center; margin: 0; white-space: nowrap; }
+.card:has(> .st-row) > .row-between { font-size: 14px; }
+.gm-main .row-between { flex-wrap: nowrap; } .gm-main b { white-space: nowrap; }

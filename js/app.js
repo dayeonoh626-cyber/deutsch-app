@@ -1690,7 +1690,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     view.innerHTML = `
       <div class="page-head"><h1>단어</h1><p>외운 단어 <b>${knownN.toLocaleString()}</b> / ${ALL_WORDS.length.toLocaleString()}${gradN() ? ` · 졸업 <b>${gradN().toLocaleString()}</b>` : ""}</p></div>
       <div class="v-books"><a class="v-book" href="#/vocab/list"><span class="vb-ico">📖</span><div class="vb-t"><b>단어장</b><small>${ALL_WORDS.length.toLocaleString()}단어 · ${L.code === "ja" ? "あいう" : "ABC"}순 · 레벨별 · 주제별</small></div><span class="vb-go">›</span></a>
-      ${window.LETTERS && LETTERS[L.code] ? `<a class="v-book" href="#/abc"><span class="vb-ico">${{ ru: "Я", ar: "ع", zh: "ā", pl: "Ł", sv: "Å" }[L.code] || L.abcIco}</span><div class="vb-t"><b>${LETTERS[L.code].title}</b><small>글자·발음부터 배우기</small></div></a>` : ""}
+      ${window.LETTERS && LETTERS[L.code] ? `<a class="v-book" href="#/abc"><span class="vb-ico">${{ ru: "Я", ar: "ع", zh: "ā", pl: "Ł", sv: "Å" }[L.code] || L.abcIco}</span><div class="vb-t"><b>${LETTERS[L.code].title}</b><small>글자·발음부터 배우기</small></div><span class="vb-go">›</span></a>` : ""}
       <a class="v-book" href="#/vocab/sent"><span class="vb-ico">✍️</span><div class="vb-t"><b>예문 쓰기</b><small>예문 보고 따라 쓰기</small></div><span class="vb-go">›</span></a>
       ${L.code === "ja" ? `<a class="v-book" href="#/kana"><span class="vb-ico">あ</span><div class="vb-t"><b>히라가나·가타카나 읽기</b><small>50음도 · 탁음 · 요음 · 읽는 규칙</small></div><span class="vb-go">›</span></a><a class="v-book" href="#/kana/type"><span class="vb-ico">⌨️</span><div class="vb-t"><b>일본어 타자 연습</b><small>로마자 · 가나 키보드 · 한자 변환</small></div><span class="vb-go">›</span></a>` : ""}
       </div><div class="v-duo">
@@ -2546,9 +2546,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     view.innerHTML = `
       <div class="page-head"><h1>문법</h1></div>
       ${L.code === "ja" ? `<a class="card kana-link" href="#/kana"><b>あ ア</b><span>히라가나·가타카나 읽는 법부터 보기</span><i>›</i></a>` : ""}
-      ${window.LETTERS && LETTERS[L.code] ? `<a class="card kana-link" href="#/abc"><b lang="${L.code}">${{ ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code] || L.abc}</b><span>${LETTERS[L.code].title} — 글자부터 배우기</span><i>›</i></a>` : ""}
+      ${window.LETTERS && LETTERS[L.code] ? `<a class="card kana-link" href="#/abc"><b lang="${L.code}">${{ ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code] || L.abc}</b><span>${LETTERS[L.code].title}</span><i>›</i></a>` : ""}
       ${(() => { const t = GRAMMAR.reduce((a, g) => { const m = gMastery(g); a[0] += m.mastered; a[1] += m.total; return a; }, [0, 0]);
-        return `<div class="card gm-card"><div class="row-between"><b>🧠 익힌 문법 문제</b><b>${t[0]} / ${t[1]}</b></div><div class="gm-bar"><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></div>${GRAMMAR.length > 2 ? `<a class="btn btn-ghost btn-sm mix-go" href="#/grammar/mix">🔀 섞어 풀기</a>` : ""}</div>`; })()}
+        return `<div class="card gm-card"><div class="gm-main"><div class="row-between"><b>익힌 문제</b><b>${t[0]} / ${t[1]}</b></div><div class="gm-bar"><i style="width:${t[1] ? (t[0] / t[1]) * 100 : 0}%"></i></div></div>${GRAMMAR.length > 2 ? `<a class="btn btn-ghost btn-sm mix-go" href="#/grammar/mix">🔀 섞어 풀기</a>` : ""}</div>`; })()}
       ${lvBar(lvs, cur, (l) => groups.find((g) => g.L === l).items.length + "과")}
       ${groups.filter((g) => g.L === cur).map((g) => `
         <div class="list two">
@@ -3608,7 +3608,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
 
       <div class="section-title">기록</div>
       <div class="card stack">
-        <div class="row-between"><span>누적 XP</span><b>${S.xp} XP</b></div>
+        <div class="row-between st-row"><span>누적 XP</span><b>${S.xp} XP</b></div>
         <div class="row-between"><span>외운 단어</span><b>${Object.keys(S.vocab.known).length} / ${ALL_WORDS.length}</b></div>
         <div class="row-between"><span>완료한 문법 레슨</span><b>${Object.keys(S.grammar).length} / ${GRAMMAR.length}</b></div>
         <button class="btn btn-ghost btn-sm" id="resetAll" style="color:var(--berry)">학습 기록 모두 지우기</button>
