@@ -2220,6 +2220,16 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (v) for (const x of SUF) if (v[1].endsWith(x) && v[1].length - x.length >= 2) { const w = AIDX.v.get(v[1].slice(0, v[1].length - x.length)); if (w) return [w]; }
     return [];
   }
+  const JA_TAIL = { く: "かきけこい", ぐ: "がぎげごい", す: "さしせそ", つ: "たちてとっ", ぬ: "なにねのん", ぶ: "ばびべぼん", む: "まみめもん", う: "わいえおっ", る: "らりれろってたなまよず", い: "くかけさ" };
+  /* 한자권 글의 낱말 경계 (기능이 없는 옛 브라우저면 null → 글자만 견줘요) */
+  let SEGR = null;
+  const cutsOf = (text) => {
+    if (!window.Intl || !Intl.Segmenter) return null;
+    SEGR = SEGR || new Intl.Segmenter(L.code, { granularity: "word" });
+    const c = new Set([text.length]);
+    for (const x of SEGR.segment(text)) c.add(x.index);
+    return c;
+  };
   function wordsIn(text) {
     const out = [], seen = new Set();
     if (L.code === "ar") {
@@ -2227,8 +2237,26 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       return out;
     }
     if (/[぀-ヿ㐀-鿿]/.test(text)) {
-      ALL_WORDS.forEach((w) => { if (w.de && text.includes(w.de) && !seen.has(w.de)) { seen.add(w.de); out.push(w); } });
-      return out.sort((a, b) => b.de.length - a.de.length).slice(0, 14);
+      // 긴 말부터 자리를 차지해요 (名前 안의 前 은 따로 안 나오게). 일본어는 활용한 꼴(書いた → 書く)도 찾아요
+      const hit = [], used = new Uint8Array(text.length), cut = cutsOf(text);
+      ALL_WORDS.forEach((w) => {
+        if (!w.de || seen.has(w.de)) return;
+        let at = [], n = w.de.length;
+        for (let i = text.indexOf(w.de); i >= 0; i = text.indexOf(w.de, i + 1)) if (!cut || n > 3 || (cut.has(i) && cut.has(i + n))) at.push(i);
+        const tail = L.code === "ja" && !at.length && JA_TAIL[w.de.slice(-1)], stem = tail && w.de.slice(0, -1);
+        if (stem && /[㐀-鿿]/.test(stem)) {
+          n = stem.length;
+          for (let i = text.indexOf(stem); i >= 0; i = text.indexOf(stem, i + 1)) if (tail.includes(text[i + n] || " ") && (!cut || cut.has(i))) at.push(i);
+        }
+        if (at.length) { seen.add(w.de); hit.push([w, n, at]); }
+      });
+      hit.sort((a, b) => b[1] - a[1]).forEach((h) => {
+        const p = h[2].find((i) => !used.subarray(i, i + h[1]).some(Boolean));
+        if (p === undefined) return;
+        h[2].forEach((i) => used.fill(1, i, i + h[1]));
+        out.push([p, h[0]]);
+      });
+      return out.sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, 14);
     }
     if (!WIDX) {
       WIDX = new Map();
@@ -2237,7 +2265,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         if (k && !/\s/.test(k) && !WIDX.has(k)) WIDX.set(k, w);
       });
     }
-    (text.match(["hi", "ta"].includes(L.code) ? /[\p{L}\p{M}]+/gu : /[\p{L}'’-]+/gu) || []).forEach((t) => {
+    (text.match(["hi", "ta"].includes(L.code) ? /[\p{L}\p{M}]+/gu : /[\p{L}'’-]+/gu) || []).forEach((t, i, all) => {
+      if (L.code === "de" && (t === "zu" || /^sein(e|en|em|er|es)$/i.test(t) || (/^sein$/i.test(t) && /^[A-ZÄÖÜ]/.test(all[i + 1] || "")))) return; // 그의 (~이다 아님)
       const f = foldDe(t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, ""));
       // 기본형이 아니어도 비슷하게 (gehst → gehen, maisons → maison)
       // 짧은 단어는 정확히 같을 때만 (Ein → das Ei 같은 엉뚱한 뜻 막기)
