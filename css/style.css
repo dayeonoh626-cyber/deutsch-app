@@ -2141,3 +2141,8 @@ body.kb-typing.kb-open:not(.kb-low) .wb-q { row-gap: 6px !important; margin-bott
 .wb-q > .wb-tag { grid-row: 1; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--muted); word-break: keep-all; } body.kb-low .wb-tag { display: none; }
 .wb-q > :is(.keep-btn, .star-btn) { grid-column: 3; grid-row: 1; }
 .wb-q > .wb-say { grid-row: 1; grid-column: 1; } .wb-q > .wb-tag { grid-column: 2; } .wb-q:not(:has(.wb-say .speak-btn:not(.no-say))) > .wb-tag { grid-column: 1 / 3; }
+/* 일본어·중국어처럼 띄어쓰기 없는 긴 문장도 칸 안에서 줄이 바뀌게 */
+.l-alt-row, .l-alt-row > div { min-width: 0; max-width: 100%; } .l-alt-row :is(b, small, div) { overflow-wrap: anywhere; }
+.card .row > .emo { flex: none; }
+html:is([lang="ja"], [lang="zh"]) :is(.tbl th, .tbl td) { overflow-wrap: anywhere; } html:is([lang="ja"], [lang="zh"]) .tbl td:nth-child(2):not(:last-child) { min-width: 64px; }
+.example > div, .ex > div { min-width: 0; } .example .de, .example .ko, .ex .gi-ex, .ex .small, .bub, .tr { overflow-wrap: anywhere; }

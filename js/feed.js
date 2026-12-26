@@ -277,6 +277,7 @@ Avoid repeating these recent hooks: ${recent.join(" | ")}`;
     st.ptrOff = () => { window.removeEventListener("touchstart", ts); window.removeEventListener("touchmove", tm); window.removeEventListener("touchend", te); st.ptrOff = null; };
     C.onCleanup(() => st.ptrOff && st.ptrOff());
     loadSeed().then(() => {
+      if (!$("#fList")) return; // 그새 다른 화면으로 갔어요
       $("#fList").innerHTML = "";
       drawStories();
       more(5);
