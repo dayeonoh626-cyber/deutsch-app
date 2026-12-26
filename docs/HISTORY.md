@@ -259,3 +259,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - **v364**: 미니게임 3개(짝 맞추기·맞아, 아니야·문장 줄 세우기, js/games-quick.js)를 모든 언어에 추가. 설정 화면 정리(스위치, 언어 친구들 접기). 아랍어 B2·C1 동사 뜻 300여 개를 과거형에서 기본형으로 통일. 일본어 B2 +67, 아랍어 B2 +33.
 - **v365**: 일본어 C1 +78, 아랍어 C1 +68 단어. 아랍어 B2 회화 6개(life/core4.js + ar4.js, id `w-…`). 빈 실수 노트에 작문·AI 채팅 버튼, 피드 설명 문구 제거.
 - **v366**: life/core4.js 회화 6개(B2)를 de·fr·es·hu·ru·zh·ja 에도 추가. 단어 뜻 320개를 새로 뽑아 읽고 4개 수정. 회화 제목 옆으로 레벨 표시 이동.
+- **v367**: 읽기 세 번째 묶음(core3.js + <lang>3.js, READ_FILL3) → 언어마다 15편. C1 단어 vocab-c1-wit.js: de 17, fr 33, es 21, hu 43, ru 31, zh 26.

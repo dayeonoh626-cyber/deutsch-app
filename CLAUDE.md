@@ -62,7 +62,7 @@ js/reels.js                 feed default screen: real YouTube Shorts (official y
 js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one file per main language
                             life/core2.js + life/<lang>2.js = second set (ids y-…), core3.js + <lang>3.js = third (z-…), core4.js + <lang>4.js = fourth (w-…); ggplus/<lang>.js = extra grammar questions (format in ggplus/core.js)
 js/data/read/               short graded readings (#/read): core.js = Korean + questions (first option is correct), <lang>.js = one sentence per line
-                            core2.js + <lang>2.js = second set (READ_FILL2). Next set: READ_ADD(R, txt) in a new coreN.js
+                            core2/core3.js + <lang>2/3.js = second and third sets (READ_FILL2/3). Next set: READ_ADD(R, txt) in a new coreN.js
 js/data/reels/<lang>.js     FEED_REELS: {id, yt, ch, lvl, topic, t, ko, q, w, x, g; optional s,e = clip seconds for long Shorts} written from each video's captions (zh adds pinyin)
 js/feed.js, js/sync.js (Firebase), js/ai.js (Gemini/Claude chat), js/mascots.js, js/config.js
 js/data/*.js                German data; js/data/<lang>/*.js for other languages
