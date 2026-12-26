@@ -26,7 +26,7 @@ const LI = ARGV.indexOf("--lang");
 const LANGC = LI >= 0 ? ARGV.splice(LI, 2)[1] : "de";
 const MI = ARGV.indexOf("--max");
 const MAXLV = MI >= 0 ? ARGV.splice(MI, 2)[1] : ""; // --max B1 : 그 레벨까지만
-const LVS = ["A1", "A2", "B1", "B2", "C1"];
+const LVS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const lvOk = (l) => !MAXLV || !LVS.includes(l) || LVS.indexOf(l) <= LVS.indexOf(MAXLV);
 const OUT = path.join(ROOT, "audio", LANGC);
 const MANIFEST = LANGC === "de" ? path.join(ROOT, "audio", "manifest.json") : path.join(OUT, "manifest.json");

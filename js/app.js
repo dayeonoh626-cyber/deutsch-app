@@ -7,7 +7,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const LEVELS = [...(window.VOCAB && VOCAB.FUN ? ["FUN"] : []), "A1", "A2", "B1", "B2", "C1"]; // FUN: "세계 한 바퀴" 언어의 가볍게 코스
+  const LEVELS = [...(window.VOCAB && VOCAB.FUN ? ["FUN"] : []), "A1", "A2", "B1", "B2", "C1", "C2"]; // FUN: "세계 한 바퀴" 언어의 가볍게 코스
   const view = $("#view");
   const dayStr = (d = new Date()) => d.toLocaleDateString("sv-SE"); // YYYY-MM-DD (local)
   const ALL_WORDS = VOCAB_LEVELS.flatMap((l) => VOCAB[l.id] || []);
@@ -3043,11 +3043,15 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   /* ================= 📖 읽기 ================= */
   function readHome() {
     if (!window.READINGS) return (location.hash = "#/talk");
+    const lvs = LEVELS.filter((l) => READINGS.some((x) => x.lv === l)), cur = pickLv(lvs);
+    const here = READINGS.filter((x) => lvs.length < 2 || x.lv === cur);
     view.innerHTML = `
       <div class="page-head"><h1>읽기</h1></div>
-      <div class="list two">${READINGS.map((x) => `<a class="list-item" href="#/read/${x.id}"><span class="ico">${x.emo}</span>
+      ${lvBar(lvs, cur, (l) => READINGS.filter((x) => x.lv === l).length + "편")}
+      <div class="list two">${here.map((x) => `<a class="list-item" href="#/read/${x.id}"><span class="ico">${x.emo}</span>
         <div class="body"><div class="t" lang="${L.code}">${esc(x.title)}</div><div class="s">${esc(x.t)} · ${x.s.length}문장</div></div>
-        ${(S.read || {})[x.id] ? '<span class="done-badge">✓</span>' : lvlBadge(x.lv)}</a>`).join("")}</div>`;
+        ${(S.read || {})[x.id] ? '<span class="done-badge">✓</span>' : '<span class="chev">›</span>'}</a>`).join("")}</div>`;
+    lvBind(() => { readHome(); view.insertAdjacentHTML("afterbegin", subTabs("convo", "read")); });
   }
   function readOne(id) {
     const x = (window.READINGS || []).find((a) => a.id === id);

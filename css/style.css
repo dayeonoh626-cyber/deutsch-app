@@ -2146,3 +2146,6 @@ body.kb-typing.kb-open:not(.kb-low) .wb-q { row-gap: 6px !important; margin-bott
 .card .row > .emo { flex: none; }
 html:is([lang="ja"], [lang="zh"]) :is(.tbl th, .tbl td) { overflow-wrap: anywhere; } html:is([lang="ja"], [lang="zh"]) .tbl td:nth-child(2):not(:last-child) { min-width: 64px; }
 .example > div, .ex > div { min-width: 0; } .example .de, .example .ko, .ex .gi-ex, .ex .small, .bub, .tr { overflow-wrap: anywhere; }
+.ls-hero.lv-C2 { --g1: #E3D6FA; --g2: #FFD9E4; }
+/* 레벨 여섯 개도 작은 폰 한 줄에 */
+.dict-pills:has([data-l]) { gap: 6px; } .dict-pills [data-l] { flex: 0 1 auto; min-width: 0; padding-inline: clamp(8px, 3.4vw, 16px); }
