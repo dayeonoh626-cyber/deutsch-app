@@ -293,7 +293,7 @@
     const NOEAT = new Set(["argent", "sucre", "huile"]);
     const EV = { boire: ["bois", "bois", "마시니", "마셔"], manger: ["manges", "mange", "먹니", "먹어"], acheter: ["achètes", "achète", "사니", "사"], vouloir: ["veux", "veux", "원하니", "원해"] };
     MASS.forEach((n, i) => {
-      const verbs = NOEAT.has(n.fr) ? ["acheter", "vouloir"] : DRINK.has(n.fr) ? ["boire", "acheter", "vouloir"] : ["manger", "acheter", "vouloir"];
+      const verbs = n.fr === "argent" ? ["vouloir"] : NOEAT.has(n.fr) ? ["acheter", "vouloir"] : DRINK.has(n.fr) ? ["boire", "acheter", "vouloir"] : ["manger", "acheter", "vouloir"];
       verbs.forEach((v, j) => {
         const [tu, je, kq, ka] = EV[v], art = partArt(n);
         if ((i + j) % 3 === 0) items.push(write(`— Tu ${tu} ${art}${n.fr} ? — Oui, j'___ ${je}.`, `— ${n.ko} ${kq}? — 응, ${ka}.`, "en", `du/de la/des + 명사 → <b>en</b>`));

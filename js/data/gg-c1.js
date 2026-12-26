@@ -195,7 +195,9 @@
       ["nichts davon", "gewusst", "haben", "그것에 대해 아무것도 몰랐", "b"], ["den Schlüssel", "verloren", "haben", "열쇠를 잃어버렸", "b"], ["gestern zu Hause", "geblieben", "sein", "어제 집에 있었", "b"],
       ["rechtzeitig", "angekommen", "sein", "제때 도착했", "g"], ["den Vertrag", "unterschrieben", "haben", "계약서에 서명했", "g"],
     ];
-    const AINTRO = [["Er behauptet,", (k) => `그는 ${k}다고 주장한다.`, "gb"], ["Ich bin froh,", (k) => `${k}어서 다행이다.`, "g"], ["Sie bereut es,", (k) => `그녀는 ${k}던 것을 후회한다.`, "b"], ["Er gibt zu,", (k) => `그는 ${k}다고 인정한다.`, "b"], ["Sie bestreitet,", (k) => `그녀는 ${k}다는 것을 부인한다.`, "gb"], ["Es tut mir leid,", (k) => `${k}어서 미안해.`, "b"], ["Sie ist stolz darauf,", (k) => `그녀는 ${k}던 것이 자랑스럽다.`, "g"]];
+    /* 과거 어간(…했) → 해/와/봐 꼴: 했→해, 왔→와, 썼→써, 잊었→잊어 */
+    const SEO = (k) => k.replace(/었$/, "어").replace(/았$/, "아").replace(/했$/, "해").replace(/[가-힣]$/, (c) => ((c.charCodeAt(0) - 44032) % 28 === 20 && c !== "있" ? String.fromCharCode(c.charCodeAt(0) - 20) : c === "있" ? "있어" : c));
+    const AINTRO = [["Er behauptet,", (k) => `그는 ${k}다고 주장한다.`, "gb"], ["Ich bin froh,", (k) => `${SEO(k)}서 다행이다.`, "g"], ["Sie bereut es,", (k) => `그녀는 ${k}던 것을 후회한다.`, "b"], ["Er gibt zu,", (k) => `그는 ${k}다고 인정한다.`, "b"], ["Sie bestreitet,", (k) => `그녀는 ${k}다는 것을 부인한다.`, "gb"], ["Es tut mir leid,", (k) => `${SEO(k)}서 미안해.`, "b"], ["Sie ist stolz darauf,", (k) => `그녀는 ${k}던 것이 자랑스럽다.`, "g"]];
     // 수동: [설명, 과거분사, 한국어 어간, 과거(…됐/받았), 관형(…된/받은)]
     const PAS = [
       ["zur Eröffnung", "eingeladen", "개막식에 초대받", "개막식에 초대받았"], ["vom Chef", "gelobt", "사장님께 칭찬받", "사장님께 칭찬받았"],
@@ -205,7 +207,7 @@
 ["zum Essen", "eingeladen", "식사에 초대받", "식사에 초대받았"],
     ];
     const PSIM = [["Sie hofft,", (k) => `그녀는 ${k}기를 바란다.`], ["Er hat Angst davor,", (k) => `그는 ${k}는 것을 두려워한다.`], ["Niemand mag es,", (k) => `아무도 ${k}는 것을 좋아하지 않는다.`]];
-    const PANT = [["Er ist stolz darauf,", (k) => `그는 ${k}던 것이 자랑스럽다.`], ["Sie ist froh,", (k) => `그녀는 ${k}어서 기쁘다.`]];
+    const PANT = [["Er ist stolz darauf,", (k) => `그는 ${k}던 것이 자랑스럽다.`], ["Sie ist froh,", (k) => `그녀는 ${SEO(k)}서 기쁘다.`]], PBAD = [["Er beklagt sich darüber,", (k) => `그는 ${k}다고 불평한다.`], ["Sie erinnert sich daran,", (k) => `그녀는 ${k}던 것을 기억한다.`]];
     const infOf = (pc) => ({ vergessen: "vergessen", gekommen: "kommen", ausgegeben: "auszugeben", gemalt: "malen", gelesen: "lesen", gereist: "reisen", gesagt: "sagen", bestanden: "bestehen", studiert: "studieren", gewusst: "wissen", verloren: "verlieren", geblieben: "bleiben", angekommen: "anzukommen", unterschrieben: "unterschreiben" })[pc];
     const zuInf = (pc) => { const i = infOf(pc); return /zu/.test(i) && i !== "zu" && /^(aus|an)zu/.test(i) ? i : "zu " + i; };
     const items = [];
@@ -220,8 +222,9 @@
       items.push(choice(`${w2[0]} ${pre} ___.`, w2[1](k), right, [`zu ${pc} ${aux}`, `${pc} ${aux} zu`, wrong], `어순: 과거분사 + <b>zu</b> + ${aux}`));
     });
     PAS.forEach(([pre, pc, kst, kp], i) => {
-      PSIM.forEach(([intro, ko]) => items.push(choice(`${intro} ${pre} ___.`, ko(kst), `${pc} zu werden`, [`${pc} zu haben`, `${pc} worden zu sein`, `${pc} zu sein`], "수동 + 동시 → 과거분사 + <b>zu werden</b>")));
-      PANT.forEach(([intro, ko]) => {
+      const bad = /^(kritisiert|gestört)$/.test(pc);
+      PSIM.filter((_, j) => (bad ? j > 0 : j === 0)).forEach(([intro, ko]) => items.push(choice(`${intro} ${pre} ___.`, ko(kst), `${pc} zu werden`, [`${pc} zu haben`, `${pc} worden zu sein`, `${pc} zu sein`], "수동 + 동시 → 과거분사 + <b>zu werden</b>")));
+      (bad ? PBAD : PANT).forEach(([intro, ko]) => {
         items.push(choice(`${intro} ${pre} ___.`, ko(kp), `${pc} worden zu sein`, [`${pc} zu werden`, `${pc} geworden zu sein`, `${pc} zu haben`], "수동 + 이전 → 과거분사 + <b>worden zu sein</b>"));
         items.push(write(`${intro} ${pre} ${pc} ___ zu sein.`, ko(kp), "worden", "수동 완료 부정사에서는 geworden이 아니라 <b>worden</b>"));
       });

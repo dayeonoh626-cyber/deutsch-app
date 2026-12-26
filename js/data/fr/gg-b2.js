@@ -49,7 +49,7 @@
       [["jeune", "jeune", "jeunes", "jeunes"], "아무리 어려도", "어리지만", "l'âge", "parler trois langues", "3개 국어를 한다", "나이에도 불구하고"],
       [["timide", "timide", "timides", "timides"], "아무리 수줍어도", "수줍지만", "la timidité", "chanter sur scène", "무대에서 노래한다", "수줍음에도 불구하고"],
       [["en retard", "en retard", "en retard", "en retard"], "아무리 늦었어도", "늦었지만", "le retard", "prendre un café", "커피를 마신다", "늦었는데도"],
-      [["inquiet", "inquiète", "inquiets", "inquiètes"], "아무리 걱정돼도", "걱정되지만", "l'inquiétude", "rester calme", "침착하게 있는다", "걱정에도 불구하고"],
+      [["inquiet", "inquiète", "inquiets", "inquiètes"], "아무리 걱정돼도", "걱정되지만", "l'inquiétude", "rester calme", "침착함을 잃지 않는다", "걱정에도 불구하고"],
     ];
     const MAIN = { "continuer à travailler": ["continue", "continues", "continue", "continuons", "continuez", "continuent", " à travailler"], "aller au bureau": ["vais", "vas", "va", "allons", "allez", "vont", " au bureau"], "prendre le temps de lire": ["prends", "prends", "prend", "prenons", "prenez", "prennent", " le temps de lire"], "vivre simplement": ["vis", "vis", "vit", "vivons", "vivez", "vivent", " simplement"], "parler trois langues": ["parle", "parles", "parle", "parlons", "parlez", "parlent", " trois langues"], "chanter sur scène": ["chante", "chantes", "chante", "chantons", "chantez", "chantent", " sur scène"], "prendre un café": ["prends", "prends", "prend", "prenons", "prenez", "prennent", " un café"], "rester calme": ["reste", "restes", "reste", "restons", "restez", "restent", " calme"] };
     const E = IRR["être"];
@@ -77,6 +77,8 @@
       ["___ difficile que ce soit, je vais essayer.", "Si", ["Même", "Bien", "Malgré"], "아무리 어려워도 해 볼 거야.", "si + 형용사 + que + 접속법 = 아무리 ~해도"],
       ["Il est venu, ___ il était malade.", "même s'", ["bien qu'", "malgré", "pourtant"], "아팠는데도 그는 왔다.", "était(직설법) → <b>même si</b>"],
     ]);
+    const cal = (x) => (typeof x === "string" ? x.replace(/(restons|restez|restent) calme(?!s)/g, "$1 calmes") : x);
+    items.forEach((it) => { it.q = cal(it.q); if (it.o) it.o = it.o.map(cal); if (Array.isArray(it.a)) it.a = it.a.map(cal); if (it.say) it.say = cal(it.say); });
     add("fr-concession", take(items, 130));
   }
 
@@ -145,6 +147,8 @@
     const items = [];
     const TON = ["moi", "moi", "toi", "lui", "elle", "nous", "vous", "eux", "elles"];
     const TK = ["나", "나", "너", "그", "그녀", "우리", "너희", "그들", "그녀들"];
+    /* 과거 관형형: 사→산, 읽→읽은, 듣→들은, 만들→만든 */
+    const relP = (st) => { const h = st.slice(0, -1), c = st.slice(-1), b = (c.charCodeAt(0) - 44032) % 28; return b === 0 ? h + String.fromCharCode(c.charCodeAt(0) + 4) : c === "듣" ? h + "들은" : b === 8 ? h + String.fromCharCode(c.charCodeAt(0) - 4) : c === "있" ? h + "있던" : st + "은"; };
     PHR.forEach(([v, c, k1, k2], i) => {
       P.forEach((p, j) => {
         if ((i + j) % 3) return;
@@ -152,7 +156,7 @@
         const wr = uniq([present(v)[2], present(v)[0], present(v)[5], present(v)[3]]).filter((x) => x !== f);
         const ko = `${rel(stem(v, k1))} 건 바로 ${josa(TK[j], "이야", "야")}.`;
         items.push(choice(`${ce} ${t} qui ___ ${c}.`, ko, f, wr, `C'est + 강세형 + qui → 동사는 <b>${t}</b>에 맞춰요 (${p.fr} ${f})`));
-        if ((i + j) % 2 === 0) items.push(choice(`${ce} ${t} qui ${pcF(v, p).replace(/^(\S+) /, "___ ")} ${c}.`, `${k2.replace(/다$/, "")}ㄴ 건 바로 ${josa(TK[j], "이야", "야")}.`.replace(/(.)ㄴ 건/, (m, ch) => (bat(ch) === 20 ? ch.replace(ch, String.fromCharCode(ch.charCodeAt(0) - 20)) : ch) + "ㄴ 건").replace(/했ㄴ/, "한").replace(/ㄴ 건/, " 건"), pcF(v, p).split(" ")[0], uniq([IRR.avoir.p[2], IRR["être"].p[2], IRR.avoir.p[p.k], IRR["être"].p[p.k]]).filter((x) => x !== pcF(v, p).split(" ")[0]), `복합과거 조동사도 <b>${t}</b>에 맞춰요`));
+        if ((i + j) % 2 === 0) items.push(choice(`${ce} ${t} qui ${pcF(v, p).replace(/^(\S+) /, "___ ")} ${c}.`, `${relP(stem(v, k1))} 건 바로 ${josa(TK[j], "이야", "야")}.`, pcF(v, p).split(" ")[0], uniq([IRR.avoir.p[2], IRR["être"].p[2], IRR.avoir.p[p.k], IRR["être"].p[p.k]]).filter((x) => x !== pcF(v, p).split(" ")[0]), `복합과거 조동사도 <b>${t}</b>에 맞춰요`));
       });
     });
     const TOP = [["la musique", "음악"], ["le chocolat", "초콜릿"], ["les voyages", "여행"], ["la peinture", "그림"], ["le calme", "고요함"], ["les gens", "사람들"], ["le cinéma", "영화"], ["la mer", "바다"]];

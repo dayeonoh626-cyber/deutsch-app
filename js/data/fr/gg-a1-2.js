@@ -54,13 +54,13 @@
     const S = [
       ["Ce cadeau est pour ___.", (k) => `이 선물은 ${josa(k, "을", "를")} 위한 거야.`, []],
       ["Ce soir, je dîne chez ___.", (k) => `오늘 저녁 나는 ${k}네 집에서 먹는다.`, ["moi"]],
-      ["Tu viens avec ___ ?", (k) => `${k}랑 같이 갈래?`, ["toi"]],
+      ["Tu viens avec ___ ?", (k) => `${josa(k, "이랑", "랑")} 같이 갈래?`, ["toi"]],
       ["On part sans ___ ?", (k) => `${k} 없이 떠날까?`, ["nous"]],
-      ["Je m'assois à côté de ___.", (k) => `나는 ${k} 옆에 앉는다.`, ["moi"]],
+      ["Je m'assois à côté de ___.", (k) => `나는 ${k === "너" ? "네" : k} 옆에 앉는다.`, ["moi"]],
       ["Je pense souvent à ___.", (k) => `나는 자주 ${josa(k, "을", "를")} 생각한다.`, ["moi"]],
-      ["Ce sac est à ___.", (k) => `이 가방은 ${k} 거야.`, []],
+      ["Ce sac est à ___.", (k) => `이 가방은 ${{ 나: "내", 너: "네", 그: "그 사람" }[k] || k} 거야.`, []],
       ["Paul est plus grand que ___.", (k) => `폴은 ${k}보다 키가 크다.`, ["lui"]],
-      ["— Qui est là ? — C'est ___ !", (k) => `— 누구세요? — ${k}야!`, []],
+      ["— Qui est là ? — C'est ___ !", (k) => `— 누구세요? — ${josa(k, "이야", "야")}!`, []],
     ];
     const items = [];
     S.forEach(([q, ko, skip], si) => T.forEach(([t, k, subj], ti) => {
@@ -91,7 +91,7 @@
       items.push(choice(`Regarde ___ ${n.fr} !`, `이 ${n.ko} 좀 봐!`, d, ["ce", "cet", "cette", "ces"].filter((x) => x !== d), why(n)));
       items.push(choice(`Tu aimes ___ ${n.pl} ?`, `이 ${n.ko}들 마음에 들어?`, "ces", ["ce", "cet", "cette"], "복수 → 남녀 상관없이 <b>ces</b>"));
       if (!THING.has(n.fr)) items.push(choice(`J'aime beaucoup ___ ${n.fr}.`, `나는 이 ${josa(n.ko, "이", "가")} 정말 좋다.`, d, ["ce", "cet", "cette", "ces"].filter((x) => x !== d), why(n)));
-      else if (i % 2 === 0) items.push(write(`Je voudrais ___ ${n.fr}-ci, s'il vous plaît.`, `이 ${n.ko}로 주세요.`, d, why(n)));
+      else if (i % 2 === 0) items.push(write(`Je voudrais ___ ${n.fr}-ci, s'il vous plaît.`, `이 ${n.ko.replace(/(.)$/, (c) => { const j = (c.charCodeAt(0) - 0xac00) % 28; return c + (j && j !== 8 ? "으로" : "로"); })} 주세요.`, d, why(n)));
       else items.push(choice(`___ ${n.fr} est à qui ?`, `이 ${n.ko} 누구 거야?`, cap(d), ["Ce", "Cet", "Cette", "Ces"].filter((x) => x !== cap(d)), why(n)));
     });
     [["___ matin, j'ai cours.", "Ce", ["Cet", "Cette", "Ces"], "오늘 아침에 수업이 있다.", "ce matin = 오늘 아침"],

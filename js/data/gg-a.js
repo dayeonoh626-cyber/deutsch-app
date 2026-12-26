@@ -3,6 +3,8 @@
   const { add, choice, write, take, josa, P, cap, V, present, preterite, aux, N, NM, NF, NN, PEOPLE, ART, ALL_DEF, ALL_IND, GENKO, shuffle, pick } = GG;
   const sent = (s) => cap(s);
   const N_ALL = N;
+  /* 혼자 가지거나 살 수 없는 것 — "나는 거리가 없다" 같은 문장을 막아요 */
+  const BIG = new Set(["Zug", "Bus", "Park", "Kirche", "Schule", "Straße", "Brücke", "Museum", "Hotel", "Kino", "Restaurant", "Café", "Ausstellung", "Wand", "Bank"]);
 
   /* 동사구: 동사|독일어 보충어|현재|과거|관형(할)|~하고|~해 */
   const PHR = `machen|Hausaufgaben|숙제를 한다|숙제를 했다|숙제를 할|숙제를 하고|숙제를 해
@@ -97,7 +99,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
     const VERBS = [["kaufen", "산다"], ["brauchen", "필요로 한다"], ["suchen", "찾는다"], ["sehen", "본다"], ["nehmen", "고른다"], ["haben", "가지고 있다"], ["finden", "찾았다"], ["möchten", "원한다"]];
     const items = [];
     N_ALL.forEach((n, i) => {
-      const [v, vko] = VERBS[i % VERBS.length];
+      const [v, vko] = BIG.has(n.de) ? [["suchen", "찾는다"], ["sehen", "본다"], ["finden", "찾았다"]][i % 3] : VERBS[i % VERBS.length];
       const p = persons[[0, 2, 3, 4, 1][i % 5]];
       const form = v === "möchten" ? ["möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"][p.k] : present(v)[p.k];
       const ko = `${p.ko} ${josa(n.ko, "을", "를")} ${vko}.`;
@@ -114,7 +116,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
     const items = [];
     N_ALL.forEach((n, i) => {
       const k = { m: "keinen", f: "keine", n: "kein" }[n.g];
-      items.push(choice(`Ich habe ___ ${n.de}.`, `나는 ${josa(n.ko, "이", "가")} 없다.`, k, ["nicht", "kein", "keine", "keinen"], `관사 없는/ein 명사 부정은 <b>kein</b>. 4격 ${GENKO[n.g]} → <b>${k}</b>`));
+      items.push(choice(BIG.has(n.de) ? `Hier gibt es ___ ${n.de}.` : `Ich habe ___ ${n.de}.`, `${BIG.has(n.de) ? "여기에는" : "나는"} ${josa(n.ko, "이", "가")} 없다.`, k, ["nicht", "kein", "keine", "keinen"], `관사 없는/ein 명사 부정은 <b>kein</b>. 4격 ${GENKO[n.g]} → <b>${k}</b>`));
     });
     const NICHT = [["Der Film ist ___ gut.", "그 영화는 좋지 않다."], ["Ich komme heute ___.", "나 오늘 안 와."], ["Das Wetter ist ___ schön.", "날씨가 좋지 않다."], ["Er schläft ___.", "그는 자고 있지 않다."], ["Wir arbeiten am Sonntag ___.", "우리는 일요일에 일하지 않는다."], ["Das ist ___ mein Handy.", "그건 내 휴대폰이 아니다."], ["Ich verstehe das ___.", "나는 그걸 이해 못 한다."], ["Sie wohnt ___ in Berlin.", "그녀는 베를린에 살지 않는다."], ["Der Kaffee ist ___ heiß.", "커피가 뜨겁지 않다."], ["Ich mag Fisch ___.", "나는 생선을 안 좋아한다."], ["Die Wohnung ist ___ teuer.", "그 집은 비싸지 않다."], ["Er spielt ___ gern Fußball.", "그는 축구를 즐겨 하지 않는다."], ["Ich kenne den Mann ___.", "나는 그 남자를 모른다."], ["Das Bild gefällt mir ___.", "그 그림이 마음에 안 든다."], ["Wir fahren ___ nach Hamburg.", "우리는 함부르크에 가지 않는다."], ["Das Museum ist heute ___ geöffnet.", "박물관은 오늘 열지 않는다."], ["Ich bin ___ müde.", "나는 피곤하지 않다."], ["Der Bus kommt ___ pünktlich.", "버스가 제시간에 오지 않는다."], ["Du hast ___ recht.", "네 말이 맞지 않아."], ["Ich finde die Idee ___ schlecht.", "그 아이디어가 나쁘다고 생각하지 않는다."], ["Sie kocht ___ gern.", "그녀는 요리를 즐기지 않는다."], ["Das Restaurant ist ___ weit.", "그 식당은 멀지 않다."], ["Ich habe das Buch ___ gelesen.", "나는 그 책을 읽지 않았다."], ["Er kommt ___ aus Österreich.", "그는 오스트리아 출신이 아니다."], ["Die Ausstellung ist ___ langweilig.", "그 전시는 지루하지 않다."], ["Ich trinke ___ viel Kaffee.", "나는 커피를 많이 마시지 않는다."], ["Wir gehen heute ___ aus.", "우리 오늘 외출 안 해."], ["Das Zimmer ist ___ groß.", "그 방은 크지 않다."], ["Ich warte ___ gern.", "나는 기다리는 걸 안 좋아한다."], ["Der Laptop funktioniert ___.", "노트북이 작동하지 않는다."]];
     NICHT.forEach(([q, ko]) => items.push(choice(q, ko, "nicht", ["kein", "keine", "keinen"], "동사·형용사·정관사/소유관사가 붙은 명사를 부정할 땐 <b>nicht</b>")));
@@ -133,7 +135,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
       return st;
     };
     const items = [];
-    N_ALL.forEach((n, i) => {
+    N_ALL.filter((n) => !BIG.has(n.de)).forEach((n, i) => {
       const [stem, ko] = OWN[i % OWN.length];
       const r1 = ending(stem, n.g, "nom");
       items.push(choice(`Das ist ___ ${n.de}.`, `이것은 ${ko} ${n.ko}이다.`, r1, [stem, stem + "e", stem + "en", stem + "er"].map((x) => x.replace("eueren", "euren").replace("euere", "eure")), `${stem}- + ${GENKO[n.g]} 1격 → <b>${r1}</b> (ein처럼 변해요)`));
@@ -162,7 +164,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
       const m = mk[(i + j) % mk.length];
       const [f, kof] = M[m];
       const right = f[p.k];
-      const ko = `${p.ko} ${kof(ph)}.`;
+      const ko = `${p.ko} ${/^(나|우리)는/.test(p.ko) ? kof(ph).replace("싶어 한다", "싶다") : kof(ph)}.`;
       if ((i * 7 + j) % 3 === 0) {
         const s = sent(`${p.de} ${right} ${ph.de} ${ph.v}.`);
         const w1 = sent(`${p.de} ${right} ${ph.v} ${ph.de}.`), w2 = sent(`${p.de} ${present(ph.v)[p.k]} ${ph.de} ${m}.`), w3 = sent(`${p.de} ${ph.de} ${right} ${ph.v}.`);
@@ -262,7 +264,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
     const PK = { in: "안", auf: "위", unter: "아래", neben: "옆", hinter: "뒤", vor: "앞", an: "", über: "위쪽" };
     const contract = (p, art) => (p === "in" && art === "dem" ? "im" : p === "in" && art === "das" ? "ins" : p === "an" && art === "dem" ? "am" : p === "an" && art === "das" ? "ans" : `${p} ${art}`);
     const PL = [["in", ["Schrank", "Kühlschrank", "Küche", "Zimmer", "Garten", "Park", "Tasche", "Rucksack"]], ["auf", ["Tisch", "Stuhl", "Bett", "Sofa", "Regal", "Bank"]], ["unter", ["Tisch", "Stuhl", "Bett", "Sofa", "Bank"]], ["neben", ["Tisch", "Schrank", "Tür", "Fenster", "Lampe", "Regal", "Sofa"]], ["hinter", ["Tür", "Schrank", "Sofa", "Haus", "Vase"]], ["vor", ["Tür", "Fenster", "Haus", "Museum", "Kino"]], ["an", ["Wand", "Tür", "Fenster"]], ["über", ["Tisch", "Sofa", "Bett"]]];
-    const WO = [["Die Katze liegt {P}.", "고양이가 {K} 누워 있다.", "dat"], ["Das Buch ist {P}.", "책은 {K} 있다.", "dat"], ["Meine Brille liegt {P}.", "내 안경은 {K} 놓여 있다.", "dat"], ["Wir warten {P}.", "우리는 {K} 기다린다.", "dat"]];
+    const WO = [["Die Katze liegt {P}.", "고양이가 {K} 누워 있다.", "dat"], ["Das Buch ist {P}.", "책은 {K} 있다.", "dat"], ["Meine Brille liegt {P}.", "내 안경은 {K} 놓여 있다.", "dat"], ["Wir warten {P}.", "우리는 {K}서 기다린다.", "dat"]];
     const WOHIN = [["Ich lege das Buch {P}.", "나는 책을 {K} 놓는다.", "akk"], ["Die Katze springt {P}.", "고양이가 {K} 뛰어오른다(들어간다).", "akk"], ["Er stellt die Vase {P}.", "그는 꽃병을 {K} 세워 둔다.", "akk"], ["Ich hänge das Bild {P}.", "나는 그림을 {K} 건다.", "akk"]];
     const items = [];
     PL.forEach(([p, list]) => list.forEach((nm, i) => {
@@ -315,7 +317,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
 
   /* ===== komparativ ===== */
   {
-    const A = [["groß", "größer", "größten", "크다"], ["klein", "kleiner", "kleinsten", "작다"], ["alt", "älter", "ältesten", "나이가 많다(오래되다)"], ["jung", "jünger", "jüngsten", "젊다"], ["gut", "besser", "besten", "좋다"], ["teuer", "teurer", "teuersten", "비싸다"], ["billig", "billiger", "billigsten", "싸다"], ["hoch", "höher", "höchsten", "높다"], ["schnell", "schneller", "schnellsten", "빠르다"], ["langsam", "langsamer", "langsamsten", "느리다"], ["warm", "wärmer", "wärmsten", "따뜻하다"], ["kalt", "kälter", "kältesten", "춥다"], ["lang", "länger", "längsten", "길다"], ["kurz", "kürzer", "kürzesten", "짧다"], ["stark", "stärker", "stärksten", "강하다"], ["schön", "schöner", "schönsten", "아름답다"], ["nah", "näher", "nächsten", "가깝다"], ["interessant", "interessanter", "interessantesten", "흥미롭다"], ["schwer", "schwerer", "schwersten", "어렵다(무겁다)"], ["leicht", "leichter", "leichtesten", "쉽다"], ["laut", "lauter", "lautesten", "시끄럽다"], ["dunkel", "dunkler", "dunkelsten", "어둡다"], ["hell", "heller", "hellsten", "밝다"], ["gesund", "gesünder", "gesündesten", "건강하다"], ["klug", "klüger", "klügsten", "똑똑하다"], ["arm", "ärmer", "ärmsten", "가난하다"], ["voll", "voller", "vollsten", "가득하다"], ["weit", "weiter", "weitesten", "멀다"]];
+    const A = [["groß", "größer", "größten", "크다"], ["klein", "kleiner", "kleinsten", "작다"], ["alt", "älter", "ältesten", "오래됐다"], ["jung", "jünger", "jüngsten", "젊다"], ["gut", "besser", "besten", "좋다"], ["teuer", "teurer", "teuersten", "비싸다"], ["billig", "billiger", "billigsten", "싸다"], ["hoch", "höher", "höchsten", "높다"], ["schnell", "schneller", "schnellsten", "빠르다"], ["langsam", "langsamer", "langsamsten", "느리다"], ["warm", "wärmer", "wärmsten", "따뜻하다"], ["kalt", "kälter", "kältesten", "춥다"], ["lang", "länger", "längsten", "길다"], ["kurz", "kürzer", "kürzesten", "짧다"], ["stark", "stärker", "stärksten", "강하다"], ["schön", "schöner", "schönsten", "아름답다"], ["nah", "näher", "nächsten", "가깝다"], ["interessant", "interessanter", "interessantesten", "흥미롭다"], ["schwer", "schwerer", "schwersten", "어렵다(무겁다)"], ["leicht", "leichter", "leichtesten", "쉽다"], ["laut", "lauter", "lautesten", "시끄럽다"], ["dunkel", "dunkler", "dunkelsten", "어둡다"], ["hell", "heller", "hellsten", "밝다"], ["gesund", "gesünder", "gesündesten", "건강하다"], ["klug", "klüger", "klügsten", "똑똑하다"], ["voll", "voller", "vollsten", "가득하다"], ["weit", "weiter", "weitesten", "멀다"]];
     const PAIRS = [["Berlin", "Bonn", "베를린", "본"], ["mein Bruder", "ich", "내 형제", "나"], ["der Zug", "der Bus", "기차", "버스"], ["Tee", "Kaffee", "차", "커피"], ["dieses Bild", "das andere", "이 그림", "다른 것"], ["der Sommer", "der Frühling", "여름", "봄"], ["meine Wohnung", "deine", "내 집", "네 집"], ["Deutsch", "Englisch", "독일어", "영어"]];
     const items = [];
     A.forEach(([b, c, s, ko], i) => {

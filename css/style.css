@@ -1716,7 +1716,7 @@ body.in-quiz.kb-typing.kb-open .view { top: calc(var(--vvt, 0px) + 56px); height
 .dict-ex > .keep-btn, .f-cm > .keep-btn { top: 0; right: 0; }
 .bub.has-keep { padding-right: 40px !important; }
 .msg.me .bub > .keep-btn { color: #ffffff8c; } .msg.me .bub > .keep-btn.on { color: #FFB59E; }
-.f-kp { height: 0; } .f-kp > .keep-btn { top: -23px; right: 8px; height: 22px; }
+.f-kp { height: 0; } .f-kp > .keep-btn { top: -28px; right: 8px; height: 32px; }
 .f-cm .keep-btn { width: 28px; height: 28px; }
 .f-cm .keep-btn svg { width: 15px; height: 15px; }
 

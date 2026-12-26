@@ -140,7 +140,7 @@ window.GG = (function () {
     ["arriver", "à la gare", "역에 도착한다", "역에 도착했다", "역에 도착할 것이다", "역에 도착하곤 했다"],
     ["rentrer", "tard", "늦게 집에 온다", "늦게 집에 왔다", "늦게 집에 올 것이다", "늦게 집에 오곤 했다"],
     ["sortir", "avec des amis", "친구들과 놀러 나간다", "친구들과 놀러 나갔다", "친구들과 놀러 나갈 것이다", "친구들과 놀러 나가곤 했다"],
-    ["rester", "à la maison", "집에 있는다", "집에 있었다", "집에 있을 것이다", "집에 있곤 했다"],
+    ["rester", "à la maison", "집에 머문다", "집에 있었다", "집에 있을 것이다", "집에 있곤 했다"],
     ["dessiner", "un portrait", "초상화를 그린다", "초상화를 그렸다", "초상화를 그릴 것이다", "초상화를 그리곤 했다"],
     ["visiter", "le Louvre", "루브르를 방문한다", "루브르를 방문했다", "루브르를 방문할 것이다", "루브르를 방문하곤 했다"],
     ["jouer", "du piano", "피아노를 친다", "피아노를 쳤다", "피아노를 칠 것이다", "피아노를 치곤 했다"],
@@ -211,7 +211,7 @@ window.GG = (function () {
     MASS.forEach((m) => {
       const a = partArt(m).trim();
       items.push(choice(`Je voudrais ___${m.v ? "" : " "}${m.fr}.`.replace("___ ", "___ "), `${m.ko} 좀 주세요.`, a, ["du", "de la", "de l'", "des"].filter((x) => x !== a), `셀 수 없는 것의 '약간' → 부분관사 · ${m.v ? "모음 앞 → de l'" : m.g === "m" ? "남성 → du" : "여성 → de la"}`));
-      items.push(choice(`Je ne veux pas ___${m.v ? "" : " "}${m.fr}.`, `${m.ko}는 원하지 않아요.`, m.v ? "d'" : "de", [m.v ? "de l'" : a, "pas", m.v ? "de" : "d'"], "부정문에서 부분관사·un/une/des → <b>de (d')</b>"));
+      items.push(choice(`Je ne veux pas ___${m.v ? "" : " "}${m.fr}.`, `${josa(m.ko, "은", "는")} 원하지 않아요.`, m.v ? "d'" : "de", [m.v ? "de l'" : a, "pas", m.v ? "de" : "d'"], "부정문에서 부분관사·un/une/des → <b>de (d')</b>"));
       items.push(choice(`J'aime ___${m.v ? "" : " "}${m.fr}.`, `나는 ${josa(m.ko, "을", "를")} 좋아한다. (일반적으로)`, defArt(m).trim(), [a, "un", "des"], "좋아하다·싫어하다 + <b>정관사</b> (그것 전반)"));
     });
     add("fr-articles", take(items.map((x) => (x.q = x.q.replace("___  ", "___ "), x)), 170));

@@ -42,7 +42,7 @@
         const be = sv(p, IRR["être"].p[p.k]);
         const art = p.pl ? "des" : p.g === "f" ? "une" : "un";
         if ((i + j) % 2 === 0) items.push(choice("___", `${p.ko} ${ko}${josa(ko, "이다", "다").slice(ko.length)}.`, cap(`${be} ${job}.`), [cap(`${be} ${art} ${job}.`), cap(`${be} ${p.pl ? "les" : p.g === "f" ? "la" : "le"} ${job}.`), cap(`${be} de ${job}.`)], `être + 직업 → <b>관사 없이</b>: ${be} ${job}`));
-        else if (!p.pl) items.push(choice("___", `그 사람은 ${josa(ko, "이에요", "예요")}. (C'est 로)`, `C'est ${p.g === "f" ? "une" : "un"} ${p.g === "f" ? f : m}.`, [`C'est ${p.g === "f" ? f : m}.`, `C'est de ${m}.`, `Il est un ${m}.`], `<b>c'est</b> 뒤에는 관사가 필요해요 → C'est ${p.g === "f" ? "une" : "un"} ${p.g === "f" ? f : m}`));
+        else if (!p.pl) items.push(choice("___", `그 사람은 ${josa(ko, "이에요", "예요")}. (C'est로)`, `C'est ${p.g === "f" ? "une" : "un"} ${p.g === "f" ? f : m}.`, [`C'est ${p.g === "f" ? f : m}.`, `C'est de ${m}.`, `Il est un ${m}.`], `<b>c'est</b> 뒤에는 관사가 필요해요 → C'est ${p.g === "f" ? "une" : "un"} ${p.g === "f" ? f : m}`));
       });
       items.push(write(`Mon frère est ___. (${ko})`, `우리 형은 ${josa(ko, "이에요", "예요")}.`, m, `être + 직업은 관사 없이 → <b>${m}</b>`));
     });
@@ -298,7 +298,7 @@
       ["le train est en retard", "je prends un taxi", "j'arrive à l'heure", "기차가 늦어서 택시를 탄다", "기차가 늦었는데도 제시간에 도착한다"],
       ["la robe est chère", "je ne l'achète pas", "je l'achète", "원피스가 비싸서 안 산다", "원피스가 비싸지만 산다"],
       ["ma sœur adore peindre", "elle va aux Beaux-Arts", "elle n'a pas de pinceaux", "언니는 그림 그리기를 아주 좋아해서 미대에 간다", "언니는 그림 그리기를 아주 좋아하지만 붓이 없다"],
-      ["le temps est mauvais", "nous restons à l'intérieur", "nous faisons une promenade", "날씨가 나빠서 실내에 있는다", "날씨가 나쁜데도 산책을 한다"],
+      ["le temps est mauvais", "nous restons à l'intérieur", "nous faisons une promenade", "날씨가 나빠서 실내에 머문다", "날씨가 나쁜데도 산책을 한다"],
       ["ce quartier est calme", "beaucoup de familles habitent ici", "il est près du centre", "이 동네는 조용해서 가족이 많이 산다", "이 동네는 조용한데 시내와 가깝다"],
       ["je n'ai pas d'argent", "je ne pars pas en vacances", "je vais au concert", "돈이 없어서 휴가를 못 간다", "돈이 없지만 콘서트에 간다"],
       ["Marie travaille beaucoup", "elle réussit", "elle n'est jamais fatiguée", "마리는 일을 많이 해서 성공한다", "마리는 일을 많이 하는데도 절대 지치지 않는다"],
@@ -450,11 +450,12 @@
     const items = [];
     PHR.forEach(([v, c, k1, k2, k3], i) => {
       const p = P[i % P.length], p2 = P[(i + 4) % P.length];
+      const IN = ["rester", "travailler", "dormir", "regarder", "lire", "cuisiner", "étudier", "écouter"].includes(v), W = IN ? "mauvais" : "beau", WK = IN ? "나쁘" : "좋으"; // 집에서 하는 일은 날씨가 나쁠 때
       const cp = condPasse(v, p), cpres = conditionnel(v)[p.k], fu = futur(v)[p.k], pq = pqp(v, p);
-      const opts3 = [sv(p, cpres), sv(p, pq), sv(p, futur(v)[p.k])].map(cap);
-      items.push(choice(`S'il avait fait beau, ___ ${c}.`, `날씨가 좋았다면 ${p.ko} ${k2.replace(/다$/, "을 텐데")}.`, cap(sv(p, cp)), opts3, `Si + 대과거 → <b>조건법 과거</b> (${auxOf(v) === "être" ? "être" : "avoir"} 조건법 + 과거분사)`));
-      if (!STATE.has(v)) items.push(choice(`S'il faisait beau, ___ ${c}.`, `날씨가 좋으면 ${p2.ko} ${tende(k3)}.`, cap(sv(p2, conditionnel(v)[p2.k])), [sv(p2, futur(v)[p2.k]), sv(p2, condPasse(v, p2)), sv(p2, imparfait(v)[p2.k])].map(cap), "Si + 반과거 → <b>조건법 현재</b> (현재 사실 반대·상상)"));
-      if (i % 2 === 0) items.push(choice(`S'il fait beau, ___ ${c}.`, `날씨가 좋으면 ${p.ko} ${k3}.`, cap(sv(p, fu)), [sv(p, cpres), sv(p, cp), sv(p, present(v)[p.k] + "ait")].map(cap).slice(0, 3), "Si + 현재 → <b>단순미래</b> (실제 가능한 조건)"));
+      const opts3 = [sv(p, cpres), sv(p, pq), sv(p, futur(v)[p.k])];
+      items.push(choice(`S'il avait fait ${W}, ___ ${c}.`, `날씨가 ${IN ? "나빴" : "좋았"}다면 ${p.ko} ${k2.replace(/다$/, "을 텐데")}.`, sv(p, cp), opts3, `Si + 대과거 → <b>조건법 과거</b> (${auxOf(v) === "être" ? "être" : "avoir"} 조건법 + 과거분사)`));
+      if (!STATE.has(v)) items.push(choice(`S'il faisait ${W}, ___ ${c}.`, `날씨가 ${WK}면 ${p2.ko} ${tende(k3)}.`, sv(p2, conditionnel(v)[p2.k]), [sv(p2, futur(v)[p2.k]), sv(p2, condPasse(v, p2)), sv(p2, imparfait(v)[p2.k])], "Si + 반과거 → <b>조건법 현재</b> (현재 사실 반대·상상)"));
+      if (i % 2 === 0) items.push(choice(`S'il fait ${W}, ___ ${c}.`, `날씨가 ${WK}면 ${p.ko} ${k3}.`, sv(p, fu), [sv(p, cpres), sv(p, cp), sv(p, present(v)[p.k] + "ait")].slice(0, 3), "Si + 현재 → <b>단순미래</b> (실제 가능한 조건)"));
       // 후회: aurais dû
       const dev = conditionnel("avoir")[p2.k];
       items.push(choice(`___ ${c}.`, `${p2.ko} ${aeo(k2)}야 했는데.`, cap(sv(p2, dev)) + " dû " + v, [cap(sv(p2, conditionnel("devoir")[p2.k])) + " " + v, cap(sv(p2, imparfait("avoir")[p2.k])) + " dû " + v, cap(sv(p2, dev)) + " " + pp(v)], "후회 '~했어야 했는데' → <b>avoir 조건법 + dû + 동사원형</b>"));

@@ -116,7 +116,7 @@ window.GG = (function () {
     ["takarít", "", "L", "otthon", "집에서 청소한다"], ["segít", "", "L", "a szomszédnak", "이웃을 돕는다"], ["fizet", "", "", "kártyával", "카드로 계산한다"],
     ["fut", "", "", "a parkban", "공원에서 달린다"], ["kap", "", "", "egy ajándékot", "선물을 받는다"], ["küld", "", "L", "egy e-mailt", "이메일을 보낸다"],
     ["ért", "", "L", "egy kicsit", "조금 알아듣는다"], ["tanít", "", "L", "angolt", "영어를 가르친다"], ["énekel", "", "", "egy dalt", "노래를 부른다"],
-    ["táncol", "", "", "a buliban", "파티에서 춤춘다"], ["rajzol", "", "", "egy képet", "그림을 그린다"], ["fest", "", "L", "egy képet", "그림(물감)을 그린다"],
+    ["táncol", "", "", "a buliban", "파티에서 춤춘다"], ["rajzol", "", "", "egy képet", "그림을 그린다"], ["fest", "", "L", "egy képet", "물감으로 그림을 그린다"],
     ["csinál", "", "", "házi feladatot", "숙제를 한다"], ["mos", "", "S", "kezet", "손을 씻는다"], ["hoz", "", "S", "virágot", "꽃을 가져온다"],
     ["vesz", "", "S", "kenyeret", "빵을 산다"], ["ebédel", "", "", "a menzán", "구내식당에서 점심을 먹는다"],
   ];
@@ -213,6 +213,11 @@ window.GG = (function () {
     ["kulcs", "열쇠", "kulcsot", "kulcsok"], ["füzet", "공책", "füzetet", "füzetek"], ["térkép", "지도", "térképet", "térképek"], ["jegy", "표", "jegyet", "jegyek"],
     ["bolt", "가게", "boltot", "boltok"], ["kert", "정원", "kertet", "kertek"], ["lakás", "아파트", "lakást", "lakások"], ["madár", "새", "madarat", "madarak"],
   ].map(([hu, ko, acc, pl]) => ({ hu, ko, acc, pl }));
+  const PEOPLE = ["barát", "gyerek", "tanár", "diák", "orvos", "lány", "fiú", "testvér", "nő", "férfi", "ember", "szomszéd", "vendég"], ANIMAL = ["kutya", "macska", "madár", "hal", "ló"];
+  const PLACES = ["ház", "szoba", "ablak", "ajtó", "bolt", "kert", "lakás", "étterem", "iskola", "város", "utca", "park", "szálloda", "múzeum", "busz", "vonat", "autó", "bicikli", "asztal", "szék", "híd", "fa", "film"];
+  const FOOD = ["alma", "kenyér", "tojás", "sajt", "gyümölcs"];
+  const THING = (n) => ![...PEOPLE, ...ANIMAL, ...PLACES].includes(n.hu); // 달라고 하거나 책상에 둘 수 있는 것
+  const cnt = (n) => (PEOPLE.includes(n.hu) ? "명" : ANIMAL.includes(n.hu) ? "마리" : "개");
   const accWrong = (n) => uniq([n.hu, n.hu + "t", n.hu + "at", n.hu + "et", n.hu + "ot", n.hu + "öt", len(n.hu) + "t"]).filter((x) => x !== n.acc);
   const plWrong = (n) => uniq([n.hu + "k", n.hu + "ok", n.hu + "ek", n.hu + "ak", n.hu + "ök", len(n.hu) + "k"]).filter((x) => x !== n.pl);
 
@@ -221,16 +226,15 @@ window.GG = (function () {
     const items = [];
     const FR = [["Kérek egy ___.", "~ 하나 주세요."], ["Látok egy ___.", "~이 보인다."], ["Veszek egy ___.", "~을 하나 산다."], ["Keresek egy ___.", "~을 찾고 있다."], ["Van egy ___?", ""]];
     N.forEach((n, i) => {
-      const [q, k] = FR[i % 4];
-      const ko = k.replace("~", n.ko).replace("~을", josa(n.ko, "을", "를")).replace("~이", josa(n.ko, "이", "가"));
-      const kk = { 0: `${n.ko} 하나 주세요.`, 1: `${josa(n.ko, "이", "가")} 하나 보인다.`, 2: `${josa(n.ko, "을", "를")} 하나 산다.`, 3: `${josa(n.ko, "을", "를")} 찾고 있다.` }[i % 4];
+      const fi = !THING(n) ? 1 : i % 4, [q] = FR[fi]; // 사람·동물·장소는 "보인다"로
+      const kk = { 0: `${n.ko} 하나 주세요.`, 1: `${josa(n.ko, "이", "가")} 보인다.`, 2: `${josa(n.ko, "을", "를")} 하나 산다.`, 3: `${josa(n.ko, "을", "를")} 찾고 있다.` }[fi];
       items.push(choice(q, kk, n.acc, accWrong(n), `목적어 → <b>-t</b>: ${n.hu} → <b>${n.acc}</b>${/[ae]$/.test(n.hu) ? " (a/e로 끝나면 á/é로 길어져요)" : n.acc.length > n.hu.length + 1 ? " (연결 모음이 들어가요)" : ""}`));
       items.push(choice(`Szeretem a ___.`.replace("a ___", /^[aáeéiíoóöőuúüű]/.test(n.hu) ? "az ___" : "a ___"), `나는 그 ${josa(n.ko, "을", "를")} 좋아한다.`, n.acc, accWrong(n), `${n.hu} → <b>${n.acc}</b>`));
-      if (i % 2 === 0) items.push(write(`Kérem ${/^[aáeéiíoóöőuúüű]/.test(n.hu) ? "az" : "a"} ___! (${n.hu})`, `그 ${josa(n.ko, "을", "를")} 주세요!`, n.acc, `${n.hu} → <b>${n.acc}</b>`));
+      if (i % 2 === 0 && THING(n)) items.push(write(`Kérem ${/^[aáeéiíoóöőuúüű]/.test(n.hu) ? "az" : "a"} ___! (${n.hu})`, `그 ${josa(n.ko, "을", "를")} 주세요!`, n.acc, `${n.hu} → <b>${n.acc}</b>`));
     });
     // 이 문장에 목적격이 필요한가?
     [["Ez egy ___.", "이건 ~이다.", 0], ["Hol van a ___?", "~은 어디 있어?", 0], ["Nem látom a ___.", "~이 안 보인다.", 1], ["Itt van egy ___.", "여기 ~이 있다.", 0], ["Megeszem a ___.", "~을 먹어 치운다.", 1]].forEach(([q, k, acc], fi) => {
-      N.filter((_, i) => i % 5 === fi).slice(0, 4).forEach((n) => {
+      (fi === 4 ? N.filter((n) => FOOD.includes(n.hu)) : N.filter((_, i) => i % 5 === fi)).slice(0, 4).forEach((n) => {
         const r = acc ? n.acc : n.hu;
         const art = /^[aáeéiíoóöőuúüű]/.test(n.hu) ? "az" : "a";
         items.push(choice(q.replace("a ___", art + " ___"), k.replace("~은", josa(n.ko, "은", "는")).replace("~이", josa(n.ko, "이", "가")).replace("~을", josa(n.ko, "을", "를")).replace("~", n.ko), r, [acc ? n.hu : n.acc, ...accWrong(n)], acc ? `목적어 → <b>${n.acc}</b>` : `주어·보어는 <b>-t 없이</b>: ${n.hu}`));
@@ -244,16 +248,17 @@ window.GG = (function () {
     const items = [];
     N.forEach((n, i) => {
       const art = /^[aáeéiíoóöőuúüű]/.test(n.hu) ? "Az" : "A";
-      items.push(choice(`Ezek ___.`, `이것들은 ${n.ko}들이다.`, n.pl, plWrong(n), `복수 → <b>-k</b>: ${n.hu} → <b>${n.pl}</b>`));
+      items.push(choice(`Ezek ___.`, `${PEOPLE.includes(n.hu) ? "이 사람들은" : "이것들은"} ${n.ko}들이다.`, n.pl, plWrong(n), `복수 → <b>-k</b>: ${n.hu} → <b>${n.pl}</b>`));
       items.push(choice(`Hol vannak ${art.toLowerCase()} ___?`, `${n.ko}들은 어디 있어?`, n.pl, plWrong(n), `${n.hu} → <b>${n.pl}</b> (주어가 복수 → 동사도 vannak)`));
-      if (i % 2) items.push(write(`${art} ___ az asztalon vannak. (${n.hu})`, `${n.ko}들은 책상 위에 있다.`, n.pl, `${n.hu} → <b>${n.pl}</b>`));
+      if (i % 2) items.push(write(`${art} ___ ${THING(n) ? "az asztalon" : "itt"} vannak. (${n.hu})`, `${n.ko}들은 ${THING(n) ? "책상 위에" : "여기"} 있다.`, n.pl, `${n.hu} → <b>${n.pl}</b>`));
     });
     // 술어 형용사도 복수
     const ADJ = [["nagy", "nagyok", "크다"], ["kicsi", "kicsik", "작다"], ["szép", "szépek", "예쁘다"], ["új", "újak", "새것이다"], ["régi", "régiek", "오래됐다"], ["drága", "drágák", "비싸다"], ["olcsó", "olcsók", "싸다"], ["piros", "pirosak", "빨갛다"],
       ["fehér", "fehérek", "하얗다"], ["fekete", "feketék", "까맣다"], ["jó", "jók", "좋다"], ["rossz", "rosszak", "나쁘다"], ["magas", "magasak", "키가 크다"], ["fiatal", "fiatalok", "젊다"], ["okos", "okosak", "똑똑하다"], ["kedves", "kedvesek", "친절하다"],
       ["fáradt", "fáradtak", "피곤하다"], ["éhes", "éhesek", "배고프다"], ["meleg", "melegek", "따뜻하다"], ["hideg", "hidegek", "차갑다"], ["finom", "finomak", "맛있다"], ["érdekes", "érdekesek", "재미있다"], ["gyors", "gyorsak", "빠르다"], ["tiszta", "tiszták", "깨끗하다"]];
     ADJ.forEach(([sg, pl, ko], i) => {
-      const n = N[(i * 3) % N.length], art = /^[aáeéiíoóöőuúüű]/.test(n.hu) ? "Az" : "A";
+      const fit = /^(magas|fiatal|okos|kedves|fáradt)$/.test(sg) ? (x) => PEOPLE.includes(x.hu) : sg === "éhes" ? (x) => PEOPLE.includes(x.hu) || ANIMAL.includes(x.hu) : /^(finom|meleg|hideg)$/.test(sg) ? (x) => FOOD.includes(x.hu) : sg === "gyors" ? (x) => ["busz", "vonat", "autó", "bicikli"].includes(x.hu) : sg === "érdekes" ? (x) => ["könyv", "film", "múzeum", "város", "újság", "levél"].includes(x.hu) : (x) => THING(x) && !FOOD.includes(x.hu);
+      const NF = N.filter(fit), n = NF[(i * 3) % NF.length], art = /^[aáeéiíoóöőuúüű]/.test(n.hu) ? "Az" : "A";
       items.push(choice(`${art} ${n.pl} ___.`, `${n.ko}들이 ${ko}.`, pl, uniq([sg, sg + "k", sg + "ek", sg + "ak", sg + "ok"]).filter((x) => x !== pl), `주어가 복수면 술어 형용사도 복수: <b>${pl}</b>`));
       items.push(choice(`Ezek ___ ${n.pl}.`, `이것들은 ${ko.replace(/다$/, "ㄴ")} ${n.ko}들이다.`.replace("ㄴ", ""), sg, [pl, sg + "ek", sg + "ak"].filter((x) => x !== sg), `명사 <b>앞</b> 형용사는 바뀌지 않아요: <b>${sg}</b> ${n.pl}`));
     });
@@ -349,8 +354,8 @@ window.GG = (function () {
     // 수사 뒤에는 단수!
     N.forEach((n, i) => {
       const k = [2, 3, 4, 5, 6, 10, 20][i % 7], w = k === 2 ? "két" : num(k);
-      items.push(choice(`Itt van ${w} ___.`, `여기 ${n.ko} ${k}개가 있다.`, n.hu, [n.pl, n.acc, n.hu + "k"].filter((x) => x !== n.hu), `숫자 뒤의 명사는 <b>단수</b>: ${w} <b>${n.hu}</b> (${n.pl} ✗)`));
-      if (i % 3 === 0) items.push(choice(`Hány ___ van itt?`, `여기 ${n.ko} 몇 개 있어?`, n.hu, [n.pl, n.acc].filter((x) => x !== n.hu), `hány(몇) 뒤에도 <b>단수</b>: hány <b>${n.hu}</b>`));
+      items.push(choice(`Itt van ${w} ___.`, `여기 ${n.ko} ${k}${cnt(n)}${cnt(n) === "개" || cnt(n) === "마리" ? "가" : "이"} 있다.`, n.hu, [n.pl, n.acc, n.hu + "k"].filter((x) => x !== n.hu), `숫자 뒤의 명사는 <b>단수</b>: ${w} <b>${n.hu}</b> (${n.pl} ✗)`));
+      if (i % 3 === 0 && !["víz", "kávé", "tea", "bor", "sör", "tej", "pénz"].includes(n.hu)) items.push(choice(`Hány ___ van itt?`, `여기 ${n.ko} 몇 ${cnt(n)} 있어?`, n.hu, [n.pl, n.acc].filter((x) => x !== n.hu), `hány(몇) 뒤에도 <b>단수</b>: hány <b>${n.hu}</b>`));
     });
     // két vs kettő
     [["Kérek ___ kávét.", "커피 두 잔 주세요.", "két"], ["– Hány alma van? – ___.", "사과 몇 개 있어? – 두 개.", "kettő"], ["___ jegyet kérek.", "표 두 장 주세요.", "Két"], ["Egy, ___, három!", "하나, 둘, 셋!", "kettő"], ["___ testvérem van.", "나는 형제가 둘 있다.", "Két"], ["A szoba száma ___.", "방 번호는 2번이다.", "kettő"]].forEach(([q, ko, r]) => {
@@ -383,9 +388,10 @@ window.GG = (function () {
       items.push(choice(`___ ${rest}.`, ko, r, ["Nem", "Nem van", r === "Nincs" ? "Nincsenek" : "Nincs"], `'없다' → <b>${r}</b>`));
     });
     // 동사 부정: nem 은 동사 바로 앞
+    const NEG = (k) => (/줄 안다$/.test(k) ? k.replace(/안다$/, "모른다") : /[^가-힣]?산다$/.test(k) ? k.replace(/산다$/, "살지 않는다") : /만든다$/.test(k) ? k.replace(/만든다$/, "만들지 않는다") : /는다$/.test(k) ? k.replace(/는다$/, "지 않는다") : k.replace(/([가-힣])다$/, (m, c) => ((c.charCodeAt(0) - 44032) % 28 === 4 ? String.fromCharCode(c.charCodeAt(0) - 4) : c) + "지 않는다"));
     VB.slice(0, 18).forEach((v, i) => {
       const f = conj(v), p = P6[i % 6];
-      items.push(choice(`${cap(p.hu)} ___ ${v[3]}.`, `${p.ko} ${v[4].replace(/다$/, "지 않는다").replace("는지 않는다", "지 않는다").replace(/ㄴ다$/, "")}`.replace(/(\S+)지 않는다$/, "$1지 않는다") + "", `nem ${f[p.k]}`, [`${f[p.k]} nem`, `nincs ${f[p.k]}`, `ne ${f[p.k]}`], "부정 → <b>nem</b>을 동사 <b>바로 앞</b>에"));
+      items.push(choice(`${cap(p.hu)} ___ ${v[3]}.`, `${p.ko} ${NEG(v[4])}.`, `nem ${f[p.k]}`, [`${f[p.k]} nem`, `nincs ${f[p.k]}`, `ne ${f[p.k]}`], "부정 → <b>nem</b>을 동사 <b>바로 앞</b>에"));
     });
     // 의문사
     const QW = [

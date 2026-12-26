@@ -18,7 +18,7 @@
       const wr = [(s ? HATTE : WAR)[p.k], (s ? IST : HAT)[p.k], s ? "wurde" : "hätte"];
       const t = (i + j) % 3;
       if (t === 0) items.push(choice(cap(`${p.de} ___ schon ${ph.de} ${v.pc}, als ich ankam.`), `내가 도착했을 때 ${p.ko} 이미 ${ph.past}.`, r, wr, e));
-      else if (t === 1) items.push(choice(cap(`Nachdem ${p.de} ${ph.de} ${v.pc} ___, ${preterite("gehen")[p.k]} ${PRON[i]} nach Hause.`), `${p.ko} ${stemPast(ph.past)}던 뒤에 집에 갔다.`, r, wr, `nachdem 절 안에서는 과거완료, 동사는 끝 → <b>${r}</b>`));
+      else if (t === 1 && ph.v !== "bleiben") items.push(choice(cap(`Nachdem ${p.de} ${ph.de} ${v.pc} ___, ${preterite("gehen")[p.k]} ${PRON[i]} nach Hause.`), `${p.ko} ${ph.adn.replace(/을$/, "은").replace(/(.)$/, (c) => ((c.charCodeAt(0) - 0xac00) % 28 === 8 ? String.fromCharCode(c.charCodeAt(0) - 4) : c)).replace(/돕은|도운$/, "도운")} 뒤에 집에 갔다.`, r, wr, `nachdem 절 안에서는 과거완료, 동사는 끝 → <b>${r}</b>`));
       else items.push(write(cap(`${p.de} ${r} schon ${ph.de} ___. (${ph.v})`), `${p.ko} 이미 ${ph.past}. (과거완료)`, v.pc, `${ph.v}의 과거분사 → <b>${v.pc}</b>`));
     }));
     add("plusquam", take(items, 160));
@@ -26,18 +26,27 @@
 
   /* ===== passiv-modal ===== */
   {
-    const OBJ = [["Das Formular", "heute ausgefüllt", "서류를 오늘 작성", 0], ["Die Rechnung", "bis Freitag bezahlt", "계산서를 금요일까지 지불", 0], ["Der Antrag", "online gestellt", "신청을 온라인으로", 0], ["Das Zimmer", "noch aufgeräumt", "방을 아직 치워야(치움)", 0], ["Die Fenster", "jede Woche geputzt", "창문을 매주 닦음", 1], ["Die Bilder", "vorsichtig verpackt", "그림들을 조심히 포장", 1], ["Das Paket", "persönlich abgeholt", "소포를 직접 찾아옴", 0], ["Der Müll", "richtig getrennt", "쓰레기를 제대로 분리", 0], ["Die Hausaufgaben", "bis morgen gemacht", "숙제를 내일까지 함", 1], ["Das Auto", "schnell repariert", "차를 빨리 수리", 0], ["Die Tür", "nachts abgeschlossen", "밤에 문을 잠금", 0], ["Der Text", "ins Englische übersetzt", "글을 영어로 번역", 0], ["Die Ausstellung", "verschoben", "전시를 연기", 0], ["Die Werke", "nicht berührt", "작품을 만지지 않음", 1], ["Das Problem", "sofort gelöst", "문제를 바로 해결", 0], ["Die Gäste", "am Bahnhof abgeholt", "손님들을 역에서 픽업", 1], ["Der Termin", "telefonisch vereinbart", "약속을 전화로 잡음", 0], ["Die Daten", "sicher gespeichert", "데이터를 안전하게 저장", 1], ["Das Essen", "warm serviert", "음식을 따뜻하게 서빙", 0], ["Die Pflanzen", "regelmäßig gegossen", "식물에 규칙적으로 물을 줌", 1], ["Der Vertrag", "noch unterschrieben", "계약서에 아직 서명", 0], ["Die Präsentation", "gut vorbereitet", "발표를 잘 준비", 0]];
+    const OBJ = [["Das Formular", "heute ausgefüllt", "서류를 [오늘 ]작성하", 0], ["Die Rechnung", "bis Freitag bezahlt", "계산서를 [금요일까지 ]지불하", 0], ["Der Antrag", "online gestellt", "신청을 온라인으로 하", 0], ["Das Zimmer", "noch aufgeräumt", "방을 [마저 ]치우/치워/치울", 0], ["Die Fenster", "jede Woche geputzt", "창문을 [매주 ]닦/닦아/닦을", 1], ["Die Bilder", "vorsichtig verpackt", "그림들을 조심히 포장하", 1], ["Das Paket", "persönlich abgeholt", "소포를 직접 찾아오/찾아와/찾아올", 0], ["Der Müll", "richtig getrennt", "쓰레기를 제대로 분리하", 0], ["Die Hausaufgaben", "bis morgen gemacht", "숙제를 [내일까지 ]하", 1], ["Das Auto", "schnell repariert", "차를 [빨리 ]수리하", 0], ["Die Tür", "nachts abgeschlossen", "밤에 문을 잠그/잠가/잠글", 0], ["Der Text", "ins Englische übersetzt", "글을 영어로 번역하", 0], ["Die Ausstellung", "verschoben", "전시를 연기하", 0], ["Die Werke", "nicht berührt", "작품을 만지/만져/만질", 1], ["Das Problem", "sofort gelöst", "문제를 [바로 ]해결하", 0], ["Die Gäste", "am Bahnhof abgeholt", "손님들을 역에서 데려오/데려와/데려올", 1], ["Der Termin", "telefonisch vereinbart", "약속을 전화로 잡/잡아/잡을", 0], ["Die Daten", "sicher gespeichert", "데이터를 안전하게 저장하", 1], ["Das Essen", "warm serviert", "음식을 따뜻하게 내/내/낼", 0], ["Die Pflanzen", "regelmäßig gegossen", "식물에 규칙적으로 물을 주/줘/줄", 1], ["Der Vertrag", "noch unterschrieben", "계약서에 [아직 ]서명하", 0], ["Die Präsentation", "gut vorbereitet", "발표를 잘 준비하", 0]];
+    // "방을 [마저 ]치우/치워/치울" → 어미를 붙여 한 문장으로. 과거 문장에서는 [때] 대신 '어제'
+    const say = (ko, m, neg, past) => {
+      let [a, b, c] = ko.split("/");
+      if (!b) { const h = a.replace(/하$/, ""); b = h + "해"; c = h + "할"; } else { const h = a.replace(/[^\s\]]+$/, ""); b = h + b; c = h + c; }
+      const w = neg
+        ? { müssen: past ? a + "지 않아도 됐다" : a + "지 않아도 된다", können: past ? c + " 수 없었다" : c + " 수 없다", sollen: past ? a + "지 말아야 했다" : a + "지 말아야 한다", dürfen: past ? a + "면 안 됐다" : a + "면 안 된다" }[m]
+        : { müssen: past ? b + "야 했다" : b + "야 한다", können: past ? c + " 수 있었다" : c + " 수 있다", sollen: past ? a + "기로 되어 있었다" : a + "기로 되어 있다" }[m];
+      return (past ? "어제 " : "") + w.replace(/\[(.*?)\]/, past ? "" : "$1") + ".";
+    };
     const M = [["müssen", "muss", "müssen", "musste", "mussten", "~해야 한다"], ["können", "kann", "können", "konnte", "konnten", "~할 수 있다"], ["sollen", "soll", "sollen", "sollte", "sollten", "~하기로 되어 있다"], ["dürfen", "darf", "dürfen", "durfte", "durften", "~해도 된다"]];
     const items = [];
     OBJ.forEach(([s, rest, ko, pl], i) => {
       M.forEach(([inf, sg, plf, psg, ppl, mko], j) => {
         const r = pl ? plf : sg;
         if (inf === "dürfen" && !/nicht/.test(rest)) return;
-        items.push(choice(`${s} ___ ${rest} werden. (${inf})`, `${ko} — 수동 + ${mko}`, r, [pl ? sg : plf, pl ? "werden" : "wird", inf], `화법조동사 수동태: 조동사 + 과거분사 + <b>werden</b> · 주어가 ${pl ? "복수" : "단수"} → <b>${r}</b>`));
-        if (j < 2) items.push(choice(`${s} ${r} ${rest} ___.`, `${ko} — 수동 + ${mko}`, "werden", ["worden", "wird", "geworden"], `화법조동사 + 과거분사 + <b>werden</b>(원형)`));
-        if (j < 2) items.push(write(`${s} ___ gestern ${rest.replace(/^(heute|bis \w+|noch|jede Woche|sofort|schnell) /, "")} werden. (${inf}, Präteritum)`, `${ko} — 과거`, pl ? ppl : psg, `화법조동사 과거 + 과거분사 + werden: <b>${pl ? ppl : psg}</b>`));
+        items.push(choice(`${s} ___ ${rest} werden. (${inf})`, `${say(ko, inf, /nicht/.test(rest))} (수동태)`, r, [pl ? sg : plf, pl ? "werden" : "wird", inf], `화법조동사 수동태: 조동사 + 과거분사 + <b>werden</b> · 주어가 ${pl ? "복수" : "단수"} → <b>${r}</b>`));
+        if (j < 2) items.push(choice(`${s} ${r} ${rest} ___.`, `${say(ko, inf, /nicht/.test(rest))} (수동태)`, "werden", ["worden", "wird", "geworden"], `화법조동사 + 과거분사 + <b>werden</b>(원형)`));
+        if (j < 2) items.push(write(`${s} ___ gestern ${rest.replace(/^(heute|bis \w+|noch|jede Woche|sofort|schnell) /, "")} werden. (${inf}, Präteritum)`, `${say(ko, inf, /nicht/.test(rest), true)} (수동태)`, pl ? ppl : psg, `화법조동사 과거 + 과거분사 + werden: <b>${pl ? ppl : psg}</b>`));
       });
-      if (i % 2 === 0) items.push(choice(`${s} hätte ${rest} werden ___.`, `${ko} 했어야 했는데.`, "müssen", ["gemusst", "muss", "musste"], "과거에 대한 아쉬움: hätte + 과거분사 + werden + <b>müssen</b>(원형)"));
+      if (i % 2 === 0) items.push(choice(`${s} ${pl ? "hätten" : "hätte"} ${rest} werden ___.`, `${say(ko, "müssen", false).replace("한다.", "했는데.").replace("아직 ", "").replace("마저 ", "")}`, "müssen", ["gemusst", "muss", "musste"], "과거에 대한 아쉬움: hätte + 과거분사 + werden + <b>müssen</b>(원형)"));
     });
     add("passiv-modal", take(items, 140));
   }
@@ -92,7 +101,7 @@
     const items = [];
     ND.forEach(([nom, n, ko], i) => FR.forEach(([c, de, kk], j) => {
       const r = c === "nom" ? nom : n;
-      const ko2 = kk.replace("{K}{을}", josa(ko, "을", "를")).replace("{K}{이}", josa(ko, "이", "가")).replace("{K}", ko);
+      const ko2 = kk.replace("{K}와(과)", josa(ko, "과", "와")).replace("{K}{을}", josa(ko, "을", "를")).replace("{K}{이}", josa(ko, "이", "가")).replace("{K}", ko);
       const e = c === "nom" ? `n-변화 명사도 <b>1격은 그대로</b>: der ${nom}` : `n-변화 명사: 1격 빼고 전부 <b>-(e)n</b> → ${r}${nom === "Herr" ? " (Herr는 단수에서 -n: Herrn)" : ""}`;
       const wr = c === "nom" ? [n, nom + "s", nom + "es"] : [nom, nom + (c === "gen" ? "s" : "es"), n + "s"];
       const dq = `${de} (${nom})`;
@@ -109,7 +118,7 @@
     const OPT2 = ["sowohl / als auch", "weder / noch", "entweder / oder", "nicht nur / sondern auch", "zwar / aber"];
     PAIR.forEach(([sv, a, b, s, ka, kb, pos, neg]) => {
       const q = `${sv} ___ ${a} ___ ${b}.`;
-      items.push(choice(q, `${s} ${ka}와(과) ${kb} 둘 다 ${pos}.`, "sowohl / als auch", OPT2.filter((x) => x !== "sowohl / als auch" && x !== "nicht nur / sondern auch").slice(0, 3), "A와 B 둘 다 → <b>sowohl A als auch B</b>"));
+      items.push(choice(q, `${s} ${josa(ka, "과", "와")} ${kb} 둘 다 ${pos}.`, "sowohl / als auch", OPT2.filter((x) => x !== "sowohl / als auch" && x !== "nicht nur / sondern auch").slice(0, 3), "A와 B 둘 다 → <b>sowohl A als auch B</b>"));
       items.push(choice(q, `${s} ${ka}도 ${kb}도 ${neg}.`, "weder / noch", OPT2.filter((x) => x !== "weder / noch").slice(0, 3), "A도 B도 아니다 → <b>weder A noch B</b> (nicht 따로 안 씀)"));
       items.push(choice(q, `${s} ${ka} 아니면 ${kb}, 둘 중 하나를 ${pos.replace(/는다$|한다$|다$/, (m) => m)}.`, "entweder / oder", OPT2.filter((x) => x !== "entweder / oder").slice(0, 3), "A 아니면 B → <b>entweder A oder B</b>"));
       items.push(choice(q, `${s} ${ka}뿐만 아니라 ${kb}도 ${pos}.`, "nicht nur / sondern auch", OPT2.filter((x) => x !== "nicht nur / sondern auch" && x !== "sowohl / als auch").slice(0, 3), "A뿐 아니라 B도 → <b>nicht nur A, sondern auch B</b>"));
@@ -169,6 +178,9 @@
   /* ===== funktionsverb ===== */
   {
     const FV = [["eine Entscheidung", "treffen", "getroffen", "h", "결정을 내리다", "entscheiden"], ["eine Frage", "stellen", "gestellt", "h", "질문하다", "fragen"], ["einen Antrag", "stellen", "gestellt", "h", "신청하다", "beantragen"], ["Kritik", "üben", "geübt", "h", "비판하다", "kritisieren"], ["Rücksicht auf andere", "nehmen", "genommen", "h", "남을 배려하다", "berücksichtigen"], ["Abschied von den Kollegen", "nehmen", "genommen", "h", "동료들과 작별하다", "sich verabschieden"], ["Einfluss auf die Entscheidung", "nehmen", "genommen", "h", "결정에 영향을 주다", "beeinflussen"], ["einen Vorschlag", "machen", "gemacht", "h", "제안하다", "vorschlagen"], ["mir Bescheid", "geben", "gegeben", "h", "나에게 알려 주다", "informieren"], ["eine Antwort", "geben", "gegeben", "h", "대답하다", "antworten"], ["Hilfe", "leisten", "geleistet", "h", "도움을 주다", "helfen"], ["einen Beitrag", "leisten", "geleistet", "h", "기여하다", "beitragen"], ["Widerstand", "leisten", "geleistet", "h", "저항하다", "sich wehren"], ["den Raum zur Verfügung", "stellen", "gestellt", "h", "공간을 제공하다", "bereitstellen"], ["die Methode in Frage", "stellen", "gestellt", "h", "방법에 의문을 제기하다", "bezweifeln"], ["ihr Talent unter Beweis", "stellen", "gestellt", "h", "재능을 입증하다", "beweisen"], ["die Idee zur Diskussion", "stellen", "gestellt", "h", "아이디어를 토론에 부치다", "diskutieren"], ["die Beratung in Anspruch", "nehmen", "genommen", "h", "상담을 이용하다", "nutzen"], ["zu dem Thema Stellung", "nehmen", "genommen", "h", "그 주제에 입장을 밝히다", "sich äußern"], ["Kontakt mit der Galerie", "aufnehmen", "aufgenommen", "h", "갤러리와 연락을 취하다", "kontaktieren"], ["die Nachteile in Kauf", "nehmen", "genommen", "h", "단점을 감수하다", "akzeptieren"], ["die Verantwortung", "tragen", "getragen", "h", "책임을 지다", "verantworten"], ["seine Meinung zum Ausdruck", "bringen", "gebracht", "h", "의견을 표현하다", "ausdrücken"], ["das Thema zur Sprache", "bringen", "gebracht", "h", "그 주제를 꺼내다", "ansprechen"], ["die Adresse in Erfahrung", "bringen", "gebracht", "h", "주소를 알아내다", "herausfinden"], ["einen Vortrag", "halten", "gehalten", "h", "강연하다", "vortragen"], ["eine Rede", "halten", "gehalten", "h", "연설하다", "reden"], ["Kontakt", "halten", "gehalten", "h", "연락을 유지하다", "in Verbindung bleiben"], ["großen Wert auf Qualität", "legen", "gelegt", "h", "품질을 중시하다", "betonen"], ["ein Gespräch", "führen", "geführt", "h", "대화를 나누다", "sprechen"], ["eine Umfrage", "durchführen", "durchgeführt", "h", "설문 조사를 하다", "befragen"], ["einen Fehler", "begehen", "begangen", "h", "실수를 저지르다", "sich irren"], ["eine wichtige Rolle", "spielen", "gespielt", "h", "중요한 역할을 하다", "wichtig sein"], ["in Kraft", "treten", "getreten", "s", "(법이) 발효되다", "gelten"], ["zu Ende", "gehen", "gegangen", "s", "끝나다", "enden"], ["zum Einsatz", "kommen", "gekommen", "s", "투입되다", "eingesetzt werden"], ["in Gefahr", "geraten", "geraten", "s", "위험에 빠지다", "gefährdet werden"], ["zur Sprache", "kommen", "gekommen", "s", "언급되다", "erwähnt werden"]];
+    const SKO = { "in Kraft": ["새 법이 곧 발효된다.", "그 법이 발효됐다."], "zu Ende": ["강좌가 곧 끝난다.", "강좌가 끝났다."], "zum Einsatz": ["새 기기가 곧 투입된다.", "새 기기가 투입됐다."], "in Gefahr": ["그 동물들은 곧 위험에 빠진다.", "그 동물들은 위험에 빠졌다."], "zur Sprache": ["그 주제가 곧 언급된다.", "그 주제가 언급됐다."] };
+    const OWN = { ich: "mein", du: "dein", er: "sein", Lena: "ihr", wir: "unser", ihr: "euer", "die Kinder": "ihr", Sie: "Ihr" };
+    const own = (np, p) => np.replace(/^ihr Talent/, OWN[p.de] + " Talent").replace(/^seine Meinung/, (OWN[p.de] + "e").replace("euere", "eure") + " Meinung"); // 주어에 맞는 소유관사
     const VERBS = ["treffen", "stellen", "nehmen", "machen", "geben", "leisten", "bringen", "halten", "führen", "üben", "legen", "tragen", "kommen", "gehen", "treten"];
     const MUSS = ["muss", "musst", "muss", "müssen", "müsst", "müssen"];
     const AE = { 하: "해", 주: "줘", 리: "려", 치: "쳐", 히: "혀", 지: "져", 내: "내", 누: "눠" }, PA = { 해: "했", 줘: "줬", 려: "렸", 쳐: "쳤", 혀: "혔", 져: "졌", 내: "냈", 눠: "눴" };
@@ -182,11 +194,11 @@
       const p = P[i % P.length], p2 = P[(i + 3) % P.length];
       const subj = s ? "Das neue Gesetz" : p.de;
       if (s) {
-        items.push(choice(`${np === "in Kraft" ? "Das neue Gesetz" : np === "zu Ende" ? "Der Kurs" : np === "in Gefahr" ? "Die Tiere" : "Das Thema"} wird bald ${np} ___.`, ko, v, pick3, `기능동사구 <b>${np} ${v}</b> = ${ko} (≈ ${simple})`));
-        items.push(write(`${np === "in Kraft" ? "Das Gesetz ist" : np === "zu Ende" ? "Der Kurs ist" : np === "in Gefahr" ? "Die Tiere sind" : "Das Thema ist"} ${np} ___.`, ko + " (현재완료)", pc, `sein + 과거분사 <b>${pc}</b>`));
+        items.push(choice(`${np === "in Kraft" ? "Das neue Gesetz" : np === "zu Ende" ? "Der Kurs" : np === "in Gefahr" ? "Die Tiere" : np === "zum Einsatz" ? "Das neue Gerät" : "Das Thema"} ${np === "in Gefahr" ? "werden" : "wird"} bald ${np} ___.`, SKO[np][0], v, pick3, `기능동사구 <b>${np} ${v}</b> = ${ko} (≈ ${simple})`));
+        items.push(write(`${np === "in Kraft" ? "Das Gesetz ist" : np === "zu Ende" ? "Der Kurs ist" : np === "in Gefahr" ? "Die Tiere sind" : np === "zum Einsatz" ? "Das neue Gerät ist" : "Das Thema ist"} ${np} ___.`, SKO[np][1] + " (현재완료)", pc, `sein + 과거분사 <b>${pc}</b>`));
       } else {
-        items.push(choice(cap(`${p.de} ${MUSS[p.k]} ${np} ___.`), `${p.ko} ${kAe(ko)}야 한다.`, v, pick3, `기능동사구 <b>${np} ${v}</b> = ${ko} (≈ ${simple})`));
-        items.push(write(cap(`${p2.de} ${HAT[p2.k]} ${np} ___.`), `${p2.ko} ${kPast(ko)}. (현재완료)`, pc, `<b>${np} ${v}</b>의 과거분사 → ${pc}`));
+        items.push(choice(cap(`${p.de} ${MUSS[p.k]} ${own(np, p)} ___.`), `${p.ko} ${kAe(ko)}야 한다.`, v, pick3, `기능동사구 <b>${np} ${v}</b> = ${ko} (≈ ${simple})`));
+        items.push(write(cap(`${p2.de} ${HAT[p2.k]} ${own(np, p2)} ___.`), `${p2.ko} ${kPast(ko)}. (현재완료)`, pc, `<b>${np} ${v}</b>의 과거분사 → ${pc}`));
       }
       const others = shuffle(FV.filter((x) => x !== FV[i])).slice(0, 3).map((x) => `${x[0]} ${x[1]}`);
       items.push(choice(`„${ko}“ (≈ ${simple})`, "알맞은 기능동사구를 골라요", `${np} ${v}`, others, `<b>${np} ${v}</b> = ${ko}`));

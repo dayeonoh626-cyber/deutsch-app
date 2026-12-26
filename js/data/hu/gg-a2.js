@@ -18,7 +18,7 @@
     ["segít", "segített", "segített", "f", "a szomszédnak", "이웃을 도왔다"], ["fizet", "fizett", "fizetett", "f", "kártyával", "카드로 계산했다"],
     ["kap", "kapt", "kapott", "b", "egy ajándékot", "선물을 받았다"], ["küld", "küldt", "küldött", "f", "egy e-mailt", "이메일을 보냈다"],
     ["tanít", "tanított", "tanított", "b", "angolt", "영어를 가르쳤다"], ["táncol", "táncolt", "táncolt", "b", "a buliban", "파티에서 춤췄다"],
-    ["rajzol", "rajzolt", "rajzolt", "b", "egy képet", "그림을 그렸다"], ["fest", "festett", "festett", "f", "egy képet", "그림(물감)을 그렸다"],
+    ["rajzol", "rajzolt", "rajzolt", "b", "egy képet", "그림을 그렸다"], ["fest", "festett", "festett", "f", "egy képet", "물감으로 그림을 그렸다"],
     ["csinál", "csinált", "csinált", "b", "házi feladatot", "숙제를 했다"], ["vesz", "vett", "vett", "f", "kenyeret", "빵을 샀다"],
     ["hoz", "hozt", "hozott", "b", "virágot", "꽃을 가져왔다"], ["lakik", "lakt", "lakott", "b", "Bécsben", "빈에 살았다"],
     ["dolgozik", "dolgozt", "dolgozott", "b", "egy bankban", "은행에서 일했다"], ["utazik", "utazt", "utazott", "b", "Olaszországba", "이탈리아로 여행 갔다"],
@@ -59,7 +59,7 @@
   const FOG = ["fogok", "fogsz", "fog", "fogunk", "fogtok", "fognak"];
   {
     const items = [];
-    const KF = { olvas: "책을 읽을 거다", tanul: "헝가리어를 공부할 거다", beszél: "안나와 이야기할 거다", vár: "버스를 기다릴 거다", lát: "좋은 영화를 볼 거다", néz: "텔레비전을 볼 거다", kér: "커피 한 잔을 주문할 거다", ír: "편지를 쓸 거다", főz: "굴라시를 끓일 거다", tud: "수영할 줄 알게 될 거다", keres: "집을 구할 거다", hallgat: "음악을 들을 거다", vásárol: "시장에서 장을 볼 거다", takarít: "집에서 청소할 거다", segít: "이웃을 도울 거다", fizet: "카드로 계산할 거다", kap: "선물을 받을 거다", küld: "이메일을 보낼 거다", tanít: "영어를 가르칠 거다", táncol: "파티에서 춤출 거다", rajzol: "그림을 그릴 거다", fest: "그림(물감)을 그릴 거다", csinál: "숙제를 할 거다", vesz: "빵을 살 거다", hoz: "꽃을 가져올 거다", lakik: "빈에 살 거다", dolgozik: "은행에서 일할 거다", utazik: "이탈리아로 여행 갈 거다", játszik: "공원에서 놀 거다", úszik: "발라톤 호수에서 수영할 거다", találkozik: "페테르와 만날 거다", megy: "영화관에 갈 거다", jön: "집에 올 거다", van: "집에 있을 거다", eszik: "피자를 먹을 거다", iszik: "맥주를 마실 거다", alszik: "여덟 시간 잘 거다", reggelizik: "집에서 아침을 먹을 거다" };
+    const KF = { olvas: "책을 읽을 거다", tanul: "헝가리어를 공부할 거다", beszél: "안나와 이야기할 거다", vár: "버스를 기다릴 거다", lát: "좋은 영화를 볼 거다", néz: "텔레비전을 볼 거다", kér: "커피 한 잔을 주문할 거다", ír: "편지를 쓸 거다", főz: "굴라시를 끓일 거다", tud: "수영할 줄 알게 될 거다", keres: "집을 구할 거다", hallgat: "음악을 들을 거다", vásárol: "시장에서 장을 볼 거다", takarít: "집에서 청소할 거다", segít: "이웃을 도울 거다", fizet: "카드로 계산할 거다", kap: "선물을 받을 거다", küld: "이메일을 보낼 거다", tanít: "영어를 가르칠 거다", táncol: "파티에서 춤출 거다", rajzol: "그림을 그릴 거다", fest: "물감으로 그림을 그릴 거다", csinál: "숙제를 할 거다", vesz: "빵을 살 거다", hoz: "꽃을 가져올 거다", lakik: "빈에 살 거다", dolgozik: "은행에서 일할 거다", utazik: "이탈리아로 여행 갈 거다", játszik: "공원에서 놀 거다", úszik: "발라톤 호수에서 수영할 거다", találkozik: "페테르와 만날 거다", megy: "영화관에 갈 거다", jön: "집에 올 거다", van: "집에 있을 거다", eszik: "피자를 먹을 거다", iszik: "맥주를 마실 거다", alszik: "여덟 시간 잘 거다", reggelizik: "집에서 아침을 먹을 거다" };
     PAST.forEach((v, i) => {
       const inf = INF[v[0]]; if (!inf) return;
       const p = P[i % P.length], p2 = P6[(i + 3) % 6];
@@ -83,7 +83,7 @@
     ["könyv", "책", "könyvem", "könyved", "könyve", "könyvünk", "könyvetek", "könyvük"], ["ház", "집", "házam", "házad", "háza", "házunk", "házatok", "házuk"],
     ["alma", "사과", "almám", "almád", "almája", "almánk", "almátok", "almájuk"], ["kutya", "개", "kutyám", "kutyád", "kutyája", "kutyánk", "kutyátok", "kutyájuk"],
     ["táska", "가방", "táskám", "táskád", "táskája", "táskánk", "táskátok", "táskájuk"], ["autó", "자동차", "autóm", "autód", "autója", "autónk", "autótok", "autójuk"],
-    ["lakás", "집(아파트)", "lakásom", "lakásod", "lakása", "lakásunk", "lakásotok", "lakásuk"], ["szoba", "방", "szobám", "szobád", "szobája", "szobánk", "szobátok", "szobájuk"],
+    ["lakás", "집", "lakásom", "lakásod", "lakása", "lakásunk", "lakásotok", "lakásuk"], ["szoba", "방", "szobám", "szobád", "szobája", "szobánk", "szobátok", "szobájuk"],
     ["barát", "친구", "barátom", "barátod", "barátja", "barátunk", "barátotok", "barátjuk"], ["telefon", "전화기", "telefonom", "telefonod", "telefonja", "telefonunk", "telefonotok", "telefonjuk"],
     ["kulcs", "열쇠", "kulcsom", "kulcsod", "kulcsa", "kulcsunk", "kulcsotok", "kulcsuk"], ["kert", "정원", "kertem", "kerted", "kertje", "kertünk", "kertetek", "kertjük"],
     ["név", "이름", "nevem", "neved", "neve", "nevünk", "nevetek", "nevük"], ["anya", "엄마", "anyám", "anyád", "anyja", "anyánk", "anyátok", "anyjuk"],

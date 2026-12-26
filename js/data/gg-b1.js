@@ -37,10 +37,13 @@
       "ind-dat": ["Er kommt mit {A} ___ {N}.", "그는 {J} {K}{을} 가지고 온다."],
     };
     const items = [];
+    const CARRY = new Set("Apfel Kuchen Computer Schlüssel Brief Ball Pullover Hut Teller Löffel Koffer Bleistift Rucksack Pinsel Spiegel Laptop Kuli Salat Tasche Lampe Katze Hund Blume Uhr Jacke Zeitung Brille Banane Suppe Pizza Tasse Flasche Gitarre Kamera Zeitschrift Vase Skulptur Leinwand Mappe Kette Buch Bild Fahrrad Handy Glas Brot Kleid Geschenk Foto Messer Radio Heft Wörterbuch Paket Ticket Sandwich Plakat Auto Wagen".split(" "));
     N.forEach((n, i) => Object.entries(FR).forEach(([key, [de, ko]], j) => {
       if ((i + j) % 2) return;
       const [t, c] = key.split("-");
-      const [adj, aj] = ADJ[(i * 3 + j) % ADJ.length];
+      if (key === "ind-dat" && !CARRY.has(n.de)) return; // 들고 올 수 있는 것만
+      let [adj, aj] = ADJ[(i * 3 + j) % ADJ.length];
+      if (["Suppe", "Kaffee", "Brot", "Tee", "Milch", "Bier", "Wein", "Wasser", "Saft", "Kuchen", "Käse", "Salat", "Fleisch", "Apfel", "Brötchen", "Ei", "Schokolade"].includes(n.de) && /schön|alt|groß|klein|neu/.test(adj)) [adj, aj] = ["gut", "맛있는"]; // 먹고 마시는 것에 어울리는 말로
       const art = ART[t][c][n.g];
       const end = END[t][c][n.g], r = adj + end;
       const q = de.replace("{A}", t === "def" && c === "nom" ? cap(art) : art).replace("{N}", n.de) + ` (${adj})`;
@@ -74,6 +77,10 @@
     const items = [];
     N.forEach((n, i) => {
       const A = cap(ART.def.nom[n.g]);
+      if (["Zug", "Bus", "Park", "Kirche", "Schule", "Straße", "Brücke", "Museum", "Hotel", "Kino", "Restaurant", "Café", "Ausstellung", "Wand", "Bank", "Rechnung", "Brief", "Tür", "Zimmer", "Küche"].includes(n.de)) {
+        items.push(choice(`${A} ${n.de}, ___ ich dir gezeigt habe, ist sehr schön.`.replace("sehr schön", n.de === "Rechnung" ? "falsch" : "sehr schön"), `내가 너에게 보여 준 ${josa(n.ko, "은", "는")} ${n.de === "Rechnung" ? "틀렸다" : "아주 예쁘다"}.`, REL.akk[n.g], ALL, `관계절에서 목적어(4격) · ${GENKO[n.g]} → <b>${REL.akk[n.g]}</b>`));
+        return;
+      }
       items.push(choice(`${A} ${n.de}, ___ mir gefällt, ist leider teuer.`, `내 마음에 드는 ${josa(n.ko, "은", "는")} 아쉽게도 비싸다.`, REL.nom[n.g], ALL, `관계절에서 주어(1격) · ${GENKO[n.g]} → <b>${REL.nom[n.g]}</b>`));
       items.push((i % 3 ? choice : (q, ko, r, w, e) => write(q, ko, r, e))(`${A} ${n.de}, ___ ich gestern gekauft habe, ist super.`, `내가 어제 산 ${josa(n.ko, "은", "는")} 정말 좋다.`, REL.akk[n.g], ALL, `관계절에서 목적어(4격) · ${GENKO[n.g]} → <b>${REL.akk[n.g]}</b>`));
     });
@@ -111,16 +118,18 @@
   /* ===== passiv ===== */
   {
     const OBJ = [["Das Haus", "1900 gebaut", "그 집은 1900년에 지어졌다", 0], ["Die Tür", "um 9 Uhr geöffnet", "문은 9시에 열린다", 0], ["Der Brief", "per Hand geschrieben", "그 편지는 손으로 쓰였다", 0], ["Das Bild", "von einer jungen Künstlerin gemalt", "그 그림은 젊은 작가가 그렸다", 0], ["Die Rechnung", "sofort bezahlt", "계산서는 바로 지불된다", 0], ["Das Auto", "in der Werkstatt repariert", "차는 정비소에서 수리된다", 0], ["Die Fenster", "jede Woche geputzt", "창문들은 매주 닦인다", 1], ["Der Kuchen", "mit Liebe gebacken", "케이크는 정성껏 구워진다", 0], ["Die Ausstellung", "am Freitag eröffnet", "전시는 금요일에 개막한다", 0], ["Das Museum", "gerade renoviert", "박물관은 지금 보수 중이다", 0], ["Die Bücher", "online verkauft", "그 책들은 온라인으로 팔린다", 1], ["Das Essen", "frisch gekocht", "음식은 신선하게 조리된다", 0], ["Der Termin", "auf Montag verschoben", "약속은 월요일로 미뤄진다", 0], ["Die Briefe", "morgen geschickt", "편지들은 내일 발송된다", 1], ["Das Problem", "schnell gelöst", "문제는 빨리 해결된다", 0], ["Die Skulpturen", "im Garten ausgestellt", "조각들은 정원에 전시된다", 1], ["Der Text", "ins Koreanische übersetzt", "그 글은 한국어로 번역된다", 0], ["Die Kinder", "um vier Uhr abgeholt", "아이들은 4시에 픽업된다", 1], ["Das Paket", "heute geliefert", "소포는 오늘 배달된다", 0], ["Der Müll", "getrennt", "쓰레기는 분리된다", 0], ["Deutsch", "hier gesprochen", "여기서는 독일어를 쓴다", 0], ["Die Werke", "versteigert", "작품들은 경매에 부쳐진다", 1]];
+    /* 현재 문장 → 과거 문장 */
+    const PK = (k) => k.replace(/은 지금 보수 중이다$/, "은 그때 보수 중이었다").replace(/열린다$/, "열렸다").replace(/된다$/, "됐다").replace(/진다$/, "졌다").replace(/닦인다$/, "닦였다").replace(/팔린다$/, "팔렸다").replace(/부쳐진다$/, "부쳐졌다").replace(/개막한다$/, "개막했다").replace(/쓴다$/, "썼다").replace("내일", "어제").replace(/발송된다$/, "발송됐다");
     const items = [];
     OBJ.forEach(([s, rest, ko, pl], i) => {
       const pres = pl ? "werden" : "wird", past = pl ? "wurden" : "wurde";
       const all = ["wird", "werden", "wurde", "wurden", "ist", "hat"];
       items.push(choice(`${s} ___ ${rest}. (Präsens)`, ko + ". (현재)", pres, all, `수동태 현재: werden + 과거분사 · ${pl ? "복수 → werden" : "단수 → wird"}`));
-      items.push(choice(`${s} ___ ${rest}. (Präteritum)`, ko.replace(/다$/, "었다").replace("진었다", "졌다").replace("된었다", "되었다").replace("인었다", "였다") + " (과거)", past, all, `수동태 과거: wurde(n) + 과거분사`));
-      items.push(write(`${s} ___ ${rest}. (Präteritum, schreiben Sie das Verb)`, ko + " (과거)", past, `과거 수동: <b>${past}</b> … ${rest.split(" ").pop()}`));
-      items.push(write(`${s} ___ ${rest}. (Präsens, schreiben Sie das Verb)`, ko + " (현재)", pres, `현재 수동: <b>${pres}</b> + 과거분사`));
-      items.push(choice(`${s} ${pl ? "sind" : "ist"} ${rest} ___.`, ko + " (현재완료)", "worden", ["geworden", "werden", "wurde", "gewesen"], `수동태 현재완료: sein + 과거분사 + <b>worden</b> (geworden 아님!)`));
-      items.push(write(`${s} ${pl ? "werden" : "wird"} ${rest.replace(/ \S+$/, "")} ___. (${rest.split(" ").pop()})`, ko, rest.split(" ").pop(), `werden + <b>과거분사</b>`));
+      items.push(choice(`${s} ___ ${rest}. (Präteritum)`, PK(ko) + ". (과거)", past, all, `수동태 과거: wurde(n) + 과거분사`));
+      items.push(write(`${s} ___ ${rest}. (Präteritum, schreiben Sie das Verb)`, PK(ko) + ". (과거)", past, `과거 수동: <b>${past}</b> … ${rest.split(" ").pop()}`));
+      items.push(write(`${s} ___ ${rest}. (Präsens, schreiben Sie das Verb)`, ko + ". (현재)", pres, `현재 수동: <b>${pres}</b> + 과거분사`));
+      items.push(choice(`${s} ${pl ? "sind" : "ist"} ${rest} ___.`, PK(ko) + ". (현재완료)", "worden", ["geworden", "werden", "wurde", "gewesen"], `수동태 현재완료: sein + 과거분사 + <b>worden</b> (geworden 아님!)`));
+      items.push(write(`${s} ${pl ? "werden" : "wird"} ${rest.replace(/ ?\S+$/, "")} ___. (${rest.split(" ").pop()})`, ko + ".", rest.split(" ").pop(), `werden + <b>과거분사</b>`));
     });
     add("passiv", take(items, 150));
   }
@@ -128,18 +137,22 @@
   /* ===== zu-inf ===== */
   {
     const PH = [["ins Kino", "gehen", "zu gehen", "영화관에 가기"], ["im Supermarkt", "einkaufen", "einzukaufen", "마트에서 장보기"], ["früh", "aufstehen", "aufzustehen", "일찍 일어나기"], ["meine Freunde", "einladen", "einzuladen", "친구들 초대하기"], ["jeden Tag Deutsch", "lernen", "zu lernen", "매일 독일어 공부하기"], ["ein großes Bild", "malen", "zu malen", "큰 그림 그리기"], ["mehr Sport", "machen", "zu machen", "운동 더 하기"], ["das Zimmer", "aufräumen", "aufzuräumen", "방 치우기"], ["meine Mutter", "anrufen", "anzurufen", "엄마한테 전화하기"], ["pünktlich", "ankommen", "anzukommen", "제시간에 도착하기"], ["dir", "helfen", "zu helfen", "너를 돕기"], ["eine Wohnung", "finden", "zu finden", "집 구하기"], ["nach Wien", "fahren", "zu fahren", "빈에 가기"], ["die Ausstellung", "besuchen", "zu besuchen", "전시 보러 가기"], ["das Fenster", "zumachen", "zuzumachen", "창문 닫기"], ["die Präsentation", "vorbereiten", "vorzubereiten", "발표 준비하기"], ["ein Foto", "machen", "zu machen", "사진 찍기"], ["Geld", "sparen", "zu sparen", "돈 모으기"], ["das Licht", "ausmachen", "auszumachen", "불 끄기"], ["den Müll", "rausbringen", "rauszubringen", "쓰레기 내다 버리기"], ["mit dem Rauchen", "aufhören", "aufzuhören", "담배 끊기"], ["eine neue Sprache", "lernen", "zu lernen", "새 언어 배우기"]];
-    const FR = [["Ich habe keine Lust, {X} ___.", "{G} 싫다(할 마음이 없다)"], ["Es ist nicht leicht, {X} ___.", "{G}는 쉽지 않다"], ["Vergiss nicht, {X} ___!", "{G} 잊지 마!"], ["Ich versuche, {X} ___.", "{G} 해 보려고 한다"], ["Hast du Zeit, {X} ___?", "{G} 할 시간 있어?"]];
+    const FR = [["Ich habe keine Lust, {X} ___.", "{G} 싫다."], ["Es ist nicht leicht, {X} ___.", "{G}는 쉽지 않다."], ["Vergiss nicht, {X} ___!", "{NEUN} 거 잊지 마!"], ["Ich versuche, {X} ___.", "{RYEO} 노력한다."], ["Hast du Zeit, {X} ___?", "{L} 시간 있어?"]];
     const items = [];
+    // "창문 닫기" → 창문 닫으려고 · 창문 닫을
+    const cut = (g) => g.replace(/기$/, ""), bt = (s) => (s.charCodeAt(s.length - 1) - 0xac00) % 28;
+    const ryeo = (g) => { const s = cut(g); return s.endsWith("돕") ? s.slice(0, -1) + "도우려고" : bt(s) ? s + "으려고" : s + "려고"; };
+    const adnL = (g) => { const s = cut(g); return s.endsWith("돕") ? s.slice(0, -1) + "도울" : bt(s) ? s + "을" : s.slice(0, -1) + String.fromCharCode(s.charCodeAt(s.length - 1) + 8); };
     PH.forEach(([x, inf, zu, g], i) => FR.forEach(([de, ko], j) => {
       const sep = zu.includes("zu") && !zu.startsWith("zu ") && zu !== "zuzumachen" ? true : zu === "zuzumachen";
       const q = de.replace("{X}", x) + ` (${inf})`;
-      const kk = ko.replace("{G}", g);
+      const kk = ko.replace("{G}", g).replace("{NEUN}", g.replace(/기$/, "는")).replace("{RYEO}", ryeo(g)).replace("{L}", adnL(g));
       const e = sep ? `분리동사는 zu가 <b>가운데</b>: ${inf} → <b>${zu}</b>` : `zu + 동사 원형(끝): <b>${zu}</b>`;
       const wr = sep ? [`zu ${inf}`, inf, `${zu.replace("zu", "")} zu`] : [inf, `zu ${inf}en`.replace("enen", "en"), `${inf} zu`];
       if ((i + j) % 3 === 0) items.push(write(q, kk, zu, e));
       else items.push(choice(q, kk, zu, wr, e));
     }));
-    PH.slice(0, 14).forEach(([x, inf, zu, g]) => items.push(choice(`Ich gehe in die Stadt, ___ ${x} ${zu}.`, `${g.replace(/기$/, "")}려고 시내에 간다.`, "um", ["damit", "für", "dass"], "목적 '~하기 위해' (주어가 같을 때) → <b>um … zu</b> + 동사")));
+    PH.filter(([x]) => ["im Supermarkt", "meine Freunde", "jeden Tag Deutsch", "mehr Sport", "dir", "eine Wohnung", "die Ausstellung", "ein Foto", "eine neue Sprache"].includes(x)).forEach(([x, inf, zu, g]) => items.push(choice(`Ich gehe in die Stadt, ___ ${x} ${zu}.`, `${ryeo(g)} 시내에 간다.`, "um", ["damit", "für", "dass"], "목적 '~하기 위해' (주어가 같을 때) → <b>um … zu</b> + 동사")));
     add("zu-inf", take(items, 150));
   }
 
@@ -197,6 +210,33 @@
   /* ===== praepverben ===== */
   {
     const PV = [["warten", "", "auf", ["den Bus", "die Antwort", "das Paket", "meinen Freund"], "기다린다", ""], ["denken", "", "an", ["meine Familie", "den Urlaub", "die Prüfung"], "생각한다", ""], ["freuen", "r", "auf", ["das Wochenende", "die Ferien", "den Besuch"], "기대한다", ""], ["freuen", "r", "über", ["das Geschenk", "die gute Nachricht", "den Erfolg"], "기뻐한다", ""], ["interessieren", "r", "für", ["Kunst", "Musik", "Politik", "Geschichte"], "관심이 있다", ""], ["sprechen", "", "über", ["das Problem", "den Film", "die Ausstellung"], "이야기한다", ""], ["haben", "", "vor", ["Spinnen", "der Prüfung", "dem Hund"], "무서워한다", "Angst"], ["träumen", "", "von", ["einem Haus am Meer", "einer langen Reise", "dem Urlaub"], "꿈꾼다", ""], ["nehmen", "", "an", ["dem Kurs", "der Konferenz", "dem Wettbewerb"], "참가한다", "", "teil"], ["kümmern", "r", "um", ["die Kinder", "den Garten", "die Katze"], "돌본다", ""], ["erinnern", "r", "an", ["den Urlaub", "meine Kindheit", "seinen Namen"], "기억한다", ""], ["achten", "", "auf", ["die Aussprache", "den Verkehr"], "주의한다", ""], ["bitten", "", "um", ["Hilfe", "einen Rat", "eine Pause"], "부탁한다", ""], ["beschweren", "r", "über", ["den Lärm", "das Essen", "die Verspätung"], "불평한다", ""], ["gewöhnen", "r", "an", ["das Wetter", "die neue Arbeit", "das frühe Aufstehen"], "익숙해진다", ""], ["verlassen", "r", "auf", ["meine Freunde", "das Navi"], "믿는다(의지한다)", ""], ["bewerben", "r", "um", ["die Stelle", "ein Stipendium"], "지원한다", ""], ["fragen", "", "nach", ["dem Weg", "dem Preis"], "묻는다", ""], ["entschuldigen", "r", "für", ["die Verspätung", "den Fehler"], "사과한다", ""], ["vorbereiten", "r", "auf", ["die Prüfung", "das Interview"], "준비한다", ""], ["unterhalten", "r", "mit", ["der Nachbarin", "meinem Kollegen"], "대화한다", ""], ["ärgern", "r", "über", ["den Stau", "die hohe Miete"], "화가 난다", ""], ["teilen", "", "mit", ["meiner Schwester"], "나눈다", "das Zimmer"], ["glauben", "", "an", ["dich", "das Gute"], "믿는다", ""], ["sorgen", "r", "um", ["meine Oma", "die Zukunft"], "걱정한다", ""]];
+    // 목적어마다 자연스러운 한국어 (PV와 같은 순서) · PVQ: [질문에 쓸 목적어, 질문, 대답]
+    const PVK = `버스를 기다린다/답장을 기다린다/소포를 기다린다/내 친구를 기다린다
+내 가족을 생각한다/휴가를 생각한다/시험을 생각한다
+주말을 기대한다/방학을 기대한다/그 방문을 기대한다
+선물을 받고 기뻐한다/좋은 소식에 기뻐한다/성공에 기뻐한다
+미술에 관심이 있다/음악에 관심이 있다/정치에 관심이 있다/역사에 관심이 있다
+그 문제에 대해 이야기한다/그 영화에 대해 이야기한다/그 전시에 대해 이야기한다
+거미를 무서워한다/시험을 무서워한다/그 개를 무서워한다
+바닷가 집을 꿈꾼다/긴 여행을 꿈꾼다/휴가를 꿈꾼다
+강좌에 참가한다/회의에 참가한다/대회에 참가한다
+아이들을 돌본다/정원을 돌본다/고양이를 돌본다
+휴가를 떠올린다/내 어린 시절을 떠올린다/그의 이름을 기억한다
+발음에 주의한다/차들을 조심한다
+도움을 부탁한다/조언을 부탁한다/잠깐 쉬자고 부탁한다
+소음에 대해 불평한다/음식에 대해 불평한다/연착에 대해 불평한다
+날씨에 익숙해진다/새 일에 익숙해진다/일찍 일어나는 것에 익숙해진다
+내 친구들을 믿고 의지한다/내비게이션을 믿는다
+그 자리에 지원한다/장학금에 지원한다
+길을 묻는다/가격을 묻는다
+늦은 것을 사과한다/실수를 사과한다
+시험을 준비한다/면접을 준비한다
+이웃과 이야기를 나눈다/내 동료와 이야기를 나눈다
+교통 체증에 화가 난다/비싼 월세에 화가 난다
+내 여동생과 방을 나눠 쓴다
+너를 믿는다/선한 것을 믿는다
+우리 할머니를 걱정한다/미래를 걱정한다`.split("\n").map((x) => x.split("/"));
+    const PVQ = [[0, "뭐 기다려?", "버스."], [1, "무슨 생각 해?", "휴가."], [0, "뭘 기대해?", "주말."], [0, "뭐 때문에 기뻐해?", "선물."], [0, "뭐에 관심 있어?", "미술."], [0, "뭐에 대해 이야기해?", "그 문제."], [0, "뭐가 무서워?", "거미."], [0, "뭘 꿈꿔?", "바닷가 집."], [0, "뭐에 참가해?", "강좌."], [1, "뭘 돌봐?", "정원."], [0, "뭐가 떠올라?", "휴가."], [0, "뭐에 주의해?", "발음."], [0, "뭘 부탁해?", "도움."], [0, "뭐가 불만이야?", "소음."], [0, "뭐에 익숙해지는 중이야?", "날씨."], [1, "뭘 믿어?", "내비게이션."], [0, "어디에 지원해?", "그 자리."], [0, "뭘 물어봐?", "길."], [0, "뭘 사과해?", "늦은 거."], [0, "뭘 준비해?", "시험."], null, [0, "뭐 때문에 화났어?", "교통 체증."], null, [1, "뭘 믿어?", "선한 것."], [1, "뭘 걱정해?", "미래."]]; // 사람은 wo- 로 묻지 않아서 뺐어요
     const WO = { auf: "Worauf", an: "Woran", für: "Wofür", über: "Worüber", vor: "Wovor", von: "Wovon", um: "Worum", mit: "Womit", nach: "Wonach" };
     const PREPS = ["auf", "an", "für", "über", "vor", "von", "um", "mit", "nach"];
     const items = [];
@@ -210,11 +250,11 @@
       const q = cap(`${p.de} ${f}${refl}${extra ? " " + extra : ""} ___ ${o}${sep ? " " + sep : ""}.`);
       const verbName = (r ? "sich " : "") + (extra ? extra + " haben".replace(" haben", "") + " " : "") + (sep ? sep + v : v);
       const e = `<b>${(r ? "sich " : "") + (extra ? extra + " " : "") + (sep || "") + (v === "vorbereiten" ? "bereiten" : v)} ${pr}</b> + ${["vor", "von", "mit", "nach"].includes(pr) || (pr === "an" && v === "nehmen") ? "3격" : "4격"} = ${ko}`;
-      items.push(choice(q, `${p.ko} (${o}) ${ko}.`, pr, PREPS.filter((x) => x !== pr).slice(i % 5, i % 5 + 3), e));
-      if (j < 2) { const p2 = P[(i + j + 3) % P.length]; let f2 = present(v)[p2.k]; if (v === "verlassen") f2 = ["verlasse", "verlässt", "verlässt", "verlassen", "verlasst", "verlassen"][p2.k]; if (v === "unterhalten") f2 = ["unterhalte", "unterhältst", "unterhält", "unterhalten", "unterhaltet", "unterhalten"][p2.k]; if (v === "vorbereiten") f2 = ["bereite", "bereitest", "bereitet", "bereiten", "bereitet", "bereiten"][p2.k]; items.push(write(cap(`${p2.de} ${f2}${r ? " " + REFL_A[p2.k] : ""}${extra ? " " + extra : ""} ___ ${o}${sep ? " " + sep : ""}.`), `${p2.ko} (${o}) ${ko}.`, pr, e)); }
-      if (j === 0) {
+      items.push(choice(q, `${p.ko} ${PVK[i][j]}.`, pr, PREPS.filter((x) => x !== pr).slice(i % 5, i % 5 + 3), e));
+      if (j < 2) { const p2 = P[(i + j + 3) % P.length]; let f2 = present(v)[p2.k]; if (v === "verlassen") f2 = ["verlasse", "verlässt", "verlässt", "verlassen", "verlasst", "verlassen"][p2.k]; if (v === "unterhalten") f2 = ["unterhalte", "unterhältst", "unterhält", "unterhalten", "unterhaltet", "unterhalten"][p2.k]; if (v === "vorbereiten") f2 = ["bereite", "bereitest", "bereitet", "bereiten", "bereitet", "bereiten"][p2.k]; items.push(write(cap(`${p2.de} ${f2}${r ? " " + REFL_A[p2.k] : ""}${extra ? " " + extra : ""} ___ ${o}${sep ? " " + sep : ""}.`), `${p2.ko} ${PVK[i][j]}.`, pr, e)); }
+      if (PVQ[i] && j === PVQ[i][0]) {
         const wq = cap(`${WO[pr]} ${present(v)[1]}${r ? " du dich" : " du"}${extra ? " " + extra : ""}${sep ? " " + sep : ""}?`).replace(/^(\S+) /, "___ ").replace(/^/, "");
-        items.push(choice(`___ ${v === "vorbereiten" ? "bereitest" : v === "verlassen" ? "verlässt" : v === "unterhalten" ? "unterhältst" : present(v)[1]} du${r ? " dich" : ""}${extra ? " " + extra : ""}${sep ? " " + sep : ""}? — ${cap(pr)} ${o}.`, `무엇을 ${ko}? — ${o}.`, WO[pr], Object.values(WO).filter((x) => x !== WO[pr]).slice(i % 4, i % 4 + 3), `사물에 대해 물을 땐 wo(r) + 전치사: <b>${WO[pr]}</b>`));
+        items.push(choice(`___ ${v === "vorbereiten" ? "bereitest" : v === "verlassen" ? "verlässt" : v === "unterhalten" ? "unterhältst" : present(v)[1]} du${r ? " dich" : ""}${extra ? " " + extra : ""}${sep ? " " + sep : ""}? — ${cap(pr)} ${o}.`, `${PVQ[i][1]} — ${PVQ[i][2]}`, WO[pr], Object.values(WO).filter((x) => x !== WO[pr]).slice(i % 4, i % 4 + 3), `사물에 대해 물을 땐 wo(r) + 전치사: <b>${WO[pr]}</b>`));
       }
     }));
     add("praepverben", take(items, 130));
