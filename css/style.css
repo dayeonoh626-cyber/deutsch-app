@@ -2074,3 +2074,33 @@ body.in-quiz .view:has(> .wr-out) { overflow-y: auto; }
 html[dir="rtl"] .rd-top .back-btn, .rd-top { direction: ltr; } html[lang="ar"] .rd-text, html[lang="ar"] .rd-top h1 { direction: rtl; text-align: start; } html[lang="ar"] .rd-one { direction: ltr; text-align: left; }
 html:is([lang="ja"], [lang="zh"]) .rd-text { word-break: normal; line-break: strict; text-align: justify; } html:is([lang="ja"], [lang="zh"]) .rd-one { text-align: start; }
 html[lang="ar"] body .rd-text { unicode-bidi: isolate; } html[lang="ar"] body .rd-text .rd-s { unicode-bidi: normal; }
+/* 오늘 할 일 두 칸 */
+.dues { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card, #fff); overflow: hidden; } .dues .due { margin: 0; border: 0; border-radius: 0; background: none; } .dues .due + .due { border-top: 1px solid var(--line); }
+/* 직접 쓰기 문제 */
+.tq-ex { margin-top: 12px; font-size: 15.5px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; } .tq-ex i { display: inline-block; width: 3.2em; height: 1em; margin: 0 3px; border-bottom: 2px solid var(--accent, #C4532F); vertical-align: -1px; }
+.tq-ko { margin-top: 4px; font-size: 13.5px; color: var(--muted); word-break: keep-all; } .tq-h { margin-top: 12px; } .tq-h:disabled { opacity: 1; background: var(--bg-soft); }
+.tq-again { display: inline-block; padding: 6px 12px; border-radius: 10px; background: #FBEFD5; color: #7A5200; font-size: 13.5px; font-weight: 600; }
+/* 실수 노트 */
+.v-duo:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .v-duo:has(> :nth-child(3)) a { padding: 11px 10px; gap: 8px; border-radius: 16px; } .v-duo:has(> :nth-child(3)) .e { width: 32px; height: 32px; border-radius: 10px; font-size: 15px; } .v-duo b { font-size: 16px; } .v-duo small { white-space: nowrap; font-weight: 600; }
+@media (max-width: 420px) { .v-duo:has(> :nth-child(3)) a { flex-direction: column; text-align: center; gap: 6px; } }
+.ms-types { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; } .ms-types .chip { min-height: 34px; font-size: 13px; } .ms-list { display: grid; gap: 12px; align-items: start; }
+.ms { padding: 14px 16px; margin: 0; } .ms-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); } .ms-x { width: 32px; height: 32px; margin: -6px -8px -6px 0; color: var(--muted); font-size: 13px; }
+.ms-ko { font-size: 14px; color: var(--ink-2); word-break: keep-all; margin: 4px 0 6px; } .ms-bad { font-size: 15px; line-height: 1.5; color: var(--muted); text-decoration: line-through; text-decoration-color: #D98A74; overflow-wrap: anywhere; } .wb-t .ms-bad { margin-top: 6px; text-decoration: none; color: var(--ink-2); }
+.ms .fixed { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; } .ms .fixed > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .ms .fix-item { margin-top: 10px; padding-top: 10px; }
+/* 🎧 듣기 */
+.ear-seg { width: 100%; max-width: 420px; margin: 4px auto 12px; } .ear { padding: 22px 18px; text-align: center; } .ear-play { display: flex; justify-content: center; gap: 14px; } .ear-play .slow { background: var(--sun-soft); font-size: 24px; }
+.ear-t { margin-top: 16px; font-size: 18px; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere; } .ear-t[hidden], .ear-in[hidden] { display: none; } .ear-see { margin-top: 16px; }
+.ear-in { margin-top: 16px; text-align: center; } .ear-mic { width: 72px; height: 72px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--ink); color: #fff; } .ear-mic svg { width: 28px; height: 28px; } .ear-mic.listening { background: var(--accent, #C4532F); animation: micPulse 1.2s infinite; } .ear-in .heard { min-height: 24px; margin-top: 10px; font-size: 14.5px; color: var(--ink-2); } .ear-self { margin-top: 10px; }
+.ear-out { margin-top: 14px; } .ear-r { display: flex; align-items: center; justify-content: space-between; min-height: 32px; } .ear-r .keep-btn { position: static; margin-inline-start: auto; } .ear-diff { margin-top: 8px; font-size: 18px; font-weight: 600; line-height: 1.7; overflow-wrap: anywhere; } .ear-me { margin: 12px 0 0; } .ear-ko { margin-top: 10px; font-size: 14.5px; color: var(--muted); word-break: keep-all; }
+/* 첨삭 줄: 실수 노트도 작문과 같은 모양 */
+.ms .fix-item { border-top: 1px dashed var(--line); line-height: 1.5; font-size: 14px; } .ms .chg { font-weight: 600; } .ms .fix-item del { color: #C23B55; } .ms .fix-item ins { color: #1E7553; text-decoration: none; background: var(--mint-soft); border-radius: 4px; padding: 0 3px; } .ms .why { color: var(--ink-2); font-size: 13.5px; margin-top: 2px; } .ms .tag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-2); margin-inline-end: 6px; }
+.wnav:has(> :only-child) { grid-template-columns: 1fr; } body.in-quiz .ear-in + .ear-out + .wnav { margin-top: 0; }
+/* 오른쪽에서 왼쪽으로 쓰는 말: 색칠한 낱말도 문장 순서대로 */
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :is(.diff, .tq-ex) { unicode-bidi: isolate; direction: rtl; display: block; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :is(.diff span, .tq-ex i) { unicode-bidi: normal; display: inline-block; }
+/* 넓은 화면은 두 줄로 */
+.v-books { display: grid; gap: 10px; margin-bottom: 10px; } .v-books .v-book { margin: 0 !important; }
+@media (min-width: 700px) { .v-books { grid-template-columns: 1fr 1fr; gap: 12px; } .v-books .v-book:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.wnav:has(#earSkip) { grid-template-columns: 1fr 1fr; }
+.phrase .p-act { display: flex; align-items: center; gap: 8px; } .phrase .p-act .btn { flex: none; width: auto; margin-inline-start: auto; min-height: 40px; padding: 0 16px; }
+.dict-ex:has(> .mini-btn) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: start; } .dict-ex > .mini-btn { grid-row: 1; } .dict-ex:has(> .mini-btn) > :not(.mini-btn):not(.keep-btn) { grid-column: 2; } .dict-ex:has(> .mini-btn) > .de { line-height: 1.55; padding-top: 2px; }
+@media (min-width: 700px) { .stack.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; } .stack.two > * { margin: 0 !important; } .stack.two > .open { grid-column: 1 / -1; } }

@@ -12,10 +12,12 @@
     { id: "rd-trans", lv: "C1", emo: "🪟", t: "옮길 수 없는 말", ko: ["어느 언어에나 다른 말로 옮기기 어려운 단어가 있다.", "번역가는 그런 단어 앞에서 매번 선택을 해야 한다.", "뜻을 정확히 살리면 문장이 어색해지고, 자연스럽게 옮기면 무언가가 사라진다.", "그렇다고 번역이 반드시 실패한다는 뜻은 아니다.", "오히려 그 빈틈 덕분에 우리는 당연하게 여기던 모국어를 새롭게 보게 된다.", "외국어를 배우는 사람도 비슷한 경험을 한다.", "처음에는 모르는 단어만 보이지만, 어느 순간 언어마다 세상을 나누는 방식이 다르다는 것을 깨닫는다.", "언어를 배운다는 것은 단어를 외우는 일이라기보다, 세상을 보는 눈을 하나 더 얻는 일인지도 모른다."],
       q: [["자연스럽게 옮기면 어떻게 되나요?", "무언가가 사라진다", "문장이 길어진다", "뜻이 더 정확해진다"], ["번역의 빈틈을 글쓴이는 어떻게 보나요?", "모국어를 새롭게 보게 해 준다", "없애야 할 실수다", "번역가의 책임이다"], ["언어를 배우는 것은 무엇에 가깝다고 하나요?", "세상을 보는 눈을 얻는 일", "단어를 많이 외우는 일", "문법을 지키는 일"]] },
   ];
-  window.READ_FILL = (txt) => {
+  window.READ_ADD = (base, txt) => {
     const out = []; let c = null;
     txt.trim().split("\n").forEach((l) => { l = l.trim(); if (!l) return; if (l.startsWith("= ")) out.push((c = { title: l.slice(2), s: [] })); else c.s.push(l); });
-    window.READINGS = R.map((r, i) => ({ ...r, title: out[i].title, s: out[i].s }));
-    READINGS.forEach((r) => { if (r.s.length !== r.ko.length) console.error("읽기 문장 수", r.id, r.s.length, r.ko.length); });
+    const add = base.map((r, i) => ({ ...r, title: out[i].title, s: out[i].s }));
+    add.forEach((r) => { if (r.s.length !== r.ko.length) console.error("읽기 문장 수", r.id, r.s.length, r.ko.length); });
+    window.READINGS = (window.READINGS || []).concat(add).sort((a, b) => (a.lv < b.lv ? -1 : a.lv > b.lv ? 1 : 0)); // 레벨 순서로
   };
+  window.READ_FILL = (txt) => READ_ADD(R, txt);
 })();

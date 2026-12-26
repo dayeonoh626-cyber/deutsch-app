@@ -61,6 +61,7 @@ js/reels.js                 feed default screen: real YouTube Shorts (official y
 js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one file per main language
                             life/core2.js + life/<lang>2.js = second set (ids y-…), core3.js + <lang>3.js = third (z-…); ggplus/<lang>.js = extra grammar questions (format in ggplus/core.js)
 js/data/read/               short graded readings (#/read): core.js = Korean + questions (first option is correct), <lang>.js = one sentence per line
+                            core2.js + <lang>2.js = second set (READ_FILL2). Next set: READ_ADD(R, txt) in a new coreN.js
 js/data/reels/<lang>.js     FEED_REELS: {id, yt, ch, lvl, topic, t, ko, q, w, x, g; optional s,e = clip seconds for long Shorts} written from each video's captions (zh adds pinyin)
 js/feed.js, js/sync.js (Firebase), js/ai.js (Gemini/Claude chat), js/mascots.js, js/config.js
 js/data/*.js                German data; js/data/<lang>/*.js for other languages
@@ -97,6 +98,12 @@ tools/dev/                  test and measurement scripts (see below); outputs go
   - Measure with `node tools/dev/loud.mjs <lang>`, which writes `loud-<lang>.json` (`[LUFS, peak]` per file).
   - Fix with `node tools/dev/normalize.mjs <lang>`, which aims for −18 LUFS with a limiter.
 - Claude can't listen to audio, only measure it. Say so honestly.
+
+## Review, mistakes, listening (js/app.js)
+- `S.srs[id] = dueDay*10 + stage`: 1/2/3 = recheck after 3/7/16 days, `GRAD` = done, 0 = daily until it leaves `S.wrong`. At most 60 a day (`S.dueCnt = day*1000 + n`). Keep these as single numbers: sync keeps the larger one.
+- Review, the lesson's review step and 오답노트 use typed questions (`typeQuestion`, one-letter slip = one more try).
+- `S.mist` = 내 실수 노트 (`#/mist`): saved from AI corrections in 작문 and chat, fixed again after 3 and 7 days, up to 5 in each lesson's 작문. `n: 9` = deleted by the user (keep the key, or sync brings it back).
+- `earRun` = 🎧 듣기 (`#/hear` and the lesson's listen step): 섀도잉 / 받아쓰기 per sentence. Hidden where `Speech.mute`.
 
 ## Speech internals (js/speech.js)
 - Playback gain comes from gated RMS (|v| > 0.02), measured with OfflineAudioContext, with `TARGET_RMS 0.08` clamped to [0.35, 3].
