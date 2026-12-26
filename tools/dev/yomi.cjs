@@ -1,5 +1,5 @@
 /* 중국어 병음 · 일본어 읽기 만들기: node tools/dev/yomi.cjs zh|ja NPM폴더 [check]
-   NPM폴더에 pinyin-pro, kuromoji 를 받아 두고 실행해요 (앱에는 결과 파일만 들어가요: js/data/<언어>/yomi.js).
+   NPM폴더에 pinyin-pro, kuromoji, @node-rs/jieba 를 받아 두고 실행해요 (앱에는 결과 파일만 들어가요: js/data/<언어>/yomi.js).
    check: 단어장에 적힌 읽기와 예문 속 읽기가 다른 곳을 보여 줘요 */
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const [, , LG, NPM, MODE] = process.argv, R = path.join(__dirname, "../..") + "/";
@@ -19,7 +19,30 @@ const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h
 function zh() {
   const { pinyin, customPinyin } = require(path.resolve(NPM, "node_modules/pinyin-pro"));
   const voc = new Map(); words.forEach((x) => { if (/^[一-鿿]{2,}$/.test(x.de) && !voc.has(x.de)) voc.set(x.de, x.py.replace(/\s*[·/(（].*$/, "").trim()); });
-  const seg = new Intl.Segmenter("zh", { granularity: "word" });
+  // 낱말 나누기는 jieba. 긴 덩어리는 단어장 낱말로, 숫자와 세는 말은 따로 나눠요
+  const { Jieba } = require(path.resolve(NPM, "node_modules/@node-rs/jieba")), { dict } = require(path.resolve(NPM, "node_modules/@node-rs/jieba/dict"));
+  const jb = Jieba.withDict(dict), NUM = /^([一二两三四五六七八九十百千万半几]+)([个点号岁天年月次本张件条块口位杯瓶双只家间层楼遍趟场部辆把片名句篇首封份顿群堆种股套栋台支根朵盒袋包碗分元米度页行步眼声阵局回])$/;
+  voc.delete("的话");
+  const known = new Set([...voc.keys(), ...Object.values(w.VOCAB).flat().map((x) => x.de).filter((x) => /^[一-鿿]{2,}$/.test(x))]);
+  const SUF = /[会馆感间员家者性化们式力学店机器车节品费金室场院厅楼站证表单号线面人子儿头率度权法版国语文书业界级期量型族气味费奖]$/;
+  const parts = (x) => {
+    const n0 = x.length;
+    if ((known.has(x) && x !== "的话") || n0 < 2) return [x];
+    if (x === "一教就会" || x === "的话") return [...x];
+    if (/^[上下这]周[一二三四五六日]$/.test(x)) return [x[0], x.slice(1)];
+    if (x.startsWith("一起") && n0 === 3) return ["一起", x[2]];
+    if (/^.不(清楚|舒服)$/.test(x)) return [x[0], "不", x.slice(2)];
+    const n = x.match(NUM); if (n) return [n[1], n[2]];
+    if (x[0] === "地" && !/^地[上下方区铁图址板毯震球点位理带面道主狱中势段]/.test(x)) return ["地", ...parts(x.slice(1))];
+    if (n0 >= 3 && x.endsWith("地") && !/[在的据生民源集居游胜墓林绿草沼盆耕高场工营基住目垃属领圣各]地$/.test(x)) return [...parts(x.slice(0, -1)), "地"];
+    if (n0 < 3) return [x];
+    if (n0 === 3) return known.has(x.slice(1)) && !known.has(x.slice(0, 2)) ? [x[0], x.slice(1)] : known.has(x.slice(0, 2)) && !SUF.test(x) ? [x.slice(0, 2), x[2]] : [x];
+    if (n0 === 4 && /关系|朋友|东西|清楚|舒服|商量|事情|麻烦|困难|态度|意思/.test(x)) return [x.slice(0, 2), x.slice(2)];
+    if (known.has(x.slice(1))) return [x[0], x.slice(1)];
+    for (let i = n0 - 1; i >= 2; i--) if (known.has(x.slice(0, i))) { const r = parts(x.slice(i)); if (r.every((y) => known.has(y) || y.length === 1)) return [x.slice(0, i), ...r]; }
+    return [x];
+  };
+  const seg = { segment: (t) => jb.cut(t, false).flatMap(parts).map((segment) => ({ segment })) };
   const PU = { "，": ",", "。": ".", "！": "!", "？": "?", "、": ",", "：": ":", "；": ";", "“": "“", "”": "”", "（": "(", "）": ")" };
   return (t) => {
     const py = pinyin(t, { type: "array", nonZh: "spaced", toneSandhi: false }), ch = [...t];
@@ -47,7 +70,7 @@ function zh() {
       if (c === "得" && b === "知") py[i] = "dé";
       if (c === "为" && (z(/[成作认称视变评改分译列选拔设定命尊誉转化沦降升颇尤钱解划级亏扭广甚最极较更稍略大小]/) || (a === "期" && z(/[几一二三四五六七八九十半两]/, b)) || z(/[主止难生期由准例首]/, b))) py[i] = "wéi";
       if (c === "了" && (a === "不" || (a === "得" && z(/[，。！？吗]/, b) && i > 1))) py[i] = "liǎo";
-      if (c === "倒" && one) py[i] = z(/[时班下闭买卖]/, b) || z(/[墙摔跌绊推打晕拉]/) ? "dǎo" : "dào";
+      if (c === "倒" && one) py[i] = z(/[时班下闭买卖]/, b) || z(/[墙摔跌绊推打晕拉]/) || b === "向" ? "dǎo" : "dào";
       if (c === "看" && a === "好") py[i] = "kàn"; if (c === "觉" && a === "着") py[i] = "jiào"; if (c === "系" && a === "请") py[i] = "jì";
       if (c === "教" && one) py[i] = "jiāo";
       if (c === "系" && (z(/[好上着鞋领紧]/, b) || b === "安")) py[i] = "jì";
@@ -57,9 +80,10 @@ function zh() {
       if (MODE === "poly" && one && "倒弹教背系假觉降应兴挑露冲切曾朝看担传累称划供为空论中间正把解结和".includes(c)) (POLY[c + ":" + py[i]] = POLY[c + ":" + py[i]] || new Set()).add(a + c + b);
       if (c === "长" && (b === "得" || b === "一") && !/[很太多]/.test(a)) py[i] = "zhǎng";
       if (c === "血" && /[流出]/.test(a + (ch[i - 2] || "") + (ch[i - 3] || "") + (ch[i - 4] || ""))) py[i] = "xiě"; if (c === "朝" && (b === "露" || a === "一")) py[i] = "zhāo"; if (c === "着" && b === "头" && a === "不") py[i] = "zháo"; if (c === "谁") py[i] = "shéi"; if (c === "大" && b === "都" && /[是会在能要有喜很]/.test(ch[i + 2] || "")) py[i + 1] = "dōu";
-      if (c === "一" && HAN.test(b) && !/[月日号、二三四五六七八九十]/.test(b) && !/[十第二三四五六七八九百]/.test(a)) { /* 단어장과 같이 원래 성조 대신 바뀐 성조 */ const n = py[i + 1] || ""; py[i] = /[àèìòùǜ]/.test(n) ? "yí" : /[āáǎēéěīíǐōóǒūúǔǖǘǚ]/.test(n) ? "yì" : py[i]; }
+      if (c === "的" && (a === "标" || (a === "目" && /[项题数节栏科账书曲剧面盲醒夺]/.test(ch[i - 2] || "")))) py[i] = "de"; if (c === "磅" && b === "礴") py[i] = "páng"; if (c === "一" && HAN.test(b) && !(/[周期]/.test(a) && !/[次片圈年刊]/.test(b)) && !/[月日号、二三四五六七八九十]/.test(b) && !/[十第二三四五六七八九百]/.test(a)) { /* 단어장과 같이 원래 성조 대신 바뀐 성조 */ const n = py[i + 1] || ""; py[i] = /[àèìòùǜ]/.test(n) ? "yí" : /[āáǎēéěīíǐōóǒūúǔǖǘǚ]/.test(n) ? "yì" : py[i]; }
       if (c === "不") { const n = py[i + 1] || ""; py[i] = HAN.test(b) && /[àèìòùǜ]/.test(n) ? "bú" : "bù"; }
     });
+    { let q = 0; for (const x of seg.segment(t)) { const g = [...x.segment]; if (g.length === 3 && !voc.has(x.segment)) for (const o of [0, 1]) { const v = voc.get(g.slice(o, o + 2).join("")); if (v && /^[a-züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+$/.test(v)) { const last = py[q + o + 1].normalize("NFD").replace(/[\u0300\u0301\u0304\u030c]/g, "").normalize("NFC"); if (v.endsWith(last) && !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(last)) py[q + o + 1] = last; break; } } q += g.length; } }
     // 낱말로 묶기: 단어장에 있는 말을 먼저
     const cut = []; let i = 0;
     for (const s of seg.segment(t)) { let q = [...s.segment]; if (i > 0 && cut.length && cut.at(-1).e > i) { i += q.length; continue; } cut.push({ s: i, e: i + q.length }); i += q.length; }

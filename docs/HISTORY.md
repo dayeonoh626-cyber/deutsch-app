@@ -289,3 +289,5 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 새 단어 300개: 일본어 C1 91, 중국어 C1 78 · C2 8, 프랑스어 C2 43, 스페인어 C2 43, 아랍어 B2 37 (vocab-c1-x8, vocab-c2-8, vocab-b2-x8).
 - 새 단어 140개: 독일어 C2 45, 헝가리어 C2 54, 스페인어 C1 41 (vocab-c2-8, vocab-c1-x8).
 - 새 단어 74개: 러시아어 C1 54, 아랍어 C1 20 (vocab-c1-x8).
+- 회화 7번째 묶음(A2·B1): 안경점, 도서관, 보드게임, 난방 고장, 언어 교환, 캠핑 (life/core7.js + <언어>7.js, id t-…).
+- 중국어 병음 띄어쓰기를 낱말대로 다시 만듦: 낱말 나누기를 jieba 로 바꿈(tools/dev/yomi.cjs, NPM 폴더에 @node-rs/jieba 필요).
