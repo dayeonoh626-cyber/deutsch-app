@@ -2159,3 +2159,4 @@ html[data-pron="off"] small.rd-t { display: none; }
 .rd-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 html:is([lang="ja"], [lang="zh"]) small.rd-t { overflow-wrap: anywhere; word-break: keep-all; }
 .msg small.rd-t { padding: 0 6px; }
+h1 .lvl { margin-inline-start: 4px; }

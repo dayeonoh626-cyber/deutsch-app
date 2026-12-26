@@ -26,7 +26,7 @@
     }
     return out;
   }
-  const SKIP = "script,style,textarea,input,svg,.q-word,.tile,.fk,.kt-card,.kt-cand,.kc-cell,.ty-hint,.no-lb";
+  const SKIP = "script,style,textarea,input,svg,.q-word,.tile,.fk,.kt-card,.kt-cand,.kc-cell,.ty-hint,.rd-t,.no-lb";
   function run(root) {
     const l = code(); if (!root || (l !== "ja" && l !== "zh")) return;
     if (root.nodeType === 3) root = root.parentElement;
