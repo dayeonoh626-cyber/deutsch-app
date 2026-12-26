@@ -90,7 +90,7 @@ window.GG = (function () {
     const v = V[inf] || { inf };
     if (v.forms) return v.forms;
     const stem = inf.replace(/e?n$/, "");
-    const tStem = (/([dt]|[^aeiouäöülrh][mn]|chn)$/.test(stem)) && !/(lm|rn|rm)$/.test(stem); // arbeit-, öffn-, zeichn-, regn-
+    const tStem = (/([dt]|[^aeiouäöülrhmn][mn]|chn)$/.test(stem)) && !/(lm|rn|rm)$/.test(stem); // arbeit-, öffn-, zeichn-, regn-
     const sStem = /(s|ß|z|x)$/.test(stem);
     const du = v.du || stem + (tStem ? "est" : sStem ? "t" : "st");
     const er = v.er || stem + (tStem ? "et" : "t");
@@ -106,7 +106,7 @@ window.GG = (function () {
     let base = v.pt;
     if (!base) {
       const stem = inf.replace(/e?n$/, "");
-      base = stem + (/([dt]|[^aeiouäöülrh][mn]|chn)$/.test(stem) && !/(lm|rn|rm)$/.test(stem) ? "ete" : "te");
+      base = stem + (/([dt]|[^aeiouäöülrhmn][mn]|chn)$/.test(stem) && !/(lm|rn|rm)$/.test(stem) ? "ete" : "te");
     }
     const strong = !/te$/.test(base);
     if (strong) {

@@ -143,7 +143,8 @@
     const cut = (g) => g.replace(/기$/, ""), bt = (s) => (s.charCodeAt(s.length - 1) - 0xac00) % 28;
     const ryeo = (g) => { const s = cut(g); return s.endsWith("돕") ? s.slice(0, -1) + "도우려고" : bt(s) ? s + "으려고" : s + "려고"; };
     const adnL = (g) => { const s = cut(g); return s.endsWith("돕") ? s.slice(0, -1) + "도울" : bt(s) ? s + "을" : s.slice(0, -1) + String.fromCharCode(s.charCodeAt(s.length - 1) + 8); };
-    PH.forEach(([x, inf, zu, g], i) => FR.forEach(([de, ko], j) => {
+    PH.forEach(([x0, inf, zu, g0], i) => FR.forEach(([de, ko], j) => {
+      const me = x0 === "dir" && /^(Vergiss|Hast du)/.test(de), x = me ? "mir" : x0, g = me ? "나를 돕기" : g0; // 상대에게 말할 때는 '나를 돕기'
       const sep = zu.includes("zu") && !zu.startsWith("zu ") && zu !== "zuzumachen" ? true : zu === "zuzumachen";
       const q = de.replace("{X}", x) + ` (${inf})`;
       const kk = ko.replace("{G}", g).replace("{NEUN}", g.replace(/기$/, "는")).replace("{RYEO}", ryeo(g)).replace("{L}", adnL(g));

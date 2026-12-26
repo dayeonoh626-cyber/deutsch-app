@@ -284,3 +284,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - C2 단어 +395(8개 언어, 언어마다 190~280개). 읽기 5편씩 더함(core5: 공원, 바뀐 우산, 밤 기차, 문 닫는 빵집, 사진 없는 여행).
 - C1 회화 5상황(책 모임, 치료 상의, 집주인과의 다툼, AI와 책임, 조언 구하기) × 8개 언어(core6). C1 회화 19개쯤.
 - C2 단어 +273 (언어마다 215~318개). 아랍어 회화 14개를 B1에서 B2로 다시 나눔.
+- 독일어 문법: schwimmen·ankommen 등 mm 어간의 활용이 schwimmet/kommet 로 나오던 오류를 고침. 비교급 예문을 말이 되는 짝으로 바꿈.

@@ -416,10 +416,10 @@
       ["cocinar", "요리하는 것", 0], ["el chocolate", "초콜릿", 0], ["las playas tranquilas", "조용한 해변", 1], ["leer", "책 읽는 것", 0], ["los tacos", "타코", 1]];
     TH.forEach(([t, ko, pl], i) => {
       const [aw, pr, kw] = WHO[i % WHO.length], [aw2, pr2, kw2] = WHO[(i + 5) % WHO.length];
-      const g = pl ? "gustan" : "gusta", e = pl ? "encantan" : "encanta";
+      const kp = { me: "나는", te: "너는", le: "그는", nos: "우리는", os: "너희는", les: "그들은" }[pr2], g = pl ? "gustan" : "gusta", e = pl ? "encantan" : "encanta";
       const sub = josa(ko, "을", "를");
       items.push(choice(`${aw} ___ ${g} ${t}.`, `${kw} ${sub} 좋아한다.`, pr, PR.filter((x) => x !== pr), `${aw.toLowerCase()} → <b>${pr}</b>`));
-      items.push(choice(`${cap(pr2)} ___ ${t}.`, `${kw2} ${sub} 좋아한다.`, g, [pl ? "gusta" : "gustan", "gusto", "gustas"], pl ? "좋아하는 대상이 복수 → <b>gustan</b>" : t.includes(" ") ? "대상이 단수 → <b>gusta</b>" : "동사원형 → <b>gusta</b>"));
+      items.push(choice(`${cap(pr2)} ___ ${t}.`, `${kp} ${sub} 좋아한다.`, g, [pl ? "gusta" : "gustan", "gusto", "gustas"], pl ? "좋아하는 대상이 복수 → <b>gustan</b>" : t.includes(" ") ? "대상이 단수 → <b>gusta</b>" : "동사원형 → <b>gusta</b>"));
       items.push(choice(`${aw} ${pr} ___ ${t}.`, `${kw} ${sub} 아주 좋아한다.`, e, [pl ? "encanta" : "encantan", "encanto", "gusto"], `encantar 도 gustar 처럼 → <b>${e}</b>`));
       if (i % 2 === 0) items.push(write(`No ${PR[i % 6]} ___ ${t}. (gustar)`, `${["나는", "너는", "그는", "우리는", "너희는", "그들은"][i % 6]} ${sub} 좋아하지 않는다.`, g, `${pl ? "복수" : "단수/동사원형"} → <b>${g}</b>`));
     });
