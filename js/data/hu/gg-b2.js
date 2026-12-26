@@ -374,7 +374,7 @@
       ["énekel", "énekelget", "Főzés közben ___.", "그는 요리하면서 흥얼흥얼 노래해."], ["eszik", "eszeget", "Tévénézés közben ___.", "그는 TV를 보면서 이것저것 집어 먹어."], ["olvas", "olvasgat", "Az ágyban ___ elalvás előtt.", "그는 자기 전에 침대에서 책을 뒤적여."],
       ["ugrik", "ugrál", "A gyerekek az ágyon ___.", "아이들이 침대 위에서 방방 뛰어."], ["dob", "dobál", "Ne ___ a köveket!", "돌 던지지 마! (여러 번)"], ["rúg", "rugdos", "A ló ___.", "말이 자꾸 발길질을 해."],
       ["vág", "vagdos", "A fiú ___ a papírt.", "남자애가 종이를 이리저리 잘라."], ["harap", "harapdál", "Ne ___ a körmödet!", "손톱 물어뜯지 마!"], ["lő", "lövöldöz", "A filmben folyton ___.", "그 영화에서는 계속 총을 쏴대."],
-      ["kiabál", "kiált", "Hirtelen ___ egyet.", "그는 갑자기 한 번 소리쳤다."], ["köhög", "köhint", "Halkan ___.", "그는 살짝 기침을 한 번 했다."], ["kopog", "koppant", "Valami ___ az ablakon.", "뭔가 창문에 톡 부딪혔어."],
+      ["kiabál", "kiált", "Hirtelen ___ egyet.", "그는 갑자기 한 번 소리친다."], ["köhög", "köhint", "Halkan ___.", "그는 살짝 기침을 한 번 했다."], ["kopog", "koppant", "Valami ___ az ablakon.", "뭔가 창문에 톡 부딪혔어."],
       ["villog", "villan", "Az égen ___ egy fény.", "하늘에서 빛이 번쩍했어."], ["csilingel", "csilingel", "A kis harang ___.", "작은 종이 딸랑딸랑 울려."], ["nevet", "nevetgél", "A lányok a sarokban ___.", "여자애들이 구석에서 킥킥 웃고 있어."],
       ["mosolyog", "mosolyog", "A baba rám ___.", "아기가 나를 보고 방긋 웃어."],
       ["takarít", "takarítgat", "Szombaton egész nap ___.", "그는 토요일 내내 이것저것 치워."], ["játszik", "játszadozik", "A cica a labdával ___.", "고양이가 공을 가지고 놀아."],

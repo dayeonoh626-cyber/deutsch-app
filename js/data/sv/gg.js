@@ -22,7 +22,7 @@
     const [inf, pr] = f.split(" "), [S, s, sk] = P[i % 5], [S2, s2, sk2] = P[(i + 2) % 5], [T, tk] = TI[i % 5];
     put("sv-present", write(`${S} ___ ${t}. (${inf})`, `${sk} ${ko}.`, pr, `${inf} → <b>${pr}</b>`), choice(`${S2} ___ ${t}.`, `${sk2} ${ko}.`, pr, uniq([inf, inf.slice(0, -1) + (pr.endsWith("ar") ? "er" : "ar"), inf + "s"].filter((x) => x !== pr)), `누구든 <b>${pr}</b>`));
     put("sv-order", choice(`${T} ___ ${t}.`, `${tk} ${sk} ${ko}.`, `${pr} ${s}`, [`${s} ${pr}`, `${inf} ${s}`, `${s} ${inf}`], "동사가 두 번째 자리"));
-    put("sv-inte", choice(`${S} vill ___ ${t}.`, `${sk} ~하고 싶어해요 · ${inf}`, inf, uniq([pr, `att ${inf}`, `${inf}s`]), "vill + 원형"), choice(`${S2} ___ ${t}.`, `${ko} → 부정`, `${pr} inte`, [`inte ${pr}`, `${inf} inte`, `${pr} ingen`], "동사 + <b>inte</b>"));
+    put("sv-inte", choice(`${S} vill ___ ${t}.`, `${sk} ~하고 싶어 해요 · ${inf}`, inf, uniq([pr, `att ${inf}`, `${inf}s`]), "vill + 원형"), choice(`${S2} ___ ${t}.`, `${ko} → 부정`, `${pr} inte`, [`inte ${pr}`, `${inf} inte`, `${pr} ingen`], "동사 + <b>inte</b>"));
   });
 
   /* 형용사: en ett 여럿 뜻 */

@@ -365,7 +365,7 @@
           ["Ich geb dir sieben.", "7유로 줄게."],
           ["Passt, dann nehm ich's.", "좋아, 그럼 살게."],
         ] },
-        { q: "끝나기 직전에 간다면?", tip: "끝날 무렵엔 판매자들이 짐을 줄이고 싶어해서 묶음 할인이 쉬워요.", phrases: [
+        { q: "끝나기 직전에 간다면?", tip: "끝날 무렵엔 판매자들이 짐을 줄이고 싶어 해서 묶음 할인이 쉬워요.", phrases: [
           ["Packen Sie schon ein?", "벌써 정리하세요?"],
           ["Was wollen Sie nicht wieder mitnehmen?", "다시 가져가기 싫으신 거 있어요?"],
           ["Die ganze Kiste für fünf Euro?", "상자 통째로 5유로 어때요?"],

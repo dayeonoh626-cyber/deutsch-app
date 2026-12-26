@@ -197,7 +197,7 @@
     ACT.forEach(([a, ko, can], i) => P.forEach((p, pi) => {
       if ((i + pi) % 2) return;
       items.push(choice(`${cap(p.hu)} ___ ${a}.`, `${p.ko} ${can} 줄 안다.`, TUD[p.k], persWrong(TUD, p.k), `할 줄 안다 = <b>tud</b> + 동사원형`));
-      items.push(choice(`${cap(p.hu)} ___ ${a}.`, `${p.ko} ${ko}고 싶어 한다.`, AKAR[p.k], persWrong(AKAR, p.k), `원하다 = <b>akar</b> + 동사원형`));
+      items.push(choice(`${cap(p.hu)} ___ ${a}.`, `${p.ko} ${ko}고 ${/^(나|우리|너)/.test(p.ko) ? "싶다" : "싶어 한다"}.`, AKAR[p.k], persWrong(AKAR, p.k), `원하다 = <b>akar</b> + 동사원형`));
       items.push(choice(`${cap(p.hu)} ___ ${a}.`, `${p.ko} ${ko}고 싶어${/^너/.test(p.ko) ? "" : /^(당신|여러분)/.test(p.ko) ? " 하세요" : /^그/.test(p.ko) ? " 해요" : "요"}. (공손)`, SZ[p.k], persWrong(SZ, p.k), `공손하게 '~하고 싶어요' = <b>szeretne</b> (조건법)`));
     }));
     // 의미 고르기
