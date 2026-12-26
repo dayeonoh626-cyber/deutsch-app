@@ -29,7 +29,7 @@ tino pai|아주 좋은|He tino pai tēnei!|이거 아주 좋다!
 ka mau te wehi!|끝내준다!|Ka mau te wehi, tō waiata!|네 노래 끝내준다!
 auē!|아이고!|Auē, kua ngaro taku pene!|아이고, 내 펜이 없어졌네!
 kia kaha|힘내|Kia kaha, e hoa mā!|친구들아, 힘내!
-whānau|가족|He nui tōku whānau.|우리 가족은 많아요.
+whānau|가족|He nui tōku whānau.|우리 집은 대가족이에요.
 kai|음식, 먹다|Haere mai ki te kai!|와서 밥 먹어!
 mahi|일|Ka nui te mahi!|일이 정말 많아!
 aroha|사랑|Aroha nui.|큰 사랑을 담아.

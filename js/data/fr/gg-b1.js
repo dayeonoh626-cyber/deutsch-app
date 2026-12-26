@@ -305,14 +305,17 @@
       ["la salle est petite", "nous réservons à l'avance", "elle est très agréable", "강당이 작아서 미리 예약한다", "강당이 작지만 아주 쾌적하다"],
       ["les billets sont chers", "nous regardons le match à la télé", "le stade est plein", "표가 비싸서 경기를 TV로 본다", "표가 비싼데도 경기장이 꽉 찼다"],
     ];
+    // 뒤 문장이 먼저 올 때는 이름을 앞으로: "Elle réussit parce que Marie…" → "Marie réussit parce qu'elle…"
+    const swap = (a, r) => { const m = a.match(/^(elle|il) (.+)/), n = r.match(/^(ma sœur|Marie|ce quartier|la salle) (.+)/); return m && n ? [n[1] + " " + m[2], m[1] + " " + n[2], m[1]] : [a, r, ""]; };
     R.forEach(([r, s, x, kc, kx], i) => {
-      items.push(choice(`${cap(s)} ___ ${r}.`, `${kc}.`, "parce que", ["donc", "pourtant", "alors que"], "결과 + <b>parce que</b> + 이유"));
+      const [s1, r1, w1] = swap(s, r), [x1, r2, w2] = swap(x, r), el = (w) => w ? "qu'" : "que", si = w2 === "il" ? "même s'" : "même si";
+      items.push(choice(`${cap(s1)} ___ ${r1}.`, `${kc}.`, "parce " + el(w1), ["donc", "pourtant", "alors " + el(w1)], "결과 + <b>parce que</b> + 이유"));
       items.push(choice(`${cap(r)}, ___ ${s}.`, `${kc}.`, "donc", ["parce que", "pourtant", "car"], "이유 + <b>donc</b> + 결과 (그래서)"));
       items.push(choice(`___ ${r}, ${s}.`, `${kc}.`, "Comme", ["Parce que", "Donc", "Pourtant"], "문장 맨 앞에서 이유 → <b>Comme</b> (parce que 는 앞에 못 와요)"));
       items.push(choice(`${cap(r)}, ___ ${x}.`, `${kx}.`, "pourtant", ["donc", "parce que", "comme"], "기대와 반대 → <b>pourtant</b> (그런데도)"));
       items.push(choice(`___ ${r}, ${x}.`, `${kx}.`, "Même si", ["Parce que", "Comme", "Puisque"], "~이라도, ~이지만 → <b>Même si</b> + 직설법"));
-      items.push(choice(`${cap(x)} ___ ${r}.`, `${kx}.`, "même si", ["parce que", "comme", "donc"], "대립 → <b>même si</b>"));
-      if (i % 2 === 0) items.push(write(`${cap(s)} ___ ${r}. (왜냐하면)`, `${kc}.`, ["parce que", "car"], "<b>parce que</b> (또는 car)"));
+      items.push(choice(`${cap(x1)} ___ ${r2}.`, `${kx}.`, si, ["parce " + el(w2), "comme", "donc"], "대립 → <b>même si</b>"));
+      if (i % 2 === 0) items.push(write(`${cap(s1)} ___ ${r1}. (왜냐하면)`, `${kc}.`, ["parce " + el(w1), "car"], "<b>parce que</b> (또는 car)"));
       else items.push(choice(`${cap(r)}, ___ ${s}.`, `${kc}.`, "c'est pourquoi", ["c'est parce que", "pourtant", "bien que"], "그래서, 그렇기 때문에 → <b>c'est pourquoi</b>"));
     });
     curated(items, [

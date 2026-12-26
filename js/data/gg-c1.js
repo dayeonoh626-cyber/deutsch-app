@@ -51,7 +51,7 @@
         items.push(choice(cap(`${s.de} ___ ${pre} ${inf}.`), `‘${s.ko} ${kn}’ — ${m.ko}`, r, others(allM, r), `${m.ko} → <b>${r}</b>`));
         const m2 = MEAN[(si + k + 2) % MEAN.length], r2 = f(m2);
         items.push(choice(cap(`${s.de} ${r2} ${pre} ___.`), `‘${s.ko} ${kp}’ — ${m2.ko}`, `${pc} ${aux}`, [inf, `${pc} ${other(aux)}`, pc], `과거 추측: 조동사 + 과거분사 + <b>${aux}</b> → <b>${pc} ${aux}</b>`));
-        items.push(choice(cap(`${s.de} ___ nicht ${pre} ${inf}.`), `‘${s.ko} ${kn}’ — ${NOT.ko}`, f(NOT), [f(MEAN[3]), f(MEAN[4]), f(MEAN[1])], `~일 리가 없다 → <b>${f(NOT)} nicht</b>`));
+        items.push(choice(cap(`${s.de} ___ ${/^das |^die /.test(pre) ? pre + " nicht" : /^Probleme/.test(pre) ? "keine " + pre : "nicht " + pre} ${inf}.`), `‘${s.ko} ${kn}’ — ${NOT.ko}`, f(NOT), [f(MEAN[3]), f(MEAN[4]), f(MEAN[1])], `~일 리가 없다 → <b>${f(NOT)} nicht</b>`));
         const m3 = MEAN[(si + k + 1) % MEAN.length];
         if (k % 2 === si % 2) items.push(write(cap(`${s.de} ___ ${pre} ${inf}.`), `‘${s.ko} ${kn}’ — ${m3.ko}`, f(m3), `${m3.ko} → <b>${f(m3)}</b>`));
         const m4 = MEAN[(si * 2 + k) % MEAN.length];
@@ -311,7 +311,8 @@
       (p) => [`${cap(p.s)} ${p.red},`, (a) => `${p.ko} 마치 ${a} 것처럼 말한다.`],
     ];
     const items = [];
-    PER.forEach((p, pi) => C.forEach(([pre, post, v, adn], ci) => {
+    PER.forEach((p, pi) => C.forEach(([pre0, post, v, adn], ci) => {
+      const pre = pre0 === "der Chef" ? (p.k === 2 ? "die Chefs" : p.s === "sie" ? "die Chefin" : pre0) : pre0;
       const subj = p.p || p.s;
       const f = K2[v][p.k], past = !!post && v !== "können";
       const [intro, ko] = INTRO[(pi + ci) % INTRO.length](p);

@@ -256,11 +256,12 @@ window.GG = (function () {
     const ADJ = [["nagy", "nagyok", "크다"], ["kicsi", "kicsik", "작다"], ["szép", "szépek", "예쁘다"], ["új", "újak", "새것이다"], ["régi", "régiek", "오래됐다"], ["drága", "drágák", "비싸다"], ["olcsó", "olcsók", "싸다"], ["piros", "pirosak", "빨갛다"],
       ["fehér", "fehérek", "하얗다"], ["fekete", "feketék", "까맣다"], ["jó", "jók", "좋다"], ["rossz", "rosszak", "나쁘다"], ["magas", "magasak", "키가 크다"], ["fiatal", "fiatalok", "젊다"], ["okos", "okosak", "똑똑하다"], ["kedves", "kedvesek", "친절하다"],
       ["fáradt", "fáradtak", "피곤하다"], ["éhes", "éhesek", "배고프다"], ["meleg", "melegek", "따뜻하다"], ["hideg", "hidegek", "차갑다"], ["finom", "finomak", "맛있다"], ["érdekes", "érdekesek", "재미있다"], ["gyors", "gyorsak", "빠르다"], ["tiszta", "tiszták", "깨끗하다"]];
+    const ATT = { "크다": "큰", "작다": "작은", "예쁘다": "예쁜", "새것이다": "새", "오래됐다": "오래된", "비싸다": "비싼", "싸다": "싼", "빨갛다": "빨간", "하얗다": "하얀", "까맣다": "까만", "좋다": "좋은", "나쁘다": "나쁜", "키가 크다": "키가 큰", "젊다": "젊은", "똑똑하다": "똑똑한", "친절하다": "친절한", "피곤하다": "피곤한", "배고프다": "배고픈", "따뜻하다": "따뜻한", "차갑다": "차가운", "맛있다": "맛있는", "재미있다": "재미있는", "빠르다": "빠른", "깨끗하다": "깨끗한" };
     ADJ.forEach(([sg, pl, ko], i) => {
       const fit = /^(magas|fiatal|okos|kedves|fáradt)$/.test(sg) ? (x) => PEOPLE.includes(x.hu) : sg === "éhes" ? (x) => PEOPLE.includes(x.hu) || ANIMAL.includes(x.hu) : /^(finom|meleg|hideg)$/.test(sg) ? (x) => FOOD.includes(x.hu) : sg === "gyors" ? (x) => ["busz", "vonat", "autó", "bicikli"].includes(x.hu) : sg === "érdekes" ? (x) => ["könyv", "film", "múzeum", "város", "újság", "levél"].includes(x.hu) : (x) => THING(x) && !FOOD.includes(x.hu);
       const NF = N.filter(fit), n = NF[(i * 3) % NF.length], art = /^[aáeéiíoóöőuúüű]/.test(n.hu) ? "Az" : "A";
       items.push(choice(`${art} ${n.pl} ___.`, `${n.ko}들이 ${ko}.`, pl, uniq([sg, sg + "k", sg + "ek", sg + "ak", sg + "ok"]).filter((x) => x !== pl), `주어가 복수면 술어 형용사도 복수: <b>${pl}</b>`));
-      items.push(choice(`Ezek ___ ${n.pl}.`, `이것들은 ${ko.replace(/다$/, "ㄴ")} ${n.ko}들이다.`.replace("ㄴ", ""), sg, [pl, sg + "ek", sg + "ak"].filter((x) => x !== sg), `명사 <b>앞</b> 형용사는 바뀌지 않아요: <b>${sg}</b> ${n.pl}`));
+      items.push(choice(`Ezek ___ ${n.pl}.`, `${PEOPLE.includes(n.hu) ? "이들은" : "이것들은"} ${ATT[ko]} ${n.ko}들이다.`, sg, [pl, sg + "ek", sg + "ak"].filter((x) => x !== sg), `명사 <b>앞</b> 형용사는 바뀌지 않아요: <b>${sg}</b> ${n.pl}`));
     });
     add("hu-plural", take(items, 150));
   }

@@ -260,7 +260,7 @@
       const main = `${p.fr} ${REF[j(p)]}${RES[j(p)]}`.replace(/(me|te|se) (?=[aeiouh])/, (m, x) => x[0] + "'");
       function j(pp) { return P.indexOf(pp); }
       const wr = uniq([`${aux === "être" ? "avoir" : "être"} ${part}`, `${aux} ${v}`, aux === "être" ? `être ${pp(v)}${p.g === "f" ? "" : "e"}` : `avoir ${pp(v)}${/s$/.test(pp(v)) ? "e" : "s"}`, `${aux === "être" ? "étant" : "ayant"} ${part}`]).filter((x) => x !== right);
-      items.push(choice(`Après ___ ${c}, ${main.replace(/^(\S+) (\S+)$/, "$1 $2").replace(/^(\w+) (\w+)$/, "$1 $2")}.`.replace(/(me|te|se|nous|vous)(re|r)/, "$1 $2").replace(/ (me|te|se|nous|vous) ?(repos)/, " $1 $2"), `${p.ko} ${st}고 나서 쉰다.`, right, wr, `après + <b>부정법 과거</b> (${aux} + 과거분사${aux === "être" ? ", 주어에 일치" : ""})`));
+      items.push(choice(`Après ___ ${c}, ${main.replace(/^(\S+) (\S+)$/, "$1 $2").replace(/^(\w+) (\w+)$/, "$1 $2")}.`.replace(/\b(me|te|se|nous|vous)(re|r)/, "$1 $2").replace(/ (me|te|se|nous|vous) ?(repos)/, " $1 $2"), `${p.ko} ${st}고 나서 쉰다.`, right, wr, `après + <b>부정법 과거</b> (${aux} + 과거분사${aux === "être" ? ", 주어에 일치" : ""})`));
       const ay = `${aux === "être" ? "Étant" : "Ayant"} ${part}`;
       if (i % 2 === 0) items.push(choice(`___ ${c}, ${main}.`.replace(/(me|te|se|nous|vous)(repos)/, "$1 $2"), `${p.ko} ${st}고 나서 쉰다.`, ay, [`${aux === "être" ? "Ayant" : "Étant"} ${part}`, `En ${pp(v)}`, `${aux === "être" ? "Étant" : "Ayant"} ${v}`], `완료 분사 → <b>${aux === "être" ? "étant" : "ayant"}</b> + 과거분사`));
       if (i % 3 === 1) items.push(write(`Après ___ ${c}, ${main}. (${v})`.replace(/(me|te|se|nous|vous)(repos)/, "$1 $2"), `${p.ko} ${st}고 나서 쉰다.`, right, `<b>${right}</b>`));

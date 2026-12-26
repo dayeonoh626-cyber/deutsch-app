@@ -293,7 +293,7 @@
       const p = pres(v);
       P.forEach((pp, pi) => {
         if ((i + pi) % 2) return;
-        items.push(choice(`${cap(pp.hu)} ___ ${rest}.`, `${pp.ko} ${ko}도 돼.`, f[pp.k], nb([p[pp.k], f[(pp.k + 1) % 6], f[(pp.k + 2) % 6]], f[pp.k]), `허락·가능 → 어간 + <b>-hat/-het</b> + 인칭: <b>${f[pp.k]}</b>${st !== v.replace(/ik$/, "") ? " (어간 불규칙)" : ""}`));
+        items.push(choice(`${cap(pp.hu)} ___ ${rest}.`, `${pp.ko} ${ko}도 돼${pp.pol ? "요" : ""}.`, f[pp.k], nb([p[pp.k], f[(pp.k + 1) % 6], f[(pp.k + 2) % 6]], f[pp.k]), `허락·가능 → 어간 + <b>-hat/-het</b> + 인칭: <b>${f[pp.k]}</b>${st !== v.replace(/ik$/, "") ? " (어간 불규칙)" : ""}`));
       });
       items.push(choice(`___ ${rest}?`, `(제가) ${ko}도 될까요?`, cap(f[0]), [cap(f[1]), cap(f[2]), cap(p[0])], `'~해도 될까요?' → <b>${f[0]}</b>?`));
       const k = (i * 5) % 6;

@@ -2596,7 +2596,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (!base.includes("___")) return ex.t === "c" ? ex.o[ex.a] : base;
     const parts = ex.t === "c" ? ex.o[ex.a].split(" / ") : [ex.a[0]];
     let k = 0;
-    return base.replace(/___/g, () => { const p = (parts[k++] || "").trim(); return p === "–" ? "" : p; }).replace(/\s+/g, " ").replace(/\s([.,!?])/g, "$1").replace(/^./, (c) => c.toUpperCase());
+    return base.replace(/___/g, () => { const p = (parts[k++] || "").trim(); return p === "–" ? "" : p; }).replace(/\s+/g, " ").replace(/\s([.,!?])/g, "$1").replace(/\b(qu|s)(['’]) (?=[\p{L}])/gu, "$1$2").replace(/^./, (c) => c.toUpperCase());
   }
 
   /* ---- 문법 반복 학습: 문제별 기록 S.gm[lesson][key] = [연속 정답, 푼 횟수, 틀린 횟수, 마지막 시각] ---- */
@@ -2652,13 +2652,15 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     return out;
   }
 
+  // 빈칸으로 시작하는 문장이면 보기도 대문자로
+  const capOpt = (ex, t) => (/^___ .*[.!?…](\s*\([^)]*\))?\s*$/.test(ex.q) ? t.replace(/^[a-zà-ÿœőűа-яё]/, (c) => c.toUpperCase()) : t);
   function gQuestion(g, ex, tag, more = "") {
     const blank = (t) => esc(t).replace(/___/g, '<span class="mark">&nbsp;?&nbsp;</span>'), full = fillSentence(ex);
     const explain = `${more}${ex.e || ""}<div class="ex">${sayBtn(full)}<div><div style="font-weight:700;color:var(--ink)">${esc(full)}</div><div class="small">${esc(ex.ko || "")}</div></div>${keepBtn(full, ex.ko, "문법 문제")}</div>`;
     const prompt = `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`;
     const ord = ex.t === "c" ? shuffle(ex.o.map((_, j) => j)) : null;
     const q = ord
-      ? { kind: "choice", label: "알맞은 것을 골라 주세요", prompt, options: ord.map((j) => esc(ex.o[j])), answer: ord.indexOf(ex.a), explain }
+      ? { kind: "choice", label: "알맞은 것을 골라 주세요", prompt, options: ord.map((j) => esc(capOpt(ex, ex.o[j]))), answer: ord.indexOf(ex.a), explain }
       : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt, answers: ex.a, explain };
     q.k = gKey(ex); q.gid = g.id; q.sayAfter = full; q.onAnswer = (ok) => gRecord(g.id, ex, ok);
     return q;
@@ -2731,7 +2733,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       const explain = `${ex.e}<div class="ex">${sayBtn(full)}<div><div style="font-weight:700;color:var(--ink)">${esc(full)}</div><div class="small">${esc(ex.ko || "")}</div></div>${keepBtn(full, ex.ko, "문법 문제")}</div>`;
       const tag = again ? `<div class="again-tag">🔁 아까 틀린 문제예요</div>` : "";
       const q = ex.t === "c"
-        ? { kind: "choice", label: ex.q.includes("___") ? "빈칸에 알맞은 것을 골라 주세요" : "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, ...(() => { const ord = shuffle(ex.o.map((_, k) => k)); return { options: ord.map((k) => esc(ex.o[k])), answer: ord.indexOf(ex.a) }; })(), explain }
+        ? { kind: "choice", label: ex.q.includes("___") ? "빈칸에 알맞은 것을 골라 주세요" : "알맞은 것을 골라 주세요", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, ...(() => { const ord = shuffle(ex.o.map((_, k) => k)); return { options: ord.map((k) => esc(capOpt(ex, ex.o[k]))), answer: ord.indexOf(ex.a) }; })(), explain }
         : { kind: "write", label: "빈칸을 직접 채워 주세요 ⌨️", prompt: `${tag}<div class="q-word sm">${blank(ex.q)}</div><div class="q-sub">${esc(ex.ko || "")}</div>`, answers: ex.a, explain };
       q.again = again; q.k = gKey(ex);
       q.sayAfter = full; // 정답이 나오면 완성 문장을 읽어줘요

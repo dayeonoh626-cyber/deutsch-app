@@ -33,7 +33,7 @@ c|Ce ___ bien de partir tôt.|일찍 떠나면 좋을 것 같아.|serait ; soit 
 c|J'ai un ___ problème.|작은 문제가 하나 있어요.|petit ; petite ; peu ; petits
 c|Je me ___ si c'est vrai.|그게 사실인지 모르겠네.|demande ; pense ; dis à ; crois
 c|Il est ___ peu bizarre.|걔 좀 이상해.|un ; une ; du ; le
-c|On ___ dire qu'il va pleuvoir.|비가 올 것 같은데.|dirait ; disait ; dira ; dit que
+c|On ___ qu'il va pleuvoir.|비가 올 것 같은데.|dirait ; disait ; dira ; dise
 c|« C'est pas bête » veut dire …||C'est une bonne idée. ; C'est stupide. ; C'est un animal. ; C'est interdit.
 c|« Je vais voir » après une invitation veut souvent dire …||갈지 확실하지 않아 ; 꼭 갈게 ; 구경 갈래 ; 벌써 봤어
 = fr-n-register

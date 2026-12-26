@@ -15,7 +15,7 @@ window.FUN_VOCAB(`
 шай|차|Шай ішесіз бе? {shay ishesiz be}|차 드실래요?|shay
 нан|빵|Нан дәмді. {nan dämdi}|빵이 맛있어요.|nan
 дос|친구|Ол менің досым. {ol mening dosym}|그는 제 친구예요.|dos
-отбасы|가족|Менің отбасым үлкен. {mening otbasym ülken}|제 가족은 많아요.|otbasy
+отбасы|가족|Менің отбасым үлкен. {mening otbasym ülken}|우리 집은 대가족이에요.|otbasy
 үй|집|Біздің үй жақын. {bizding üy zhaqyn}|우리 집은 가까워요.|üy
 бүгін|오늘|Бүгін күн жылы. {bügin kün zhyly}|오늘은 날씨가 따뜻해요.|bügin
 ертең|내일|Ертең кездесейік! {erteng kezdeseyik}|내일 만나자!|erteng

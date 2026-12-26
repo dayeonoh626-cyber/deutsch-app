@@ -321,14 +321,14 @@ window.GG = (function () {
         if ((i + j) % 2) return;
         const f = F[p.k], t = /[ae]$/.test(f) && (p.fr === "il" || p.fr === "elle") ? "-t-" : "-";
         const right = `${cap(f)}${t}${p.fr} ${c} ?`;
-        items.push(choice("도치 의문문으로 맞는 것은?", `${p.ko} ${koQ(k1)}`, right, [`${cap(f)}-${p.fr} ${c} ?`, `${cap(p.fr)} ${f}${t}${p.fr} ${c} ?`, `${cap(f)} ${p.fr} ${c} ?`].filter((x) => x !== right), t === "-t-" ? "동사가 모음으로 끝나고 il/elle이 오면 사이에 <b>-t-</b>" : "동사-주어를 <b>-</b>로 이어요"));
+        items.push(choice("도치 의문문으로 맞는 것은?", `${p.ko === "우리는" ? "우리가 " + koQ(k1).replace(/니\?$/, "는 거야?") : p.ko + " " + koQ(k1)}`, right, [`${cap(f)}-${p.fr} ${c} ?`, `${cap(p.fr)} ${f}${t}${p.fr} ${c} ?`, `${cap(f)} ${p.fr} ${c} ?`].filter((x) => x !== right), t === "-t-" ? "동사가 모음으로 끝나고 il/elle이 오면 사이에 <b>-t-</b>" : "동사-주어를 <b>-</b>로 이어요"));
       });
     });
     // est-ce que / est-ce qu'
     P.forEach((p, pi) => PHR.slice(0, 12).forEach(([v, c, k1], i) => {
       if ((pi + i) % 4) return;
       const f = present(v)[p.k], q = vowel(p.fr) ? "Est-ce qu'" : "Est-ce que";
-      items.push(choice(`___ ${sv(p, f)} ${c} ?`.replace("___ ", "___ "), `${p.ko} ${koQ(k1)}`, q, [q === "Est-ce qu'" ? "Est-ce que" : "Est-ce qu'", "Qu'est-ce que", "Est-que"], `예/아니요 질문 → est-ce que${vowel(p.fr) ? " · 모음 앞 → <b>est-ce qu'</b>" : ""}`));
+      items.push(choice(`___ ${sv(p, f)} ${c} ?`.replace("___ ", "___ "), `${p.k === 3 ? "우리가 " + koQ(k1).replace(/니\?$/, "는 거야?") : p.k === 0 ? "내가 " + koQ(k1).replace(/니\?$/, "는 거야?") : p.ko + " " + koQ(k1)}`, q, [q === "Est-ce qu'" ? "Est-ce que" : "Est-ce qu'", "Qu'est-ce que", "Est-que"], `예/아니요 질문 → est-ce que${vowel(p.fr) ? " · 모음 앞 → <b>est-ce qu'</b>" : ""}`));
     }));
     add("fr-questions", take(items.map((x) => (x.q = x.q.replace(/Qu'\s/, "Qu'"), x)), 150));
   }

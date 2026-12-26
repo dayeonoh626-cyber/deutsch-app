@@ -24,7 +24,7 @@ kereta api|기차 (불 수레)|Kereta api berangkat jam tujuh.|기차는 7시에
 rumah sakit|병원 (아픈 집)|Di mana rumah sakit?|병원이 어디예요?
 kacamata|안경 (유리 눈)|Di mana kacamataku?|내 안경 어디 있지?
 # slang
-jalan-jalan|놀러 다니기 (길길)|Ayo jalan-jalan!|놀러 가자!
+jalan-jalan|놀러 다니다|Ayo jalan-jalan!|놀러 가자!
 hati-hati|조심해 (마음마음)|Hati-hati di jalan!|조심해서 가!
 oleh-oleh|여행 기념 선물|Mana oleh-olehku?|내 선물은 어디 있어?
 santai|느긋한|Santai saja!|느긋하게 해!

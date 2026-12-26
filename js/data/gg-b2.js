@@ -6,6 +6,7 @@
   const HATTE = ["hatte", "hattest", "hatte", "hatten", "hattet", "hatten"], WAR = ["war", "warst", "war", "waren", "wart", "waren"];
   const HAT = ["habe", "hast", "hat", "haben", "habt", "haben"], IST = ["bin", "bist", "ist", "sind", "seid", "sind"];
   const HAETTE = ["hätte", "hättest", "hätte", "hätten", "hättet", "hätten"], WAERE = ["wäre", "wärst", "wäre", "wären", "wärt", "wären"];
+  const sj = (p) => ({ "나는": "내가", "너는": "네가", "그는": "그가", "레나는": "레나가", "우리는": "우리가", "너희는": "너희가", "아이들은": "아이들이", "당신은": "당신이" })[p.ko] || p.ko;
   const lab = (p) => p.ko.replace(/는$|은$/, "");
   const stemPast = (past) => past.replace(/다$/, ""); // 숙제를 했다 → 숙제를 했
 
@@ -53,7 +54,7 @@
 
   /* ===== konjunktiv1 ===== */
   {
-    const SG = [["Er", "그는"], ["Sie", "그녀는"], ["Der Minister", "장관은"], ["Die Firma", "회사는"], ["Die Ärztin", "의사는"], ["Der Künstler", "작가는"], ["Mein Chef", "상사는"], ["Die Lehrerin", "선생님은"]];
+    const SG = [["Er", "그는"], ["Sie", "그녀는"], ["Der Minister", "장관은"], ["Die Kollegin", "동료는"], ["Die Ärztin", "의사는"], ["Der Künstler", "작가는"], ["Mein Chef", "상사는"], ["Die Lehrerin", "선생님은"]];
     const PL = [["Die Experten", "전문가들은"], ["Die Forscher", "연구자들은"], ["Die Nachbarn", "이웃들은"], ["Die Studenten", "학생들은"]];
     const PR = [["sei", "seien", "ist", "sind", "{x} müde", "피곤하다고", "wäre"], ["habe", "hätten", "hat", "haben", "{x} keine Zeit", "시간이 없다고", "hätte"], ["könne", "könnten", "kann", "können", "{x} morgen nicht kommen", "내일 못 온다고", "könnte"], ["müsse", "müssten", "muss", "müssen", "{x} noch arbeiten", "아직 일해야 한다고", "müsste"], ["werde", "würden", "wird", "werden", "{x} bald anrufen", "곧 전화하겠다고", "würde"], ["wolle", "wollten", "will", "wollen", "{x} mehr Geld", "돈을 더 원한다고", "wollte"], ["sei", "seien", "ist", "sind", "{x} mit dem Ergebnis zufrieden", "결과에 만족한다고", "wäre"], ["habe", "hätten", "hat", "haben", "{x} das Problem gelöst", "문제를 해결했다고", "hätte"], ["sei", "seien", "ist", "sind", "{x} gestern angekommen", "어제 도착했다고", "wäre"], ["wisse", "wüssten", "weiß", "wissen", "{x} nichts davon", "그것에 대해 모른다고", "wüsste"]];
     const items = [];
@@ -148,8 +149,8 @@
       const v = V[ph.v], s = v.aux === "s", aux = (s ? WAERE : HAETTE)[p.k];
       const pa = stemPast(ph.past);
       const t = (i + j) % 4;
-      if (t === 0) items.push(choice(cap(`Wenn ${p.de} Zeit gehabt ___, ___ ${PRON[i]} ${ph.de} ${v.pc}.`), `${lab(p)} 시간이 있었다면 ${pa}을 텐데.`, `${HAETTE[p.k]} / ${aux}`, [`${HAETTE[p.k]} / ${(s ? HAETTE : WAERE)[p.k]}`, `${HATTE[p.k]} / ${(s ? WAR : HATTE)[p.k]}`, `${WAERE[p.k]} / ${aux}`].filter((x) => x !== `${HAETTE[p.k]} / ${aux}`), `과거 사실의 반대 가정: <b>hätte/wäre + 과거분사</b> · ${ph.v} → ${s ? "wäre" : "hätte"}`));
-      else if (t === 1) items.push(choice(cap(`${p.de} ___ gern ${ph.de} ${v.pc}, aber es ging nicht.`), `${lab(p)} ${pa}으면 좋았을 텐데, 안 됐다.`, aux, [(s ? HAETTE : WAERE)[p.k], (s ? WAR : HATTE)[p.k], ["würde", "würdest", "würde", "würden", "würdet", "würden"][p.k]], `과거 바람: ${s ? "sein 동사 → <b>wäre</b>" : "<b>hätte</b>"} + 과거분사`));
+      if (t === 0) items.push(choice(cap(`Wenn ${p.de} Zeit gehabt ___, ___ ${PRON[i]} ${ph.de} ${v.pc}.`), `${sj(p)} 시간이 있었다면 ${pa}을 텐데.`, `${HAETTE[p.k]} / ${aux}`, [`${HAETTE[p.k]} / ${(s ? HAETTE : WAERE)[p.k]}`, `${HATTE[p.k]} / ${(s ? WAR : HATTE)[p.k]}`, `${WAERE[p.k]} / ${aux}`].filter((x) => x !== `${HAETTE[p.k]} / ${aux}`), `과거 사실의 반대 가정: <b>hätte/wäre + 과거분사</b> · ${ph.v} → ${s ? "wäre" : "hätte"}`));
+      else if (t === 1) items.push(choice(cap(`${p.de} ___ gern ${ph.de} ${v.pc}, aber es ging nicht.`), `${sj(p)} ${pa}으면 좋았을 텐데, 안 됐다.`, aux, [(s ? HAETTE : WAERE)[p.k], (s ? WAR : HATTE)[p.k], ["würde", "würdest", "würde", "würden", "würdet", "würden"][p.k]], `과거 바람: ${s ? "sein 동사 → <b>wäre</b>" : "<b>hätte</b>"} + 과거분사`));
       else if (t === 2) items.push(write(cap(`${p.de} ${aux} ${ph.de} ___, wenn ${PRON[i]} gekonnt ${HAETTE[p.k]}. (${ph.v})`), `할 수 있었다면 ${pa}을 텐데.`, v.pc, `hätte/wäre + <b>과거분사 ${v.pc}</b>`));
       else items.push(choice(cap(`${p.de} ${HAETTE[p.k]} ${ph.de} ${ph.v} ___.`), `${lab(p)} ${pa}어야 했는데. (조언·후회)`.replace("했어야", "했어야"), "sollen", ["gesollt", "sollte", "müssen"], "'~했어야 했는데' → hätte + 원형 + <b>sollen</b> (이중 부정사)"));
     }));
@@ -167,7 +168,8 @@
       PREP.forEach(([pr, c, pk], j) => {
         if ((i + j) % 2) return;
         const a = ART.def[c][g], gen = c === "gen" && g !== "f" ? (n.endsWith("s") || n.endsWith("ss") ? n + "es" : n + "s") : n;
-        items.push(choice(`${pr} ___ ${gen} müssen wir noch viel organisieren.`, `${ko} ${pk} 아직 정리할 게 많다.`, a, ["der", "die", "das", "dem", "den", "des"].filter((x) => x !== a).slice(0, 3), `${pr} + ${c === "dat" ? "3격" : "2격"} · ${GENKO[g]} → <b>${a}</b> ${gen}`));
+        const [q1, q2] = pr === "Bei" && g !== "f" ? ["Vor", "전에"] : [pr, pk]; // bei dem 은 보통 beim 으로 줄여요
+        items.push(choice(`${q1} ___ ${gen} müssen wir noch viel organisieren.`, `${ko} ${q2} 아직 정리할 게 많다.`, a, ["der", "die", "das", "dem", "den", "des"].filter((x) => x !== a).slice(0, 3), `${q1} + ${c === "dat" ? "3격" : "2격"} · ${GENKO[g]} → <b>${a}</b> ${gen}`));
       });
     });
     [["Nachdem wir gegessen hatten, gingen wir spazieren.", "Nach dem ___ gingen wir spazieren.", "Essen"], ["Als das Flugzeug landete, applaudierten alle.", "Bei der ___ des Flugzeugs applaudierten alle.", "Landung"], ["Weil es regnete, fiel das Fest aus.", "Wegen des ___ fiel das Fest aus.", "Regens"], ["Bevor die Ausstellung eröffnet wird, müssen wir alles aufhängen.", "Vor der ___ der Ausstellung müssen wir alles aufhängen.", "Eröffnung"], ["Während wir umzogen, half mir mein Bruder.", "Während des ___ half mir mein Bruder.", "Umzugs"], ["Wenn man sich anmeldet, braucht man einen Ausweis.", "Bei der ___ braucht man einen Ausweis.", "Anmeldung"], ["Nachdem sie das Studium abgeschlossen hatte, zog sie nach Wien.", "Nach dem ___ des Studiums zog sie nach Wien.", "Abschluss"], ["Weil die Preise erhöht wurden, protestierten viele.", "Wegen der ___ der Preise protestierten viele.", "Erhöhung"]]

@@ -95,7 +95,8 @@
     const THINGS = [["Le livre", "m", "책", "intéressant"], ["Le film", "m", "영화", "génial"], ["La robe", "f", "원피스", "jolie"], ["Le tableau", "m", "그림", "magnifique"], ["La chanson", "f", "노래", "triste"], ["La série", "f", "드라마", "drôle"], ["La photo", "f", "사진", "belle"], ["Le roman", "m", "소설", "passionnant"]];
     const QUE = [["tu préfères", "네가 좋아하는"], ["nous aimons", "우리가 좋아하는"], ["vous cherchez", "당신이 찾는"], ["j'ai choisi", "내가 고른"], ["tu m'as conseillé", "네가 추천해 준"]];
     const ADJK = { intéressant: "흥미롭다", génial: "최고다", jolie: "예쁘다", magnifique: "멋지다", triste: "슬프다", drôle: "웃기다", belle: "아름답다", passionnant: "흥미진진하다" };
-    THINGS.forEach(([t, g, tk, adj], i) => QUE.forEach(([c, ck], j) => {
+    THINGS.forEach(([t, g, tk, adj], i) => QUE.forEach(([c0, ck], j) => {
+      const c = g === "f" ? c0.replace(/choisi$/, "choisie").replace(/conseillé$/, "conseillée") : c0; // que 앞 명사에 일치
       const ko = `${ck} ${josa(tk, "은", "는")} ${ADJK[adj]}.`;
       if ((i + j) % 2 === 0) items.push(choice(`${t} ___ ${c} est ${adj}.`, ko, "que", ["qui", "dont", "où"], "뒤에 <b>주어 + 동사</b>가 오고 앞 명사가 목적어 → <b>que</b>"));
       else items.push(write(`${t} ___ ${c} est ${adj}.`, ko, "que", "목적어 역할 → <b>que</b> (모음 앞 qu')"));

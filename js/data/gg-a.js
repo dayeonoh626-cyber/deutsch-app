@@ -13,8 +13,8 @@ spielen|am Wochenende Fußball|주말에 축구를 한다|주말에 축구를 �
 lernen|jeden Tag Deutsch|매일 독일어를 배운다|매일 독일어를 배웠다|매일 독일어를 배울|매일 독일어를 배우고|매일 독일어를 배워
 arbeiten|im Atelier|작업실에서 일한다|작업실에서 일했다|작업실에서 일할|작업실에서 일하고|작업실에서 일해
 kaufen|ein neues Fahrrad|새 자전거를 산다|새 자전거를 샀다|새 자전거를 살|새 자전거를 사고|새 자전거를 사
-hören|gern Musik|음악 듣는 걸 좋아한다|음악을 즐겨 들었다|음악을 즐겨 들을|음악을 즐겨 듣고|음악을 즐겨 들어
-trinken|einen Kaffee|커피를 한 잔 마신다|커피를 한 잔 마셨다|커피를 한 잔 마실|커피를 한 잔 마시고|커피를 한 잔 마셔
+hören|leise Musik|음악을 조용히 듣는다|음악을 조용히 들었다|음악을 조용히 들을|음악을 조용히 듣고|음악을 조용히 들어
+trinken|einen Saft|주스를 한 잔 마신다|주스를 한 잔 마셨다|주스를 한 잔 마실|주스를 한 잔 마시고|주스를 한 잔 마셔
 essen|einen Apfel|사과를 먹는다|사과를 먹었다|사과를 먹을|사과를 먹고|사과를 먹어
 lesen|ein Buch|책을 읽는다|책을 읽었다|책을 읽을|책을 읽고|책을 읽어
 sehen|einen Film|영화를 본다|영화를 봤다|영화를 볼|영화를 보고|영화를 봐
@@ -54,7 +54,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
   /* ===== sein-haben ===== */
   {
     const SEIN = [["müde", "피곤하다"], ["krank", "아프다"], ["zu Hause", "집에 있다"], ["glücklich", "행복하다"], ["aus Korea", "한국 출신이다"], ["im Büro", "사무실에 있다"], ["sehr nett", "아주 친절하다"], ["heute frei", "오늘 쉰다"], ["schon fertig", "벌써 다 했다"], ["in Berlin", "베를린에 있다"], ["zu spät", "너무 늦었다"], ["sehr kreativ", "아주 창의적이다"]];
-    const HABEN = [["Hunger", "배가 고프다"], ["Durst", "목이 마르다"], ["Zeit", "시간이 있다"], ["keine Zeit", "시간이 없다"], ["ein Auto", "차가 있다"], ["zwei Kinder", "아이가 둘 있다"], ["Kopfschmerzen", "머리가 아프다"], ["eine Katze", "고양이가 있다"], ["heute Geburtstag", "오늘 생일이다"], ["Fieber", "열이 있다"], ["Angst", "무섭다"], ["eine Idee", "아이디어가 있다"]];
+    const HABEN = [["Hunger", "배가 고프다"], ["Durst", "목이 마르다"], ["Zeit", "시간이 있다"], ["keine Zeit", "시간이 없다"], ["ein Auto", "차가 있다"], ["zwei Kinder", "아이가 둘 있다"], ["Kopfschmerzen", "머리가 아프다"], ["eine Katze", "고양이가 있다"], ["heute Geburtstag", "오늘 생일이다"], ["Fieber", "열이 있다"], ["Angst", "겁이 난다"], ["eine Idee", "아이디어가 있다"]];
     const items = [];
     persons.forEach((p, i) => {
       [[SEIN, "sein"], [HABEN, "haben"]].forEach(([list, verb]) => list.forEach(([de, ko], j) => {
@@ -183,10 +183,12 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
       const du = IMP[ph.v];
       if (!du) return;
       const ihr = present(ph.v)[4];
+      // "읽고" → "읽으세요", "열고" → "여세요", "듣고" → "들으세요"
+      const seyo = (go) => { const s = go.replace(/고$/, ""), h = s.slice(-1), b = (h.charCodeAt(0) - 0xac00) % 28; if (h === "듣") return s.slice(0, -1) + "들으세요"; if (h === "있") return s.slice(0, -1) + "계세요"; if (h === "먹") return s.slice(0, -1) + "드세요"; if (h === "자") return s.slice(0, -1) + "주무세요"; if (h === "돕") return s.slice(0, -1) + "도와주세요"; return b === 8 ? s.slice(0, -1) + String.fromCharCode(h.charCodeAt(0) - 8) + "세요" : s + (b ? "으세요" : "세요"); };
       const forms = { du: cap(du), ihr: cap(ihr), Sie: cap(ph.v) + " Sie" };
       Object.entries(forms).forEach(([who, f], k) => {
         const q = `___ ${ph.de}! (${ph.v}, ${who})`;
-        const ko = `${who === "Sie" ? "(존댓말) " : who === "ihr" ? "(너희) " : "(너) "}${ph.hae}${who === "Sie" ? "요" : ""}!`;
+        const ko = `${who === "Sie" ? "(존댓말) " : who === "ihr" ? "(너희) " : "(너) "}${who === "Sie" ? seyo(ph.go) : ph.hae}!`;
         const ei = ["essen", "lesen", "sehen", "treffen", "sprechen", "nehmen", "helfen"].includes(ph.v);
         const e = `du: <b>${cap(du)}</b>! · ihr: <b>${cap(ihr)}</b>! · Sie: <b>${cap(ph.v)} Sie</b>!${ei ? " (e→i 동사는 du 명령형도 i로 바뀌어요)" : ""}`;
         const opts = [forms.du, forms.ihr, forms.Sie, cap(present(ph.v)[1])];
@@ -253,7 +255,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
       else items.push(choice(q, kk, r, ["der", "die", "den", "dem", "das"], e));
     }));
     const PLACES = N.filter((n) => ["Bus", "Zug", "Auto", "Fahrrad", "Wagen"].includes(n.de));
-    PLACES.forEach((n) => items.push(choice(`Ich fahre mit ___ ${n.de}.`, `나는 ${n.ko}${n.de === "Bus" || n.de === "Zug" ? "를" : "로"} 타고 간다.`, ART.def.dat[n.g], ["der", "den", "dem", "das"], `mit + 3격 → <b>${ART.def.dat[n.g]}</b> ${n.de}`)));
+    PLACES.forEach((n) => items.push(choice(`Ich fahre mit ___ ${n.de}.`, `나는 ${n.ko}${josa(n.ko, "을", "를").slice(-1)} 타고 간다.`, ART.def.dat[n.g], ["der", "den", "dem", "das"], `mit + 3격 → <b>${ART.def.dat[n.g]}</b> ${n.de}`)));
     N.filter((n) => ["Kino", "Museum", "Café", "Hotel", "Park", "Garten", "Küche", "Schule", "Restaurant", "Atelier", "Kirche"].includes(n.de)).forEach((n) =>
       items.push(choice(`Sie kommt gerade aus ___ ${n.de}.`, `그녀는 방금 ${n.ko}에서 나온다.`, ART.def.dat[n.g], ["der", "den", "dem", "das", "die"], `aus + 3격 → <b>${ART.def.dat[n.g]}</b> ${n.de}`)));
     add("dativ", take(items, 160));
@@ -278,7 +280,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
         const other = contract(p, ART.def[cas === "dat" ? "akk" : "dat"][n.g]);
         const wr = [other, contract(p, ART.def[cas][n.g === "f" ? "m" : "f"]), contract(p, "der") === r ? contract(p, "den") : contract(p, "der")];
         const e = `${cas === "dat" ? "Wo?(어디에 있다) → 3격" : "Wohin?(어디로 옮긴다) → 4격"} → <b>${r} ${n.de}</b>`;
-        items.push(choice(de.replace("{P}", `___ ${n.de}`), ko.replace("{K}", kplace), r, wr, e));
+        items.push(choice(de.replace("{P}", `___ ${n.de}`), ko.replace("{K}", kplace).replace(/(안|아래|뒤|위)에 뛰어오른다\(들어간다\)/, (m, w) => w + (w === "안" ? "으로 " : "로 ") + (w === "위" ? "뛰어오른다" : w === "뒤" ? "뛰어간다" : "뛰어 들어간다")), r, wr, e));
       });
     }));
     add("wechsel", take(items, 160));

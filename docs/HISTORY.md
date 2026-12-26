@@ -261,3 +261,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - **v366**: life/core4.js 회화 6개(B2)를 de·fr·es·hu·ru·zh·ja 에도 추가. 단어 뜻 320개를 새로 뽑아 읽고 4개 수정. 회화 제목 옆으로 레벨 표시 이동.
 - **v367**: 읽기 세 번째 묶음(core3.js + <lang>3.js, READ_FILL3) → 언어마다 15편. C1 단어 vocab-c1-wit.js: de 17, fr 33, es 21, hu 43, ru 31, zh 26.
 - **v368**: 문법 섞어 풀기(#/grammar/mix, 12문제, 푼 과 최대 6개를 번갈아, 과 이름은 답한 뒤에). 아랍어 wordsIn: 접두·접미·복수·현재형을 떼고 찾기(arWord), 명사 우선.
+- **v369 (2026-12-26)**: 문법 문제 점검. 자동 생성 해석의 "와(과)·을(를)" 정리, 너/너희 반말 통일, 프랑스어 과거분사 일치(choisie)·접속사 문장 순서, 독일어 als ob·간접 의문문(du/Sie)·피동문, 헝가리어 관형형, 문장 첫 빈칸 보기는 대문자로 표시(capOpt). 문제 수·순서는 그대로.

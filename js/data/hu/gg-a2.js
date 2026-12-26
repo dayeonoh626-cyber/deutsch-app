@@ -198,7 +198,7 @@
       if ((i + pi) % 2) return;
       items.push(choice(`${cap(p.hu)} ___ ${a}.`, `${p.ko} ${can} 줄 안다.`, TUD[p.k], persWrong(TUD, p.k), `할 줄 안다 = <b>tud</b> + 동사원형`));
       items.push(choice(`${cap(p.hu)} ___ ${a}.`, `${p.ko} ${ko}고 싶어 한다.`, AKAR[p.k], persWrong(AKAR, p.k), `원하다 = <b>akar</b> + 동사원형`));
-      items.push(choice(`${cap(p.hu)} ___ ${a}.`, `${p.ko} ${ko}고 싶어요. (공손)`, SZ[p.k], persWrong(SZ, p.k), `공손하게 '~하고 싶어요' = <b>szeretne</b> (조건법)`));
+      items.push(choice(`${cap(p.hu)} ___ ${a}.`, `${p.ko} ${ko}고 싶어${/^너/.test(p.ko) ? "" : /^(당신|여러분)/.test(p.ko) ? " 하세요" : /^그/.test(p.ko) ? " 해요" : "요"}. (공손)`, SZ[p.k], persWrong(SZ, p.k), `공손하게 '~하고 싶어요' = <b>szeretne</b> (조건법)`));
     }));
     // 의미 고르기
     [["Itt nem ___ dohányozni.", "여기서는 담배를 피우면 안 된다.", "szabad", ["kell", "tud", "akar"], "허락 → <b>szabad</b> (nem szabad = 하면 안 된다)"], ["Holnap korán ___ kelni.", "내일 일찍 일어나야 한다.", "kell", ["szabad", "tud", "lehet"], "의무 → <b>kell</b>"], ["___ itt kártyával fizetni?", "여기 카드로 계산할 수 있어요?", "Lehet", ["Kell", "Szabad", "Tud"], "가능 → <b>lehet</b>"], ["Nem ___ sietni, van időnk.", "서두를 필요 없어, 시간 있어.", "kell", ["lehet", "szabad", "akar"], "필요 없다 → nem <b>kell</b>"], ["A múzeumban nem ___ fényképezni.", "박물관에서는 사진 찍으면 안 된다.", "szabad", ["kell", "tud", "akar"], "금지 → nem <b>szabad</b>"], ["Hol ___ jegyet venni?", "표는 어디서 살 수 있어요?", "lehet", ["kell", "szabad", "tud"], "일반적 가능 → <b>lehet</b>"], ["Minden nap ___ gyógyszert szednem? – Igen.", "매일 약을 먹어야 해요? – 네.", "kell", ["lehet", "szabad", "akar"], "의무 → <b>kell</b>"], ["Egy kávét ___.", "커피 한 잔 주세요. (공손)", "szeretnék", ["akarok", "kell", "tudok"], "주문할 때는 공손하게 <b>szeretnék</b>"]].forEach(([q, ko, r, w, e]) => {

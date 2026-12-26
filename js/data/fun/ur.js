@@ -15,7 +15,7 @@ window.FUN_VOCAB(`
 چائے|차|چائے گرم ہے۔ {chai garam hai}|차가 뜨거워요.|chai
 روٹی|로티 (납작한 빵)|روٹی تازہ ہے۔ {roti taza hai}|로티가 갓 구워졌어요.|roti
 دوست|친구|وہ میرا دوست ہے۔ {woh mera dost hai}|그는 제 친구예요.|dost
-خاندان|가족|میرا خاندان بڑا ہے۔ {mera khandan bara hai}|제 가족은 많아요.|khandan
+خاندان|가족|میرا خاندان بڑا ہے۔ {mera khandan bara hai}|우리 집은 대가족이에요.|khandan
 گھر|집|میرا گھر قریب ہے۔ {mera ghar qareeb hai}|제 집은 가까워요.|ghar
 آج|오늘|آج موسم اچھا ہے۔ {aaj mausam achha hai}|오늘 날씨가 좋아요.|aaj
 کل|내일, 어제|کل ملتے ہیں! {kal milte hain}|내일 봐요!|kal
