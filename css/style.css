@@ -2031,3 +2031,19 @@ html:is([lang="bo"], [lang="dz"], [lang="ug"], [lang="ur"], [lang="fa"], [lang="
 html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :is(span.w, mark.sl, span.ht) { unicode-bidi: normal; }
 .f-who > * { text-align: left; }
 .f-cml { margin-inline: 6px; }
+/* ✏️ 작문 */
+.wr-ko { font-size: 18px; font-weight: 600; line-height: 1.5; color: var(--ink); word-break: keep-all; text-wrap: pretty; }
+.wr-hb { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; min-height: 32px; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+.wr-hb[aria-expanded="true"] { background: var(--bg-soft); }
+.wr-hint { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; } .wr-hint[hidden] { display: none; }
+.wr-hint span { font-size: 13px; padding: 4px 10px; border-radius: 10px; background: var(--bg-soft); color: var(--ink-2); } .wr-hint b { color: var(--ink); font-weight: 600; }
+.wr.done :is(.umlauts, .ro-hint) { display: none; } .wb.wr.done .answer-box { border-color: var(--line); background: var(--bg); } .wb.wr.done .send-btn { display: none; }
+.wr-out { margin-top: 12px; } .wr-out:empty { display: none; }
+.wr-fix { max-width: none; border: 1px solid var(--line); border-radius: 18px; padding: 16px; } .wr-fix.good .fix-title { color: #1E7553; }
+.wr-fix .fixed { font-size: 17px; font-weight: 600; margin: 0; line-height: 1.5; } .wr-fix .fixed > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .wr-fix .fix-item { margin-top: 10px; padding-bottom: 0; line-height: 1.5; }
+.wr-fix small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; } .wr-me { margin-bottom: 10px; font-size: 15px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+.wr-model { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); } .fix-title + .wr-model { margin-top: 0; padding-top: 0; border: 0; } .wr-re { margin-top: 12px; }
+.wr-wait { display: flex; gap: 6px; justify-content: center; padding: 18px; } .wr-wait i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); animation: wrw 1s infinite alternate; } .wr-wait i:nth-child(2) { animation-delay: .2s; } .wr-wait i:nth-child(3) { animation-delay: .4s; }
+@keyframes wrw { from { opacity: .25; } to { opacity: 1; } }
+body.in-quiz .view:has(> .wr-out) { overflow-y: auto; }
+@media (min-width: 700px) and (min-height: 600px) { body.in-quiz:not(.kb-open) .wr-out + .wnav { margin-top: 0; margin-bottom: auto; padding-top: 18px; } }
