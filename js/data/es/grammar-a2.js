@@ -192,7 +192,7 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
       { h: "tú에게 하는 명령", p: ["규칙동사의 tú 명령은 <b>현재형 él형과 같아요</b>: hablar → <b>habla</b>, comer → <b>come</b>, abrir → <b>abre</b>.", "자주 쓰는 불규칙 8개: <b>di</b> (decir), <b>haz</b> (hacer), <b>ve</b> (ir), <b>pon</b> (poner), <b>sal</b> (salir), <b>sé</b> (ser), <b>ten</b> (tener), <b>ven</b> (venir)."],
         table: { head: ["동사", "tú 명령", "usted 명령"], rows: [["hablar", "habla", "hable"], ["comer", "come", "coma"], ["escribir", "escribe", "escriba"], ["venir", "ven", "venga"], ["hacer", "haz", "haga"], ["decir", "di", "diga"], ["ir", "ve", "vaya"]] },
         examples: [["Habla más despacio, por favor.", "좀 더 천천히 말해 줘."], ["Ven aquí un momento.", "잠깐 여기 와 봐."], ["Haz los deberes.", "숙제해."]] },
-      { h: "usted에게 하는 명령", p: ["존댓말 명령은 어미 모음을 <b>바꿔요</b>: -ar → <b>-e</b> (hable), -er/-ir → <b>-a</b> (coma, escriba).", "yo형이 불규칙이면 그 어간을 써요: tengo → <b>tenga</b>, hago → <b>haga</b>, vengo → <b>venga</b>, digo → <b>diga</b>.", "대명사는 긍정 명령 끝에 붙여요: siénte<b>se</b> (앉으세요), díga<b>me</b> (말씀하세요), lláma<b>me</b> (전화해)."],
+      { h: "usted에게 하는 명령", p: ["존댓말 명령은 어미 모음을 <b>바꿔요</b>: -ar → <b>-e</b> (hable), -er/-ir → <b>-a</b> (coma, escriba).", "yo형이 불규칙이면 그 어간을 써요: tengo → <b>tenga</b>, hago → <b>haga</b>, vengo → <b>venga</b>, digo → <b>diga</b>.", "대명사는 긍정 명령 끝에 붙여요: siénte<b>se</b> (앉으세요), díga<b>me</b> (말씀하세요), lláme<b>me</b> (전화해 주세요)."],
         examples: [["Pase, por favor.", "들어오세요."], ["Siéntese aquí.", "여기 앉으세요."], ["Gire a la derecha en la plaza.", "광장에서 오른쪽으로 도세요."]],
         tip: "부정 명령(~하지 마)은 모양이 달라요: No hables. No coma. B1에서 배워요." },
     ],

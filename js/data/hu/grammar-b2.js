@@ -202,9 +202,9 @@ window.GRAMMAR = (window.GRAMMAR || []).concat([
     ],
   },
   {
-    id: "hu-nominal", level: "B2", emoji: "📰", title: "명사화 (문어체)", sub: "a lakás felújítása · az érkezésem után",
+    id: "hu-nominal", level: "B2", emoji: "📰", title: "명사화 (문어체)", sub: "a lakás felújítása · a megérkezésem után",
     sections: [
-      { h: "동사 → -ás/-és 명사 + 소유 어미", p: ["뉴스·공문에서는 문장 대신 <b>명사구</b>를 많이 써요.", "행위자(주어)는 소유 어미로: megérkezem → <b>az érkezésem</b> (내 도착).", "목적어는 소유 구문으로: felújítja a lakást → <b>a lakás felújítása</b>."],
+      { h: "동사 → -ás/-és 명사 + 소유 어미", p: ["뉴스·공문에서는 문장 대신 <b>명사구</b>를 많이 써요.", "행위자(주어)는 소유 어미로: megérkezem → <b>a megérkezésem</b> (내 도착).", "목적어는 소유 구문으로: felújítja a lakást → <b>a lakás felújítása</b>."],
         table: { head: ["문장", "명사구"], rows: [["Miután megérkeztem, …", "Az érkezésem után …"], ["Mielőtt indulunk, …", "Indulás előtt …"], ["Felújítják a lakást.", "a lakás felújítása"], ["Megoldják a problémát.", "a probléma megoldása"], ["Aláírják a szerződést.", "a szerződés aláírása"]] },
         examples: [["A lakás felújítása három hónapig tartott.", "집 리모델링은 석 달 걸렸다."], ["A szerződés aláírása után kezdődik a munka.", "계약서 서명 후에 작업이 시작된다."]] },
       { h: "글에서 자주 쓰는 후치 표현", p: ["명사구와 함께 다니는 표현들이에요."],
