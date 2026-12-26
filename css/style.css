@@ -2048,3 +2048,29 @@ html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :i
 body.in-quiz .view:has(> .wr-out) { overflow-y: auto; }
 @media (min-width: 700px) and (min-height: 600px) { body.in-quiz:not(.kb-open) .wr-out + .wnav { margin-top: 0; margin-bottom: auto; padding-top: 18px; } }
 .wr-fix .diff span { display: inline-block; max-width: 100%; margin: 1px 2px 1px 0; line-height: 1.4; } .wr-rd { margin-top: 4px; font-size: 14px; }
+/* 🔁 오늘 복습 */
+.due { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); text-decoration: none; }
+.due-i { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-soft); }
+.due-t { flex: 1; min-width: 0; } .due-t b { display: block; font-size: 14.5px; } .due-t small { font-size: 12px; color: var(--muted); }
+.due-go { flex: none; padding: 8px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; }
+/* 레벨 칩 */
+.lv-bar { display: flex; gap: 6px; margin: 4px 0 14px; }
+.lv-bar button { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); }
+.lv-bar b { font-size: 13.5px; white-space: nowrap; } .lv-bar small { font-size: 11px; color: var(--muted); } .lv-bar button.on { background: var(--ink); border-color: var(--ink); color: #fff; } .lv-bar button.on small { color: rgba(255, 255, 255, .7); }
+@media (min-width: 700px) { .list.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .list.two > * { margin: 0; } }
+/* 📖 읽기 */
+.rd-top { display: flex; align-items: center; gap: 10px; margin: 6px 0 14px; } .rd-top > div { flex: 1; min-width: 0; } .rd-top h1 { font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; } .rd-top small { font-size: 12px; color: var(--muted); }
+.rd-card, .rd-q { padding: 18px; } .rd-text { margin: 0; font-size: 17px; line-height: 1.9; color: var(--ink); overflow-wrap: anywhere; }
+.rd-s { cursor: pointer; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .rd-s.on { background: #F6E3DA; }
+.rd-one { display: block; margin: 8px 0 12px; padding: 12px; border-radius: 14px; background: var(--bg-soft); line-height: 1.5; cursor: default; } .rd-one[hidden] { display: none; }
+.rd-h { display: flex; align-items: flex-start; gap: 10px; } .rd-h > div { flex: 1; min-width: 0; } .rd-text .rd-de { display: none; } .rd-k { font-size: 14.5px; word-break: keep-all; padding-top: 6px; }
+.rd-ws { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .rd-ws span { font-size: 12.5px; padding: 4px 9px; border-radius: 9px; background: var(--card, #fff); color: var(--ink-2); } .rd-ws b { color: var(--ink); font-weight: 600; } .rd-ws i { font-style: normal; color: var(--muted); }
+.rd-ko { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14.5px; line-height: 1.75; color: var(--ink-2); word-break: keep-all; } .rd-ko[hidden] { display: none; }
+.rd-act { margin-top: 14px; } .rd-act button { font-size: 13px; padding: 8px 14px; border-radius: 999px; min-height: 36px; background: var(--bg-soft); color: var(--ink); }
+.rd-q { margin-top: 12px; display: grid; gap: 18px; } .rq > b { font-size: 14.5px; } .rq-o { display: grid; gap: 7px; margin-top: 9px; }
+.rq-o button { text-align: start; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); font-size: 14.5px; color: var(--ink); } .rq-o .yes { background: #E3F3EB; border-color: #7CC5A2; } .rq-o .no { opacity: .45; text-decoration: line-through; }
+@media (min-width: 900px) { .rd-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; } .rd-wrap .rd-q { margin-top: 0; } }
+.rd-top .back-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); font-size: 20px; line-height: 1; text-decoration: none; }
+html[dir="rtl"] .rd-top .back-btn, .rd-top { direction: ltr; } html[lang="ar"] .rd-text, html[lang="ar"] .rd-top h1 { direction: rtl; text-align: start; } html[lang="ar"] .rd-one { direction: ltr; text-align: left; }
+html:is([lang="ja"], [lang="zh"]) .rd-text { word-break: normal; line-break: strict; text-align: justify; } html:is([lang="ja"], [lang="zh"]) .rd-one { text-align: start; }
+html[lang="ar"] body .rd-text { unicode-bidi: isolate; } html[lang="ar"] body .rd-text .rd-s { unicode-bidi: normal; }
