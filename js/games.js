@@ -574,9 +574,9 @@
     const st = ((S.games || {})[L.code]) || {};
     const stars = Object.values(st.best || {}).reduce((a, b) => a + b, 0);
     view.innerHTML = `
-      <div class="page-head"><h1>🎮 미니게임</h1></div>
-      ${g ? `<a class="card gm-card" href="#/game/${g.id}"><span class="gm-emo">${g.emoji}</span><div style="flex:1"><b>${g.name}</b><small>${g.desc}</small><small class="gm-meta">★ ${stars}${st.hi ? ` · 최고 ${st.hi}점` : ""}</small></div><span class="gm-play">Lv.${st.lv || 1}</span></a>`
-        : `<div class="card center muted">${L.name} 게임은 곧 나와요!</div>`}`;
+      <div class="page-head"><h1>미니게임</h1></div>
+      <div class="gm-list">${g ? `<a class="card gm-card" href="#/game/${g.id}"><span class="gm-emo">${g.emoji}</span><div style="flex:1"><b>${g.name}</b><small>${g.desc}</small><small class="gm-meta">★ ${stars}${st.hi ? ` · 최고 ${st.hi}점` : ""}</small></div><span class="gm-play">Lv.${st.lv || 1}</span></a>`
+        : ""}${window.QUICK ? QUICK.list(ctx).map((q) => `<a class="card gm-card" href="#/game/${q.id}"><span class="gm-emo">${q.emoji}</span><div style="flex:1"><b>${q.name}</b><small>${q.desc}</small></div><span class="gm-best">${(S.quick || {})[q.id] ? `최고 ${S.quick[q.id]}${q.unit}` : "›"}</span></a>`).join("") : ""}</div>`;
   }
 
   window.Games = {
@@ -594,6 +594,12 @@
         if (g.id === "shelf") return shelfSort(ctx);
         if (g.id === "flow") return flowFree(ctx);
         if (g.id === "tiles") return tileMatch(ctx);
+      }
+      if (sub && window.QUICK) {
+        document.body.classList.add("in-game");
+        ctx.onCleanup(() => { document.body.classList.remove("in-game"); clearModal(); });
+        if (QUICK.run(ctx, sub)) return;
+        document.body.classList.remove("in-game");
       }
       return home(ctx);
     },

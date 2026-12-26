@@ -694,7 +694,7 @@
       case "lang": return langSoon(parts[1]);
       case "kana": return L.code !== "ja" ? home() : parts[1] === "quiz" ? letterQuiz(parts[2]) : parts[1] === "type" ? KanaType.render({ view, esc, Speech, addXP, onCleanup, ALL_WORDS }) : kanaChart(parts[1] || "hira");
       case "abc": return L.code === "ja" ? kanaChart("hira") : parts[1] === "quiz" ? letterQuiz() : letterChart();
-      case "game": return Games.render({ view, L, S, save, toast, esc, Speech, addXP, onCleanup, ALL_WORDS }, parts[1]);
+      case "game": return Games.render({ view, L, S, save, toast, esc, Speech, addXP, onCleanup, ALL_WORDS, rtl: RTL }, parts[1]);
       case "feed": return Feed.render({ view, L, S, save, toast, esc, sayBtn, keepBtn, onCleanup, addXP, lookup: wordsIn, sub: parts[1] });
       case "chat": return withTabs(chatView);
       case "hear": return parts[1] ? hearOne(parts[1]) : withTabs(hearHome);
@@ -3515,32 +3515,29 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       <div class="page-head"><h1>설정</h1></div>
       <div id="syncCard"></div>
 
-      <div class="section-title">🔊 소리</div>
+      <div class="section-title">소리</div>
       <div class="card stack">
         <div class="field">
           <label for="vol" class="row-between"><span>소리 크기</span><b id="volV" class="vol-num"></b></label>
           <div class="vol-row"><span aria-hidden="true">🔈</span><input type="range" id="vol" min="1" max="10" step="1" value="${Speech.getLevel()}" /><span aria-hidden="true">🔊</span></div>
-          <span class="help">기본은 5예요. 올릴수록 확실히 커지고, 손을 떼면 미리 들려줘요.</span>
         </div>
-        <label class="row" style="font-weight:700;cursor:pointer"><input type="checkbox" id="mix" ${Speech.mix ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--primary)" /> 🎧 유튜브·음악이랑 같이 듣기</label>
-        <p class="small muted" style="margin:4px 0 0;line-height:1.55">${Speech.isIOS
-          ? "<b>꺼 두면(기본)</b> 아이폰 무음 모드에서도 소리가 나요. 앱이 말하는 순간만 유튜브가 멈췄다가, 끝나면 다시 이어지도록 해 뒀어요(유튜브가 자동으로 안 이어지면 한 번 눌러 주세요).<br/><b>켜면</b> 유튜브랑 같이 나오지만, 무음 스위치가 켜져 있으면 앱 소리가 안 나요. (아이폰이 둘을 동시에 허락하지 않아요)"
-          : "켜 두면 유튜브를 멈추지 않고 같이 나와요. 소리가 안 나면 이걸 꺼 보세요."}</p>
+        <label class="set-sw"><span>유튜브·음악이랑 같이 듣기</span><input type="checkbox" role="switch" id="mix" ${Speech.mix ? "checked" : ""} /></label>
+        ${Speech.isIOS ? `<details class="set-more"><summary>아이폰에서 소리가 안 나면</summary><p>켜면 유튜브와 같이 들리지만, 무음 스위치가 켜져 있을 때는 앱 소리가 안 나요. 끄면 무음 모드에서도 들리고, 앱이 말하는 동안만 유튜브가 멈춰요.</p></details>` : ""}
         <div class="field">
-          <label>🐢 읽기 속도 <span id="rateVal" class="muted">${st.rate.toFixed(2)}x</span></label>
+          <label for="rate" class="row-between"><span>읽기 속도</span><b id="rateVal" class="vol-num">${st.rate.toFixed(2)}x</b></label>
           <input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="${st.rate}" />
         </div>
         <div class="field">
-          <label for="voice">🗣️ 기기 목소리 <span class="muted small" style="font-weight:400">(녹음 없는 문장용)</span></label>
+          <label for="voice">기기 목소리</label>
           <div class="row"><select id="voice" class="input"></select><button class="speak-btn" id="testVoice" aria-label="미리 듣기">${ICON.speaker}</button></div>
         </div>
-        <label class="row" style="font-weight:700;cursor:pointer"><input type="checkbox" id="autoSpeak" ${st.autoSpeak ? "checked" : ""} style="width:20px;height:20px;accent-color:var(--primary)" /> AI 채팅 답변 자동으로 읽어 주기</label>
+        <label class="set-sw"><span>AI 채팅 답변 읽어 주기</span><input type="checkbox" role="switch" id="autoSpeak" ${st.autoSpeak ? "checked" : ""} /></label>
         ${Speech.sttSupported ? "" : `<div class="notice warn">⚠️ 이 브라우저는 음성 인식이 안 돼요. 말하기 연습은 타이핑으로 할 수 있어요.</div>`}
       </div>
 
       <div class="section-title">학습 목표</div>
       <div class="card">
-        <div class="field"><label>🎯 하루 목표 XP</label>
+        <div class="field"><label>하루 목표</label>
           <div class="pill-group" id="goal">${[50, 100, 200, 300].map((g) => `<button data-g="${g}" class="${g === st.goal ? "on" : ""}">${g} XP</button>`).join("")}</div>
         </div>
       </div>
@@ -3552,15 +3549,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div class="row-between"><span>완료한 문법 레슨</span><b>${Object.keys(S.grammar).length} / ${GRAMMAR.length}</b></div>
         <button class="btn btn-ghost btn-sm" id="resetAll" style="color:var(--berry)">학습 기록 모두 지우기</button>
       </div>
-      <div class="section-title">언어 친구들</div>
-      <div class="card friends">
-        ${Mascots.LIST.map((c) => `<div class="friend${L.READY.includes(c.code) ? " on" : ""}">
-          <div class="friend-pic">${Mascots.svg(c.id, "happy", c.bg)}</div>
-          <div class="friend-txt"><b>${c.flag} ${c.name}</b> <span class="muted small">${c.animal} · ${c.native}</span><div class="small">${c.trait}</div><div class="small muted" dir="auto">${c.hello}</div></div>
-          ${L.READY.includes(c.code) ? `<span class="chip chip-on">공부 중</span>` : ""}
-        </div>`).join("")}
-      </div>
-      <p class="center small muted" style="margin-top:20px">Mallang · 학습 기록은 이 브라우저에 저장돼요 (로그인하면 다른 기기와 동기화)</p>`;
+      <details class="card friends-d"><summary><b>언어 친구들</b><span>${Mascots.LIST.length}</span></summary>
+        <div class="fr-grid">${Mascots.LIST.map((c) => `<div class="fr"><div class="friend-pic">${Mascots.svg(c.id, "happy", c.bg)}</div><b>${c.name}</b><small>${c.animal}</small></div>`).join("")}</div></details>
+      <p class="center small muted" style="margin-top:20px">Mallang</p>`;
     if (window.Sync) onCleanup(Sync.mount($("#syncCard"), toast));
 
     const volV = () => ($("#volV").textContent = Speech.getLevel() + " / 10");

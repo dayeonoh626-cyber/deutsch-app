@@ -57,6 +57,7 @@ js/lang.js                  FILES[lang] = data files loaded in order; also the l
 js/speech.js                TTS playback, loudness gain, iOS audio unlock, mic
 js/kana.js, js/kanatype.js  Japanese kana/romaji conversion; typing practice screen (#/kana/type)
 js/categories.js            WORD_CATS topics {id,name,ex,re,pre} and catsOf(w)
+js/games-quick.js           short word games for every language (pair, ox, line); best scores in S.quick
 js/reels.js                 feed default screen: real YouTube Shorts (official youtube-nocookie embed) + 💬 learning sheet
 js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one file per main language
                             life/core2.js + life/<lang>2.js = second set (ids y-…), core3.js + <lang>3.js = third (z-…); ggplus/<lang>.js = extra grammar questions (format in ggplus/core.js)

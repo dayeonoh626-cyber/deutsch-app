@@ -684,7 +684,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["no tener gracia", "재미없다, 웃기지 않다", "Esa broma no tiene ninguna gracia.", "그 농담 하나도 안 웃겨."],
   ["hacer gracia", "웃기다, 재밌다", "Me hace gracia cómo habla tu perro con la mirada.", "너희 개가 눈빛으로 말하는 게 웃겨."],
   ["de chiripa", "운 좋게, 우연히 (구어)", "Aprobé de chiripa.", "운 좋게 붙었어."],
-  ["de rebote", "어부지리로, 덕분에 덩달아", "Me enteré de rebote, por una amiga.", "친구 통해서 덩달아 알게 됐어."],
+  ["de rebote", "우연히, 간접적으로", "Me enteré de rebote, por una amiga.", "친구 통해서 우연히 알게 됐어."],
   ["de extranjis", "몰래 (구어)", "Entraron de extranjis por la puerta de atrás.", "그들은 뒷문으로 몰래 들어갔다."],
   ["de pena", "형편없이 (구어)", "El equipo jugó de pena.", "그 팀은 형편없이 경기했어."],
   ["de miedo", "끝내주게, 아주 잘 (구어)", "La paella te ha salido de miedo.", "파에야 끝내주게 잘 만들었다."],

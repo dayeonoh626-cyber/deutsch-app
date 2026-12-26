@@ -1,6 +1,6 @@
 // 언어별 어휘를 불러와 주제별 단어 수를 세요: node catcount.js de
 const fs = require("fs"), vm = require("vm");
-const ROOT = "C:/Users/dayeon/Mallang/js/";
+const ROOT = require("path").join(__dirname, "../../js") + "/";
 const code = process.argv[2] || "de";
 const lang = fs.readFileSync(ROOT + "lang.js", "utf8");
 const m = lang.match(new RegExp(code + ":\\s*(\\[[\\s\\S]*?\\])"));

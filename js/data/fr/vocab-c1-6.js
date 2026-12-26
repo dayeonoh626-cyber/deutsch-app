@@ -241,7 +241,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["le témoin assisté", "(변호인 조력을 받는) 참고인", "L'ancien directeur a été entendu comme témoin assisté.", "전 국장은 조력 참고인으로 조사를 받았다."],
   ["le mandat d'arrêt", "체포 영장", "Un mandat d'arrêt international a été délivré.", "국제 체포 영장이 발부됐다."],
   ["le bracelet électronique", "전자 발찌", "Il purge sa peine sous bracelet électronique.", "그는 전자 발찌를 차고 형을 살고 있다."],
-  ["la peine de sûreté", "가석방 불가 기간", "La cour a assorti la peine d'une période de sûreté.", "법원은 형에 가석방 불가 기간을 붙였다."],
+  ["la période de sûreté", "가석방 불가 기간", "La cour a assorti la peine d'une période de sûreté.", "법원은 형에 가석방 불가 기간을 붙였다."],
   ["la libération conditionnelle", "가석방", "Il a obtenu une libération conditionnelle.", "그는 가석방됐다."],
   ["la réinsertion", "사회 복귀", "Le travail en prison favorise la réinsertion.", "교도소 내 노동은 사회 복귀를 돕는다."],
   ["le juge des enfants", "소년 법원 판사", "Le juge des enfants a ordonné un placement.", "소년 법원 판사가 보호 시설 위탁을 명령했다."],
