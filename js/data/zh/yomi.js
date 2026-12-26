@@ -9453,6 +9453,21 @@ jwod8f Guìhuā xiāngqì fùyù.
 1fokdyw Wǒde liǎojiě zhǐshì fúguāng lüèyǐng.
 gtgo0m Wǎngshì xiàng zǒumǎdēng yíyàng shǎn guò.
 12nnmyc Nàfèn chéngnuò búguò shì jìng huā shuǐ yuè.
+12gwt8x Tā gāowūjiànlíng de fēnxī le xíngshì.
+6k4ffh Zhèyàng de pīpíng búguò shì géxuēsāoyǎng.
+13lr1vn Zhèzhǒng kāifā fāngshì wúyìyú hézé'éryú.
+7cqdhg Hǎo de yīshēng néng jiànwēizhīzhù.
+p433hh Lǎobǎn yì fāhuǒ, dàjiā dōu jìnruòhánchán.
+b7hc5y Tāmen hàngxièyíqì, qīpiàn le kèhù.
+1os4uk6 Tāmen de fǎnduì wúyìyú pífúhànshù.
+1baekqb Tā shēn'āncǐdào.
+2r0lgt Shéishì zhè gǔ wāifēng de shǐzuòyǒngzhě?
+1090zdi Liǎng zhǒng fāngfǎ shūtútóngguī.
+1h7pb6k Nín qǐngjiǎng, wǒ xǐ'ěrgōngtīng.
+svan0j Tāmen liǎ xīnyǒulíngxī.
+13k50vc Bùgǎi zhìdù zhǐhǎn kǒuhào, shì yuánmùqiúyú.
+ep2da9 Biéwèi yìdiǎnr chéngjì zhānzhānzìxǐ.
+1lggf2 Tā duì jǐnggào zhìruòwǎngwén.
 m0cil Nǐ tài niú le!
 4v9myi Zhè jiā de miàn jué le!
 1o3l2xt Guānjiànshíkè nǐ zhēn gěilì!
