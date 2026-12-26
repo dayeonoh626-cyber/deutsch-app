@@ -70,6 +70,7 @@ js/data/*.js                German data; js/data/<lang>/*.js for other languages
 audio/<lang>/<fnv1a>.mp3    pre-generated Fish TTS: 44.1 kHz mono 64 kbps; the SW doesn't cache it
 tools/fish_tts.mjs          generates audio (key in .fish_key); voices in tools/fish_voice.json
 tools/feed_images.mjs, feed_photos.mjs   feed images
+tools/dev/yomi.cjs          readings for zh/ja sentences → js/data/{zh,ja}/yomi.js. Run `node tools/dev/yomi.cjs zh|ja <folder with pinyin-pro + kuromoji>` after adding zh/ja text (add `check` to compare with the word list); fixes go in yomi-ja.txt
 tools/dev/yt.mjs            list a channel's Shorts, pull captions, check embeddable (no key)
 tools/dev/                  test and measurement scripts (see below); outputs go to tools/dev/out/ (gitignored)
 ```

@@ -239,7 +239,14 @@
     return (w.py ? `<small class="py">${esc(w.py)}</small>` : "") + (pr ? `<button type="button" class="ja-pr" data-pr="${esc(pr)}">발음</button>` : "");
   };
   // 힌디어·태국어·타밀어 문장의 읽는 법 (FUN_READ 에 있을 때만)
-  const readOf = (t) => (window.FUN_READ && FUN_READ[t]) || "";
+  // 중국어·일본어는 문장마다 미리 만들어 둔 읽기(js/data/<언어>/yomi.js)를 처음 쓸 때 펼쳐요
+  let YM = null;
+  const yomi = (t) => {
+    if (!YM) { YM = new Map(); YOMI.trim().split("\n").forEach((l) => { const k = l.indexOf(" "); YM.set(l.slice(0, k), l.slice(k + 1)); }); window.YOMI = "-"; }
+    let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return YM.get((h >>> 0).toString(36)) || "";
+  };
+  const readOf = (t) => (window.FUN_READ && FUN_READ[t]) || (window.YOMI && t ? yomi(t) : "");
   const rdT = (t) => (readOf(t) ? `<small class="py rd-t">${esc(readOf(t))}</small>` : "");
   // '발음' 칩: 누르면 로마자·한글 발음이 나와요 (목록 항목을 여는 클릭과 겹치지 않게 막아요)
   document.addEventListener("click", (e) => {
@@ -3101,7 +3108,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div class="card rd-card">
           <p class="rd-text no-lb" id="rdT" lang="${L.code}">${x.s.map((t, i) => `<span class="rd-s" role="button" tabindex="0" data-i="${i}">${esc(t)}</span>`).join(gap)}</p>
           <div class="rd-ko" id="rdAll" hidden>${x.ko.map(esc).join(" ")}</div>
-          <div class="rd-act"><button class="btn-soft" id="rdKo" aria-expanded="false">전체 해석</button></div>
+          <div class="rd-act"><button class="btn-soft" id="rdKo" aria-expanded="false">전체 해석</button>${window.YOMI ? pronTg() : ""}</div>
         </div>
         <div>
           <div class="rd-one" id="rdOne" hidden></div>
@@ -3115,7 +3122,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       // 부호만 다른 엉뚱한 단어(mais ↔ maïs)는 힌트에서 빼요
       const ws = wordsIn(t).filter((w) => { const h = w.de.replace(DICT_ART, "").trim().toLowerCase(), f = foldDe(h); return !(toks.some((k) => foldDe(k) === f) && !toks.includes(h) && !low.includes(h)); }).slice(0, 6);
       box.hidden = false;
-      box.innerHTML = `<div class="rd-h">${Speech.can(t) ? sayBtn(t) : ""}<div><div class="rd-de" lang="${L.code}">${esc(t)}</div><div class="rd-k">${esc(x.ko[i])}</div></div>${keepBtn(t, x.ko[i], "읽기")}</div>
+      box.innerHTML = `<div class="rd-h">${Speech.can(t) ? sayBtn(t) : ""}<div><div class="rd-de" lang="${L.code}">${esc(t)}</div>${rdT(t)}<div class="rd-k">${esc(x.ko[i])}</div></div>${keepBtn(t, x.ko[i], "읽기")}</div>
         ${ws.length ? `<div class="rd-ws">${ws.map((w) => `<span><b lang="${L.code}">${esc(w.de)}</b>${w.py ? ` <i>${esc(w.py)}</i>` : ""} ${esc(w.ko)}</span>`).join("")}</div>` : ""}`;
       el.insertAdjacentElement("afterend", box); // 폰에서는 누른 문장 바로 아래에
     };
@@ -3208,7 +3215,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   }
 
   function talkPhrases(s, body) {
-    body.innerHTML = `<div class="stack two" id="phList"></div>`;
+    body.innerHTML = `${window.YOMI ? `<div class="pr-bar">${pronTg()}</div>` : ""}<div class="stack two" id="phList"></div>`;
     const list = $("#phList");
     s.phrases.forEach(([de, ko]) => {
       const card = document.createElement("div");
@@ -3294,7 +3301,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     body.innerHTML = `
       <a class="back" href="#/talk/${s.id}/dialog" style="margin-top:0">‹ 대화 목록</a>
       <div class="card" style="margin-bottom:14px">
-        <div class="row-between"><b style="font-size:17px">${di + 1}. ${esc(g.title)}${dt ? Tone.chip(dt) : ""}</b><span class="chip">${di + 1} / ${s.dialogues.length}</span></div>
+        <div class="row-between"><b style="font-size:17px">${di + 1}. ${esc(g.title)}${dt ? Tone.chip(dt) : ""}</b><span class="dlg-n">${window.YOMI ? pronTg() : ""}<span class="chip">${di + 1} / ${s.dialogues.length}</span></span></div>
         <div class="scene">${esc(g.scene)}</div>
         <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 ${sitQuiet(s) ? "" : `<span style="font-weight:400">(누르면 들려요)</span>`}</div>
         ${kwChips(g.keywords)}

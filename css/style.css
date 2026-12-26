@@ -2153,3 +2153,9 @@ html:is([lang="ja"], [lang="zh"]) :is(.tbl th, .tbl td) { overflow-wrap: anywher
 .tbl td small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--ink-3, #8a8a8a); }
 .tbl td.ko { color: var(--ink-2); font-weight: 500; }
 .tbl td.nb { white-space: nowrap; }
+/* 문장 읽기 줄: 발음을 끄면 숨겨요 */
+html[data-pron="off"] small.rd-t { display: none; }
+.pr-bar { display: flex; justify-content: flex-end; margin: 0 0 8px; } .pr-bar .pr-tg, .dlg-n .pr-tg, .rd-act .pr-tg { float: none; margin: 0; } .dlg-n { display: flex; align-items: center; gap: 8px; flex: none; }
+.rd-act { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+html:is([lang="ja"], [lang="zh"]) small.rd-t { overflow-wrap: anywhere; word-break: keep-all; }
+.msg small.rd-t { padding: 0 6px; }
