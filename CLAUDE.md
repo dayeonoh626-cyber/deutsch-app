@@ -59,7 +59,7 @@ js/kana.js, js/kanatype.js  Japanese kana/romaji conversion; typing practice scr
 js/categories.js            WORD_CATS topics {id,name,ex,re,pre} and catsOf(w)
 js/games-quick.js           short word games for every language (pair, ox, line); best scores in S.quick
 js/reels.js                 feed default screen: real YouTube Shorts (official youtube-nocookie embed) + 💬 learning sheet
-js/data/c2/                 C2 level (2026-12-26): core.js = talk + reading skeletons, <lang>.js = grammar (NATIVE_GRAM, 5th field C2) + C2_TALK + C2_READ. Words: <lang>/vocab-c2-N.js. Before adding words to any lower level check they are not already in C2 (ids would shift)
+js/data/c2/                 C2 level (2026-12-26): core.js = talk + reading skeletons (core2/core3 = later talk sets with <lang>2/3.js, read2/read3 = later readings with <lang>r2/r3.js, <lang>g2.js = more grammar), <lang>.js = grammar (NATIVE_GRAM, 5th field C2) + C2_TALK + C2_READ. Words: <lang>/vocab-c2-N.js. Before adding words to any lower level check they are not already in C2 (ids would shift)
 js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one file per main language
                             life/core2.js + life/<lang>2.js = second set (ids y-…), core3.js + <lang>3.js = third (z-…), core4.js + <lang>4.js = fourth (w-…); ggplus/<lang>.js = extra grammar questions (format in ggplus/core.js)
 js/data/read/               short graded readings (#/read): core.js = Korean + questions (first option is correct), <lang>.js = one sentence per line

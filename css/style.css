@@ -2149,3 +2149,7 @@ html:is([lang="ja"], [lang="zh"]) :is(.tbl th, .tbl td) { overflow-wrap: anywher
 .ls-hero.lv-C2 { --g1: #E3D6FA; --g2: #FFD9E4; }
 /* 레벨 여섯 개도 작은 폰 한 줄에 */
 .dict-pills:has([data-l]) { gap: 6px; } .dict-pills [data-l] { flex: 0 1 auto; min-width: 0; padding-inline: clamp(8px, 3.4vw, 16px); }
+/* 문법 표: 뜻은 차분하게 */
+.tbl td small { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--ink-3, #8a8a8a); }
+.tbl td.ko { color: var(--ink-2); font-weight: 500; }
+.tbl td.nb { white-space: nowrap; }

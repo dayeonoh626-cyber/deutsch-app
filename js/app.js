@@ -2592,6 +2592,13 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     lvBind(redraw);
   }
 
+  /* 문법 표 한 칸: 한국어만 있는 칸은 차분하게, 문장 뒤에 붙은 한국어 뜻은 아랫줄 작은 글씨로 */
+  const gramCell = (c, k) => {
+    const t = String(c), koOnly = /[가-힣]/.test(t) && !/[^\s\d가-힣.,!?~·…()/+→:"'“”-]/.test(t);
+    const ps = t.split(" · ").map((x) => /^([^가-힣(·]*[^가-힣(\s:=,·~+→/])\s+([가-힣][^A-Za-zぁ-ヿ一-龥]*)$/.exec(x));
+    const two = ps.every((m) => m && (m[1].includes(" ") || /[ぁ-ん一-龥]/.test(m[1])));
+    return `<td class="${k > 0 ? (koOnly ? "ko" : "hl") : t.length < 8 && /[ぁ-ヿ一-龥]/.test(t) ? "nb" : ""}">${two ? ps.map((m) => `<span>${esc(m[1])}</span><small>${esc(m[2])}</small>`).join("") : esc(t)}</td>`;
+  };
   function grammarLesson(id) {
     const g = GRAMMAR.find((x) => x.id === id);
     if (!g) return (location.hash = "#/grammar");
@@ -2604,7 +2611,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
             <h2>${esc(s.h)}</h2>
             ${(s.p || []).map((p) => `<p>${p}</p>`).join("")}
             ${s.table ? `<div class="tbl-w"><table class="tbl"><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-              <tbody>${s.table.rows.map((r) => `<tr>${r.map((c, k) => `<td class="${k > 0 ? "hl" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
+              <tbody>${s.table.rows.map((r) => `<tr>${r.map((c, k) => gramCell(c, k)).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
             ${s.examples ? `<div class="examples">${s.examples.map(([de, ko]) => `<div class="example">${sayBtn(de)}<div><div class="de">${esc(de)}</div>${rdT(de)}<div class="ko">${esc(ko)}${tone(de, ko)}</div></div>${keepBtn(de, ko, "문법 예문")}</div>`).join("")}</div>` : ""}
             ${s.tip ? `<div class="tip">${s.tip}</div>` : ""}
           </div>`).join("")}

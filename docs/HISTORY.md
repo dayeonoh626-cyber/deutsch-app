@@ -274,3 +274,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 읽기·피드 단어 뜻: 일본어 활용형 찾기, 중국어·일본어 낱말 경계(Intl.Segmenter)로 엉뚱한 뜻 없앰, 독일어 sein(그의) 제외.
 - C1·C2 단어 530개 더하기 (es hu ru zh ja C1 225 · 8개 언어 C2 305), 문법 설명 글 8개 언어 모두 읽고 네 곳 고침.
 - C2 문법 두 번째 묶음: c2/<언어>g2.js, 8개 언어에 3과씩 (모두 7과).
+- C2 회화 세 번째 묶음: c2/core3.js + <언어>3.js (사과와 해명, 박물관, 오랜 친구, 쉽게 설명하기). 문법 표에서 한국어 뜻을 아랫줄 작은 글씨로.
