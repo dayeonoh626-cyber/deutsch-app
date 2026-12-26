@@ -84,7 +84,7 @@
     if (h[0] === "grammar") return "문법 · " + (G ? G.title : "연습");
     if (h[0] === "hear") return "듣기";
     if (h[0] === "mist") return "내 실수 노트";
-    if (h[0] === "talk") return "회화 · 듣고 뜻 고르기";
+    if (h[0] === "talk") return "회화 · " + (document.querySelector(".view > .wcard") ? "대사 따라 쓰기" : "듣고 뜻 고르기");
     if (h[0] === "regions") return RGN + L.name;
     return "";
   }
@@ -1010,9 +1010,9 @@
   }
 
   /* ✍️ 쓰기 칸 한 벌: 위에 보고 쓸 말, 바로 아래 쓰는 칸 (단어·예문·대사 모두 같은 모양) */
-  const wbHtml = ({ de, html = "", pr = "", ko = "", say = de, slow = false, end = "", big = false, sub = false }) => `
+  const wbHtml = ({ de, html = "", pr = "", ko = "", say = de, slow = false, end = "", big = false, sub = false, tag = "" }) => `
     <section class="wb${big ? " big" : ""}${sub ? " sub" : ""}">
-      <div class="wb-q"><div class="wb-say">${sayBtn(say)}${slow ? `<button class="speak-btn" data-say="${esc(say)}" data-rate="0.6" title="천천히" aria-label="천천히 듣기">🐢</button>` : ""}</div>
+      <div class="wb-q"><div class="wb-say">${sayBtn(say)}${slow ? `<button class="speak-btn" data-say="${esc(say)}" data-rate="0.6" title="천천히" aria-label="천천히 듣기">🐢</button>` : ""}</div>${tag ? `<div class="wb-tag">${esc(tag)}</div>` : ""}
         <div class="wb-t"><div class="wb-de" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${html || esc(de)}</div>${pr || readOf(de) ? `<div class="pr-tx wb-pr">${esc(pr || readOf(de))}</div>` : ""}<div class="wb-ko">${esc(ko)}</div></div>${end}</div>
       <div class="wb-in"></div><div class="wb-res"></div>
     </section>`;
@@ -1050,7 +1050,7 @@
       view.innerHTML = `
         <div class="quiz-top"><a class="x" href="${exitHref}" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / items.length) * 100}%"></i></div><span class="count">${i + 1}/${items.length}</span>${pronTg()}</div>
 ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</span>${esc(it.ctx)}</div>` : ""}
-        <div class="wcard">${wbHtml({ de: it.de, pr: it.pr || it.alt, ko: it.ko, say: it.say || it.de, slow: true, big: !!it.say, end: it.say ? "" : keepBtn(it.de, it.k || it.ko, "따라 쓰기") })}</div>
+        <div class="wcard">${wbHtml({ de: it.de, tag: it.tag, pr: it.pr || it.alt, ko: it.ko, say: it.say || it.de, slow: true, big: !!it.say, end: it.say ? "" : keepBtn(it.de, it.k || it.ko, "따라 쓰기") })}</div>
         <div class="wdock"></div>
         ${wNav(i > 0, i + 1 < items.length ? "다음 →" : doneLabel)}`;
       const sec = $(".wb"); sec.classList.add("on");
@@ -1103,7 +1103,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     $("#toCopy").onclick = () => {
       Speech.stop();
       const items = [];
-      lines.forEach((l, i) => { const c = { ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }; items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), k: l.ko, ...c }); if (l.me) altCopyItems(l.de).forEach((it) => items.push({ ...it, ...c })); });
+      lines.forEach((l, i) => { const c = { ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }; items.push({ de: l.de, tag: l.me ? "🙋 내 대사" : s.emoji + " 상대방", ko: l.ko || "", k: l.ko, ...c }); if (l.me) altCopyItems(l.de).forEach((it) => items.push({ ...it, ...c })); });
       copyRunner({ items, title: `✍️ ${multi ? tag + " · " : ""}모든 대사 따라 쓰기`, exitHref: "#/", doneLabel: last ? "회화 끝 →" : "회화 2로 →", start: D.pos.talk || 0, onIndex: (k) => { D.pos.talk = k; save(); },
         onDone: () => {
           delete D.pos.talk;
@@ -3225,7 +3225,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   function altCopyItems(de) {
     return ((window.LINE_ALTS || {})[de] || []).map(([lab, t, k]) => {
       const parts = String(k || "").split(" · "), ko = parts.pop() || "", pr = parts.join(" · ");
-      return { de: t, ko: "💡 다르게 답한다면 · " + lab + (ko ? " · " + ko : ""), k: ko, pr: pr || null };
+      return { de: t, tag: "💡 " + lab, ko: ko || "", k: ko, pr: pr || null };
     });
   }
   function lineAlts(de) {
@@ -3285,7 +3285,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       Speech.stop();
       const back = location.hash;
       const items = [];
-      lines.forEach((l, i) => { const c = { ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }; items.push({ de: l.de, ko: (l.me ? "🙋 내 대사 · " : s.emoji + " 상대방 · ") + (l.ko || ""), k: l.ko, ...c }); if (l.me) altCopyItems(l.de).forEach((it) => items.push({ ...it, ...c })); });
+      lines.forEach((l, i) => { const c = { ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }; items.push({ de: l.de, tag: l.me ? "🙋 내 대사" : s.emoji + " 상대방", ko: l.ko || "", k: l.ko, ...c }); if (l.me) altCopyItems(l.de).forEach((it) => items.push({ ...it, ...c })); });
       copyRunner({ items, title: "✍️ 모든 대사 따라 쓰기", exitHref: back, doneLabel: "끝 →", onDone: () => { addXP(5); toast("✍️ 따라 쓰기 완료!"); route(); } });
     };
   }

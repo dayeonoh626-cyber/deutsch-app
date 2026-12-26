@@ -2131,3 +2131,13 @@ body div.gm-card:has(> .gm-main) { flex-direction: row; align-items: center; gap
 .gm-card .mix-go { flex: none; align-self: center; margin: 0; white-space: nowrap; }
 .card:has(> .st-row) > .row-between { font-size: 14px; }
 .gm-main .row-between { flex-wrap: nowrap; } .gm-main b { white-space: nowrap; }
+/* 문장 따라 쓰기: 소리·책갈피는 카드 맨 위 한 줄, 문장은 카드 폭을 다 쓰고 줄 길이를 고르게 */
+body:not(.kb-low) .wb:is(:not(.big), :has(.wb-say .speak-btn + .speak-btn)) > .wb-q:has(.wb-say .speak-btn:not(.no-say), .wb-tag) { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 8px; }
+body:not(.kb-low) .wb:is(:not(.big), :has(.wb-say .speak-btn + .speak-btn)) > .wb-q > .wb-say { flex-direction: row; gap: 8px; }
+body:not(.kb-low) .wb:is(:not(.big), :has(.wb-say .speak-btn + .speak-btn)) > .wb-q:has(.wb-say .speak-btn:not(.no-say), .wb-tag) > .wb-t { grid-row: 2; grid-column: 1 / -1; }
+.wb-de, .wb-ko, .wb-pr { text-wrap: balance; }
+.wb:not(.big) .wb-ko { margin-top: 6px; }
+body.kb-typing.kb-open:not(.kb-low) .wb-q { row-gap: 6px !important; margin-bottom: 10px; }
+.wb-q > .wb-tag { grid-row: 1; min-width: 0; font-size: 13px; line-height: 1.35; color: var(--muted); word-break: keep-all; } body.kb-low .wb-tag { display: none; }
+.wb-q > :is(.keep-btn, .star-btn) { grid-column: 3; grid-row: 1; }
+.wb-q > .wb-say { grid-row: 1; grid-column: 1; } .wb-q > .wb-tag { grid-column: 2; } .wb-q:not(:has(.wb-say .speak-btn:not(.no-say))) > .wb-tag { grid-column: 1 / 3; }
