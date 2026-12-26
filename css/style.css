@@ -2027,3 +2027,7 @@ html:is([lang="bo"], [lang="dz"], [lang="ug"], [lang="ur"], [lang="fa"], [lang="
 /* 나라별 말 화면 */
 .at-de { font-size: 17px; } html[lang="ar"] .at-word, html[lang="ar"] .at-word .dict-ko { text-align: right; } html[lang="ar"] .at-word .at-pair { align-items: flex-end; } html[lang="ar"] .at-word .at-rd { direction: ltr; }
 .at-word .dict-ex .de { font-style: normal; }
+/* 오른쪽에서 왼쪽으로 쓰는 언어: 누르는 단어·표현은 문장 흐름을 그대로 따라요 */
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="he"], [lang="ug"]) body :is(span.w, mark.sl, span.ht) { unicode-bidi: normal; }
+.f-who > * { text-align: left; }
+.f-cml { margin-inline: 6px; }

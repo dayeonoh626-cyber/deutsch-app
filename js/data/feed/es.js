@@ -167,6 +167,12 @@ window.FEED_SEED = { lang: "es", posts: [
   sl: [["Ruptura", "이별", "romper con alguien = ~와 헤어지다"], ["a todo volumen", "최대 볼륨으로", "volumen = 소리 크기"], ["Tienen razón", "걔네 말이 맞아", "tener razón = 옳다"], ["finde", "주말 (구어)", "fin de semana의 줄임말"]],
   c: [["amiga.incondicional", "¡Esta noche voy con más helado! 🍫", "오늘 밤 아이스크림 더 들고 갈게! 🍫", 1260], ["despues.de.la.tormenta", "Todo pasa, ¡ánimo guapa!", "다 지나가, 힘내 예쁜아!", 590]] },
 ] };
+/* 상황 글 더하기 (직접 쓴 창작 글) */
+window.FEED_SEED.posts.push(
+{"id":"es-m1","topic":"life","u":"cajas.y.caos","loc":"Valencia","img":"first_apartment","likes":6350,"t":"Día de mudanza. Tres amigos dijeron «cuenta conmigo». Vino uno y trajo una planta. 🪴 No ayudó, pero la planta es preciosa. #mudanza","ko":"이삿날. 친구 셋이 '나만 믿어'라고 했어. 한 명이 왔는데 화분을 들고 왔어. 🪴 도움은 안 됐지만 화분은 정말 예뻐.","sl":[["cuenta conmigo","나만 믿어","도와주겠다고 할 때"],["trajo","가져왔다","traer의 과거"],["preciosa","아주 예쁜","bonita보다 강한 말"]],"c":[["rocio.vlc","La planta ya es parte del equipo 💚","화분도 이제 한 팀이야 💚",1700],["dani.m","Yo dije «cuenta conmigo» y me dormí, perdón","나만 믿으라고 하고 잠들었어, 미안",2900]]},
+{"id":"es-m2","topic":"work","u":"oficina.sin.cafe","loc":"Madrid","img":"laptop_cafe","likes":5020,"t":"Le pedí a la IA que hiciera mi correo más amable. Ahora parece que le estoy pidiendo matrimonio al jefe. 💌 Mejor lo escribo yo. #oficina #ia","ko":"AI에게 메일을 더 친절하게 해 달라고 했어. 이제 팀장님한테 청혼하는 것 같아. 💌 그냥 내가 쓸래.","sl":[["más amable","더 친절하게","말투를 부드럽게 할 때"],["pidiendo matrimonio","청혼하는","pedir matrimonio가 기본형"],["Mejor lo escribo yo","그냥 내가 쓸래","mejor로 더 나은 쪽을 말해요"]],"c":[["sara.rrhh","¿Y qué contestó el jefe? 😂","팀장님은 뭐라고 답했어? 😂",2600],["nico.g","Un saludo cordial y para siempre","영원히, 정중한 인사를 담아",1400]]},
+{"id":"es-m3","topic":"life","u":"vecina.del.cuarto","loc":"Sevilla","img":"cat_window","likes":7120,"t":"Nota en el portal: «A quien toca la trompeta por la noche: está mejorando. Pero después de las diez, no, por favor». 🎺 Así sí da gusto. #vecinos","ko":"현관에 붙은 쪽지: '밤에 트럼펫 부시는 분, 실력이 늘고 있어요. 하지만 10시 이후에는 참아 주세요.' 🎺 이런 이웃이면 기분 좋지.","sl":[["portal","건물 현관","아파트 1층 입구"],["está mejorando","나아지고 있어요","실력이나 건강에 써요"],["da gusto","기분이 좋다","마음에 들 때"]],"c":[["trompeta.toni","Era yo. Gracias por lo de «mejorando» 🥹","저였어요. 늘고 있다는 말 감사해요 🥹",5100],["pilar.s","En mi casa es una lavadora a medianoche","우리 집은 한밤중 세탁기예요",1600]]}
+);
 /* ===== 이번 주 실제 이슈 (2026년 12월 4주) — 매주 이 부분을 새로 바꿔요 ===== */
 window.FEED_SEED.posts.push(
 { id: "es-n2652-1", topic: "news", u: "loteria.ilusion", loc: "Aranda de Duero", img: "money_coins", likes: 11800,

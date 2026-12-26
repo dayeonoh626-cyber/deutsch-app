@@ -167,6 +167,12 @@ window.FEED_SEED = { lang: "hu", posts: [
   sl: [["megbeszéljük", "의논하자 (megbeszél)", "Majd megbeszéljük = 나중에 얘기하자"], ["dőlnek el", "결정된다 (eldől)", "Eldőlt = 결정 났어"], ["lemarad", "놓치다, 뒤처지다", "Lemaradtam = 나 놓쳤어"]],
   c: [["iroda.ica", "A kávégép a cég igazi tárgyalója 😂", "커피 머신이 회사의 진짜 회의실이야 😂", 2500], ["home.office.hugo", "Home office-ban ezért vagyok kimaradva mindenből 🥲", "재택근무라서 내가 모든 걸 놓치는 거구나 🥲", 1800]] },
 ] };
+/* 상황 글 더하기 (직접 쓴 창작 글) */
+window.FEED_SEED.posts.push(
+{"id":"hu-m1","topic":"life","u":"dobozok.kozott","loc":"Szeged","img":"first_apartment","likes":5890,"t":"Költözés napja. Három barátom ígérte, hogy jön. Egy jött, és hozott egy növényt. 🪴 Nem segített, de a növény szép. #költözés","ko":"이삿날. 친구 셋이 온다고 약속했어. 한 명이 왔고, 화분을 하나 가져왔어. 🪴 도움은 안 됐지만 화분은 예뻐.","sl":[["Költözés","이사","이사하다는 költözik"],["ígérte","약속했다","ígér의 과거"],["hozott","가져왔다","hoz의 과거"]],"c":[["zsofi.sz","A növény a csapat új tagja 💚","화분이 우리 팀 새 멤버야 💚",1300],["bence.k","Bocsi, én elaludtam","미안, 나 잠들었어",2100]]},
+{"id":"hu-m2","topic":"work","u":"irodai.napok","loc":"Budapest","img":"laptop_cafe","likes":4760,"t":"Megkértem az MI-t, hogy legyen kedvesebb az e-mailem. Most úgy hangzik, mintha megkérném a főnök kezét. 💌 Inkább megírom magam. #iroda #mi","ko":"AI에게 메일을 더 친절하게 해 달라고 부탁했어. 이제 팀장님한테 청혼하는 것처럼 들려. 💌 차라리 내가 쓸래.","sl":[["Megkértem","부탁했다","megkér는 부탁하다"],["megkérném a főnök kezét","팀장에게 청혼하는","megkéri a kezét는 청혼하다"],["Inkább","차라리","더 나은 쪽을 고를 때"]],"c":[["eszter.hr","És mit mondott a főnök? 😂","그래서 팀장님이 뭐래? 😂",2400],["mate.b","Üdvözlettel, örökre","영원히, 인사를 전하며",1250]]},
+{"id":"hu-m3","topic":"life","u":"szomszed.a.harmadikrol","loc":"Pécs","img":"cat_window","likes":6540,"t":"Cetli a lépcsőházban: „Aki éjjel trombitál: egyre jobb! De este tíz után ne, kérem.” 🎺 Ennél kedvesebben nem lehet panaszkodni. #szomszédok","ko":"계단에 붙은 쪽지: '밤에 트럼펫 부시는 분, 점점 좋아지고 있어요! 하지만 밤 10시 이후에는 참아 주세요.' 🎺 이보다 다정하게 항의할 수는 없어.","sl":[["Cetli","쪽지","짧은 메모를 적은 종이"],["egyre jobb","점점 더 좋아지는","egyre와 비교급을 함께 써요"],["Ennél kedvesebben","이보다 다정하게","ennél은 이것보다"]],"c":[["trombitas.tomi","Én voltam. Köszönöm a dicséretet!","저였어요. 칭찬 감사해요!",4300],["ilona.p","Nálunk fúrógép van. Vasárnap.","우리 집은 드릴이에요. 일요일에요.",1700]]}
+);
 /* ===== 이번 주 실제 이슈 (2026년 12월 4주) — 매주 이 부분을 새로 바꿔요 ===== */
 window.FEED_SEED.posts.push(
 { id: "hu-n2652-1", topic: "news", u: "időjárás.ma", loc: "Debrecen", img: "rainy_window", likes: 4700,
