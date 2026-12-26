@@ -332,16 +332,23 @@
       ["Nem Budapesten, ___ Debrecenben lakik.", "그는 부다페스트가 아니라 데브레첸에 살아.", "hanem"], ["Jó a film, ___ kiváló!", "영화 좋아, 아니 훌륭해!", "sőt"],
       ["Esett, ___ fújt a szél is.", "비가 왔고 게다가 바람도 불었어.", "ráadásul"], ["___ sok a munka, nem panaszkodom.", "일이 많긴 하지만 불평 안 해.", "Habár"],
       ["___ ő a legfiatalabb, ő a legokosabb.", "그는 가장 어리지만 가장 똑똑해.", "Noha"], ["Attól függetlenül, ___ mit mondasz, elmegyek.", "네가 뭐라고 하든 난 갈 거야.", "hogy"],
-      ["___ késő volt, még dolgozott.", "늦었는데도 그는 아직 일하고 있었다.", "Pedig"], ["Úgy beszél magyarul, ___ itt született volna.", "그는 여기서 태어난 것처럼 헝가리어를 해.", "mintha"],
+      ["Még dolgozott, ___ már késő volt.", "늦었는데도 그는 아직 일하고 있었다.", "pedig"], ["Úgy beszél magyarul, ___ itt született volna.", "그는 여기서 태어난 것처럼 헝가리어를 해.", "mintha"],
       ["Inkább gyalog megyek, ___ buszra várjak.", "버스를 기다리느니 걸어갈래.", "mint hogy"], ["Megcsinálom, ___ egész éjjel kell dolgoznom.", "밤새 일해야 하더라도 해낼 거야.", "még ha"],
       ["___ nem szólsz, nem tudhatom.", "네가 말하지 않으면 난 알 수 없어.", "Ha"], ["___ egyszer is, de el akarok menni Japánba.", "한 번이라도 좋으니 일본에 가 보고 싶어.", "Ha csak"],
       ["Bevásároltam, ___ nem kell boltba menned.", "장 봐 왔으니까 너는 가게 안 가도 돼.", "úgyhogy"], ["Nem mentem el, ___ beteg voltam.", "아파서 안 갔어.", "mert"],
-      ["Sokat dolgozik, ___ keveset keres.", "그는 일을 많이 하는 반면 돈은 적게 벌어.", "míg"], ["___ elkezdtük, be is fejezzük.", "시작했으니 끝도 내자.", "Ha már"],
+      ["Anna sokat olvas, ___ a bátyja inkább filmeket néz.", "안나는 책을 많이 읽는 반면 오빠는 주로 영화를 봐.", "míg"], ["___ elkezdtük, be is fejezzük.", "시작했으니 끝도 내자.", "Ha már"],
     ];
+    // 뜻이 같은 말이 틀린 보기로 나오면 다른 말로 바꿔요
+    const SYN = [["bár", "habár", "noha", "még ha"], ["mégis", "viszont", "de", "pedig", "és"], ["mivel", "mert", "ha már", "miután", "mihelyt", "ha", "amennyiben", "ahogy", "amíg", "mire"], ["feltéve, hogy", "ha", "amennyiben", "ha csak", "mert", "mivel"], ["úgyhogy", "ezért", "és"], ["ráadásul", "és", "sőt", "viszont"], ["azért, hogy", "hogy"], ["míg", "és", "viszont", "de", "pedig", "amíg"]];
+    const noSyn = (w, r) => {
+      const R = r.toLowerCase(), bad = new Set(SYN.filter((g) => g.includes(R)).flat());
+      const spare = ["különben", "mint hogy", "anélkül, hogy", "hanem"].filter((x) => x !== R && !w.some((y) => y.toLowerCase() === x));
+      return w.map((x) => (bad.has(x.toLowerCase()) ? spare.shift() || x : x));
+    };
     const POOL = uniq(L.map((x) => x[2]).concat(["mert", "és", "de"]));
     L.forEach(([q, ko, r]) => {
       const qq = /…/.test(r) ? q.replace("___", "___").replace(/___(.*?)___/, "___$1…") : q;
-      const w = /…/.test(r) ? others(POOL.filter((x) => /…/.test(x)), r, 3) : others(POOL.filter((x) => !/…/.test(x)), r, 3);
+      const w = /…/.test(r) ? others(POOL.filter((x) => /…/.test(x)), r, 3) : noSyn(others(POOL.filter((x) => !/…/.test(x)), r, 3), r);
       items.push(choice(/…/.test(r) ? q.replace(/___(.*?), ___/, "___$1, …") : q, ko, r, w, `뜻에 맞는 접속 표현: <b>${r}</b>`));
       if (!/…/.test(r)) items.push(write(q, ko, r, `<b>${r}</b>`));
     });

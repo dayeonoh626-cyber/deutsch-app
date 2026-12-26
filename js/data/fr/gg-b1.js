@@ -365,7 +365,7 @@
         if (vb === "commencer" && /^(je|il|elle|on)$/.test(p.fr)) {}
         const prep = pr === "de" ? de(inf) : pr === "à" ? "à " : "";
         const right = cap(sv(p, f)) + " " + prep + inf;
-        const wrongP = ["de", "à", ""].filter((x) => x !== pr).map((x) => cap(sv(p, f)) + " " + (x === "de" ? de(inf) : x === "à" ? "à " : "") + inf);
+        const wrongP = ["de", "à", ""].filter((x) => x !== pr).map((x) => cap(sv(p, f)) + " " + (x === "de" ? (/^(continuer|commencer)$/.test(vb) ? "en " : de(inf)) /* continuer de 도 맞는 말 */ : x === "à" ? "à " : "") + inf);
         items.push(choice(`___ ${c}.`, `${p.ko} ${ko}.`, right, wrongP.concat([cap(sv(p, f)) + " pour " + inf]), pr ? `<b>${vb} ${pr}</b> + 동사원형` : `<b>${vb}</b> + 동사원형 (전치사 없음)`));
       }
     });

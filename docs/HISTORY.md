@@ -285,3 +285,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - C1 회화 5상황(책 모임, 치료 상의, 집주인과의 다툼, AI와 책임, 조언 구하기) × 8개 언어(core6). C1 회화 19개쯤.
 - C2 단어 +273 (언어마다 215~318개). 아랍어 회화 14개를 B1에서 B2로 다시 나눔.
 - 독일어 문법: schwimmen·ankommen 등 mm 어간의 활용이 schwimmet/kommet 로 나오던 오류를 고침. 비교급 예문을 말이 되는 짝으로 바꿈.
+- 문법 고르기 문제의 보기 점검(de fr es hu zh ja ar): 틀린 보기인데 사실 맞는 말이던 것을 바꿈(continuer de, 知らないです, はず/わけ, 헝가리어 비슷한 접속사, 독일어 불변화사). 아랍어 "دفعتُ أربعون" 격 오류도 고침.

@@ -187,7 +187,7 @@
       ["Le nombre d'étudiants étrangers augmente", "les universités proposent plus de cours en anglais", "les logements restent rares", "외국인 학생이 늘어 대학이 영어 강의를 늘린다", "외국인 학생이 늘지만 숙소는 여전히 부족하다"],
       ["La population vieillit", "les besoins en soins augmentent", "le nombre de médecins diminue", "인구가 고령화되어 돌봄 수요가 늘어난다", "인구는 고령화되는데 의사 수는 줄고 있다"],
     ];
-    const CONS = ["Par conséquent", "Dès lors", "C'est pourquoi", "De ce fait"], OPP = ["Néanmoins", "Toutefois", "Cependant", "Pour autant,"];
+    const CONS = ["Par conséquent", "Dès lors", "En conséquence", "De ce fait"], OPP = ["Néanmoins", "Toutefois", "Cependant", "Malgré tout"];
     R.forEach(([r, s, x, kc, kx], i) => {
       const c = CONS[i % 4], o = OPP[i % 4].replace(",", "");
       items.push(choice(`${r}. ___, ${s}.`, `${kc}.`, c, ["Néanmoins", "En revanche", "Or"], `결과 → <b>${c}</b>`));
@@ -215,7 +215,7 @@
       ["Il ne suffit pas de parler ; ___ faut-il agir.", "encore", ["aussi", "or", "ainsi"], "말하는 것만으론 부족하다. 행동도 해야 한다.", "<b>encore faut-il</b> = 그래도 ~해야 한다"],
       ["Il travaille bien, ___ qu'il est souvent absent.", "si ce n'est", ["même si", "bien", "à moins"], "자주 빠진다는 것만 빼면 그는 일을 잘한다.", "<b>si ce n'est que</b> = ~라는 점만 빼면"],
       ["Cette solution est ___ simple qu'efficace.", "aussi", ["autant", "si bien", "tant"], "이 해결책은 간단하면서도 효과적이다.", "aussi … qu' … = ~하면서 동시에 ~한"],
-      ["Je l'aide, ___ il me le demande.", "pour peu qu'", ["quoique", "faute qu'", "dès lors qu'il"], "그가 조금이라도 부탁하면 도와준다.", "pour peu que + 접속법"],
+      ["Je l'aide, ___ il me le demande.", "pour peu qu'", ["quoique", "faute qu'", "jusqu'à ce que"], "그가 조금이라도 부탁하면 도와준다.", "pour peu que + 접속법"],
       ["___ qu'il a signé, il ne peut plus reculer.", "Dès lors", ["Pour peu", "Quoique", "Bien"], "서명한 이상 그는 더 물러설 수 없다.", "<b>dès lors que</b> = ~한 이상"],
       ["Il a accepté, non ___ hésitation.", "sans", ["pas", "avec", "malgré"], "그는 망설임 없이는 아니지만 수락했다.", "non sans + 명사 = ~이 없지 않게"],
       ["Elle a réussi, ___ de son talent.", "preuve", ["grâce", "faute", "en dépit"], "그녀가 성공했다, 재능이 있다는 증거다.", "명사구 덧붙임 → <b>preuve de</b>"],
