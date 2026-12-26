@@ -59,6 +59,7 @@ js/kana.js, js/kanatype.js  Japanese kana/romaji conversion; typing practice scr
 js/categories.js            WORD_CATS topics {id,name,ex,re,pre} and catsOf(w)
 js/reels.js                 feed default screen: real YouTube Shorts (official youtube-nocookie embed) + 💬 learning sheet
 js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one file per main language
+                            life/core2.js + life/<lang>2.js = second set (ids y-…); ggplus/<lang>.js = extra grammar questions (format in ggplus/core.js)
 js/data/reels/<lang>.js     FEED_REELS: {id, yt, ch, lvl, topic, t, ko, q, w, x, g; optional s,e = clip seconds for long Shorts} written from each video's captions (zh adds pinyin)
 js/feed.js, js/sync.js (Firebase), js/ai.js (Gemini/Claude chat), js/mascots.js, js/config.js
 js/data/*.js                German data; js/data/<lang>/*.js for other languages
