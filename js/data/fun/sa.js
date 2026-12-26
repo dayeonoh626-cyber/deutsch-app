@@ -125,6 +125,42 @@ window.FUN_VOCAB(`
 किमर्थम्|왜|किमर्थं हसति भवान्? {kimartham hasati bhavan}|왜 웃어요?|kimartham
 कः|누구|भवान् कः? {bhavan kah}|누구세요?|kah
 कदा|언제|भवान् कदा गच्छति? {bhavan kada gachchhati}|언제 가요?|kada
+कुटुम्बम्|가족|एतत् मम कुटुम्बम्। {etat mama kutumbam}|우리 가족이에요.|kutumbam
+पुरुषः|남자|पुरुषः कार्यं करोति। {purushah karyam karoti}|남자가 일해요.|purushah
+महिला|여자|महिला पुस्तकं पठति। {mahila pustakam pathati}|여자가 책을 읽어요.|mahila
+शिक्षकः|선생님|अहं शिक्षकः अस्मि। {aham shikshakah asmi}|저는 선생님이에요.|shikshakah
+वैद्यः|의사|मम वैद्यः आवश्यकः। {mama vaidyah avashyakah}|의사가 필요해요.|vaidyah
+पीतम्|노란|पीतं पुष्पम् {pitam pushpam}|노란 꽃|pitam
+पुरातनम्|오래된|पुरातनं पुस्तकम् {puratanam pustakam}|오래된 책|puratanam
+दीर्घः|긴|नदी दीर्घा अस्ति। {nadi dirgha asti}|강이 길어요.|dirghah
+सरलम्|쉬운|एतत् सरलम्। {etat saralam}|쉬워요.|saralam
+कठिनम्|어려운|एतत् कठिनम्। {etat kathinam}|어려워요.|kathinam
+महार्घम्|비싼|एतत् अतीव महार्घम्। {etat ativa mahargham}|너무 비싸요.|mahargham
+सन्तुष्टः|행복한|अहं सन्तुष्टः अस्मि। {aham santushtah asmi}|저는 행복해요.|santushtah
+श्रान्तः|피곤한|अहं श्रान्तः अस्मि। {aham shrantah asmi}|저는 피곤해요.|shrantah
+बुभुक्षितः|배고픈|अहं बुभुक्षितः अस्मि। {aham bubhukshitah asmi}|배고파요.|bubhukshitah
+मांसम्|고기|अहं मांसं न खादामि। {aham mamsam na khadami}|저는 고기를 안 먹어요.|mamsam
+ओदनम्|밥, 쌀|अहम् ओदनं खादामि। {aham odanam khadami}|저는 밥을 먹어요.|odanam
+चायम्|차|चायं ददातु। {chayam dadatu}|차 한 잔 주세요.|chayam
+गुडः|원당|गुडं विना ददातु। {gudam vina dadatu}|원당은 빼 주세요.|gudah
+हिमम्|겨울 눈|हिमं श्वेतम् अस्ति। {himam shvetam asti}|눈이 하얘요.|himam
+अग्निः|불|अग्निः उष्णः अस्ति। {agnih ushnah asti}|불이 뜨거워요.|agnih
+नदी|강|नदी सुन्दरी अस्ति। {nadi sundari asti}|강이 아름다워요.|nadi
+वनम्|숲|वनं हरितम् अस्ति। {vanam haritam asti}|숲이 초록색이에요.|vanam
+अश्वः|말, 동물|अश्वः धावति। {ashvah dhavati}|말이 뛰어요.|ashvah
+प्रकोष्ठः|방|प्रकोष्ठः विशालः अस्ति। {prakoshthah vishalah asti}|방이 커요.|prakoshthah
+कुञ्चिका|열쇠|कुञ्चिका कुत्र अस्ति? {kunchika kutra asti}|열쇠가 어디 있어요?|kunchika
+वातायनम्|창문|वातायनम् उद्घाटितम् अस्ति। {vatayanam udghatitam asti}|창문이 열려 있어요.|vatayanam
+आपणः|시장|अहम् आपणं गच्छामि। {aham apanam gacchami}|저는 시장에 가요.|apanah
+धनम्|돈|मम धनं नास्ति। {mama dhanam nasti}|돈이 없어요.|dhanam
+समयः|시간|मम समयः नास्ति। {mama samayah nasti}|시간이 없어요.|samayah
+शयनम्|자다|अहं शयनम् इच्छामि। {aham shayanam icchami}|자고 싶어요.|shayanam
+पातुम्|마시다|अहं जलं पातुम् इच्छामि। {aham jalam patum icchami}|물을 마시고 싶어요.|patum
+स्वप्नः|꿈|स्वप्नः सुन्दरः अस्ति। {svapnah sundarah asti}|꿈이 아름다워요.|svapnah
+शान्तिः|평화|अहं शान्तिम् इच्छामि। {aham shantim icchami}|평화를 원해요.|shantih
+पादः|발|मम पादे पीडा अस्ति। {mama pade pida asti}|발이 아파요.|padah
+प्रतीक्षा|기다리다|कृपया प्रतीक्षां करोतु। {kripaya pratiksham karotu}|기다려 주세요.|pratiksha
+सह|함께|सह गच्छामः! {saha gacchamah}|함께 가요!|saha
 `);
 window.FUN_TALK(`
 P कृपया काफीं ददातु। {kripaya kaphim dadatu}|मूल्यं कियत्? {mulyam kiyat}|पत्रेण दातुं शक्यते वा? {patrena datum shakyate va}|अत्र किम् उत्तमम्? {atra kim uttamam}|अति मधुरम्! {ati madhuram}|कृपया मूल्यपत्रं ददातु। {kripaya mulyapatram dadatu}
@@ -252,3 +288,12 @@ w griham ___ asti? | 집은 어디 있어요? | kutra ; कुत्र | 어디
 w jalam ___ | 물을 원해요. | icchami ; इच्छामि | 원하다
 w satyam ___? | 정말이에요? | va ; वा | 질문
 `);
+window.FUN_PLUS("sa", `
+एतस्य मूल्यं किम्? {etasya mulyam kim}|एतत् अतीव महार्घम्। {etat ativa mahargham}|किम् एतत् नूतनम्? {kim etat nutanam}|एतत् क्रीणामि। {etat krinami}#फलम् {phalam}|रोटिका {rotika}|मूल्यम् {mulyam}#नमस्ते! किम् इच्छति भवती? {namaste! kim icchati bhavati}#फलानि इच्छामि। {phalani icchami}#एतानि फलानि अतीव मधुराणि। {etani phalani ativa madhurani}#मूल्यं किम्? {mulyam kim}#पञ्च फलानि, दश रूप्यकाणि। {pancha phalani, dasha rupyakani}#किञ्चित् महार्घम्। {kinchit mahargham}#तर्हि षट् ददामि! {tarhi shat dadami}#अस्तु, क्रीणामि! {astu, krinami}
+आपणः कुत्र अस्ति? {apanah kutra asti}|मार्गं न जानामि। {margam na janami}|किं पादाभ्यां गन्तुं शक्यते? {kim padabhyam gantum shakyate}|वामतः वा दक्षिणतः वा? {vamatah va dakshinatah va}#वामतः {vamatah}|दक्षिणतः {dakshinatah}|समीपे {samipe}#किं साहाय्यं करवाणि? {kim sahayyam karavani}#आम्, मार्गं न जानामि। {am, margam na janami}#कुत्र गच्छति भवती? {kutra gacchati bhavati}#आपणं गच्छामि। {apanam gacchami}#ऋजु गत्वा वामतः। {riju gatva vamatah}#किं दूरे अस्ति? {kim dure asti}#न, समीपे अस्ति। {na, samipe asti}#बहु धन्यवादः! {bahu dhanyavadah}
+अहं बुभुक्षिता अस्मि। {aham bubhukshita asmi}|जलं ददातु। {jalam dadatu}|अहं मांसं न खादामि। {aham mamsam na khadami}|भोजनम् अतीव स्वादु आसीत्! {bhojanam ativa svadu asit}#सूपः {supah}|ओदनम् {odanam}|जलम् {jalam}#नमस्ते! किं खादति भवती? {namaste! kim khadati bhavati}#ओदनं ददातु। {odanam dadatu}#किं पिबति? {kim pibati}#जलं ददातु। {jalam dadatu}#भोजनं कथम् अस्ति? {bhojanam katham asti}#अतीव स्वादु! {ativa svadu}#इतोऽपि इच्छति वा? {ito'pi icchati va}#न, धन्यवादः, अलम्। {na, dhanyavadah, alam}
+किं प्रकोष्ठः अस्ति? {kim prakoshthah asti}|मम प्रकोष्ठः कुत्र अस्ति? {mama prakoshthah kutra asti}|प्रातराशः कदा भवति? {pratarashah kada bhavati}|कुञ्चिकां ददातु। {kunchikam dadatu}#प्रकोष्ठः {prakoshthah}|रात्रिः {ratrih}|कुञ्चिका {kunchika}#स्वागतम्! {svagatam}#नमस्ते, किं प्रकोष्ठः अस्ति? {namaste, kim prakoshthah asti}#अस्ति। कति रात्रयः? {asti. kati ratrayah}#द्वे रात्री। {dve ratri}#एषा कुञ्चिका। {esha kunchika}#प्रकोष्ठः कुत्र अस्ति? {prakoshthah kutra asti}#उपरि अस्ति। शुभरात्रिः! {upari asti. shubharatrih}#शुभरात्रिः! {shubharatrih}
+एतत् [किम्]? {etat [kim]}|भवान् [कः]? {bhavan [kah]}|आपणः [कुत्र] अस्ति? {apanah [kutra] asti}|वयं [कदा] गच्छामः? {vayam [kada] gacchamah}|भवान् [किमर्थम्] अत्र अस्ति? {bhavan [kimartham] atra asti}|एतस्य मूल्यं [कियत्]? {etasya mulyam [kiyat]}
+एकम् {ekam}|द्वे {dve}|त्रीणि {trini}|चत्वारि {chatvari}|पञ्च {pancha}|षट् {shat}|सप्त {sapta}|अष्ट {ashta}|नव {nava}|दश {dasha}|शतम् {shatam}
+अहं जलम् अपिबम्। {aham jalam apibam}|अहं जलं पिबामि। {aham jalam pibami}|अहं जलं पास्यामि। {aham jalam pasyami}|अहम् आपणम् अगच्छम्। {aham apanam agaccham}|अहम् आपणं गच्छामि। {aham apanam gacchami}|अहम् आपणं गमिष्यामि। {aham apanam gamishyami}|अहं पुस्तकम् अपठम्। {aham pustakam apatham}|अहं पुस्तकं पठामि। {aham pustakam pathami}|अहं पुस्तकं पठिष्यामि। {aham pustakam pathishyami}
+`, {"price": "10루피", "fruit": "과일", "fish": "밥", "drink": "물", "dear": "값", "bread": "납작한 빵", "fresh": "새로 들어온 거예요?"});

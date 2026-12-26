@@ -129,6 +129,40 @@ armastus|사랑|Armastus on ilus.|사랑은 아름다워요.
 miks|왜|Miks sa naerad?|왜 웃어요?
 kes|누구|Kes sa oled?|누구세요?
 millal|언제|Millal sa lähed?|언제 가요?
+mees|남자|Mees töötab.|남자가 일해요.
+naine|여자|Naine loeb raamatut.|여자가 책을 읽어요.
+õpetaja|선생님|Ma olen õpetaja.|저는 선생님이에요.
+arst|의사|Mul on arsti vaja.|의사가 필요해요.
+kollane|노란|kollane lill|노란 꽃
+vana|오래된|vana raamat|오래된 책
+pikk|긴|Jõgi on pikk.|강이 길어요.
+lihtne|쉬운|See on lihtne.|쉬워요.
+raske|어려운|See on raske.|어려워요.
+kallis|비싼|See on liiga kallis.|너무 비싸요.
+õnnelik|행복한|Ma olen õnnelik.|저는 행복해요.
+väsinud|피곤한|Ma olen väsinud.|저는 피곤해요.
+kõht tühi|배고픈|Mul on kõht tühi.|배고파요.
+liha|고기|Ma ei söö liha.|저는 고기를 안 먹어요.
+riis|밥, 쌀|Ma söön riisi.|저는 밥을 먹어요.
+suhkur|설탕|Ilma suhkruta, palun.|설탕은 빼 주세요.
+lumi|겨울 눈|Lumi on valge.|눈이 하얘요.
+tuli|불|Tuli on kuum.|불이 뜨거워요.
+jõgi|강|Jõgi on ilus.|강이 아름다워요.
+mets|숲|Mets on roheline.|숲이 초록색이에요.
+hobune|말, 동물|Hobune jookseb.|말이 뛰어요.
+tuba|방|Tuba on suur.|방이 커요.
+võti|열쇠|Kus on võti?|열쇠가 어디 있어요?
+aken|창문|Aken on lahti.|창문이 열려 있어요.
+turg|시장|Ma lähen turule.|저는 시장에 가요.
+raha|돈|Mul ei ole raha.|돈이 없어요.
+aeg|시간|Mul ei ole aega.|시간이 없어요.
+magama|자다|Ma tahan magada.|자고 싶어요.
+jooma|마시다|Ma tahan vett juua.|물을 마시고 싶어요.
+unistus|꿈|Unistus on ilus.|꿈이 아름다워요.
+rahu|평화|Ma tahan rahu.|평화를 원해요.
+jalg|발|Mu jalg valutab.|발이 아파요.
+ootama|기다리다|Oodake, palun.|기다려 주세요.
+koos|함께|Lähme koos!|함께 가요!
 `);
 window.FUN_TALK(`
 P Üks kohv, palun.|Kui palju see maksab?|Kas kaardiga saab maksta?|Mida te soovitate?|Väga maitsev!|Arve, palun.
@@ -255,3 +289,12 @@ w ___ on muuseum? | 박물관은 어디예요? | Kus | 어디
 w Mulle ___ kunst. | 저는 미술을 좋아해요. | meeldib | 좋아하다
 w Kaks kohvi, ___ | 커피 두 잔 주세요. | palun | 부탁해요
 `);
+window.FUN_PLUS("et", `
+Kui palju see maksab?|See on liiga kallis.|Kas see on värske?|Ma võtan selle.#õun|leib|kallis#Tere hommikust! Mida te otsite?#Ma otsin õunu.#Need õunad on väga magusad.#Kui palju need maksavad?#Viis õuna kümme eurot.#See on natuke kallis.#Siis annan teile kuus!#Hea, ma võtan need!
+Kus on turg?|Ma olen eksinud.|Kas sinna saab jalgsi?|Vasakule või paremale?#vasak|parem|lähedal#Kas ma saan aidata?#Jah, ma olen eksinud.#Kuhu te lähete?#Ma lähen turule.#Otse ja siis vasakule.#Kas see on kaugel?#Ei, see on lähedal.#Suur aitäh!
+Mul on kõht tühi.|Vett, palun.|Ma ei söö liha.|See oli väga maitsev!#supp|kala|vesi#Tere õhtust! Mida te soovite?#Kala, palun.#Ja juua?#Vett, palun.#Kas maitseb?#See on väga maitsev!#Kas soovite veel?#Ei, aitäh, mu kõht on täis.
+Kas teil on tuba?|Kus on minu tuba?|Millal on hommikusöök?|Võti, palun.#tuba|öö|võti#Tere tulemast!#Tere õhtust, kas teil on tuba?#Jah. Mitu ööd?#Kaks ööd.#Siin on võti.#Kus tuba on?#Üleval. Head ööd!#Head ööd!
+[Mis] see on?|[Kes] sa oled?|[Kus] on turg?|[Millal] me läheme?|[Miks] sa siin oled?|[Kui palju] see maksab?
+üks|kaks|kolm|neli|viis|kuus|seitse|kaheksa|üheksa|kümme|sada
+Ma jõin kohvi.|Ma joon kohvi.|Ma hakkan kohvi jooma.|Ma käisin turul.|Ma lähen turule.|Ma lähen homme turule.|Ma lugesin raamatut.|Ma loen raamatut.|Ma hakkan raamatut lugema.
+`, {"price": "10유로"});

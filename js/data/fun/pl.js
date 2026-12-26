@@ -164,6 +164,42 @@ miłość|사랑|Miłość jest piękna.|사랑은 아름다워요.
 dlaczego|왜|Dlaczego się śmiejesz?|왜 웃어요?
 kto|누구|Kim jesteś? Kto to?|당신은 누구예요? 누구예요?
 kiedy|언제|Kiedy idziesz?|언제 가요?
+rodzina|가족|To jest moja rodzina.|우리 가족이에요.
+mężczyzna|남자|Mężczyzna pracuje.|남자가 일해요.
+kobieta|여자|Kobieta czyta książkę.|여자가 책을 읽어요.
+nauczyciel|선생님|Jestem nauczycielem.|저는 선생님이에요.
+lekarz|의사|Potrzebuję lekarza.|의사가 필요해요.
+żółty|노란|żółty kwiat|노란 꽃
+stary|오래된|stary dom|오래된 집
+długi|긴|To jest długi most.|긴 다리예요.
+łatwy|쉬운|To jest łatwe.|쉬워요.
+trudny|어려운|To jest trudne.|어려워요.
+drogi|비싼|To jest za drogie.|너무 비싸요.
+szczęśliwy|행복한|Jestem szczęśliwy.|저는 행복해요.
+zmęczony|피곤한|Jestem zmęczony.|저는 피곤해요.
+głodny|배고픈|Jestem głodny.|배고파요.
+mięso|고기|Nie jem mięsa.|저는 고기를 안 먹어요.
+ryż|밥, 쌀|Jem ryż.|저는 밥을 먹어요.
+herbata|차|Poproszę herbatę.|차 한 잔 주세요.
+cukier|설탕|Bez cukru, proszę.|설탕은 빼 주세요.
+śnieg|겨울 눈|Śnieg jest biały.|눈이 하얘요.
+ogień|불|Ogień jest gorący.|불이 뜨거워요.
+rzeka|강|Rzeka jest piękna.|강이 아름다워요.
+las|숲|Las jest zielony.|숲이 초록색이에요.
+koń|말, 동물|Koń biegnie.|말이 뛰어요.
+pokój|방|Pokój jest duży.|방이 커요.
+klucz|열쇠|Gdzie jest klucz?|열쇠가 어디 있어요?
+okno|창문|Okno jest otwarte.|창문이 열려 있어요.
+targ|시장|Idę na targ.|저는 시장에 가요.
+pieniądze|돈|Nie mam pieniędzy.|돈이 없어요.
+czas|시간|Nie mam czasu.|시간이 없어요.
+spać|자다|Chcę spać.|자고 싶어요.
+pić|마시다|Chcę pić wodę.|물을 마시고 싶어요.
+sen|꿈|Sen jest piękny.|꿈이 아름다워요.
+pokój na świecie|세계 평화|Chcemy pokoju na świecie.|우리는 세계 평화를 원해요.
+stopa|발|Boli mnie stopa.|발이 아파요.
+czekać|기다리다|Proszę czekać.|기다려 주세요.
+razem|함께|Chodźmy razem!|함께 가요!
 `);
 window.FUN_TALK(`
 P Poproszę kawę.|Ile to kosztuje?|Czy można zapłacić kartą?|Co pan poleca?|Pyszne!|Poproszę rachunek.
@@ -296,3 +332,12 @@ w ___ rachunek. | 계산서 주세요. | Poproszę | 주세요
 w ___ jest muzeum? | 박물관은 어디예요? | Gdzie | 어디
 w Czy ___ wejść? | 들어가도 돼요? | można | 해도 되나
 `);
+window.FUN_PLUS("pl", `
+Ile to kosztuje?|To jest za drogie.|Czy to jest świeże?|Wezmę to.#jabłka|chleb|drogie#Dzień dobry! Czego pani szuka?#Szukam jabłek.#Te jabłka są bardzo słodkie.#Ile kosztują?#Pięć jabłek za dziesięć złotych.#To trochę drogo.#To dam pani sześć!#Dobrze, wezmę!
+Gdzie jest targ?|Zgubiłem się.|Czy można tam dojść pieszo?|W lewo czy w prawo?#w lewo|w prawo|blisko#Czy mogę pomóc?#Tak, zgubiłam się.#Dokąd pani idzie?#Idę na targ.#Prosto, a potem w lewo.#Czy to daleko?#Nie, to blisko.#Dziękuję bardzo!
+Jestem głodny.|Poproszę wodę.|Nie jem mięsa.|To było pyszne!#zupa|ryba|woda#Dobry wieczór! Co podać?#Poproszę rybę.#A do picia?#Poproszę wodę.#Smakuje pani?#Bardzo smaczne!#Może jeszcze trochę?#Nie, dziękuję, najadłam się.
+Czy są wolne pokoje?|Gdzie jest mój pokój?|O której jest śniadanie?|Poproszę klucz.#pokój|noc|klucz#Witamy!#Dobry wieczór, czy są wolne pokoje?#Tak. Na ile nocy?#Na dwie noce.#Proszę, oto klucz.#Gdzie jest pokój?#Na górze. Dobranoc!#Dobranoc!
+[Co] to jest?|[Kim] jesteś?|[Gdzie] jest targ?|[Kiedy] idziemy?|[Dlaczego] tu jesteś?|[Ile] to kosztuje?
+jeden|dwa|trzy|cztery|pięć|sześć|siedem|osiem|dziewięć|dziesięć|sto
+Wypiłam kawę.|Piję kawę.|Wypiję kawę.|Poszłam na targ.|Idę na targ.|Pójdę na targ.|Przeczytałam książkę.|Czytam książkę.|Przeczytam książkę.
+`, {"price": "10즈워티"});

@@ -133,6 +133,40 @@ fitiavana|사랑|Tsara ny fitiavana.|사랑은 좋은 거예요.
 nahoana|왜|Nahoana ianao no mihomehy?|왜 웃어요?
 iza|누구|Iza ianao?|누구세요?
 oviana|언제|Oviana ianao no handeha?|언제 가요?
+fianakaviana|가족|Ity ny fianakaviako.|우리 가족이에요.
+lehilahy|남자|Miasa ny lehilahy.|남자가 일해요.
+vehivavy|여자|Mamaky boky ny vehivavy.|여자가 책을 읽어요.
+mpampianatra|선생님|Mpampianatra aho.|저는 선생님이에요.
+dokotera|의사|Mila dokotera aho.|의사가 필요해요.
+mavo|노란|voninkazo mavo|노란 꽃
+tranainy|오래된|boky tranainy|오래된 책
+lava|긴|Lava ny renirano.|강이 길어요.
+mora|쉬운|Mora izany.|쉬워요.
+sarotra|어려운|Sarotra izany.|어려워요.
+lafo|비싼|Lafo loatra.|너무 비싸요.
+faly|행복한|Faly aho.|저는 행복해요.
+vizaka|피곤한|Vizaka aho.|저는 피곤해요.
+noana|배고픈|Noana aho.|배고파요.
+hena|고기|Tsy mihinana hena aho.|저는 고기를 안 먹어요.
+dite|차|Mba omeo dite aho.|차 한 잔 주세요.
+siramamy|설탕|Tsy asiana siramamy azafady.|설탕은 빼 주세요.
+lanezy|겨울 눈|Fotsy ny lanezy.|눈이 하얘요.
+afo|불|Mafana ny afo.|불이 뜨거워요.
+renirano|강|Tsara tarehy ny renirano.|강이 아름다워요.
+soavaly|말, 동물|Mihazakazaka ny soavaly.|말이 뛰어요.
+efitrano|방|Lehibe ny efitrano.|방이 커요.
+fanalahidy|열쇠|Aiza ny fanalahidy?|열쇠가 어디 있어요?
+varavarankely|창문|Misokatra ny varavarankely.|창문이 열려 있어요.
+tsena|시장|Mankany an-tsena aho.|저는 시장에 가요.
+vola|돈|Tsy manam-bola aho.|돈이 없어요.
+fotoana|시간|Tsy manam-potoana aho.|시간이 없어요.
+matory|자다|Te hatory aho.|자고 싶어요.
+misotro|마시다|Te hisotro rano aho.|물을 마시고 싶어요.
+nofy|꿈|Tsara ny nofy.|꿈이 아름다워요.
+fandriampahalemana|평화|Mila fandriampahalemana aho.|평화를 원해요.
+tongotra|발|Marary ny tongotro.|발이 아파요.
+miandry|기다리다|Miandrasa kely azafady.|기다려 주세요.
+miaraka|함께|Andao hiaraka!|함께 가요!
 `);
 window.FUN_TALK(`
 P Kafe iray, azafady.|Ohatrinona?|Afaka mandoa amin'ny karatra ve aho?|Inona no matsiro eto?|Matsiro be!|Ny faktiora, azafady.
@@ -257,3 +291,12 @@ w ___ ny hira. | 노래를 좋아해요. | Tiako | 좋아해요
 w Mofo iray, ___. | 빵 하나 주세요. | azafady | 부탁
 w ___ ny finday? | 휴대폰 어디 있어요? | Aiza | 어디
 `);
+window.FUN_PLUS("mg", `
+Ohatrinona?|Lafo loatra.|Vaovao ve ity?|Raisiko ity.#paoma|mofo|lafo#Manao ahoana! Inona no tadiavinao?#Mitady paoma aho.#Mamy be ireto paoma ireto.#Ohatrinona?#Dimy, iray alina ariary.#Lafo kely.#Dia omeko enina ianao!#Eny, raisiko!
+Aiza ny tsena?|Very aho.|Azo andehanana an-tongotra ve?|Ankavia sa ankavanana?#ankavia|ankavanana|akaiky#Afaka manampy anao ve aho?#Eny, very aho.#Ho aiza ianao?#Ho any an-tsena aho.#Mandehana mahitsy, avy eo miankavia.#Lavitra ve?#Tsia, akaiky.#Misaotra betsaka!
+Noana aho.|Mba omeo rano aho.|Tsy mihinana hena aho.|Matsiro be ilay izy!#lasopy|trondro|rano#Tongasoa! Inona no hohaninao?#Trondro azafady.#Inona no hosotroinao?#Rano azafady.#Matsiro ve?#Matsiro be!#Mbola mila ve ianao?#Tsia misaotra, voky aho.
+Misy efitrano ve?|Aiza ny efitranoko?|Amin'ny firy ny sakafo maraina?|Ny fanalahidy azafady.#efitrano|alina|fanalahidy#Tongasoa!#Manao ahoana, misy efitrano ve?#Misy. Firy alina?#Roa alina.#Ity ny fanalahidy.#Aiza ny efitrano?#Any ambony. Tafandria mandry!#Tafandria mandry!
+[Inona] ity?|[Iza] ianao?|[Aiza] ny tsena?|[Rahoviana] isika no handeha?|[Nahoana] ianao no eto?|[Ohatrinona] ity?
+iray|roa|telo|efatra|dimy|enina|fito|valo|sivy|folo|zato
+Nisotro kafe aho.|Misotro kafe aho.|Hisotro kafe aho.|Nankany an-tsena aho.|Mankany an-tsena aho.|Hankany an-tsena aho.|Namaky boky aho.|Mamaky boky aho.|Hamaky boky aho.
+`, {"price": "만 아리아리"});

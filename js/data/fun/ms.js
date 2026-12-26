@@ -133,6 +133,42 @@ cinta|사랑|Cinta itu indah.|사랑은 아름다워요.
 kenapa|왜|Kenapa awak ketawa?|왜 웃어요?
 siapa|누구|Awak siapa?|누구세요?
 bila|언제|Bila awak pergi?|언제 가요?
+keluarga|가족|Ini keluarga saya.|우리 가족이에요.
+lelaki|남자|Lelaki itu bekerja.|남자가 일해요.
+perempuan|여자|Perempuan itu membaca buku.|여자가 책을 읽어요.
+cikgu|선생님|Saya cikgu.|저는 선생님이에요.
+doktor|의사|Saya perlukan doktor.|의사가 필요해요.
+kuning|노란|bunga kuning|노란 꽃
+lama|오래된|buku lama|오래된 책
+panjang|긴|Sungai itu panjang.|강이 길어요.
+senang|쉬운|Ini senang.|쉬워요.
+susah|어려운|Ini susah.|어려워요.
+mahal|비싼|Terlalu mahal.|너무 비싸요.
+gembira|행복한|Saya gembira.|저는 행복해요.
+penat|피곤한|Saya penat.|저는 피곤해요.
+lapar|배고픈|Saya lapar.|배고파요.
+daging|고기|Saya tak makan daging.|저는 고기를 안 먹어요.
+nasi|밥, 쌀|Saya makan nasi.|저는 밥을 먹어요.
+teh|차|Teh satu, tolong.|차 한 잔 주세요.
+gula|설탕|Tanpa gula, ya.|설탕은 빼 주세요.
+salji|겨울 눈|Salji putih.|눈이 하얘요.
+api|불|Api itu panas.|불이 뜨거워요.
+sungai|강|Sungai itu cantik.|강이 아름다워요.
+hutan|숲|Hutan itu hijau.|숲이 초록색이에요.
+kuda|말, 동물|Kuda itu berlari.|말이 뛰어요.
+bilik|방|Bilik itu besar.|방이 커요.
+kunci|열쇠|Di mana kunci?|열쇠가 어디 있어요?
+tingkap|창문|Tingkap itu terbuka.|창문이 열려 있어요.
+pasar|시장|Saya pergi ke pasar.|저는 시장에 가요.
+duit|돈|Saya tak ada duit.|돈이 없어요.
+masa|시간|Saya tak ada masa.|시간이 없어요.
+tidur|자다|Saya nak tidur.|자고 싶어요.
+minum|마시다|Saya nak minum air.|물을 마시고 싶어요.
+mimpi|꿈|Mimpi itu indah.|꿈이 아름다워요.
+keamanan|평화|Saya mahukan keamanan.|평화를 원해요.
+kaki|발|Kaki saya sakit.|발이 아파요.
+tunggu|기다리다|Tolong tunggu sekejap.|기다려 주세요.
+bersama|함께|Jom pergi bersama!|함께 가요!
 `);
 window.FUN_TALK(`
 P Kopi satu, tolong.|Berapa harganya?|Boleh bayar dengan kad?|Apa yang sedap di sini?|Sedapnya!|Tolong kira.
@@ -258,3 +294,12 @@ w Saya ___ belajar. | 배우고 싶어요. | nak | 하고 싶다
 w ___ pergi! | 가자! | Jom | 하자
 w Stesen di ___? | 역이 어디예요? | mana | 어디
 `);
+window.FUN_PLUS("ms", `
+Berapa harganya?|Terlalu mahal.|Ini segar?|Saya ambil ini.#epal|roti|mahal#Selamat pagi! Cari apa?#Saya cari epal.#Epal ini manis sangat.#Berapa harganya?#Lima biji sepuluh ringgit.#Mahal sikit.#Kalau macam itu, saya bagi enam!#Baik, saya ambil!
+Di mana pasar?|Saya sesat.|Boleh jalan kaki?|Ke kiri atau ke kanan?#kiri|kanan|dekat#Boleh saya bantu?#Ya, saya sesat.#Nak ke mana?#Saya nak ke pasar.#Jalan terus, kemudian belok kiri.#Jauh tak?#Tak, dekat saja.#Terima kasih banyak!
+Saya lapar.|Minta air kosong.|Saya tak makan daging.|Sedap sangat tadi!#sup|ikan|air#Selamat datang! Nak makan apa?#Saya nak ikan.#Nak minum apa?#Air kosong saja.#Sedap tak?#Sedap sangat!#Nak tambah?#Tak apa, terima kasih, saya kenyang.
+Ada bilik kosong?|Di mana bilik saya?|Sarapan pukul berapa?|Minta kunci.#bilik|malam|kunci#Selamat datang!#Selamat malam, ada bilik kosong?#Ada. Berapa malam?#Dua malam.#Ini kuncinya.#Bilik di mana?#Di tingkat atas. Selamat malam!#Selamat malam!
+Ini [apa]?|[Siapa] awak?|[Di mana] pasar?|[Bila] kita pergi?|[Kenapa] awak di sini?|[Berapa] harganya?
+satu|dua|tiga|empat|lima|enam|tujuh|lapan|sembilan|sepuluh|seratus
+Saya dah minum kopi.|Saya sedang minum kopi.|Saya akan minum kopi.|Saya dah pergi ke pasar.|Saya sedang pergi ke pasar.|Saya akan pergi ke pasar.|Saya dah baca buku.|Saya sedang baca buku.|Saya akan baca buku.
+`, {"price": "10링깃"});

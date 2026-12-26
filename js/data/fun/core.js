@@ -79,3 +79,86 @@ window.FUN_VOCAB = function (src) {
     return line[0] + " " + cells.join("|");
   }).join("\n"));
 })();
+
+/* 언어마다 같은 짜임으로 더하는 회화 4개 + 문법 3과.
+   FUN_PLUS(코드, `7줄`, 바꿀 말) — 1~4줄: 시장·길·식당·숙소 (표현4 # 낱말3 # 상대 # 나 …)
+   5줄: 묻는 말 6개 [답] · 6줄: 숫자 1~10, 100 · 7줄: 과거|지금|앞으로 × 3 */
+window.FUN_PLUS = function (code, src, o = {}) {
+  const fr = o.fruit || "사과", fish = o.fish || "생선", dr = o.drink || "커피";
+  const it = (w, a, b) => w + ((w.charCodeAt(w.length - 1) - 44032) % 28 ? a : b); // 받침에 맞는 조사
+  const T = (id, emoji, color, title, desc, role, p, d) => ({ id, level: "FUN", category: "fun", emoji, color, title, desc, role, p, d: [d] });
+  const SITS = [
+    T("f-market", "🧺", "#FBEBD3", "시장에서", "과일 사고 값 깎기", ["cheerful market seller", "손님", "과일 값을 묻고 사기"],
+      ["얼마예요?", "너무 비싸요.", o.fresh || "신선해요?", "이걸로 할게요."],
+      ["과일 가게", "달콤한 향기가 나는 가게 앞이에요", [fr, o.bread || "빵", o.dear || "비싼"],
+        "안녕하세요! 뭐 찾으세요?", [`${it(fr, "을", "를")} 찾는다고 말해 보세요`, `${it(fr, "을", "를")} 찾아요.`],
+        `이 ${it(fr, "은", "는")} 아주 달아요.`, ["얼마냐고 물어보세요", "얼마예요?"],
+        `다섯 개에 ${it(o.price, "이에요", "예요")}.`, ["조금 비싸다고 말해 보세요", "조금 비싸요."],
+        "그럼 여섯 개 드릴게요!", ["좋다고, 사겠다고 말해 보세요", "좋아요, 살게요!"]]),
+    T("f-way", "🧭", "#DDEFF8", "길 묻기", "시장까지 가는 길", ["kind passer-by", "길을 잃은 여행자", "시장 가는 길 물어보기"],
+      ["시장은 어디예요?", "길을 잃었어요.", "걸어서 갈 수 있어요?", "왼쪽이에요, 오른쪽이에요?"],
+      ["낯선 골목", "두리번거리는데 누가 말을 걸어요", ["왼쪽", "오른쪽", "가까이"],
+        "도와 드릴까요?", ["네, 길을 잃었다고 말해 보세요", "네, 길을 잃었어요."],
+        "어디 가세요?", ["시장에 간다고 말해 보세요", "시장에 가요."],
+        "곧장 가다가 왼쪽이에요.", ["머냐고 물어보세요", "멀어요?"],
+        "아니요, 가까워요.", ["정말 고맙다고 말해 보세요", "정말 고맙습니다!"]]),
+    T("f-eat", "🍲", "#F9E3DC", "식당에서", "따뜻한 저녁 한 끼", ["friendly waiter", "손님", "음식과 마실 것 주문하기"],
+      ["배고파요.", "물 주세요.", "저는 고기를 안 먹어요.", "정말 맛있었어요!"],
+      ["저녁 식사", "창가 자리에 앉았어요", ["수프", fish, "물"],
+        "안녕하세요! 뭐 드시겠어요?", [`${it(fish, "을", "를")} 달라고 말해 보세요`, `${fish} 주세요.`],
+        "마실 것은요?", ["물을 달라고 말해 보세요", "물 주세요."],
+        "맛이 어때요?", ["아주 맛있다고 말해 보세요", "아주 맛있어요!"],
+        "더 드릴까요?", ["고맙지만 배부르다고 말해 보세요", "아니요, 고맙습니다. 배불러요."]]),
+    T("f-stay", "🛏️", "#E7E3F7", "숙소에서", "이틀 밤 묵기", ["innkeeper", "여행자", "방을 구하고 열쇠 받기"],
+      ["방 있어요?", "제 방은 어디예요?", "아침 식사는 언제예요?", "열쇠 주세요."],
+      ["늦은 저녁 도착", "작은 숙소에 들어왔어요", ["방", "밤", "열쇠"],
+        "어서 오세요!", ["인사하고 방이 있냐고 물어보세요", "안녕하세요, 방 있어요?"],
+        "네. 며칠 밤이요?", ["이틀 밤이라고 말해 보세요", "이틀 밤이요."],
+        "여기 열쇠예요.", ["방이 어디냐고 물어보세요", "방은 어디예요?"],
+        "위층이에요. 안녕히 주무세요!", ["잘 자라고 인사해 보세요", "안녕히 주무세요!"]]),
+  ];
+  const L = src.trim().split("\n");
+  const talk = L.slice(0, 4).map((l) => {
+    const c = l.split("#");
+    return ["P " + c[0], "K " + c[1], ...c.slice(2).map((x, i) => (i % 2 ? "M " : "T ") + x)].join("\n");
+  }).join("\n");
+  window.FUN_TALK(talk, SITS);
+
+  const cells = (l) => l.split("|").map((x) => { const m = x.match(/^(.*?)\s*\{(.*)\}$/); return m ? { t: m[1], r: m[2], raw: x } : { t: x, r: "", raw: x }; });
+  const show = (x) => x.t + (x.r ? " " + x.r : "");
+  const pick = (all, i, step) => { const out = []; for (let k = 1; out.length < 3 && k < all.length * 2; k++) { const y = all[(i + k * step) % all.length]; if (y !== all[i] && !out.includes(y)) out.push(y); } return out; };
+  const C = (q, ko, ans, wrong, e, k) => { const a = k % 4, op = wrong.slice(); op.splice(a, 0, ans); return { t: "c", q, ko, o: op, a, e }; };
+  const W = (q, ko, x, e) => ({ t: "w", q, ko, a: x.r ? [x.r, x.t] : [x.t], e });
+  const add = (id, emoji, title, sub, sec, ex) => {
+    if (window.GG && ex.length > 10) GG.add(id, ex.slice(10));
+    window.GRAMMAR.push({ id, level: "FUN", emoji, title, sub, sections: [sec], exercises: ex.slice(0, 10) });
+  };
+
+  // ① 묻는 말
+  const KQ = ["이게 뭐예요?", "누구세요?", "시장은 어디예요?", "언제 가요?", "왜 여기 있어요?", "얼마예요?"], KW = ["무엇", "누구", "어디", "언제", "왜", "얼마"];
+  const br = (x) => (x.match(/\[(.*?)\]/) || [])[1] || "", un = (x) => x.replace(/[[\]]/g, "");
+  const Q = cells(L[4]).map((x) => ({ t: br(x.t), r: br(x.r), s: un(x.t), sr: un(x.r), g: x.t.replace(/\[.*?\]/, "___"), gr: x.r.replace(/\[.*?\]/, "___") }));
+  const low = Q.map((x) => ({ t: x.t.toLocaleLowerCase(), r: x.r.toLowerCase() }));
+  const lt = low.map((x) => x.t);
+  add(code + "-f-q6", "❓", "묻는 말 여섯 개", "무엇 · 누구 · 어디", {
+    h: "이 여섯 개면 뭐든 물어볼 수 있어요", p: [], table: { head: ["말", "뜻"], rows: low.map((x, i) => [show(x), KW[i]]) },
+    examples: Q.map((x, i) => [window.FUN_CUT(x.s + (x.sr ? " {" + x.sr + "}" : "")), KQ[i]]),
+  }, [...Q.map((x, i) => C(x.g, KQ[i], lt[i], pick(lt, i, i % 2 ? 1 : 5), `${show(low[i])} · ${KW[i]}`, i)),
+    ...Q.map((x, i) => W(x.gr || x.g, KQ[i], low[i], `${KW[i]} · ${show(low[i])}`))]);
+
+  // ② 숫자
+  const N = cells(L[5]), V = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 100], nt = N.map((x) => x.t);
+  add(code + "-f-n10", "🔢", "하나부터 백까지", "물건 살 때 바로 쓰는 숫자", {
+    h: "소리 내어 세어 보세요", p: [], table: { head: ["숫자", "말"], rows: N.map((x, i) => [String(V[i]), show(x)]) },
+  }, [...[2, 6, 3, 8, 10, 5, 7].map((i, k) => C(`${V[i]} = ___`, "어떤 숫자일까요?", nt[i], pick(nt, i, k % 2 ? 3 : 2), `${V[i]} · ${show(N[i])}`, k)),
+    ...[0, 4, 9, 1, 3].map((i) => W(`${V[i]} = ___`, "숫자를 글로 써 보세요", N[i], `${V[i]} · ${show(N[i])}`))]);
+
+  // ③ 때
+  const KT = ["마셨어요", "마셔요", "마실 거예요"].map((x) => it(dr, "을 ", "를 ") + x + ".").concat(["시장에 갔어요.", "시장에 가요.", "시장에 갈 거예요.", "책을 읽었어요.", "책을 읽어요.", "책을 읽을 거예요."]);
+  const WH = ["과거", "지금", "미래"], H = cells(L[6]), ht = H.map((x) => x.t);
+  add(code + "-f-when", "⏳", "했어요, 해요, 할 거예요", "과거 · 지금 · 미래", {
+    h: "같은 말이 때에 따라 이렇게 바뀌어요", p: [], table: { head: ["때", KT[1]], rows: [0, 1, 2].map((i) => [WH[i], show(H[i])]) },
+    examples: H.slice(3).map((x, i) => [window.FUN_CUT(x.raw), KT[i + 3]]),
+  }, [...H.map((x, i) => { const b = i - (i % 3), same = [b, b + 1, b + 2].filter((y) => y !== i).map((y) => ht[y]); return C(KT[i], WH[i % 3], x.t, [...same, ht[(i + 3) % 9]], `${WH[i % 3]} · ${show(x)}`, i); }),
+    ...[1, 3, 8].map((i) => W("___", KT[i], H[i], `${WH[i % 3]} · ${show(H[i])}`))]);
+};

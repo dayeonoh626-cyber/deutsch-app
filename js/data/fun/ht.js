@@ -131,6 +131,41 @@ lanmou|사랑|Lanmou bèl.|사랑은 아름다워요.
 poukisa|왜|Poukisa w ap ri?|왜 웃어요?
 ki moun|누구|Ki moun ou ye?|누구세요?
 kilè|언제|Kilè ou prale?|언제 가요?
+fanmi|가족|Sa a se fanmi mwen.|우리 가족이에요.
+gason|남자|Gason an ap travay.|남자가 일해요.
+fanm|여자|Fanm nan ap li yon liv.|여자가 책을 읽어요.
+pwofesè|선생님|Mwen se pwofesè.|저는 선생님이에요.
+doktè|의사|Mwen bezwen yon doktè.|의사가 필요해요.
+jòn|노란|yon flè jòn|노란 꽃
+ansyen|오래된|yon liv ansyen|오래된 책
+long|긴|Rivyè a long.|강이 길어요.
+fasil|쉬운|Li fasil.|쉬워요.
+difisil|어려운|Li difisil.|어려워요.
+chè|비싼|Li twò chè.|너무 비싸요.
+kontan|행복한|Mwen kontan.|저는 행복해요.
+fatige|피곤한|Mwen fatige.|저는 피곤해요.
+grangou|배고픈|Mwen grangou.|배고파요.
+vyann|고기|Mwen pa manje vyann.|저는 고기를 안 먹어요.
+te|차|Yon te, tanpri.|차 한 잔 주세요.
+sik|설탕|San sik, tanpri.|설탕은 빼 주세요.
+nèj|겨울 눈|Nèj la blan.|눈이 하얘요.
+dife|불|Dife a cho.|불이 뜨거워요.
+rivyè|강|Rivyè a bèl.|강이 아름다워요.
+forè|숲|Forè a vèt.|숲이 초록색이에요.
+chwal|말, 동물|Chwal la ap kouri.|말이 뛰어요.
+chanm|방|Chanm nan gwo.|방이 커요.
+kle|열쇠|Kote kle a?|열쇠가 어디 있어요?
+fenèt|창문|Fenèt la louvri.|창문이 열려 있어요.
+mache|시장|Mwen pral nan mache.|저는 시장에 가요.
+lajan|돈|Mwen pa gen lajan.|돈이 없어요.
+tan|시간|Mwen pa gen tan.|시간이 없어요.
+dòmi|자다|Mwen vle dòmi.|자고 싶어요.
+bwè|마시다|Mwen vle bwè dlo.|물을 마시고 싶어요.
+rèv|꿈|Rèv la bèl.|꿈이 아름다워요.
+lapè|평화|Mwen vle lapè.|평화를 원해요.
+pye|발|Pye mwen fè m mal.|발이 아파요.
+tann|기다리다|Tann yon ti moman, tanpri.|기다려 주세요.
+ansanm|함께|Ann ale ansanm!|함께 가요!
 `);
 window.FUN_TALK(`
 P Ban m yon kafe, tanpri.|Konbyen li koute?|Èske m ka peye ak kat?|Kisa ki bon isit la?|Li bon anpil!|Ban m bòdwo a, tanpri.
@@ -259,3 +294,12 @@ w ___ chato a? | 성은 어디예요? | Kote | 어디
 w Mwen ___ yon kafe. | 커피를 원해요. | vle | 원하다
 w Èske nou ___ antre? | 들어가도 돼요? | ka | 할 수 있다 = ka
 `);
+window.FUN_PLUS("ht", `
+Konbyen li koute?|Li twò chè.|Èske li fre?|M ap pran sa a.#mango|pen|chè#Bonjou! Kisa w ap chèche?#M ap chèche mango.#Mango sa yo dous anpil.#Konbyen yo koute?#Senk mango pou san goud.#Li yon ti jan chè.#Enben m ap ba ou sis!#Dakò, m ap pran yo!
+Kote mache a?|Mwen pèdi.|Èske m ka mache a pye?|Agoch oswa adwat?#agoch|adwat|pre#Èske m ka ede w?#Wi, mwen pèdi.#Kote ou prale?#Mwen pral nan mache.#Ale tou dwat, epi vire agoch.#Èske li lwen?#Non, li pre.#Mèsi anpil!
+Mwen grangou.|Dlo, tanpri.|Mwen pa manje vyann.|Li te bon anpil!#soup|pwason|dlo#Bonswa! Kisa ou vle manje?#Pwason, tanpri.#E pou bwè?#Dlo, tanpri.#Èske li bon?#Li bon anpil!#Ou vle plis?#Non mèsi, vant mwen plen.
+Èske nou gen yon chanm?|Kote chanm mwen?|A kilè manje maten an?|Kle a, tanpri.#chanm|nwit|kle#Byenvini!#Bonswa, èske nou gen yon chanm?#Wi. Konbyen nwit?#De nwit.#Men kle a.#Kote chanm nan?#Anwo a. Bòn nwit!#Bòn nwit!
+[Kisa] sa ye?|[Ki moun] ou ye?|[Kote] mache a ye?|[Kilè] n ap ale?|[Poukisa] ou la?|[Konbyen] li koute?
+en|de|twa|kat|senk|sis|sèt|uit|nèf|dis|san
+Mwen te bwè kafe.|M ap bwè kafe.|Mwen pral bwè kafe.|Mwen te ale nan mache.|M ap ale nan mache.|Mwen pral ale nan mache.|Mwen te li yon liv.|M ap li yon liv.|Mwen pral li yon liv.
+`, {"price": "100구르드", "fruit": "망고"});

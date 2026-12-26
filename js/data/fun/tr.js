@@ -161,6 +161,41 @@ aşk|사랑|Aşk güzeldir.|사랑은 아름다워요.
 neden|왜|Neden gülüyorsun?|왜 웃어요?
 kim|누구|Sen kimsin?|누구세요?
 ne zaman|언제|Ne zaman gidiyorsun?|언제 가요?
+aile|가족|Bu benim ailem.|우리 가족이에요.
+adam|남자|Adam çalışıyor.|남자가 일해요.
+kadın|여자|Kadın kitap okuyor.|여자가 책을 읽어요.
+öğretmen|선생님|Ben öğretmenim.|저는 선생님이에요.
+doktor|의사|Doktora ihtiyacım var.|의사가 필요해요.
+sarı|노란|sarı çiçek|노란 꽃
+eski|오래된|eski kitap|오래된 책
+uzun|긴|Nehir uzun.|강이 길어요.
+kolay|쉬운|Çok kolay.|쉬워요.
+zor|어려운|Çok zor.|어려워요.
+pahalı|비싼|Çok pahalı.|너무 비싸요.
+mutlu|행복한|Mutluyum.|저는 행복해요.
+yorgun|피곤한|Yorgunum.|저는 피곤해요.
+aç|배고픈|Açım.|배고파요.
+et|고기|Et yemiyorum.|저는 고기를 안 먹어요.
+pilav|밥, 쌀|Pilav yiyorum.|저는 밥을 먹어요.
+şeker|설탕|Şekersiz, lütfen.|설탕은 빼 주세요.
+kar|겨울 눈|Kar beyaz.|눈이 하얘요.
+ateş|불|Ateş sıcak.|불이 뜨거워요.
+nehir|강|Nehir güzel.|강이 아름다워요.
+orman|숲|Orman yeşil.|숲이 초록색이에요.
+at|말, 동물|At koşuyor.|말이 뛰어요.
+oda|방|Oda büyük.|방이 커요.
+anahtar|열쇠|Anahtar nerede?|열쇠가 어디 있어요?
+pencere|창문|Pencere açık.|창문이 열려 있어요.
+pazar|시장|Pazara gidiyorum.|저는 시장에 가요.
+para|돈|Param yok.|돈이 없어요.
+zaman|시간|Zamanım yok.|시간이 없어요.
+uyumak|자다|Uyumak istiyorum.|자고 싶어요.
+içmek|마시다|Su içmek istiyorum.|물을 마시고 싶어요.
+rüya|꿈|Rüya güzel.|꿈이 아름다워요.
+barış|평화|Barış istiyorum.|평화를 원해요.
+ayak|발|Ayağım ağrıyor.|발이 아파요.
+beklemek|기다리다|Bekleyin, lütfen.|기다려 주세요.
+birlikte|함께|Birlikte gidelim!|함께 가요!
 `);
 window.FUN_TALK(`
 P Bir kahve, lütfen.|Ne kadar?|Kart geçiyor mu?|Ne tavsiye edersiniz?|Çok lezzetli!|Hesap, lütfen.
@@ -313,3 +348,12 @@ w Kale ___? | 성은 어디예요? | nerede | 어디
 w İki bilet, ___. | 표 두 장 주세요. | lütfen | 주세요
 w Süt var ___? | 우유 있어요? | mı | 질문
 `);
+window.FUN_PLUS("tr", `
+Ne kadar?|Çok pahalı.|Taze mi?|Bunu alıyorum.#elma|ekmek|pahalı#Günaydın! Ne arıyorsunuz?#Elma arıyorum.#Bu elmalar çok tatlı.#Ne kadar?#Beş elma on lira.#Biraz pahalı.#O zaman altı tane vereyim!#Tamam, alıyorum!
+Pazar nerede?|Kayboldum.|Yürüyerek gidebilir miyim?|Sola mı, sağa mı?#sol|sağ|yakın#Yardım edebilir miyim?#Evet, kayboldum.#Nereye gidiyorsunuz?#Pazara gidiyorum.#Düz gidin, sonra sola.#Uzak mı?#Hayır, yakın.#Çok teşekkür ederim!
+Açım.|Su, lütfen.|Et yemiyorum.|Çok lezzetliydi!#çorba|balık|su#İyi akşamlar! Ne istersiniz?#Balık, lütfen.#İçecek bir şey?#Su, lütfen.#Nasıl olmuş?#Çok lezzetli!#Biraz daha ister misiniz?#Hayır, teşekkürler, doydum.
+Boş odanız var mı?|Odam nerede?|Kahvaltı saat kaçta?|Anahtar, lütfen.#oda|gece|anahtar#Hoş geldiniz!#İyi akşamlar, boş odanız var mı?#Var. Kaç gece?#İki gece.#Buyurun, anahtarınız.#Oda nerede?#Yukarıda. İyi geceler!#İyi geceler!
+Bu [ne]?|Sen [kimsin]?|Pazar [nerede]?|[Ne zaman] gidiyoruz?|[Neden] buradasın?|Bu [ne kadar]?
+bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yüz
+Kahve içtim.|Kahve içiyorum.|Kahve içeceğim.|Pazara gittim.|Pazara gidiyorum.|Pazara gideceğim.|Kitap okudum.|Kitap okuyorum.|Kitap okuyacağım.
+`, {"price": "10리라"});

@@ -134,6 +134,39 @@ window.FUN_VOCAB(`
 ஏன்|왜|ஏன் சிரிக்கிறீர்கள்? {en sirikkireergal}|왜 웃어요?|en
 யார்|누구|நீங்கள் யார்? {neengal yaar}|누구세요?|yaar
 எப்போது|언제|எப்போது போகிறீர்கள்? {eppodhu pogireergal}|언제 가요?|eppodhu
+குடும்பம்|가족|இது என் குடும்பம். {idhu en kudumbam}|우리 가족이에요.|kudumbam
+ஆண்|남자|அந்த ஆண் வேலை செய்கிறார். {andha aan velai seygiraar}|남자가 일해요.|aan
+பெண்|여자|அந்தப் பெண் புத்தகம் படிக்கிறார். {andhap pen puththagam padikkiraar}|여자가 책을 읽어요.|pen
+ஆசிரியர்|선생님|நான் ஆசிரியர். {naan aasiriyar}|저는 선생님이에요.|aasiriyar
+மருத்துவர்|의사|எனக்கு மருத்துவர் வேண்டும். {enakku maruththuvar vendum}|의사가 필요해요.|maruththuvar
+மஞ்சள்|노란|மஞ்சள் பூ {manjal poo}|노란 꽃|manjal
+நீளமான|긴|ஆறு நீளமானது. {aaru neelamaanadhu}|강이 길어요.|neelamaana
+எளிது|쉬운|இது எளிது. {idhu elidhu}|쉬워요.|elidhu
+கடினம்|어려운|இது கடினம். {idhu kadinam}|어려워요.|kadinam
+விலை அதிகம்|비싼|விலை மிகவும் அதிகம். {vilai migavum adhigam}|너무 비싸요.|vilai adhigam
+மகிழ்ச்சி|행복한|எனக்கு மகிழ்ச்சி. {enakku magizhchi}|저는 행복해요.|magizhchi
+களைப்பு|피곤한|எனக்குக் களைப்பாக இருக்கிறது. {enakku kalaippaaga irukkiradhu}|저는 피곤해요.|kalaippu
+பசி|배고픈|எனக்குப் பசிக்கிறது. {enakku pasikkiradhu}|배고파요.|pasi
+இறைச்சி|고기|நான் இறைச்சி சாப்பிட மாட்டேன். {naan iraichchi saappida maatten}|저는 고기를 안 먹어요.|iraichchi
+சர்க்கரை|설탕|சர்க்கரை வேண்டாம். {sarkkarai vendaam}|설탕은 빼 주세요.|sarkkarai
+பனி|겨울 눈|பனி வெள்ளை. {pani vellai}|눈이 하얘요.|pani
+நெருப்பு|불|நெருப்பு சூடாக இருக்கிறது. {neruppu soodaaga irukkiradhu}|불이 뜨거워요.|neruppu
+நதி|강|நதி அழகாக இருக்கிறது. {nadhi azhagaaga irukkiradhu}|강이 아름다워요.|nadhi
+காடு|숲|காடு பச்சை. {kaadu pachchai}|숲이 초록색이에요.|kaadu
+குதிரை|말, 동물|குதிரை ஓடுகிறது. {kudhirai odugiradhu}|말이 뛰어요.|kudhirai
+அறை|방|அறை பெரியது. {arai periyadhu}|방이 커요.|arai
+சாவி|열쇠|சாவி எங்கே? {saavi enge}|열쇠가 어디 있어요?|saavi
+ஜன்னல்|창문|ஜன்னல் திறந்திருக்கிறது. {jannal thirandhirukkiradhu}|창문이 열려 있어요.|jannal
+சந்தை|시장|நான் சந்தைக்குப் போகிறேன். {naan sandhaikku pogiren}|저는 시장에 가요.|sandhai
+பணம்|돈|என்னிடம் பணம் இல்லை. {ennidam panam illai}|돈이 없어요.|panam
+நேரம்|시간|எனக்கு நேரம் இல்லை. {enakku neram illai}|시간이 없어요.|neram
+தூங்கு|자다|நான் தூங்க வேண்டும். {naan thoonga vendum}|자고 싶어요.|thoongu
+குடி|마시다|நான் தண்ணீர் குடிக்க வேண்டும். {naan thanneer kudikka vendum}|물을 마시고 싶어요.|kudi
+கனவு|꿈|கனவு அழகானது. {kanavu azhagaanadhu}|꿈이 아름다워요.|kanavu
+அமைதி|평화|எனக்கு அமைதி வேண்டும். {enakku amaidhi vendum}|평화를 원해요.|amaidhi
+கால்|발|எனக்குக் கால் வலிக்கிறது. {enakku kaal valikkiradhu}|발이 아파요.|kaal
+காத்திரு|기다리다|கொஞ்சம் காத்திருங்கள். {konjam kaaththirungal}|기다려 주세요.|kaaththiru
+சேர்ந்து|함께|சேர்ந்து போகலாம்! {serndhu pogalaam}|함께 가요!|serndhu
 `);
 window.FUN_TALK(`
 P ஒரு காபி கொடுங்கள். {oru kaapi kodungal}|எவ்வளவு? {evvalavu}|கார்டு எடுப்பீர்களா? {kaardu eduppeergalaa}|இங்கே எது நல்லா இருக்கும்? {inge edhu nallaa irukkum}|ரொம்ப சுவை! {romba suvai}|பில் கொடுங்கள். {bil kodungal}
@@ -262,3 +295,12 @@ w oru kaapi ___ | 커피 한 잔 주세요. | kodungal ; கொடுங்க�
 w koyil ___? | 사원은 어디예요? | enge ; எங்கே | 어디
 w thanneer ___ | 물이 필요해요. | vendum ; வேண்டும் | 필요하다
 `);
+window.FUN_PLUS("ta", `
+இது என்ன விலை? {idhu enna vilai}|விலை மிகவும் அதிகம். {vilai migavum adhigam}|இது புதியதா? {idhu pudhiyadhaa}|இதை வாங்குகிறேன். {idhai vaangugiren}#ஆப்பிள் {aappil}|ரொட்டி {rotti}|விலை {vilai}#வணக்கம்! என்ன வேண்டும்? {vanakkam! enna vendum}#ஆப்பிள் வேண்டும். {aappil vendum}#இந்த ஆப்பிள் மிகவும் இனிப்பு. {indha aappil migavum inippu}#என்ன விலை? {enna vilai}#ஐந்து ஆப்பிள் நூறு ரூபாய். {aindhu aappil nooru roobaay}#விலை கொஞ்சம் அதிகம். {vilai konjam adhigam}#சரி, ஆறு தருகிறேன்! {sari, aaru tharugiren}#சரி, வாங்குகிறேன்! {sari, vaangugiren}
+சந்தை எங்கே? {sandhai enge}|நான் வழி தவறிவிட்டேன். {naan vazhi thavarivitten}|நடந்து போகலாமா? {nadandhu pogalaamaa}|இடதா, வலதா? {idadhaa, valadhaa}#இடது {idadhu}|வலது {valadhu}|பக்கம் {pakkam}#உதவி வேண்டுமா? {udhavi vendumaa}#ஆமாம், வழி தவறிவிட்டேன். {aamaam, vazhi thavarivitten}#எங்கே போகிறீர்கள்? {enge pogireergal}#சந்தைக்குப் போகிறேன். {sandhaikku pogiren}#நேராகப் போய் இடது பக்கம் திரும்புங்கள். {neraaga poy idadhu pakkam thirumbungal}#தூரமா? {dhooramaa}#இல்லை, பக்கம்தான். {illai, pakkamdhaan}#மிக்க நன்றி! {mikka nandri}
+எனக்குப் பசிக்கிறது. {enakku pasikkiradhu}|தண்ணீர் கொடுங்கள். {thanneer kodungal}|நான் இறைச்சி சாப்பிட மாட்டேன். {naan iraichchi saappida maatten}|மிகவும் சுவையாக இருந்தது! {migavum suvaiyaaga irundhadhu}#சூப் {soop}|மீன் {meen}|தண்ணீர் {thanneer}#வணக்கம்! என்ன சாப்பிடுகிறீர்கள்? {vanakkam! enna saappidugireergal}#மீன் கொடுங்கள். {meen kodungal}#குடிக்க என்ன வேண்டும்? {kudikka enna vendum}#தண்ணீர் கொடுங்கள். {thanneer kodungal}#சுவையாக இருக்கிறதா? {suvaiyaaga irukkiradhaa}#மிகவும் சுவையாக இருக்கிறது! {migavum suvaiyaaga irukkiradhu}#இன்னும் வேண்டுமா? {innum vendumaa}#போதும், நன்றி. {podhum, nandri}
+அறை இருக்கிறதா? {arai irukkiradhaa}|என் அறை எங்கே? {en arai enge}|காலை உணவு எப்போது? {kaalai unavu eppodhu}|சாவி கொடுங்கள். {saavi kodungal}#அறை {arai}|இரவு {iravu}|சாவி {saavi}#வாருங்கள்! {vaarungal}#வணக்கம், அறை இருக்கிறதா? {vanakkam, arai irukkiradhaa}#இருக்கிறது. எத்தனை இரவு? {irukkiradhu. eththanai iravu}#இரண்டு இரவு. {irandu iravu}#இதோ சாவி. {idho saavi}#அறை எங்கே? {arai enge}#மேலே. இனிய இரவு! {mele. iniya iravu}#இனிய இரவு! {iniya iravu}
+இது [என்ன]? {idhu [enna]}|நீங்கள் [யார்]? {neengal [yaar]}|சந்தை [எங்கே]? {sandhai [enge]}|நாம் [எப்போது] போகிறோம்? {naam [eppodhu] pogirom}|[ஏன்] இங்கே இருக்கிறீர்கள்? {[en] inge irukkireergal}|[எவ்வளவு] ரூபாய்? {[evvalavu] roobaay}
+ஒன்று {ondru}|இரண்டு {irandu}|மூன்று {moondru}|நான்கு {naangu}|ஐந்து {aindhu}|ஆறு {aaru}|ஏழு {ezhu}|எட்டு {ettu}|ஒன்பது {onbadhu}|பத்து {paththu}|நூறு {nooru}
+நான் காபி குடித்தேன். {naan kaapi kudiththen}|நான் காபி குடிக்கிறேன். {naan kaapi kudikkiren}|நான் காபி குடிப்பேன். {naan kaapi kudippen}|நான் சந்தைக்குப் போனேன். {naan sandhaikku ponen}|நான் சந்தைக்குப் போகிறேன். {naan sandhaikku pogiren}|நான் சந்தைக்குப் போவேன். {naan sandhaikku poven}|நான் புத்தகம் படித்தேன். {naan puththagam padiththen}|நான் புத்தகம் படிக்கிறேன். {naan puththagam padikkiren}|நான் புத்தகம் படிப்பேன். {naan puththagam padippen}
+`, {"price": "100루피", "dear": "값", "fresh": "새로 들어온 거예요?"});

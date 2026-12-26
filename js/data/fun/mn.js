@@ -127,6 +127,40 @@ window.FUN_VOCAB(`
 яагаад|왜|Чи яагаад инээж байна вэ? {chi yaagaad ineej baina ve}|왜 웃어요?|yaagaad
 хэн|누구|Чи хэн бэ? {chi khen be}|누구세요?|khen
 хэзээ|언제|Чи хэзээ явах вэ? {chi khezee yavakh ve}|언제 가요?|khezee
+гэр бүл|가족|Энэ миний гэр бүл. {ene minii ger bül}|우리 가족이에요.|ger bül
+эрэгтэй|남자|Эрэгтэй хүн ажиллаж байна. {eregtei khün ajillaj baina}|남자가 일해요.|eregtei
+эмэгтэй|여자|Эмэгтэй хүн ном уншиж байна. {emegtei khün nom unshij baina}|여자가 책을 읽어요.|emegtei
+багш|선생님|Би багш. {bi bagsh}|저는 선생님이에요.|bagsh
+эмч|의사|Надад эмч хэрэгтэй. {nadad emch kheregtei}|의사가 필요해요.|emch
+шар|노란|шар цэцэг {shar tsetseg}|노란 꽃|shar
+хуучин|오래된|хуучин ном {khuuchin nom}|오래된 책|khuuchin
+урт|긴|Гол урт. {gol urt}|강이 길어요.|urt
+амархан|쉬운|Энэ амархан. {ene amarkhan}|쉬워요.|amarkhan
+хэцүү|어려운|Энэ хэцүү. {ene khetsüü}|어려워요.|khetsüü
+үнэтэй|비싼|Хэтэрхий үнэтэй. {kheterkhii ünetei}|너무 비싸요.|ünetei
+жаргалтай|행복한|Би жаргалтай байна. {bi jargaltai baina}|저는 행복해요.|jargaltai
+ядарсан|피곤한|Би ядарч байна. {bi yadarch baina}|저는 피곤해요.|yadarsan
+өлссөн|배고픈|Би өлсөж байна. {bi ölsöj baina}|배고파요.|ölssön
+мах|고기|Би мах иддэггүй. {bi makh iddeggüi}|저는 고기를 안 먹어요.|makh
+будаа|밥, 쌀|Би будаа иддэг. {bi budaa iddeg}|저는 밥을 먹어요.|budaa
+чихэр|설탕|Чихэргүй өгөөч. {chikhergüi ögööch}|설탕은 빼 주세요.|chikher
+цас|겨울 눈|Цас цагаан. {tsas tsagaan}|눈이 하얘요.|tsas
+гал|불|Гал халуун. {gal khaluun}|불이 뜨거워요.|gal
+гол|강|Гол үзэсгэлэнтэй. {gol üzesgelentei}|강이 아름다워요.|gol
+ой|숲|Ой ногоон. {oi nogoon}|숲이 초록색이에요.|oi
+өрөө|방|Өрөө том. {öröö tom}|방이 커요.|öröö
+түлхүүр|열쇠|Түлхүүр хаана байна? {tülkhüür khaana baina}|열쇠가 어디 있어요?|tülkhüür
+цонх|창문|Цонх онгорхой байна. {tsonkh ongorkhoi baina}|창문이 열려 있어요.|tsonkh
+зах|시장|Би зах руу явна. {bi zakh ruu yavna}|저는 시장에 가요.|zakh
+мөнгө|돈|Надад мөнгө байхгүй. {nadad möngö baikhgüi}|돈이 없어요.|möngö
+цаг|시간|Надад цаг байхгүй. {nadad tsag baikhgüi}|시간이 없어요.|tsag
+унтах|자다|Би унтмаар байна. {bi untmaar baina}|자고 싶어요.|untakh
+уух|마시다|Би ус уумаар байна. {bi us uumaar baina}|물을 마시고 싶어요.|uukh
+зүүд|꿈|Зүүд сайхан байна. {züüd saikhan baina}|꿈이 아름다워요.|züüd
+энх тайван|평화|Би энх тайвныг хүсэж байна. {bi enkh taivnyg khüsej baina}|평화를 원해요.|enkh taivan
+хөл|발|Миний хөл өвдөж байна. {minii khöl övdöj baina}|발이 아파요.|khöl
+хүлээх|기다리다|Түр хүлээгээрэй. {tür khüleegeerei}|기다려 주세요.|khüleekh
+хамт|함께|Хамт явъя! {khamt yavya}|함께 가요!|khamt
 `);
 window.FUN_TALK(`
 P Нэг кофе өгөөч. {neg kofe ögööch}|Энэ ямар үнэтэй вэ? {ene yamar ünetei ve}|Картаар төлж болох уу? {kartaar tölj bolokh uu}|Юу амттай вэ? {yuu amttai ve}|Маш амттай байна! {mash amttai baina}|Тооцоогоо хийе. {tootsoogoo khiiye}
@@ -251,3 +285,12 @@ w Ус ___. | 물 주세요. | өгөөч ; ögööch | 주세요
 w Буудал ___ байна? | 정류장이 어디예요? | хаана ; khaana | 어디
 w Би кофенд ___. | 저는 커피를 좋아해요. | дуртай ; durtai | 좋아하다
 `);
+window.FUN_PLUS("mn", `
+Энэ ямар үнэтэй вэ? {ene yamar ünetei ve}|Хэтэрхий үнэтэй. {kheterkhii ünetei}|Шинэхэн үү? {shinekhen üü}|Би үүнийг авъя. {bi üüniig avya}#алим {alim}|талх {talkh}|үнэтэй {ünetei}#Сайн байна уу! Юу хайж байна вэ? {sain baina uu! yuu khaij baina ve}#Алим хайж байна. {alim khaij baina}#Энэ алим их амттай. {ene alim ikh amttai}#Ямар үнэтэй вэ? {yamar ünetei ve}#Таван алим арван мянган төгрөг. {tavan alim arvan myangan tögrög}#Жаахан үнэтэй байна. {jaakhan ünetei baina}#Тэгвэл зургааг өгье! {tegvel zurgaag ögye}#За, авъя! {za, avya}
+Зах хаана байна? {zakh khaana baina}|Би төөрчихлөө. {bi töörchikhlöö}|Алхаж болох уу? {alkhaj bolokh uu}|Зүүн үү, баруун уу? {züün üü, baruun uu}#зүүн {züün}|баруун {baruun}|ойрхон {oirkhon}#Туслах уу? {tuslakh uu}#Тийм, би төөрчихлөө. {tiim, bi töörchikhlöö}#Хаашаа явж байна вэ? {khaashaa yavj baina ve}#Зах руу явж байна. {zakh ruu yavj baina}#Чигээрээ яваад зүүн тийш. {chigeeree yavaad züün tiish}#Хол уу? {khol uu}#Үгүй, ойрхон. {ügüi, oirkhon}#Маш их баярлалаа! {mash ikh bayarlalaa}
+Би өлсөж байна. {bi ölsöj baina}|Ус өгөөч. {us ögööch}|Би мах иддэггүй. {bi makh iddeggüi}|Маш амттай байлаа! {mash amttai bailaa}#шөл {shöl}|загас {zagas}|ус {us}#Тавтай морил! Юу идэх вэ? {tavtai moril! yuu idekh ve}#Загас өгөөч. {zagas ögööch}#Юу уух вэ? {yuu uukh ve}#Ус өгөөч. {us ögööch}#Амттай байна уу? {amttai baina uu}#Маш амттай байна! {mash amttai baina}#Дахиад авах уу? {dakhiad avakh uu}#Үгүй, баярлалаа, цадсан. {ügüi, bayarlalaa, tsadsan}
+Сул өрөө байна уу? {sul öröö baina uu}|Миний өрөө хаана байна? {minii öröö khaana baina}|Өглөөний цай хэдэн цагт вэ? {öglöönii tsai kheden tsagt ve}|Түлхүүр өгөөч. {tülkhüür ögööch}#өрөө {öröö}|шөнө {shönö}|түлхүүр {tülkhüür}#Тавтай морил! {tavtai moril}#Сайн байна уу, сул өрөө байна уу? {sain baina uu, sul öröö baina uu}#Байна. Хэдэн шөнө вэ? {baina. kheden shönö ve}#Хоёр шөнө. {khoyor shönö}#Түлхүүр энд байна. {tülkhüür end baina}#Өрөө хаана байна? {öröö khaana baina}#Дээд давхарт. Сайхан амраарай! {deed davkhart. saikhan amraarai}#Сайхан амраарай! {saikhan amraarai}
+Энэ [юу] вэ? {ene [yuu] ve}|Та [хэн] бэ? {ta [khen] be}|Зах [хаана] байна? {zakh [khaana] baina}|Бид [хэзээ] явах вэ? {bid [khezee] yavakh ve}|Та [яагаад] энд байна вэ? {ta [yaagaad] end baina ve}|Энэ [хэд] вэ? {ene [khed] ve}
+нэг {neg}|хоёр {khoyor}|гурав {gurav}|дөрөв {döröv}|тав {tav}|зургаа {zurgaa}|долоо {doloo}|найм {naim}|ес {yes}|арав {arav}|зуу {zuu}
+Би кофе уусан. {bi kofe uusan}|Би кофе ууж байна. {bi kofe uuj baina}|Би кофе ууна. {bi kofe uuna}|Би зах руу явсан. {bi zakh ruu yavsan}|Би зах руу явж байна. {bi zakh ruu yavj baina}|Би зах руу явна. {bi zakh ruu yavna}|Би ном уншсан. {bi nom unshsan}|Би ном уншиж байна. {bi nom unshij baina}|Би ном уншина. {bi nom unshina}
+`, {"price": "만 투그릭", "fresh": "새로 들어온 거예요?"});

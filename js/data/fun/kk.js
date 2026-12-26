@@ -127,6 +127,39 @@ window.FUN_VOCAB(`
 неге|왜|Неге күлесің? {nege külesing}|왜 웃어요?|nege
 кім|누구|Сен кімсің? {sen kimsing}|누구세요?|kim
 қашан|언제|Қашан барасың? {qashan barasyng}|언제 가요?|qashan
+ер адам|남자|Ер адам жұмыс істейді. {er adam zhumys isteidi}|남자가 일해요.|er adam
+әйел|여자|Әйел кітап оқиды. {äiel kitap oqidy}|여자가 책을 읽어요.|äiel
+мұғалім|선생님|Мен мұғаліммін. {men mughalimmin}|저는 선생님이에요.|mughalim
+дәрігер|의사|Маған дәрігер керек. {maghan däriger kerek}|의사가 필요해요.|däriger
+сары|노란|сары гүл {sary gül}|노란 꽃|sary
+ескі|오래된|ескі кітап {eski kitap}|오래된 책|eski
+ұзын|긴|Өзен ұзын. {özen uzyn}|강이 길어요.|uzyn
+оңай|쉬운|Бұл оңай. {bul ongai}|쉬워요.|ongai
+қиын|어려운|Бұл қиын. {bul qiyn}|어려워요.|qiyn
+қымбат|비싼|Тым қымбат. {tym qymbat}|너무 비싸요.|qymbat
+бақытты|행복한|Мен бақыттымын. {men baqyttymyn}|저는 행복해요.|baqytty
+шаршаған|피곤한|Мен шаршадым. {men sharshadym}|저는 피곤해요.|sharshaghan
+аш|배고픈|Қарным аш. {qarnym ash}|배고파요.|ash
+ет|고기|Мен ет жемеймін. {men et zhemeimin}|저는 고기를 안 먹어요.|et
+күріш|밥, 쌀|Мен күріш жеймін. {men kürish zheimin}|저는 밥을 먹어요.|kürish
+қант|설탕|Қантсыз беріңізші. {qantsyz beringizshi}|설탕은 빼 주세요.|qant
+қар|겨울 눈|Қар ақ. {qar aq}|눈이 하얘요.|qar
+от|불|От ыстық. {ot ystyq}|불이 뜨거워요.|ot
+өзен|강|Өзен әдемі. {özen ädemi}|강이 아름다워요.|özen
+орман|숲|Орман жасыл. {orman zhasyl}|숲이 초록색이에요.|orman
+бөлме|방|Бөлме үлкен. {bölme ülken}|방이 커요.|bölme
+кілт|열쇠|Кілт қайда? {kilt qaida}|열쇠가 어디 있어요?|kilt
+терезе|창문|Терезе ашық. {tereze ashyq}|창문이 열려 있어요.|tereze
+базар|시장|Мен базарға барамын. {men bazargha baramyn}|저는 시장에 가요.|bazar
+ақша|돈|Ақшам жоқ. {aqsham zhoq}|돈이 없어요.|aqsha
+уақыт|시간|Уақытым жоқ. {uaqytym zhoq}|시간이 없어요.|uaqyt
+ұйықтау|자다|Ұйықтағым келеді. {uiyqtaghym keledi}|자고 싶어요.|uiyqtau
+ішу|마시다|Су ішкім келеді. {su ishkim keledi}|물을 마시고 싶어요.|ishu
+арман|꿈|Арман әдемі. {arman ädemi}|꿈이 아름다워요.|arman
+бейбітшілік|평화|Мен бейбітшілік қалаймын. {men beibitshilik qalaimyn}|평화를 원해요.|beibitshilik
+аяқ|발|Аяғым ауырып тұр. {ayaghym auyryp tur}|발이 아파요.|ayaq
+күту|기다리다|Күте тұрыңызшы. {küte turyngyzshy}|기다려 주세요.|kütu
+бірге|함께|Бірге барайық! {birge baraiyq}|함께 가요!|birge
 `);
 window.FUN_TALK(`
 P Бір кофе беріңізші. {bir kofe beringizshi}|Қанша тұрады? {qansha turady}|Картамен төлеуге бола ма? {kartamen töleuge bola ma}|Не ұсынасыз? {ne usynasyz}|Өте дәмді! {öte dämdi}|Есепшотты беріңізші. {esepshotty beringizshi}
@@ -250,3 +283,12 @@ w muzey ___? | 박물관은 어디예요? | qayda ; қайда | 어디
 w nan ___ | 빵 주세요. | beringizshi ; беріңізші | 주세요
 w maghan muzyka ___ | 저는 음악이 좋아요. | unaydy ; ұнайды | 마음에 들다
 `);
+window.FUN_PLUS("kk", `
+Қанша тұрады? {qansha turady}|Тым қымбат. {tym qymbat}|Жаңа ма? {zhanga ma}|Мынаны аламын. {mynany alamyn}#алма {alma}|нан {nan}|қымбат {qymbat}#Сәлеметсіз бе! Не іздеп жүрсіз? {sälemetsiz be! ne izdep zhürsiz}#Алма іздеп жүрмін. {alma izdep zhürmin}#Бұл алмалар өте тәтті. {bul almalar öte tätti}#Қанша тұрады? {qansha turady}#Бес алма бес жүз теңге. {bes alma bes zhüz tenge}#Сәл қымбат. {säl qymbat}#Онда алты алма беремін! {onda alty alma beremin}#Жақсы, аламын! {zhaqsy, alamyn}
+Базар қайда? {bazar qaida}|Мен адасып қалдым. {men adasyp qaldym}|Жаяу баруға бола ма? {zhayau barugha bola ma}|Солға ма, оңға ма? {solgha ma, onggha ma}#сол {sol}|оң {ong}|жақын {zhaqyn}#Көмектесейін бе? {kömekteseiin be}#Иә, адасып қалдым. {iä, adasyp qaldym}#Қайда барасыз? {qaida barasyz}#Базарға барамын. {bazargha baramyn}#Тура жүріп, солға бұрылыңыз. {tura zhürip, solgha burylyngyz}#Алыс па? {alys pa}#Жоқ, жақын. {zhoq, zhaqyn}#Көп рахмет! {köp rakhmet}
+Қарным аш. {qarnym ash}|Су беріңізші. {su beringizshi}|Мен ет жемеймін. {men et zhemeimin}|Өте дәмді болды! {öte dämdi boldy}#сорпа {sorpa}|балық {balyq}|су {su}#Қош келдіңіз! Не жейсіз? {qosh keldingiz! ne zheisiz}#Балық беріңізші. {balyq beringizshi}#Не ішесіз? {ne ishesiz}#Су беріңізші. {su beringizshi}#Дәмді ме? {dämdi me}#Өте дәмді! {öte dämdi}#Тағы аласыз ба? {taghy alasyz ba}#Жоқ, рахмет, тойдым. {zhoq, rakhmet, toidym}
+Бос бөлме бар ма? {bos bölme bar ma}|Менің бөлмем қайда? {mening bölmem qaida}|Таңғы ас қашан? {tangghy as qashan}|Кілтті беріңізші. {kiltti beringizshi}#бөлме {bölme}|түн {tün}|кілт {kilt}#Қош келдіңіз! {qosh keldingiz}#Сәлеметсіз бе, бос бөлме бар ма? {sälemetsiz be, bos bölme bar ma}#Бар. Неше түнге? {bar. neshe tünge}#Екі түнге. {eki tünge}#Міне, кілт. {mine, kilt}#Бөлме қайда? {bölme qaida}#Жоғарыда. Қайырлы түн! {zhogharyda. qaiyrly tün}#Қайырлы түн! {qaiyrly tün}
+Бұл [не]? {bul [ne]}|Сіз [кімсіз]? {siz [kimsiz]}|Базар [қайда]? {bazar [qaida]}|Біз [қашан] барамыз? {biz [qashan] baramyz}|[Неге] мұндасыз? {[nege] mundasyz}|Бұл [қанша] тұрады? {bul [qansha] turady}
+бір {bir}|екі {eki}|үш {üsh}|төрт {tört}|бес {bes}|алты {alty}|жеті {zheti}|сегіз {segiz}|тоғыз {toghyz}|он {on}|жүз {zhüz}
+Кофе іштім. {kofe ishtim}|Кофе ішіп отырмын. {kofe iship otyrmyn}|Кофе ішпекпін. {kofe ishpekpin}|Базарға бардым. {bazargha bardym}|Базарға бара жатырмын. {bazargha bara zhatyrmyn}|Базарға бармақпын. {bazargha barmaqpyn}|Кітап оқыдым. {kitap oqydym}|Кітап оқып отырмын. {kitap oqyp otyrmyn}|Кітап оқымақпын. {kitap oqymaqpyn}
+`, {"price": "500텡게", "fresh": "새로 들어온 거예요?"});

@@ -169,6 +169,41 @@ kärlek|사랑|Kärlek är vackert.|사랑은 아름다워요.
 varför|왜|Varför skrattar du?|왜 웃어요?
 vem|누구|Vem är du?|누구세요?
 när|언제|När går du?|언제 가요?
+familj|가족|Det här är min familj.|우리 가족이에요.
+man|남자|Mannen arbetar.|남자가 일해요.
+kvinna|여자|Kvinnan läser en bok.|여자가 책을 읽어요.
+lärare|선생님|Jag är lärare.|저는 선생님이에요.
+läkare|의사|Jag behöver en läkare.|의사가 필요해요.
+gul|노란|en gul blomma|노란 꽃
+gammal|오래된|en gammal bok|오래된 책
+lång|긴|Floden är lång.|강이 길어요.
+lätt|쉬운|Det är lätt.|쉬워요.
+svår|어려운|Det är svårt.|어려워요.
+dyr|비싼|Det är för dyrt.|너무 비싸요.
+lycklig|행복한|Jag är lycklig.|저는 행복해요.
+trött|피곤한|Jag är trött.|저는 피곤해요.
+hungrig|배고픈|Jag är hungrig.|배고파요.
+kött|고기|Jag äter inte kött.|저는 고기를 안 먹어요.
+ris|밥, 쌀|Jag äter ris.|저는 밥을 먹어요.
+te|차|En kopp te, tack.|차 한 잔 주세요.
+socker|설탕|Utan socker, tack.|설탕은 빼 주세요.
+snö|겨울 눈|Snön är vit.|눈이 하얘요.
+eld|불|Elden är het.|불이 뜨거워요.
+flod|강|Floden är vacker.|강이 아름다워요.
+skog|숲|Skogen är grön.|숲이 초록색이에요.
+häst|말, 동물|Hästen springer.|말이 뛰어요.
+rum|방|Rummet är stort.|방이 커요.
+nyckel|열쇠|Var är nyckeln?|열쇠가 어디 있어요?
+fönster|창문|Fönstret är öppet.|창문이 열려 있어요.
+marknad|시장|Jag går till marknaden.|저는 시장에 가요.
+pengar|돈|Jag har inga pengar.|돈이 없어요.
+tid|시간|Jag har inte tid.|시간이 없어요.
+sova|자다|Jag vill sova.|자고 싶어요.
+dricka|마시다|Jag vill dricka vatten.|물을 마시고 싶어요.
+dröm|꿈|Drömmen är vacker.|꿈이 아름다워요.
+fot|발|Jag har ont i foten.|발이 아파요.
+vänta|기다리다|Vänta lite, tack.|기다려 주세요.
+tillsammans|함께|Vi går tillsammans!|함께 가요!
 `);
 window.FUN_TALK(`
 P En kaffe, tack.|Vad kostar det?|Kan jag betala med kort?|Vad rekommenderar du?|Det är jättegott!|Kan jag få betala?
@@ -298,3 +333,12 @@ w Kan jag ___ en biljett? | 표 한 장 주시겠어요? | få | kan jag få
 w ___ är slottet? | 성은 어디예요? | Var | 어디
 w En kaffe, ___. | 커피 한 잔 주세요. | tack | 공손한 한마디
 `);
+window.FUN_PLUS("sv", `
+Vad kostar det?|Det är för dyrt.|Är det färskt?|Jag tar den här.#äpplen|bröd|dyrt#God morgon! Vad letar du efter?#Jag letar efter äpplen.#De här äpplena är mycket söta.#Vad kostar de?#Fem äpplen för tio kronor.#Det är lite dyrt.#Då får du sex!#Bra, jag tar dem!
+Var är marknaden?|Jag har gått vilse.|Kan jag gå dit?|Till vänster eller höger?#vänster|höger|nära#Kan jag hjälpa dig?#Ja, jag har gått vilse.#Vart ska du?#Jag ska till marknaden.#Rakt fram och sedan till vänster.#Är det långt?#Nej, det är nära.#Tack så mycket!
+Jag är hungrig.|Vatten, tack.|Jag äter inte kött.|Det var jättegott!#soppa|fisk|vatten#God kväll! Vad vill du äta?#Fisk, tack.#Och att dricka?#Vatten, tack.#Smakar det bra?#Det är jättegott!#Vill du ha mer?#Nej tack, jag är mätt.
+Har ni ett rum?|Var är mitt rum?|När är det frukost?|Nyckeln, tack.#rum|natt|nyckel#Välkommen!#God kväll, har ni ett rum?#Ja. Hur många nätter?#Två nätter.#Här är nyckeln.#Var är rummet?#En trappa upp. God natt!#God natt!
+[Vad] är det här?|[Vem] är du?|[Var] är marknaden?|[När] går vi?|[Varför] är du här?|[Hur mycket] kostar det?
+ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|hundra
+Jag drack kaffe.|Jag dricker kaffe.|Jag ska dricka kaffe.|Jag gick till marknaden.|Jag går till marknaden.|Jag ska gå till marknaden.|Jag läste en bok.|Jag läser en bok.|Jag ska läsa en bok.
+`, {"price": "10크로나"});

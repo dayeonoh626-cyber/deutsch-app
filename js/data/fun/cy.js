@@ -125,6 +125,40 @@ cerddoriaeth|음악|Dw i'n gwrando ar gerddoriaeth.|저는 음악을 들어요.
 pam|왜|Pam wyt ti'n chwerthin?|왜 웃어요?
 pwy|누구|Pwy wyt ti?|누구세요?
 pryd|언제|Pryd wyt ti'n mynd?|언제 가요?
+dyn|남자|Mae'r dyn yn gweithio.|남자가 일해요.
+menyw|여자|Mae'r fenyw yn darllen llyfr.|여자가 책을 읽어요.
+athro|선생님|Athro ydw i.|저는 선생님이에요.
+meddyg|의사|Dw i angen meddyg.|의사가 필요해요.
+melyn|노란|blodyn melyn|노란 꽃
+hen|오래된|hen lyfr|오래된 책
+hir|긴|Mae'r afon yn hir.|강이 길어요.
+hawdd|쉬운|Mae'n hawdd.|쉬워요.
+anodd|어려운|Mae'n anodd.|어려워요.
+drud|비싼|Mae'n rhy ddrud.|너무 비싸요.
+hapus|행복한|Dw i'n hapus.|저는 행복해요.
+eisiau bwyd|배고픈|Dw i eisiau bwyd.|배고파요.
+cig|고기|Dw i ddim yn bwyta cig.|저는 고기를 안 먹어요.
+reis|밥, 쌀|Dw i'n bwyta reis.|저는 밥을 먹어요.
+te|차|Te, os gwelwch yn dda.|차 한 잔 주세요.
+siwgr|설탕|Dim siwgr, os gwelwch yn dda.|설탕은 빼 주세요.
+eira|겨울 눈|Mae'r eira yn wyn.|눈이 하얘요.
+tân|불|Mae'r tân yn boeth.|불이 뜨거워요.
+afon|강|Mae'r afon yn hardd.|강이 아름다워요.
+coedwig|숲|Mae'r goedwig yn wyrdd.|숲이 초록색이에요.
+ceffyl|말, 동물|Mae'r ceffyl yn rhedeg.|말이 뛰어요.
+ystafell|방|Mae'r ystafell yn fawr.|방이 커요.
+allwedd|열쇠|Ble mae'r allwedd?|열쇠가 어디 있어요?
+ffenest|창문|Mae'r ffenest ar agor.|창문이 열려 있어요.
+marchnad|시장|Dw i'n mynd i'r farchnad.|저는 시장에 가요.
+arian|돈|Does dim arian gyda fi.|돈이 없어요.
+amser|시간|Does dim amser gyda fi.|시간이 없어요.
+cysgu|자다|Dw i eisiau cysgu.|자고 싶어요.
+yfed|마시다|Dw i eisiau yfed dŵr.|물을 마시고 싶어요.
+breuddwyd|꿈|Mae'r freuddwyd yn hardd.|꿈이 아름다워요.
+heddwch|평화|Dw i eisiau heddwch.|평화를 원해요.
+troed|발|Mae fy nhroed yn brifo.|발이 아파요.
+aros|기다리다|Arhoswch, os gwelwch yn dda.|기다려 주세요.
+gyda'n gilydd|함께|Dewch i ni fynd gyda'n gilydd!|함께 가요!
 `);
 window.FUN_TALK(`
 P Coffi, os gwelwch yn dda.|Faint yw e?|Ga i dalu â cherdyn?|Beth dych chi'n argymell?|Mae'n flasus!|Y bil, os gwelwch yn dda.
@@ -251,3 +285,12 @@ w ___ mae'r castell? | 성은 어디예요? | Ble | 어디
 w Dw i'n ___ te. | 저는 차를 좋아해요. | hoffi | 좋아하다
 w ___ i dynnu llun? | 사진 찍어도 돼요? | Ga | 해도 돼요?
 `);
+window.FUN_PLUS("cy", `
+Faint yw e?|Mae'n rhy ddrud.|Ydy e'n ffres?|Gymera i hwn.#afalau|bara|drud#Bore da! Beth dych chi'n chwilio amdano?#Dw i'n chwilio am afalau.#Mae'r afalau yma yn felys iawn.#Faint ydyn nhw?#Pum afal am ddeg punt.#Mae'n eitha drud.#Dyma chwech i chi, 'te!#Iawn, gymera i nhw!
+Ble mae'r farchnad?|Dw i ar goll.|Ga i gerdded yno?|I'r chwith neu i'r dde?#chwith|de|agos#Ga i helpu?#Ydw, dw i ar goll.#Ble dych chi'n mynd?#Dw i'n mynd i'r farchnad.#Yn syth ymlaen, wedyn i'r chwith.#Ydy e'n bell?#Nac ydy, mae'n agos.#Diolch yn fawr!
+Dw i eisiau bwyd.|Dŵr, os gwelwch yn dda.|Dw i ddim yn bwyta cig.|Roedd e'n flasus!#cawl|pysgod|dŵr#Noswaith dda! Beth hoffech chi?#Pysgod, os gwelwch yn dda.#Ac i yfed?#Dŵr, os gwelwch yn dda.#Ydy e'n flasus?#Ydy, blasus iawn!#Dych chi eisiau mwy?#Dim diolch, dw i'n llawn.
+Oes ystafell gyda chi?|Ble mae fy ystafell?|Pryd mae brecwast?|Yr allwedd, os gwelwch yn dda.#ystafell|nos|allwedd#Croeso!#Noswaith dda, oes ystafell gyda chi?#Oes. Sawl noson?#Dwy noson.#Dyma'r allwedd.#Ble mae'r ystafell?#Lan lofft. Nos da!#Nos da!
+[Beth] yw hwn?|[Pwy] wyt ti?|[Ble] mae'r farchnad?|[Pryd] dyn ni'n mynd?|[Pam] wyt ti yma?|[Faint] yw e?
+un|dau|tri|pedwar|pump|chwech|saith|wyth|naw|deg|cant
+Yfais i goffi.|Dw i'n yfed coffi.|Bydda i'n yfed coffi.|Es i i'r farchnad.|Dw i'n mynd i'r farchnad.|Bydda i'n mynd i'r farchnad.|Darllenais i lyfr.|Dw i'n darllen llyfr.|Bydda i'n darllen llyfr.
+`, {"price": "10파운드"});

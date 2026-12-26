@@ -124,6 +124,40 @@ orin aládùn|듣기 좋은 음악|Mò ń gbọ́ orin aládùn.|저는 듣기 �
 kí ló dé|왜|Kí ló dé tí o ń rẹ́rìn-ín?|왜 웃어요?
 ta ni|누구|Ta ni ẹ́?|누구세요?
 nígbà wo|언제|Nígbà wo ni o máa lọ?|언제 가요?
+ẹbí|가족|Ẹbí mi nìyí.|우리 가족이에요.
+ọkùnrin|남자|Ọkùnrin náà ń ṣiṣẹ́.|남자가 일해요.
+obìnrin|여자|Obìnrin náà ń ka ìwé.|여자가 책을 읽어요.
+olùkọ́|선생님|Olùkọ́ ni mí.|저는 선생님이에요.
+dókítà|의사|Mo nílò dókítà.|의사가 필요해요.
+yẹ́lò|노란|òdòdó yẹ́lò|노란 꽃
+àtijọ́|오래된|ìwé àtijọ́|오래된 책
+gígùn|긴|Odò náà gùn.|강이 길어요.
+rọrùn|쉬운|Ó rọrùn.|쉬워요.
+le|어려운|Ó le.|어려워요.
+wọ́n|비싼|Ó wọ́n jù.|너무 비싸요.
+dùnnú|행복한|Inú mi dùn.|저는 행복해요.
+rẹ̀|피곤한|Ó rẹ̀ mí.|저는 피곤해요.
+ebi|배고픈|Ebi ń pa mí.|배고파요.
+ẹran|고기|Mi ò jẹ ẹran.|저는 고기를 안 먹어요.
+ìrẹsì|밥, 쌀|Mò ń jẹ ìrẹsì.|저는 밥을 먹어요.
+tíì|차|Ẹ jọ̀ọ́, ẹ fún mi ní tíì.|차 한 잔 주세요.
+ṣúgà|설탕|Ẹ má fi ṣúgà sí i.|설탕은 빼 주세요.
+yìnyín|겨울 눈|Yìnyín funfun.|눈이 하얘요.
+iná|불|Iná gbóná.|불이 뜨거워요.
+odò|강|Odò náà lẹ́wà.|강이 아름다워요.
+igbó|숲|Igbó náà ní àwọ̀ ewé.|숲이 초록색이에요.
+yàrá|방|Yàrá náà tóbi.|방이 커요.
+kọ́kọ́rọ́|열쇠|Níbo ni kọ́kọ́rọ́ wà?|열쇠가 어디 있어요?
+fèrèsé|창문|Fèrèsé ṣí sílẹ̀.|창문이 열려 있어요.
+owó|돈|Mi ò ní owó.|돈이 없어요.
+àkókò|시간|Mi ò ní àkókò.|시간이 없어요.
+sùn|자다|Mo fẹ́ sùn.|자고 싶어요.
+mu|마시다|Mo fẹ́ mu omi.|물을 마시고 싶어요.
+àlá|꿈|Àlá náà dára.|꿈이 아름다워요.
+àlàáfíà|평화|Mo fẹ́ àlàáfíà.|평화를 원해요.
+ẹsẹ̀|발|Ẹsẹ̀ ń dùn mí.|발이 아파요.
+dúró|기다리다|Ẹ jọ̀ọ́, ẹ dúró.|기다려 주세요.
+papọ̀|함께|Ẹ jẹ́ ká lọ papọ̀!|함께 가요!
 `);
 window.FUN_TALK(`
 P Ẹ jọ̀ọ́, ẹ fún mi ní kọfí.|Èló ni?|Ṣé mo lè fi káàdì sanwó?|Kí ni ó dára níbí?|Ó dùn!|Mo fẹ́ sanwó.
@@ -256,3 +290,12 @@ w ___ ni ilé wà? | 집은 어디예요? | Níbo | 어디
 w ___ ó dára? | 좋아요? | Ṣé | 질문
 w Mo ___ omi. | 물을 원해요. | fẹ́ | 원하다
 `);
+window.FUN_PLUS("yo", `
+Èló ni?|Ó wọ́n jù.|Ṣé ó tútù?|Màá mú èyí.#èso|búrẹ́dì|wọ́n#Ẹ káàbọ̀! Kí ni ẹ ń wá?#Mò ń wá èso.#Àwọn èso yìí dùn gan-an.#Èló ni?#Márùn-ún ní ọgọ́rùn-ún náírà.#Ó wọ́n díẹ̀.#Màá fún yín ní mẹ́fà!#Ó dára, màá mú un!
+Níbo ni ọjà wà?|Mo ti ṣìnà.|Ṣé mo lè fi ẹsẹ̀ rìn?|Òsì tàbí ọ̀tún?#òsì|ọ̀tún|nítòsí#Ṣé kí n ràn yín lọ́wọ́?#Bẹ́ẹ̀ ni, mo ti ṣìnà.#Níbo ni ẹ ń lọ?#Mò ń lọ sí ọjà.#Ẹ lọ tààrà, lẹ́yìn náà sí òsì.#Ṣé ó jìnnà?#Rárá, ó wà nítòsí.#Ẹ ṣé gan-an!
+Ebi ń pa mí.|Ẹ fún mi ní omi.|Mi ò jẹ ẹran.|Ó dùn gan-an!#ọbẹ̀|ẹja|omi#Ẹ káàbọ̀! Kí ni ẹ fẹ́ jẹ?#Mo fẹ́ ẹja.#Kí ni ẹ fẹ́ mu?#Mo fẹ́ omi.#Ṣé ó dùn?#Ó dùn gan-an!#Ṣé ẹ fẹ́ sí i?#Rárá, ẹ ṣé, mo ti yó.
+Ṣé yàrá wà?|Níbo ni yàrá mi wà?|Ìgbà wo ni oúnjẹ àárọ̀?|Ẹ fún mi ní kọ́kọ́rọ́.#yàrá|alẹ́|kọ́kọ́rọ́#Ẹ káàbọ̀!#Ẹ káalẹ́, ṣé yàrá wà?#Bẹ́ẹ̀ ni. Alẹ́ mélòó?#Alẹ́ méjì.#Kọ́kọ́rọ́ nìyí.#Níbo ni yàrá wà?#Ó wà lókè. Ó dàárọ̀!#Ó dàárọ̀!
+[Kí] ni èyí?|[Ta] ni ọ́?|[Níbo] ni ọjà wà?|[Ìgbà wo] ni a máa lọ?|[Kí ló dé] tí o fi wà níbí?|[Èló] ni?
+ọ̀kan|èjì|ẹ̀ta|ẹ̀rin|àrún|ẹ̀fà|èje|ẹ̀jọ|ẹ̀sán|ẹ̀wá|ọgọ́rùn-ún
+Mo mu kọfí.|Mò ń mu kọfí.|Màá mu kọfí.|Mo lọ sí ọjà.|Mò ń lọ sí ọjà.|Màá lọ sí ọjà.|Mo ka ìwé.|Mò ń ka ìwé.|Màá ka ìwé.
+`, {"price": "100나이라", "fruit": "과일"});

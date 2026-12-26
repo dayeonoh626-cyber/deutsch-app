@@ -134,6 +134,42 @@ de liefde|사랑|De liefde is mooi.|사랑은 아름다워요.
 waarom|왜|Waarom lach je?|왜 웃어요?
 wie|누구|Wie ben je?|누구세요?
 wanneer|언제|Wanneer ga je?|언제 가요?
+familie|가족|Dit is mijn familie.|우리 가족이에요.
+man|남자|De man werkt.|남자가 일해요.
+vrouw|여자|De vrouw leest een boek.|여자가 책을 읽어요.
+leraar|선생님|Ik ben leraar.|저는 선생님이에요.
+dokter|의사|Ik heb een dokter nodig.|의사가 필요해요.
+geel|노란|een gele bloem|노란 꽃
+oud|오래된|een oud boek|오래된 책
+lang|긴|De rivier is lang.|강이 길어요.
+makkelijk|쉬운|Het is makkelijk.|쉬워요.
+moeilijk|어려운|Het is moeilijk.|어려워요.
+duur|비싼|Het is te duur.|너무 비싸요.
+gelukkig|행복한|Ik ben gelukkig.|저는 행복해요.
+moe|피곤한|Ik ben moe.|저는 피곤해요.
+honger|배고픈|Ik heb honger.|배고파요.
+vlees|고기|Ik eet geen vlees.|저는 고기를 안 먹어요.
+rijst|밥, 쌀|Ik eet rijst.|저는 밥을 먹어요.
+thee|차|Een thee, alstublieft.|차 한 잔 주세요.
+suiker|설탕|Zonder suiker, alstublieft.|설탕은 빼 주세요.
+sneeuw|겨울 눈|De sneeuw is wit.|눈이 하얘요.
+vuur|불|Het vuur is heet.|불이 뜨거워요.
+rivier|강|De rivier is mooi.|강이 아름다워요.
+bos|숲|Het bos is groen.|숲이 초록색이에요.
+paard|말, 동물|Het paard rent.|말이 뛰어요.
+kamer|방|De kamer is groot.|방이 커요.
+sleutel|열쇠|Waar is de sleutel?|열쇠가 어디 있어요?
+raam|창문|Het raam is open.|창문이 열려 있어요.
+markt|시장|Ik ga naar de markt.|저는 시장에 가요.
+geld|돈|Ik heb geen geld.|돈이 없어요.
+tijd|시간|Ik heb geen tijd.|시간이 없어요.
+slapen|자다|Ik wil slapen.|자고 싶어요.
+drinken|마시다|Ik wil water drinken.|물을 마시고 싶어요.
+droom|꿈|De droom is mooi.|꿈이 아름다워요.
+vrede|평화|Ik wil vrede.|평화를 원해요.
+voet|발|Mijn voet doet pijn.|발이 아파요.
+wachten|기다리다|Wacht even, alstublieft.|기다려 주세요.
+samen|함께|Laten we samen gaan!|함께 가요!
 `);
 window.FUN_TALK(`
 P Een koffie, alsjeblieft.|Hoeveel kost het?|Kan ik pinnen?|Wat is hier lekker?|Heerlijk!|Mag ik de rekening?
@@ -260,3 +296,12 @@ w ___ is het kasteel? | 성은 어디예요? | Waar | 어디
 w Twee kaartjes, ___. | 표 두 장 주세요. | alsjeblieft ; alstublieft | 주세요
 w ___ ik naar binnen? | 들어가도 돼요? | Mag | 해도 되나
 `);
+window.FUN_PLUS("nl", `
+Wat kost het?|Het is te duur.|Is het vers?|Ik neem deze.#appels|brood|duur#Goedemorgen! Wat zoekt u?#Ik zoek appels.#Deze appels zijn heel zoet.#Wat kosten ze?#Vijf appels voor tien euro.#Dat is een beetje duur.#Dan geef ik u er zes!#Goed, ik neem ze!
+Waar is de markt?|Ik ben verdwaald.|Kan ik lopen?|Links of rechts?#links|rechts|dichtbij#Kan ik u helpen?#Ja, ik ben verdwaald.#Waar gaat u heen?#Ik ga naar de markt.#Rechtdoor en dan links.#Is het ver?#Nee, het is dichtbij.#Heel erg bedankt!
+Ik heb honger.|Water, alstublieft.|Ik eet geen vlees.|Het was heerlijk!#soep|vis|water#Goedenavond! Wat wilt u eten?#De vis, alstublieft.#En te drinken?#Water, alstublieft.#Smaakt het?#Het is heerlijk!#Wilt u nog meer?#Nee, dank u, ik zit vol.
+Heeft u een kamer?|Waar is mijn kamer?|Hoe laat is het ontbijt?|De sleutel, alstublieft.#kamer|nacht|sleutel#Welkom!#Goedenavond, heeft u een kamer?#Ja. Hoeveel nachten?#Twee nachten.#Hier is de sleutel.#Waar is de kamer?#Boven. Welterusten!#Welterusten!
+[Wat] is dit?|[Wie] ben je?|[Waar] is de markt?|[Wanneer] gaan we?|[Waarom] ben je hier?|[Hoeveel] kost het?
+een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|honderd
+Ik dronk koffie.|Ik drink koffie.|Ik ga koffie drinken.|Ik ging naar de markt.|Ik ga naar de markt.|Ik zal naar de markt gaan.|Ik las een boek.|Ik lees een boek.|Ik ga een boek lezen.
+`, {"price": "10유로"});

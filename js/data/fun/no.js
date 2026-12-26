@@ -133,6 +133,42 @@ kjærlighet|사랑|Kjærlighet er vakkert.|사랑은 아름다워요.
 hvorfor|왜|Hvorfor ler du?|왜 웃어요?
 hvem|누구|Hvem er du?|누구세요?
 når|언제|Når går du?|언제 가요?
+familie|가족|Dette er familien min.|우리 가족이에요.
+mann|남자|Mannen jobber.|남자가 일해요.
+kvinne|여자|Kvinnen leser en bok.|여자가 책을 읽어요.
+lærer|선생님|Jeg er lærer.|저는 선생님이에요.
+lege|의사|Jeg trenger en lege.|의사가 필요해요.
+gul|노란|en gul blomst|노란 꽃
+gammel|오래된|en gammel bok|오래된 책
+lang|긴|Elva er lang.|강이 길어요.
+lett|쉬운|Det er lett.|쉬워요.
+vanskelig|어려운|Det er vanskelig.|어려워요.
+dyr|비싼|Det er for dyrt.|너무 비싸요.
+lykkelig|행복한|Jeg er lykkelig.|저는 행복해요.
+trøtt|피곤한|Jeg er trøtt.|저는 피곤해요.
+sulten|배고픈|Jeg er sulten.|배고파요.
+kjøtt|고기|Jeg spiser ikke kjøtt.|저는 고기를 안 먹어요.
+ris|밥, 쌀|Jeg spiser ris.|저는 밥을 먹어요.
+te|차|En kopp te, takk.|차 한 잔 주세요.
+sukker|설탕|Uten sukker, takk.|설탕은 빼 주세요.
+snø|겨울 눈|Snøen er hvit.|눈이 하얘요.
+ild|불|Ilden er varm.|불이 뜨거워요.
+elv|강|Elva er vakker.|강이 아름다워요.
+skog|숲|Skogen er grønn.|숲이 초록색이에요.
+hest|말, 동물|Hesten løper.|말이 뛰어요.
+rom|방|Rommet er stort.|방이 커요.
+nøkkel|열쇠|Hvor er nøkkelen?|열쇠가 어디 있어요?
+vindu|창문|Vinduet er åpent.|창문이 열려 있어요.
+marked|시장|Jeg går på markedet.|저는 시장에 가요.
+penger|돈|Jeg har ingen penger.|돈이 없어요.
+tid|시간|Jeg har ikke tid.|시간이 없어요.
+sove|자다|Jeg vil sove.|자고 싶어요.
+drikke|마시다|Jeg vil drikke vann.|물을 마시고 싶어요.
+drøm|꿈|Drømmen er vakker.|꿈이 아름다워요.
+fred|평화|Jeg ønsker fred.|평화를 원해요.
+fot|발|Jeg har vondt i foten.|발이 아파요.
+vente|기다리다|Vent litt, takk.|기다려 주세요.
+sammen|함께|Vi går sammen!|함께 가요!
 `);
 window.FUN_TALK(`
 P En kaffe, takk.|Hva koster det?|Kan jeg betale med kort?|Hva anbefaler du?|Kjempegodt!|Kan jeg få regningen?
@@ -259,3 +295,12 @@ w To billetter, ___. | 표 두 장 주세요. | takk | 주세요
 w ___ er slottet? | 성은 어디예요? | Hvor | 어디
 w ___ jeg betale med kort? | 카드로 내도 돼요? | Kan | 해도 되나
 `);
+window.FUN_PLUS("no", `
+Hva koster det?|Det er for dyrt.|Er det ferskt?|Jeg tar denne.#epler|brød|dyrt#God morgen! Hva ser du etter?#Jeg ser etter epler.#Disse eplene er veldig søte.#Hva koster de?#Fem epler for ti kroner.#Det er litt dyrt.#Da får du seks!#Bra, jeg tar dem!
+Hvor er markedet?|Jeg har gått meg bort.|Kan jeg gå dit?|Til venstre eller høyre?#venstre|høyre|nær#Kan jeg hjelpe deg?#Ja, jeg har gått meg bort.#Hvor skal du?#Jeg skal på markedet.#Rett fram og så til venstre.#Er det langt?#Nei, det er nær.#Tusen takk!
+Jeg er sulten.|Vann, takk.|Jeg spiser ikke kjøtt.|Det var kjempegodt!#suppe|fisk|vann#God kveld! Hva vil du ha?#Fisk, takk.#Og å drikke?#Vann, takk.#Smaker det godt?#Det er kjempegodt!#Vil du ha mer?#Nei takk, jeg er mett.
+Har dere et rom?|Hvor er rommet mitt?|Når er det frokost?|Nøkkelen, takk.#rom|natt|nøkkel#Velkommen!#God kveld, har dere et rom?#Ja. Hvor mange netter?#To netter.#Her er nøkkelen.#Hvor er rommet?#Oppe. God natt!#God natt!
+[Hva] er dette?|[Hvem] er du?|[Hvor] er markedet?|[Når] går vi?|[Hvorfor] er du her?|[Hvor mye] koster det?
+en|to|tre|fire|fem|seks|sju|åtte|ni|ti|hundre
+Jeg drakk kaffe.|Jeg drikker kaffe.|Jeg skal drikke kaffe.|Jeg gikk på markedet.|Jeg går på markedet.|Jeg skal gå på markedet.|Jeg leste en bok.|Jeg leser en bok.|Jeg skal lese en bok.
+`, {"price": "10크로네"});

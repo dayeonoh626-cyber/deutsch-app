@@ -155,6 +155,40 @@ cinta|사랑|Cinta itu indah.|사랑은 아름다워요.
 kenapa|왜|Kenapa kamu tertawa?|왜 웃어요?
 siapa|누구|Kamu siapa?|누구세요?
 kapan|언제|Kapan kamu pergi?|언제 가요?
+keluarga|가족|Ini keluarga saya.|우리 가족이에요.
+laki-laki|남자|Laki-laki itu bekerja.|남자가 일해요.
+perempuan|여자|Perempuan itu membaca buku.|여자가 책을 읽어요.
+guru|선생님|Saya guru.|저는 선생님이에요.
+dokter|의사|Saya perlu dokter.|의사가 필요해요.
+kuning|노란|bunga kuning|노란 꽃
+lama|오래된|buku lama|오래된 책
+panjang|긴|Sungai itu panjang.|강이 길어요.
+mudah|쉬운|Ini mudah.|쉬워요.
+sulit|어려운|Ini sulit.|어려워요.
+mahal|비싼|Terlalu mahal.|너무 비싸요.
+bahagia|행복한|Saya bahagia.|저는 행복해요.
+capek|피곤한|Saya capek.|저는 피곤해요.
+lapar|배고픈|Saya lapar.|배고파요.
+daging|고기|Saya tidak makan daging.|저는 고기를 안 먹어요.
+nasi|밥, 쌀|Saya makan nasi.|저는 밥을 먹어요.
+teh|차|Saya mau teh satu.|차 한 잔 주세요.
+gula|설탕|Tanpa gula, ya.|설탕은 빼 주세요.
+salju|겨울 눈|Salju putih.|눈이 하얘요.
+api|불|Api itu panas.|불이 뜨거워요.
+sungai|강|Sungai itu indah.|강이 아름다워요.
+hutan|숲|Hutan itu hijau.|숲이 초록색이에요.
+kuda|말, 동물|Kuda itu berlari.|말이 뛰어요.
+kamar|방|Kamarnya besar.|방이 커요.
+kunci|열쇠|Di mana kuncinya?|열쇠가 어디 있어요?
+jendela|창문|Jendelanya terbuka.|창문이 열려 있어요.
+pasar|시장|Saya pergi ke pasar.|저는 시장에 가요.
+uang|돈|Saya tidak punya uang.|돈이 없어요.
+waktu|시간|Saya tidak punya waktu.|시간이 없어요.
+mimpi|꿈|Mimpi itu indah.|꿈이 아름다워요.
+perdamaian|평화|Saya ingin perdamaian.|평화를 원해요.
+kaki|발|Kaki saya sakit.|발이 아파요.
+menunggu|기다리다|Tolong tunggu sebentar.|기다려 주세요.
+bersama|함께|Ayo pergi bersama!|함께 가요!
 `);
 window.FUN_TALK(`
 P Saya mau kopi satu.|Berapa harganya?|Bisa pakai kartu?|Apa yang enak di sini?|Enak sekali!|Minta bonnya.
@@ -301,3 +335,12 @@ w Di ___ kastil? | 성은 어디예요? | mana | 어디
 w Saya ___ dua tiket. | 표 두 장 주세요. | mau | 원하다
 w ___ masuk? | 들어가도 돼요? | Boleh | 해도 되나
 `);
+window.FUN_PLUS("id", `
+Berapa harganya?|Terlalu mahal.|Ini segar?|Saya ambil ini.#apel|roti|mahal#Selamat pagi! Cari apa?#Saya cari apel.#Apel ini manis sekali.#Berapa harganya?#Lima apel sepuluh ribu.#Agak mahal.#Kalau begitu saya kasih enam!#Baik, saya ambil!
+Di mana pasar?|Saya tersesat.|Bisa jalan kaki?|Ke kiri atau ke kanan?#kiri|kanan|dekat#Bisa saya bantu?#Ya, saya tersesat.#Mau ke mana?#Saya mau ke pasar.#Jalan lurus, lalu belok kiri.#Jauh?#Tidak, dekat.#Terima kasih banyak!
+Saya lapar.|Minta air putih.|Saya tidak makan daging.|Tadi enak sekali!#sup|ikan|air#Selamat malam! Mau makan apa?#Saya mau ikan.#Minumnya apa?#Air putih saja.#Enak?#Enak sekali!#Mau tambah?#Tidak, terima kasih, saya kenyang.
+Ada kamar kosong?|Di mana kamar saya?|Sarapan jam berapa?|Minta kuncinya.#kamar|malam|kunci#Selamat datang!#Selamat malam, ada kamar kosong?#Ada. Berapa malam?#Dua malam.#Ini kuncinya.#Kamarnya di mana?#Di lantai atas. Selamat tidur!#Selamat tidur!
+Ini [apa]?|[Siapa] kamu?|[Di mana] pasar?|[Kapan] kita pergi?|[Kenapa] kamu di sini?|[Berapa] harganya?
+satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|seratus
+Saya sudah minum kopi.|Saya sedang minum kopi.|Saya akan minum kopi.|Saya sudah pergi ke pasar.|Saya sedang pergi ke pasar.|Saya akan pergi ke pasar.|Saya sudah membaca buku.|Saya sedang membaca buku.|Saya akan membaca buku.
+`, {"price": "만 루피아"});

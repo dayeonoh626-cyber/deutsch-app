@@ -125,6 +125,39 @@ window.FUN_VOCAB(`
 διὰ τί|왜|διὰ τί γελᾷς; {dia ti gelais}|왜 웃어요?|dia ti
 τίς|누구|τίς εἶ; {tis ei}|누구세요?|tis
 πότε|언제|πότε ἄπει; {pote apei}|언제 가요?|pote
+οἶκος|집안|Οὗτος ὁ οἶκός ἐστιν ἐμός. {houtos ho oikos estin emos}|이 집은 제 집이에요.|oikos
+ἀνήρ|남자|Ὁ ἀνὴρ πονεῖ. {ho aner ponei}|남자가 일해요.|aner
+γυνή|여자|Ἡ γυνὴ βιβλίον ἀναγιγνώσκει. {he gyne biblion anagignoskei}|여자가 책을 읽어요.|gyne
+διδάσκαλος|선생님|Διδάσκαλός εἰμι. {didaskalos eimi}|저는 선생님이에요.|didaskalos
+ἰατρός|의사|Ἰατροῦ δέομαι. {iatrou deomai}|의사가 필요해요.|iatros
+ξανθός|밝은 갈색의|ξανθὸς ἵππος {xanthos hippos}|밝은 갈색 말|xanthos
+παλαιός|오래된|παλαιὸν βιβλίον {palaion biblion}|오래된 책|palaios
+μακρός|긴|Ὁ ποταμὸς μακρός ἐστιν. {ho potamos makros estin}|강이 길어요.|makros
+ῥᾴδιος|쉬운|Ῥᾴδιόν ἐστιν. {rhadion estin}|쉬워요.|rhadios
+χαλεπός|어려운|Χαλεπόν ἐστιν. {chalepon estin}|어려워요.|chalepos
+τίμιος|비싼|Λίαν τίμιόν ἐστιν. {lian timion estin}|너무 비싸요.|timios
+εὐδαίμων|행복한|Εὐδαίμων εἰμί. {eudaimon eimi}|저는 행복해요.|eudaimon
+κεκμηκώς|피곤한|Κεκμηκώς εἰμι. {kekmekos eimi}|저는 피곤해요.|kekmekos
+πεινῶ|배고픈|Πεινῶ. {peino}|배고파요.|peino
+κρέας|고기|Κρέας οὐκ ἐσθίω. {kreas ouk esthio}|저는 고기를 안 먹어요.|kreas
+σῖτος|곡식|Σῖτον ἐσθίω. {siton esthio}|저는 곡식을 먹어요.|sitos
+μέλι|꿀|Ἄνευ μέλιτος, παρακαλῶ. {aneu melitos, parakalo}|꿀은 빼 주세요.|meli
+χιών|겨울 눈|Ἡ χιὼν λευκή ἐστιν. {he chion leuke estin}|눈이 하얘요.|chion
+πῦρ|불|Τὸ πῦρ θερμόν ἐστιν. {to pyr thermon estin}|불이 뜨거워요.|pyr
+ποταμός|강|Ὁ ποταμὸς καλός ἐστιν. {ho potamos kalos estin}|강이 아름다워요.|potamos
+ὕλη|숲|Ἡ ὕλη χλωρά ἐστιν. {he hyle chlora estin}|숲이 초록색이에요.|hyle
+δωμάτιον|방|Τὸ δωμάτιον μέγα ἐστίν. {to domation mega estin}|방이 커요.|domation
+κλείς|열쇠|Ποῦ ἐστιν ἡ κλείς; {pou estin he kleis}|열쇠가 어디 있어요?|kleis
+θυρίς|창문|Ἡ θυρὶς ἀνοικτή ἐστιν. {he thyris anoikte estin}|창문이 열려 있어요.|thyris
+ἀργύριον|돈|Ἀργύριον οὐκ ἔχω. {argyrion ouk echo}|돈이 없어요.|argyrion
+χρόνος|시간|Χρόνον οὐκ ἔχω. {chronon ouk echo}|시간이 없어요.|chronos
+καθεύδω|자다|Καθεύδειν βούλομαι. {katheudein boulomai}|자고 싶어요.|katheudo
+πίνω|마시다|Ὕδωρ πίνειν βούλομαι. {hydor pinein boulomai}|물을 마시고 싶어요.|pino
+ὄνειρος|꿈|Ὁ ὄνειρος καλός ἐστιν. {ho oneiros kalos estin}|꿈이 아름다워요.|oneiros
+εἰρήνη|평화|Εἰρήνην βούλομαι. {eirenen boulomai}|평화를 원해요.|eirene
+πούς|발|Ἀλγῶ τὸν πόδα. {algo ton poda}|발이 아파요.|pous
+μένω|기다리다|Μεῖνον, παρακαλῶ. {meinon, parakalo}|기다려 주세요.|meno
+ὁμοῦ|함께|Ὁμοῦ βαδίζωμεν! {homou badizomen}|함께 가요!|homou
 `);
 window.FUN_TALK(`
 P οἶνον δός μοι. {oinon dos moi}|πόσου ἐστίν; {posou estin}|τί ἐστι τοῦτο; {ti esti touto}|τί ἀγαθόν ἐστιν ἐνθάδε; {ti agathon estin enthade}|ἡδύ ἐστιν! {hedu estin}|ἅλις. {halis}
@@ -302,3 +335,12 @@ w hudor dos ___ | 물 주세요. | moi ; μοι | 나에게
 w ___ estin ho neos? | 신전은 어디예요? | pou ; ποῦ | 어디
 w arton ___ | 빵을 원해요. | boulomai ; βούλομαι | 원하다
 `);
+window.FUN_PLUS("grc", `
+Πόσου ἐστίν; {posou estin}|Λίαν τίμιόν ἐστιν. {lian timion estin}|Ἆρα νέον ἐστίν; {ara neon estin}|Τοῦτο ὠνοῦμαι. {touto onoumai}#μῆλα {mela}|ἄρτος {artos}|τίμιος {timios}#Χαῖρε! Τί ζητεῖς; {chaire! ti zeteis}#Μῆλα ζητῶ. {mela zeto}#Ταῦτα τὰ μῆλα γλυκύτατά ἐστιν. {tauta ta mela glykytata estin}#Πόσου ἐστίν; {posou estin}#Πέντε μῆλα δέκα ὀβολῶν. {pente mela deka obolon}#Τίμια ὀλίγον. {timia oligon}#Ἓξ οὖν σοι δώσω! {hex oun soi doso}#Καλῶς, ὠνοῦμαι! {kalos, onoumai}
+Ποῦ ἐστιν ἡ ἀγορά; {pou estin he agora}|Πλανῶμαι. {planomai}|Ἆρα πεζῇ ἔξεστιν ἰέναι; {ara pezei exestin ienai}|Ἀριστερὰν ἢ δεξιάν; {aristeran e dexian}#ἀριστερά {aristera}|δεξιά {dexia}|ἐγγύς {engys}#Ἆρα βοηθήσω σοι; {ara boetheso soi}#Ναί, πλανῶμαι. {nai, planomai}#Ποῖ βαδίζεις; {poi badizeis}#Εἰς τὴν ἀγορὰν βαδίζω. {eis ten agoran badizo}#Εὐθύ, ἔπειτα ἐπ' ἀριστεράν. {euthy, epeita ep' aristeran}#Ἆρα πόρρω ἐστίν; {ara porro estin}#Οὔ, ἐγγύς ἐστιν. {ou, engys estin}#Πολλὴ χάρις! {polle charis}
+Πεινῶ. {peino}|Ὕδωρ, παρακαλῶ. {hydor, parakalo}|Κρέας οὐκ ἐσθίω. {kreas ouk esthio}|Ἥδιστον ἦν! {hediston en}#ζωμός {zomos}|ἰχθύς {ichthys}|ὕδωρ {hydor}#Χαῖρε! Τί ἐσθίειν βούλει; {chaire! ti esthiein boulei}#Ἰχθύν, παρακαλῶ. {ichthyn, parakalo}#Τί δὲ πίνειν; {ti de pinein}#Ὕδωρ, παρακαλῶ. {hydor, parakalo}#Ἆρα ἡδύ ἐστιν; {ara hedy estin}#Ἥδιστόν ἐστιν! {hediston estin}#Ἆρα πλέον βούλει; {ara pleon boulei}#Οὔ, χάρις, ἅλις ἔχω. {ou, charis, halis echo}
+Ἆρα δωμάτιον ἔχεις; {ara domation echeis}|Ποῦ ἐστι τὸ δωμάτιόν μου; {pou esti to domation mou}|Πότε ἐστὶ τὸ ἄριστον; {pote esti to ariston}|Τὴν κλεῖν δός μοι. {ten klein dos moi}#δωμάτιον {domation}|νύξ {nyx}|κλείς {kleis}#Χαῖρε, ὦ ξένε! {chaire, o xene}#Χαῖρε, ἆρα δωμάτιον ἔχεις; {chaire, ara domation echeis}#Ἔχω. Πόσας νύκτας; {echo. posas nyktas}#Δύο νύκτας. {dyo nyktas}#Ἰδοὺ ἡ κλείς. {idou he kleis}#Ποῦ ἐστι τὸ δωμάτιον; {pou esti to domation}#Ἄνω. Εὖ κάθευδε! {ano. eu katheude}#Εὖ κάθευδε! {eu katheude}
+[Τί] ἐστι τοῦτο; {[ti] esti touto}|[Τίς] εἶ; {[tis] ei}|[Ποῦ] ἐστιν ἡ ἀγορά; {[pou] estin he agora}|[Πότε] βαδίζομεν; {[pote] badizomen}|[Διὰ τί] ἐνθάδε εἶ; {[dia ti] enthade ei}|[Πόσου] ἐστίν; {[posou] estin}
+εἷς {heis}|δύο {dyo}|τρεῖς {treis}|τέτταρες {tettares}|πέντε {pente}|ἕξ {hex}|ἑπτά {hepta}|ὀκτώ {okto}|ἐννέα {ennea}|δέκα {deka}|ἑκατόν {hekaton}
+Οἶνον ἔπιον. {oinon epion}|Οἶνον πίνω. {oinon pino}|Οἶνον πίομαι. {oinon piomai}|Εἰς τὴν ἀγορὰν ἦλθον. {eis ten agoran elthon}|Εἰς τὴν ἀγορὰν βαδίζω. {eis ten agoran badizo}|Εἰς τὴν ἀγορὰν βαδιοῦμαι. {eis ten agoran badioumai}|Βιβλίον ἀνέγνων. {biblion anegnon}|Βιβλίον ἀναγιγνώσκω. {biblion anagignosko}|Βιβλίον ἀναγνώσομαι. {biblion anagnosomai}
+`, {"price": "10오볼", "drink": "포도주", "fresh": "새로 들어온 거예요?"});

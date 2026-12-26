@@ -153,6 +153,42 @@ rakkaus|사랑|Rakkaus on kaunista.|사랑은 아름다워요.
 miksi|왜|Miksi naurat?|왜 웃어요?
 kuka|누구|Kuka sinä olet?|누구세요?
 milloin|언제|Milloin lähdet?|언제 가요?
+perhe|가족|Tämä on minun perheeni.|우리 가족이에요.
+mies|남자|Mies tekee työtä.|남자가 일해요.
+nainen|여자|Nainen lukee kirjaa.|여자가 책을 읽어요.
+opettaja|선생님|Olen opettaja.|저는 선생님이에요.
+lääkäri|의사|Tarvitsen lääkärin.|의사가 필요해요.
+keltainen|노란|keltainen kukka|노란 꽃
+vanha|오래된|vanha kirja|오래된 책
+pitkä|긴|Joki on pitkä.|강이 길어요.
+helppo|쉬운|Se on helppoa.|쉬워요.
+vaikea|어려운|Se on vaikeaa.|어려워요.
+kallis|비싼|Se on liian kallis.|너무 비싸요.
+onnellinen|행복한|Olen onnellinen.|저는 행복해요.
+väsynyt|피곤한|Olen väsynyt.|저는 피곤해요.
+nälkä|배고픈|Minulla on nälkä.|배고파요.
+liha|고기|En syö lihaa.|저는 고기를 안 먹어요.
+riisi|밥, 쌀|Syön riisiä.|저는 밥을 먹어요.
+tee|차|Yksi tee, kiitos.|차 한 잔 주세요.
+sokeri|설탕|Ilman sokeria, kiitos.|설탕은 빼 주세요.
+lumi|겨울 눈|Lumi on valkoista.|눈이 하얘요.
+tuli|불|Tuli on kuuma.|불이 뜨거워요.
+joki|강|Joki on kaunis.|강이 아름다워요.
+metsä|숲|Metsä on vihreä.|숲이 초록색이에요.
+hevonen|말, 동물|Hevonen juoksee.|말이 뛰어요.
+huone|방|Huone on suuri.|방이 커요.
+avain|열쇠|Missä avain on?|열쇠가 어디 있어요?
+ikkuna|창문|Ikkuna on auki.|창문이 열려 있어요.
+tori|시장|Menen torille.|저는 시장에 가요.
+raha|돈|Minulla ei ole rahaa.|돈이 없어요.
+aika|시간|Minulla ei ole aikaa.|시간이 없어요.
+nukkua|자다|Haluan nukkua.|자고 싶어요.
+juoda|마시다|Haluan juoda vettä.|물을 마시고 싶어요.
+uni|꿈|Uni on kaunis.|꿈이 아름다워요.
+rauha|평화|Haluan rauhaa.|평화를 원해요.
+jalka|발|Jalkaan sattuu.|발이 아파요.
+odottaa|기다리다|Odottakaa hetki.|기다려 주세요.
+yhdessä|함께|Mennään yhdessä!|함께 가요!
 `);
 window.FUN_TALK(`
 P Yksi kahvi, kiitos.|Paljonko se maksaa?|Voinko maksaa kortilla?|Mitä suosittelet?|Tosi hyvää!|Saisinko laskun?
@@ -305,3 +341,12 @@ w ___ on linna? | 성은 어디예요? | Missä | 어디
 w Kaksi lippua, ___. | 표 두 장 주세요. | kiitos | 고마워요 = 주세요
 w ___ mennä sisään? | 들어가도 돼요? | Saako | 해도 되나
 `);
+window.FUN_PLUS("fi", `
+Paljonko se maksaa?|Se on liian kallis.|Onko se tuoretta?|Otan tämän.#omena|leipä|kallis#Hyvää huomenta! Mitä etsitte?#Etsin omenoita.#Nämä omenat ovat hyvin makeita.#Paljonko ne maksavat?#Viisi omenaa kymmenen euroa.#Se on vähän kallista.#Annan sitten kuusi!#Hyvä, otan ne!
+Missä tori on?|Olen eksynyt.|Voiko sinne kävellä?|Vasemmalle vai oikealle?#vasen|oikea|lähellä#Voinko auttaa?#Kyllä, olen eksynyt.#Minne olette menossa?#Menen torille.#Suoraan ja sitten vasemmalle.#Onko se kaukana?#Ei, se on lähellä.#Paljon kiitoksia!
+Minulla on nälkä.|Vettä, kiitos.|En syö lihaa.|Se oli herkullista!#keitto|kala|vesi#Hyvää iltaa! Mitä saisi olla?#Kalaa, kiitos.#Entä juotavaa?#Vettä, kiitos.#Maistuuko?#Se on herkullista!#Haluatteko lisää?#Ei kiitos, olen kylläinen.
+Onko teillä huonetta?|Missä huoneeni on?|Milloin on aamiainen?|Avain, kiitos.#huone|yö|avain#Tervetuloa!#Hyvää iltaa, onko teillä huonetta?#On. Montako yötä?#Kaksi yötä.#Tässä on avain.#Missä huone on?#Yläkerrassa. Hyvää yötä!#Hyvää yötä!
+[Mikä] tämä on?|[Kuka] sinä olet?|[Missä] tori on?|[Milloin] me menemme?|[Miksi] olet täällä?|[Paljonko] se maksaa?
+yksi|kaksi|kolme|neljä|viisi|kuusi|seitsemän|kahdeksan|yhdeksän|kymmenen|sata
+Join kahvia.|Juon kahvia.|Aion juoda kahvia.|Kävin torilla.|Menen torille.|Aion mennä torille.|Luin kirjaa.|Luen kirjaa.|Aion lukea kirjaa.
+`, {"price": "10유로"});

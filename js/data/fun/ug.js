@@ -128,6 +128,39 @@ window.FUN_VOCAB(`
 نېمىشقا|왜|نېمىشقا كۈلىسىز؟ {némishqa külisiz}|왜 웃어요?|némishqa
 كىم|누구|سىز كىم؟ {siz kim}|누구세요?|kim
 قاچان|언제|قاچان كېتىسىز؟ {qachan kétisiz}|언제 가요?|qachan
+ئائىلە|가족|بۇ مېنىڭ ئائىلەم. {bu mëning a'ilem}|우리 가족이에요.|a'ile
+ئەر|남자|ئەر ئىشلەۋاتىدۇ. {er ishlewatidu}|남자가 일해요.|er
+ئايال|여자|ئايال كىتاب ئوقۇۋاتىدۇ. {ayal kitab oquwatidu}|여자가 책을 읽어요.|ayal
+ئوقۇتقۇچى|선생님|مەن ئوقۇتقۇچى. {men oqutquchi}|저는 선생님이에요.|oqutquchi
+دوختۇر|의사|ماڭا دوختۇر كېرەك. {manga doxtur kërek}|의사가 필요해요.|doxtur
+سېرىق|노란|سېرىق گۈل {sëriq gül}|노란 꽃|sëriq
+كونا|오래된|كونا كىتاب {kona kitab}|오래된 책|kona
+ئۇزۇن|긴|دەريا ئۇزۇن. {derya uzun}|강이 길어요.|uzun
+ئاسان|쉬운|بۇ ئاسان. {bu asan}|쉬워요.|asan
+تەس|어려운|بۇ تەس. {bu tes}|어려워요.|tes
+قىممەت|비싼|بەك قىممەت. {bek qimmet}|너무 비싸요.|qimmet
+خۇشال|행복한|مەن خۇشال. {men xushal}|저는 행복해요.|xushal
+ھارغىن|피곤한|مەن ھېرىپ كەتتىم. {men hërip kettim}|저는 피곤해요.|harghin
+ئاچ|배고픈|قورسىقىم ئاچتى. {qorsiqim achti}|배고파요.|ach
+گۆش|고기|مەن گۆش يېمەيمەن. {men gösh yëmeymen}|저는 고기를 안 먹어요.|gösh
+گۈرۈچ|밥, 쌀|مەن گۈرۈچ يەيمەن. {men gürüch yeymen}|저는 밥을 먹어요.|gürüch
+شېكەر|설탕|شېكەرسىز بېرىڭ. {shëkersiz bëring}|설탕은 빼 주세요.|shëker
+قار|겨울 눈|قار ئاق. {qar aq}|눈이 하얘요.|qar
+ئوت|불|ئوت ئىسسىق. {ot issiq}|불이 뜨거워요.|ot
+دەريا|강|دەريا چىرايلىق. {derya chirayliq}|강이 아름다워요.|derya
+ئورمان|숲|ئورمان يېشىل. {orman yëshil}|숲이 초록색이에요.|orman
+ئات|말, 동물|ئات چېپىۋاتىدۇ. {at chëpiwatidu}|말이 뛰어요.|at
+ئاچقۇچ|열쇠|ئاچقۇچ نەدە؟ {achquch nede}|열쇠가 어디 있어요?|achquch
+دېرىزە|창문|دېرىزە ئوچۇق. {dërize ochuq}|창문이 열려 있어요.|dërize
+پۇل|돈|پۇلۇم يوق. {pulum yoq}|돈이 없어요.|pul
+ۋاقىت|시간|ۋاقتىم يوق. {waqtim yoq}|시간이 없어요.|waqit
+ئۇخلىماق|자다|ئۇخلىغۇم بار. {uxlighum bar}|자고 싶어요.|uxlimaq
+ئىچمەك|마시다|سۇ ئىچكۈم بار. {su ichküm bar}|물을 마시고 싶어요.|ichmek
+چۈش|꿈|چۈش چىرايلىق. {chüsh chirayliq}|꿈이 아름다워요.|chüsh
+تىنچلىق|평화|مەن تىنچلىق خالايمەن. {men tinchliq xalaymen}|평화를 원해요.|tinchliq
+پۇت|발|پۇتۇم ئاغرىۋاتىدۇ. {putum aghriwatidu}|발이 아파요.|put
+ساقلىماق|기다리다|ساقلاپ تۇرۇڭ. {saqlap turung}|기다려 주세요.|saqlimaq
+بىللە|함께|بىللە بارايلى! {bille barayli}|함께 가요!|bille
 `);
 window.FUN_TALK(`
 P بىر قەھۋە بېرىڭ. {bir qehwe béring}|قانچە پۇل؟ {qanche pul}|كارتا بىلەن بولامدۇ؟ {karta bilen bolamdu}|نېمە تەملىك؟ {néme temlik}|بەك تەملىك! {bek temlik}|ھېسابلاڭ. {hésablang}
@@ -252,3 +285,12 @@ w بىر چاي ___. | 차 한 잔 주세요. | بېرىڭ ; béring | 주세요
 w بېكەت ___؟ | 정류장이 어디예요? | نەدە ; nede | 어디
 w ماڭا نان ___. | 저는 난을 좋아해요. | ياقىدۇ ; yaqidu | 좋아하다
 `);
+window.FUN_PLUS("ug", `
+قانچە پۇل؟ {qanche pul}|بەك قىممەت. {bek qimmet}|يېڭىمۇ؟ {yëngimu}|بۇنى ئالىمەن. {buni alimen}#ئالما {alma}|نان {nan}|قىممەت {qimmet}#ياخشىمۇسىز! نېمە ئىزدەۋاتىسىز؟ {yaxshimusiz! nëme izdewatisiz}#ئالما ئىزدەۋاتىمەن. {alma izdewatimen}#بۇ ئالمىلار بەك تاتلىق. {bu almilar bek tatliq}#قانچە پۇل؟ {qanche pul}#بەش ئالما ئون يۈەن. {besh alma on yüen}#سەل قىممەت. {sel qimmet}#ئۇنداقتا ئالتىنى بېرەي! {undaqta altini bërey}#بولىدۇ، ئالىمەن! {bolidu, alimen}
+بازار نەدە؟ {bazar nede}|مەن ئېزىپ قالدىم. {men ëzip qaldim}|پىيادە بارغىلى بولامدۇ؟ {piyade barghili bolamdu}|سولغىمۇ، ئوڭغىمۇ؟ {solghimu, ongghimu}#سول {sol}|ئوڭ {ong}|يېقىن {yëqin}#ياردەم قىلايمۇ؟ {yardem qilaymu}#ھەئە، ئېزىپ قالدىم. {he'e, ëzip qaldim}#نەگە بارىسىز؟ {nege barisiz}#بازارغا بارىمەن. {bazargha barimen}#ئۇدۇل مېڭىپ، سولغا بۇرۇلۇڭ. {udul mëngip, solgha burulung}#يىراقمۇ؟ {yiraqmu}#ياق، يېقىن. {yaq, yëqin}#كۆپ رەھمەت! {köp rehmet}
+قورسىقىم ئاچتى. {qorsiqim achti}|سۇ بېرىڭ. {su bëring}|مەن گۆش يېمەيمەن. {men gösh yëmeymen}|بەك مەززىلىك ئىكەن! {bek mezzilik iken}#شورپا {shorpa}|بېلىق {bëliq}|سۇ {su}#خۇش كەپسىز! نېمە يەيسىز؟ {xush kepsiz! nëme yeysiz}#بېلىق بېرىڭ. {bëliq bëring}#نېمە ئىچىسىز؟ {nëme ichisiz}#سۇ بېرىڭ. {su bëring}#مەززىلىكمۇ؟ {mezzilikmu}#بەك مەززىلىك! {bek mezzilik}#يەنە ئالامسىز؟ {yene alamsiz}#ياق، رەھمەت، تويدۇم. {yaq, rehmet, toydum}
+ياتاق بارمۇ؟ {yataq barmu}|مېنىڭ ياتىقىم نەدە؟ {mëning yatiqim nede}|ناشتىلىق قاچان؟ {nashtiliq qachan}|ئاچقۇچنى بېرىڭ. {achquchni bëring}#ياتاق {yataq}|كېچە {këche}|ئاچقۇچ {achquch}#خۇش كەپسىز! {xush kepsiz}#ياخشىمۇسىز، ياتاق بارمۇ؟ {yaxshimusiz, yataq barmu}#بار. قانچە كېچە؟ {bar. qanche këche}#ئىككى كېچە. {ikki këche}#مانا ئاچقۇچ. {mana achquch}#ياتاق نەدە؟ {yataq nede}#ئۈستۈنكى قەۋەتتە. كەچلىكىڭىز خەيرلىك بولسۇن! {üstünki qewette. kechlikingiz xeyrlik bolsun}#كەچلىكىڭىز خەيرلىك بولسۇن! {kechlikingiz xeyrlik bolsun}
+بۇ [نېمە]؟ {bu [nëme]}|سىز [كىم]؟ {siz [kim]}|بازار [نەدە]؟ {bazar [nede]}|بىز [قاچان] بارىمىز؟ {biz [qachan] barimiz}|سىز [نېمىشقا] بۇ يەردە؟ {siz [nëmishqa] bu yerde}|بۇ [قانچە] پۇل؟ {bu [qanche] pul}
+بىر {bir}|ئىككى {ikki}|ئۈچ {üch}|تۆت {töt}|بەش {besh}|ئالتە {alte}|يەتتە {yette}|سەككىز {sekkiz}|توققۇز {toqquz}|ئون {on}|يۈز {yüz}
+قەھۋە ئىچتىم. {qehwe ichtim}|قەھۋە ئىچىۋاتىمەن. {qehwe ichiwatimen}|قەھۋە ئىچمەكچىمەن. {qehwe ichmekchimen}|بازارغا باردىم. {bazargha bardim}|بازارغا كېتىۋاتىمەن. {bazargha këtiwatimen}|بازارغا بارماقچىمەن. {bazargha barmaqchimen}|كىتاب ئوقۇدۇم. {kitab oqudum}|كىتاب ئوقۇۋاتىمەن. {kitab oquwatimen}|كىتاب ئوقۇماقچىمەن. {kitab oqumaqchimen}
+`, {"price": "10위안", "fresh": "새로 들어온 거예요?"});

@@ -139,6 +139,41 @@ amor|사랑|L'amor és bonic.|사랑은 아름다워요.
 per què|왜|Per què rius?|왜 웃어요?
 qui|누구|Qui ets?|누구세요?
 quan|언제|Quan hi vas?|언제 가요?
+família|가족|Aquesta és la meva família.|우리 가족이에요.
+dona|여자|La dona llegeix un llibre.|여자가 책을 읽어요.
+professor|선생님|Sóc professor.|저는 선생님이에요.
+metge|의사|Necessito un metge.|의사가 필요해요.
+groc|노란|un barret groc|노란 모자
+vell|오래된|un llibre vell|오래된 책
+llarg|긴|El riu és llarg.|강이 길어요.
+fàcil|쉬운|És fàcil.|쉬워요.
+difícil|어려운|És difícil.|어려워요.
+car|비싼|És massa car.|너무 비싸요.
+feliç|행복한|Sóc feliç.|저는 행복해요.
+cansat|피곤한|Estic cansat.|저는 피곤해요.
+gana|배고픔|Tinc gana.|배고파요.
+carn|고기|No menjo carn.|저는 고기를 안 먹어요.
+arròs|밥, 쌀|Menjo arròs.|저는 밥을 먹어요.
+te|차|Un te, si us plau.|차 한 잔 주세요.
+sucre|설탕|Sense sucre, si us plau.|설탕은 빼 주세요.
+neu|겨울 눈|La neu és blanca.|눈이 하얘요.
+foc|불|El foc és calent.|불이 뜨거워요.
+riu|강|El riu és bonic.|강이 아름다워요.
+bosc|숲|El bosc és verd.|숲이 초록색이에요.
+cavall|말, 동물|El cavall corre.|말이 뛰어요.
+habitació|방|L'habitació és gran.|방이 커요.
+clau|열쇠|On és la clau?|열쇠가 어디 있어요?
+finestra|창문|La finestra és oberta.|창문이 열려 있어요.
+mercat|시장|Vaig al mercat.|저는 시장에 가요.
+diners|돈|No tinc diners.|돈이 없어요.
+temps|시간|No tinc temps.|시간이 없어요.
+dormir|자다|Vull dormir.|자고 싶어요.
+beure|마시다|Vull beure aigua.|물을 마시고 싶어요.
+somni|꿈|El somni és bonic.|꿈이 아름다워요.
+pau|평화|Vull pau.|평화를 원해요.
+peu|발|Em fa mal el peu.|발이 아파요.
+esperar|기다리다|Esperi, si us plau.|기다려 주세요.
+junts|함께|Anem-hi junts!|함께 가요!
 `);
 window.FUN_TALK(`
 P Un cafè, si us plau.|Quant és?|Puc pagar amb targeta?|Què em recomana?|Que bo!|El compte, si us plau.
@@ -265,3 +300,12 @@ w ___ un cafè, si us plau. | 커피 한 잔 주세요. 더 공손하게 | Voldr
 w Dos bitllets, si us ___. | 표 두 장 주세요. | plau | 주세요
 w ___ pagar amb targeta? | 카드로 내도 돼요? | Puc | 해도 되나
 `);
+window.FUN_PLUS("ca", `
+Quant costa?|És massa car.|És fresc?|Em quedo aquest.#pomes|pa|car#Bon dia! Què busca?#Busco pomes.#Aquestes pomes són molt dolces.#Quant costen?#Cinc pomes, deu euros.#És una mica car.#Doncs n'hi dono sis!#Molt bé, me les quedo!
+On és el mercat?|M'he perdut.|Hi puc anar a peu?|A l'esquerra o a la dreta?#esquerra|dreta|a prop#La puc ajudar?#Sí, m'he perdut.#On va?#Vaig al mercat.#Tot recte i després a l'esquerra.#És lluny?#No, és a prop.#Moltes gràcies!
+Tinc gana.|Aigua, si us plau.|No menjo carn.|Era boníssim!#sopa|peix|aigua#Bon vespre! Què vol?#Peix, si us plau.#I per beure?#Aigua, si us plau.#És bo?#És boníssim!#En vol més?#No, gràcies, estic plena.
+Té una habitació?|On és la meva habitació?|A quina hora és l'esmorzar?|La clau, si us plau.#habitació|nit|clau#Benvinguda!#Bon vespre, té una habitació?#Sí. Quantes nits?#Dues nits.#Aquí té la clau.#On és l'habitació?#Al pis de dalt. Bona nit!#Bona nit!
+[Què] és això?|[Qui] ets?|[On] és el mercat?|[Quan] hi anem?|[Per què] ets aquí?|[Quant] costa?
+un|dos|tres|quatre|cinc|sis|set|vuit|nou|deu|cent
+Vaig beure un cafè.|Bec un cafè.|Beuré un cafè.|Vaig anar al mercat.|Vaig al mercat.|Aniré al mercat.|Vaig llegir un llibre.|Llegeixo un llibre.|Llegiré un llibre.
+`, {"price": "10유로"});

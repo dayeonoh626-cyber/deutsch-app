@@ -130,6 +130,42 @@ window.FUN_VOCAB(`
 რატომ|왜|რატომ იცინი? {ratom itsini}|왜 웃어요?|ratom
 ვინ|누구|ვინ ხარ? {vin khar}|누구세요?|vin
 როდის|언제|როდის მიდიხარ? {rodis midikhar}|언제 가요?|rodis
+ოჯახი|가족|ეს ჩემი ოჯახია. {es chemi ojakhia}|우리 가족이에요.|ojakhi
+კაცი|남자|კაცი მუშაობს. {katsi mushaobs}|남자가 일해요.|katsi
+ქალი|여자|ქალი წიგნს კითხულობს. {kali tsigns kitkhulobs}|여자가 책을 읽어요.|kali
+მასწავლებელი|선생님|მე მასწავლებელი ვარ. {me mastsavlebeli var}|저는 선생님이에요.|mastsavlebeli
+ექიმი|의사|ექიმი მჭირდება. {ekimi mchirdeba}|의사가 필요해요.|ekimi
+ყვითელი|노란|ყვითელი ყვავილი {qviteli qvavili}|노란 꽃|qviteli
+ძველი|오래된|ძველი წიგნი {dzveli tsigni}|오래된 책|dzveli
+გრძელი|긴|მდინარე გრძელია. {mdinare grdzelia}|강이 길어요.|grdzeli
+ადვილი|쉬운|ეს ადვილია. {es advilia}|쉬워요.|advili
+ძნელი|어려운|ეს ძნელია. {es dznelia}|어려워요.|dzneli
+ძვირი|비싼|ძალიან ძვირია. {dzalian dzviria}|너무 비싸요.|dzviri
+ბედნიერი|행복한|ბედნიერი ვარ. {bednieri var}|저는 행복해요.|bednieri
+დაღლილი|피곤한|დაღლილი ვარ. {daghlili var}|저는 피곤해요.|daghlili
+მშიერი|배고픈|მშიერი ვარ. {mshieri var}|배고파요.|mshieri
+ხორცი|고기|ხორცს არ ვჭამ. {khortss ar vcham}|저는 고기를 안 먹어요.|khortsi
+ბრინჯი|밥, 쌀|ბრინჯს ვჭამ. {brinjs vcham}|저는 밥을 먹어요.|brinji
+ჩაი|차|ერთი ჩაი, გთხოვთ. {erti chai, gtkhovt}|차 한 잔 주세요.|chai
+შაქარი|설탕|უშაქროდ, გთხოვთ. {ushakrod, gtkhovt}|설탕은 빼 주세요.|shakari
+თოვლი|겨울 눈|თოვლი თეთრია. {tovli tetria}|눈이 하얘요.|tovli
+ცეცხლი|불|ცეცხლი ცხელია. {tsetskhli tskhelia}|불이 뜨거워요.|tsetskhli
+მდინარე|강|მდინარე ლამაზია. {mdinare lamazia}|강이 아름다워요.|mdinare
+ტყე|숲|ტყე მწვანეა. {tqe mtsvanea}|숲이 초록색이에요.|tqe
+ცხენი|말, 동물|ცხენი გარბის. {tskheni garbis}|말이 뛰어요.|tskheni
+ოთახი|방|ოთახი დიდია. {otakhi didia}|방이 커요.|otakhi
+გასაღები|열쇠|სად არის გასაღები? {sad aris gasaghebi}|열쇠가 어디 있어요?|gasaghebi
+ფანჯარა|창문|ფანჯარა ღიაა. {panjara ghiaa}|창문이 열려 있어요.|panjara
+ბაზარი|시장|ბაზარში მივდივარ. {bazarshi mivdivar}|저는 시장에 가요.|bazari
+ფული|돈|ფული არ მაქვს. {puli ar makvs}|돈이 없어요.|puli
+დრო|시간|დრო არ მაქვს. {dro ar makvs}|시간이 없어요.|dro
+ძილი|자다|ძილი მინდა. {dzili minda}|자고 싶어요.|dzili
+დალევა|마시다|წყლის დალევა მინდა. {tsqlis daleva minda}|물을 마시고 싶어요.|daleva
+სიზმარი|꿈|სიზმარი ლამაზია. {sizmari lamazia}|꿈이 아름다워요.|sizmari
+მშვიდობა|평화|მშვიდობა მინდა. {mshvidoba minda}|평화를 원해요.|mshvidoba
+ფეხი|발|ფეხი მტკივა. {pekhi mtkiva}|발이 아파요.|pekhi
+დალოდება|기다리다|დამელოდეთ, გთხოვთ. {damelodet, gtkhovt}|기다려 주세요.|dalodeba
+ერთად|함께|ერთად წავიდეთ! {ertad tsavidet}|함께 가요!|ertad
 `);
 window.FUN_TALK(`
 P ერთი ყავა, თუ შეიძლება. {erti qava, tu sheidzleba}|რა ღირს? {ra ghirs}|ბარათით შეიძლება? {baratit sheidzleba}|რას მირჩევთ? {ras mirchevt}|ძალიან გემრიელია! {dzalian gemrielia}|ანგარიში, თუ შეიძლება. {angarishi, tu sheidzleba}
@@ -255,3 +291,12 @@ w ___ aris tsikhe? | 요새는 어디예요? | sad ; სად | 어디
 w qava ___ | 커피를 원해요. | minda ; მინდა | 원하다
 w erti bileti, tu ___ | 표 한 장 주세요. | sheidzleba ; შეიძლება | 괜찮으시다면
 `);
+window.FUN_PLUS("ka", `
+რა ღირს? {ra ghirs}|ძალიან ძვირია. {dzalian dzviria}|ახალია? {akhalia}|ამას ვიყიდი. {amas viqidi}#ვაშლი {vashli}|პური {puri}|ძვირი {dzviri}#გამარჯობა! რას ეძებთ? {gamarjoba! ras edzebt}#ვაშლს ვეძებ. {vashls vedzeb}#ეს ვაშლი ძალიან ტკბილია. {es vashli dzalian tkbilia}#რა ღირს? {ra ghirs}#ხუთი ვაშლი ათი ლარი. {khuti vashli ati lari}#ცოტა ძვირია. {tsota dzviria}#მაშინ ექვსს მოგცემთ! {mashin ekvss mogtsemt}#კარგი, ვიყიდი! {kargi, viqidi}
+სად არის ბაზარი? {sad aris bazari}|დავიკარგე. {davikarge}|ფეხით შეიძლება? {pekhit sheidzleba}|მარცხნივ თუ მარჯვნივ? {martskhniv tu marjvniv}#მარცხნივ {martskhniv}|მარჯვნივ {marjvniv}|ახლოს {akhlos}#დაგეხმაროთ? {dagekhmarot}#დიახ, დავიკარგე. {diakh, davikarge}#სად მიდიხართ? {sad midikhart}#ბაზარში მივდივარ. {bazarshi mivdivar}#პირდაპირ და მერე მარცხნივ. {pirdapir da mere martskhniv}#შორს არის? {shors aris}#არა, ახლოს არის. {ara, akhlos aris}#დიდი მადლობა! {didi madloba}
+მშია. {mshia}|წყალი, გთხოვთ. {tsqali, gtkhovt}|ხორცს არ ვჭამ. {khortss ar vcham}|ძალიან გემრიელი იყო! {dzalian gemrieli iqo}#სუპი {supi}|თევზი {tevzi}|წყალი {tsqali}#გამარჯობა! რას მიირთმევთ? {gamarjoba! ras miirtmevt}#თევზი, გთხოვთ. {tevzi, gtkhovt}#რას დალევთ? {ras dalevt}#წყალი, გთხოვთ. {tsqali, gtkhovt}#გემრიელია? {gemrielia}#ძალიან გემრიელია! {dzalian gemrielia}#კიდევ გნებავთ? {kidev gnebavt}#არა, მადლობა, დავნაყრდი. {ara, madloba, davnaqrdi}
+ოთახი გაქვთ? {otakhi gakvt}|სად არის ჩემი ოთახი? {sad aris chemi otakhi}|საუზმე როდის არის? {sauzme rodis aris}|გასაღები, გთხოვთ. {gasaghebi, gtkhovt}#ოთახი {otakhi}|ღამე {ghame}|გასაღები {gasaghebi}#კეთილი იყოს თქვენი მობრძანება! {ketili iqos tkveni mobrdzaneba}#გამარჯობა, ოთახი გაქვთ? {gamarjoba, otakhi gakvt}#დიახ. რამდენი ღამე? {diakh. ramdeni ghame}#ორი ღამე. {ori ghame}#აი გასაღები. {ai gasaghebi}#სად არის ოთახი? {sad aris otakhi}#ზემოთ. ღამე მშვიდობისა! {zemot. ghame mshvidobisa}#ღამე მშვიდობისა! {ghame mshvidobisa}
+[რა] არის ეს? {[ra] aris es}|[ვინ] ხარ? {[vin] khar}|[სად] არის ბაზარი? {[sad] aris bazari}|[როდის] მივდივართ? {[rodis] mivdivart}|[რატომ] ხარ აქ? {[ratom] khar ak}|[რამდენი] ღირს? {[ramdeni] ghirs}
+ერთი {erti}|ორი {ori}|სამი {sami}|ოთხი {otkhi}|ხუთი {khuti}|ექვსი {ekvsi}|შვიდი {shvidi}|რვა {rva}|ცხრა {tskhra}|ათი {ati}|ასი {asi}
+ყავა დავლიე. {qava davlie}|ყავას ვსვამ. {qavas vsvam}|ყავას დავლევ. {qavas davlev}|ბაზარში წავედი. {bazarshi tsavedi}|ბაზარში მივდივარ. {bazarshi mivdivar}|ბაზარში წავალ. {bazarshi tsaval}|წიგნი წავიკითხე. {tsigni tsavikitkhe}|წიგნს ვკითხულობ. {tsigns vkitkhulob}|წიგნს წავიკითხავ. {tsigns tsavikitkhav}
+`, {"price": "10라리", "fresh": "새로 들어온 거예요?"});

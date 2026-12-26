@@ -134,6 +134,39 @@ aroha nui|깊은 사랑|He ātaahua te aroha nui.|깊은 사랑은 아름다워�
 he aha ai|왜|He aha ai koe e kata ana?|왜 웃어요?
 wai (pātai)|누구|Ko wai koe?|누구세요?
 āhea|언제|Āhea koe haere ai?|언제 가요?
+tāne|남자|Kei te mahi te tāne.|남자가 일해요.
+wahine|여자|Kei te pānui pukapuka te wahine.|여자가 책을 읽어요.
+kaiako|선생님|He kaiako ahau.|저는 선생님이에요.
+tākuta|의사|Kei te hiahia tākuta ahau.|의사가 필요해요.
+kōwhai|노란|he putiputi kōwhai|노란 꽃
+tawhito|오래된|he pukapuka tawhito|오래된 책
+roa|긴|He roa te awa.|강이 길어요.
+uaua|어려운|He uaua tēnei.|어려워요.
+utu nui|비싼|He utu nui rawa.|너무 비싸요.
+hari|행복한|Kei te hari ahau.|저는 행복해요.
+ngenge|피곤한|Kei te ngenge ahau.|저는 피곤해요.
+hiakai|배고픈|Kei te hiakai ahau.|배고파요.
+mīti|고기|Kāore ahau e kai mīti.|저는 고기를 안 먹어요.
+raihi|밥, 쌀|Kei te kai raihi ahau.|저는 밥을 먹어요.
+tī|차|He tī māku.|차 한 잔 주세요.
+huka|설탕|Kaua he huka.|설탕은 빼 주세요.
+hukarere|겨울 눈|He mā te hukarere.|눈이 하얘요.
+ahi|불|He wera te ahi.|불이 뜨거워요.
+awa|강|He ātaahua te awa.|강이 아름다워요.
+ngahere|숲|He kākāriki te ngahere.|숲이 초록색이에요.
+hōiho|말, 동물|Kei te oma te hōiho.|말이 뛰어요.
+rūma|방|He nui te rūma.|방이 커요.
+kī|열쇠|Kei hea te kī?|열쇠가 어디 있어요?
+matapihi|창문|Kei te tuwhera te matapihi.|창문이 열려 있어요.
+mākete|시장|Kei te haere ahau ki te mākete.|저는 시장에 가요.
+moni|돈|Kāore aku moni.|돈이 없어요.
+wā|시간|Kāore aku wā.|시간이 없어요.
+moe|자다|Kei te hiahia moe ahau.|자고 싶어요.
+inu|마시다|Kei te hiahia inu wai ahau.|물을 마시고 싶어요.
+moemoeā|꿈|He ātaahua te moemoeā.|꿈이 아름다워요.
+rangimārie|평화|Kei te hiahia rangimārie ahau.|평화를 원해요.
+waewae|발|Kei te mamae taku waewae.|발이 아파요.
+tatari|기다리다|Taihoa, tatari mai.|기다려 주세요.
 `);
 window.FUN_TALK(`
 P He kawhe māku.|He aha te utu?|Ka taea te utu mā te kāri?|He aha te kai pai i konei?|He tino reka!|Homai te pire.
@@ -260,3 +293,12 @@ w He wai ___. | 물 주세요. | māku | 내 것
 w Kei ___ te pā? | 요새 마을은 어디 있어요? | hea | 어디
 w He pai ki ___ te kai. | 저는 음식을 좋아해요. | ahau ; au | 나
 `);
+window.FUN_PLUS("mi", `
+E hia te utu?|He utu nui rawa.|He hou tēnei?|Ka tango au i tēnei.#āporo|parāoa|utu nui#Mōrena! Kei te kimi koe i te aha?#Kei te kimi āporo ahau.#He tino reka ēnei āporo.#E hia te utu?#E rima, tekau tāra.#He āhua utu nui.#Ka hoatu e ono ki a koe!#Ka pai, ka tango au!
+Kei hea te mākete?|Kua ngaro ahau.|Ka taea te hīkoi?|Mauī, matau rānei?#mauī|matau|tata#Me āwhina au i a koe?#Āe, kua ngaro ahau.#Kei te haere koe ki hea?#Kei te haere ahau ki te mākete.#Haere tōtika, kātahi ka huri mauī.#He tawhiti?#Kāo, he tata.#Ngā mihi nui!
+Kei te hiakai ahau.|He wai māku.|Kāore ahau e kai mīti.|He tino reka!#hupa|ika|wai#Kia ora! He aha tāu kai?#He ika māku.#He aha tāu inu?#He wai māku.#He reka?#Āe, he tino reka!#He kai anō māu?#Kāo, ngā mihi, kua kī ahau.
+He rūma wātea?|Kei hea tōku rūma?|Āhea te parakuihi?|Homai te kī.#rūma|pō|kī#Nau mai!#Kia ora, he rūma wātea?#Āe. E hia ngā pō?#E rua ngā pō.#Anei te kī.#Kei hea te rūma?#Kei runga. Pō mārie!#Pō mārie!
+He [aha] tēnei?|Ko [wai] koe?|Kei [hea] te mākete?|[Āhea] tātou haere ai?|[He aha ai] koe i konei?|[E hia] te utu?
+tahi|rua|toru|whā|rima|ono|whitu|waru|iwa|tekau|kotahi rau
+I inu kawhe ahau.|Kei te inu kawhe ahau.|Ka inu kawhe ahau.|I haere ahau ki te mākete.|Kei te haere ahau ki te mākete.|Ka haere ahau ki te mākete.|I pānui pukapuka ahau.|Kei te pānui pukapuka ahau.|Ka pānui pukapuka ahau.
+`, {"price": "10달러", "fresh": "새로 들어온 거예요?"});

@@ -132,6 +132,42 @@ window.FUN_VOCAB(`
 γιατί|왜|Γιατί γελάς; {giati gelas}|왜 웃어요?|giati
 ποιος|누구|Ποιος είσαι; {pios ise}|누구세요?|pios
 πότε|언제|Πότε φεύγεις; {pote fevgis}|언제 떠나요?|pote
+οικογένεια|가족|Αυτή είναι η οικογένειά μου. {aftí íne i ikoyéniá mou}|우리 가족이에요.|ikoyénia
+άντρας|남자|Ο άντρας δουλεύει. {o ándras doulévi}|남자가 일해요.|ándras
+γυναίκα|여자|Η γυναίκα διαβάζει ένα βιβλίο. {i yinéka diavázi éna vivlío}|여자가 책을 읽어요.|yinéka
+δάσκαλος|선생님|Είμαι δάσκαλος. {íme dáskalos}|저는 선생님이에요.|dáskalos
+γιατρός|의사|Χρειάζομαι γιατρό. {hriázome yatró}|의사가 필요해요.|yatrós
+κίτρινος|노란|ένα κίτρινο λουλούδι {éna kítrino louloúdi}|노란 꽃|kítrinos
+παλιός|오래된|ένα παλιό βιβλίο {éna palió vivlío}|오래된 책|paliós
+μακρύς|긴|Το ποτάμι είναι μακρύ. {to potámi íne makrí}|강이 길어요.|makrís
+εύκολος|쉬운|Είναι εύκολο. {íne éfkolo}|쉬워요.|éfkolos
+δύσκολος|어려운|Είναι δύσκολο. {íne dískolo}|어려워요.|dískolos
+ακριβός|비싼|Είναι πολύ ακριβό. {íne polí akrivó}|너무 비싸요.|akrivós
+χαρούμενος|행복한|Είμαι χαρούμενος. {íme haroúmenos}|저는 행복해요.|haroúmenos
+κουρασμένος|피곤한|Είμαι κουρασμένος. {íme kourazménos}|저는 피곤해요.|kourazménos
+πεινάω|배고픈|Πεινάω. {pináo}|배고파요.|pináo
+κρέας|고기|Δεν τρώω κρέας. {den tróo kréas}|저는 고기를 안 먹어요.|kréas
+ρύζι|밥, 쌀|Τρώω ρύζι. {tróo rízi}|저는 밥을 먹어요.|rízi
+τσάι|차|Ένα τσάι, παρακαλώ. {éna tsái, parakaló}|차 한 잔 주세요.|tsái
+ζάχαρη|설탕|Χωρίς ζάχαρη, παρακαλώ. {horís záhari, parakaló}|설탕은 빼 주세요.|záhari
+χιόνι|겨울 눈|Το χιόνι είναι άσπρο. {to hióni íne áspro}|눈이 하얘요.|hióni
+φωτιά|불|Η φωτιά είναι ζεστή. {i fotiá íne zestí}|불이 뜨거워요.|fotiá
+ποτάμι|강|Το ποτάμι είναι όμορφο. {to potámi íne ómorfo}|강이 아름다워요.|potámi
+δάσος|숲|Το δάσος είναι πράσινο. {to dásos íne prásino}|숲이 초록색이에요.|dásos
+άλογο|말, 동물|Το άλογο τρέχει. {to álogo tréhi}|말이 뛰어요.|álogo
+δωμάτιο|방|Το δωμάτιο είναι μεγάλο. {to domátio íne megálo}|방이 커요.|domátio
+κλειδί|열쇠|Πού είναι το κλειδί; {pou íne to klidí}|열쇠가 어디 있어요?|klidí
+παράθυρο|창문|Το παράθυρο είναι ανοιχτό. {to paráthiro íne anihtó}|창문이 열려 있어요.|paráthiro
+αγορά|시장|Πάω στην αγορά. {páo stin agorá}|저는 시장에 가요.|agorá
+λεφτά|돈|Δεν έχω λεφτά. {den ého leftá}|돈이 없어요.|leftá
+χρόνος|시간|Δεν έχω χρόνο. {den ého hróno}|시간이 없어요.|hrónos
+κοιμάμαι|자다|Θέλω να κοιμηθώ. {thélo na kimithó}|자고 싶어요.|kimáme
+πίνω|마시다|Θέλω να πιω νερό. {thélo na pio neró}|물을 마시고 싶어요.|píno
+όνειρο|꿈|Το όνειρο είναι όμορφο. {to óniro íne ómorfo}|꿈이 아름다워요.|óniro
+ειρήνη|평화|Θέλω ειρήνη. {thélo iríni}|평화를 원해요.|iríni
+πόδι|발|Πονάει το πόδι μου. {ponái to pódi mou}|발이 아파요.|pódi
+περιμένω|기다리다|Περιμένετε, παρακαλώ. {periménete, parakaló}|기다려 주세요.|periméno
+μαζί|함께|Πάμε μαζί! {páme mazí}|함께 가요!|mazí
 `);
 window.FUN_TALK(`
 P Έναν καφέ, παρακαλώ. {enan kafe, parakalo}|Πόσο κάνει; {poso kani}|Μπορώ να πληρώσω με κάρτα; {boro na pliroso me karta}|Τι προτείνετε; {ti protinete}|Πολύ νόστιμο! {poli nostimo}|Τον λογαριασμό, παρακαλώ. {ton logariasmo, parakalo}
@@ -257,3 +293,12 @@ w Δύο καφέδες, ___. | 커피 두 잔 주세요. | παρακαλώ ; p
 w ___ ψωμί. | 빵을 원해요. | Θέλω ; thelo | 원해요
 w ___ είναι ο σταθμός; | 역이 어디예요? | Πού ; pou | 어디
 `);
+window.FUN_PLUS("el", `
+Πόσο κάνει; {póso káni}|Είναι πολύ ακριβό. {íne polí akrivó}|Είναι φρέσκο; {íne frésko}|Θα πάρω αυτό. {tha páro aftó}#μήλα {míla}|ψωμί {psomí}|ακριβό {akrivó}#Καλημέρα! Τι ψάχνετε; {kaliméra! ti psáhnete}#Ψάχνω μήλα. {psáhno míla}#Αυτά τα μήλα είναι πολύ γλυκά. {aftá ta míla íne polí gliká}#Πόσο κάνουν; {póso kánoun}#Πέντε μήλα, δέκα ευρώ. {pénde míla, déka evró}#Είναι λίγο ακριβά. {íne lígo akrivá}#Τότε σας δίνω έξι! {tóte sas díno éxi}#Εντάξει, θα τα πάρω! {endáxi, tha ta páro}
+Πού είναι η αγορά; {pou íne i agorá}|Χάθηκα. {háthika}|Μπορώ να πάω με τα πόδια; {boró na páo me ta pódia}|Αριστερά ή δεξιά; {aristerá i dexiá}#αριστερά {aristerá}|δεξιά {dexiá}|κοντά {kondá}#Μπορώ να βοηθήσω; {boró na voithíso}#Ναι, χάθηκα. {ne, háthika}#Πού πάτε; {pou páte}#Πάω στην αγορά. {páo stin agorá}#Ευθεία και μετά αριστερά. {efthía ke metá aristerá}#Είναι μακριά; {íne makriá}#Όχι, είναι κοντά. {óhi, íne kondá}#Ευχαριστώ πολύ! {efharistó polí}
+Πεινάω. {pináo}|Νερό, παρακαλώ. {neró, parakaló}|Δεν τρώω κρέας. {den tróo kréas}|Ήταν πολύ νόστιμο! {ítan polí nóstimo}#σούπα {soúpa}|ψάρι {psári}|νερό {neró}#Καλησπέρα! Τι θα πάρετε; {kalispéra! ti tha párete}#Ψάρι, παρακαλώ. {psári, parakaló}#Και να πιείτε; {ke na piíte}#Νερό, παρακαλώ. {neró, parakaló}#Σας αρέσει; {sas arési}#Είναι πολύ νόστιμο! {íne polí nóstimo}#Θέλετε κι άλλο; {thélete ki állo}#Όχι, ευχαριστώ, χόρτασα. {óhi, efharistó, hórtasa}
+Έχετε δωμάτιο; {éhete domátio}|Πού είναι το δωμάτιό μου; {pou íne to domátió mou}|Τι ώρα είναι το πρωινό; {ti óra íne to proinó}|Το κλειδί, παρακαλώ. {to klidí, parakaló}#δωμάτιο {domátio}|νύχτα {níhta}|κλειδί {klidí}#Καλώς ήρθατε! {kalós írthate}#Καλησπέρα, έχετε δωμάτιο; {kalispéra, éhete domátio}#Ναι. Πόσες νύχτες; {ne. póses níhtes}#Δύο νύχτες. {dío níhtes}#Ορίστε το κλειδί. {oríste to klidí}#Πού είναι το δωμάτιο; {pou íne to domátio}#Στον πάνω όροφο. Καληνύχτα! {ston páno órofo. kaliníhta}#Καληνύχτα! {kaliníhta}
+[Τι] είναι αυτό; {[ti] íne aftó}|[Ποιος] είσαι; {[pios] íse}|[Πού] είναι η αγορά; {[pou] íne i agorá}|[Πότε] πάμε; {[póte] páme}|[Γιατί] είσαι εδώ; {[yatí] íse edó}|[Πόσο] κάνει; {[póso] káni}
+ένα {éna}|δύο {dío}|τρία {tría}|τέσσερα {téssera}|πέντε {pénde}|έξι {éxi}|επτά {eptá}|οκτώ {októ}|εννέα {ennéa}|δέκα {déka}|εκατό {ekató}
+Ήπια καφέ. {ípia kafé}|Πίνω καφέ. {píno kafé}|Θα πιω καφέ. {tha pio kafé}|Πήγα στην αγορά. {píga stin agorá}|Πάω στην αγορά. {páo stin agorá}|Θα πάω στην αγορά. {tha páo stin agorá}|Διάβασα ένα βιβλίο. {diávasa éna vivlío}|Διαβάζω ένα βιβλίο. {diavázo éna vivlío}|Θα διαβάσω ένα βιβλίο. {tha diaváso éna vivlío}
+`, {"price": "10유로"});

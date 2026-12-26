@@ -130,6 +130,41 @@ window.FUN_VOCAB(`
 למה|왜|למה אתה צוחק? {lama ata tzochek}|왜 웃어요?|lama
 מי|누구|מי זה? {mi ze}|이 사람은 누구예요?|mi
 מתי|언제|מתי אתה הולך? {matai ata holech}|언제 가요?|matai
+משפחה|가족|זאת המשפחה שלי. {zot hamishpacha sheli}|우리 가족이에요.|mishpacha
+איש|남자|האיש עובד. {haish oved}|남자가 일해요.|ish
+אישה|여자|האישה קוראת ספר. {haisha koret sefer}|여자가 책을 읽어요.|isha
+מורה|선생님|אני מורה. {ani more}|저는 선생님이에요.|more
+רופא|의사|אני צריך רופא. {ani tzarich rofe}|의사가 필요해요.|rofe
+צהוב|노란|פרח צהוב {perach tzahov}|노란 꽃|tzahov
+ישן|오래된|ספר ישן {sefer yashan}|오래된 책|yashan
+ארוך|긴|הנהר ארוך. {hanahar aroch}|강이 길어요.|aroch
+קל|쉬운|זה קל. {ze kal}|쉬워요.|kal
+קשה|어려운|זה קשה. {ze kashe}|어려워요.|kashe
+יקר|비싼|זה יקר מדי. {ze yakar midai}|너무 비싸요.|yakar
+שמח|행복한|אני שמח. {ani sameach}|저는 행복해요.|sameach
+עייף|피곤한|אני עייף. {ani ayef}|저는 피곤해요.|ayef
+רעב|배고픈|אני רעב. {ani raev}|배고파요.|raev
+בשר|고기|אני לא אוכל בשר. {ani lo ochel basar}|저는 고기를 안 먹어요.|basar
+אורז|밥, 쌀|אני אוכל אורז. {ani ochel orez}|저는 밥을 먹어요.|orez
+תה|차|תה אחד, בבקשה. {te echad, bevakasha}|차 한 잔 주세요.|te
+סוכר|설탕|בלי סוכר, בבקשה. {bli sukar, bevakasha}|설탕은 빼 주세요.|sukar
+שלג|겨울 눈|השלג לבן. {hasheleg lavan}|눈이 하얘요.|sheleg
+אש|불|האש חמה. {haesh chama}|불이 뜨거워요.|esh
+נהר|강|הנהר יפה. {hanahar yafe}|강이 아름다워요.|nahar
+יער|숲|היער ירוק. {hayaar yarok}|숲이 초록색이에요.|yaar
+סוס|말, 동물|הסוס רץ. {hasus ratz}|말이 뛰어요.|sus
+חדר|방|החדר גדול. {hacheder gadol}|방이 커요.|cheder
+מפתח|열쇠|איפה המפתח? {eifo hamafteach}|열쇠가 어디 있어요?|mafteach
+חלון|창문|החלון פתוח. {hachalon patuach}|창문이 열려 있어요.|chalon
+כסף|돈|אין לי כסף. {ein li kesef}|돈이 없어요.|kesef
+זמן|시간|אין לי זמן. {ein li zman}|시간이 없어요.|zman
+לישון|자다|אני רוצה לישון. {ani rotze lishon}|자고 싶어요.|lishon
+לשתות|마시다|אני רוצה לשתות מים. {ani rotze lishtot mayim}|물을 마시고 싶어요.|lishtot
+חלום|꿈|החלום יפה. {hachalom yafe}|꿈이 아름다워요.|chalom
+שלום בעולם|세계 평화|אני רוצה שלום בעולם. {ani rotze shalom baolam}|세계 평화를 원해요.|shalom baolam
+רגל|발|כואבת לי הרגל. {koevet li haregel}|발이 아파요.|regel
+לחכות|기다리다|חכה רגע, בבקשה. {chake rega, bevakasha}|기다려 주세요.|lechakot
+ביחד|함께|בוא נלך ביחד! {bo nelech beyachad}|함께 가요!|beyachad
 `);
 window.FUN_TALK(`
 P קפה בבקשה. {kafe bevakasha}|כמה זה עולה? {kama ze ole}|אפשר לשלם בכרטיס? {efshar leshalem bekartis}|מה טעים פה? {ma ta'im po}|טעים מאוד! {ta'im meod}|חשבון בבקשה. {cheshbon bevakasha}
@@ -255,3 +290,12 @@ w מים ___. | 물 부탁해요. | בבקשה ; bevakasha | 부탁
 w ___ התחנה? | 정류장이 어디예요? | איפה ; eifo | 어디
 w ___ לצלם? | 사진 찍어도 돼요? | אפשר ; efshar | 해도 되나
 `);
+window.FUN_PLUS("he", `
+כמה זה עולה? {kama ze ole}|זה יקר מדי. {ze yakar midai}|זה טרי? {ze tari}|אני לוקחת את זה. {ani lokachat et ze}#תפוחים {tapuchim}|לחם {lechem}|יקר {yakar}#בוקר טוב! מה את מחפשת? {boker tov! ma at mechapeset}#אני מחפשת תפוחים. {ani mechapeset tapuchim}#התפוחים האלה מתוקים מאוד. {hatapuchim haele metukim meod}#כמה הם עולים? {kama hem olim}#חמישה תפוחים בעשרה שקלים. {chamisha tapuchim beasara shkalim}#זה קצת יקר. {ze ktzat yakar}#אז אני אתן לך שישה! {az ani eten lach shisha}#טוב, אני לוקחת! {tov, ani lokachat}
+איפה השוק? {eifo hashuk}|הלכתי לאיבוד. {halachti leibud}|אפשר ללכת ברגל? {efshar lalechet baregel}|שמאלה או ימינה? {smola o yamina}#שמאלה {smola}|ימינה {yamina}|קרוב {karov}#אפשר לעזור לך? {efshar laazor lach}#כן, הלכתי לאיבוד. {ken, halachti leibud}#לאן את הולכת? {lean at holechet}#אני הולכת לשוק. {ani holechet lashuk}#ישר ואז שמאלה. {yashar veaz smola}#זה רחוק? {ze rachok}#לא, זה קרוב. {lo, ze karov}#תודה רבה! {toda raba}
+אני רעבה. {ani reeva}|מים, בבקשה. {mayim, bevakasha}|אני לא אוכלת בשר. {ani lo ochelet basar}|זה היה טעים מאוד! {ze haya taim meod}#מרק {marak}|דג {dag}|מים {mayim}#ערב טוב! מה תרצי? {erev tov! ma tirtzi}#דג, בבקשה. {dag, bevakasha}#ומה לשתות? {uma lishtot}#מים, בבקשה. {mayim, bevakasha}#טעים? {taim}#טעים מאוד! {taim meod}#את רוצה עוד? {at rotza od}#לא תודה, אני שבעה. {lo toda, ani sveea}
+יש לכם חדר? {yesh lachem cheder}|איפה החדר שלי? {eifo hacheder sheli}|מתי ארוחת הבוקר? {matai aruchat haboker}|את המפתח, בבקשה. {et hamafteach, bevakasha}#חדר {cheder}|לילה {layla}|מפתח {mafteach}#ברוכה הבאה! {brucha habaa}#ערב טוב, יש לכם חדר? {erev tov, yesh lachem cheder}#כן. כמה לילות? {ken. kama leilot}#שני לילות. {shnei leilot}#הנה המפתח. {hine hamafteach}#איפה החדר? {eifo hacheder}#למעלה. לילה טוב! {lemaala. layla tov}#לילה טוב! {layla tov}
+[מה] זה? {[ma] ze}|[מי] אתה? {[mi] ata}|[איפה] השוק? {[eifo] hashuk}|[מתי] הולכים? {[matai] holchim}|[למה] אתה פה? {[lama] ata po}|[כמה] זה עולה? {[kama] ze ole}
+אחת {achat}|שתיים {shtayim}|שלוש {shalosh}|ארבע {arba}|חמש {chamesh}|שש {shesh}|שבע {sheva}|שמונה {shmone}|תשע {tesha}|עשר {eser}|מאה {mea}
+שתיתי קפה. {shatiti kafe}|אני שותה קפה. {ani shote kafe}|אני אשתה קפה. {ani eshte kafe}|הלכתי לשוק. {halachti lashuk}|אני הולך לשוק. {ani holech lashuk}|אני אלך לשוק. {ani elech lashuk}|קראתי ספר. {karati sefer}|אני קורא ספר. {ani kore sefer}|אני אקרא ספר. {ani ekra sefer}
+`, {"price": "10셰켈"});

@@ -133,6 +133,41 @@ amo|사랑|Amo estas bela.|사랑은 아름다워요.
 kial|왜|Kial vi ridas?|왜 웃어요?
 kiu|누구|Kiu vi estas?|누구세요?
 kiam|언제|Kiam vi iras?|언제 가요?
+familio|가족|Jen mia familio.|우리 가족이에요.
+viro|남자|La viro laboras.|남자가 일해요.
+virino|여자|La virino legas libron.|여자가 책을 읽어요.
+instruisto|선생님|Mi estas instruisto.|저는 선생님이에요.
+kuracisto|의사|Mi bezonas kuraciston.|의사가 필요해요.
+flava|노란|flava floro|노란 꽃
+malnova|오래된|malnova libro|오래된 책
+longa|긴|La rivero estas longa.|강이 길어요.
+facila|쉬운|Tio estas facila.|쉬워요.
+malfacila|어려운|Tio estas malfacila.|어려워요.
+multekosta|비싼|Tio estas tro multekosta.|너무 비싸요.
+feliĉa|행복한|Mi estas feliĉa.|저는 행복해요.
+laca|피곤한|Mi estas laca.|저는 피곤해요.
+malsata|배고픈|Mi estas malsata.|배고파요.
+viando|고기|Mi ne manĝas viandon.|저는 고기를 안 먹어요.
+rizo|밥, 쌀|Mi manĝas rizon.|저는 밥을 먹어요.
+teo|차|Unu teon, mi petas.|차 한 잔 주세요.
+sukero|설탕|Sen sukero, mi petas.|설탕은 빼 주세요.
+neĝo|겨울 눈|La neĝo estas blanka.|눈이 하얘요.
+fajro|불|La fajro estas varmega.|불이 뜨거워요.
+rivero|강|La rivero estas bela.|강이 아름다워요.
+arbaro|숲|La arbaro estas verda.|숲이 초록색이에요.
+ĉevalo|말, 동물|La ĉevalo kuras.|말이 뛰어요.
+ĉambro|방|La ĉambro estas granda.|방이 커요.
+ŝlosilo|열쇠|Kie estas la ŝlosilo?|열쇠가 어디 있어요?
+fenestro|창문|La fenestro estas malfermita.|창문이 열려 있어요.
+bazaro|시장|Mi iras al la bazaro.|저는 시장에 가요.
+mono|돈|Mi ne havas monon.|돈이 없어요.
+tempo|시간|Mi ne havas tempon.|시간이 없어요.
+dormi|자다|Mi volas dormi.|자고 싶어요.
+trinki|마시다|Mi volas trinki akvon.|물을 마시고 싶어요.
+sonĝo|꿈|La sonĝo estas bela.|꿈이 아름다워요.
+piedo|발|Mia piedo doloras.|발이 아파요.
+atendi|기다리다|Atendu, mi petas.|기다려 주세요.
+kune|함께|Ni iru kune!|함께 가요!
 `);
 window.FUN_TALK(`
 P Unu kafon, mi petas.|Kiom ĝi kostas?|Ĉu mi povas pagi per karto?|Kion vi rekomendas?|Tre bongusta!|La kalkulon, mi petas.
@@ -260,3 +295,12 @@ w ___ estas la kastelo? | 성은 어디예요? | Kie | 어디
 w Mi volas akvo___. | 물을 원해요. | n | ~을 = -n
 w ___ mi povas eniri? | 들어가도 돼요? | Ĉu | 질문 = ĉu
 `);
+window.FUN_PLUS("eo", `
+Kiom ĝi kostas?|Ĝi estas tro multekosta.|Ĉu ĝi estas freŝa?|Mi prenas ĉi tiun.#pomoj|pano|multekosta#Bonan matenon! Kion vi serĉas?#Mi serĉas pomojn.#Ĉi tiuj pomoj estas tre dolĉaj.#Kiom ili kostas?#Kvin pomoj por dek eŭroj.#Iom multekoste.#Do mi donos al vi ses!#Bone, mi prenas ilin!
+Kie estas la bazaro?|Mi perdiĝis.|Ĉu mi povas iri piede?|Maldekstren aŭ dekstren?#maldekstre|dekstre|proksime#Ĉu mi povas helpi vin?#Jes, mi perdiĝis.#Kien vi iras?#Mi iras al la bazaro.#Rekte kaj poste maldekstren.#Ĉu ĝi estas malproksima?#Ne, ĝi estas proksima.#Multan dankon!
+Mi malsatas.|Akvon, mi petas.|Mi ne manĝas viandon.|Ĝi estis bongusta!#supo|fiŝo|akvo#Bonan vesperon! Kion vi deziras?#Fiŝon, mi petas.#Kaj por trinki?#Akvon, mi petas.#Ĉu bongustas?#Tre bongusta!#Ĉu vi volas pli?#Ne, dankon, mi estas sata.
+Ĉu vi havas ĉambron?|Kie estas mia ĉambro?|Kiam estas la matenmanĝo?|La ŝlosilon, mi petas.#ĉambro|nokto|ŝlosilo#Bonvenon!#Bonan vesperon, ĉu vi havas ĉambron?#Jes. Kiom da noktoj?#Du noktojn.#Jen la ŝlosilo.#Kie estas la ĉambro?#Supre. Bonan nokton!#Bonan nokton!
+[Kio] estas ĉi tio?|[Kiu] vi estas?|[Kie] estas la bazaro?|[Kiam] ni iros?|[Kial] vi estas ĉi tie?|[Kiom] ĝi kostas?
+unu|du|tri|kvar|kvin|ses|sep|ok|naŭ|dek|cent
+Mi trinkis kafon.|Mi trinkas kafon.|Mi trinkos kafon.|Mi iris al la bazaro.|Mi iras al la bazaro.|Mi iros al la bazaro.|Mi legis libron.|Mi legas libron.|Mi legos libron.
+`, {"price": "10유로"});

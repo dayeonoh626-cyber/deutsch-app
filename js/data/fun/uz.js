@@ -133,6 +133,39 @@ sevgi|사랑|Sevgi go'zal.|사랑은 아름다워요.
 nega|왜|Nega kulyapsan?|왜 웃어요?
 kim|누구|Sen kimsan?|누구세요?
 qachon|언제|Qachon ketasan?|언제 가요?
+oila|가족|Bu mening oilam.|우리 가족이에요.
+erkak|남자|Erkak ishlayapti.|남자가 일해요.
+ayol|여자|Ayol kitob o'qiyapti.|여자가 책을 읽어요.
+o'qituvchi|선생님|Men o'qituvchiman.|저는 선생님이에요.
+shifokor|의사|Menga shifokor kerak.|의사가 필요해요.
+sariq|노란|sariq gul|노란 꽃
+eski|오래된|eski kitob|오래된 책
+uzun|긴|Daryo uzun.|강이 길어요.
+oson|쉬운|Bu oson.|쉬워요.
+qiyin|어려운|Bu qiyin.|어려워요.
+qimmat|비싼|Juda qimmat.|너무 비싸요.
+baxtli|행복한|Men baxtliman.|저는 행복해요.
+charchagan|피곤한|Men charchadim.|저는 피곤해요.
+och|배고픈|Qornim och.|배고파요.
+go'sht|고기|Men go'sht yemayman.|저는 고기를 안 먹어요.
+guruch|밥, 쌀|Men guruch yeyman.|저는 밥을 먹어요.
+shakar|설탕|Shakarsiz bering.|설탕은 빼 주세요.
+qor|겨울 눈|Qor oq.|눈이 하얘요.
+olov|불|Olov issiq.|불이 뜨거워요.
+daryo|강|Daryo chiroyli.|강이 아름다워요.
+o'rmon|숲|O'rmon yashil.|숲이 초록색이에요.
+xona|방|Xona katta.|방이 커요.
+kalit|열쇠|Kalit qayerda?|열쇠가 어디 있어요?
+deraza|창문|Deraza ochiq.|창문이 열려 있어요.
+pul|돈|Pulim yo'q.|돈이 없어요.
+vaqt|시간|Vaqtim yo'q.|시간이 없어요.
+uxlamoq|자다|Uxlamoqchiman.|자고 싶어요.
+ichmoq|마시다|Suv ichmoqchiman.|물을 마시고 싶어요.
+tush|꿈|Tush chiroyli.|꿈이 아름다워요.
+tinchlik|평화|Men tinchlik istayman.|평화를 원해요.
+oyoq|발|Oyog'im og'riyapti.|발이 아파요.
+kutmoq|기다리다|Kutib turing.|기다려 주세요.
+birga|함께|Birga boramiz!|함께 가요!
 `);
 window.FUN_TALK(`
 P Bitta kofe, iltimos.|Qancha turadi?|Karta bilan to'lasam bo'ladimi?|Nima mazali?|Juda mazali!|Hisobni bering, iltimos.
@@ -258,3 +291,12 @@ w Ikkita non, ___. | 빵 두 개 부탁해요. | iltimos | 부탁
 w Bozor ___? | 시장이 어디예요? | qayerda | 어디
 w Kirsam ___? | 들어가도 돼요? | bo'ladimi | 해도 되나
 `);
+window.FUN_PLUS("uz", `
+Qancha turadi?|Juda qimmat.|Yangimi?|Buni olaman.#olma|non|qimmat#Salom! Nima qidiryapsiz?#Olma qidiryapman.#Bu olmalar juda shirin.#Qancha turadi?#Beshta olma o'n ming so'm.#Bir oz qimmat.#Unda oltita beraman!#Xo'p, olaman!
+Bozor qayerda?|Adashib qoldim.|Piyoda borsa bo'ladimi?|Chapgami, o'nggami?#chap|o'ng|yaqin#Yordam beraymi?#Ha, adashib qoldim.#Qayerga borasiz?#Bozorga boraman.#To'g'ri boring, keyin chapga.#Uzoqmi?#Yo'q, yaqin.#Katta rahmat!
+Qornim och.|Suv bering.|Men go'sht yemayman.|Juda mazali edi!#sho'rva|baliq|suv#Xush kelibsiz! Nima yeysiz?#Baliq bering, iltimos.#Nima ichasiz?#Suv bering, iltimos.#Mazalimi?#Juda mazali!#Yana olasizmi?#Yo'q, rahmat, to'ydim.
+Bo'sh xona bormi?|Xonam qayerda?|Nonushta soat nechada?|Kalitni bering.#xona|kecha|kalit#Xush kelibsiz!#Salom, bo'sh xona bormi?#Bor. Necha kecha?#Ikki kecha.#Mana kalit.#Xona qayerda?#Yuqorida. Xayrli tun!#Xayrli tun!
+Bu [nima]?|Siz [kimsiz]?|Bozor [qayerda]?|Biz [qachon] boramiz?|[Nega] bu yerdasiz?|Bu [qancha] turadi?
+bir|ikki|uch|to'rt|besh|olti|yetti|sakkiz|to'qqiz|o'n|yuz
+Kofe ichdim.|Kofe ichyapman.|Kofe ichmoqchiman.|Bozorga bordim.|Bozorga ketyapman.|Bozorga bormoqchiman.|Kitob o'qidim.|Kitob o'qiyapman.|Kitob o'qimoqchiman.
+`, {"price": "만 숨", "fresh": "새로 들어온 거예요?"});

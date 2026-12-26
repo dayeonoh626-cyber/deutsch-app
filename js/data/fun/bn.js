@@ -131,6 +131,39 @@ window.FUN_VOCAB(`
 কেন|왜|তুমি হাসছ কেন? {tumi hashchho keno}|왜 웃어요?|keno
 কে|누구|আপনি কে? {apni ke}|누구세요?|ke
 কখন|언제|আপনি কখন যাবেন? {apni kokhon jaben}|언제 가요?|kokhon
+পরিবার|가족|এটা আমার পরিবার। {eta amar poribar}|우리 가족이에요.|poribar
+পুরুষ|남자|পুরুষটি কাজ করে। {purushti kaj kore}|남자가 일해요.|purush
+মহিলা|여자|মহিলাটি বই পড়ে। {mohilati boi pore}|여자가 책을 읽어요.|mohila
+শিক্ষক|선생님|আমি শিক্ষক। {ami shikkhok}|저는 선생님이에요.|shikkhok
+ডাক্তার|의사|আমার ডাক্তার দরকার। {amar daktar dorkar}|의사가 필요해요.|daktar
+হলুদ|노란|হলুদ ফুল {holud ful}|노란 꽃|holud
+পুরনো|오래된|পুরনো বই {purono boi}|오래된 책|purono
+লম্বা|긴|নদীটা লম্বা। {nodita lomba}|강이 길어요.|lomba
+সহজ|쉬운|এটা সহজ। {eta shohoj}|쉬워요.|shohoj
+কঠিন|어려운|এটা কঠিন। {eta kothin}|어려워요.|kothin
+দামি|비싼|এটা খুব দামি। {eta khub dami}|너무 비싸요.|dami
+খুশি|행복한|আমি খুশি। {ami khushi}|저는 행복해요.|khushi
+ক্লান্ত|피곤한|আমি ক্লান্ত। {ami klanto}|저는 피곤해요.|klanto
+খিদে|배고픈|আমার খিদে পেয়েছে। {amar khide peyechhe}|배고파요.|khide
+মাংস|고기|আমি মাংস খাই না। {ami mangsho khai na}|저는 고기를 안 먹어요.|mangsho
+চিনি|설탕|চিনি ছাড়া দিন। {chini chhara din}|설탕은 빼 주세요.|chini
+তুষার|겨울 눈|তুষার সাদা। {tushar shada}|눈이 하얘요.|tushar
+আগুন|불|আগুন গরম। {agun gorom}|불이 뜨거워요.|agun
+বন|숲|বন সবুজ। {bon shobuj}|숲이 초록색이에요.|bon
+ঘোড়া|말, 동물|ঘোড়া দৌড়ায়। {ghora douray}|말이 뛰어요.|ghora
+ঘর|방|ঘরটা বড়। {ghorta boro}|방이 커요.|ghor
+চাবি|열쇠|চাবি কোথায়? {chabi kothay}|열쇠가 어디 있어요?|chabi
+জানালা|창문|জানালা খোলা। {janala khola}|창문이 열려 있어요.|janala
+বাজার|시장|আমি বাজারে যাই। {ami bajare jai}|저는 시장에 가요.|bajar
+টাকা|돈|আমার টাকা নেই। {amar taka nei}|돈이 없어요.|taka
+সময়|시간|আমার সময় নেই। {amar shomoy nei}|시간이 없어요.|shomoy
+ঘুমানো|자다|আমি ঘুমাতে চাই। {ami ghumate chai}|자고 싶어요.|ghumano
+পান করা|마시다|আমি পানি পান করতে চাই। {ami pani pan korte chai}|물을 마시고 싶어요.|pan kora
+স্বপ্ন|꿈|স্বপ্নটা সুন্দর। {shopnota shundor}|꿈이 아름다워요.|shopno
+শান্তি|평화|আমি শান্তি চাই। {ami shanti chai}|평화를 원해요.|shanti
+পা|발|আমার পা ব্যথা করছে। {amar pa betha korchhe}|발이 아파요.|pa
+অপেক্ষা করা|기다리다|একটু অপেক্ষা করুন। {ektu opekkha korun}|기다려 주세요.|opekkha kora
+একসাথে|함께|চলুন একসাথে যাই! {cholun ekshathe jai}|함께 가요!|ekshathe
 `);
 window.FUN_TALK(`
 P এক কাপ কফি দিন। {ek kap kofi din}|কত দাম? {koto dam}|কার্ডে দেওয়া যাবে? {karde deoya jabe}|এখানে কী ভালো? {ekhane ki bhalo}|খুব মজা! {khub moja}|বিলটা দিন। {bilta din}
@@ -258,3 +291,12 @@ w ek kap kofi ___ | 커피 한 잔 주세요. | din ; দিন | 주세요
 w bajar ___? | 시장은 어디예요? | kothay ; কোথায় | 어디
 w ami jol ___ | 저는 물을 원해요. | chai ; চাই | 원하다
 `);
+window.FUN_PLUS("bn", `
+এটার দাম কত? {etar dam koto}|এটা খুব দামি। {eta khub dami}|এটা কি তাজা? {eta ki taja}|আমি এটা নেব। {ami eta nebo}#আপেল {apel}|রুটি {ruti}|দামি {dami}#আসুন! কী খুঁজছেন? {ashun! ki khujchhen}#আপেল খুঁজছি। {apel khujchhi}#এই আপেলগুলো খুব মিষ্টি। {ei apelgulo khub mishti}#দাম কত? {dam koto}#পাঁচটা একশো টাকা। {pachta eksho taka}#একটু দামি। {ektu dami}#তাহলে ছয়টা দেব! {tahole chhoyta debo}#ঠিক আছে, নেব! {thik achhe, nebo}
+বাজার কোথায়? {bajar kothay}|আমি পথ হারিয়েছি। {ami poth hariyechhi}|হেঁটে যাওয়া যায়? {hete jaoa jay}|বাঁয়ে না ডানে? {baye na dane}#বাঁয়ে {baye}|ডানে {dane}|কাছে {kachhe}#সাহায্য করতে পারি? {shahajjo korte pari}#হ্যাঁ, আমি পথ হারিয়েছি। {hæ, ami poth hariyechhi}#কোথায় যাচ্ছেন? {kothay jachchhen}#বাজারে যাচ্ছি। {bajare jachchhi}#সোজা যান, তারপর বাঁয়ে। {shoja jan, tarpor baye}#দূরে? {dure}#না, কাছে। {na, kachhe}#অনেক ধন্যবাদ! {onek dhonnobad}
+আমার খিদে পেয়েছে। {amar khide peyechhe}|পানি দিন। {pani din}|আমি মাংস খাই না। {ami mangsho khai na}|খুব মজা ছিল! {khub moja chhilo}#স্যুপ {sup}|মাছ {machh}|পানি {pani}#আসুন! কী খাবেন? {ashun! ki khaben}#মাছ দিন। {machh din}#আর কী পান করবেন? {ar ki pan korben}#পানি দিন। {pani din}#মজা হয়েছে? {moja hoyechhe}#খুব মজা! {khub moja}#আরও নেবেন? {aro neben}#না, ধন্যবাদ, পেট ভরে গেছে। {na, dhonnobad, pet bhore gechhe}
+ঘর খালি আছে? {ghor khali achhe}|আমার ঘর কোথায়? {amar ghor kothay}|নাশতা কখন? {nashta kokhon}|চাবিটা দিন। {chabita din}#ঘর {ghor}|রাত {rat}|চাবি {chabi}#স্বাগতম! {shagotom}#নমস্কার, ঘর খালি আছে? {nomoshkar, ghor khali achhe}#আছে। কয় রাত? {achhe. koy rat}#দুই রাত। {dui rat}#এই নিন চাবি। {ei nin chabi}#ঘরটা কোথায়? {ghorta kothay}#উপরে। শুভ রাত্রি! {upore. shubho ratri}#শুভ রাত্রি! {shubho ratri}
+এটা [কী]? {eta [ki]}|আপনি [কে]? {apni [ke]}|বাজার [কোথায়]? {bajar [kothay]}|আমরা [কখন] যাব? {amra [kokhon] jabo}|আপনি এখানে [কেন]? {apni ekhane [keno]}|এটার দাম [কত]? {etar dam [koto]}
+এক {ek}|দুই {dui}|তিন {tin}|চার {char}|পাঁচ {pach}|ছয় {chhoy}|সাত {shat}|আট {at}|নয় {noy}|দশ {dosh}|একশো {eksho}
+আমি কফি খেয়েছি। {ami kofi kheyechhi}|আমি কফি খাই। {ami kofi khai}|আমি কফি খাব। {ami kofi khabo}|আমি বাজারে গিয়েছি। {ami bajare giyechhi}|আমি বাজারে যাই। {ami bajare jai}|আমি বাজারে যাব। {ami bajare jabo}|আমি বই পড়েছি। {ami boi porechhi}|আমি বই পড়ি। {ami boi pori}|আমি বই পড়ব। {ami boi porbo}
+`, {"price": "100타카"});

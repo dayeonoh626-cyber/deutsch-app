@@ -148,6 +148,39 @@ upendo|사랑|Upendo ni mzuri.|사랑은 아름다워요.
 kwa nini|왜|Kwa nini unacheka?|왜 웃어요?
 nani|누구|Wewe ni nani?|누구세요?
 lini|언제|Unaenda lini?|언제 가요?
+familia|가족|Hii ni familia yangu.|우리 가족이에요.
+mwanamume|남자|Mwanamume anafanya kazi.|남자가 일해요.
+mwanamke|여자|Mwanamke anasoma kitabu.|여자가 책을 읽어요.
+mwalimu|선생님|Mimi ni mwalimu.|저는 선생님이에요.
+daktari|의사|Ninahitaji daktari.|의사가 필요해요.
+njano|노란|ua la njano|노란 꽃
+-zee|오래된|mti mzee|오래된 나무
+-refu|긴|Mto ni mrefu.|강이 길어요.
+rahisi|쉬운|Ni rahisi.|쉬워요.
+-gumu|어려운|Ni ngumu.|어려워요.
+ghali|비싼|Ni ghali sana.|너무 비싸요.
+furaha|행복한|Nina furaha.|저는 행복해요.
+kuchoka|피곤한|Nimechoka.|저는 피곤해요.
+nyama|고기|Sili nyama.|저는 고기를 안 먹어요.
+wali|밥, 쌀|Ninakula wali.|저는 밥을 먹어요.
+sukari|설탕|Bila sukari, tafadhali.|설탕은 빼 주세요.
+theluji|겨울 눈|Theluji ni nyeupe.|눈이 하얘요.
+mto|강|Mto ni mzuri.|강이 아름다워요.
+msitu|숲|Msitu ni wa kijani.|숲이 초록색이에요.
+farasi|말, 동물|Farasi anakimbia.|말이 뛰어요.
+chumba|방|Chumba ni kikubwa.|방이 커요.
+ufunguo|열쇠|Ufunguo uko wapi?|열쇠가 어디 있어요?
+dirisha|창문|Dirisha liko wazi.|창문이 열려 있어요.
+soko|시장|Ninaenda sokoni.|저는 시장에 가요.
+pesa|돈|Sina pesa.|돈이 없어요.
+wakati|시간|Sina wakati.|시간이 없어요.
+kulala|자다|Ninataka kulala.|자고 싶어요.
+kunywa|마시다|Ninataka kunywa maji.|물을 마시고 싶어요.
+ndoto|꿈|Ndoto ni nzuri.|꿈이 아름다워요.
+amani|평화|Ninataka amani.|평화를 원해요.
+mguu|발|Mguu unaniuma.|발이 아파요.
+kusubiri|기다리다|Subiri, tafadhali.|기다려 주세요.
+pamoja|함께|Twende pamoja!|함께 가요!
 `);
 window.FUN_TALK(`
 P Naomba kahawa moja.|Ni bei gani?|Naweza kulipa kwa kadi?|Unapendekeza nini?|Tamu sana!|Naomba bili.
@@ -298,3 +331,12 @@ w ___ chai. | 차 주세요. | Naomba | 부탁해요
 w Choo kiko ___? | 화장실은 어디예요? | wapi | 어디
 w ___ kuingia? | 들어가도 돼요? | Naweza | 할 수 있나
 `);
+window.FUN_PLUS("sw", `
+Ni bei gani?|Ni ghali sana.|Ni freshi?|Nitachukua hii.#tofaa|mkate|ghali#Karibu! Unatafuta nini?#Ninatafuta matofaa.#Matofaa haya ni matamu sana.#Ni bei gani?#Matano kwa shilingi elfu moja.#Ni ghali kidogo.#Basi nitakupa sita!#Sawa, nitachukua!
+Soko liko wapi?|Nimepotea.|Ninaweza kutembea?|Kushoto au kulia?#kushoto|kulia|karibu#Nikusaidie?#Ndiyo, nimepotea.#Unaenda wapi?#Ninaenda sokoni.#Nenda moja kwa moja, kisha kushoto.#Ni mbali?#Hapana, ni karibu.#Asante sana!
+Nina njaa.|Naomba maji.|Sili nyama.|Kilikuwa kitamu sana!#supu|samaki|maji#Karibu! Utakula nini?#Naomba samaki.#Utakunywa nini?#Naomba maji.#Chakula ni kitamu?#Ni kitamu sana!#Uongezewe?#Hapana, asante, nimeshiba.
+Kuna chumba?|Chumba changu kiko wapi?|Kifungua kinywa ni saa ngapi?|Naomba ufunguo.#chumba|usiku|ufunguo#Karibu sana!#Habari, kuna chumba?#Ndiyo. Siku ngapi?#Siku mbili.#Ufunguo huu hapa.#Chumba kiko wapi?#Kiko juu. Lala salama!#Lala salama!
+Hii ni [nini]?|Wewe ni [nani]?|Soko liko [wapi]?|Tutaenda [lini]?|[Kwa nini] uko hapa?|Ni [bei gani]?
+moja|mbili|tatu|nne|tano|sita|saba|nane|tisa|kumi|mia
+Nilikunywa kahawa.|Ninakunywa kahawa.|Nitakunywa kahawa.|Nilienda sokoni.|Ninaenda sokoni.|Nitaenda sokoni.|Nilisoma kitabu.|Ninasoma kitabu.|Nitasoma kitabu.
+`, {"price": "천 실링"});

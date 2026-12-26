@@ -134,6 +134,42 @@ amor|사랑|O amor é bonito.|사랑은 아름다워요.
 porque|왜|Porque é que ris?|왜 웃어요?
 quem|누구|Quem és tu?|누구세요?
 quando|언제|Quando vais?|언제 가요?
+família|가족|Esta é a minha família.|우리 가족이에요.
+homem|남자|O homem trabalha.|남자가 일해요.
+mulher|여자|A mulher lê um livro.|여자가 책을 읽어요.
+professor|선생님|Sou professor.|저는 선생님이에요.
+médico|의사|Preciso de um médico.|의사가 필요해요.
+amarelo|노란|um chapéu amarelo|노란 모자
+velho|오래된|um livro velho|오래된 책
+comprido|긴|O rio é comprido.|강이 길어요.
+fácil|쉬운|É fácil.|쉬워요.
+difícil|어려운|É difícil.|어려워요.
+caro|비싼|É muito caro.|너무 비싸요.
+feliz|행복한|Sou feliz.|저는 행복해요.
+cansado|피곤한|Estou cansado.|저는 피곤해요.
+com fome|배고픈|Estou com fome.|배고파요.
+carne|고기|Não como carne.|저는 고기를 안 먹어요.
+arroz|밥, 쌀|Como arroz.|저는 밥을 먹어요.
+chá|차|Um chá, por favor.|차 한 잔 주세요.
+açúcar|설탕|Sem açúcar, por favor.|설탕은 빼 주세요.
+neve|겨울 눈|A neve é branca.|눈이 하얘요.
+fogo|불|O fogo é quente.|불이 뜨거워요.
+rio|강|O rio é bonito.|강이 아름다워요.
+floresta|숲|A floresta é verde.|숲이 초록색이에요.
+cavalo|말, 동물|O cavalo corre.|말이 뛰어요.
+quarto|방|O quarto é grande.|방이 커요.
+chave|열쇠|Onde está a chave?|열쇠가 어디 있어요?
+janela|창문|A janela está aberta.|창문이 열려 있어요.
+mercado|시장|Vou ao mercado.|저는 시장에 가요.
+dinheiro|돈|Não tenho dinheiro.|돈이 없어요.
+tempo|시간|Não tenho tempo.|시간이 없어요.
+dormir|자다|Quero dormir.|자고 싶어요.
+beber|마시다|Quero beber água.|물을 마시고 싶어요.
+sonho|꿈|O sonho é bonito.|꿈이 아름다워요.
+paz|평화|Quero paz.|평화를 원해요.
+pé|발|Dói-me o pé.|발이 아파요.
+esperar|기다리다|Espere, por favor.|기다려 주세요.
+juntos|함께|Vamos juntos!|함께 가요!
 `);
 window.FUN_TALK(`
 P Um café, por favor.|Quanto custa?|Posso pagar com cartão?|O que recomenda?|Que delícia!|A conta, por favor.
@@ -260,3 +296,12 @@ w ___ um café, por favor. | 커피 한 잔 주세요. (공손하게) | Queria |
 w Dois bilhetes, por ___. | 표 두 장 주세요. | favor | 주세요
 w ___ pagar com cartão? | 카드로 내도 돼요? | Posso | 해도 되나
 `);
+window.FUN_PLUS("pt", `
+Quanto custa?|É muito caro.|É fresco?|Levo este.#maçãs|pão|caro#Bom dia! O que procura?#Procuro maçãs.#Estas maçãs são muito doces.#Quanto custam?#Cinco maçãs, dez euros.#É um pouco caro.#Então dou-lhe seis!#Está bem, levo!
+Onde é o mercado?|Estou perdido.|Posso ir a pé?|À esquerda ou à direita?#esquerda|direita|perto#Posso ajudar?#Sim, estou perdida.#Para onde vai?#Vou ao mercado.#Sempre em frente e depois à esquerda.#É longe?#Não, é perto.#Muito obrigada!
+Tenho fome.|Água, por favor.|Não como carne.|Estava delicioso!#sopa|peixe|água#Boa noite! O que deseja?#Peixe, por favor.#E para beber?#Água, por favor.#Está bom?#Está delicioso!#Quer mais?#Não, obrigada, estou cheia.
+Tem um quarto?|Onde é o meu quarto?|A que horas é o pequeno-almoço?|A chave, por favor.#quarto|noite|chave#Bem-vinda!#Boa noite, tem um quarto?#Sim. Quantas noites?#Duas noites.#Aqui está a chave.#Onde é o quarto?#No andar de cima. Boa noite!#Boa noite!
+[O que] é isto?|[Quem] és tu?|[Onde] é o mercado?|[Quando] vamos?|[Porque] estás aqui?|[Quanto] custa?
+um|dois|três|quatro|cinco|seis|sete|oito|nove|dez|cem
+Bebi um café.|Bebo um café.|Vou beber um café.|Fui ao mercado.|Vou ao mercado.|Irei ao mercado.|Li um livro.|Leio um livro.|Vou ler um livro.
+`, {"price": "10유로"});

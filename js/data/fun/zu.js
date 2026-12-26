@@ -126,6 +126,41 @@ uthando|사랑|Uthando luhle.|사랑은 아름다워요.
 kungani|왜|Kungani uhleka?|왜 웃어요?
 ubani|누구|Ungubani?|누구세요?
 nini|언제|Uhamba nini?|언제 가요?
+indoda|남자|Indoda iyasebenza.|남자가 일해요.
+owesifazane|여자|Owesifazane ufunda incwadi.|여자가 책을 읽어요.
+uthisha|선생님|Ngiwuthisha.|저는 선생님이에요.
+udokotela|의사|Ngidinga udokotela.|의사가 필요해요.
+phuzi|노란|imbali ephuzi|노란 꽃
+-dala|오래된|incwadi endala|오래된 책
+-de|긴|Umfula mude.|강이 길어요.
+lula|쉬운|Kulula.|쉬워요.
+nzima|어려운|Kunzima.|어려워요.
+-bizayo|비싼|Kuyabiza kakhulu.|너무 비싸요.
+-jabulile|행복한|Ngijabulile.|저는 행복해요.
+-khathele|피곤한|Ngikhathele.|저는 피곤해요.
+-lambile|배고픈|Ngilambile.|배고파요.
+inyama|고기|Angiyidli inyama.|저는 고기를 안 먹어요.
+irayisi|밥, 쌀|Ngidla irayisi.|저는 밥을 먹어요.
+itiye|차|Ngicela itiye.|차 한 잔 주세요.
+ushukela|설탕|Ngicela ungafaki ushukela.|설탕은 빼 주세요.
+iqhwa|겨울 눈|Iqhwa limhlophe.|눈이 하얘요.
+umlilo|불|Umlilo uyashisa.|불이 뜨거워요.
+umfula|강|Umfula muhle.|강이 아름다워요.
+ihlathi|숲|Ihlathi liluhlaza.|숲이 초록색이에요.
+ihhashi|말, 동물|Ihhashi liyagijima.|말이 뛰어요.
+igumbi|방|Igumbi likhulu.|방이 커요.
+ukhiye|열쇠|Uphi ukhiye?|열쇠가 어디 있어요?
+ifasitela|창문|Ifasitela livuliwe.|창문이 열려 있어요.
+imakethe|시장|Ngiya emakethe.|저는 시장에 가요.
+imali|돈|Anginayo imali.|돈이 없어요.
+isikhathi|시간|Anginaso isikhathi.|시간이 없어요.
+ukulala|자다|Ngifuna ukulala.|자고 싶어요.
+ukuphuza|마시다|Ngifuna ukuphuza amanzi.|물을 마시고 싶어요.
+iphupho|꿈|Iphupho lihle.|꿈이 아름다워요.
+ukuthula|평화|Ngifuna ukuthula.|평화를 원해요.
+unyawo|발|Unyawo lwami lubuhlungu.|발이 아파요.
+ukulinda|기다리다|Ngicela ulinde.|기다려 주세요.
+ndawonye|함께|Asihambe ndawonye!|함께 가요!
 `);
 window.FUN_TALK(`
 P Ngicela ikhofi.|Yimalini?|Ngingakhokha ngekhadi?|Yini emnandi lapha?|Kumnandi!|Ngicela ukukhokha.
@@ -251,3 +286,12 @@ w Ngi___ itiye. | 차 주세요. | cela | 부탁하다
 w Yi___? | 얼마예요? | malini | 돈 = imali
 w Hamba ___ | 잘 가 | kahle | 잘, 좋게
 `);
+window.FUN_PLUS("zu", `
+Yimalini?|Kuyabiza kakhulu.|Kusha?|Ngizothatha lokhu.#ama-apula|isinkwa|kuyabiza#Sawubona! Ufunani?#Ngifuna ama-apula.#Lawa ma-apula amnandi kakhulu.#Yimalini?#Amahlanu ngamarandi ayishumi.#Kuyabiza kancane.#Ngizokunika ayisithupha!#Kulungile, ngizowathatha!
+Iphi imakethe?|Ngilahlekile.|Ngingahamba ngezinyawo?|Kwesobunxele noma kwesokudla?#kwesobunxele|kwesokudla|eduze#Ngingakusiza?#Yebo, ngilahlekile.#Uyaphi?#Ngiya emakethe.#Hamba uqonde, bese uya kwesobunxele.#Kukude?#Cha, kuseduze.#Ngiyabonga kakhulu!
+Ngilambile.|Ngicela amanzi.|Angiyidli inyama.|Bekumnandi kakhulu!#isobho|inhlanzi|amanzi#Sawubona! Uzodlani?#Ngicela inhlanzi.#Uzophuzani?#Ngicela amanzi.#Kumnandi?#Kumnandi kakhulu!#Ufuna okunye?#Cha, ngiyabonga, ngisuthi.
+Ninalo igumbi?|Liphi igumbi lami?|Ibhulakufesi inini?|Ngicela ukhiye.#igumbi|ubusuku|ukhiye#Siyakwamukela!#Sawubona, ninalo igumbi?#Yebo. Ubusuku obungaki?#Ubusuku obubili.#Nangu ukhiye.#Liphi igumbi?#Phezulu. Ulale kahle!#Ulale kahle!
+[Yini] le?|[Ungubani] wena?|[Iphi] imakethe?|Sihamba [nini]?|[Kungani] ulapha?|[Yimalini] lokhu?
+kunye|kubili|kuthathu|kune|kuhlanu|isithupha|isikhombisa|isishiyagalombili|isishiyagalolunye|ishumi|ikhulu
+Ngiphuze ikhofi.|Ngiphuza ikhofi.|Ngizophuza ikhofi.|Ngiye emakethe.|Ngiya emakethe.|Ngizoya emakethe.|Ngifunde incwadi.|Ngifunda incwadi.|Ngizofunda incwadi.
+`, {"price": "10랜드", "dear": "비싸요"});

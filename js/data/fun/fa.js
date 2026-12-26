@@ -132,6 +132,40 @@ window.FUN_VOCAB(`
 چرا|왜|چرا می‌خندی؟ {chera mikhandi}|왜 웃어요?|chera
 کی (چه کسی)|누구|تو کی هستی؟ {to ki hasti}|누구세요?|ki
 چه وقت|언제|چه وقت می‌روی؟ {che vaght miravi}|언제 가요?|che vaght
+خانواده|가족|این خانوادهٔ من است. {in khânevâde-ye man ast}|우리 가족이에요.|khânevâde
+مرد|남자|مرد کار می‌کند. {mard kâr mikonad}|남자가 일해요.|mard
+زن|여자|زن کتاب می‌خواند. {zan ketâb mikhânad}|여자가 책을 읽어요.|zan
+معلم|선생님|من معلم هستم. {man mo'allem hastam}|저는 선생님이에요.|mo'allem
+دکتر|의사|من به دکتر نیاز دارم. {man be doktor niyâz dâram}|의사가 필요해요.|doktor
+زرد|노란|گل زرد {gol-e zard}|노란 꽃|zard
+دراز|긴|رود دراز است. {rud derâz ast}|강이 길어요.|derâz
+آسان|쉬운|آسان است. {âsân ast}|쉬워요.|âsân
+سخت|어려운|سخت است. {sakht ast}|어려워요.|sakht
+گران|비싼|خیلی گران است. {kheyli gerân ast}|너무 비싸요.|gerân
+خوشحال|행복한|من خوشحالم. {man khoshhâlam}|저는 행복해요.|khoshhâl
+خسته|피곤한|من خسته‌ام. {man khaste-am}|저는 피곤해요.|khaste
+گرسنه|배고픈|من گرسنه‌ام. {man gorosne-am}|배고파요.|gorosne
+گوشت|고기|من گوشت نمی‌خورم. {man gusht nemikhoram}|저는 고기를 안 먹어요.|gusht
+برنج|밥, 쌀|من برنج می‌خورم. {man berenj mikhoram}|저는 밥을 먹어요.|berenj
+شکر|설탕|بدون شکر لطفاً. {bedun-e shekar lotfan}|설탕은 빼 주세요.|shekar
+برف|겨울 눈|برف سفید است. {barf sefid ast}|눈이 하얘요.|barf
+آتش|불|آتش داغ است. {âtash dâgh ast}|불이 뜨거워요.|âtash
+رود|강|رود زیباست. {rud zibâst}|강이 아름다워요.|rud
+جنگل|숲|جنگل سبز است. {jangal sabz ast}|숲이 초록색이에요.|jangal
+اسب|말, 동물|اسب می‌دود. {asb midavad}|말이 뛰어요.|asb
+اتاق|방|اتاق بزرگ است. {otâgh bozorg ast}|방이 커요.|otâgh
+کلید|열쇠|کلید کجاست؟ {kelid kojâst}|열쇠가 어디 있어요?|kelid
+پنجره|창문|پنجره باز است. {panjere bâz ast}|창문이 열려 있어요.|panjere
+بازار|시장|من به بازار می‌روم. {man be bâzâr miravam}|저는 시장에 가요.|bâzâr
+پول|돈|من پول ندارم. {man pul nadâram}|돈이 없어요.|pul
+وقت|시간|من وقت ندارم. {man vaght nadâram}|시간이 없어요.|vaght
+خوابیدن|자다|می‌خواهم بخوابم. {mikhâham bekhâbam}|자고 싶어요.|khâbidan
+نوشیدن|마시다|می‌خواهم آب بنوشم. {mikhâham âb benusham}|물을 마시고 싶어요.|nushidan
+رویا|꿈|رویا زیباست. {royâ zibâst}|꿈이 아름다워요.|royâ
+صلح|평화|من صلح می‌خواهم. {man solh mikhâham}|평화를 원해요.|solh
+پا|발|پایم درد می‌کند. {pâyam dard mikonad}|발이 아파요.|pâ
+صبر کردن|기다리다|لطفاً صبر کنید. {lotfan sabr konid}|기다려 주세요.|sabr kardan
+با هم|함께|با هم برویم! {bâ ham beravim}|함께 가요!|bâ ham
 `);
 window.FUN_TALK(`
 P یک قهوه، لطفاً. {yek ghahve, lotfan}|چند است؟ {chand ast}|با کارت می‌شود؟ {ba kart mishavad}|چی پیشنهاد می‌کنید؟ {chi pishnahad mikonid}|خیلی خوشمزه است! {kheyli khoshmaze ast}|صورت‌حساب، لطفاً. {surathesab, lotfan}
@@ -257,3 +291,12 @@ w ghale ___? | 성은 어디예요? | kojast ; کجاست | 어디예요
 w ab ___ | 물을 원해요. | mikhaham ; mikham ; می‌خواهم | 원하다
 w yek belit, ___ | 표 한 장 주세요. | lotfan ; لطفاً ; لطفا | 부탁
 `);
+window.FUN_PLUS("fa", `
+قیمتش چند است؟ {gheymatash chand ast}|خیلی گران است. {kheyli gerân ast}|تازه است؟ {tâze ast}|این را می‌خرم. {in râ mikharam}#سیب {sib}|نان {nân}|گران {gerân}#سلام! چه می‌خواهید؟ {salâm! che mikhâhid}#سیب می‌خواهم. {sib mikhâham}#این سیب‌ها خیلی شیرین‌اند. {in sib-hâ kheyli shirin-and}#چند است؟ {chand ast}#پنج تا ده هزار تومان. {panj tâ dah hezâr tomân}#کمی گران است. {kami gerân ast}#پس شش تا می‌دهم! {pas shesh tâ midaham}#خوب است، می‌خرم! {khub ast, mikharam}
+بازار کجاست؟ {bâzâr kojâst}|من گم شده‌ام. {man gom shode-am}|پیاده می‌شود رفت؟ {piyâde mishavad raft}|چپ یا راست؟ {chap yâ râst}#چپ {chap}|راست {râst}|نزدیک {nazdik}#می‌توانم کمک کنم؟ {mitavânam komak konam}#بله، گم شده‌ام. {bale, gom shode-am}#کجا می‌روید؟ {kojâ miravid}#به بازار می‌روم. {be bâzâr miravam}#مستقیم بروید، بعد به چپ. {mostaghim beravid, ba'd be chap}#دور است؟ {dur ast}#نه، نزدیک است. {na, nazdik ast}#خیلی ممنون! {kheyli mamnun}
+من گرسنه‌ام. {man gorosne-am}|آب لطفاً. {âb lotfan}|من گوشت نمی‌خورم. {man gusht nemikhoram}|خیلی خوشمزه بود! {kheyli khoshmaze bud}#سوپ {sup}|ماهی {mâhi}|آب {âb}#خوش آمدید! چه میل دارید؟ {khosh âmadid! che meyl dârid}#ماهی لطفاً. {mâhi lotfan}#نوشیدنی چه؟ {nushidani che}#آب لطفاً. {âb lotfan}#خوشمزه است؟ {khoshmaze ast}#خیلی خوشمزه است! {kheyli khoshmaze ast}#باز هم می‌خواهید؟ {bâz ham mikhâhid}#نه ممنون، سیر شدم. {na mamnun, sir shodam}
+اتاق دارید؟ {otâgh dârid}|اتاق من کجاست؟ {otâgh-e man kojâst}|صبحانه کی است؟ {sobhâne key ast}|کلید لطفاً. {kelid lotfan}#اتاق {otâgh}|شب {shab}|کلید {kelid}#خوش آمدید! {khosh âmadid}#سلام، اتاق دارید؟ {salâm, otâgh dârid}#بله. چند شب؟ {bale. chand shab}#دو شب. {do shab}#این کلید شماست. {in kelid-e shomâst}#اتاق کجاست؟ {otâgh kojâst}#طبقهٔ بالا. شب بخیر! {tabaghe-ye bâlâ. shab bekheyr}#شب بخیر! {shab bekheyr}
+این [چیست]؟ {in [chist]}|شما [کی] هستید؟ {shomâ [ki] hastid}|بازار [کجاست]؟ {bâzâr [kojâst]}|ما [چه وقت] می‌رویم؟ {mâ [che vaght] miravim}|[چرا] اینجا هستید؟ {[cherâ] injâ hastid}|قیمتش [چند] است؟ {gheymatash [chand] ast}
+یک {yek}|دو {do}|سه {se}|چهار {chahâr}|پنج {panj}|شش {shesh}|هفت {haft}|هشت {hasht}|نه {noh}|ده {dah}|صد {sad}
+قهوه نوشیدم. {ghahve nushidam}|قهوه می‌نوشم. {ghahve minusham}|قهوه خواهم نوشید. {ghahve khâham nushid}|به بازار رفتم. {be bâzâr raftam}|به بازار می‌روم. {be bâzâr miravam}|به بازار خواهم رفت. {be bâzâr khâham raft}|کتاب خواندم. {ketâb khândam}|کتاب می‌خوانم. {ketâb mikhânam}|کتاب خواهم خواند. {ketâb khâham khând}
+`, {"price": "만 토만"});

@@ -136,6 +136,41 @@ window.FUN_VOCAB(`
 ทำไม|왜|คุณหัวเราะทำไม {khun huaro thammai}|왜 웃어요?|thammai
 ใคร|누구|คุณคือใคร {khun khue khrai}|누구세요?|khrai
 เมื่อไหร่|언제|คุณจะไปเมื่อไหร่ {khun cha pai muearai}|언제 가요?|muearai
+ครอบครัว|가족|นี่คือครอบครัวของฉัน {ni khue khrop khrua khong chan}|우리 가족이에요.|khrop khrua
+ผู้ชาย|남자|ผู้ชายทำงาน {phu chai tham ngan}|남자가 일해요.|phu chai
+ผู้หญิง|여자|ผู้หญิงอ่านหนังสือ {phu ying an nangsue}|여자가 책을 읽어요.|phu ying
+ครู|선생님|ฉันเป็นครู {chan pen khru}|저는 선생님이에요.|khru
+หมอ|의사|ฉันต้องการหมอ {chan tongkan mo}|의사가 필요해요.|mo
+สีเหลือง|노란|ดอกไม้สีเหลือง {dok mai si lueang}|노란 꽃|si lueang
+เก่า|오래된|หนังสือเก่า {nangsue kao}|오래된 책|kao
+ยาว|긴|แม่น้ำยาว {mae nam yao}|강이 길어요.|yao
+ง่าย|쉬운|ง่ายมาก {ngai mak}|쉬워요.|ngai
+ยาก|어려운|ยากมาก {yak mak}|어려워요.|yak
+แพง|비싼|แพงเกินไป {phaeng koen pai}|너무 비싸요.|phaeng
+มีความสุข|행복한|ฉันมีความสุข {chan mi khwam suk}|저는 행복해요.|mi khwam suk
+เหนื่อย|피곤한|ฉันเหนื่อย {chan nueai}|저는 피곤해요.|nueai
+หิว|배고픈|ฉันหิว {chan hio}|배고파요.|hio
+เนื้อ|고기|ฉันไม่กินเนื้อ {chan mai kin nuea}|저는 고기를 안 먹어요.|nuea
+ชา|차|ขอชาหนึ่งแก้ว {kho cha nueng kaeo}|차 한 잔 주세요.|cha
+น้ำตาล|설탕|ไม่ใส่น้ำตาล {mai sai nam tan}|설탕은 빼 주세요.|nam tan
+หิมะ|겨울 눈|หิมะสีขาว {hima si khao}|눈이 하얘요.|hima
+ไฟ|불|ไฟร้อน {fai ron}|불이 뜨거워요.|fai
+แม่น้ำ|강|แม่น้ำสวย {mae nam suai}|강이 아름다워요.|mae nam
+ป่า|숲|ป่าสีเขียว {pa si khiao}|숲이 초록색이에요.|pa
+ม้า|말, 동물|ม้าวิ่ง {ma wing}|말이 뛰어요.|ma
+ห้อง|방|ห้องใหญ่ {hong yai}|방이 커요.|hong
+กุญแจ|열쇠|กุญแจอยู่ที่ไหน {kunchae yu thi nai}|열쇠가 어디 있어요?|kunchae
+หน้าต่าง|창문|หน้าต่างเปิดอยู่ {na tang poet yu}|창문이 열려 있어요.|na tang
+ตลาด|시장|ฉันไปตลาด {chan pai talat}|저는 시장에 가요.|talat
+เงิน|돈|ฉันไม่มีเงิน {chan mai mi ngoen}|돈이 없어요.|ngoen
+เวลา|시간|ฉันไม่มีเวลา {chan mai mi wela}|시간이 없어요.|wela
+นอน|자다|ฉันอยากนอน {chan yak non}|자고 싶어요.|non
+ดื่ม|마시다|ฉันอยากดื่มน้ำ {chan yak duem nam}|물을 마시고 싶어요.|duem
+ความฝัน|꿈|ความฝันสวยงาม {khwam fan suai ngam}|꿈이 아름다워요.|khwam fan
+สันติภาพ|평화|ฉันต้องการสันติภาพ {chan tongkan santiphap}|평화를 원해요.|santiphap
+เท้า|발|ฉันเจ็บเท้า {chan chep thao}|발이 아파요.|thao
+รอ|기다리다|รอสักครู่ {ro sak khru}|기다려 주세요.|ro
+ด้วยกัน|함께|ไปด้วยกันเถอะ {pai duai kan thoe}|함께 가요!|duai kan
 `);
 window.FUN_TALK(`
 P ขอกาแฟหนึ่งแก้ว {kho kafae nueng kaeo}|เท่าไรคะ {thao rai kha}|จ่ายด้วยบัตรได้ไหม {chai duai bat dai mai}|มีอะไรแนะนำไหม {mi arai naenam mai}|อร่อยมาก! {aroi mak}|เก็บเงินด้วย {kep ngoen duai}
@@ -260,3 +295,12 @@ w ___ nam | 물 주세요. | kho ; ขอ | 주세요
 w hong nam yu thi ___ | 화장실은 어디 있어요? | nai ; ไหน | 어디 = thi nai
 w khao pai ___ mai | 들어가도 돼요? | dai ; ได้ | 해도 되나
 `);
+window.FUN_PLUS("th", `
+ราคาเท่าไหร่ {rakha thaorai}|แพงเกินไป {phaeng koen pai}|สดไหม {sot mai}|เอาอันนี้ {ao an ni}#แอปเปิล {aeppoen}|ขนมปัง {khanom pang}|แพง {phaeng}#สวัสดีครับ หาอะไรครับ {sawatdee khrap, ha arai khrap}#หาแอปเปิลค่ะ {ha aeppoen kha}#แอปเปิลนี้หวานมากครับ {aeppoen ni wan mak khrap}#ราคาเท่าไหร่คะ {rakha thaorai kha}#ห้าลูกหนึ่งร้อยบาทครับ {ha luk nueng roi baht khrap}#แพงนิดหน่อยค่ะ {phaeng nit noi kha}#งั้นผมให้หกลูกครับ {ngan phom hai hok luk khrap}#ตกลง เอาค่ะ {toklong, ao kha}
+ตลาดอยู่ที่ไหน {talat yu thi nai}|ฉันหลงทาง {chan long thang}|เดินไปได้ไหม {doen pai dai mai}|ซ้ายหรือขวา {sai rue khwa}#ซ้าย {sai}|ขวา {khwa}|ใกล้ {klai}#ให้ช่วยไหมครับ {hai chuai mai khrap}#ค่ะ ฉันหลงทาง {kha, chan long thang}#จะไปไหนครับ {cha pai nai khrap}#จะไปตลาดค่ะ {cha pai talat kha}#ตรงไปแล้วเลี้ยวซ้ายครับ {trong pai laeo liao sai khrap}#ไกลไหมคะ {klai mai kha}#ไม่ไกลครับ {mai klai khrap}#ขอบคุณมากค่ะ {khop khun mak kha}
+ฉันหิว {chan hio}|ขอน้ำหน่อย {kho nam noi}|ฉันไม่กินเนื้อ {chan mai kin nuea}|อร่อยมาก {aroi mak}#ซุป {sup}|ปลา {pla}|น้ำ {nam}#สวัสดีครับ ทานอะไรดีครับ {sawatdee khrap, than arai di khrap}#ขอปลาค่ะ {kho pla kha}#ดื่มอะไรดีครับ {duem arai di khrap}#ขอน้ำค่ะ {kho nam kha}#อร่อยไหมครับ {aroi mai khrap}#อร่อยมากค่ะ {aroi mak kha}#เอาอีกไหมครับ {ao ik mai khrap}#ไม่ค่ะ ขอบคุณ อิ่มแล้ว {mai kha, khop khun, im laeo}
+มีห้องว่างไหม {mi hong wang mai}|ห้องของฉันอยู่ที่ไหน {hong khong chan yu thi nai}|อาหารเช้ากี่โมง {ahan chao ki mong}|ขอกุญแจหน่อย {kho kunchae noi}#ห้อง {hong}|คืน {khuen}|กุญแจ {kunchae}#ยินดีต้อนรับครับ {yindi tonrap khrap}#สวัสดีค่ะ มีห้องว่างไหมคะ {sawatdee kha, mi hong wang mai kha}#มีครับ กี่คืนครับ {mi khrap, ki khuen khrap}#สองคืนค่ะ {song khuen kha}#นี่กุญแจครับ {ni kunchae khrap}#ห้องอยู่ที่ไหนคะ {hong yu thi nai kha}#อยู่ชั้นบนครับ ราตรีสวัสดิ์ครับ {yu chan bon khrap, ratri sawat khrap}#ราตรีสวัสดิ์ค่ะ {ratri sawat kha}
+นี่คือ[อะไร] {ni khue [arai]}|คุณคือ[ใคร] {khun khue [khrai]}|ตลาดอยู่[ที่ไหน] {talat yu [thi nai]}|เราไป[เมื่อไหร่] {rao pai [muearai]}|[ทำไม]คุณอยู่ที่นี่ {[thammai] khun yu thi ni}|ราคา[เท่าไหร่] {rakha [thaorai]}
+หนึ่ง {nueng}|สอง {song}|สาม {sam}|สี่ {si}|ห้า {ha}|หก {hok}|เจ็ด {chet}|แปด {paet}|เก้า {kao}|สิบ {sip}|หนึ่งร้อย {nueng roi}
+ฉันดื่มกาแฟแล้ว {chan duem kafae laeo}|ฉันกำลังดื่มกาแฟ {chan kamlang duem kafae}|ฉันจะดื่มกาแฟ {chan cha duem kafae}|ฉันไปตลาดแล้ว {chan pai talat laeo}|ฉันกำลังไปตลาด {chan kamlang pai talat}|ฉันจะไปตลาด {chan cha pai talat}|ฉันอ่านหนังสือแล้ว {chan an nangsue laeo}|ฉันกำลังอ่านหนังสือ {chan kamlang an nangsue}|ฉันจะอ่านหนังสือ {chan cha an nangsue}
+`, {"price": "100바트"});

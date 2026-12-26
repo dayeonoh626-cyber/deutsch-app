@@ -152,6 +152,40 @@ tình yêu|사랑|Tình yêu thật đẹp.|사랑은 아름다워요.
 tại sao|왜|Tại sao bạn cười?|왜 웃어요?
 ai|누구|Bạn là ai?|누구세요?
 khi nào|언제|Khi nào bạn đi?|언제 가요?
+gia đình|가족|Đây là gia đình tôi.|우리 가족이에요.
+đàn ông|남자|Người đàn ông làm việc.|남자가 일해요.
+phụ nữ|여자|Người phụ nữ đọc sách.|여자가 책을 읽어요.
+giáo viên|선생님|Tôi là giáo viên.|저는 선생님이에요.
+bác sĩ|의사|Tôi cần bác sĩ.|의사가 필요해요.
+vàng|노란|hoa màu vàng|노란 꽃
+cũ|오래된|quyển sách cũ|오래된 책
+dài|긴|Con sông dài.|강이 길어요.
+dễ|쉬운|Dễ lắm.|쉬워요.
+khó|어려운|Khó lắm.|어려워요.
+đắt|비싼|Đắt quá.|너무 비싸요.
+hạnh phúc|행복한|Tôi hạnh phúc.|저는 행복해요.
+mệt|피곤한|Tôi mệt.|저는 피곤해요.
+đói|배고픈|Tôi đói.|배고파요.
+thịt|고기|Tôi không ăn thịt.|저는 고기를 안 먹어요.
+cơm|밥, 쌀|Tôi ăn cơm.|저는 밥을 먹어요.
+trà|차|Cho tôi một tách trà.|차 한 잔 주세요.
+tuyết|겨울 눈|Tuyết màu trắng.|눈이 하얘요.
+lửa|불|Lửa nóng.|불이 뜨거워요.
+sông|강|Con sông đẹp.|강이 아름다워요.
+rừng|숲|Rừng màu xanh.|숲이 초록색이에요.
+ngựa|말, 동물|Con ngựa chạy.|말이 뛰어요.
+phòng|방|Phòng rộng.|방이 커요.
+chìa khóa|열쇠|Chìa khóa ở đâu?|열쇠가 어디 있어요?
+cửa sổ|창문|Cửa sổ đang mở.|창문이 열려 있어요.
+chợ|시장|Tôi đi chợ.|저는 시장에 가요.
+tiền|돈|Tôi không có tiền.|돈이 없어요.
+thời gian|시간|Tôi không có thời gian.|시간이 없어요.
+uống|마시다|Tôi muốn uống nước.|물을 마시고 싶어요.
+giấc mơ|꿈|Giấc mơ đẹp.|꿈이 아름다워요.
+hòa bình|평화|Tôi muốn hòa bình.|평화를 원해요.
+chân|발|Tôi đau chân.|발이 아파요.
+đợi|기다리다|Xin đợi một chút.|기다려 주세요.
+cùng nhau|함께|Chúng ta cùng nhau đi nhé!|함께 가요!
 `);
 window.FUN_TALK(`
 P Cho tôi một ly cà phê.|Bao nhiêu tiền?|Trả bằng thẻ được không?|Ở đây có gì ngon?|Ngon quá!|Tính tiền nhé.
@@ -299,3 +333,12 @@ w Cho ___ hai vé. | 표 두 장 주세요. | tôi | cho tôi
 w Lâu đài ở ___? | 성은 어디예요? | đâu | 어디
 w Vào ___ không? | 들어가도 돼요? | được | 해도 되나
 `);
+window.FUN_PLUS("vi", `
+Bao nhiêu tiền?|Đắt quá.|Có tươi không?|Tôi lấy cái này.#táo|bánh mì|đắt#Chào chị! Chị tìm gì?#Tôi tìm táo.#Táo này ngọt lắm.#Bao nhiêu tiền?#Năm quả một trăm nghìn.#Hơi đắt.#Vậy tôi cho chị sáu quả!#Được, tôi lấy!
+Chợ ở đâu?|Tôi bị lạc.|Đi bộ được không?|Rẽ trái hay rẽ phải?#trái|phải|gần#Tôi giúp gì được cho chị?#Tôi bị lạc.#Chị đi đâu?#Tôi đi chợ.#Đi thẳng rồi rẽ trái.#Có xa không?#Không, gần thôi.#Cảm ơn nhiều!
+Tôi đói.|Cho tôi nước.|Tôi không ăn thịt.|Ngon lắm!#canh|cá|nước#Chào chị! Chị ăn gì?#Cho tôi món cá.#Chị uống gì?#Cho tôi nước.#Có ngon không?#Ngon lắm!#Chị ăn thêm không?#Không, cảm ơn, tôi no rồi.
+Có phòng không?|Phòng tôi ở đâu?|Mấy giờ ăn sáng?|Cho tôi chìa khóa.#phòng|đêm|chìa khóa#Mời chị vào!#Chào anh, có phòng không?#Có. Chị ở mấy đêm?#Hai đêm.#Chìa khóa đây.#Phòng ở đâu?#Ở tầng trên. Chúc ngủ ngon!#Chúc ngủ ngon!
+Cái này là [gì]?|Bạn là [ai]?|Chợ ở [đâu]?|[Khi nào] chúng ta đi?|[Tại sao] bạn ở đây?|Cái này [bao nhiêu] tiền?
+một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|một trăm
+Tôi đã uống cà phê.|Tôi đang uống cà phê.|Tôi sẽ uống cà phê.|Tôi đã đi chợ.|Tôi đang đi chợ.|Tôi sẽ đi chợ.|Tôi đã đọc sách.|Tôi đang đọc sách.|Tôi sẽ đọc sách.
+`, {"price": "십만 동"});

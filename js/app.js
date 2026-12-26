@@ -568,7 +568,7 @@
   const PADN = (n) => { for (let k = n < 3 ? 3 : 2; k < 9; k++) if (n + k >= 5 && (n + k) % TCOLS(n + k) === 0) return k; return 2; };
   function tilePad(text, input, onUse, onDone) {
     const { ps, sep, byChar } = tileParts(text), EXTRA = { ja: "あいうかきくけしすたてとなにのはまもらりるれん", zh: "我你是不了的在有人好", ru: "аеиоукмнрст", ar: "ابتدرسلمنوي", hi: "कनमसतरलपहद", th: "กนมรสตลอวย", ta: "கதநமபரலவசட", ka: "აეიოურსლმნდვ", bn: "কতনমরলপবসহদ", sa: "कनमसतरलपहद", fa: "ابتدرسلمنوی", grc: "αειουλνρστκμ", kk: "аеиоуынлрстқмд", ur: "ابتدرسلمنویک", el: "αειουλνρστκμ", bo: "ཀཁགངཆཇདནཔམརལས", dz: "ཀཁགངཆཇདནཔམརལས", mn: "аеиоуөүнлрстхд", he: "אבהוילמנרשתחד", ug: "بترسشقكلمنيغد" };
-    const extra = byChar ? shuffle([...EXTRA[L.code]].filter((c) => !ps.includes(c))).slice(0, PADN(ps.length)) : [];
+    const extra = byChar ? shuffle([...(/[A-Za-z]/.test(text) && EXTRA[L.code] ? "aeioukhmnrst" : EXTRA[L.code] || "")].filter((c) => !ps.includes(c))).slice(0, PADN(ps.length)) : [];
     const all = shuffle(ps.map((t) => t).concat(extra)), box = document.createElement("div");
     let picked = [], mine = false;
     const kana = L.code === "ja" && window.Kana;

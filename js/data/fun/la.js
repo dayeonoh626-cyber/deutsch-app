@@ -129,6 +129,41 @@ amor|사랑|Amor pulcher est.|사랑은 아름다워요.
 cur|왜|Cur rides?|왜 웃어요?
 quis|누구|Quis es?|누구세요?
 quando|언제|Quando is?|언제 가요?
+familia|가족|Haec est familia mea.|우리 가족이에요.
+vir|남자|Vir laborat.|남자가 일해요.
+femina|여자|Femina librum legit.|여자가 책을 읽어요.
+magister|선생님|Magister sum.|저는 선생님이에요.
+medicus|의사|Medico egeo.|의사가 필요해요.
+flavus|노란|flos flavus|노란 꽃
+antiquus|오래된|liber antiquus|오래된 책
+longus|긴|Flumen longum est.|강이 길어요.
+facilis|쉬운|Facile est.|쉬워요.
+difficilis|어려운|Difficile est.|어려워요.
+carus|비싼|Nimis carum est.|너무 비싸요.
+felix|행복한|Felix sum.|저는 행복해요.
+fessus|피곤한|Fessus sum.|저는 피곤해요.
+esuriens|배고픈|Esuriens panem edo.|배고파서 빵을 먹어요.
+caro|고기|Carnem non edo.|저는 고기를 안 먹어요.
+oryza|밥, 쌀|Oryzam edo.|저는 밥을 먹어요.
+thea|차|Theam, quaeso.|차 한 잔 주세요.
+saccharum|설탕|Sine saccharo, quaeso.|설탕은 빼 주세요.
+nix|겨울 눈|Nix alba est.|눈이 하얘요.
+ignis|불|Ignis calidus est.|불이 뜨거워요.
+flumen|강|Flumen pulchrum est.|강이 아름다워요.
+silva|숲|Silva viridis est.|숲이 초록색이에요.
+equus|말, 동물|Equus currit.|말이 뛰어요.
+cubiculum|방|Cubiculum magnum est.|방이 커요.
+clavis|열쇠|Ubi est clavis?|열쇠가 어디 있어요?
+fenestra|창문|Fenestra aperta est.|창문이 열려 있어요.
+pecunia|돈|Pecuniam non habeo.|돈이 없어요.
+tempus|시간|Tempus non habeo.|시간이 없어요.
+dormire|자다|Dormire volo.|자고 싶어요.
+bibere|마시다|Aquam bibere volo.|물을 마시고 싶어요.
+somnium|꿈|Somnium pulchrum est.|꿈이 아름다워요.
+pax|평화|Pacem volo.|평화를 원해요.
+pes|발|Pes mihi dolet.|발이 아파요.
+exspectare|기다리다|Exspecta, quaeso.|기다려 주세요.
+una|함께|Eamus una!|함께 가요!
 `);
 window.FUN_TALK(`
 P Da mihi cafeam, quaeso.|Quanti constat?|Licetne charta solvere?|Quid hic bonum est?|Optime sapit!|Rationem, quaeso.
@@ -260,3 +295,12 @@ w ___ est Roma? | 로마는 어디예요? | Ubi | 어디
 w Panem, ___. | 빵 부탁해요. | quaeso | 부탁
 w Intrare ___. | 들어가고 싶어요. | volo | 원하다
 `);
+window.FUN_PLUS("la", `
+Quanti constat?|Nimis carum est.|Estne recens?|Hoc emo.#mala|panis|carum#Salve! Quid quaeris?#Mala quaero.#Haec mala dulcissima sunt.#Quanti constant?#Quinque mala decem nummis.#Paulo carius est.#Sex igitur tibi dabo!#Bene, emo!
+Ubi est forum?|Viam amisi.|Possumne pedibus ire?|Sinistrorsum an dextrorsum?#sinistra|dextra|prope#Possumne te iuvare?#Ita, viam amisi.#Quo is?#Ad forum eo.#Recta via, deinde sinistrorsum.#Estne procul?#Minime, prope est.#Maximas gratias!
+Esurio.|Aquam, quaeso.|Carnem non edo.|Optimum erat!#ius|piscis|aqua#Salve! Quid edere vis?#Piscem, quaeso.#Quid bibere vis?#Aquam, quaeso.#Placetne tibi?#Optimum est!#Visne plus?#Minime, gratias, satis edi.
+Habesne cubiculum?|Ubi est cubiculum meum?|Quando est ientaculum?|Clavem, quaeso.#cubiculum|nox|clavis#Salve, hospes!#Salve, habesne cubiculum?#Habeo. Quot noctes?#Duas noctes.#Ecce clavis.#Ubi est cubiculum?#Supra. Bene dormi!#Bene dormi!
+[Quid] est hoc?|[Quis] es?|[Ubi] est forum?|[Quando] imus?|[Cur] hic es?|[Quanti] constat?
+unus|duo|tres|quattuor|quinque|sex|septem|octo|novem|decem|centum
+Vinum bibi.|Vinum bibo.|Vinum bibam.|Ad forum ii.|Ad forum eo.|Ad forum ibo.|Librum legi.|Librum lego.|Librum legam.
+`, {"price": "열 냥", "drink": "포도주"});

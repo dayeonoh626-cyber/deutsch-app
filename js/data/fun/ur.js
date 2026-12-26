@@ -128,6 +128,40 @@ window.FUN_VOCAB(`
 کیوں|왜|آپ کیوں ہنس رہے ہیں؟ {aap kyun hans rahe hain}|왜 웃어요?|kyun
 کون|누구|آپ کون ہیں؟ {aap kaun hain}|누구세요?|kaun
 کب|언제|آپ کب جا رہے ہیں؟ {aap kab ja rahe hain}|언제 가요?|kab
+مرد|남자|مرد کام کرتا ہے۔ {mard kaam karta hai}|남자가 일해요.|mard
+عورت|여자|عورت کتاب پڑھتی ہے۔ {aurat kitaab parhti hai}|여자가 책을 읽어요.|aurat
+استاد|선생님|میں استاد ہوں۔ {main ustaad hoon}|저는 선생님이에요.|ustaad
+ڈاکٹر|의사|مجھے ڈاکٹر چاہیے۔ {mujhe doctor chahiye}|의사가 필요해요.|doctor
+پیلا|노란|پیلا پھول {peela phool}|노란 꽃|peela
+پرانا|오래된|پرانی کتاب {puraani kitaab}|오래된 책|puraana
+لمبا|긴|دریا لمبا ہے۔ {darya lamba hai}|강이 길어요.|lamba
+آسان|쉬운|یہ آسان ہے۔ {yeh aasaan hai}|쉬워요.|aasaan
+مشکل|어려운|یہ مشکل ہے۔ {yeh mushkil hai}|어려워요.|mushkil
+مہنگا|비싼|یہ بہت مہنگا ہے۔ {yeh bahut mehnga hai}|너무 비싸요.|mehnga
+خوش|행복한|میں خوش ہوں۔ {main khush hoon}|저는 행복해요.|khush
+تھکا ہوا|피곤한|میں تھکا ہوا ہوں۔ {main thaka hua hoon}|저는 피곤해요.|thaka hua
+بھوک|배고픈|مجھے بھوک لگی ہے۔ {mujhe bhook lagi hai}|배고파요.|bhook
+گوشت|고기|میں گوشت نہیں کھاتا۔ {main gosht naheen khaata}|저는 고기를 안 먹어요.|gosht
+چاول|밥, 쌀|میں چاول کھاتا ہوں۔ {main chaawal khaata hoon}|저는 밥을 먹어요.|chaawal
+چینی|설탕|بغیر چینی کے دیجیے۔ {baghair cheeni ke dijiye}|설탕은 빼 주세요.|cheeni
+برف|겨울 눈|برف سفید ہے۔ {barf safed hai}|눈이 하얘요.|barf
+آگ|불|آگ گرم ہے۔ {aag garm hai}|불이 뜨거워요.|aag
+دریا|강|دریا خوبصورت ہے۔ {darya khubsurat hai}|강이 아름다워요.|darya
+جنگل|숲|جنگل سبز ہے۔ {jangal sabz hai}|숲이 초록색이에요.|jangal
+گھوڑا|말, 동물|گھوڑا دوڑتا ہے۔ {ghora daurta hai}|말이 뛰어요.|ghora
+کمرہ|방|کمرہ بڑا ہے۔ {kamra bara hai}|방이 커요.|kamra
+چابی|열쇠|چابی کہاں ہے؟ {chaabi kahaan hai}|열쇠가 어디 있어요?|chaabi
+کھڑکی|창문|کھڑکی کھلی ہے۔ {khirki khuli hai}|창문이 열려 있어요.|khirki
+بازار|시장|میں بازار جاتا ہوں۔ {main baazaar jaata hoon}|저는 시장에 가요.|baazaar
+پیسے|돈|میرے پاس پیسے نہیں ہیں۔ {mere paas paise naheen hain}|돈이 없어요.|paise
+وقت|시간|میرے پاس وقت نہیں ہے۔ {mere paas waqt naheen hai}|시간이 없어요.|waqt
+سونا|자다|میں سونا چاہتا ہوں۔ {main sona chaahta hoon}|자고 싶어요.|sona
+پینا|마시다|میں پانی پینا چاہتا ہوں۔ {main paani peena chaahta hoon}|물을 마시고 싶어요.|peena
+خواب|꿈|خواب خوبصورت ہے۔ {khwaab khubsurat hai}|꿈이 아름다워요.|khwaab
+امن|평화|میں امن چاہتا ہوں۔ {main aman chaahta hoon}|평화를 원해요.|aman
+پاؤں|발|میرے پاؤں میں درد ہے۔ {mere paaon mein dard hai}|발이 아파요.|paaon
+انتظار کرنا|기다리다|براہ کرم انتظار کیجیے۔ {baraah-e-karam intezaar kijiye}|기다려 주세요.|intezaar karna
+ساتھ|함께|ساتھ چلیں! {saath chalein}|함께 가요!|saath
 `);
 window.FUN_TALK(`
 P ایک کافی دیجیے۔ {ek coffee dijiye}|یہ کتنے کا ہے؟ {yeh kitne ka hai}|کیا کارڈ چلے گا؟ {kya card chalega}|آپ کیا تجویز کریں گے؟ {aap kya tajweez karenge}|بہت مزیدار ہے! {bahut mazedar hai}|بل دیجیے۔ {bill dijiye}
@@ -251,3 +285,12 @@ w chai ___ | 차 주세요. | dijiye ; دیجیے | 주세요
 w ghar ___ hai? | 집은 어디예요? | kahan ; کہاں | 어디
 w mujhe rang ___ hai | 저는 이 색이 좋아요. | pasand ; پسند | 좋아하는
 `);
+window.FUN_PLUS("ur", `
+یہ کتنے کا ہے؟ {yeh kitne ka hai}|یہ بہت مہنگا ہے۔ {yeh bahut mehnga hai}|کیا یہ تازہ ہے؟ {kya yeh taaza hai}|میں یہ لوں گی۔ {main yeh loongi}#سیب {seb}|روٹی {roti}|مہنگا {mehnga}#السلام علیکم! کیا چاہیے؟ {assalaam alaikum! kya chahiye}#مجھے سیب چاہیے۔ {mujhe seb chahiye}#یہ سیب بہت میٹھے ہیں۔ {yeh seb bahut meethe hain}#کتنے کے ہیں؟ {kitne ke hain}#پانچ سیب سو روپے۔ {paanch seb sau rupaye}#تھوڑے مہنگے ہیں۔ {thore mehnge hain}#تو میں چھ دیتا ہوں! {to main chhe deta hoon}#ٹھیک ہے، میں لوں گی! {theek hai, main loongi}
+بازار کہاں ہے؟ {baazaar kahaan hai}|میں راستہ بھول گئی ہوں۔ {main raasta bhool gayi hoon}|کیا پیدل جا سکتے ہیں؟ {kya paidal ja sakte hain}|بائیں یا دائیں؟ {baayen ya daayen}#بائیں {baayen}|دائیں {daayen}|قریب {qareeb}#کیا میں مدد کروں؟ {kya main madad karoon}#جی، میں راستہ بھول گئی ہوں۔ {ji, main raasta bhool gayi hoon}#آپ کہاں جا رہی ہیں؟ {aap kahaan ja rahi hain}#میں بازار جا رہی ہوں۔ {main baazaar ja rahi hoon}#سیدھا جائیں، پھر بائیں۔ {seedha jaayen, phir baayen}#کیا دور ہے؟ {kya door hai}#نہیں، قریب ہے۔ {naheen, qareeb hai}#بہت شکریہ! {bahut shukriya}
+مجھے بھوک لگی ہے۔ {mujhe bhook lagi hai}|پانی دیجیے۔ {paani dijiye}|میں گوشت نہیں کھاتی۔ {main gosht naheen khaati}|بہت مزیدار تھا! {bahut mazedaar tha}#سوپ {soup}|مچھلی {machhli}|پانی {paani}#خوش آمدید! کیا کھائیں گی؟ {khush aamdeed! kya khaayengi}#مچھلی دیجیے۔ {machhli dijiye}#اور پینے کے لیے؟ {aur peene ke liye}#پانی دیجیے۔ {paani dijiye}#کھانا کیسا ہے؟ {khaana kaisa hai}#بہت مزیدار ہے! {bahut mazedaar hai}#اور لیں گی؟ {aur lengi}#نہیں، شکریہ، پیٹ بھر گیا۔ {naheen, shukriya, pet bhar gaya}
+کیا کمرہ خالی ہے؟ {kya kamra khaali hai}|میرا کمرہ کہاں ہے؟ {mera kamra kahaan hai}|ناشتہ کب ہے؟ {naashta kab hai}|چابی دیجیے۔ {chaabi dijiye}#کمرہ {kamra}|رات {raat}|چابی {chaabi}#خوش آمدید! {khush aamdeed}#السلام علیکم، کیا کمرہ خالی ہے؟ {assalaam alaikum, kya kamra khaali hai}#جی۔ کتنی راتیں؟ {ji. kitni raatein}#دو راتیں۔ {do raatein}#یہ رہی چابی۔ {yeh rahi chaabi}#کمرہ کہاں ہے؟ {kamra kahaan hai}#اوپر ہے۔ شب بخیر! {oopar hai. shab bakhair}#شب بخیر! {shab bakhair}
+یہ [کیا] ہے؟ {yeh [kya] hai}|آپ [کون] ہیں؟ {aap [kaun] hain}|بازار [کہاں] ہے؟ {baazaar [kahaan] hai}|ہم [کب] جائیں گے؟ {ham [kab] jaayenge}|آپ یہاں [کیوں] ہیں؟ {aap yahaan [kyoon] hain}|یہ [کتنے] کا ہے؟ {yeh [kitne] ka hai}
+ایک {ek}|دو {do}|تین {teen}|چار {chaar}|پانچ {paanch}|چھ {chhe}|سات {saat}|آٹھ {aath}|نو {nau}|دس {das}|سو {sau}
+میں نے کافی پی۔ {main ne coffee pi}|میں کافی پیتی ہوں۔ {main coffee peeti hoon}|میں کافی پیوں گی۔ {main coffee piyoongi}|میں بازار گئی۔ {main baazaar gayi}|میں بازار جاتی ہوں۔ {main baazaar jaati hoon}|میں بازار جاؤں گی۔ {main baazaar jaaoongi}|میں نے کتاب پڑھی۔ {main ne kitaab parhi}|میں کتاب پڑھتی ہوں۔ {main kitaab parhti hoon}|میں کتاب پڑھوں گی۔ {main kitaab parhoongi}
+`, {"price": "100루피"});
