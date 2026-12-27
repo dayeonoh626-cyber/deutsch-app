@@ -374,3 +374,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - v475: 읽기 17 (rd-birthday17 … rd-drying17, 5편). 언어마다 읽기 112편.
 - v476: 읽기 16·17 단어 힌트 교정(8개 언어, 뜻 30여 개 보충: Topf 화분, mérleg 저울 등).
 - v477: ggplus/more-{ar,zh,ja}.js — 문제가 20개뿐이던 21과에 10문제씩(210).
+- v478: ggplus/more-{de,fr,es,hu,ru}.js — 문제가 적던 39과에 10문제씩.
