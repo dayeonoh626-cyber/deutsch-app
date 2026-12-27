@@ -77,10 +77,10 @@
     const h = decodeURIComponent(location.hash.slice(2)).split("/");
     const G = (window.GRAMMAR || []).find((g) => g.id === h[1]);
     if (h[0] === "daily") return "오늘의 레슨 · " + (DAILY_T[h[1]] || "");
-    if (h[0] === "vocab" && h[1] === "sent") return "예문 쓰기 · " + (h[2] === "mine" ? "내 단어장" : h[2] || "");
+    if (h[0] === "vocab" && h[1] === "sent") return "예문 쓰기 · " + (h[2] === "mine" ? "내 단어장" : (h[2] || "").replace("FUN", "전체"));
     if (h[0] === "vocab" && h[1] === "trace") return "단어장 · 따라 쓰기";
     if (h[0] === "vocab" && h[1] === "due") return "오늘 복습";
-    if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체").replace("FUN", "가볍게"));
+    if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체").replace("FUN", "전체"));
     if (h[0] === "grammar") return "문법 · " + (G ? G.title : "연습");
     if (h[0] === "hear") return "듣기";
     if (h[0] === "mist") return "내 실수 노트";
@@ -893,11 +893,11 @@
           <div class="ls-mascot">${mascot(today ? "wow" : "happy")}</div>
         </div>
         <div class="ls-bar"><i style="width:${(doneN / Math.max(1, total)) * 100}%"></i></div>
-        <div class="ls-levels" id="lsLv">${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${lvName(l)}</b><small>${d >= n ? "완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
+        <div class="ls-levels" id="lsLv"${lvs.length < 2 ? " hidden" : ""}>${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${lvName(l)}</b><small>${d >= n ? "완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
       </section>
 
       ${dueCard()}
-      ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${lvName(C.lv)} 코스를 모두 끝냈어요!</b><p class="small muted">위에서 다른 레벨을 골라 이어가세요.</p></div>` : `
+      ${allDone ? `<div class="card center" style="margin-top:14px"><b>🎉 ${lvName(C.lv)} 코스를 모두 끝냈어요!</b><p class="small muted">${lvs.length < 2 ? "레슨 번호를 누르면 다시 할 수 있어요." : "위에서 다른 레벨을 골라 이어가세요."}</p></div>` : `
       <div class="ls-path-h"><span>오늘의 순서</span><span>${STEPS.length}단계${left ? ` · 약 ${left}분` : ""}</span></div>
       <div class="ls-path">
         ${STEPS.map((st, i) => `
@@ -916,7 +916,7 @@
         ${window.READINGS ? `<a href="#/read" style="--c:#3A8DFF"><span>📖</span>읽기</a>` : `<a href="#/chat" style="--c:#3A8DFF"><span>🤖</span>AI 채팅</a>`}
       </div>
 
-      ${(() => { const fin = lvs; return fin.length ? `<div class="lf-box"><div class="lf-h"><b>레벨 마무리 테스트</b></div><div class="lf-row">${fin.map((l) => `<a class="lf-chip" href="#/vocab/final/${l}"><b>${lvName(l)}</b><small>${(S.finalBest || {})[l] != null ? S.finalBest[l] + "%" : "도전"}</small></a>`).join("")}</div></div>` : ""; })()}
+      ${(() => { const fin = lvs; return fin.length ? `<div class="lf-box"><div class="lf-h"><b>${LIGHT ? "" : "레벨 "}마무리 테스트</b></div><div class="lf-row">${fin.map((l) => `<a class="lf-chip" href="#/vocab/final/${l}"><b>${lvName(l)}</b><small>${(S.finalBest || {})[l] != null ? S.finalBest[l] + "%" : "도전"}</small></a>`).join("")}</div></div>` : ""; })()}
 
       ${w ? `<div class="section-title">오늘의 단어 ${lvlBadge(w.level)}</div>
       <div class="card">
@@ -1692,11 +1692,11 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const wrongCount = Object.keys(S.wrong).length, knownN = Object.keys(S.vocab.known).length;
     const savedN = Object.keys(S.saved).length + Object.keys(S.phrases || {}).length;
     const main = VOCAB_LEVELS.filter((l) => !l.special), special = VOCAB_LEVELS.filter((l) => l.special);
-    const TABS = [["level", "레벨별"], ["cum", "여러 레벨"], ["cat", "주제별"]].filter((t) => t[0] !== "cum" || courseLevels().length > 1);
+    const TABS = [["level", LIGHT ? "전체" : "레벨별"], ["cum", "여러 레벨"], ["cat", "주제별"]].filter((t) => t[0] !== "cum" || courseLevels().length > 1);
     let vt = TABS.some((t) => t[0] === S.settings.vtab) ? S.settings.vtab : S.settings.vtab === "special" ? "cat" : "level";
     view.innerHTML = `
       <div class="page-head"><h1>단어</h1><p>외운 단어 <b>${knownN.toLocaleString()}</b> / ${ALL_WORDS.length.toLocaleString()}${gradN() ? ` · 졸업 <b>${gradN().toLocaleString()}</b>` : ""}</p></div>
-      <div class="v-books"><a class="v-book" href="#/vocab/list"><span class="vb-ico">📖</span><div class="vb-t"><b>단어장</b><small>${ALL_WORDS.length.toLocaleString()}단어 · ${L.code === "ja" ? "あいう" : "ABC"}순 · 레벨별 · 주제별</small></div><span class="vb-go">›</span></a>
+      <div class="v-books"><a class="v-book" href="#/vocab/list"><span class="vb-ico">📖</span><div class="vb-t"><b>단어장</b><small>${ALL_WORDS.length.toLocaleString()}단어 · ${L.code === "ja" ? "あいう" : OWN_AZ() ? "글자" : "ABC"}순${LIGHT ? "" : " · 레벨별"} · 주제별</small></div><span class="vb-go">›</span></a>
       ${window.LETTERS && LETTERS[L.code] ? `<a class="v-book" href="#/abc"><span class="vb-ico">${{ ru: "Я", ar: "ع", zh: "ā", pl: "Ł", sv: "Å" }[L.code] || L.abcIco}</span><div class="vb-t"><b>${LETTERS[L.code].title}</b><small>글자·발음부터 배우기</small></div><span class="vb-go">›</span></a>` : ""}
       <a class="v-book" href="#/vocab/sent"><span class="vb-ico">✍️</span><div class="vb-t"><b>예문 쓰기</b><small>예문 보고 따라 쓰기</small></div><span class="vb-go">›</span></a>
       ${L.code === "ja" ? `<a class="v-book" href="#/kana"><span class="vb-ico">あ</span><div class="vb-t"><b>히라가나·가타카나 읽기</b><small>50음도 · 탁음 · 요음 · 읽는 규칙</small></div><span class="vb-go">›</span></a><a class="v-book" href="#/kana/type"><span class="vb-ico">⌨️</span><div class="vb-t"><b>일본어 타자 연습</b><small>로마자 · 가나 키보드 · 한자 변환</small></div><span class="vb-go">›</span></a>` : ""}
@@ -1732,11 +1732,11 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       let key = "", desc = "";
       if (vt === "level") {
         const cur = main.find((l) => l.id === S.settings.vLevel) || main[0];
-        body.innerHTML = `<div class="v-chips">${main.map((l) => { const f = lvInfo(l); return chip(l.id, lvName(l.id), `${f.k}/${f.n}`, f.pct); }).join("")}</div>`;
+        body.innerHTML = main.length < 2 ? "" : `<div class="v-chips">${main.map((l) => { const f = lvInfo(l); return chip(l.id, lvName(l.id), `${f.k}/${f.n}`, f.pct); }).join("")}</div>`;
         $$(".v-chips button", body).forEach((b) => { b.classList.toggle("on", b.dataset.k === cur.id); b.onclick = () => { S.settings.vLevel = b.dataset.k; draw(); }; });
         const f = lvInfo(cur);
         key = cur.id;
-        desc = `<b>${esc(cur.name)}</b> · ${f.n}단어 중 ${f.k}개 외움`;
+        desc = `${main.length < 2 ? "" : `<b>${esc(cur.name)}</b> · `}${f.n}단어 중 ${f.k}개 외움`;
       } else if (vt === "cum") {
         const cur = S.settings.cumLevel || "A2";
         body.innerHTML = `<div class="v-chips">${LEVELS.filter((l) => (VOCAB[l] || []).length).map((l) => chip(l, "~" + lvName(l), LEVELS.slice(0, LEVELS.indexOf(l) + 1).reduce((n, x) => n + (VOCAB[x] || []).length, 0) + "단어")).join("")}</div>`;
@@ -1776,13 +1776,13 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const ws = pool(key), at = Math.min(P[key] || 0, ws.length), start = at >= ws.length ? 0 : at;
     const part = ws.slice(start, start + 10), back = "#/vocab/sent/" + key;
     if (go === "go" && part.length) {
-      return copyRunner({ items: part.map((w) => ({ de: w.ex, ko: w.exKo || "", k: w.exKo })), title: "✍️ 예문 쓰기 · " + (key === MINE ? "내 단어장" : key), exitHref: back, doneLabel: "끝 →",
+      return copyRunner({ items: part.map((w) => ({ de: w.ex, ko: w.exKo || "", k: w.exKo })), title: "✍️ 예문 쓰기 · " + (key === MINE ? "내 단어장" : LIGHT ? "전체" : key), exitHref: back, doneLabel: "끝 →",
         onIndex: (i) => { P[key] = start + i; save(); }, onDone: () => { P[key] = start + part.length; save(); addXP(5); toast("✍️ 예문 " + part.length + "개를 썼어요!"); location.hash = back; } });
     }
     view.innerHTML = `
       <a class="back" href="#/vocab">‹ 단어</a>
       <div class="page-head"><h1>예문 쓰기</h1></div>
-      <div class="sx-chips">${lv.concat(MINE).map((k) => `<a class="chip ${k === key ? "active on" : ""}" href="#/vocab/sent/${k}">${k === MINE ? "⭐ 내 단어장" : k}</a>`).join("")}</div>
+      <div class="sx-chips">${lv.concat(MINE).map((k) => `<a class="chip ${k === key ? "active on" : ""}" href="#/vocab/sent/${k}">${k === MINE ? "⭐ 내 단어장" : LIGHT ? "전체" : k}</a>`).join("")}</div>
       ${ws.length ? `<a class="btn btn-block" href="${back}/go">${start ? `이어서 쓰기 (${start + 1}번부터)` : "쓰기 시작"} →</a>
       <div class="muted small" style="margin:12px 2px 8px">예문 ${ws.length.toLocaleString()}개 · ${start.toLocaleString()}개까지 했어요 · 이번에 쓸 문장</div>
       <div class="card" style="padding:0">${part.map((w) => `<div class="sx-row">${sayBtn(w.ex)}<div><b>${esc(w.ex)}</b>${rdT(w.ex)}<small>${esc(w.exKo || "")}</small></div></div>`).join("")}</div>` : `<div class="card center muted">단어장에서 ⭐를 누른 단어의 예문이 여기 모여요</div>`}`;
@@ -1791,7 +1791,10 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   /* ---------- 사전 (단어장) ---------- */
   const DICT_ART = L.code === "sv" || L.code === "da" ? /^(en|ett|et)\s+(?=\S)/i : L.code === "nl" ? /^(de|het|een)\s+(?=\S)/i : L.code === "es" ? /^(el|la|los|las|un|una)(\/(el|la|los|las))?\s+(?=\S)/i: L.code === "fr" ? /^(le|la|les|l'|l’|se|s'|s’)\s*/i : /^(der|die|das|sich)\s+/i;
   const foldDe = (t) => String(t).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const dictKey = (w) => w.py ? foldDe(w.py) : foldDe(w.de.replace(DICT_ART, "").replace(/^\(?(etw|jdn|jdm|jemandem|jemanden|etwas|qqn|qqch)\)?\s+/i, ""));
+  // 자기 글자가 있는 언어는 로마자가 아니라 그 글자 순서로 (중국어·일본어는 읽는 법 순서)
+  const NATIVE_AZ = !["zh", "ja"].includes(L.code);
+  const dictKey = (w) => w.py && !NATIVE_AZ ? foldDe(w.py) : foldDe(w.de.replace(DICT_ART, "").replace(/^\(?(etw|jdn|jdm|jemandem|jemanden|etwas|qqn|qqch)\)?\s+/i, ""));
+  const OWN_AZ = () => NATIVE_AZ && ALL_WORDS.slice(0, 40).filter((w) => /[a-z]/i.test(w.de)).length < 20;
   const COLL = new Intl.Collator(L.code);
   let DICT = null;
   function dictData() {
@@ -1801,7 +1804,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       // 첫 글자: 일본어는 かな 한 글자(ガ→か), 다른 문자는 그 문자의 첫 글자
       const SMALL = { ぁ: "あ", ぃ: "い", ぅ: "う", ぇ: "え", ぉ: "お", っ: "つ", ゃ: "や", ゅ: "ゆ", ょ: "よ" }, AL = { أ: "ا", إ: "ا", آ: "ا", ٱ: "ا" };
       DICT.forEach((d) => {
-        let c = (d.k.match(/[\p{Lu}\p{Ll}\p{Lo}\p{N}]/u) || ["#"])[0].toUpperCase();
+        let c = (d.k.match(L.code === "th" ? /[ก-ฮ]|[a-z0-9]/ : /[\p{Lu}\p{Ll}\p{Lo}\p{N}]/u) || ["#"])[0];
+        if (L.code !== "ka") c = c.toUpperCase();
         if (/[ァ-ヶ]/.test(c)) c = String.fromCharCode(c.charCodeAt(0) - 96);
         c = SMALL[c] || AL[c] || c;
         d.L = L.code === "ja" ? (/[ぁ-ん]/.test(c) ? c : "#") : /\p{L}/u.test(c) && !/\p{Script=Han}/u.test(c) ? c : "#";
@@ -1839,8 +1843,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (level && !VOCAB[level]) return (location.hash = "#/vocab/list");
     const all = dictData();
     const st = S.settings;
-    const ABC = L.code === "ja" ? "あいう순" : "ABC순";
-    let v = level ? "level" : ["abc", "level", "cat"].includes(st.dictView) ? st.dictView : "abc";
+    const ABC = L.code === "ja" ? "あいう순" : OWN_AZ() ? "글자순" : "ABC순";
+    let v = level && !LIGHT ? "level" : ["abc", ...(LIGHT ? [] : ["level"]), "cat"].includes(st.dictView) ? st.dictView : "abc";
     if (level) st.dictLv = level;
     const q0 = { q: "", letter: null };
     // 주제 목록 = 단어 주제 + 특별 단어장
@@ -1852,7 +1856,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       <a class="back" href="#/vocab">‹ 단어</a>
       <div class="page-head"><h1>단어장</h1><p>${all.length.toLocaleString()}단어</p></div>
       <div class="dict-search"><input id="dq" type="search" placeholder="예) ${{ fr: "maison, aller", hu: "ház, megy", zh: "家, jia", ja: "家, いえ", es: "casa, ir", ru: "дом, идти", pl: "dom, iść", sv: "hus, gå", ar: "بيت, bayt" }[L.code] || L.dictEx || "Haus, gehen"}, 사랑, 미술" autocomplete="off" autocapitalize="off" spellcheck="false" /></div>
-      <div class="segmented" id="dView" style="margin-top:10px"><button data-v="abc">${ABC}</button><button data-v="level">레벨별</button><button data-v="cat">주제별</button></div>
+      <div class="segmented" id="dView" style="margin-top:10px"><button data-v="abc">${ABC}</button>${LIGHT ? "" : `<button data-v="level">레벨별</button>`}<button data-v="cat">주제별</button></div>
       <div id="dSub" style="margin:10px 0 0"></div>
       <div class="small muted" id="dInfo" style="margin:8px 4px"></div>
       <div class="dict-list" id="dList"></div>
@@ -1864,7 +1868,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const entry = (d) => {
       const w = d.w;
       return `<div class="dict-entry">
-        <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)}${rd(w)} <span class="lv-tag">${lvName(w.level)}</span>${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div><button class="trace-btn" data-trace="${w.id}" aria-label="따라 쓰기" title="따라 쓰기">${TRACE_ICO}</button>${starBtn(w)}</div>
+        <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)}${rd(w)} ${LIGHT ? "" : `<span class="lv-tag">${lvName(w.level)}</span>`}${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div><button class="trace-btn" data-trace="${w.id}" aria-label="따라 쓰기" title="따라 쓰기">${TRACE_ICO}</button>${starBtn(w)}</div>
         <div class="dict-ko">${esc(w.ko)}</div>
         ${w.ex ? `<div class="dict-ex"><button class="mini-btn ex-say" data-say="${esc(w.ex)}" aria-label="예문 듣기">${ICON.speaker}</button> <span class="de">${esc(w.ex)}</span>${keepBtn(w.ex, w.exKo, "단어 예문")}${rdT(w.ex)}<div class="ko">${esc(w.exKo || "")}${tone(w.ex, w.exKo)}</div></div>` : ""}
       </div>`;
@@ -1888,7 +1892,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
           sub.innerHTML = `<div class="dict-az">${letters.map((x) => `<button data-a="${x}" class="${x === q0.letter ? "on" : ""}">${x}</button>`).join("")}</div>`;
           $$("[data-a]", sub).forEach((b) => (b.onclick = () => { q0.letter = b.dataset.a; draw(); }));
           rows = all.filter((d) => d.L === q0.letter);
-          label = `${q0.letter} · ${rows.length}단어`;
+          label = `${q0.letter}\u200e · ${rows.length}단어`;
         } else if (v === "level") {
           const mainLv = VOCAB_LEVELS.filter((x) => !x.special);
           const lv = VOCAB[st.dictLv] && mainLv.some((x) => x.id === st.dictLv) ? st.dictLv : mainLv[0].id;
@@ -1905,7 +1909,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
           label = `${g.name} · ${rows.length}단어 · ${ABC}`;
         }
       }
-      info.innerHTML = `<span>${esc(label)}</span>${rows.length ? `<button class="trace-all" id="dTrace">${TRACE_ICO} 이 목록 따라 쓰기</button>` : ""}`;
+      info.innerHTML = `<span dir="ltr" style="unicode-bidi:isolate">${esc(label)}</span>${rows.length ? `<button class="trace-all" id="dTrace">${TRACE_ICO} 이 목록 따라 쓰기</button>` : ""}`;
       curRows = rows;
       const tr = $("#dTrace");
       if (tr) tr.onclick = () => startTrace(rows, 0);
@@ -3628,8 +3632,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       <div class="page-head"><h1>설정</h1></div>
       <div id="syncCard"></div>
 
-      <div class="section-title">소리</div>
-      <div class="card stack">
+      <div class="section-title snd-only">소리</div>
+      <div class="card stack snd-only">
         <div class="field">
           <label for="vol" class="row-between"><span>소리 크기</span><b id="volV" class="vol-num"></b></label>
           <div class="vol-row"><span aria-hidden="true">🔈</span><input type="range" id="vol" min="1" max="10" step="1" value="${Speech.getLevel()}" /><span aria-hidden="true">🔊</span></div>

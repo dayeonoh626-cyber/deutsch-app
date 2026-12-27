@@ -202,24 +202,24 @@ window.FUN_VOCAB(`
 কেনা|사다|আমি একটা বই কিনতে চাই। {ami ekta boi kinte chai}|저는 책을 사고 싶어요.|kena
 শোনা|듣다|আমি গান শুনতে চাই। {ami gan shunte chai}|저는 노래를 듣고 싶어요.|shona
 # more4
-রান্নাঘর|부엌|রান্নাঘর কোথায়? {rannaghor kothay}|부엌이 어디예요?
-শার্ট|셔츠|নতুন শার্ট {notun shart}|새 셔츠
-ঘড়ি|시계|এটা আমার ঘড়ি। {eta amar ghori}|제 시계예요.
-গ্লাস|컵|এক গ্লাস জল {ek glash jol}|물 한 컵
-প্লেট|접시|দুটো প্লেট {duto plet}|접시 두 개
-চামচ|숟가락|একটা চামচ দিন। {ekta chamoch din}|숟가락 하나 주세요.
-হাসপাতাল|병원|হাসপাতাল কোথায়? {hashpatal kothay}|병원이 어디예요?
-বাস|버스|বাস আসছে। {bash ashchhe}|버스가 와요.
-সাইকেল|자전거|এটা আমার সাইকেল। {eta amar saikel}|제 자전거예요.
-চিঠি|편지|আমি চিঠি লিখছি। {ami chithi likhchhi}|저는 편지를 써요.
-সোমবার|월요일|সোমবার দেখা হবে! {shombar dekha hobe}|월요일에 만나요!
-সস্তা|싼|এটা খুব সস্তা। {eta khub shosta}|아주 싸요.
-উঁচু|높은|উঁচু পাহাড় {unchu pahar}|높은 산
-পরিষ্কার|깨끗한|ঘরটা পরিষ্কার। {ghorta porishkar}|방이 깨끗해요.
-খোলা|열다|দরজা খুলুন। {doroja khulun}|문을 여세요.
-বসা|앉다|এখানে বসুন। {ekhane boshun}|여기 앉으세요.
-হাঁটা|걷다|আস্তে হাঁটুন। {aste hatun}|천천히 걸으세요.
-ছাতা|우산|আমার ছাতা আছে। {amar chhata achhe}|저는 우산이 있어요.
+রান্নাঘর|부엌|রান্নাঘর কোথায়? {rannaghor kothay}|부엌이 어디예요?|rannaghor
+শার্ট|셔츠|নতুন শার্ট {notun shart}|새 셔츠|shart
+ঘড়ি|시계|এটা আমার ঘড়ি। {eta amar ghori}|제 시계예요.|ghori
+গ্লাস|컵|এক গ্লাস জল {ek glash jol}|물 한 컵|glash
+প্লেট|접시|দুটো প্লেট {duto plet}|접시 두 개|plet
+চামচ|숟가락|একটা চামচ দিন। {ekta chamoch din}|숟가락 하나 주세요.|chamoch
+হাসপাতাল|병원|হাসপাতাল কোথায়? {hashpatal kothay}|병원이 어디예요?|hashpatal
+বাস|버스|বাস আসছে। {bash ashchhe}|버스가 와요.|bash
+সাইকেল|자전거|এটা আমার সাইকেল। {eta amar saikel}|제 자전거예요.|saikel
+চিঠি|편지|আমি চিঠি লিখছি। {ami chithi likhchhi}|저는 편지를 써요.|chithi
+সোমবার|월요일|সোমবার দেখা হবে! {shombar dekha hobe}|월요일에 만나요!|shombar
+সস্তা|싼|এটা খুব সস্তা। {eta khub shosta}|아주 싸요.|shosta
+উঁচু|높은|উঁচু পাহাড় {unchu pahar}|높은 산|unchu
+পরিষ্কার|깨끗한|ঘরটা পরিষ্কার। {ghorta porishkar}|방이 깨끗해요.|porishkar
+খোলা|열다|দরজা খুলুন। {doroja khulun}|문을 여세요.|khola
+বসা|앉다|এখানে বসুন। {ekhane boshun}|여기 앉으세요.|bosha
+হাঁটা|걷다|আস্তে হাঁটুন। {aste hatun}|천천히 걸으세요.|hata
+ছাতা|우산|আমার ছাতা আছে। {amar chhata achhe}|저는 우산이 있어요.|chhata
 `);
 window.FUN_TALK(`
 P এক কাপ কফি দিন। {ek kap kofi din}|কত দাম? {koto dam}|কার্ডে দেওয়া যাবে? {karde deoya jabe}|এখানে কী ভালো? {ekhane ki bhalo}|খুব মজা! {khub moja}|বিলটা দিন। {bilta din}

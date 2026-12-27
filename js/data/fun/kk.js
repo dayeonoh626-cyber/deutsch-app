@@ -199,25 +199,25 @@ window.FUN_VOCAB(`
 сатып алу|사다|Менің кітап сатып алғым келеді. {mening kitap satyp alghym keledi}|저는 책을 사고 싶어요.|satyp alu
 тыңдау|듣다|Менің музыка тыңдағым келеді. {mening muzyka tyngdaghym keledi}|저는 음악을 듣고 싶어요.|tyngdau
 # more4
-ас үй|부엌|Ас үй қайда? {as üy qaida}|부엌이 어디예요?
-көйлек|셔츠|жаңа көйлек {zhanga köylek}|새 셔츠
-сағат|시계|Бұл менің сағатым. {bul mening saghatym}|제 시계예요.
-стақан|컵|бір стақан су {bir staqan su}|물 한 컵
-тәрелке|접시|екі тәрелке {eki tärelke}|접시 두 개
-қасық|숟가락|Бір қасық беріңізші. {bir qasyq beringizshi}|숟가락 하나 주세요.
-аурухана|병원|Аурухана қайда? {aurukhana qaida}|병원이 어디예요?
-автобус|버스|Автобус келе жатыр. {avtobus kele zhatyr}|버스가 와요.
-велосипед|자전거|Бұл менің велосипедім. {bul mening velosipedim}|제 자전거예요.
-хат|편지|Мен хат жазып отырмын. {men khat zhazyp otyrmyn}|저는 편지를 써요.
-дүйсенбі|월요일|Дүйсенбіде кездесеміз! {düysenbide kezdesemiz}|월요일에 만나요!
-арзан|싼|Бұл өте арзан. {bul öte arzan}|아주 싸요.
-биік|높은|биік тау {biik tau}|높은 산
-таза|깨끗한|Бөлме таза. {bölme taza}|방이 깨끗해요.
-ашу|열다|Есікті ашыңызшы. {esikti ashyngyzshy}|문을 여세요.
-отыру|앉다|Мұнда отырыңыз. {munda otyryngyz}|여기 앉으세요.
-жүру|걷다|Ақырын жүріңіз. {aqyryn zhüringiz}|천천히 걸으세요.
-қолшатыр|우산|Менде қолшатыр бар. {mende qolshatyr bar}|저는 우산이 있어요.
-ән|노래|әдемі ән {ädemi än}|아름다운 노래
+ас үй|부엌|Ас үй қайда? {as üy qaida}|부엌이 어디예요?|as üy
+көйлек|셔츠|жаңа көйлек {zhanga köylek}|새 셔츠|köylek
+сағат|시계|Бұл менің сағатым. {bul mening saghatym}|제 시계예요.|saghat
+стақан|컵|бір стақан су {bir staqan su}|물 한 컵|staqan
+тәрелке|접시|екі тәрелке {eki tärelke}|접시 두 개|tärelke
+қасық|숟가락|Бір қасық беріңізші. {bir qasyq beringizshi}|숟가락 하나 주세요.|qasyq
+аурухана|병원|Аурухана қайда? {aurukhana qaida}|병원이 어디예요?|aurukhana
+автобус|버스|Автобус келе жатыр. {avtobus kele zhatyr}|버스가 와요.|avtobus
+велосипед|자전거|Бұл менің велосипедім. {bul mening velosipedim}|제 자전거예요.|velosiped
+хат|편지|Мен хат жазып отырмын. {men khat zhazyp otyrmyn}|저는 편지를 써요.|khat
+дүйсенбі|월요일|Дүйсенбіде кездесеміз! {düysenbide kezdesemiz}|월요일에 만나요!|düysenbi
+арзан|싼|Бұл өте арзан. {bul öte arzan}|아주 싸요.|arzan
+биік|높은|биік тау {biik tau}|높은 산|biik
+таза|깨끗한|Бөлме таза. {bölme taza}|방이 깨끗해요.|taza
+ашу|열다|Есікті ашыңызшы. {esikti ashyngyzshy}|문을 여세요.|ashu
+отыру|앉다|Мұнда отырыңыз. {munda otyryngyz}|여기 앉으세요.|otyru
+жүру|걷다|Ақырын жүріңіз. {aqyryn zhüringiz}|천천히 걸으세요.|zhüru
+қолшатыр|우산|Менде қолшатыр бар. {mende qolshatyr bar}|저는 우산이 있어요.|qolshatyr
+ән|노래|әдемі ән {ädemi än}|아름다운 노래|än
 `);
 window.FUN_TALK(`
 P Бір кофе беріңізші. {bir kofe beringizshi}|Қанша тұрады? {qansha turady}|Картамен төлеуге бола ма? {kartamen töleuge bola ma}|Не ұсынасыз? {ne usynasyz}|Өте дәмді! {öte dämdi}|Есепшотты беріңізші. {esepshotty beringizshi}

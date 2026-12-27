@@ -203,24 +203,24 @@ window.FUN_VOCAB(`
 לקנות|사다|אני רוצה לקנות ספר. {ani rotza liknot sefer}|저는 책을 사고 싶어요.|liknot
 לשמוע|듣다|אני רוצה לשמוע מוזיקה. {ani rotza lishmo'a muzika}|저는 음악을 듣고 싶어요.|lishmo'a
 # more4
-מטבח|부엌|איפה המטבח? {eifo hamitbach}|부엌이 어디예요?
-חולצה|셔츠|חולצה חדשה {chultza chadasha}|새 셔츠
-שעון|시계|זה השעון שלי. {ze hasha'on sheli}|제 시계예요.
-כוס|컵|כוס מים {kos mayim}|물 한 컵
-צלחת|접시|שתי צלחות {shtei tzalachot}|접시 두 개
-כף|숟가락|כף אחת, בבקשה. {kaf achat, bevakasha}|숟가락 하나 주세요.
-בית חולים|병원|איפה בית החולים? {eifo beit hacholim}|병원이 어디예요?
-אוטובוס|버스|האוטובוס מגיע. {ha'otobus magia}|버스가 와요.
-אופניים|자전거|אלה האופניים שלי. {ele ha'ofanayim sheli}|제 자전거예요.
-מכתב|편지|אני כותבת מכתב. {ani kotevet michtav}|저는 편지를 써요.
-יום שני|월요일|נתראה ביום שני! {nitra'e beyom sheni}|월요일에 만나요!
-זול|싼|זה מאוד זול. {ze me'od zol}|아주 싸요.
-גבוה|높은|הר גבוה {har gavoha}|높은 산
-נקי|깨끗한|החדר נקי. {hacheder naki}|방이 깨끗해요.
-לפתוח|열다|אפשר לפתוח את הדלת? {efshar lifto'ach et hadelet}|문 좀 열어 주실래요?
-לשבת|앉다|אפשר לשבת כאן. {efshar lashevet kan}|여기 앉아도 돼요.
-ללכת|걷다|ללכת לאט {lalechet le'at}|천천히 걷다
-מטרייה|우산|יש לי מטרייה. {yesh li mitriya}|저는 우산이 있어요.
+מטבח|부엌|איפה המטבח? {eifo hamitbach}|부엌이 어디예요?|mitbach
+חולצה|셔츠|חולצה חדשה {chultza chadasha}|새 셔츠|chultza
+שעון|시계|זה השעון שלי. {ze hasha'on sheli}|제 시계예요.|sha'on
+כוס|컵|כוס מים {kos mayim}|물 한 컵|kos
+צלחת|접시|שתי צלחות {shtei tzalachot}|접시 두 개|tzalachat
+כף|숟가락|כף אחת, בבקשה. {kaf achat, bevakasha}|숟가락 하나 주세요.|kaf
+בית חולים|병원|איפה בית החולים? {eifo beit hacholim}|병원이 어디예요?|beit cholim
+אוטובוס|버스|האוטובוס מגיע. {ha'otobus magia}|버스가 와요.|otobus
+אופניים|자전거|אלה האופניים שלי. {ele ha'ofanayim sheli}|제 자전거예요.|ofanayim
+מכתב|편지|אני כותבת מכתב. {ani kotevet michtav}|저는 편지를 써요.|michtav
+יום שני|월요일|נתראה ביום שני! {nitra'e beyom sheni}|월요일에 만나요!|yom sheni
+זול|싼|זה מאוד זול. {ze me'od zol}|아주 싸요.|zol
+גבוה|높은|הר גבוה {har gavoha}|높은 산|gavoha
+נקי|깨끗한|החדר נקי. {hacheder naki}|방이 깨끗해요.|naki
+לפתוח|열다|אפשר לפתוח את הדלת? {efshar lifto'ach et hadelet}|문 좀 열어 주실래요?|lifto'ach
+לשבת|앉다|אפשר לשבת כאן. {efshar lashevet kan}|여기 앉아도 돼요.|lashevet
+ללכת|걷다|ללכת לאט {lalechet le'at}|천천히 걷다|lalechet
+מטרייה|우산|יש לי מטרייה. {yesh li mitriya}|저는 우산이 있어요.|mitriya
 `);
 window.FUN_TALK(`
 P קפה בבקשה. {kafe bevakasha}|כמה זה עולה? {kama ze ole}|אפשר לשלם בכרטיס? {efshar leshalem bekartis}|מה טעים פה? {ma ta'im po}|טעים מאוד! {ta'im meod}|חשבון בבקשה. {cheshbon bevakasha}

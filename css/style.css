@@ -2174,3 +2174,16 @@ html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ug), :lang(he), :lang(arc), :lang
 body:not(.kb-open) .umlauts { flex-wrap: wrap; }
 body:not(.kb-open) .umlauts button { flex: 0 0 38px; }
 body.kb-open .umlauts, body.kb-open.in-quiz #qAnswer .umlauts { gap: 4px; } body.kb-open .umlauts button, body.kb-open.in-quiz #qAnswer .umlauts button { flex: 1 0 31px; min-width: 31px; }
+/* 레벨이 하나뿐인 언어: 레벨 칸 없이, 퀴즈 버튼 두 개가 폭을 꽉 채우게 */
+.ls-levels[hidden] { display: none !important; }
+.mute-lang .v-test .modes { grid-template-columns: 1fr 1fr; }
+#vBody:empty { display: none; }
+/* 소리 버튼이 없는 언어: 단어장 뜻·예문을 단어와 같은 줄에 맞춰요 */
+.mute-lang .dict-ko { margin-left: 0; }
+.mute-lang .dict-ex { margin-left: 0; }
+.mute-lang .dict-ex:has(> .mini-btn) { display: block; }
+/* 오른쪽에서 쓰는 글자: 단어장은 왼쪽으로, 예문 목록은 뜻까지 오른쪽으로 가지런히 */
+html:is([lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .dict-ex .rd-t { text-align: left; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .sx-row :is(b, small) { text-align: right; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) :is(.body > .s, .dict-ex > .de, .dict-ex > .ko) { text-align: left; }
+.mute-lang .snd-only { display: none !important; }

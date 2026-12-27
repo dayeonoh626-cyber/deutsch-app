@@ -207,23 +207,23 @@ window.FUN_VOCAB(`
 ख़रीदना|사다|मैं एक किताब ख़रीदना चाहती हूँ। {main ek kitaab khareedna chaahti hoon}|저는 책을 사고 싶어요.|khareedna
 सुनना|듣다|मैं संगीत सुनना चाहती हूँ। {main sangeet sunna chaahti hoon}|저는 음악을 듣고 싶어요.|sunna
 # more4
-रसोई|부엌|रसोई कहाँ है? {rasoi kahaan hai}|부엌이 어디예요?
-क़मीज़|셔츠|नई क़मीज़ {nai qameez}|새 셔츠
-घड़ी|시계|यह मेरी घड़ी है। {yah meri ghadi hai}|제 시계예요.
-गिलास|컵|एक गिलास पानी {ek gilaas paani}|물 한 컵
-प्लेट|접시|दो प्लेटें {do pleten}|접시 두 개
-चम्मच|숟가락|एक चम्मच दीजिए। {ek chammach deejiye}|숟가락 하나 주세요.
-अस्पताल|병원|अस्पताल कहाँ है? {aspataal kahaan hai}|병원이 어디예요?
-साइकिल|자전거|यह मेरी साइकिल है। {yah meri saaikil hai}|제 자전거예요.
-चिट्ठी|편지|मैं चिट्ठी लिख रही हूँ। {main chitthi likh rahi hoon}|저는 편지를 써요.
-सोमवार|월요일|सोमवार को मिलते हैं! {somvaar ko milte hain}|월요일에 만나요!
-सस्ता|싼|यह बहुत सस्ता है। {yah bahut sasta hai}|아주 싸요.
-ऊँचा|높은|ऊँचा पहाड़ {ooncha pahaad}|높은 산
-साफ़|깨끗한|कमरा साफ़ है। {kamra saaf hai}|방이 깨끗해요.
-खोलना|열다|दरवाज़ा खोलिए। {darvaaza kholiye}|문을 여세요.
-बैठना|앉다|यहाँ बैठिए। {yahaan baithiye}|여기 앉으세요.
-चलना|걷다|धीरे चलिए। {dheere chaliye}|천천히 걸으세요.
-छाता|우산|मेरे पास छाता है। {mere paas chhaata hai}|저는 우산이 있어요.
+रसोई|부엌|रसोई कहाँ है? {rasoi kahaan hai}|부엌이 어디예요?|rasoi
+क़मीज़|셔츠|नई क़मीज़ {nai qameez}|새 셔츠|qameez
+घड़ी|시계|यह मेरी घड़ी है। {yah meri ghadi hai}|제 시계예요.|ghadi
+गिलास|컵|एक गिलास पानी {ek gilaas paani}|물 한 컵|gilaas
+प्लेट|접시|दो प्लेटें {do pleten}|접시 두 개|plet
+चम्मच|숟가락|एक चम्मच दीजिए। {ek chammach deejiye}|숟가락 하나 주세요.|chammach
+अस्पताल|병원|अस्पताल कहाँ है? {aspataal kahaan hai}|병원이 어디예요?|aspataal
+साइकिल|자전거|यह मेरी साइकिल है। {yah meri saaikil hai}|제 자전거예요.|saaikil
+चिट्ठी|편지|मैं चिट्ठी लिख रही हूँ। {main chitthi likh rahi hoon}|저는 편지를 써요.|chitthi
+सोमवार|월요일|सोमवार को मिलते हैं! {somvaar ko milte hain}|월요일에 만나요!|somvaar
+सस्ता|싼|यह बहुत सस्ता है। {yah bahut sasta hai}|아주 싸요.|sasta
+ऊँचा|높은|ऊँचा पहाड़ {ooncha pahaad}|높은 산|ooncha
+साफ़|깨끗한|कमरा साफ़ है। {kamra saaf hai}|방이 깨끗해요.|saaf
+खोलना|열다|दरवाज़ा खोलिए। {darvaaza kholiye}|문을 여세요.|kholna
+बैठना|앉다|यहाँ बैठिए। {yahaan baithiye}|여기 앉으세요.|baithna
+चलना|걷다|धीरे चलिए। {dheere chaliye}|천천히 걸으세요.|chalna
+छाता|우산|मेरे पास छाता है। {mere paas chhaata hai}|저는 우산이 있어요.|chhaata
 `);
 window.FUN_TALK(`
 P एक कॉफ़ी दीजिए। {ek kofi deejie}|कितने का है? {kitne ka hai}|कार्ड चलेगा? {kaard chalega}|यहाँ क्या अच्छा है? {yahaan kya achchha hai}|बहुत स्वादिष्ट! {bahut svaadisht}|बिल दीजिए। {bil deejie}

@@ -208,25 +208,25 @@ window.FUN_VOCAB(`
 வாங்கு|사다|நான் ஒரு புத்தகம் வாங்க விரும்புகிறேன். {naan oru puththagam vaanga virumbugiren}|저는 책을 사고 싶어요.|vaangu
 கேள்|듣다|நான் இசை கேட்க விரும்புகிறேன். {naan isai ketka virumbugiren}|저는 음악을 듣고 싶어요.|kel
 # more4
-சமையலறை|부엌|சமையலறை எங்கே? {samaiyalarai enge}|부엌이 어디예요?
-சட்டை|셔츠|புதிய சட்டை {pudhiya sattai}|새 셔츠
-கடிகாரம்|시계|இது என் கடிகாரம். {idhu en kadigaram}|제 시계예요.
-டம்ளர்|컵|ஒரு டம்ளர் தண்ணீர் {oru tamlar thanneer}|물 한 컵
-தட்டு|접시|இரண்டு தட்டுகள் {irandu thattugal}|접시 두 개
-கரண்டி|숟가락|ஒரு கரண்டி கொடுங்கள். {oru karandi kodungal}|숟가락 하나 주세요.
-மருத்துவமனை|병원|மருத்துவமனை எங்கே? {maruthuvamanai enge}|병원이 어디예요?
-பேருந்து|버스|பேருந்து வருகிறது. {perundhu varugiradhu}|버스가 와요.
-மிதிவண்டி|자전거|இது என் மிதிவண்டி. {idhu en midhivandi}|제 자전거예요.
-கடிதம்|편지|நான் கடிதம் எழுதுகிறேன். {naan kadidham ezhudhugiren}|저는 편지를 써요.
-திங்கட்கிழமை|월요일|திங்கட்கிழமை சந்திப்போம்! {thingatkizhamai sandhippom}|월요일에 만나요!
-மலிவான|싼|இது மிகவும் மலிவு. {idhu migavum malivu}|아주 싸요.
-உயரமான|높은|உயரமான மலை {uyaramaana malai}|높은 산
-சுத்தமான|깨끗한|அறை சுத்தமாக இருக்கிறது. {arai suththamaaga irukkiradhu}|방이 깨끗해요.
-திற|열다|கதவைத் திறங்கள். {kadhavai thirangal}|문을 여세요.
-உட்கார்|앉다|இங்கே உட்காருங்கள். {inge utkaarungal}|여기 앉으세요.
-நட|걷다|மெதுவாக நடங்கள். {medhuvaaga nadangal}|천천히 걸으세요.
-குடை|우산|என்னிடம் குடை இருக்கிறது. {ennidam kudai irukkiradhu}|저는 우산이 있어요.
-பாடல்|노래|அழகான பாடல் {azhagaana paadal}|아름다운 노래
+சமையலறை|부엌|சமையலறை எங்கே? {samaiyalarai enge}|부엌이 어디예요?|samaiyalarai
+சட்டை|셔츠|புதிய சட்டை {pudhiya sattai}|새 셔츠|sattai
+கடிகாரம்|시계|இது என் கடிகாரம். {idhu en kadigaram}|제 시계예요.|kadigaram
+டம்ளர்|컵|ஒரு டம்ளர் தண்ணீர் {oru tamlar thanneer}|물 한 컵|tamlar
+தட்டு|접시|இரண்டு தட்டுகள் {irandu thattugal}|접시 두 개|thattu
+கரண்டி|숟가락|ஒரு கரண்டி கொடுங்கள். {oru karandi kodungal}|숟가락 하나 주세요.|karandi
+மருத்துவமனை|병원|மருத்துவமனை எங்கே? {maruthuvamanai enge}|병원이 어디예요?|maruthuvamanai
+பேருந்து|버스|பேருந்து வருகிறது. {perundhu varugiradhu}|버스가 와요.|perundhu
+மிதிவண்டி|자전거|இது என் மிதிவண்டி. {idhu en midhivandi}|제 자전거예요.|midhivandi
+கடிதம்|편지|நான் கடிதம் எழுதுகிறேன். {naan kadidham ezhudhugiren}|저는 편지를 써요.|kadidham
+திங்கட்கிழமை|월요일|திங்கட்கிழமை சந்திப்போம்! {thingatkizhamai sandhippom}|월요일에 만나요!|thingatkizhamai
+மலிவான|싼|இது மிகவும் மலிவு. {idhu migavum malivu}|아주 싸요.|malivaana
+உயரமான|높은|உயரமான மலை {uyaramaana malai}|높은 산|uyaramaana
+சுத்தமான|깨끗한|அறை சுத்தமாக இருக்கிறது. {arai suththamaaga irukkiradhu}|방이 깨끗해요.|suththamaana
+திற|열다|கதவைத் திறங்கள். {kadhavai thirangal}|문을 여세요.|thira
+உட்கார்|앉다|இங்கே உட்காருங்கள். {inge utkaarungal}|여기 앉으세요.|utkaar
+நட|걷다|மெதுவாக நடங்கள். {medhuvaaga nadangal}|천천히 걸으세요.|nada
+குடை|우산|என்னிடம் குடை இருக்கிறது. {ennidam kudai irukkiradhu}|저는 우산이 있어요.|kudai
+பாடல்|노래|அழகான பாடல் {azhagaana paadal}|아름다운 노래|paadal
 `);
 window.FUN_TALK(`
 P ஒரு காபி கொடுங்கள். {oru kaapi kodungal}|எவ்வளவு? {evvalavu}|கார்டு எடுப்பீர்களா? {kaardu eduppeergalaa}|இங்கே எது நல்லா இருக்கும்? {inge edhu nallaa irukkum}|ரொம்ப சுவை! {romba suvai}|பில் கொடுங்கள். {bil kodungal}

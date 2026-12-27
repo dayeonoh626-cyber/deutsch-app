@@ -196,13 +196,13 @@ window.FUN_VOCAB(`
 ὠνέομαι|사다|βιβλίον πρίασθαι βούλομαι. {biblion priasthai boulomai}|저는 책을 사고 싶어요.|oneomai
 ἀκούω|듣다|μουσικῆς ἀκούειν βούλομαι. {mousikes akouein boulomai}|저는 음악을 듣고 싶어요.|akouo
 # more4
-ποτήριον|잔|ποτήριον ὕδατος {poterion hydatos}|물 한 잔
-ἐπιστολή|편지|ἐπιστολὴν γράφω. {epistolen grapho}|저는 편지를 써요.
-ὑψηλός|높은|ὑψηλὸν ὄρος {hypselon oros}|높은 산
-καθαρός|깨끗한|καθαρὸν ὕδωρ {katharon hydor}|깨끗한 물
-ἀνοίγω|열다|ἄνοιξον τὴν θύραν. {anoixon ten thyran}|문을 열어라.
-καθίζω|앉다|κάθιζε ἐνταῦθα. {kathize entautha}|여기 앉아라.
-βαδίζω|걷다|βάδιζε βραδέως. {badize bradeos}|천천히 걸어라.
+ποτήριον|잔|ποτήριον ὕδατος {poterion hydatos}|물 한 잔|poterion
+ἐπιστολή|편지|ἐπιστολὴν γράφω. {epistolen grapho}|저는 편지를 써요.|epistole
+ὑψηλός|높은|ὑψηλὸν ὄρος {hypselon oros}|높은 산|hypselos
+καθαρός|깨끗한|καθαρὸν ὕδωρ {katharon hydor}|깨끗한 물|katharos
+ἀνοίγω|열다|ἄνοιξον τὴν θύραν. {anoixon ten thyran}|문을 열어라.|anoigo
+καθίζω|앉다|κάθιζε ἐνταῦθα. {kathize entautha}|여기 앉아라.|kathizo
+βαδίζω|걷다|βάδιζε βραδέως. {badize bradeos}|천천히 걸어라.|badizo
 `);
 window.FUN_TALK(`
 P οἶνον δός μοι. {oinon dos moi}|πόσου ἐστίν; {posou estin}|τί ἐστι τοῦτο; {ti esti touto}|τί ἀγαθόν ἐστιν ἐνθάδε; {ti agathon estin enthade}|ἡδύ ἐστιν! {hedu estin}|ἅλις. {halis}

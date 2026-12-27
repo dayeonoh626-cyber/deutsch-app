@@ -210,24 +210,24 @@ window.FUN_VOCAB(`
 ซื้อ|사다|ฉันอยากซื้อหนังสือ {chan yak sue nangsue}|저는 책을 사고 싶어요.|sue
 ฟัง|듣다|ฉันอยากฟังเพลง {chan yak fang phleng}|저는 노래를 듣고 싶어요.|fang
 # more4
-ห้องครัว|부엌|ห้องครัวอยู่ที่ไหน {hong khrua yu thi nai}|부엌이 어디예요?
-เสื้อเชิ้ต|셔츠|เสื้อเชิ้ตใหม่ {suea choet mai}|새 셔츠
-นาฬิกา|시계|นี่นาฬิกาของฉัน {ni nalika khong chan}|제 시계예요.
-แก้ว|컵|น้ำหนึ่งแก้ว {nam nueng kaeo}|물 한 컵
-จาน|접시|จานสองใบ {chan song bai}|접시 두 장
-ช้อน|숟가락|ขอช้อนหนึ่งคัน {kho chon nueng khan}|숟가락 하나 주세요.
-โรงพยาบาล|병원|โรงพยาบาลอยู่ที่ไหน {rong phayaban yu thi nai}|병원이 어디예요?
-รถเมล์|버스|รถเมล์มาแล้ว {rot me ma laeo}|버스가 왔어요.
-จักรยาน|자전거|นี่จักรยานของฉัน {ni chakkrayan khong chan}|제 자전거예요.
-จดหมาย|편지|ฉันเขียนจดหมาย {chan khian chotmai}|저는 편지를 써요.
-วันจันทร์|월요일|เจอกันวันจันทร์ {choe kan wan chan}|월요일에 만나요!
-ถูก|싼|ถูกมาก {thuk mak}|아주 싸요.
-สูง|높은|ภูเขาสูง {phukhao sung}|높은 산
-สะอาด|깨끗한|ห้องสะอาด {hong sa-at}|방이 깨끗해요.
-เปิด|열다|ช่วยเปิดประตูหน่อย {chuai poet pratu noi}|문을 여세요.
-นั่ง|앉다|เชิญนั่งที่นี่ {choen nang thi ni}|여기 앉으세요.
-เดิน|걷다|เดินช้า ๆ {doen cha cha}|천천히 걸으세요.
-เพลง|노래|เพลงเพราะ {phleng phro}|아름다운 노래
+ห้องครัว|부엌|ห้องครัวอยู่ที่ไหน {hong khrua yu thi nai}|부엌이 어디예요?|hong khrua
+เสื้อเชิ้ต|셔츠|เสื้อเชิ้ตใหม่ {suea choet mai}|새 셔츠|suea choet
+นาฬิกา|시계|นี่นาฬิกาของฉัน {ni nalika khong chan}|제 시계예요.|nalika
+แก้ว|컵|น้ำหนึ่งแก้ว {nam nueng kaeo}|물 한 컵|kaeo
+จาน|접시|จานสองใบ {chan song bai}|접시 두 장|chan
+ช้อน|숟가락|ขอช้อนหนึ่งคัน {kho chon nueng khan}|숟가락 하나 주세요.|chon
+โรงพยาบาล|병원|โรงพยาบาลอยู่ที่ไหน {rong phayaban yu thi nai}|병원이 어디예요?|rong phayaban
+รถเมล์|버스|รถเมล์มาแล้ว {rot me ma laeo}|버스가 왔어요.|rot me
+จักรยาน|자전거|นี่จักรยานของฉัน {ni chakkrayan khong chan}|제 자전거예요.|chakkrayan
+จดหมาย|편지|ฉันเขียนจดหมาย {chan khian chotmai}|저는 편지를 써요.|chotmai
+วันจันทร์|월요일|เจอกันวันจันทร์ {choe kan wan chan}|월요일에 만나요!|wan chan
+ถูก|싼|ถูกมาก {thuk mak}|아주 싸요.|thuk
+สูง|높은|ภูเขาสูง {phukhao sung}|높은 산|sung
+สะอาด|깨끗한|ห้องสะอาด {hong sa-at}|방이 깨끗해요.|sa-at
+เปิด|열다|ช่วยเปิดประตูหน่อย {chuai poet pratu noi}|문을 여세요.|poet
+นั่ง|앉다|เชิญนั่งที่นี่ {choen nang thi ni}|여기 앉으세요.|nang
+เดิน|걷다|เดินช้า ๆ {doen cha cha}|천천히 걸으세요.|doen
+เพลง|노래|เพลงเพราะ {phleng phro}|아름다운 노래|phleng
 `);
 window.FUN_TALK(`
 P ขอกาแฟหนึ่งแก้ว {kho kafae nueng kaeo}|เท่าไรคะ {thao rai kha}|จ่ายด้วยบัตรได้ไหม {chai duai bat dai mai}|มีอะไรแนะนำไหม {mi arai naenam mai}|อร่อยมาก! {aroi mak}|เก็บเงินด้วย {kep ngoen duai}

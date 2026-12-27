@@ -199,24 +199,24 @@ window.FUN_VOCAB(`
 خریدنا|사다|میں ایک کتاب خریدنا چاہتی ہوں۔ {main ek kitaab khareedna chaahti hun}|저는 책을 사고 싶어요.|khareedna
 سننا|듣다|میں موسیقی سننا چاہتی ہوں۔ {main mausiqi sunna chaahti hun}|저는 음악을 듣고 싶어요.|sunna
 # more4
-باورچی خانہ|부엌|باورچی خانہ کہاں ہے؟ {bawarchi khana kahan hai}|부엌이 어디예요?
-قمیض|셔츠|نئی قمیض {nai qameez}|새 셔츠
-گھڑی|시계|یہ میری گھڑی ہے۔ {yeh meri ghari hai}|제 시계예요.
-گلاس|컵|ایک گلاس پانی {ek glass paani}|물 한 컵
-پلیٹ|접시|دو پلیٹیں {do pleten}|접시 두 개
-چمچ|숟가락|ایک چمچ دیجیے۔ {ek chamach dijiye}|숟가락 하나 주세요.
-ہسپتال|병원|ہسپتال کہاں ہے؟ {haspataal kahan hai}|병원이 어디예요?
-بس|버스|بس آ رہی ہے۔ {bas aa rahi hai}|버스가 와요.
-سائیکل|자전거|یہ میری سائیکل ہے۔ {yeh meri saikal hai}|제 자전거예요.
-خط|편지|میں خط لکھ رہی ہوں۔ {main khat likh rahi hun}|저는 편지를 써요.
-پیر|월요일|پیر کو ملتے ہیں! {peer ko milte hain}|월요일에 만나요!
-سستا|싼|یہ بہت سستا ہے۔ {yeh bahut sasta hai}|아주 싸요.
-اونچا|높은|اونچا پہاڑ {ooncha pahaar}|높은 산
-صاف|깨끗한|کمرہ صاف ہے۔ {kamra saaf hai}|방이 깨끗해요.
-کھولنا|열다|دروازہ کھولیے۔ {darwaza kholiye}|문을 여세요.
-بیٹھنا|앉다|یہاں بیٹھیے۔ {yahan baithiye}|여기 앉으세요.
-چلنا|걷다|آہستہ چلیے۔ {aahista chaliye}|천천히 걸으세요.
-چھتری|우산|میرے پاس چھتری ہے۔ {mere paas chhatri hai}|저는 우산이 있어요.
+باورچی خانہ|부엌|باورچی خانہ کہاں ہے؟ {bawarchi khana kahan hai}|부엌이 어디예요?|bawarchi khana
+قمیض|셔츠|نئی قمیض {nai qameez}|새 셔츠|qameez
+گھڑی|시계|یہ میری گھڑی ہے۔ {yeh meri ghari hai}|제 시계예요.|ghari
+گلاس|컵|ایک گلاس پانی {ek glass paani}|물 한 컵|glass
+پلیٹ|접시|دو پلیٹیں {do pleten}|접시 두 개|plate
+چمچ|숟가락|ایک چمچ دیجیے۔ {ek chamach dijiye}|숟가락 하나 주세요.|chamach
+ہسپتال|병원|ہسپتال کہاں ہے؟ {haspataal kahan hai}|병원이 어디예요?|haspataal
+بس|버스|بس آ رہی ہے۔ {bas aa rahi hai}|버스가 와요.|bas
+سائیکل|자전거|یہ میری سائیکل ہے۔ {yeh meri saikal hai}|제 자전거예요.|saikal
+خط|편지|میں خط لکھ رہی ہوں۔ {main khat likh rahi hun}|저는 편지를 써요.|khat
+پیر|월요일|پیر کو ملتے ہیں! {peer ko milte hain}|월요일에 만나요!|peer
+سستا|싼|یہ بہت سستا ہے۔ {yeh bahut sasta hai}|아주 싸요.|sasta
+اونچا|높은|اونچا پہاڑ {ooncha pahaar}|높은 산|ooncha
+صاف|깨끗한|کمرہ صاف ہے۔ {kamra saaf hai}|방이 깨끗해요.|saaf
+کھولنا|열다|دروازہ کھولیے۔ {darwaza kholiye}|문을 여세요.|kholna
+بیٹھنا|앉다|یہاں بیٹھیے۔ {yahan baithiye}|여기 앉으세요.|baithna
+چلنا|걷다|آہستہ چلیے۔ {aahista chaliye}|천천히 걸으세요.|chalna
+چھتری|우산|میرے پاس چھتری ہے۔ {mere paas chhatri hai}|저는 우산이 있어요.|chhatri
 `);
 window.FUN_TALK(`
 P ایک کافی دیجیے۔ {ek coffee dijiye}|یہ کتنے کا ہے؟ {yeh kitne ka hai}|کیا کارڈ چلے گا؟ {kya card chalega}|آپ کیا تجویز کریں گے؟ {aap kya tajweez karenge}|بہت مزیدار ہے! {bahut mazedar hai}|بل دیجیے۔ {bill dijiye}

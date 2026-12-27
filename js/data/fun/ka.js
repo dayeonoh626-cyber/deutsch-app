@@ -204,24 +204,24 @@ window.FUN_VOCAB(`
 ყიდვა|사기|წიგნის ყიდვა მინდა. {tsignis qidva minda}|책을 사고 싶어요.|qidva
 მოსმენა|듣기|მუსიკის მოსმენა მინდა. {musikis mosmena minda}|음악을 듣고 싶어요.|mosmena
 # more4
-სამზარეულო|부엌|სად არის სამზარეულო? {sad aris samzareulo}|부엌이 어디예요?
-პერანგი|셔츠|ახალი პერანგი {akhali perangi}|새 셔츠
-საათი|시계|ეს ჩემი საათია. {es chemi saatia}|제 시계예요.
-ჭიქა|컵|ერთი ჭიქა წყალი {erti ch'ika ts'qali}|물 한 컵
-თეფში|접시|ორი თეფში {ori tepshi}|접시 두 개
-კოვზი|숟가락|ერთი კოვზი, გთხოვთ. {erti k'ovzi, gtkhovt}|숟가락 하나 주세요.
-საავადმყოფო|병원|სად არის საავადმყოფო? {sad aris saavadmqopo}|병원이 어디예요?
-ავტობუსი|버스|ავტობუსი მოდის. {avt'obusi modis}|버스가 와요.
-ველოსიპედი|자전거|ეს ჩემი ველოსიპედია. {es chemi velosip'edia}|제 자전거예요.
-წერილი|편지|წერილს ვწერ. {ts'erils vts'er}|저는 편지를 써요.
-ორშაბათი|월요일|ორშაბათს შევხვდეთ! {orshabats shevkhvdet}|월요일에 만나요!
-იაფი|싼|ძალიან იაფია. {dzalian iapia}|아주 싸요.
-მაღალი|높은|მაღალი მთა {maghali mta}|높은 산
-სუფთა|깨끗한|ოთახი სუფთაა. {otakhi suptaa}|방이 깨끗해요.
-გაღება|열다|გააღეთ კარი, გთხოვთ. {gaaghet k'ari, gtkhovt}|문을 여세요.
-დაჯდომა|앉다|აქ დაბრძანდით. {ak dabrdzandit}|여기 앉으세요.
-სიარული|걷다|ნელა იარეთ. {nela iaret}|천천히 걸으세요.
-ქოლგა|우산|ქოლგა მაქვს. {kolga makvs}|저는 우산이 있어요.
+სამზარეულო|부엌|სად არის სამზარეულო? {sad aris samzareulo}|부엌이 어디예요?|samzareulo
+პერანგი|셔츠|ახალი პერანგი {akhali perangi}|새 셔츠|perangi
+საათი|시계|ეს ჩემი საათია. {es chemi saatia}|제 시계예요.|saati
+ჭიქა|컵|ერთი ჭიქა წყალი {erti ch'ika ts'qali}|물 한 컵|ch'ika
+თეფში|접시|ორი თეფში {ori tepshi}|접시 두 개|tepshi
+კოვზი|숟가락|ერთი კოვზი, გთხოვთ. {erti k'ovzi, gtkhovt}|숟가락 하나 주세요.|k'ovzi
+საავადმყოფო|병원|სად არის საავადმყოფო? {sad aris saavadmqopo}|병원이 어디예요?|saavadmqopo
+ავტობუსი|버스|ავტობუსი მოდის. {avt'obusi modis}|버스가 와요.|avt'obusi
+ველოსიპედი|자전거|ეს ჩემი ველოსიპედია. {es chemi velosip'edia}|제 자전거예요.|velosip'edi
+წერილი|편지|წერილს ვწერ. {ts'erils vts'er}|저는 편지를 써요.|ts'erili
+ორშაბათი|월요일|ორშაბათს შევხვდეთ! {orshabats shevkhvdet}|월요일에 만나요!|orshabati
+იაფი|싼|ძალიან იაფია. {dzalian iapia}|아주 싸요.|iapi
+მაღალი|높은|მაღალი მთა {maghali mta}|높은 산|maghali
+სუფთა|깨끗한|ოთახი სუფთაა. {otakhi suptaa}|방이 깨끗해요.|supta
+გაღება|열다|გააღეთ კარი, გთხოვთ. {gaaghet k'ari, gtkhovt}|문을 여세요.|gagheba
+დაჯდომა|앉다|აქ დაბრძანდით. {ak dabrdzandit}|여기 앉으세요.|dajdoma
+სიარული|걷다|ნელა იარეთ. {nela iaret}|천천히 걸으세요.|siaruli
+ქოლგა|우산|ქოლგა მაქვს. {kolga makvs}|저는 우산이 있어요.|kolga
 `);
 window.FUN_TALK(`
 P ერთი ყავა, თუ შეიძლება. {erti qava, tu sheidzleba}|რა ღირს? {ra ghirs}|ბარათით შეიძლება? {baratit sheidzleba}|რას მირჩევთ? {ras mirchevt}|ძალიან გემრიელია! {dzalian gemrielia}|ანგარიში, თუ შეიძლება. {angarishi, tu sheidzleba}

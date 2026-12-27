@@ -206,25 +206,25 @@ window.FUN_VOCAB(`
 αγοράζω|사다|Θέλω να αγοράσω ένα βιβλίο. {thelo na agoraso ena vivlio}|저는 책을 사고 싶어요.|agorazo
 ακούω|듣다|Θέλω να ακούσω μουσική. {thelo na akouso mousiki}|저는 음악을 듣고 싶어요.|akouo
 # more4
-η κουζίνα|부엌|Πού είναι η κουζίνα; {pou ine i kouzina}|부엌이 어디예요?
-το πουκάμισο|셔츠|ένα καινούργιο πουκάμισο {ena kenourgio poukamiso}|새 셔츠
-το ρολόι|시계|Είναι το ρολόι μου. {ine to roloi mou}|제 시계예요.
-το ποτήρι|컵|ένα ποτήρι νερό {ena potiri nero}|물 한 컵
-το πιάτο|접시|δύο πιάτα {dio piata}|접시 두 개
-το κουτάλι|숟가락|Ένα κουτάλι, παρακαλώ. {ena koutali, parakalo}|숟가락 하나 주세요.
-το νοσοκομείο|병원|Πού είναι το νοσοκομείο; {pou ine to nosokomio}|병원이 어디예요?
-το λεωφορείο|버스|Έρχεται το λεωφορείο. {erchete to leoforio}|버스가 와요.
-το ποδήλατο|자전거|Είναι το ποδήλατό μου. {ine to podilato mou}|제 자전거예요.
-το γράμμα|편지|Γράφω ένα γράμμα. {grafo ena gramma}|저는 편지를 써요.
-η Δευτέρα|월요일|Τα λέμε τη Δευτέρα! {ta leme ti deftera}|월요일에 만나요!
-φθηνός|싼|Είναι πολύ φθηνό. {ine poli fthino}|아주 싸요.
-ψηλός|높은|ένα ψηλό βουνό {ena psilo vouno}|높은 산
-καθαρός|깨끗한|Το δωμάτιο είναι καθαρό. {to domatio ine katharo}|방이 깨끗해요.
-ανοίγω|열다|Ανοίξτε την πόρτα, παρακαλώ. {anixte tin porta, parakalo}|문을 여세요.
-κάθομαι|앉다|Καθίστε εδώ. {kathiste edo}|여기 앉으세요.
-περπατάω|걷다|Περπατήστε αργά. {perpatiste arga}|천천히 걸으세요.
-η ομπρέλα|우산|Έχω ομπρέλα. {echo ombrela}|저는 우산이 있어요.
-το τραγούδι|노래|ένα όμορφο τραγούδι {ena omorfo tragoudi}|아름다운 노래
+η κουζίνα|부엌|Πού είναι η κουζίνα; {pou ine i kouzina}|부엌이 어디예요?|i kouzina
+το πουκάμισο|셔츠|ένα καινούργιο πουκάμισο {ena kenourgio poukamiso}|새 셔츠|to poukamiso
+το ρολόι|시계|Είναι το ρολόι μου. {ine to roloi mou}|제 시계예요.|to roloi
+το ποτήρι|컵|ένα ποτήρι νερό {ena potiri nero}|물 한 컵|to potiri
+το πιάτο|접시|δύο πιάτα {dio piata}|접시 두 개|to piato
+το κουτάλι|숟가락|Ένα κουτάλι, παρακαλώ. {ena koutali, parakalo}|숟가락 하나 주세요.|to koutali
+το νοσοκομείο|병원|Πού είναι το νοσοκομείο; {pou ine to nosokomio}|병원이 어디예요?|to nosokomio
+το λεωφορείο|버스|Έρχεται το λεωφορείο. {erchete to leoforio}|버스가 와요.|to leoforio
+το ποδήλατο|자전거|Είναι το ποδήλατό μου. {ine to podilato mou}|제 자전거예요.|to podilato
+το γράμμα|편지|Γράφω ένα γράμμα. {grafo ena gramma}|저는 편지를 써요.|to gramma
+η Δευτέρα|월요일|Τα λέμε τη Δευτέρα! {ta leme ti deftera}|월요일에 만나요!|i deftera
+φθηνός|싼|Είναι πολύ φθηνό. {ine poli fthino}|아주 싸요.|fthinos
+ψηλός|높은|ένα ψηλό βουνό {ena psilo vouno}|높은 산|psilos
+καθαρός|깨끗한|Το δωμάτιο είναι καθαρό. {to domatio ine katharo}|방이 깨끗해요.|katharos
+ανοίγω|열다|Ανοίξτε την πόρτα, παρακαλώ. {anixte tin porta, parakalo}|문을 여세요.|anigo
+κάθομαι|앉다|Καθίστε εδώ. {kathiste edo}|여기 앉으세요.|kathome
+περπατάω|걷다|Περπατήστε αργά. {perpatiste arga}|천천히 걸으세요.|perpatao
+η ομπρέλα|우산|Έχω ομπρέλα. {echo ombrela}|저는 우산이 있어요.|i ombrela
+το τραγούδι|노래|ένα όμορφο τραγούδι {ena omorfo tragoudi}|아름다운 노래|to tragoudi
 `);
 window.FUN_TALK(`
 P Έναν καφέ, παρακαλώ. {enan kafe, parakalo}|Πόσο κάνει; {poso kani}|Μπορώ να πληρώσω με κάρτα; {boro na pliroso me karta}|Τι προτείνετε; {ti protinete}|Πολύ νόστιμο! {poli nostimo}|Τον λογαριασμό, παρακαλώ. {ton logariasmo, parakalo}
