@@ -3186,7 +3186,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       body.innerHTML = `
         <a class="back" href="#/${key}/dialog" style="margin-top:0">‹ 대화 목록</a>
         <div class="card" style="margin-bottom:14px"><div class="row-between"><b style="font-size:17px">${g.emoji} ${esc(g.title)}</b><span class="chip">${di + 1} / ${A.dialogues.length}</span></div>
-          <div class="grid-2" style="margin-top:12px">${V.mute ? "" : `<button class="btn btn-sm" id="playAll">▶ 전체 듣기</button>`}<button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div></div>
+          <div class="grid-2" style="margin-top:12px">${V.mute ? "" : `<button class="btn btn-sm" id="playAll">▶ 전체 듣기</button>`}<button class="btn btn-ghost btn-sm" id="trAll"${V.mute ? ' style="grid-column:1/-1"' : ""}>해석 숨기기</button></div></div>
         <div class="dlg" id="dlg">${g.lines.map(([who, de, ko, rd]) => `
           <div class="msg ${who === "me" ? "me" : "them"}">
             <div class="who">${who === "me" ? "🙋 나" : V.flag + " 상대방"}</div>
@@ -3584,11 +3584,11 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     body.innerHTML = `
       <a class="back" href="#/talk/${s.id}/dialog" style="margin-top:0">‹ 대화 목록</a>
       <div class="card" style="margin-bottom:14px">
-        <div class="row-between"><b style="font-size:17px">${di + 1}. ${esc(g.title)}${dt ? Tone.chip(dt) : ""}</b><span class="dlg-n">${window.YOMI ? pronTg() : ""}<span class="chip">${di + 1} / ${s.dialogues.length}</span></span></div>
-        <div class="scene">${esc(g.scene)}</div>
-        <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어 ${sitQuiet(s) ? "" : `<span style="font-weight:400">(누르면 들려요)</span>`}</div>
+        <div class="row-between"><b style="font-size:17px">${di + 1}. ${esc(g.title)}</b><span class="dlg-n">${window.YOMI ? pronTg() : ""}<span class="chip">${di + 1} / ${s.dialogues.length}</span></span></div>
+        <div class="scene">${esc(g.scene)}${dt ? Tone.chip(dt) : ""}</div>
+        <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어</div>
         ${kwChips(g.keywords)}
-        <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll"${sitQuiet(s) ? ' style="display:none"' : ""}>▶ 대화 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll">해석 숨기기</button></div>
+        <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll"${sitQuiet(s) ? ' style="display:none"' : ""}>▶ 대화 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll"${sitQuiet(s) ? ' style="grid-column:1/-1"' : ""}>해석 숨기기</button></div>
         <button class="btn btn-ghost btn-sm btn-block" id="copyMine" style="margin-top:8px">✍️ 모든 대사 따라 쓰기</button>
       </div>
       <div class="dlg" id="dlg">${lines.map((l, i) => `
