@@ -64,7 +64,7 @@ js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one 
                             life/core2.js + life/<lang>2.js = second set (ids y-…), core3.js + <lang>3.js = third (z-…), core4.js + <lang>4.js = fourth (w-…), core5.js (v-…), core6.js (u-…, C1), core7.js (t-…, A2·B1), core8.js (s-…, B2·C1), core9.js (s-…, A1·A2), core10.js (q-…, A2–B2); ggplus/<lang>.js = extra grammar questions (format in ggplus/core.js)
 js/data/gramx/<lang>.js      more grammar lessons (NATIVE_GRAM format, 5th field = level); <lang>-basic.js = A1/A2, <lang>-mid.js = B1/B2; ggplus/c2-<lang>.js = extra C2 questions
 js/data/read/               short graded readings (#/read): core.js = Korean + questions (first option is correct), <lang>.js = one sentence per line
-                            core2–7.js + <lang>2–7.js = later sets (READ_FILL2–7). Next set: READ_ADD(R, txt) in a new coreN.js
+                            core2–8.js + <lang>2–8.js = later sets (READ_FILL2–8; ids must be unique across all sets). Next set: READ_ADD(R, txt) in a new coreN.js
 js/data/reels/<lang>.js     FEED_REELS: {id, yt, ch, lvl, topic, t, ko, q, w, x, g; optional s,e = clip seconds for long Shorts} written from each video's captions (zh adds pinyin)
 js/feed.js, js/sync.js (Firebase), js/ai.js (Gemini/Claude chat), js/mascots.js, js/config.js
 js/data/*.js                German data; js/data/<lang>/*.js for other languages
