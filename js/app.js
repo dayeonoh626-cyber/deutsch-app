@@ -233,6 +233,8 @@
   const drawKeep = (x) => { const on = kept(x.dataset.keep); x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); };
   // 중국어 병음 · 일본어 읽기(후리가나)가 있는 단어는 단어 밑에 작게
   const jaPron = (w) => (L.code === "ja" && window.Kana ? Kana.pron((w.py || w.de).replace(/^(こんにち|こんばん)は/, "$1わ")) : "");
+  // 자주 틀려요: 문장 끝 (한국어 메모)는 작은 글씨로 떼어 보여요
+  const gdLine = (t) => { const m = String(t).match(/^(.*?)\s*\(([^()]*[가-힣][^()]*)\)\s*$/); return m && m[1] ? `<span class="gd-t">${esc(m[1])}</span><small class="gd-memo">${esc(m[2])}</small>` : `<span class="gd-t">${esc(t)}</span>`; };
   const rd = (w) => {
     if (!w) return "";
     const pr = jaPron(w);
@@ -2786,7 +2788,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
             ${s.table ? `<div class="tbl-w"><table class="tbl"><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
               <tbody>${s.table.rows.map((r) => `<tr>${r.map((c, k) => gramCell(c, k)).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
             ${s.examples ? `<div class="examples">${s.examples.map(([de, ko]) => `<div class="example">${sayBtn(de)}<div><div class="de">${esc(de)}</div>${rdT(de)}<div class="ko">${esc(ko)}${tone(de, ko)}</div></div>${keepBtn(de, ko, "문법 예문")}</div>`).join("")}</div>` : ""}
-            ${s.wrong ? s.wrong.map(([bad, ok, why]) => `<div class="gd-n"><div class="gd-x">${esc(bad)}</div><div class="gd-o"><span>${esc(ok)}</span>${rdT(ok)}</div><p>${why}</p></div>`).join("") : ""}
+            ${s.wrong ? s.wrong.map(([bad, ok, why]) => `<div class="gd-n"><div class="gd-x">${gdLine(bad)}</div><div class="gd-o">${gdLine(ok)}${rdT(ok)}</div><p>${why}</p></div>`).join("") : ""}
             ${s.tip ? `<div class="tip">${s.tip}</div>` : ""}
           </div>`).join("")}
       </div>

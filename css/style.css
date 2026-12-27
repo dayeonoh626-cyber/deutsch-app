@@ -2211,3 +2211,5 @@ html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang=
 .cw-card { transition: border-color .15s; } .cw-card.ok { border-color: var(--mint, #2E9E6B); } .cw-ko { margin: 0; font-size: 14.5px; color: var(--muted); word-break: keep-all; }
 body.kb-typing.kb-open .cw-card :is(.speak-btn, .ja-pr) { display: none !important; } body.kb-typing.kb-open .cw-card { gap: 4px !important; }
 @media (max-height: 480px) { .cw-card :is(.speak-btn, .ja-pr) { display: none !important; } .cw-card { gap: 4px !important; } }
+html[lang] body :is(.gd-x, .gd-o) { direction: ltr; text-align: left; } .gd-t { unicode-bidi: plaintext; } html:is([lang="ar"], [lang="he"], [lang="fa"], [lang="ur"], [lang="ug"]) .gd-t { direction: rtl; unicode-bidi: isolate; display: inline-block; }
+.gd-memo { margin-left: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-3, var(--ink-2)); }
