@@ -297,3 +297,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - C2 단어 205개 더(언어별 vocab-c2-xa.js / ru·ja vocab-c2-9.js). 중국어 병음 약 50문장 바로잡음(应 yīng, 出了事故 le, 没收到 méi, 处 chǔ, 长谈 …; 손질 목록은 `tools/dev/yomi-zh.txt`).
 - 회화 9번째 묶음(life/core9.js, s-…): 눈 오는 날·내 방 보여 주기·아침 식사(A1), 화방에서·약속에 늦었을 때(A2), 8개 언어. 내 대사 해석을 줄마다 따로 가지게 함(mko).
 - 읽기 7번째 묶음(read/core7.js): 할머니의 부엌(A1), 나의 첫 그릇(A2), 벽 너머의 피아노(B1), 도구 도서관(B2), 지우지 않은 선(C1), 8개 언어.
+- v409: 단어장 첫 화면 속도 개선(정렬·40개씩 자동 이어 보기), 예문 기울임 없앰, 예문 소리 버튼 정리.

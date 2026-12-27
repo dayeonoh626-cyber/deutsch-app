@@ -2162,3 +2162,10 @@ html:is([lang="ja"], [lang="zh"]) small.rd-t { overflow-wrap: anywhere; word-bre
 h1 .lvl { margin-inline-start: 4px; }
 @media (max-width: 340px) { .v-chips { gap: 4px; } .v-chips button { padding-inline: 0; } .v-chips button small { font-size: 9.5px; letter-spacing: -.04em; } }
 .mode-btn small:empty { display: none; }
+.dict-entry { content-visibility: auto; contain-intrinsic-size: auto 118px; }
+/* 단어장 예문: 바로 선 글씨, 단어 소리와 같은 그림의 작은 버튼 */
+.dict-ex .de { font-style: normal; }
+.mini-btn.ex-say { border: 0; background: none; color: var(--ink-2); padding: 0; width: 28px; height: 28px; border-radius: 50%; justify-content: center; margin-top: -1px; }
+.mini-btn.ex-say svg { width: 16px; height: 16px; }
+html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ug), :lang(he), :lang(arc), :lang(ja), :lang(zh), :lang(hi), :lang(bn), :lang(sa), :lang(ta), :lang(th), :lang(bo), :lang(dz), :lang(ka), :lang(hy)) :is(.ls-hello, .bubble-say) { font-style: normal; }
+.ls-hello { text-align: left; }

@@ -1792,15 +1792,16 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   const DICT_ART = L.code === "sv" || L.code === "da" ? /^(en|ett|et)\s+(?=\S)/i : L.code === "nl" ? /^(de|het|een)\s+(?=\S)/i : L.code === "es" ? /^(el|la|los|las|un|una)(\/(el|la|los|las))?\s+(?=\S)/i: L.code === "fr" ? /^(le|la|les|l'|l’|se|s'|s’)\s*/i : /^(der|die|das|sich)\s+/i;
   const foldDe = (t) => String(t).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/œ/g, "oe").replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const dictKey = (w) => w.py ? foldDe(w.py) : foldDe(w.de.replace(DICT_ART, "").replace(/^\(?(etw|jdn|jdm|jemandem|jemanden|etwas|qqn|qqch)\)?\s+/i, ""));
+  const COLL = new Intl.Collator(L.code);
   let DICT = null;
   function dictData() {
     if (!DICT) {
       DICT = ALL_WORDS.map((w) => ({ w, k: dictKey(w), s: foldDe(w.de) + " " + (w.py ? foldDe(w.py) + " " + foldDe(w.py).replace(/\s+/g, "") + " " : "") + String(w.ko).toLowerCase() }))
-        .sort((x, y) => x.k.localeCompare(y.k, L.code));
+        .sort((x, y) => COLL.compare(x.k, y.k));
       // 첫 글자: 일본어는 かな 한 글자(ガ→か), 다른 문자는 그 문자의 첫 글자
       const SMALL = { ぁ: "あ", ぃ: "い", ぅ: "う", ぇ: "え", ぉ: "お", っ: "つ", ゃ: "や", ゅ: "ゆ", ょ: "よ" }, AL = { أ: "ا", إ: "ا", آ: "ا", ٱ: "ا" };
       DICT.forEach((d) => {
-        let c = (d.k.match(/[\p{L}\p{N}]/u) || ["#"])[0].toUpperCase();
+        let c = (d.k.match(/[\p{Lu}\p{Ll}\p{Lo}\p{N}]/u) || ["#"])[0].toUpperCase();
         if (/[ァ-ヶ]/.test(c)) c = String.fromCharCode(c.charCodeAt(0) - 96);
         c = SMALL[c] || AL[c] || c;
         d.L = L.code === "ja" ? (/[ぁ-ん]/.test(c) ? c : "#") : /\p{L}/u.test(c) && !/\p{Script=Han}/u.test(c) ? c : "#";
@@ -1857,7 +1858,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       <div class="dict-list" id="dList"></div>
       <div id="dMore" style="margin-top:10px"></div>`;
     const list = $("#dList"), info = $("#dInfo"), more = $("#dMore"), sub = $("#dSub");
-    let curRows = [];
+    let curRows = [], seen = null;
     // 단어 옆 ✍️: 그 단어부터 지금 목록 순서대로 따라 쓰기
     list.addEventListener("click", (e) => { const b = e.target.closest("[data-trace]"); if (!b) return; e.stopPropagation(); startTrace(curRows, Math.max(0, curRows.findIndex((d) => d.w.id === b.dataset.trace))); });
     const entry = (d) => {
@@ -1865,7 +1866,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       return `<div class="dict-entry">
         <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)}${rd(w)} <span class="lv-tag">${lvName(w.level)}</span>${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div><button class="trace-btn" data-trace="${w.id}" aria-label="따라 쓰기" title="따라 쓰기">${TRACE_ICO}</button>${starBtn(w)}</div>
         <div class="dict-ko">${esc(w.ko)}</div>
-        ${w.ex ? `<div class="dict-ex"><button class="mini-btn" data-say="${esc(w.ex)}">🔊</button> <span class="de">${esc(w.ex)}</span>${keepBtn(w.ex, w.exKo, "단어 예문")}${rdT(w.ex)}<div class="ko">${esc(w.exKo || "")}${tone(w.ex, w.exKo)}</div></div>` : ""}
+        ${w.ex ? `<div class="dict-ex"><button class="mini-btn ex-say" data-say="${esc(w.ex)}" aria-label="예문 듣기">${ICON.speaker}</button> <span class="de">${esc(w.ex)}</span>${keepBtn(w.ex, w.exKo, "단어 예문")}${rdT(w.ex)}<div class="ko">${esc(w.exKo || "")}${tone(w.ex, w.exKo)}</div></div>` : ""}
       </div>`;
     };
     const pills = (items, cur, attr) => `<div class="pill-group dict-pills">${items.map(([k, l]) => `<button data-${attr}="${k}" class="${k === cur ? "on" : ""}">${l}</button>`).join("")}</div>`;
@@ -1877,7 +1878,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       if (q) {
         sub.style.display = "none";
         rows = all.filter((d) => d.s.includes(q));
-        rows.sort((x, y) => (Number(y.k.startsWith(q)) - Number(x.k.startsWith(q))) || x.k.localeCompare(y.k, L.code));
+        rows.sort((x, y) => (Number(y.k.startsWith(q)) - Number(x.k.startsWith(q))) || COLL.compare(x.k, y.k));
         label = `"${q0.q.trim()}" 검색 결과 ${rows.length}개`;
       } else {
         sub.style.display = "";
@@ -1909,13 +1910,14 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       const tr = $("#dTrace");
       if (tr) tr.onclick = () => startTrace(rows, 0);
       let shown = 0;
+      if (seen) seen.disconnect();
       const page = () => {
-        const next = rows.slice(shown, shown + 120);
+        const next = rows.slice(shown, shown + (shown ? 80 : 40));
         list.insertAdjacentHTML("beforeend", next.map(entry).join(""));
         shown += next.length;
         more.innerHTML = shown < rows.length ? `<button class="btn btn-ghost btn-block" id="dMoreBtn">더 보기 (${rows.length - shown}개 남음)</button>` : "";
         const mb = $("#dMoreBtn");
-        if (mb) mb.onclick = page;
+        if (mb) { mb.onclick = page; if (seen) seen.disconnect(); if (window.IntersectionObserver) { seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting) && mb.isConnected) page(); }, { rootMargin: "600px" }); seen.observe(mb); } }
       };
       list.innerHTML = rows.length ? "" : `<div class="card center muted">찾는 단어가 없어요</div>`;
       more.innerHTML = "";
