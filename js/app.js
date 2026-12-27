@@ -2203,6 +2203,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
 
   /* 문장 속 단어를 단어장에서 찾아요 (AI 채팅 → 단어 저장) */
   let WIDX = null, LIDX = null;
+  // 글자는 같아도 문장에서는 거의 늘 다른 뜻인 말 (아이티어 li 그 ↔ 읽다)
+  const HINT_NO = { ht: ["li", "te"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
   /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
   let AIDX = null;
   const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "" };
@@ -2258,7 +2260,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       (text.match(/[\u0620-\u065f\u0670\u0671]+/g) || []).forEach((t) => arWord(t).forEach((w) => { if (!seen.has(w.id)) { seen.add(w.id); out.push(w); } }));
       return out;
     }
-    if (/[぀-ヿ㐀-鿿]/.test(text)) {
+    if (/[぀-ヿ㐀-鿿\u0e01-\u0e5b]/.test(text)) {
+      // 이름과, 앞말에 붙어 다른 뜻이 되는 말은 가려요 (米娜 의 米, 窓のそば 의 そば, 三十分 의 十分, 二回目 의 目)
+      text = text.replace(/米娜|娜比|ナビ|(?<=[なたるい])ことに|(?<=[^、。「]{2})ことに|(?<=の)そば|(?<=[一二三四五六七八九])十分|十分(?=待|後|前|間|くら|ほど)|何も(?=.{0,8}(?:な[いかく]|ません))|(?<=[今れ])でも|分钟|楼顶|只(?=[来有是写要想能会吃喝])|(?<=[回番つ日人])目|つい(?=て)/g, (m) => " ".repeat(m.length));
       // 긴 말부터 자리를 차지해요 (名前 안의 前 은 따로 안 나오게). 일본어는 활용한 꼴(書いた → 書く)도 찾아요
       const hit = [], used = new Uint8Array(text.length), cut = cutsOf(text);
       ALL_WORDS.forEach((w) => {
@@ -2312,7 +2316,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         if (k && !/\s/.test(k) && !WIDX.has(k)) WIDX.set(k, w);
       });
     }
-    (text.match(["hi", "ta"].includes(L.code) ? /[\p{L}\p{M}]+/gu : /[\p{L}'’-]+/gu) || []).forEach((t, i, all) => {
+    (text.match(/[\p{L}\p{M}'’-]+/gu) || []).forEach((t, i, all) => {
+      if ((HINT_NO[L.code] || []).includes(t.toLowerCase())) return;
       if (L.code === "de" && (t === "zu" || /^sein(e|en|em|er|es)$/i.test(t) || (/^sein$/i.test(t) && /^[A-ZÄÖÜ]/.test(all[i + 1] || "")))) return; // 그의 (~이다 아님)
       const f = foldDe(t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, ""));
       // 기본형이 아니어도 비슷하게 (gehst → gehen, maisons → maison)
