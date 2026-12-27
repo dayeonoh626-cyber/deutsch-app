@@ -2206,16 +2206,16 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   // 글자는 같아도 문장에서는 거의 늘 다른 뜻인 말 (아이티어 li 그 ↔ 읽다)
   // 활용형을 되돌리다 엉뚱한 말에 걸리는 것들: 맞는 기본형으로 (빈 글자 = 힌트 없음)
   const HINT_FIX = {
-    de: { zu: "", gar: "", seine: "", seiner: "", seinen: "", seinem: "", seines: "", raus: "", einigen: "", einige: "", einiger: "", gleichen: "gleich", gehört: "gehören", gehörte: "gehören" },
-    fr: { plus: "", vrai: "", vraie: "", vrais: "", dois: "", doit: "", doivent: "", devons: "", devez: "", "dû": "", joue: "jouer", joues: "jouer", vide: "", paie: "payer", face: "", sois: "être", dose: "", car: "", "pièce": "", "pièces": "", certains: "", certaines: "", trace: "", traces: "", essaie: "essayer", essaies: "essayer", ores: "" },
-    es: { sola: "solo", solas: "solo", esta: "este", estas: "este", estos: "este", esa: "ese", esas: "ese", esos: "ese", baja: "bajar", caso: "", cuenta: "la cuenta", pena: "", paga: "pagar", "río": "el río", punto: "", pulsa: "", parte: "", partes: "", sala: "", camino: "" },
-    hu: { ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "" },
-    ru: { "пока": "", "раз": "", "раза": "", "буду": "быть", "мою": "мой", "купи": "купить", "душа": "", "души": "" },
+    de: { zu: "", gar: "", seine: "", seiner: "", seinen: "", seinem: "", seines: "", raus: "", lauter: "", "rühren": "", einigen: "", einige: "", einiger: "", gleichen: "gleich", gehört: "gehören", gehörte: "gehören" },
+    fr: { plus: "", vrai: "", vraie: "", vrais: "", dois: "", doit: "", doivent: "", devons: "", devez: "", "dû": "", joue: "jouer", joues: "jouer", vide: "", paie: "payer", face: "", sois: "être", dose: "", car: "", "pièce": "", "pièces": "", certains: "", certaines: "", trace: "", traces: "", essaie: "essayer", essaies: "essayer", ores: "", moins: "", but: "", peine: "", reprise: "", reprises: "" },
+    es: { sola: "solo", solas: "solo", esta: "este", estas: "este", estos: "este", esa: "ese", esas: "ese", esos: "ese", baja: "bajar", caso: "", cuenta: "la cuenta", pena: "", paga: "pagar", "río": "el río", punto: "", pulsa: "", parte: "", partes: "", sala: "", camino: "", tarde: "", recuerdo: "", derecho: "", embargo: "", silencio: "" },
+    hu: { ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "", "kések": "késik", "vezető": "", arra: "" },
+    ru: { "пока": "", "раз": "", "раза": "", "буду": "быть", "мою": "мой", "купи": "купить", "душа": "", "души": "", "первым": "", "потому": "", "банки": "банка", "стоит": "", "дома": "" },
   };
   const HINT_NO = { ht: ["li", "te"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
   /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
   let AIDX = null;
-  const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "" };
+  const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "", "وقع": "", "العقده": "", "العقدة": "", "مواربه": "", "مواربة": "", "خال": "", "اعد": "", "ضللت": "ضل", "صوت": "", "الصوت": "", "اسرع": "", "اخرج": "خرج", "اجل": "", "ادري": "", "غيره": "", "تطلب": "" };
   const arN = (t) => t.replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
   function arWord(tok) {
     if (!AIDX) {
@@ -2233,7 +2233,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     }
     const t = arN(tok), SUF = ["", "ه", "ها", "هم", "هما", "ك", "كم", "نا", "ني", "ي", "ا", "ت", "تم", "وا", "ون", "ين", "ان", "ات", "ة"].filter((x) => x !== "ي" || !/ى$/.test(tok));
     // 글자는 같지만 다른 말이 먼저 걸리는 것들
-    const ov = AR_FIX[t] || AR_FIX[t.replace(/^[وفبل]/, "")];
+    const ov = t in AR_FIX ? AR_FIX[t] : AR_FIX[t.replace(/^[وفبل]/, "")];
     if (ov !== undefined) { const w = ov && AIDX.w.get(ov); return w ? [w] : []; }
     // 겹글자 표시나 آ 가 다르면 다른 말일 수 있어서 뒤로 미뤄요 (تأكل 먹다 ≠ تآكل 부식되다, كان ≠ كأنّ)
     let weak = null;
@@ -2305,7 +2305,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       (text.match(/[\p{L}\p{M}'’-]+/gu) || []).forEach((t, i, all) => {
         const cap = /^\p{Lu}/u.test(t), body = L.code === "fr" ? t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, "") : t;
         const fix = L.code === "ru" ? body.replace(/\u0301/g, "") : body;
-        const knows = de && t === "weiß" && /^(ich|er|sie|es|man|wer|niemand|jemand|keiner)$/i.test(all[i - 1] || ""); // ich weiß(알다) ↔ weiß(흰)
+        const knows = de && t === "weiß" && /^(ich|er|sie|es|man|wer|niemand|jemand|keiner)$/i.test(all[i - 1] || "") || de && t === "weiß" && /^ich$/i.test(all[i + 1] || ""); // ich weiß(알다) ↔ weiß(흰)
         const fx = (HINT_FIX[L.code] || {})[fix.toLowerCase()];
         if (fx === "") return;
         const byDe = fx && ALL_WORDS.find((x) => x.de === fx);
