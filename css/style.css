@@ -2169,3 +2169,8 @@ h1 .lvl { margin-inline-start: 4px; }
 .mini-btn.ex-say svg { width: 16px; height: 16px; }
 html:is(:lang(ar), :lang(fa), :lang(ur), :lang(ug), :lang(he), :lang(arc), :lang(ja), :lang(zh), :lang(hi), :lang(bn), :lang(sa), :lang(ta), :lang(th), :lang(bo), :lang(dz), :lang(ka), :lang(hy)) :is(.ls-hello, .bubble-say) { font-style: normal; }
 .ls-hello { text-align: left; }
+/* 특수 글자 줄: 첫 글자가 가려지지 않게. 키보드가 닫혀 있으면 두 줄, 열려 있으면 한 줄로 밀어요 */
+.umlauts, body.in-quiz #qAnswer .umlauts, .wd .umlauts { justify-content: safe center; }
+body:not(.kb-open) .umlauts { flex-wrap: wrap; }
+body:not(.kb-open) .umlauts button { flex: 0 0 38px; }
+body.kb-open .umlauts, body.kb-open.in-quiz #qAnswer .umlauts { gap: 4px; } body.kb-open .umlauts button, body.kb-open.in-quiz #qAnswer .umlauts button { flex: 1 0 31px; min-width: 31px; }
