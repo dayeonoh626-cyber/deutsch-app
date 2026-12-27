@@ -251,7 +251,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["mezclar", "섞다", "Mezcla la harina con los huevos.", "밀가루와 달걀을 섞어."],
   ["añadir", "더하다, 넣다", "Añade un poco de sal.", "소금을 조금 넣어."],
   ["calentar", "데우다", "Calienta la leche en el microondas.", "전자레인지에 우유를 데워."],
-  ["el horno", "오븐", "El pollo está en el horno.", "닭고기는 오븐에 있어요."],
+  ["el horno", "오븐; 가마", "El pollo está en el horno.", "닭고기는 오븐에 있어요."],
   ["el microondas", "전자레인지", "El microondas está roto.", "전자레인지가 고장 났어요."],
   ["la sartén", "프라이팬", "Pon aceite en la sartén.", "프라이팬에 기름을 둘러."],
   ["la olla", "냄비", "La sopa está en la olla.", "수프는 냄비에 있어요."],

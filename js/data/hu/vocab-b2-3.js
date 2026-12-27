@@ -710,7 +710,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["savanyít", "절이다, 피클을 담그다", "Ősszel káposztát savanyítunk.", "가을에 양배추를 절인다."],
   ["füstöl", "훈제하다; 연기를 내다", "A kolbászt otthon füstölik.", "그들은 소시지를 집에서 훈제한다."],
   ["szalonnasütés", "베이컨 구이(모닥불 파티)", "A tábortűz mellett szalonnasütést rendeztünk.", "모닥불 옆에서 베이컨을 구워 먹었다."],
-  ["kemence", "화덕", "A kemencében sült kenyér illata betöltötte az udvart.", "화덕에서 구운 빵 냄새가 마당을 가득 채웠다."],
+  ["kemence", "화덕, 가마", "A kemencében sült kenyér illata betöltötte az udvart.", "화덕에서 구운 빵 냄새가 마당을 가득 채웠다."],
   // 요리 보충
   ["sütőpapír", "종이 포일, 베이킹 페이퍼", "Béleld ki a tepsit sütőpapírral!", "오븐 팬에 종이 포일을 깔아!"],
   ["habverő", "거품기", "Habverővel keverd simára a tésztát!", "거품기로 반죽을 매끄럽게 저어!"],

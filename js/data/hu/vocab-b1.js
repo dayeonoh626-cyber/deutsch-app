@@ -146,7 +146,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["megtakarítás", "저축", "Van egy kis megtakarításom.", "저축이 조금 있어."],
   ["spórol", "절약하다, 아끼다", "Spórolok egy új autóra.", "새 차를 사려고 돈을 모으고 있어."],
   ["költ", "(돈을) 쓰다", "Túl sokat költök ruhákra.", "옷에 돈을 너무 많이 써."],
-  ["kiadás", "지출", "Csökkenteni kell a kiadásokat.", "지출을 줄여야 해."],
+  ["kiadás", "지출; 출판, (책) 판", "Csökkenteni kell a kiadásokat.", "지출을 줄여야 해."],
   ["bevétel", "수입", "A bevételünk nőtt.", "우리 수입이 늘었다."],
   ["jövedelem", "소득", "Alacsony a jövedelme.", "그의 소득은 낮다."],
   ["adó", "세금", "Mennyi adót kell fizetni?", "세금을 얼마 내야 해?"],

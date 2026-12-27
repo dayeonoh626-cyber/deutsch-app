@@ -69,7 +69,7 @@ VOCAB_MORE.A2 = [
   ["l'armoire (f)", "옷장", "Range tes vêtements dans l'armoire.", "옷을 옷장에 정리해."],
   ["le placard", "벽장, 찬장", "Les verres sont dans le placard.", "컵은 찬장에 있다."],
   ["le frigo", "냉장고", "Il n'y a plus rien dans le frigo.", "냉장고에 아무것도 없다."],
-  ["le four", "오븐", "Le gâteau est au four.", "케이크가 오븐에 들어가 있다."],
+  ["le four", "오븐; 가마", "Le gâteau est au four.", "케이크가 오븐에 들어가 있다."],
   ["la machine à laver", "세탁기", "La machine à laver fait du bruit.", "세탁기가 시끄럽다."],
   ["le chauffage", "난방", "Le chauffage ne marche pas.", "난방이 안 돼요."],
   ["la lumière", "빛, 불", "Éteins la lumière, s'il te plaît.", "불 좀 꺼 줘."],
