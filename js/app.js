@@ -2204,10 +2204,18 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   /* 문장 속 단어를 단어장에서 찾아요 (AI 채팅 → 단어 저장) */
   let WIDX = null, LIDX = null;
   // 글자는 같아도 문장에서는 거의 늘 다른 뜻인 말 (아이티어 li 그 ↔ 읽다)
+  // 활용형을 되돌리다 엉뚱한 말에 걸리는 것들: 맞는 기본형으로 (빈 글자 = 힌트 없음)
+  const HINT_FIX = {
+    de: { zu: "", gar: "", seine: "", seiner: "", seinen: "", seinem: "", seines: "", raus: "", einigen: "", einige: "", einiger: "", gleichen: "gleich", gehört: "gehören", gehörte: "gehören" },
+    fr: { plus: "", vrai: "", vraie: "", vrais: "", dois: "", doit: "", doivent: "", devons: "", devez: "", "dû": "", joue: "jouer", joues: "jouer", vide: "", paie: "payer", face: "", sois: "être", dose: "", car: "", "pièce": "", "pièces": "", certains: "", certaines: "", trace: "", traces: "", essaie: "essayer", essaies: "essayer", ores: "" },
+    es: { sola: "solo", solas: "solo", esta: "este", estas: "este", estos: "este", esa: "ese", esas: "ese", esos: "ese", baja: "bajar", caso: "", cuenta: "la cuenta", pena: "", paga: "pagar", "río": "el río", punto: "", pulsa: "", parte: "", partes: "", sala: "", camino: "" },
+    hu: { ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "" },
+    ru: { "пока": "", "раз": "", "раза": "", "буду": "быть", "мою": "мой", "купи": "купить", "душа": "", "души": "" },
+  };
   const HINT_NO = { ht: ["li", "te"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
   /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
   let AIDX = null;
-  const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "" };
+  const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "" };
   const arN = (t) => t.replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
   function arWord(tok) {
     if (!AIDX) {
@@ -2262,7 +2270,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     }
     if (/[぀-ヿ㐀-鿿\u0e01-\u0e5b]/.test(text)) {
       // 이름과, 앞말에 붙어 다른 뜻이 되는 말은 가려요 (米娜 의 米, 窓のそば 의 そば, 三十分 의 十分, 二回目 의 目)
-      text = text.replace(/米娜|娜比|ナビ|(?<=[なたるい])ことに|(?<=[^、。「]{2})ことに|(?<=の)そば|(?<=[一二三四五六七八九])十分|十分(?=待|後|前|間|くら|ほど)|何も(?=.{0,8}(?:な[いかく]|ません))|(?<=[今れ])でも|分钟|楼顶|只(?=[来有是写要想能会吃喝])|(?<=[回番つ日人])目|つい(?=て)/g, (m) => " ".repeat(m.length));
+      text = text.replace(/米娜|娜比|ナビ|(?<=[なたるい])ことに|(?<=[^、。「]{2})ことに|(?<=の)そば|(?<=[一二三四五六七八九])十分|十分(?=待|後|前|間|くら|ほど)|何も(?=.{0,8}(?:な[いかく]|ません))|(?<=[今れ])でも|分钟|才能(?=[\u4e00-\u9fff])(?![的和是得])|(?<=那)一刻|楼顶|只(?=[来有是写要想能会吃喝])|(?<=[回番つ日人])目|つい(?=て)/g, (m) => " ".repeat(m.length));
       // 긴 말부터 자리를 차지해요 (名前 안의 前 은 따로 안 나오게). 일본어는 활용한 꼴(書いた → 書く)도 찾아요
       const hit = [], used = new Uint8Array(text.length), cut = cutsOf(text);
       ALL_WORDS.forEach((w) => {
@@ -2298,7 +2306,11 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         const cap = /^\p{Lu}/u.test(t), body = L.code === "fr" ? t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, "") : t;
         const fix = L.code === "ru" ? body.replace(/\u0301/g, "") : body;
         const knows = de && t === "weiß" && /^(ich|er|sie|es|man|wer|niemand|jemand|keiner)$/i.test(all[i - 1] || ""); // ich weiß(알다) ↔ weiß(흰)
-        for (const k of knows ? ["wissen"] : Lemma.of(fix, L.code)) {
+        const fx = (HINT_FIX[L.code] || {})[fix.toLowerCase()];
+        if (fx === "") return;
+        const byDe = fx && ALL_WORDS.find((x) => x.de === fx);
+        if (byDe) { if (!seen.has(byDe.id)) { seen.add(byDe.id); out.push(byDe); } return; }
+        for (const k of knows ? ["wissen"] : fx ? [fx] : Lemma.of(fix, L.code)) {
           // 독일어: 소문자로 쓴 말은 명사가 아니에요 (sitzt ≠ der Sitz)
           const c = (LIDX.get(k) || []).filter((w) => !de || (/^(der|die|das)\s/.test(w.de) ? cap : !cap || i === 0 || k === fix.toLowerCase()));
           if (!c.length) continue;
