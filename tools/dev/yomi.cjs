@@ -12,7 +12,7 @@ const words = Object.values(w.VOCAB).flat().filter((x) => x.py && x.de);
 const T = new Set(), add = (t) => { if (typeof t === "string" && HAN.test(t) && t.length < 260) T.add(t); };
 words.forEach((x) => add(x.ex));
 (w.SITUATIONS || []).forEach((s) => { s.phrases.forEach((p) => add(p[0])); s.dialogues.forEach((d) => d.lines.forEach((l) => { add(l.de); add(l.model); (l.alts || l.also || []).forEach && (l.alts || l.also || []).forEach(add); })); });
-(w.GRAMMAR || []).forEach((g) => (g.sections || []).forEach((s) => (s.examples || []).forEach((e) => { if (!/^[a-zāáǎàēéěèīíǐìōóǒòūúǔùü]|^[ぁ-んァ-ー]+[ ぁ-んァ-ー]* ·/i.test(e[1] || "")) add(e[0]); })));
+(w.GRAMMAR || []).forEach((g) => (g.sections || []).forEach((s) => (s.examples || []).concat((s.wrong || []).map((x) => [x[1]])).forEach((e) => { if (!/^[a-zāáǎàēéěèīíǐìōóǒòūúǔùü]|^[ぁ-んァ-ー]+[ ぁ-んァ-ー]* ·/i.test(e[1] || "")) add(e[0]); })));
 (w.READS || w.READINGS || []).forEach((r) => (r.s || []).forEach(add));
 const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 

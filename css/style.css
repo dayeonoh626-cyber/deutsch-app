@@ -2207,3 +2207,5 @@ html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang=
 .gd-x::before { content: "✕"; color: #C4532F; }
 .gd-o::before { content: "○"; color: #2E8B57; }
 .lesson .gd-n p { margin: 4px 0 0; padding-left: 22px; font-size: 13.5px; }
+/* 틀린 단어 다시 써 보기 */
+.cw-card { transition: border-color .15s; } .cw-card.ok { border-color: var(--mint, #2E9E6B); } .cw-ko { margin: 0; font-size: 14.5px; color: var(--muted); word-break: keep-all; }

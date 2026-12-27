@@ -498,7 +498,7 @@
       clear() { if (tiles) { tiles.reset(); $(".tile-back", el).hidden = true; } input.value = ""; grow(); heard.textContent = ""; setTimeout(() => { if (!composing) { input.value = ""; grow(); } }, 60); }, // 한글 마지막 글자가 다시 붙는 것 방지
       setDisabled(d) { disabled = d; if (tiles) tiles.el.classList.toggle("off", d); input.disabled = d; send.disabled = d; if (micBtn) micBtn.disabled = d; },
       lock() { disabled = true; input.readOnly = true; if (tiles) tiles.el.classList.add("off"); }, // 키보드는 내리지 않고 잠그기
-      retry() { if (byTile) this.clear(); else this.focus(); }, // 틀렸을 때: 직접 친 글은 지우지 않고 고칠 수 있게
+      retry() { const h = heard.innerHTML; if (byTile) { this.clear(); heard.innerHTML = h; } else this.focus(); }, // 틀렸을 때: 직접 친 글은 지우지 않고 고칠 수 있게
       typing, focus() { if (typing()) input.focus({ preventScroll: true }); },
     };
   }
@@ -2436,6 +2436,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       const again = more();
       if (again) redo.shift(); else results.push({ q, ok, picked });
       if (redo && !ok) redo.push(q);
+      const copy = !ok && !quiet && q.word && q.word.de ? typeQuestion(q.word) : null;
       if (onProgress) onProgress(again ? i : i + 1, results, redo);
       if (ok) { addXP(xpPer); buzz(18); burst($(".opt.correct") || $(".q-card"), 16); }
       else { buzz([30, 60, 30]); const c = $(".q-card"); if (c) { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); } }
@@ -2445,9 +2446,40 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       showSheet({
         ok, title,
         html: quiet ? "" : extraHtml + (q.explain || ""),
-        btn: i >= questions.length - 1 && !status && !(redo && redo.length) ? "결과 보기" : "계속하기",
-        onNext: () => { if (!again) i++; next(); },
+        btn: copy ? "다시 써 보기" : i >= questions.length - 1 && !status && !(redo && redo.length) ? "결과 보기" : "계속하기",
+        onNext: () => { if (!again) i++; if (copy) renderCopy(copy); else next(); },
       });
+    }
+
+    // 틀린 단어: 정답을 보면서 한 번 쓰고 넘어가요 (점수와 상관없음)
+    function renderCopy(c) {
+      const w = c.word;
+      let gone = false;
+      onCleanup(() => { gone = true; });
+      const go = () => { if (gone) return; gone = true; next(); };
+      view.innerHTML = `
+        <div class="quiz-top">
+          <a class="x" href="${backHref}" aria-label="그만하기">✕</a>
+          <div class="bar"><i style="width:${Math.min(1, i / questions.length) * 100}%"></i></div>
+          <span class="count">${status ? "" : `${Math.min(i, questions.length)}/${questions.length}`}</span>
+        </div>
+        <div class="q-label">보고 한 번 써 보세요</div>
+        <div class="q-card cw-card">${starBtn(w, "corner")}<div class="q-word sm">${esc(w.de)}${rd(w)}</div><div class="cw-ko">${esc(w.ko)}</div>${sayBtn(w.de)}</div>
+        <div id="qAnswer"></div>
+        <button class="btn btn-ghost btn-sm btn-block q-skip" id="qSkip">건너뛰기</button>`;
+      $("#qSkip").onclick = () => { Speech.stop(); go(); };
+      keyHandler = null;
+      const inp = answerInput({
+        placeholder: "여기에 써 보세요", mic: false, target: c.answers, reading: c.reading || null,
+        onSubmit: ({ text }) => {
+          if (c.answers.some((a) => Speech.normalize(a) === Speech.normalize(text)) || c.judge(text) === true) {
+            inp.setDisabled(true); buzz(18); $(".cw-card").classList.add("ok"); Speech.speak(w.de); return setTimeout(go, 650);
+          }
+          $(".heard", inp.el).innerHTML = `<span class="tq-again">위 단어와 달라요 · 한 번 더</span>`; buzz(20); inp.retry();
+        },
+      });
+      $("#qAnswer").appendChild(inp.el);
+      setTimeout(() => inp.focus(), 100);
     }
 
     // 이전 문제 다시 보기 (답은 바꿀 수 없고, 정답·내 답만 보여줘요)
