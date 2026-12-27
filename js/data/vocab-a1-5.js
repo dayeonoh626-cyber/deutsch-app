@@ -210,7 +210,7 @@
   ["der Sonnenaufgang", "일출", "Wir sind früh aufgestanden, um den Sonnenaufgang zu sehen.", "일출을 보려고 일찍 일어났다."],
   ["der Sonnenuntergang", "일몰, 노을", "Der Sonnenuntergang am Meer war wunderschön.", "바닷가 노을이 정말 아름다웠다."],
   ["der Wetterbericht", "일기 예보", "Laut Wetterbericht wird es morgen sonnig.", "일기 예보에 따르면 내일은 맑대."],
-  ["scheinen", "(해가) 비치다", "Heute scheint endlich mal die Sonne.", "오늘은 드디어 해가 났다."],
+  ["scheinen", "(해가) 비치다; ~인 것 같다", "Heute scheint endlich mal die Sonne.", "오늘은 드디어 해가 났다."],
   ["nieseln", "이슬비가 내리다", "Es nieselt schon den ganzen Morgen.", "아침 내내 이슬비가 내린다."],
   ["donnern", "천둥이 치다", "Hörst du das? Es donnert.", "들려? 천둥 쳐."],
   ["blitzen", "번개가 치다", "Es blitzt, geh lieber rein.", "번개 친다. 안으로 들어가."],
