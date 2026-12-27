@@ -121,7 +121,7 @@
   ["der Mieter", "세입자", "Die Mieter haben sich beschwert.", "세입자들이 항의했다."],
   ["die Kaution", "보증금", "Die Kaution beträgt drei Monatsmieten.", "보증금은 월세 3개월분이다."],
   ["die Nebenkosten", "부대비용", "Die Nebenkosten sind gestiegen.", "부대비용이 올랐다."],
-  ["umziehen", "이사하다", "Wir ziehen nächsten Monat um.", "우리는 다음 달에 이사한다."],
+  ["umziehen", "이사하다, 자리를 옮기다", "Wir ziehen nächsten Monat um.", "우리는 다음 달에 이사한다."],
   ["der Umzug", "이사", "Der Umzug war sehr anstrengend.", "이사는 아주 힘들었다."],
   ["anmelden", "등록하다, 전입 신고하다", "Ich muss mich beim Bürgeramt anmelden.", "주민센터에 전입 신고를 해야 한다."],
   ["abmelden", "등록 취소하다", "Vor dem Umzug muss man sich abmelden.", "이사 전에 전출 신고를 해야 한다."],

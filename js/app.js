@@ -2280,9 +2280,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   // 활용형을 되돌리다 엉뚱한 말에 걸리는 것들: 맞는 기본형으로 (빈 글자 = 힌트 없음)
   const HINT_FIX = {
     de: { "gemerkt": "", "leere": "leer", "schalen": "die Schale", "ausgabe": "", "stille": "", "liebsten": "", "fertige": "fertig", "fertigen": "fertig", "fertiges": "fertig", "fertiger": "fertig", "fertigem": "fertig", "weiche": "", "leeren": "leer", "mehrerer": "", "mehreren": "", "mehrere": "", "ausgerechnet": "", "gedulden": "", "besten": "", "beste": "", zu: "", gar: "", seine: "", seiner: "", seinen: "", seinem: "", seines: "", raus: "", lauter: "", "rühren": "", einigen: "", einige: "", einiger: "", gleichen: "gleich", gehört: "gehören", gehörte: "gehören" },
-    fr: { "soi": "", "faites": "faire", "devait": "", "devaient": "", "devais": "", "partant": "partir", "revenue": "revenir", "collante": "", "confié": "", "matière": "", "reposer": "", "laisse": "laisser", "découvert": "découvrir", "parce": "", "déplacé": "", "déplacée": "", "signe": "", "signes": "", "couverte": "", "couvertes": "", "couverts": "", "unies": "", "unis": "", "ventes": "", "vente": "", "courses": "", "parte": "partir", "reçues": "recevoir", "reçue": "recevoir", "reine": "", "partie": "", "partis": "partir", "parties": "", "accroche": "", "peignait": "peindre", "peignais": "peindre", "peignaient": "peindre", "levers": "", "appelé": "", "appelée": "", plus: "", vrai: "", vraie: "", vrais: "", dois: "", doit: "", doivent: "", devons: "", devez: "", "dû": "", joue: "jouer", joues: "jouer", vide: "", paie: "payer", face: "", sois: "être", dose: "", car: "", "pièce": "", "pièces": "", certains: "", certaines: "", trace: "", traces: "", essaie: "essayer", essaies: "essayer", ores: "", moins: "", but: "", peine: "", reprise: "", reprises: "" },
+    fr: { "posé": "", "supporter": "", "soi": "", "faites": "faire", "devait": "", "devaient": "", "devais": "", "partant": "partir", "revenue": "revenir", "collante": "", "confié": "", "matière": "", "reposer": "", "laisse": "laisser", "découvert": "découvrir", "parce": "", "déplacé": "", "déplacée": "", "signe": "", "signes": "", "couverte": "", "couvertes": "", "couverts": "", "unies": "", "unis": "", "ventes": "", "vente": "", "courses": "", "parte": "partir", "reçues": "recevoir", "reçue": "recevoir", "reine": "", "partie": "", "partis": "partir", "parties": "", "accroche": "", "peignait": "peindre", "peignais": "peindre", "peignaient": "peindre", "levers": "", "appelé": "", "appelée": "", plus: "", vrai: "", vraie: "", vrais: "", dois: "", doit: "", doivent: "", devons: "", devez: "", "dû": "", joue: "jouer", joues: "jouer", vide: "", paie: "payer", face: "", sois: "être", dose: "", car: "", "pièce": "", "pièces": "", certains: "", certaines: "", trace: "", traces: "", essaie: "essayer", essaies: "essayer", ores: "", moins: "", but: "", peine: "", reprise: "", reprises: "" },
     es: { "pregunto": "preguntar", "rajaban": "", "cartas": "la carta", "recuerda": "recordar", "descubierto": "", "aprender": "aprender", "propósito": "", "creído": "creer", "querido": "querer", "mira": "mirar", "borde": "", "vuela": "volar", "vuelan": "volar", "favor": "", "mañanas": "la mañana", "cabo": "", "negando": "", "negaba": "", "picado": "", "ganas": "", "momentos": "", "sienta": "", "asa": "", "momento": "", "daño": "", "punta": "", "puesto": "", sola: "solo", solas: "solo", esta: "este", estas: "este", estos: "este", esa: "ese", esas: "ese", esos: "ese", baja: "bajar", caso: "", cuenta: "la cuenta", pena: "", paga: "pagar", "río": "el río", punto: "", pulsa: "", parte: "", partes: "", sala: "", camino: "", tarde: "", recuerdo: "", derecho: "", embargo: "", silencio: "" },
-    hu: { "hányat": "", "elveszett": "", "szóba": "", "felében": "", "kifutott": "", "mondani": "mond", "kivettek": "kivesz", "nyitotta": "", "fognak": "", "nyomat": "", "nyomatot": "", "sejt": "", "féltél": "", "szorosabban": "", "féltem": "", "magam": "", "magát": "", "fogtam": "", "fogta": "", "fogott": "", "sorra": "", "mutatók": "", "bírtam": "", "nyúltunk": "", "nyúlt": "", "hittünk": "hisz", "hittem": "hisz", "nyúltam": "", "tüntetni": "", "függően": "", ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "", "kések": "késik", "vezető": "", arra: "" },
+    hu: { "magad": "", "megvette": "megvesz", "mondanak": "mond", "hitte": "hisz", "nyitott ajtót": "nyit", "kerülnek": "", "hányat": "", "elveszett": "", "szóba": "", "felében": "", "kifutott": "", "mondani": "mond", "kivettek": "kivesz", "nyitotta": "", "fognak": "", "nyomat": "", "nyomatot": "", "sejt": "", "féltél": "", "szorosabban": "", "féltem": "", "magam": "", "magát": "", "fogtam": "", "fogta": "", "fogott": "", "sorra": "", "mutatók": "", "bírtam": "", "nyúltunk": "", "nyúlt": "", "hittünk": "hisz", "hittem": "hisz", "nyúltam": "", "tüntetni": "", "függően": "", ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "", "kések": "késik", "vezető": "", arra: "" },
     ru: { "смогу": "мочь", "банку": "", "банка": "", "банке": "", "убежала": "", "ванной": "", "самом": "", "говоря": "говорить", "домом": "дом", "кружка": "", "кружке": "", "делу": "дело", "видя": "видеть", "весов": "", "весами": "", "весы": "", "разу": "", "лена": "", "полях": "поле", "стоим": "стоять", "семьи": "семья", "семей": "семья", "семью": "семья", "паром": "", "мере": "", "целом": "", "вини": "", "лечу": "лететь", "родом": "", "пока": "", "раз": "", "раза": "", "буду": "быть", "мою": "мой", "купи": "купить", "душа": "", "души": "", "первым": "", "потому": "", "банки": "банка", "стоит": "", "дома": "" },
   };
   /* 세계 한 바퀴: 강세·성조·점까지 같아야 같은 말로 봐요 (đến ≠ đen, sängen ≠ sången). 고대 그리스어는 억음을 양음으로, 라틴어는 표시를 지우고 */
@@ -2324,7 +2324,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   const HINT_NO = { ht: ["li", "te"], da: ["haven"], sv: ["heter"], cy: ["llawn"], et: ["kuuse"], fi: ["lähdet"], ca: ["quant"], he: ["פה"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
   /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
   let AIDX = null;
-  const AR_FIX = { "فاتهم": "اتهم", "فقد": "قد", "اضعت": "", "الالات": "آلة", "صوته": "", "كلامي": "كلام", "بدافع": "", "تفقد": "", "عم": "", "تعلقي": "علق", "أركبها": "", "بخيبة": "", "وهم": "", "فتجري": "", "تجري": "", "يوميات": "", "يعد": "", "طبقات": "", "عرضت": "", "جانبا": "", "سر": "", "معين": "", "لنقل": "", "حسنا": "", "تثبت": "", "الحق": "", "ثوري": "", "لمشاهدة": "", "تنسي": "نسي", "غيري": "", "الفهم": "فهم", "العجلة": "", "احتجت": "احتاج", "اطلت": "", "بقدر": "", "الطلاقة": "", "عني": "", "مرسوما": "", "اللازمة": "", "الدرج": "", "تغطيه": "", "ظاهره": "", "سجل": "", "عجل": "", "بطلاقة": "", "بلغة": "لغة", "الثانية": "ثان", "اهداه": "", "اكبر": "", "لينا": "", "فاننا": "", "فاننى": "", "كلام": "", "خفت": "خاف", "فضلكم": "", "فضلك": "", "اصل": "وصل", "املك": "", "المراة": "امراة", "حاملها": "", "الفني": "فني", "للغرابة": "", "تعد": "", "تسلم": "", "موجهة": "", "اسرني": "", "اسرتني": "", "غير": "", "عاما": "", "تالفا": "", "تالف": "", "المتالفة": "", "قسمت": "", "بالعدل": "", "تقل": "", "سيبلغه": "بلغ", "اسكت": "", "حذرا": "", "رؤيته": "", "رؤيتها": "", "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "", "وقع": "", "العقده": "", "العقدة": "", "مواربه": "", "مواربة": "", "خال": "", "اعد": "", "ضللت": "ضل", "صوت": "", "الصوت": "", "اسرع": "", "اخرج": "خرج", "اجل": "", "ادري": "", "غيره": "", "تطلب": "", "لكنتهم": "", "لكنتي": "", "لكنة": "", "لكنه": "لكن", "اللكنة": "", "اللكنه": "", "الانسان": "", "انسان": "", "يظهر": "", "الامر": "", "مفهومين": "", "بالا": "", "اضحك": "ضحك", "طرق": "", "اخاف": "خاف", "امر": "", "واعدت": "اعاد", "اذن": "", "الحي": "حي", "الية": "", "الام": "", "اهلا": "", "ام": "", "جنيها": "جنيه", "اطرقي": "طرق", "رايك": "راي", "رايكم": "راي", "تشكين": "شكا", "تشكو": "شكا", "اقدم": "", "الغاز": "غاز", "وجدته": "وجد", "اشارك": "شارك", "احدثك": "", "اجمعها": "جمع", "نم": "نام", "املا": "ملا", "املي": "", "للانسان": "", "اوضح": "", "اعداده": "", "اذني": "", "امري": "", "حد": "", "اقاموا": "", "اقيم": "", "سيول": "", "ماما": "", "ارضي": "", "يتبادلن": "" };
+  const AR_FIX = { "اجرت": "", "اطول": "طويل", "فاتهم": "اتهم", "فقد": "قد", "اضعت": "", "الالات": "آلة", "صوته": "", "كلامي": "كلام", "بدافع": "", "تفقد": "", "عم": "", "تعلقي": "علق", "أركبها": "", "بخيبة": "", "وهم": "", "فتجري": "", "تجري": "", "يوميات": "", "يعد": "", "طبقات": "", "عرضت": "", "جانبا": "", "سر": "", "معين": "", "لنقل": "", "حسنا": "", "تثبت": "", "الحق": "", "ثوري": "", "لمشاهدة": "", "تنسي": "نسي", "غيري": "", "الفهم": "فهم", "العجلة": "", "احتجت": "احتاج", "اطلت": "", "بقدر": "", "الطلاقة": "", "عني": "", "مرسوما": "", "اللازمة": "", "الدرج": "", "تغطيه": "", "ظاهره": "", "سجل": "", "عجل": "", "بطلاقة": "", "بلغة": "لغة", "الثانية": "ثان", "اهداه": "", "اكبر": "", "لينا": "", "فاننا": "", "فاننى": "", "كلام": "", "خفت": "خاف", "فضلكم": "", "فضلك": "", "اصل": "وصل", "املك": "", "المراة": "امراة", "حاملها": "", "الفني": "فني", "للغرابة": "", "تعد": "", "تسلم": "", "موجهة": "", "اسرني": "", "اسرتني": "", "غير": "", "عاما": "", "تالفا": "", "تالف": "", "المتالفة": "", "قسمت": "", "بالعدل": "", "تقل": "", "سيبلغه": "بلغ", "اسكت": "", "حذرا": "", "رؤيته": "", "رؤيتها": "", "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "", "وقع": "", "العقده": "", "العقدة": "", "مواربه": "", "مواربة": "", "خال": "", "اعد": "", "ضللت": "ضل", "صوت": "", "الصوت": "", "اسرع": "", "اخرج": "خرج", "اجل": "", "ادري": "", "غيره": "", "تطلب": "", "لكنتهم": "", "لكنتي": "", "لكنة": "", "لكنه": "لكن", "اللكنة": "", "اللكنه": "", "الانسان": "", "انسان": "", "يظهر": "", "الامر": "", "مفهومين": "", "بالا": "", "اضحك": "ضحك", "طرق": "", "اخاف": "خاف", "امر": "", "واعدت": "اعاد", "اذن": "", "الحي": "حي", "الية": "", "الام": "", "اهلا": "", "ام": "", "جنيها": "جنيه", "اطرقي": "طرق", "رايك": "راي", "رايكم": "راي", "تشكين": "شكا", "تشكو": "شكا", "اقدم": "", "الغاز": "غاز", "وجدته": "وجد", "اشارك": "شارك", "احدثك": "", "اجمعها": "جمع", "نم": "نام", "املا": "ملا", "املي": "", "للانسان": "", "اوضح": "", "اعداده": "", "اذني": "", "امري": "", "حد": "", "اقاموا": "", "اقيم": "", "سيول": "", "ماما": "", "ارضي": "", "يتبادلن": "" };
   const arN = (t) => t.replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
   function arWord(tok) {
     if (!AIDX) {
@@ -2378,7 +2378,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       "好的": (a, b) => /[\u4e00-\u9fff]$/.test(a) || /^[\u4e00-\u9fff]/.test(b), "打的": (a, b) => /[匆急忙]/.test(a) || /^[结包招]/.test(b), "只": (a) => !/[一二两三四五六七八九十百千几这那哪每半]$/.test(a), "头": (a, b) => /^[一两三几]天/.test(b), "快": (a, b) => /^(结束|要|到)/.test(b),
       "要不": (a) => /只$/.test(a), "一下": (a, b) => /^[雪雨]/.test(b), "小号": (a, b) => /^这种/.test(b), "背": (a, b) => /^(下|单词|课文|诗)/.test(b), "难听": (a, b) => /^[懂清见到]/.test(b),
       "块": (a, b) => !/^钱/.test(b), "所": (a) => !/[一二两三四五六七八九十几这那哪每]$/.test(a), "还是": (a, b) => !/[？?]/.test(b), "到底": (a) => /坚持$/.test(a),
-      "毛": (a) => !/[一二两三四五六七八九几]$/.test(a), "差": (a, b) => /^价/.test(b) || /偏$/.test(a), "首": (a) => !/[这那一几两三]$/.test(a), "假": (a) => /[天周月请]$/.test(a), "会": (a, b) => /[那这]$/.test(a) && /^儿/.test(b), "照": (a, b) => /^[你我他她]/.test(b), "回": (a) => /这$/.test(a), "一口气": (a) => /松$/.test(a), "种": (a) => /面$/.test(a), "多久": (a) => /没过$/.test(a), "倒": (a, b) => /^[并不没是也]/.test(b), "长": (a, b) => /^什么/.test(b), "还": (a) => /全$/.test(a), "天空": (a, b) => /^出来/.test(b), "管理": (a, b) => /^员/.test(b), "再说": (a) => /名字$/.test(a), "台": (a) => /工作$/.test(a), "地板": (a, b) => /^起/.test(b), "下": (a, b) => /^(星期|周|个)/.test(b), "倒": (a) => /[这那我可]$/.test(a),
+      "毛": (a) => !/[一二两三四五六七八九几]$/.test(a), "差": (a, b) => /^价/.test(b) || /偏$/.test(a), "首": (a) => !/[这那一几两三]$/.test(a), "假": (a) => /[天周月请]$/.test(a), "会": (a, b) => /[那这]$/.test(a) && /^儿/.test(b), "照": (a, b) => /^[你我他她]/.test(b), "回": (a) => /这$/.test(a), "一口气": (a) => /松$/.test(a), "种": (a) => /面$/.test(a), "多久": (a) => /没过$/.test(a), "倒": (a, b) => /^[并不没是也]/.test(b), "只是": (a) => /[一二两三四五六七八九十]$/.test(a), "拿到": (a, b) => /^(前|后|外|里|上|下|这|那|桌)/.test(b), "长": (a, b) => /^什么/.test(b), "还": (a) => /全$/.test(a), "天空": (a, b) => /^出来/.test(b), "管理": (a, b) => /^员/.test(b), "再说": (a) => /名字$/.test(a), "台": (a) => /工作$/.test(a), "地板": (a, b) => /^起/.test(b), "下": (a, b) => /^(星期|周|个)/.test(b), "倒": (a) => /[这那我可]$/.test(a),
       "铁": (a) => /拿$/.test(a), "拿": (a, b) => /^铁/.test(b), "刻": (a) => !/[一两三]$/.test(a), "空": (a, b) => /^[的了墙出白着]/.test(b), "票": (a) => /[小发]$/.test(a),
       "花": (a, b) => /^[哨了]/.test(b) || /葱$/.test(a), "场": (a) => /[进市]$/.test(a), "角": (a) => /边$/.test(a), "期": (a) => /[峰货]$/.test(a), "面": (a) => !/[吃碗煮意拌炒肉]$/.test(a),
       "部": (a) => !/[一两三几这那]$/.test(a), "题": (a) => /跑$/.test(a), "班": (a) => /([加上下末]|第一)$/.test(a), "顶": (a) => /[到楼]$/.test(a), "本": (a) => /版$/.test(a), "软": (a, b) => /^装/.test(b),
@@ -2386,7 +2386,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       "好不好": (a) => /得$/.test(a), "最多": (a, b) => /^的/.test(b),
       "当": (a, b) => /时|^[作着真]/.test(b) || /每$/.test(a),
     },
-    ja: {
+    ja: { "あれ": (a) => /で$/.test(a), "決まる": (a, b) => /^って列/.test(b),
       "ないし": (a) => /[らかがさまたなわばれえけせてねべめげじちにみりしき]$/.test(a), "それで": (a, b) => /^[しもは十]/.test(b), "もし": (a, b) => /^な/.test(b), "でも": (a) => /一人$/.test(a), "心": (a) => /け$/.test(a), "だって": (a) => !/(^|[。「！？、])$/.test(a), "すると": (a) => !/(^|[。「！？])$/.test(a), "そのため": (a, b) => /^らい/.test(b), "一日": (a) => !/月$/.test(a), "よく": (a) => /気持ち$/.test(a), "刺す": (a, b) => /^しゅう/.test(b), "まだ": (a) => /ま$/.test(a), "上がる": (a) => /[きりみいしちえ仕]$/.test(a), "込む": (a) => /[きりみいしちえ料費代金]$/.test(a),
       "そうです": (a) => /[たいるだなうき]$/.test(a), "通り": (a, b) => /^ま/.test(b) || /[るた]$/.test(a) || /その$/.test(a) && /^(です|だ|！|。)/.test(b), "通る": (a, b) => /その$/.test(a) && /^り/.test(b), "空": (a, b) => /^([いっけ]|の(ケ|ポケ|器|瓶|グラス|箱|席|皿|鍋|コップ))/.test(b), "外": (a, b) => /^[しれすさせ]/.test(b),
       "目": (a, b) => /^立/.test(b), "額": (a, b) => !/^(に汗|の汗|を拭|が熱)/.test(b), "実": (a, b) => /^のとこ/.test(b), "変": (a, b) => /^[わえ]/.test(b), "上": (a) => /[定仕]$/.test(a), "止む": (a) => /痛み$/.test(a), "風": (a) => /[欧和洋]$/.test(a), "本": (a, b) => /^当/.test(b) || /[一二三四五六七八九十何数]$/.test(a), "立つ": (a, b) => /(目|腹|役に)$/.test(a) || /^て[たるまよな]/.test(b), "別に": (a) => /[はが]$/.test(a),
@@ -2435,6 +2435,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       if (t === "днём" && p === "с" || t === "стоит" && /ть$/.test(nx)) return "";
       if (/^друг/.test(t) && (/^друг[аеу]?$/.test(nx) || /^друг/.test((all[i + 2] || "").toLowerCase()) || t !== "друг" && (p === "друг" || all[i - 2] === "друг"))) return "";
     }
+    if (L.code === "ru" && t === "говорят" && i > 0) return "говорить";
     if (L.code === "hu" && t === "szóval" && i > 0) return "";
     if (L.code === "hu" && t === "választ" && /^(a|megtagadni)$/.test(p)) return "válasz";
     if (L.code === "ru" && t === "печь" && /^(остывает|открывают|топить|в|эту|эта|свою)$/.test(p)) return "";
@@ -2488,11 +2489,34 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (/^(fang|fange|fängt|fängst|fangen|fing|fingen)$/.test(t) && all.slice(i + 1).includes("an")) return "anfangen";
     return undefined;
   }
+  // 독일어 분리동사: "ruft … an" → anrufen. 앞말은 절 끝에 있어요. {동사 자리: 사전꼴, 앞말 자리: ""}
+  const DE_SEP = new Set("ab an auf aus bei ein fest fort her hin los mit nach nieder um vor weg weiter wieder zu zurück zusammen vorbei statt teil frei heraus herein hinaus hinein hinauf hinunter herunter herum runter raus rein hoch".split(" "));
+  function deSep(text) {
+    const m = [...text.matchAll(/[\p{L}\p{M}'’-]+/gu)], out = {};
+    let from = 0;
+    m.forEach((x, i) => {
+      const end = x.index + x[0].length, gap = i + 1 < m.length ? text.slice(end, m[i + 1].index) : ".";
+      const stop = /[,.;:!?–—„“”"()]/.test(gap);
+      if (DE_SEP.has(x[0]) && (stop || /^(und|oder|aber|sondern|als|wie)$/.test(m[i + 1][0]))) {
+        let cj = i - 1; // und 뒤에 새 동사가 있으면 그쪽부터
+        while (cj >= from && !/^(und|oder|aber)$/.test(m[cj][0])) cj--;
+        const order = m.slice(from, i).map((_, k) => from + k);
+        for (const j of cj > from ? order.filter((k) => k > cj).concat(order.filter((k) => k < cj)) : order) {
+          const v = m[j][0];
+          if (/^\p{Lu}/u.test(v) && j !== from) continue;
+          const w = Lemma.of(v, "de").flatMap((y) => (/n$/.test(y) && LIDX.get(x[0] + y)) || []).find((y) => /^\p{Ll}/u.test(y.de) && !/^(der|die|das|sich) /.test(y.de));
+          if (w) { out[j] = w.de; out[i] = ""; break; }
+        }
+      }
+      if (stop) from = i + 1;
+    });
+    return out;
+  }
   function wordsIn(text) {
     const out = [], seen = new Set();
     if (L.code === "ar") {
       text = text.replace(/(^|[.؟!،]\s*)ألم(?=\s[يتنأ])/g, "$1"); // ألم يترك? 의 ألم 은 "통증"이 아니에요
-      text = text.replace(/يا ترى|تحلّ محلّ/g, " ");
+      text = text.replace(/يا ترى|تحلّ محلّ|ما زال(?=\s)|ما زال(ت|وا|وا)|ما زلت|يوم أحد|كلّ أحد|(?<=[أتي]لبس )الاثنين|(?<=على )احتمال|ركّب(ت|نا|وا)?|(?<![^\s])بدل(?=\sال)/g, " ");
       (text.match(/[\u0620-\u065f\u0670\u0671]+/g) || []).forEach((t) => arWord(t).forEach((w) => { if (!seen.has(w.id)) { seen.add(w.id); out.push(w); } }));
       return out;
     }
@@ -2530,12 +2554,12 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
           const low = k.toLowerCase(), a = LIDX.get(low); a ? a.push(w) : LIDX.set(low, [w]);
         });
       }
-      const de = L.code === "de";
+      const de = L.code === "de", sep = de ? deSep(text) : {};
       (text.match(/[\p{L}\p{M}'’-]+/gu) || []).forEach((t, i, all) => {
         const cap = /^\p{Lu}/u.test(t), body = L.code === "fr" ? t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, "") : t;
         const fix = L.code === "ru" ? body.replace(/\u0301/g, "") : body;
         const knows = de && t === "weiß" && /^(ich|er|sie|es|man|wer|niemand|jemand|keiner)$/i.test(all[i - 1] || "") || de && t === "weiß" && /^ich$/i.test(all[i + 1] || ""); // ich weiß(알다) ↔ weiß(흰)
-        const fx = hintNear(fix.toLowerCase(), all, i) ?? (HINT_FIX[L.code] || {})[fix.toLowerCase()];
+        const fx = sep[i] ?? hintNear(fix.toLowerCase(), all, i) ?? (HINT_FIX[L.code] || {})[fix.toLowerCase()];
         if (fx === "") return;
         const byDe = fx && ALL_WORDS.find((x) => x.de === fx);
         if (byDe) { if (!seen.has(byDe.id)) { seen.add(byDe.id); out.push(byDe); } return; }

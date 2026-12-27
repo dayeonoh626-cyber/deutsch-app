@@ -4,7 +4,7 @@
   ["der Teelöffel", "작은 숟가락(티스푼)", "Einen Teelöffel Salz dazugeben.", "소금 한 작은술을 넣는다."],
   ["der Teig", "반죽", "Der Teig muss eine Stunde ruhen.", "반죽은 한 시간 휴지해야 한다."],
   ["rühren", "젓다", "Immer gut rühren!", "계속 잘 저어!"],
-  ["die Scheibe", "조각, 슬라이스", "Möchtest du eine Scheibe Brot?", "빵 한 조각 먹을래?"],
+  ["die Scheibe", "조각, 슬라이스; 유리창", "Möchtest du eine Scheibe Brot?", "빵 한 조각 먹을래?"],
   ["die Soße", "소스", "Die Soße ist zu salzig.", "소스가 너무 짜다."],
   ["der Kürbis", "호박", "Im Herbst koche ich Kürbissuppe.", "가을엔 호박 수프를 끓인다."],
   ["der Spinat", "시금치", "Spinat ist sehr gesund.", "시금치는 아주 건강에 좋다."],

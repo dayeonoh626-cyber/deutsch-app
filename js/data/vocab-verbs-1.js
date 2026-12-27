@@ -3,7 +3,7 @@
   ["anschauen", "쳐다보다, 구경하다", "Wollen wir uns das Bild mal anschauen?", "그 그림 한번 볼까?"],
   ["ansehen", "보다, 살펴보다", "Sieh mich an!", "나를 봐!"],
   ["aufpassen", "주의하다, 돌보다", "Pass auf, die Straße ist glatt!", "조심해, 길이 미끄러워!"],
-  ["ausgehen", "외출하다, 놀러 나가다", "Wir gehen heute Abend aus.", "우리는 오늘 저녁에 놀러 나간다."],
+  ["ausgehen", "외출하다, 놀러 나가다; 다 떨어지다", "Wir gehen heute Abend aus.", "우리는 오늘 저녁에 놀러 나간다."],
   ["ausprobieren", "시험 삼아 해 보다", "Ich möchte die neue Farbe ausprobieren.", "새 물감을 써 보고 싶다."],
   ["ausschalten", "끄다", "Schalte bitte das Licht aus.", "불 좀 꺼 줘."],
   ["bauen", "짓다, 만들다", "Sie bauen ein neues Haus.", "그들은 새 집을 짓는다."],

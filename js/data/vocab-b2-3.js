@@ -60,7 +60,7 @@
   ["die Statistik", "통계", "Die Statistik zeigt einen klaren Trend.", "통계는 분명한 추세를 보여 준다."],
   ["der Anteil", "비율, 몫", "Der Anteil der Frauen liegt bei 40 Prozent.", "여성 비율은 40퍼센트다."],
   ["zunehmen", "증가하다", "Die Zahl der Radfahrer nimmt zu.", "자전거 타는 사람 수가 늘고 있다."],
-  ["abnehmen", "줄다, 살이 빠지다", "Der Verkehr hat deutlich abgenommen.", "교통량이 눈에 띄게 줄었다."],
+  ["abnehmen", "줄다, 살이 빠지다; (안경·수화기를) 벗다, 들다", "Der Verkehr hat deutlich abgenommen.", "교통량이 눈에 띄게 줄었다."],
   ["deutlich", "분명히, 눈에 띄게", "Die Preise sind deutlich gestiegen.", "가격이 눈에 띄게 올랐다."],
   // 환경·과학
   ["die Nachhaltigkeit", "지속 가능성", "Nachhaltigkeit ist uns wichtig.", "지속 가능성은 우리에게 중요하다."],

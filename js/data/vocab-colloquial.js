@@ -27,7 +27,7 @@
   ["mega", "엄청", "Der Film war mega gut.", "영화가 엄청 좋았어."],
   ["Bock haben (auf)", "~하고 싶다(구어)", "Hast du Bock auf Kino?", "영화 볼래?"],
   ["keinen Bock haben", "하기 싫다(구어)", "Ich hab heute keinen Bock auf Arbeit.", "오늘 일하기 싫어."],
-  ["abhängen", "어울려 놀다, 빈둥대다", "Wir hängen nach der Schule im Park ab.", "방과 후 공원에서 논다."],
+  ["abhängen", "어울려 놀다, 빈둥대다; ~에 달려 있다", "Wir hängen nach der Schule im Park ab.", "방과 후 공원에서 논다."],
   ["labern", "쓸데없이 지껄이다", "Er labert die ganze Zeit.", "그는 계속 떠들어 댄다."],
   ["pennen", "자다(구어)", "Ich penne heute bei meinem Bruder.", "오늘 오빠네서 잘 거야."],
   ["futtern", "먹다(구어)", "Die Kinder futtern Kekse.", "애들이 쿠키를 냠냠 먹는다."],

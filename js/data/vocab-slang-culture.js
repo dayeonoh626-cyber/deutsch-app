@@ -28,7 +28,7 @@ VOCAB_MORE.SLANG = (VOCAB_MORE.SLANG || []).concat([
   ["auf jemanden stehen", "누구를 좋아하다(이성적으로)", "Ich glaub, Tim steht auf dich.", "팀이 너 좋아하는 것 같아."],
   ["einen Korb geben", "퇴짜 놓다", "Sie hat ihm einen Korb gegeben.", "그녀가 그에게 퇴짜를 놨어."],
   ["Schmetterlinge im Bauch", "설렘", "Bei ihm hab ich Schmetterlinge im Bauch.", "그 사람 보면 설레."],
-  ["abhängen", "어울리다, 같이 놀다", "Wir hängen später bei mir ab.", "이따 우리 집에서 놀자."],
+  ["abhängen", "어울리다, 같이 놀다; ~에 달려 있다", "Wir hängen später bei mir ab.", "이따 우리 집에서 놀자."],
   ["zocken", "게임하다", "Lass heute Abend zocken!", "오늘 밤에 게임하자!"],
   ["pennen", "자다 (구어)", "Ich geh jetzt pennen.", "나 이제 자러 갈게."],
   ["Kohle", "돈 (구어)", "Ich hab gerade keine Kohle.", "나 지금 돈 없어."],

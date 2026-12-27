@@ -185,7 +185,7 @@
   ["sich verbessern", "나아지다", "Mein Deutsch hat sich verbessert.", "내 독일어가 늘었다."],
   ["sich verschlechtern", "나빠지다", "Das Wetter verschlechtert sich.", "날씨가 나빠지고 있다."],
   ["zunehmen", "늘다, 살찌다", "Der Verkehr nimmt ständig zu.", "교통량이 계속 늘고 있다."],
-  ["abnehmen", "줄다, 살 빠지다, 받다", "Die Zahl der Besucher nimmt ab.", "방문객 수가 줄고 있다."],
+  ["abnehmen", "줄다, 살 빠지다, 받다; (안경·수화기를) 벗다, 들다", "Die Zahl der Besucher nimmt ab.", "방문객 수가 줄고 있다."],
   ["sich verdoppeln", "두 배가 되다", "Die Preise haben sich verdoppelt.", "가격이 두 배가 되었다."],
   ["schätzen", "추정하다, 높이 평가하다", "Ich schätze deine Ehrlichkeit.", "나는 너의 정직함을 높이 산다."],
   ["vermuten", "추측하다", "Ich vermute, dass er krank ist.", "그가 아픈 것 같아."],

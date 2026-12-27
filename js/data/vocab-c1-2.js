@@ -69,7 +69,7 @@
   ["ausloten", "탐색하다, 가늠하다", "Die Künstlerin lotet die Grenzen des Materials aus.", "그 작가는 재료의 한계를 탐색한다."],
   ["ergründen", "규명하다", "Er versucht, die Ursachen zu ergründen.", "그는 원인을 규명하려 한다."],
   ["durchschauen", "꿰뚫어 보다", "Ich habe seinen Plan durchschaut.", "나는 그의 계획을 간파했다."],
-  ["nachgehen", "추적하다, 종사하다", "Die Polizei geht jedem Hinweis nach.", "경찰은 모든 단서를 추적한다."],
+  ["nachgehen", "추적하다, 종사하다; 마음에 남다", "Die Polizei geht jedem Hinweis nach.", "경찰은 모든 단서를 추적한다."],
   ["anprangern", "규탄하다", "Der Film prangert soziale Missstände an.", "그 영화는 사회적 부조리를 고발한다."],
   ["beanstanden", "이의를 제기하다", "Der Kunde hat die Lieferung beanstandet.", "고객이 배송에 이의를 제기했다."],
   ["bemängeln", "결점을 지적하다", "Die Jury bemängelte die Verarbeitung.", "심사위원은 마감 처리를 지적했다."],

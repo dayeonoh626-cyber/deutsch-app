@@ -17,7 +17,7 @@
   ["das Kabel", "케이블", "Das Kabel ist zu kurz.", "케이블이 너무 짧다."],
   ["die Glühbirne", "전구", "Die Glühbirne ist kaputt.", "전구가 나갔다."],
   ["anmachen", "켜다", "Mach bitte das Licht an.", "불 좀 켜 줘."],
-  ["ausmachen", "끄다, 약속하다", "Mach den Fernseher aus!", "TV 꺼!"],
+  ["ausmachen", "끄다, 약속하다; 신경 쓰이다", "Mach den Fernseher aus!", "TV 꺼!"],
   ["der Wecker", "알람 시계", "Mein Wecker klingelt um sechs.", "내 알람은 6시에 울린다."],
   ["klingeln", "울리다, 벨을 누르다", "Es hat an der Tür geklingelt.", "현관 벨이 울렸다."],
   ["die Klingel", "초인종", "Die Klingel funktioniert nicht.", "초인종이 고장 났다."],
