@@ -292,3 +292,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 회화 7번째 묶음(A2·B1): 안경점, 도서관, 보드게임, 난방 고장, 언어 교환, 캠핑 (life/core7.js + <언어>7.js, id t-…).
 - 중국어 병음 띄어쓰기를 낱말대로 다시 만듦: 낱말 나누기를 jieba 로 바꿈(tools/dev/yomi.cjs, NPM 폴더에 @node-rs/jieba 필요).
 - 읽기 6번째 묶음(read/core6.js, 언어마다 5편): 눈 오는 날, 새집의 첫날 밤, 오래된 카메라, 모두의 냉장고, 느린 답장. C2 단어 +171 (zh 65, ja 78, ar 28).
+- C2 단어 +252: de 48, fr 49, es 53, ru 32, hu 39, ar 31. 이제 언어마다 274–393개.
