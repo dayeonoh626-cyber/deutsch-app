@@ -8,7 +8,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["déplorer", "개탄하다", "Nous déplorons cette situation.", "우리는 이 상황을 개탄한다."],
   ["dénoncer", "고발하다, 규탄하다", "L'ONG dénonce des abus.", "NGO가 부당 행위를 고발한다."],
   ["fustiger", "맹비난하다", "La presse fustige le gouvernement.", "언론이 정부를 맹비난한다."],
-  ["saluer", "환영하다, 높이 평가하다", "On salue son courage.", "그의 용기를 높이 평가한다."],
+  ["saluer", "인사하다; 환영하다, 높이 평가하다", "On salue son courage.", "그의 용기를 높이 평가한다."],
   ["se féliciter de", "~을 기쁘게 여기다", "Le ministre se félicite de ces résultats.", "장관은 이 결과에 만족을 표했다."],
   ["s'insurger contre", "~에 반발하다", "Les habitants s'insurgent contre le projet.", "주민들이 그 계획에 반발한다."],
   ["s'interroger sur", "~에 대해 자문하다", "On peut s'interroger sur ses motivations.", "그의 동기에 의문을 품을 수 있다."],

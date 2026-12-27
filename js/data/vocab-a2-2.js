@@ -172,7 +172,7 @@
   ["die Abteilung", "부서", "Ich arbeite in der Marketingabteilung.", "나는 마케팅 부서에서 일한다."],
   ["der Lohn", "임금", "Der Lohn ist leider niedrig.", "임금이 안타깝게도 낮다."],
   ["die Überstunde", "초과 근무", "Diese Woche mache ich viele Überstunden.", "이번 주에 야근을 많이 한다."],
-  ["die Schicht", "교대 근무, 층", "Ich arbeite in der Nachtschicht.", "나는 야간 교대로 일한다."],
+  ["die Schicht", "교대 근무; 층, 겹", "Ich arbeite in der Nachtschicht.", "나는 야간 교대로 일한다."],
   ["der Drucker", "프린터", "Der Drucker funktioniert nicht.", "프린터가 작동하지 않는다."],
   ["ausdrucken", "출력하다", "Kannst du das für mich ausdrucken?", "그거 나 대신 출력해 줄래?"],
   ["die E-Mail", "이메일", "Ich schicke dir eine E-Mail.", "이메일 보낼게."],

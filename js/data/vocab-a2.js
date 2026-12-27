@@ -29,7 +29,7 @@ VOCAB_MORE.A2 = [
   ["die Kleidung", "옷, 의류", "Ich brauche warme Kleidung.", "나는 따뜻한 옷이 필요하다."],
   ["der Mantel", "코트", "Der Mantel steht dir gut.", "그 코트 너한테 잘 어울려."],
   ["die Größe", "사이즈, 크기", "Welche Größe haben Sie?", "사이즈가 어떻게 되세요?"],
-  ["die Farbe", "색깔", "Meine Lieblingsfarbe ist Grün.", "내가 좋아하는 색은 초록색이다."],
+  ["die Farbe", "색깔; 물감", "Meine Lieblingsfarbe ist Grün.", "내가 좋아하는 색은 초록색이다."],
   ["die Kasse", "계산대", "Bitte zahlen Sie an der Kasse.", "계산대에서 계산해 주세요."],
   ["der Preis", "가격, 상", "Der Preis ist in Ordnung.", "가격은 괜찮다."],
   ["die Quittung", "영수증", "Kann ich bitte eine Quittung haben?", "영수증 받을 수 있을까요?"],

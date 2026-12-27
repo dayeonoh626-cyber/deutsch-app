@@ -113,7 +113,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["élőzene", "라이브 음악", "Pénteken élőzene lesz az étteremben.", "금요일에 그 식당에서 라이브 공연이 있다."],
   ["forgat", "촬영하다", "A filmet részben Budapesten forgatták.", "영화 일부는 부다페스트에서 촬영했다."],
   ["forgatás", "촬영", "A forgatás alatt lezárták a hidat.", "촬영 기간 중 다리가 통제됐다."],
-  ["vágás", "편집", "A vágás tempója különösen feszültté teszi a filmet.", "편집 리듬이 영화를 특히 긴장감 있게 만든다."],
+  ["vágás", "편집; 자르기, 베인 자국", "A vágás tempója különösen feszültté teszi a filmet.", "편집 리듬이 영화를 특히 긴장감 있게 만든다."],
   ["filmzene", "영화 음악, OST", "A filmzenét egy magyar zeneszerző írta.", "영화 음악은 헝가리 작곡가가 썼다."],
   ["szinkronizál", "더빙하다", "Ő szinkronizálja a sorozat főszereplőjét.", "그가 그 시리즈 주인공의 목소리를 더빙한다."],
   ["mozibemutató", "극장 개봉", "A mozibemutató után a film streamingre is felkerül.", "극장 개봉 후 그 영화는 스트리밍에도 올라온다."],

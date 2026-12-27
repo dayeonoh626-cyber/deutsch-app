@@ -40,7 +40,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["le coffre-fort", "금고", "Mettez vos papiers dans le coffre-fort.", "서류는 금고에 넣으세요."],
   ["le room service", "룸서비스", "On a commandé le room service.", "룸서비스를 시켰어요."],
   ["le bagagiste", "벨보이", "Le bagagiste monte nos valises.", "벨보이가 가방을 올려다 줘요."],
-  ["complet", "만실인, 꽉 찬", "Désolé, l'hôtel est complet.", "죄송하지만 호텔이 만실이에요."],
+  ["complet", "만실인, 꽉 찬; 완전한", "Désolé, l'hôtel est complet.", "죄송하지만 호텔이 만실이에요."],
   ["disponible", "이용 가능한", "Avez-vous une chambre disponible ?", "빈방 있나요?"],
   ["donner sur", "~쪽으로 나 있다", "La chambre donne sur la mer.", "방이 바다 쪽으로 나 있어요."],
   ["libérer la chambre", "체크아웃하다", "Il faut libérer la chambre avant midi.", "정오 전에 방을 비워야 해요."],
