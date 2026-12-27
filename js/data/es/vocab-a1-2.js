@@ -44,7 +44,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["la esquina", "모퉁이", "La tienda está en la esquina.", "가게는 모퉁이에 있어요."],
   // 교통과 길 찾기
   ["el autobús", "버스", "El autobús llega tarde.", "버스가 늦게 와요."],
-  ["el metro", "지하철", "Voy al trabajo en metro.", "나는 지하철로 출근해요."],
+  ["el metro", "지하철; 미터", "Voy al trabajo en metro.", "나는 지하철로 출근해요."],
   ["el tren", "기차", "El tren sale a las ocho.", "기차는 8시에 출발해요."],
   ["el coche", "자동차", "Mi coche es rojo.", "내 차는 빨간색이에요."],
   ["el taxi", "택시", "Cogemos un taxi al hotel.", "우리는 택시를 타고 호텔에 가요."],

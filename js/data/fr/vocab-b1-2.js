@@ -4,7 +4,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   // 집·주거
   ["le logement", "주거, 집", "Trouver un logement à Paris est difficile.", "파리에서 집 구하기는 어렵다."],
   ["le loyer", "월세", "Le loyer augmente chaque année.", "월세가 매년 오른다."],
-  ["le propriétaire", "집주인", "Le propriétaire habite au rez-de-chaussée.", "집주인은 1층에 산다."],
+  ["le propriétaire", "집주인, 주인", "Le propriétaire habite au rez-de-chaussée.", "집주인은 1층에 산다."],
   ["le locataire", "세입자", "Les locataires doivent payer avant le 5.", "세입자는 5일 전에 내야 한다."],
   ["louer", "빌리다, 임대하다", "Nous louons un appartement près de la gare.", "역 근처 아파트를 빌려 산다."],
   ["déménager", "이사하다", "On déménage le mois prochain.", "다음 달에 이사한다."],

@@ -109,7 +109,7 @@
   ["einsetzen", "투입하다, 활용하다", "Sie setzt sich für Tierschutz ein.", "그녀는 동물 보호를 위해 힘쓴다."],
   ["eintreten", "들어가다, 발생하다", "Bitte treten Sie ein.", "들어오세요."],
   ["empfinden", "느끼다", "Wie empfindest du die Stimmung im Bild?", "그림 속 분위기를 어떻게 느껴?"],
-  ["entfernen", "제거하다", "Der Fleck lässt sich nicht entfernen.", "그 얼룩은 지워지지 않는다."],
+  ["entfernen", "제거하다; (sich) 멀어지다", "Der Fleck lässt sich nicht entfernen.", "그 얼룩은 지워지지 않는다."],
   ["entgehen", "놓치다, 벗어나다", "Diese Chance lasse ich mir nicht entgehen.", "이 기회는 놓치지 않을 거야."],
   ["enthalten", "포함하다", "Das Getränk enthält viel Zucker.", "그 음료엔 설탕이 많이 들어 있다."],
   ["erfüllen", "이행하다, 채우다", "Sie hat sich einen Traum erfüllt.", "그녀는 꿈을 이뤘다."],

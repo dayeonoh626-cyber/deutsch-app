@@ -151,7 +151,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["l'habitude (f)", "습관", "J'ai l'habitude de lire le soir.", "나는 저녁에 책을 읽는 습관이 있다."],
   ["le risque", "위험", "Il prend trop de risques.", "그는 너무 위험을 감수한다."],
   ["la raison", "이유; 이성", "Pour quelle raison es-tu parti ?", "무슨 이유로 떠났어?"],
-  ["le sens", "의미; 감각", "Quel est le sens de ce mot ?", "이 단어의 뜻이 뭐야?"],
+  ["le sens", "의미; 감각; 방향", "Quel est le sens de ce mot ?", "이 단어의 뜻이 뭐야?"],
   ["l'idée reçue (f)", "통념", "C'est une idée reçue sur les Parisiens.", "그건 파리 사람에 대한 통념이다."],
   ["l'imagination (f)", "상상력", "Les enfants ont beaucoup d'imagination.", "아이들은 상상력이 풍부하다."],
   ["la sagesse", "지혜", "Mon grand-père est plein de sagesse.", "할아버지는 지혜로 가득하시다."],

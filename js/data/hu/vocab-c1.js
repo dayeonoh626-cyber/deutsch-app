@@ -349,7 +349,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["bevételi forrás", "수입원", "A hirdetés a fő bevételi forrásuk.", "광고가 그들의 주된 수입원이다."],
   ["adózott eredmény", "세후 이익", "Az adózott eredmény a felére esett vissza.", "세후 이익이 절반으로 줄었다."],
   ["üzemi eredmény", "영업 이익", "Az üzemi eredmény javult, de a nettó nyereség csökkent.", "영업 이익은 개선됐지만 순이익은 줄었다."],
-  ["mérleg", "대차 대조표; 결산", "A cég mérlegét a könyvvizsgáló is ellenőrizte.", "회계 감사인도 회사의 재무제표를 검토했다."],
+  ["mérleg", "저울; 대차 대조표, 결산", "A cég mérlegét a könyvvizsgáló is ellenőrizte.", "회계 감사인도 회사의 재무제표를 검토했다."],
   ["könyvvizsgáló", "회계 감사인", "A könyvvizsgáló aggályokat fogalmazott meg.", "회계 감사인이 우려를 표명했다."],
   ["cash flow", "현금 흐름", "A cash flow problémák miatt késnek a kifizetések.", "현금 흐름 문제로 지급이 늦어지고 있다."],
   ["fedezet", "담보; 마진; 충당 자금", "A projektre nincs pénzügyi fedezet.", "그 사업에는 재원이 없다."],

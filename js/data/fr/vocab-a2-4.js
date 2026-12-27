@@ -23,7 +23,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["le balai", "빗자루", "Le balai est derrière la porte.", "빗자루는 문 뒤에 있어요."],
   ["l'éponge (f)", "스펀지", "Prends l'éponge pour laver la poêle.", "프라이팬 닦게 스펀지를 써."],
   ["sale", "더러운", "Mes chaussures sont sales.", "내 신발이 더러워요."],
-  ["propre", "깨끗한", "La cuisine est enfin propre.", "부엌이 드디어 깨끗해졌어요."],
+  ["propre", "깨끗한; 자기 자신의", "La cuisine est enfin propre.", "부엌이 드디어 깨끗해졌어요."],
   ["le désordre", "어수선함", "Quel désordre dans ta chambre !", "네 방 정말 엉망이구나!"],
   // 학교·공부
   ["l'élève (m/f)", "학생 (초중고)", "Cette élève travaille beaucoup.", "이 학생은 공부를 많이 해요."],

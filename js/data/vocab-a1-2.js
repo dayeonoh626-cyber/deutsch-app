@@ -97,7 +97,7 @@
   ["süß", "달콤한, 귀여운", "Der Kuchen ist sehr süß.", "케이크가 아주 달다."],
   ["sauer", "신, 화난", "Die Zitrone ist sauer.", "레몬은 시다."],
   ["scharf", "매운, 날카로운", "Koreanisches Essen ist oft scharf.", "한국 음식은 자주 맵다."],
-  ["frisch", "신선한", "Das Brot ist ganz frisch.", "빵이 아주 신선하다."],
+  ["frisch", "신선한; 갓 ~한", "Das Brot ist ganz frisch.", "빵이 아주 신선하다."],
   // 집·물건
   ["das Zimmer", "방", "Mein Zimmer ist klein.", "내 방은 작다."],
   ["das Wohnzimmer", "거실", "Wir sitzen im Wohnzimmer.", "우리는 거실에 앉아 있다."],

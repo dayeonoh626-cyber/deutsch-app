@@ -14,7 +14,7 @@
   ["der Herd", "가스레인지, 레인지", "Der Topf steht auf dem Herd.", "냄비가 레인지 위에 있다."],
   ["der Backofen", "오븐", "Der Kuchen ist im Backofen.", "케이크가 오븐 안에 있다."],
   ["die Mikrowelle", "전자레인지", "Ich wärme die Suppe in der Mikrowelle auf.", "수프를 전자레인지에 데운다."],
-  ["der Topf", "냄비", "Wir brauchen einen großen Topf.", "큰 냄비가 필요하다."],
+  ["der Topf", "냄비, 화분", "Wir brauchen einen großen Topf.", "큰 냄비가 필요하다."],
   ["die Pfanne", "프라이팬", "Die Eier sind in der Pfanne.", "달걀이 프라이팬에 있다."],
   ["backen", "(빵·케이크를) 굽다", "Am Wochenende backe ich Brot.", "주말에 나는 빵을 굽는다."],
   ["braten", "(기름에) 굽다, 볶다", "Brat das Fleisch fünf Minuten.", "고기를 5분 구워."],

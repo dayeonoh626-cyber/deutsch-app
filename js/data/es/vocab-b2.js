@@ -597,7 +597,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la resolución", "결정(문); 해상도; 해결", "Todavía estoy esperando la resolución.", "아직 결정 통지를 기다리고 있어요."],
   ["la notificación", "통지(서)", "Recibí una notificación de Tráfico.", "교통국에서 통지서를 받았어요."],
   ["el expediente", "(사건·민원) 서류철, 파일; 성적", "Su expediente está en revisión.", "그의 서류는 검토 중이에요."],
-  ["el registro", "등록; 접수처; 수색", "Entregué los papeles en el registro del Ayuntamiento.", "시청 접수처에 서류를 냈어요."],
+  ["el registro", "등록, 기록; 접수처; 수색", "Entregué los papeles en el registro del Ayuntamiento.", "시청 접수처에 서류를 냈어요."],
   ["el Registro Civil", "민사 등록소(가족관계 등록)", "Hay que inscribir al bebé en el Registro Civil.", "아기를 민사 등록소에 등록해야 해요."],
   ["el titular", "명의자; (뉴스) 헤드라인", "El titular de la cuenta debe venir en persona.", "계좌 명의자가 직접 와야 해요."],
   ["el reclamo", "미끼, 유인책", "El descuento es solo un reclamo publicitario.", "그 할인은 광고용 미끼일 뿐이에요."],

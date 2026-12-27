@@ -118,7 +118,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["el diagnóstico", "진단", "Un diagnóstico precoz puede salvar vidas.", "조기 진단이 생명을 살릴 수 있어요."],
   ["diagnosticar", "진단하다", "Le diagnosticaron asma cuando tenía seis años.", "그는 여섯 살 때 천식 진단을 받았어요."],
   ["el tratamiento", "치료", "El tratamiento dura unos tres meses.", "치료는 약 석 달 걸려요."],
-  ["tratar", "치료하다; 다루다", "Estas infecciones se tratan con antibióticos.", "이런 감염은 항생제로 치료해요."],
+  ["tratar", "치료하다; 다루다, (~에 관한) 것이다", "Estas infecciones se tratan con antibióticos.", "이런 감염은 항생제로 치료해요."],
   ["la enfermedad crónica", "만성 질환", "La diabetes es una enfermedad crónica muy común.", "당뇨병은 아주 흔한 만성 질환이에요."],
   ["crónico, -a", "만성의", "Sufre dolor crónico de espalda.", "그는 만성 허리 통증에 시달려요."],
   ["agudo, -a", "급성의; 날카로운", "Sintió un dolor agudo en el pecho.", "그는 가슴에 날카로운 통증을 느꼈어요."],

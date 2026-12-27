@@ -59,7 +59,7 @@ VOCAB_MORE.A2 = [
   ["le cadeau d'anniversaire", "생일 선물", "C'est un cadeau d'anniversaire pour ma sœur.", "언니 생일 선물이에요."],
   // 집·생활
   ["le loyer", "월세", "Le loyer est cher à Paris.", "파리는 월세가 비싸다."],
-  ["le propriétaire", "집주인", "J'ai appelé le propriétaire pour le chauffage.", "난방 때문에 집주인에게 전화했다."],
+  ["le propriétaire", "집주인, 주인", "J'ai appelé le propriétaire pour le chauffage.", "난방 때문에 집주인에게 전화했다."],
   ["le colocataire", "룸메이트", "Mon colocataire est italien.", "내 룸메이트는 이탈리아 사람이다."],
   ["l'étage (m)", "층", "J'habite au troisième étage.", "나는 4층(3층 위)에 산다."],
   ["l'ascenseur (m)", "엘리베이터", "L'ascenseur est en panne.", "엘리베이터가 고장 났다."],

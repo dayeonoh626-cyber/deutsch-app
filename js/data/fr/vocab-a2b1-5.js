@@ -37,7 +37,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["la bouilloire", "전기 주전자", "L'eau bout dans la bouilloire.", "주전자에서 물이 끓는다."],
   ["la cafetière", "커피 메이커", "La cafetière est en panne.", "커피 메이커가 고장 났다."],
   ["le grille-pain", "토스터", "Le pain est dans le grille-pain.", "빵은 토스터 안에 있다."],
-  ["le linge", "빨랫감, 세탁물", "Le linge sèche sur le balcon.", "빨래가 발코니에서 마르고 있다."],
+  ["le linge", "빨랫감, 세탁물; 천", "Le linge sèche sur le balcon.", "빨래가 발코니에서 마르고 있다."],
   ["étendre le linge", "빨래를 널다", "Tu peux étendre le linge ?", "빨래 좀 널어 줄래?"],
   ["faire la vaisselle", "설거지하다", "Ce soir, c'est moi qui fais la vaisselle.", "오늘 저녁엔 내가 설거지할게."],
   ["faire le ménage", "청소하다", "Nous faisons le ménage le samedi matin.", "우리는 토요일 아침에 청소한다."],

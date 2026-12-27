@@ -18,7 +18,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["el equipaje", "짐, 수하물", "¿Cuánto equipaje lleva usted?", "짐을 얼마나 가지고 계세요?"],
   ["el equipaje de mano", "기내 수하물", "Solo llevo equipaje de mano.", "기내 수하물만 가지고 가요."],
   ["hacer la maleta", "짐을 싸다", "Esta noche tengo que hacer la maleta.", "오늘 밤 짐을 싸야 해요."],
-  ["el destino", "목적지", "¿Cuál es tu destino favorito?", "네가 제일 좋아하는 여행지는 어디야?"],
+  ["el destino", "목적지; 운명", "¿Cuál es tu destino favorito?", "네가 제일 좋아하는 여행지는 어디야?"],
   ["el recuerdo", "기념품; 추억", "Compré un recuerdo para mi madre.", "엄마를 위해 기념품을 샀어요."],
   ["la postal", "엽서", "Te mando una postal desde Granada.", "그라나다에서 엽서 보낼게."],
   ["el monumento", "기념물, 명소", "Este monumento es muy antiguo.", "이 기념물은 아주 오래됐어요."],
