@@ -67,7 +67,7 @@ g43htf Xiànzài jiǔ diǎn.
 1atq39 Yìqiānduōgè rén lái le.
 1r5jf6h Wǒ de diànhuà hàomǎ shì líng yì líng……
 1acye47 Wǒ yǒu yí gè gēge.
-29igny Wǒ mǎi le liǎngběnshū.
+29igny Wǒ mǎi le liǎng běn shū.
 d2gmit Lái yì bēi nǎichá.
 pswtyg Zhège píngguǒ sān kuài qián.
 1itx03v Nǐ jīnnián jǐ suì?
@@ -13251,6 +13251,15 @@ zj2vtt Shuō zhe shuō zhe, tā kū le qǐlai.
 qg0dxa Wǒmen shuōshuōxiàoxiào de huí le jiā.
 1fk1qz Wǒ búguò shuō shuō bàle, nǐ biédàngzhēn.
 1bjjwy1 Lái yěbà, bù lái yěbà, suí tā.
+1s54l24 Wǒ méi chī zǎofàn.
+ve4bnd Tā méiyǒu shíjiān.
+ky22a9 Wǒ yě shì xuésheng.
+qc65qg Wǒmen dōu xǐhuan yīnyuè.
+owf8bd Liǎng gè rén, liǎng běn shū
+1b3myeg Èr yuè èr hào
+198e68u Wǒ xiǎng hē yìdiǎnr shuǐ.
+b7ykw3 Tā liù diǎn jiù qǐchuáng le.
+1hcynqr Cóng zhèr dào chēzhàn yào shí fēnzhōng.
 1mp5eql Jīntiān shì xīngqīliù zǎoshang.
 1i64e18 Mǐ nà qǐ de hěn wǎn.
 1m84sf2 Wàimiàn zài xià yǔ.
