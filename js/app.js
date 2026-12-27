@@ -2605,6 +2605,20 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     lvBind(redraw);
   }
 
+  /* 오른쪽에서 쓰는 언어: 그 글자로 시작해도 한국어 설명은 왼쪽부터 읽히게. 문장 속 짧은 한국어 힌트는 그대로 */
+  if (RTL) {
+    const R = /[\u0590-\u08ff]/, LIST = "h1, h2, h3, th, td, .tip, .s, .page-head .muted, .lesson p, .lesson p b";
+    const fix = (e) => {
+      if (![...e.childNodes].some((n) => n.nodeType === 3 && (e.tagName === "TD" ? /[가-힣A-Za-z]/ : /[가-힣]/).test(n.data))) return;
+      const t = e.textContent, m = /[A-Za-z가-힣\u0590-\u08ff]/.exec(t);
+      if (!m || !R.test(m[0])) return;
+      if (e.matches(LIST) || (t.match(/[가-힣]/g) || []).length > (t.match(/[\u0590-\u064a\u0671-\u06d3\u0700-\u072f]/g) || []).length) e.classList.add("ko-dir");
+    };
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+      if (n.nodeType === 1) { fix(n); n.querySelectorAll("*").forEach(fix); } else if (n.nodeType === 3 && n.parentElement) fix(n.parentElement);
+    }))).observe(view, { childList: true, subtree: true });
+  }
+
   /* 문법 표 한 칸: 한국어만 있는 칸은 차분하게, 문장 뒤에 붙은 한국어 뜻은 아랫줄 작은 글씨로 */
   const gramCell = (c, k) => {
     const t = String(c), koOnly = /[가-힣]/.test(t) && !/[^\s\d가-힣.,!?~·…()/+→:"'“”-]/.test(t);

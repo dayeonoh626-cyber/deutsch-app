@@ -2193,3 +2193,5 @@ html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang=
 .rd-h > .keep-btn { grid-column: 3; grid-row: 1; }
 .rd-h:not(:has(> .speak-btn, > .mini-btn)) > div { grid-column: 1 / 3; grid-row: 1; }
 .rd-k { padding-top: 2px; text-wrap: balance; }
+html[lang] body .ko-dir { direction: ltr; unicode-bidi: isolate; } html[lang] body :is(h1, h2, h3, p, td, th, .tip, .s).ko-dir { text-align: left; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .example > div { flex: 1; min-width: 0; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .example :is(.de, .ko, .rd-t) { text-align: right; }
