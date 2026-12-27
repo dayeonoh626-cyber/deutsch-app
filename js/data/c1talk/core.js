@@ -106,8 +106,8 @@
         const keywords = take("K", kw.length).map((x, k) => [x, kw[k]]);
         const lines = rows.map((row) => {
           if (typeof row === "string") return { who: "them", de: take("T", 1)[0], ko: row };
-          const v = take("M"); KO[v[0]] = row[1];
-          return { who: "me", hint: row[0], model: v[0], answers: v };
+          const v = take("M"); KO[v[0]] = KO[v[0]] || row[1];
+          return { who: "me", hint: row[0], mko: row[1], model: v[0], answers: v };
         });
         return { title, scene, keywords, lines };
       });

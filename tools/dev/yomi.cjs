@@ -102,7 +102,7 @@ function zh() {
     }
     out = out.replace(/\s+([,.!?:;”)])/g, "$1").replace(/([,!?:;.])(?=[^\s”).,!?0-9])/g, "$1 ").replace(/——|—/g, " — ").replace(/\s+/g, " ").trim();
     ZFIX.forEach(([k, x, y]) => { if (t.includes(k)) out = out.replace(x, y).replace(x[0].toLowerCase() + x.slice(1), y[0].toLowerCase() + y.slice(1)); });
-    return out.replace(/(^|[.!?] |“)([a-zāáǎàēéěèīíǐìōóǒòūúǔù])/g, (z, a, b) => a + b.toUpperCase());
+    return out.replace(/(^|[.!?] |“)([a-zāáǎàēéěèīíǐìōóǒòūúǔùǹ])/g, (z, a, b) => a + b.toUpperCase());
   };
 }
 
@@ -167,7 +167,7 @@ function ja(tok) {
       }
       if (MODE === "poly" && r && HAN.test(sf)) { const st = sf.match(/^[^ぁ-ん]*/)[0]; if (st.length === 1) { const key = st + "=" + r.slice(0, r.length - (sf.length - 1)); ((POLY[key] = POLY[key] || new Set())).add((pv ? pv.s.slice(-2) : "") + sf + (nxt ? nxt.s.slice(0, 1) : "")); } } if (sf === "雨") r = "あめ";
       if (sf === "後" && pv && /^(た|だ|の)$/.test(pv.s)) r = "あと";
-      if (/^開[いかきくけこ]/.test(sf) && ((pv && pv.s === "を" && !(nxt && sf === "開け")) || /^開か/.test(sf))) r = (/^開け/.test(sf) ? "あけ" : "ひら" + sf.slice(1));
+      if (/^開[いかきくけこ]/.test(sf) && ((pv && pv.s === "を" && !(nxt && sf === "開け")) || /^開か/.test(sf))) r = (/^開け/.test(sf) ? "あけ" + sf.slice(2) : "ひら" + sf.slice(1));
       if (/^下り/.test(sf) && nxt && /^(て|た|る|ると|ま)/.test(nxt.s)) r = "お" + sf.slice(1); if (sf === "下りる") r = "おりる";
       if (sf === "方" && pv && /^(あの|この|その)$/.test(pv.s) && nxt && /^[はにをと]/.test(nxt.s)) r = "かた";
       if (sf === "間" && pv && /^(の|る|た|い)$/.test(pv.s) && !/(床|束|つか|いつ|あ)の$/.test(t.slice(0, i))) r = "あいだ";
