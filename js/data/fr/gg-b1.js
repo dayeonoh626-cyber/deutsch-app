@@ -140,7 +140,7 @@
       }
       items.push(choice(`___ ${n.fr} est différent${f ? "e" : ""}.`, `${n.ko}마다 다 다르다.`, "Chaque", [f ? "Toute" : "Tout", "Plusieurs", "Quelques"], "'각각의, ~마다' → <b>chaque</b> + 단수"));
       items.push(choice(`J'aime ___ les ${n.pl}.`, `나는 모든 ${josa(n.ko, "을", "를")} 좋아한다.`, f ? "toutes" : "tous", [f ? "tous" : "toutes", "tout", "chaque"], `'모든' → tout + les + 복수, ${n.fr}(${f ? "f" : "m"}) → <b>${f ? "toutes" : "tous"}</b>`));
-      if (i % 2 === 0) items.push(write(`J'ai lu ___ ${n.fr === "livre" ? "livre" : "page"} de ce livre. (각각의)`.replace("page", "page"), "나는 이 책의 각 페이지를 읽었다.", "chaque", "<b>chaque</b> + 단수"));
+      if (i % 2 === 0) items.push(write("J'ai lu ___ page de ce livre. (각각의)", "나는 이 책의 각 페이지를 읽었다.", "chaque", "<b>chaque</b> + 단수"));
     });
     curated(items, [
       ["Il a plu ___ la journée.", "toute", ["tout", "toutes", "tous"], "하루 종일 비가 왔다.", "journée(f) 단수 → <b>toute</b> la journée"],

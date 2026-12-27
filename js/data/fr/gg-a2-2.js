@@ -31,7 +31,7 @@
       const kn = pl ? n.ko + "들" : n.ko;
       items.push(choice(pl ? `Ce ne sont pas mes ${n.pl}, c'est ___.`.replace("c'est ___", "ce sont ___") : `Ce n'est pas ${monma(n)} ${n.fr}, c'est ___.`, `이건 내 ${josa(kn, "이", "가")} 아니라 ${own} 거야.`, right, wr, `소유대명사 = le/la/les + mien… , <b>${n.fr}</b>(${n.g === "f" ? "여성" : "남성"}${pl ? " 복수" : ""})에 맞춰요 → <b>${right}</b>`));
       if (i % 2 === 0) items.push(write(`— C'est ${n.g === "f" && !n.v ? "ta" : "ton"} ${n.fr} ? — Oui, c'est ___.`, `— 이거 네 ${josa(n.ko, "이야", "야")}? — 응, 내 거야.`, form(POS[0], n, false), `질문의 '네 것'은 대답에서 '내 것' → <b>${form(POS[0], n, false)}</b>`));
-      else items.push(choice(`— C'est le ${n.fr === "école" ? "école" : n.fr} de Paul ? — Oui, c'est ___.`.replace("le école", "l'école").replace(/le ([aeiouéèêh])/, "l'$1").replace("C'est le table", "C'est la table"), `— 이거 폴의 ${josa(n.ko, "이야", "야")}? — 응, 그의 거야.`, form(POS[2], n, false), [form(POS[2], { g: n.g === "f" ? "m" : "f" }, false), form(POS[0], n, false), form(POS[5], n, false)], `한 사람(Paul)의 것 → <b>${form(POS[2], n, false)}</b> (son/sa 처럼 소유되는 명사의 성을 따라요)`));
+      else items.push(choice(`— C'est ${n.v ? "l'" : n.g === "f" ? "la " : "le "}${n.fr} de Paul ? — Oui, c'est ___.`, `— 이거 폴의 ${josa(n.ko, "이야", "야")}? — 응, 그의 거야.`, form(POS[2], n, false), [form(POS[2], { g: n.g === "f" ? "m" : "f" }, false), form(POS[0], n, false), form(POS[5], n, false)], `한 사람(Paul)의 것 → <b>${form(POS[2], n, false)}</b> (son/sa 처럼 소유되는 명사의 성을 따라요)`));
       const lq = n.g === "f" ? "Laquelle" : "Lequel", lqp = n.g === "f" ? "Lesquelles" : "Lesquels", art = n.g === "f" ? "une" : "un";
       if (["livre", "clé", "stylo", "sac", "photo", "cadeau", "fleur", "chaise", "manteau", "chemise", "robe", "tableau", "téléphone"].includes(n.fr)) items.push(choice(`— Passe-moi ${art} ${n.fr}, s'il te plaît. — ___ ?`, `— ${n.ko} 하나 줘. — 어느 거?`, lq, ["Lequel", "Laquelle", "Lesquels", "Lesquelles", "Quel"].filter((x) => x !== lq).slice(0, 3), `'어느 것?' = lequel, ${n.fr}(${n.g === "f" ? "f" : "m"}) → <b>${lq}</b>`));
       if (i % 2 === 1) items.push(choice(`— J'adore ces ${n.pl}. — ___ ?`, `— 이 ${n.ko}들 정말 좋아. — 어느 거?`, lqp, ["Lequel", "Laquelle", "Lesquels", "Lesquelles"].filter((x) => x !== lqp), `복수 → <b>${lqp}</b>`));
@@ -207,7 +207,7 @@
         if (j !== 1) items.push(choice(`Je t'appellerai quand ___ ${c}.`, ko, fa(v, p), [sv(p, futur(v)[p.k]), sv(p, (auxOf(v) === "être" ? IRR["être"].p : IRR.avoir.p)[p.k] + " " + (auxOf(v) === "être" ? agree(pp(v), p) : pp(v))), sv(p, (auxOf(v) === "être" ? imparfait("être") : imparfait("avoir"))[p.k] + " " + (auxOf(v) === "être" ? agree(pp(v), p) : pp(v)))], "미래의 다른 일보다 <b>먼저 끝날</b> 일 → 전미래 = avoir/être <b>단순미래</b> + 과거분사"));
         else {
           const aux = (auxOf(v) === "être" ? futur("être") : futur("avoir"))[p.k];
-          items.push(write(`${/^(il|elle|on)/.test(p.fr) ? "Dès qu'" : "Dès que "}${pre(p, aux)}___ ${auxOf(v) === "être" ? agree(pp(v), p) : pp(v)} ${c}, on partira.`, `${subj} ${k2.replace(/다$/, "으면")} 바로 출발할 거야.`, aux, `전미래의 조동사 = ${auxOf(v)} 단순미래 → <b>${aux}</b>`));
+          items.push(write(`${/^(il|elle|on)/.test(p.fr) ? "Dès qu'" : "Dès que "}${pre(p, aux)}___ ${auxOf(v) === "être" ? agree(pp(v), p) : pp(v)} ${c}, on partira.`, `${subj} ${stem(v, k1)}고 나면 바로 출발할 거야.`, aux, `전미래의 조동사 = ${auxOf(v)} 단순미래 → <b>${aux}</b>`));
         }
       });
       void k3;
