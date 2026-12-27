@@ -294,3 +294,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 읽기 6번째 묶음(read/core6.js, 언어마다 5편): 눈 오는 날, 새집의 첫날 밤, 오래된 카메라, 모두의 냉장고, 느린 답장. C2 단어 +171 (zh 65, ja 78, ar 28).
 - C2 단어 +252: de 48, fr 49, es 53, ru 32, hu 39, ar 31. 이제 언어마다 274–393개.
 - 회화 8번째 묶음(life/core8.js, s-…): 팟캐스트 만들기·낡은 가구 고치기·오해 풀기(B2), 동네 재개발·부모님 돌봄 의논(C1), 8개 언어. 일본어 자동 읽기 약 110문장 바로잡음(市場 しじょう, 空いて あいて, 絵を描く かく, 一歩, 大勢 …; `yomi.cjs ja <npm> dump` 로 전체 문장을 뽑아 점검). 설정의 목소리 칸 문구와 단어 테스트 버튼 여백 정리.
+- C2 단어 205개 더(언어별 vocab-c2-xa.js / ru·ja vocab-c2-9.js). 중국어 병음 약 50문장 바로잡음(应 yīng, 出了事故 le, 没收到 méi, 处 chǔ, 长谈 …; 손질 목록은 `tools/dev/yomi-zh.txt`).

@@ -17,6 +17,7 @@ words.forEach((x) => add(x.ex));
 const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 
 function zh() {
+  const ZFIX = fs.readFileSync(__dirname + "/yomi-zh.txt", "utf8").trim().split("\n").filter((l) => l[0] !== "#").map((l) => l.split("|"));
   const { pinyin, customPinyin } = require(path.resolve(NPM, "node_modules/pinyin-pro"));
   const voc = new Map(); words.forEach((x) => { if (/^[一-鿿]{2,}$/.test(x.de) && !voc.has(x.de)) voc.set(x.de, x.py.replace(/\s*[·/(（].*$/, "").trim()); });
   // 낱말 나누기는 jieba. 긴 덩어리는 단어장 낱말로, 숫자와 세는 말은 따로 나눠요
@@ -70,6 +71,10 @@ function zh() {
       if (c === "得" && b === "知") py[i] = "dé";
       if (c === "为" && (z(/[成作认称视变评改分译列选拔设定命尊誉转化沦降升颇尤钱解划级亏扭广甚最极较更稍略大小]/) || (a === "期" && z(/[几一二三四五六七八九十半两]/, b)) || z(/[主止难生期由准例首]/, b))) py[i] = "wéi";
       if (c === "了" && (a === "不" || (a === "得" && z(/[，。！？吗]/, b) && i > 1))) py[i] = "liǎo";
+      if (c === "了" && ((a === "了" && !/^没完$/.test(t.slice(i - 3, i - 1))) || (/[事却]/.test(b) && !z(/[衍草]/)) || t.slice(i - 2, i) === "记得")) py[i] = "le";
+      if (c === "应" && (one || z(/[双不中本]/)) && !/[用付邀聘对急届试变酬有求]/.test(b)) py[i] = "yīng";
+      if (c === "着" && (t.slice(i - 1, i + 3) === "戴着眼镜" || t.slice(i - 1, i + 3) === "对着手机")) py[i] = "zhe";
+      if (c === "为" && (t.slice(i - 2, i) === "确诊" || /聘任[他她我你]$/.test(t.slice(0, i)))) py[i] = "wéi";
       if (c === "倒" && one) py[i] = z(/[时班下闭买卖]/, b) || z(/[墙摔跌绊推打晕拉]/) || b === "向" ? "dǎo" : "dào";
       if (c === "看" && a === "好") py[i] = "kàn"; if (c === "觉" && a === "着") py[i] = "jiào"; if (c === "系" && a === "请") py[i] = "jì";
       if (c === "教" && one) py[i] = "jiāo";
@@ -96,6 +101,7 @@ function zh() {
       const c = cut.find((c) => c.s <= k && c.e > k); let e = c ? c.e : k + 1, x = ""; while (k < e && HAN.test(ch[k]) && !at.has(k)) { const p = py[k]; if (ch[k] === "儿" && k && /[点玩事花味会块哪那这活孩画鸟字趟空圈头地劲份门口面样边伴尖件根条把本词曲歌馆腿罐瓶]/.test(ch[k - 1]) && !/[童歌园科]/.test(ch[k + 1] || "")) { if (x) x += "r"; else out += "r"; k++; continue; } x += (x && /^[aeoāáǎàēéěèōóǒò]/.test(p) ? "'" : "") + p; k++; } push(x);
     }
     out = out.replace(/\s+([,.!?:;”)])/g, "$1").replace(/([,!?:;.])(?=[^\s”).,!?0-9])/g, "$1 ").replace(/——|—/g, " — ").replace(/\s+/g, " ").trim();
+    ZFIX.forEach(([k, x, y]) => { if (t.includes(k)) out = out.replace(x, y).replace(x[0].toLowerCase() + x.slice(1), y[0].toLowerCase() + y.slice(1)); });
     return out.replace(/(^|[.!?] |“)([a-zāáǎàēéěèīíǐìōóǒòūúǔù])/g, (z, a, b) => a + b.toUpperCase());
   };
 }
