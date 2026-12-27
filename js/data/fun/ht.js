@@ -180,6 +180,28 @@ dousman|천천히|Tòti mache dousman.|거북이가 천천히 걸어요.
 ri|웃다|Ou ri souvan.|당신은 자주 웃어요.
 chante|노래하다|Mwen vle chante.|저는 노래하고 싶어요.
 toujou|항상|Mwen toujou bwè kafe.|저는 항상 커피를 마셔요.
+# day
+sis|여섯|sis liv|책 여섯 권
+sèt|일곱|sèt liv|책 일곱 권
+uit|여덟|uit liv|책 여덟 권
+nen|코|Nen mwen frèt.|제 코가 차가워요.
+bouch|입|Louvri bouch ou.|입을 벌리세요.
+zòrèy|귀|Zòrèy mwen fè mwen mal.|귀가 아파요.
+soulye|신발|Soulye mwen nèf.|제 신발은 새것이에요.
+dwat|오른쪽|Ale adwat.|오른쪽으로 가세요.
+gòch|왼쪽|Ale agòch.|왼쪽으로 가세요.
+tren|기차|Tren an ap vini.|기차가 와요.
+avyon|비행기|Avyon an gwo.|비행기가 커요.
+zile|섬|Zile a bèl.|섬이 아름다워요.
+prentan|봄|Prentan ap vini.|봄이 와요.
+otòn|가을|Otòn bèl.|가을은 아름다워요.
+kout|짧은|Istwa a kout.|이야기가 짧아요.
+lou|무거운|Sak la lou.|가방이 무거워요.
+lejè|가벼운|Sak la lejè.|가방이 가벼워요.
+li|읽다|Mwen vle li.|저는 읽고 싶어요.
+ekri|쓰다|Mwen vle ekri.|저는 쓰고 싶어요.
+achte|사다|Mwen vle achte yon liv.|저는 책을 사고 싶어요.
+koute|듣다|Mwen vle koute mizik.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Ban m yon kafe, tanpri.|Konbyen li koute?|Èske m ka peye ak kat?|Kisa ki bon isit la?|Li bon anpil!|Ban m bòdwo a, tanpri.

@@ -188,6 +188,30 @@ lent|느린|La tortuga és lenta.|거북이는 느려요.
 riure|웃다|Rius sovint.|당신은 자주 웃어요.
 cantar|노래하다|Vull cantar.|저는 노래하고 싶어요.
 sempre|항상|Sempre bec cafè.|저는 항상 커피를 마셔요.
+# day
+sis|여섯|sis llibres|책 여섯 권
+set|일곱|set llibres|책 일곱 권
+vuit|여덟|vuit llibres|책 여덟 권
+nas|코|Tinc el nas fred.|제 코가 차가워요.
+boca|입|Obri la boca.|입을 벌리세요.
+orella|귀|Em fa mal l'orella.|귀가 아파요.
+sabates|신발|Les meves sabates són noves.|제 신발은 새것이에요.
+telèfon|전화기|On és el meu telèfon?|제 전화기가 어디 있어요?
+dreta|오른쪽|Vagi a la dreta.|오른쪽으로 가세요.
+esquerra|왼쪽|Vagi a l'esquerra.|왼쪽으로 가세요.
+tren|기차|El tren arriba.|기차가 와요.
+avió|비행기|L'avió és gran.|비행기가 커요.
+illa|섬|L'illa és bonica.|섬이 아름다워요.
+primavera|봄|Arriba la primavera.|봄이 와요.
+tardor|가을|La tardor és bonica.|가을은 아름다워요.
+curt|짧은|El conte és curt.|이야기가 짧아요.
+pesat|무거운|La bossa és pesada.|가방이 무거워요.
+lleuger|가벼운|La bossa és lleugera.|가방이 가벼워요.
+tenir gana|배고프다|Tinc gana.|저는 배고파요.
+llegir|읽다|Vull llegir.|저는 읽고 싶어요.
+escriure|쓰다|Vull escriure.|저는 쓰고 싶어요.
+comprar|사다|Vull comprar un llibre.|저는 책을 사고 싶어요.
+escoltar|듣다|Vull escoltar música.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Un cafè, si us plau.|Quant és?|Puc pagar amb targeta?|Què em recomana?|Que bo!|El compte, si us plau.

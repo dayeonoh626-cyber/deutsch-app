@@ -173,6 +173,29 @@ araf|느린|Mae'r crwban yn araf.|거북이는 느려요.
 chwerthin|웃다|Rwyt ti'n chwerthin yn aml.|당신은 자주 웃어요.
 canu|노래하다|Dw i eisiau canu.|저는 노래하고 싶어요.
 bob amser|항상|Dw i bob amser yn yfed coffi.|저는 항상 커피를 마셔요.
+# day
+chwech|여섯|chwe llyfr|책 여섯 권
+saith|일곱|saith llyfr|책 일곱 권
+wyth|여덟|wyth llyfr|책 여덟 권
+naw|아홉|naw llyfr|책 아홉 권
+trwyn|코|Mae fy nhrwyn i'n oer.|제 코가 차가워요.
+ceg|입|Agorwch eich ceg.|입을 벌리세요.
+clust|귀|Mae fy nghlust i'n brifo.|귀가 아파요.
+esgidiau|신발|Mae fy esgidiau i'n newydd.|제 신발은 새것이에요.
+de|오른쪽|Ewch i'r dde.|오른쪽으로 가세요.
+chwith|왼쪽|Ewch i'r chwith.|왼쪽으로 가세요.
+trên|기차|Mae'r trên yn dod.|기차가 와요.
+awyren|비행기|Mae'r awyren yn fawr.|비행기가 커요.
+ynys|섬|Mae'r ynys yn hardd.|섬이 아름다워요.
+gwanwyn|봄|Mae'r gwanwyn yn dod.|봄이 와요.
+hydref|가을|Mae'r hydref yn hardd.|가을은 아름다워요.
+byr|짧은|Mae'r stori yn fyr.|이야기가 짧아요.
+trwm|무거운|Mae'r bag yn drwm.|가방이 무거워요.
+ysgafn|가벼운|Mae'r bag yn ysgafn.|가방이 가벼워요.
+darllen|읽다|Dw i eisiau darllen.|저는 읽고 싶어요.
+ysgrifennu|쓰다|Dw i eisiau ysgrifennu.|저는 쓰고 싶어요.
+prynu|사다|Dw i eisiau prynu llyfr.|저는 책을 사고 싶어요.
+gwrando|듣다|Dw i eisiau gwrando ar gerddoriaeth.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Coffi, os gwelwch yn dda.|Faint yw e?|Ga i dalu â cherdyn?|Beth dych chi'n argymell?|Mae'n flasus!|Y bil, os gwelwch yn dda.

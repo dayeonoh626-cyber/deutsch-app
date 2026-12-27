@@ -178,6 +178,29 @@ window.FUN_VOCAB(`
 হাসা|웃다|তুমি প্রায়ই হাসো। {tumi prayi hasho}|당신은 자주 웃어요.|hasha
 গান গাওয়া|노래하다|আমি গান গাইতে চাই। {ami gan gaite chai}|저는 노래하고 싶어요.|gan gaoya
 সবসময়|항상|আমি সবসময় কফি খাই। {ami shobshomoy kophi khai}|저는 항상 커피를 마셔요.|shobshomoy
+# day
+ছয়|여섯|ছয়টা বই {chhoyta boi}|책 여섯 권|chhoy
+সাত|일곱|সাতটা বই {shatta boi}|책 일곱 권|shat
+আট|여덟|আটটা বই {atta boi}|책 여덟 권|at
+নয়|아홉|নয়টা বই {noyta boi}|책 아홉 권|noy
+নাক|코|আমার নাক ঠান্ডা। {amar nak thanda}|제 코가 차가워요.|nak
+মুখ|입|মুখ খুলুন। {mukh khulun}|입을 벌리세요.|mukh
+কান|귀|আমার কানে ব্যথা। {amar kane betha}|귀가 아파요.|kan
+জুতা|신발|আমার জুতা নতুন। {amar juta notun}|제 신발은 새것이에요.|juta
+ফোন|전화기|আমার ফোন কোথায়? {amar phon kothay}|제 전화기가 어디 있어요?|phon
+ডান|오른쪽|ডান দিকে যান। {dan dike jan}|오른쪽으로 가세요.|dan
+বাম|왼쪽|বাম দিকে যান। {bam dike jan}|왼쪽으로 가세요.|bam
+ট্রেন|기차|ট্রেন আসছে। {tren ashchhe}|기차가 와요.|tren
+বিমান|비행기|বিমানটা বড়। {bimanta boro}|비행기가 커요.|biman
+দ্বীপ|섬|দ্বীপটা সুন্দর। {dipta shundor}|섬이 아름다워요.|dip
+বসন্তকাল|봄|বসন্তকাল আসছে। {boshontokal ashchhe}|봄이 와요.|boshontokal
+শরৎকাল|가을|শরৎকাল সুন্দর। {shorotkal shundor}|가을은 아름다워요.|shorotkal
+ভারী|무거운|ব্যাগটা ভারী। {bagta bhari}|가방이 무거워요.|bhari
+হালকা|가벼운|ব্যাগটা হালকা। {bagta halka}|가방이 가벼워요.|halka
+পড়া|읽다|আমি পড়তে চাই। {ami porte chai}|저는 읽고 싶어요.|pora
+লেখা|쓰다|আমি লিখতে চাই। {ami likhte chai}|저는 쓰고 싶어요.|lekha
+কেনা|사다|আমি একটা বই কিনতে চাই। {ami ekta boi kinte chai}|저는 책을 사고 싶어요.|kena
+শোনা|듣다|আমি গান শুনতে চাই। {ami gan shunte chai}|저는 노래를 듣고 싶어요.|shona
 `);
 window.FUN_TALK(`
 P এক কাপ কফি দিন। {ek kap kofi din}|কত দাম? {koto dam}|কার্ডে দেওয়া যাবে? {karde deoya jabe}|এখানে কী ভালো? {ekhane ki bhalo}|খুব মজা! {khub moja}|বিলটা দিন। {bilta din}

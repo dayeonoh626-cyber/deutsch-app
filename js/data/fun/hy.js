@@ -185,6 +185,29 @@ window.FUN_VOCAB(`
 ծիծաղել|웃다|Դու հաճախ ես ծիծաղում։ {du hachakh es tsitsaghum}|당신은 자주 웃어요.|tsitsaghel
 երգել|노래하다|Ուզում եմ երգել։ {uzum em yergel}|저는 노래하고 싶어요.|yergel
 միշտ|항상|Ես միշտ սուրճ եմ խմում։ {yes misht surch em khmum}|저는 항상 커피를 마셔요.|misht
+# day
+վեց|여섯|վեց գիրք {vets girk}|책 여섯 권|vets
+յոթ|일곱|յոթ գիրք {yot girk}|책 일곱 권|yot
+ութ|여덟|ութ գիրք {ut girk}|책 여덟 권|ut
+ինը|아홉|ինը գիրք {iny girk}|책 아홉 권|iny
+քիթ|코|Քիթս սառն է։ {kits sarn e}|제 코가 차가워요.|kit
+բերան|입|Բացեք բերանը։ {batsek berany}|입을 벌리세요.|beran
+ականջ|귀|Ականջս ցավում է։ {akanjs tsavum e}|귀가 아파요.|akanj
+կոշիկ|신발|Կոշիկներս նոր են։ {koshikners nor en}|제 신발은 새것이에요.|koshik
+աջ|오른쪽|Գնացեք աջ։ {gnatsek aj}|오른쪽으로 가세요.|aj
+ձախ|왼쪽|Գնացեք ձախ։ {gnatsek dzakh}|왼쪽으로 가세요.|dzakh
+գնացք|기차|Գնացքը գալիս է։ {gnatsky galis e}|기차가 와요.|gnatsk
+ինքնաթիռ|비행기|Ինքնաթիռը մեծ է։ {inknatiry mets e}|비행기가 커요.|inknatir
+կղզի|섬|Կղզին գեղեցիկ է։ {kghzin geghetsik e}|섬이 아름다워요.|kghzi
+գարուն|봄|Գարունը գալիս է։ {garuny galis e}|봄이 와요.|garun
+աշուն|가을|Աշունը գեղեցիկ է։ {ashuny geghetsik e}|가을은 아름다워요.|ashun
+կարճ|짧은|Պատմությունը կարճ է։ {patmutyuny karch e}|이야기가 짧아요.|karch
+ծանր|무거운|Պայուսակը ծանր է։ {payusaky tsanr e}|가방이 무거워요.|tsanr
+թեթև|가벼운|Պայուսակը թեթև է։ {payusaky tetev e}|가방이 가벼워요.|tetev
+կարդալ|읽다|Ուզում եմ կարդալ։ {uzum em kardal}|저는 읽고 싶어요.|kardal
+գրել|쓰다|Ուզում եմ գրել։ {uzum em grel}|저는 쓰고 싶어요.|grel
+գնել|사다|Ուզում եմ գիրք գնել։ {uzum em girk gnel}|저는 책을 사고 싶어요.|gnel
+լսել|듣다|Ուզում եմ երաժշտություն լսել։ {uzum em yerazhshtutyun lsel}|저는 음악을 듣고 싶어요.|lsel
 `);
 window.FUN_TALK(`
 P Մեկ սուրճ, խնդրում եմ։ {mek surch, khndrum em}|Ի՞նչ արժե։ {inch arzhe}|Կարո՞ղ եմ քարտով վճարել։ {karogh em kartov vcharel}|Ի՞նչ խորհուրդ կտաք։ {inch khorhurd ktak}|Շատ համեղ է։ {shat hamegh e}|Հաշիվը, խնդրում եմ։ {hashivy, khndrum em}

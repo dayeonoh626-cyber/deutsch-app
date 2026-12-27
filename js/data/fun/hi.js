@@ -183,6 +183,29 @@ window.FUN_VOCAB(`
 हँसना|웃다|तुम अक्सर हँसते हो। {tum aksar hanste ho}|당신은 자주 웃어요.|hansna
 गाना|노래하다|मैं गाना चाहती हूँ। {main gaana chaahti hoon}|저는 노래하고 싶어요.|gaana
 हमेशा|항상|मैं हमेशा कॉफ़ी पीती हूँ। {main hamesha kofi peeti hoon}|저는 항상 커피를 마셔요.|hamesha
+# day
+छह|여섯|छह किताबें {chhah kitaaben}|책 여섯 권|chhah
+सात|일곱|सात किताबें {saat kitaaben}|책 일곱 권|saat
+आठ|여덟|आठ किताबें {aath kitaaben}|책 여덟 권|aath
+नौ|아홉|नौ किताबें {nau kitaaben}|책 아홉 권|nau
+नाक|코|मेरी नाक ठंडी है। {meri naak thandi hai}|제 코가 차가워요.|naak
+मुँह|입|मुँह खोलिए। {munh kholie}|입을 벌리세요.|munh
+कान|귀|मेरे कान में दर्द है। {mere kaan mein dard hai}|귀가 아파요.|kaan
+जूते|신발|मेरे जूते नए हैं। {mere joote nae hain}|제 신발은 새것이에요.|joote
+फ़ोन|전화기|मेरा फ़ोन कहाँ है? {mera fon kahaan hai}|제 전화기가 어디 있어요?|fon
+दाएँ|오른쪽|दाएँ मुड़िए। {daaen murie}|오른쪽으로 가세요.|daaen
+बाएँ|왼쪽|बाएँ मुड़िए। {baaen murie}|왼쪽으로 가세요.|baaen
+रेलगाड़ी|기차|रेलगाड़ी आ रही है। {relgaari aa rahi hai}|기차가 와요.|relgaari
+हवाई जहाज़|비행기|हवाई जहाज़ बड़ा है। {havaai jahaaz bara hai}|비행기가 커요.|havaai jahaaz
+द्वीप|섬|द्वीप सुंदर है। {dveep sundar hai}|섬이 아름다워요.|dveep
+वसंत|봄|वसंत आ रहा है। {vasant aa raha hai}|봄이 와요.|vasant
+पतझड़|가을|पतझड़ सुंदर है। {patjhar sundar hai}|가을은 아름다워요.|patjhar
+भारी|무거운|बैग भारी है। {baig bhaari hai}|가방이 무거워요.|bhaari
+हल्का|가벼운|बैग हल्का है। {baig halka hai}|가방이 가벼워요.|halka
+पढ़ना|읽다|मैं पढ़ना चाहती हूँ। {main parhna chaahti hoon}|저는 읽고 싶어요.|parhna
+लिखना|쓰다|मैं लिखना चाहती हूँ। {main likhna chaahti hoon}|저는 쓰고 싶어요.|likhna
+ख़रीदना|사다|मैं एक किताब ख़रीदना चाहती हूँ। {main ek kitaab khareedna chaahti hoon}|저는 책을 사고 싶어요.|khareedna
+सुनना|듣다|मैं संगीत सुनना चाहती हूँ। {main sangeet sunna chaahti hoon}|저는 음악을 듣고 싶어요.|sunna
 `);
 window.FUN_TALK(`
 P एक कॉफ़ी दीजिए। {ek kofi deejie}|कितने का है? {kitne ka hai}|कार्ड चलेगा? {kaard chalega}|यहाँ क्या अच्छा है? {yahaan kya achchha hai}|बहुत स्वादिष्ट! {bahut svaadisht}|बिल दीजिए। {bil deejie}

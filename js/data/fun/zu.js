@@ -176,6 +176,27 @@ ukushesha|서두르다, 빠르다|Isitimela siyashesha.|기차가 빨라요.
 ukuhleka|웃다|Uvame ukuhleka.|당신은 자주 웃어요.
 ukucula|노래하다|Ngifuna ukucula.|저는 노래하고 싶어요.
 njalo|언제나|Ngiphuza ikhofi njalo.|저는 언제나 커피를 마셔요.
+# day
+isithupha|여섯|izincwadi eziyisithupha|책 여섯 권
+isikhombisa|일곱|izincwadi eziyisikhombisa|책 일곱 권
+isishiyagalombili|여덟|izincwadi eziyisishiyagalombili|책 여덟 권
+isishiyagalolunye|아홉|izincwadi eziyisishiyagalolunye|책 아홉 권
+ikhala|코|Ikhala lami liyabanda.|제 코가 차가워요.
+umlomo|입|Vula umlomo wakho.|입을 벌리세요.
+indlebe|귀|Indlebe yami ibuhlungu.|귀가 아파요.
+izicathulo|신발|Izicathulo zami zintsha.|제 신발은 새것이에요.
+kwesokudla|오른쪽|Yiya kwesokudla.|오른쪽으로 가세요.
+kwesobunxele|왼쪽|Yiya kwesobunxele.|왼쪽으로 가세요.
+isitimela|기차|Isitimela siyeza.|기차가 와요.
+indiza|비행기|Indiza inkulu.|비행기가 커요.
+isiqhingi|섬|Isiqhingi sihle.|섬이 아름다워요.
+intwasahlobo|봄|Intwasahlobo iyeza.|봄이 와요.
+ikwindla|가을|Ikwindla inhle.|가을은 아름다워요.
+ukulamba|배고프다|Ngilambile.|저는 배고파요.
+ukufunda|읽다, 배우다|Ngifuna ukufunda.|저는 읽고 싶어요.
+ukubhala|쓰다|Ngifuna ukubhala.|저는 쓰고 싶어요.
+ukuthenga|사다|Ngifuna ukuthenga incwadi.|저는 책을 사고 싶어요.
+ukulalela|듣다|Ngifuna ukulalela umculo.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Ngicela ikhofi.|Yimalini?|Ngingakhokha ngekhadi?|Yini emnandi lapha?|Kumnandi!|Ngicela ukukhokha.

@@ -181,6 +181,28 @@ miadana|느린|Miadana ny sokatra.|거북이는 느려요.
 mihomehy|웃다|Mihomehy matetika ianao.|당신은 자주 웃어요.
 mihira|노래하다|Te hihira aho.|저는 노래하고 싶어요.
 foana|항상|Misotro kafe foana aho.|저는 항상 커피를 마셔요.
+# day
+enina|여섯|boky enina|책 여섯 권
+fito|일곱|boky fito|책 일곱 권
+valo|여덟|boky valo|책 여덟 권
+sivy|아홉|boky sivy|책 아홉 권
+orona|코|Mangatsiaka ny oroko.|제 코가 차가워요.
+vava|입|Sokafy ny vavanao.|입을 벌리세요.
+sofina|귀|Marary ny sofiko.|귀가 아파요.
+kiraro|신발|Vaovao ny kiraroko.|제 신발은 새것이에요.
+havanana|오른쪽|Mandehana miankavanana.|오른쪽으로 가세요.
+havia|왼쪽|Mandehana miankavia.|왼쪽으로 가세요.
+lamasinina|기차|Avy ny lamasinina.|기차가 와요.
+fiaramanidina|비행기|Lehibe ny fiaramanidina.|비행기가 커요.
+lohataona|봄|Ho avy ny lohataona.|봄이 와요.
+fararano|가을|Mahafinaritra ny fararano.|가을은 아름다워요.
+fohy|짧은|Fohy ny tantara.|이야기가 짧아요.
+mavesatra|무거운|Mavesatra ny kitapo.|가방이 무거워요.
+maivana|가벼운|Maivana ny kitapo.|가방이 가벼워요.
+mamaky|읽다|Te hamaky teny aho.|저는 읽고 싶어요.
+manoratra|쓰다|Te hanoratra aho.|저는 쓰고 싶어요.
+mividy|사다|Te hividy boky aho.|저는 책을 사고 싶어요.
+mihaino|듣다|Te hihaino mozika aho.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Kafe iray, azafady.|Ohatrinona?|Afaka mandoa amin'ny karatra ve aho?|Inona no matsiro eto?|Matsiro be!|Ny faktiora, azafady.

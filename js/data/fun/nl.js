@@ -185,6 +185,30 @@ langzaam|느린|De schildpad is langzaam.|거북이는 느려요.
 lachen|웃다|Je lacht vaak.|당신은 자주 웃어요.
 zingen|노래하다|Ik wil zingen.|저는 노래하고 싶어요.
 altijd|항상|Ik drink altijd koffie.|저는 항상 커피를 마셔요.
+# day
+zes|여섯|zes boeken|책 여섯 권
+zeven|일곱|zeven boeken|책 일곱 권
+acht|여덟|acht boeken|책 여덟 권
+negen|아홉|negen boeken|책 아홉 권
+de neus|코|Mijn neus is koud.|제 코가 차가워요.
+de mond|입|Doe uw mond open.|입을 벌리세요.
+het oor|귀|Mijn oor doet pijn.|귀가 아파요.
+de schoenen|신발|Mijn schoenen zijn nieuw.|제 신발은 새것이에요.
+de telefoon|전화기|Waar is mijn telefoon?|제 전화기가 어디 있어요?
+rechts|오른쪽|Ga naar rechts.|오른쪽으로 가세요.
+links|왼쪽|Ga naar links.|왼쪽으로 가세요.
+de trein|기차|De trein komt.|기차가 와요.
+het vliegtuig|비행기|Het vliegtuig is groot.|비행기가 커요.
+het eiland|섬|Het eiland is mooi.|섬이 아름다워요.
+de lente|봄|De lente komt.|봄이 와요.
+de herfst|가을|De herfst is mooi.|가을은 아름다워요.
+kort|짧은|Het verhaal is kort.|이야기가 짧아요.
+zwaar|무거운|De tas is zwaar.|가방이 무거워요.
+licht|가벼운|De tas is licht.|가방이 가벼워요.
+lezen|읽다|Ik wil lezen.|저는 읽고 싶어요.
+schrijven|쓰다|Ik wil schrijven.|저는 쓰고 싶어요.
+kopen|사다|Ik wil een boek kopen.|저는 책을 사고 싶어요.
+luisteren|듣다|Ik wil naar muziek luisteren.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Een koffie, alsjeblieft.|Hoeveel kost het?|Kan ik pinnen?|Wat is hier lekker?|Heerlijk!|Mag ik de rekening?

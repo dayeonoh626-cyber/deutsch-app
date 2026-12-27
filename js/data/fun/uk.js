@@ -186,6 +186,28 @@ window.FUN_VOCAB(`
 сміятися|웃다|Ти часто смієшся. {ty chasto smiyeshsya}|당신은 자주 웃어요.|smiyatysya
 співати|노래하다|Я хочу співати. {ya khochu spivaty}|저는 노래하고 싶어요.|spivaty
 завжди|항상|Я завжди п'ю каву. {ya zavzhdy pyu kavu}|저는 항상 커피를 마셔요.|zavzhdy
+# day
+шість|여섯|шість книг {shist knyh}|책 여섯 권|shist
+сім|일곱|сім книг {sim knyh}|책 일곱 권|sim
+вісім|여덟|вісім книг {visim knyh}|책 여덟 권|visim
+дев'ять|아홉|дев'ять книг {devyat knyh}|책 아홉 권|devyat
+ніс|코|У мене холодний ніс. {u mene kholodnyy nis}|제 코가 차가워요.|nis
+рот|입|Відкрийте рот. {vidkryyte rot}|입을 벌리세요.|rot
+вухо|귀|У мене болить вухо. {u mene bolyt vukho}|귀가 아파요.|vukho
+взуття|신발|Моє взуття нове. {moye vzuttya nove}|제 신발은 새것이에요.|vzuttya
+праворуч|오른쪽|Ідіть праворуч. {idit pravoruch}|오른쪽으로 가세요.|pravoruch
+ліворуч|왼쪽|Ідіть ліворуч. {idit livoruch}|왼쪽으로 가세요.|livoruch
+потяг|기차|Потяг їде. {potyah yide}|기차가 와요.|potyah
+літак|비행기|Літак великий. {litak velykyy}|비행기가 커요.|litak
+острів|섬|Острів гарний. {ostriv harnyy}|섬이 아름다워요.|ostriv
+весна|봄|Іде весна. {ide vesna}|봄이 와요.|vesna
+осінь|가을|Осінь гарна. {osin harna}|가을은 아름다워요.|osin
+короткий|짧은|Історія коротка. {istoriya korotka}|이야기가 짧아요.|korotkyy
+легенький|가벼운|Сумка легенька. {sumka lehenka}|가방이 가벼워요.|lehenkyy
+читати|읽다|Я хочу читати. {ya khochu chytaty}|저는 읽고 싶어요.|chytaty
+писати|쓰다|Я хочу писати. {ya khochu pysaty}|저는 쓰고 싶어요.|pysaty
+купити|사다|Я хочу купити книгу. {ya khochu kupyty knyhu}|저는 책을 사고 싶어요.|kupyty
+слухати|듣다|Я хочу слухати музику. {ya khochu slukhaty muzyku}|저는 음악을 듣고 싶어요.|slukhaty
 `);
 window.FUN_TALK(`
 P Одну каву, будь ласка. {odnu kavu, bud laska}|Скільки це коштує? {skilky tse koshtuye}|Можна карткою? {mozhna kartkoyu}|Що ви порадите? {shcho vy poradyte}|Дуже смачно! {duzhe smachno}|Рахунок, будь ласка. {rakhunok, bud laska}

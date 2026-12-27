@@ -174,6 +174,29 @@ window.FUN_VOCAB(`
 تېز|빠른|پويىز تېز. {poyiz téz}|기차가 빨라요.|téz
 كۈلمەك|웃다|سىز كۆپ كۈلىسىز. {siz köp külisiz}|당신은 많이 웃어요.|külmek
 ھەمىشە|항상|مەن ھەمىشە قەھۋە ئىچىمەن. {men hemishe qehwe ichimen}|저는 항상 커피를 마셔요.|hemishe
+# day
+ئالتە|여섯|ئالتە كىتاب {alte kitab}|책 여섯 권|alte
+يەتتە|일곱|يەتتە كىتاب {yette kitab}|책 일곱 권|yette
+سەككىز|여덟|سەككىز كىتاب {sekkiz kitab}|책 여덟 권|sekkiz
+توققۇز|아홉|توققۇز كىتاب {toqquz kitab}|책 아홉 권|toqquz
+بۇرۇن|코|بۇرنۇم سوغۇق. {burnum soghuq}|제 코가 차가워요.|burun
+ئېغىز|입|ئاغزىڭىزنى ئېچىڭ. {aghzingizni éching}|입을 벌리세요.|éghiz
+قۇلاق|귀|قۇلىقىم ئاغرىۋاتىدۇ. {quliqim aghriwatidu}|귀가 아파요.|qulaq
+ئاياغ|신발|ئايىغىم يېڭى. {ayighim yéngi}|제 신발은 새것이에요.|ayagh
+ئوڭ|오른쪽|ئوڭغا بۇرۇلۇڭ. {onggha burulung}|오른쪽으로 가세요.|ong
+سول|왼쪽|سولغا بۇرۇلۇڭ. {solgha burulung}|왼쪽으로 가세요.|sol
+پويىز|기차|پويىز كەلدى. {poyiz keldi}|기차가 왔어요.|poyiz
+ئايروپىلان|비행기|ئايروپىلان چوڭ. {ayropilan chong}|비행기가 커요.|ayropilan
+ئارال|섬|ئارال چىرايلىق. {aral chirayliq}|섬이 아름다워요.|aral
+ئەتىياز|봄|ئەتىياز كەلدى. {etiyaz keldi}|봄이 왔어요.|etiyaz
+كۈز|가을|كۈز چىرايلىق. {küz chirayliq}|가을은 아름다워요.|küz
+قىسقا|짧은|ھېكايە قىسقا. {hékaye qisqa}|이야기가 짧아요.|qisqa
+ئېغىر|무거운|سومكا ئېغىر. {somka éghir}|가방이 무거워요.|éghir
+يېنىك|가벼운|سومكا يېنىك. {somka yénik}|가방이 가벼워요.|yénik
+ئوقۇماق|읽다|مەن كىتاب ئوقۇيمەن. {men kitab oquymen}|저는 책을 읽어요.|oqumaq
+يازماق|쓰다|مەن خەت يازىمەن. {men xet yazimen}|저는 편지를 써요.|yazmaq
+سېتىۋالماق|사다|مەن كىتاب سېتىۋالىمەن. {men kitab sétiwalimen}|저는 책을 사요.|sétiwalmaq
+ئاڭلىماق|듣다|مەن مۇزىكا ئاڭلايمەن. {men muzika anglaymen}|저는 음악을 들어요.|anglimaq
 `);
 window.FUN_TALK(`
 P بىر قەھۋە بېرىڭ. {bir qehwe béring}|قانچە پۇل؟ {qanche pul}|كارتا بىلەن بولامدۇ؟ {karta bilen bolamdu}|نېمە تەملىك؟ {néme temlik}|بەك تەملىك! {bek temlik}|ھېسابلاڭ. {hésablang}

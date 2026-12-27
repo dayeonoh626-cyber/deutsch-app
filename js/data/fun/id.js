@@ -205,6 +205,29 @@ lambat|느린|Kura-kura itu lambat.|거북이는 느려요.
 tertawa|웃다|Kamu sering tertawa.|당신은 자주 웃어요.
 bernyanyi|노래하다|Saya mau bernyanyi.|저는 노래하고 싶어요.
 selalu|항상|Saya selalu minum kopi.|저는 항상 커피를 마셔요.
+# day
+enam|여섯|enam buku|책 여섯 권
+tujuh|일곱|tujuh buku|책 일곱 권
+delapan|여덟|delapan buku|책 여덟 권
+sembilan|아홉|sembilan buku|책 아홉 권
+hidung|코|Hidung saya dingin.|제 코가 차가워요.
+mulut|입|Buka mulut Anda.|입을 벌리세요.
+telinga|귀|Telinga saya sakit.|귀가 아파요.
+sepatu|신발|Sepatu saya baru.|제 신발은 새것이에요.
+telepon|전화기|Di mana telepon saya?|제 전화기가 어디 있어요?
+kanan|오른쪽|Belok ke kanan.|오른쪽으로 가세요.
+kiri|왼쪽|Belok ke kiri.|왼쪽으로 가세요.
+pesawat|비행기|Pesawat itu besar.|비행기가 커요.
+pulau|섬|Pulau itu indah.|섬이 아름다워요.
+musim semi|봄|Musim semi datang.|봄이 와요.
+musim gugur|가을|Musim gugur itu indah.|가을은 아름다워요.
+pendek|짧은|Cerita itu pendek.|이야기가 짧아요.
+berat|무거운|Tas itu berat.|가방이 무거워요.
+ringan|가벼운|Tas itu ringan.|가방이 가벼워요.
+membaca|읽다|Saya mau membaca.|저는 읽고 싶어요.
+menulis|쓰다|Saya mau menulis.|저는 쓰고 싶어요.
+membeli|사다|Saya mau membeli buku.|저는 책을 사고 싶어요.
+mendengarkan|듣다|Saya mau mendengarkan musik.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Saya mau kopi satu.|Berapa harganya?|Bisa pakai kartu?|Apa yang enak di sini?|Enak sekali!|Minta bonnya.

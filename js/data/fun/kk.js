@@ -175,6 +175,29 @@ window.FUN_VOCAB(`
 күлу|웃다|Сен жиі күлесің. {sen zhii külesing}|당신은 자주 웃어요.|külu
 ән айту|노래하다|Менің ән айтқым келеді. {mening än aytqym keledi}|저는 노래하고 싶어요.|än aytu
 әрқашан|항상|Мен әрқашан кофе ішемін. {men ärqashan kofe ishemin}|저는 항상 커피를 마셔요.|ärqashan
+# day
+алты|여섯|алты кітап {alty kitap}|책 여섯 권|alty
+жеті|일곱|жеті кітап {zheti kitap}|책 일곱 권|zheti
+сегіз|여덟|сегіз кітап {segiz kitap}|책 여덟 권|segiz
+тоғыз|아홉|тоғыз кітап {toghyz kitap}|책 아홉 권|toghyz
+мұрын|코|Мұрным суық. {murnym suyq}|제 코가 차가워요.|muryn
+ауыз|입|Аузыңызды ашыңыз. {auzyngyzdy ashyngyz}|입을 벌리세요.|auyz
+құлақ|귀|Құлағым ауырып тұр. {qulaghym auyryp tur}|귀가 아파요.|qulaq
+аяқ киім|신발|Менің аяқ киімім жаңа. {mening ayaq kiimim zhanga}|제 신발은 새것이에요.|ayaq kiim
+оң жақ|오른쪽|Оңға бұрылыңыз. {ongha burylyngyz}|오른쪽으로 가세요.|ong zhaq
+сол жақ|왼쪽|Солға бұрылыңыз. {solgha burylyngyz}|왼쪽으로 가세요.|sol zhaq
+пойыз|기차|Пойыз келе жатыр. {poyyz kele zhatyr}|기차가 와요.|poyyz
+ұшақ|비행기|Ұшақ үлкен. {ushaq ülken}|비행기가 커요.|ushaq
+арал|섬|Арал әдемі. {aral ädemi}|섬이 아름다워요.|aral
+көктем|봄|Көктем келе жатыр. {köktem kele zhatyr}|봄이 와요.|köktem
+күз|가을|Күз әдемі. {küz ädemi}|가을은 아름다워요.|küz
+қысқа|짧은|Әңгіме қысқа. {änggime qysqa}|이야기가 짧아요.|qysqa
+ауыр|무거운|Сөмке ауыр. {sömke auyr}|가방이 무거워요.|auyr
+жеңіл|가벼운|Сөмке жеңіл. {sömke zhengil}|가방이 가벼워요.|zhengil
+оқу|읽다|Менің оқығым келеді. {mening oqyghym keledi}|저는 읽고 싶어요.|oqu
+жазу|쓰다|Менің жазғым келеді. {mening zhazghym keledi}|저는 쓰고 싶어요.|zhazu
+сатып алу|사다|Менің кітап сатып алғым келеді. {mening kitap satyp alghym keledi}|저는 책을 사고 싶어요.|satyp alu
+тыңдау|듣다|Менің музыка тыңдағым келеді. {mening muzyka tyngdaghym keledi}|저는 음악을 듣고 싶어요.|tyngdau
 `);
 window.FUN_TALK(`
 P Бір кофе беріңізші. {bir kofe beringizshi}|Қанша тұрады? {qansha turady}|Картамен төлеуге бола ма? {kartamen töleuge bola ma}|Не ұсынасыз? {ne usynasyz}|Өте дәмді! {öte dämdi}|Есепшотты беріңізші. {esepshotty beringizshi}

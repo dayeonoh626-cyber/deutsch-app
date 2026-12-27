@@ -183,6 +183,30 @@ window.FUN_VOCAB(`
 சிரி|웃다|நீ அடிக்கடி சிரிக்கிறாய். {nee adikkadi sirikkiraay}|당신은 자주 웃어요.|siri
 பாடு|노래하다|நான் பாட விரும்புகிறேன். {naan paada virumbugiren}|저는 노래하고 싶어요.|paadu
 எப்போதும்|항상|நான் எப்போதும் காபி குடிக்கிறேன். {naan eppodhum kaapi kudikkiren}|저는 항상 커피를 마셔요.|eppodhum
+# day
+ஆறு|여섯|ஆறு புத்தகங்கள் {aaru puththagangal}|책 여섯 권|aaru
+ஏழு|일곱|ஏழு புத்தகங்கள் {ezhu puththagangal}|책 일곱 권|ezhu
+எட்டு|여덟|எட்டு புத்தகங்கள் {ettu puththagangal}|책 여덟 권|ettu
+ஒன்பது|아홉|ஒன்பது புத்தகங்கள் {onbadhu puththagangal}|책 아홉 권|onbadhu
+மூக்கு|코|என் மூக்கு குளிராக இருக்கிறது. {en mookku kuliraaga irukkiradhu}|제 코가 차가워요.|mookku
+வாய்|입|வாயைத் திறங்கள். {vaayaith thirangal}|입을 벌리세요.|vaay
+காது|귀|எனக்குக் காது வலிக்கிறது. {enakkuk kaadhu valikkiradhu}|귀가 아파요.|kaadhu
+காலணி|신발|என் காலணி புதியது. {en kaalani pudhiyadhu}|제 신발은 새것이에요.|kaalani
+தொலைபேசி|전화기|என் தொலைபேசி எங்கே? {en tholaipesi enge}|제 전화기가 어디 있어요?|tholaipesi
+வலது|오른쪽|வலது பக்கம் போங்கள். {valadhu pakkam pongal}|오른쪽으로 가세요.|valadhu
+இடது|왼쪽|இடது பக்கம் போங்கள். {idadhu pakkam pongal}|왼쪽으로 가세요.|idadhu
+ரயில்|기차|ரயில் வருகிறது. {rayil varugiradhu}|기차가 와요.|rayil
+விமானம்|비행기|விமானம் பெரியது. {vimaanam periyadhu}|비행기가 커요.|vimaanam
+தீவு|섬|தீவு அழகாக இருக்கிறது. {theevu azhagaaga irukkiradhu}|섬이 아름다워요.|theevu
+வசந்தகாலம்|봄|வசந்தகாலம் வருகிறது. {vasandhakaalam varugiradhu}|봄이 와요.|vasandhakaalam
+இலையுதிர்காலம்|가을|இலையுதிர்காலம் அழகானது. {ilaiyudhirkaalam azhagaanadhu}|가을은 아름다워요.|ilaiyudhirkaalam
+குட்டையான|짧은, 키 작은|இது குட்டையான மரம். {idhu kuttaiyaana maram}|이것은 키 작은 나무예요.|kuttaiyaana
+கனமான|무거운|இது கனமான பை. {idhu kanamaana pai}|이것은 무거운 가방이에요.|kanamaana
+லேசான|가벼운|இது லேசான பை. {idhu lesaana pai}|이것은 가벼운 가방이에요.|lesaana
+படி|읽다|நான் படிக்க விரும்புகிறேன். {naan padikka virumbugiren}|저는 읽고 싶어요.|padi
+எழுது|쓰다|நான் எழுத விரும்புகிறேன். {naan ezhudha virumbugiren}|저는 쓰고 싶어요.|ezhudhu
+வாங்கு|사다|நான் ஒரு புத்தகம் வாங்க விரும்புகிறேன். {naan oru puththagam vaanga virumbugiren}|저는 책을 사고 싶어요.|vaangu
+கேள்|듣다|நான் இசை கேட்க விரும்புகிறேன். {naan isai ketka virumbugiren}|저는 음악을 듣고 싶어요.|kel
 `);
 window.FUN_TALK(`
 P ஒரு காபி கொடுங்கள். {oru kaapi kodungal}|எவ்வளவு? {evvalavu}|கார்டு எடுப்பீர்களா? {kaardu eduppeergalaa}|இங்கே எது நல்லா இருக்கும்? {inge edhu nallaa irukkum}|ரொம்ப சுவை! {romba suvai}|பில் கொடுங்கள். {bil kodungal}

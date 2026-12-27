@@ -172,6 +172,27 @@ lọ́ra|느리다|Ìjàpá máa ń lọ́ra.|거북이는 느려요.
 rẹ́rìn-ín|웃다|O máa ń rẹ́rìn-ín.|당신은 자주 웃어요.
 kọrin|노래하다|Mo fẹ́ kọrin.|저는 노래하고 싶어요.
 nígbà gbogbo|항상|Mo máa ń mu kọfí nígbà gbogbo.|저는 항상 커피를 마셔요.
+# day
+mẹ́fà|여섯|ìwé mẹ́fà|책 여섯 권
+méje|일곱|ìwé méje|책 일곱 권
+mẹ́jọ|여덟|ìwé mẹ́jọ|책 여덟 권
+mẹ́sàn-án|아홉|ìwé mẹ́sàn-án|책 아홉 권
+imú|코|Imú mi tutù.|제 코가 차가워요.
+ẹnu|입|La ẹnu rẹ.|입을 벌리세요.
+etí|귀|Etí ń dùn mí.|귀가 아파요.
+bàtà|신발|Bàtà mi tuntun.|제 신발은 새것이에요.
+ọ̀tún|오른쪽|Lọ sí ọwọ́ ọ̀tún.|오른쪽으로 가세요.
+òsì|왼쪽|Lọ sí ọwọ́ òsì.|왼쪽으로 가세요.
+ọkọ̀ ojú irin|기차|Ọkọ̀ ojú irin ń bọ̀.|기차가 와요.
+ọkọ̀ òfurufú|비행기|Ọkọ̀ òfurufú náà tóbi.|비행기가 커요.
+erékùṣù|섬|Erékùṣù náà lẹ́wà.|섬이 아름다워요.
+kúrú|짧은|Ìtàn náà kúrú.|이야기가 짧아요.
+wúwo|무거운|Àpò náà wúwo.|가방이 무거워요.
+fúyẹ́|가벼운|Àpò náà fúyẹ́.|가방이 가벼워요.
+kàwé|읽다|Mo fẹ́ kàwé.|저는 읽고 싶어요.
+kọ̀wé|쓰다|Mo fẹ́ kọ̀wé.|저는 쓰고 싶어요.
+rà|사다|Mo fẹ́ ra ìwé.|저는 책을 사고 싶어요.
+gbọ́|듣다|Mo fẹ́ gbọ́ orin.|저는 노래를 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Ẹ jọ̀ọ́, ẹ fún mi ní kọfí.|Èló ni?|Ṣé mo lè fi káàdì sanwó?|Kí ni ó dára níbí?|Ó dùn!|Mo fẹ́ sanwó.

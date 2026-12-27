@@ -183,6 +183,30 @@ lento|느린|La tartaruga è lenta.|거북이는 느려요.
 ridere|웃다|Ridi spesso.|당신은 자주 웃어요.
 cantare|노래하다|Voglio cantare.|저는 노래하고 싶어요.
 sempre|항상|Bevo sempre il caffè.|저는 항상 커피를 마셔요.
+# day
+sei|여섯|sei libri|책 여섯 권
+sette|일곱|sette libri|책 일곱 권
+otto|여덟|otto libri|책 여덟 권
+nove|아홉|nove libri|책 아홉 권
+naso|코|Ho il naso freddo.|제 코가 차가워요.
+bocca|입|Apra la bocca.|입을 벌리세요.
+orecchio|귀|Mi fa male l'orecchio.|귀가 아파요.
+scarpe|신발|Le mie scarpe sono nuove.|제 신발은 새것이에요.
+telefono|전화기|Dov'è il mio telefono?|제 전화기가 어디 있어요?
+destra|오른쪽|Vada a destra.|오른쪽으로 가세요.
+sinistra|왼쪽|Vada a sinistra.|왼쪽으로 가세요.
+treno|기차|Il treno arriva.|기차가 와요.
+aereo|비행기|L'aereo è grande.|비행기가 커요.
+isola|섬|L'isola è bella.|섬이 아름다워요.
+primavera|봄|La primavera arriva.|봄이 와요.
+autunno|가을|L'autunno è bello.|가을은 아름다워요.
+corto|짧은|Il racconto è corto.|이야기가 짧아요.
+pesante|무거운|La borsa è pesante.|가방이 무거워요.
+leggero|가벼운|La borsa è leggera.|가방이 가벼워요.
+leggere|읽다|Voglio leggere.|저는 읽고 싶어요.
+scrivere|쓰다|Voglio scrivere.|저는 쓰고 싶어요.
+comprare|사다|Voglio comprare un libro.|저는 책을 사고 싶어요.
+ascoltare|듣다|Voglio ascoltare la musica.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Un caffè, per favore.|Quanto costa?|Posso pagare con la carta?|Che cosa mi consiglia?|Buonissimo!|Il conto, per favore.

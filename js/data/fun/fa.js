@@ -180,6 +180,29 @@ window.FUN_VOCAB(`
 خندیدن|웃다|تو زیاد می‌خندی. {to ziyad mikhandi}|당신은 많이 웃어요.|khandidan
 آواز خواندن|노래하다|می‌خواهم آواز بخوانم. {mikhaham avaz bekhanam}|저는 노래하고 싶어요.|avaz khandan
 همیشه|항상|من همیشه قهوه می‌نوشم. {man hamishe ghahve minusham}|저는 항상 커피를 마셔요.|hamishe
+# day
+شش|여섯|شش کتاب {shesh ketab}|책 여섯 권|shesh
+هفت|일곱|هفت کتاب {haft ketab}|책 일곱 권|haft
+هشت|여덟|هشت کتاب {hasht ketab}|책 여덟 권|hasht
+بینی|코|بینی‌ام سرد است. {bini-am sard ast}|제 코가 차가워요.|bini
+دهان|입|دهانتان را باز کنید. {dahanetan ra baz konid}|입을 벌리세요.|dahan
+گوش|귀|گوشم درد می‌کند. {gusham dard mikonad}|귀가 아파요.|gush
+کفش|신발|کفش من نو است. {kafsh-e man now ast}|제 신발은 새것이에요.|kafsh
+تلفن|전화기|تلفن من کجاست؟ {telefon-e man kojast}|제 전화기가 어디 있어요?|telefon
+راست|오른쪽|به راست بروید. {be rast beravid}|오른쪽으로 가세요.|rast
+چپ|왼쪽|به چپ بروید. {be chap beravid}|왼쪽으로 가세요.|chap
+قطار|기차|قطار می‌آید. {ghatar miayad}|기차가 와요.|ghatar
+هواپیما|비행기|هواپیما بزرگ است. {havapeyma bozorg ast}|비행기가 커요.|havapeyma
+جزیره|섬|جزیره زیباست. {jazire zibast}|섬이 아름다워요.|jazire
+بهار|봄|بهار می‌آید. {bahar miayad}|봄이 와요.|bahar
+پاییز|가을|پاییز زیباست. {payiz zibast}|가을은 아름다워요.|payiz
+کوتاه|짧은|داستان کوتاه است. {dastan kutah ast}|이야기가 짧아요.|kutah
+سنگین|무거운|کیف سنگین است. {kif sangin ast}|가방이 무거워요.|sangin
+سبک|가벼운|کیف سبک است. {kif sabok ast}|가방이 가벼워요.|sabok
+خواندن|읽다|می‌خواهم بخوانم. {mikhaham bekhanam}|저는 읽고 싶어요.|khandan
+نوشتن|쓰다|می‌خواهم بنویسم. {mikhaham benevisam}|저는 쓰고 싶어요.|neveshtan
+خریدن|사다|می‌خواهم یک کتاب بخرم. {mikhaham yek ketab bekharam}|저는 책을 사고 싶어요.|kharidan
+گوش دادن|듣다|می‌خواهم به موسیقی گوش بدهم. {mikhaham be musighi gush bedaham}|저는 음악을 듣고 싶어요.|gush dadan
 `);
 window.FUN_TALK(`
 P یک قهوه، لطفاً. {yek ghahve, lotfan}|چند است؟ {chand ast}|با کارت می‌شود؟ {ba kart mishavad}|چی پیشنهاد می‌کنید؟ {chi pishnahad mikonid}|خیلی خوشمزه است! {kheyli khoshmaze ast}|صورت‌حساب، لطفاً. {surathesab, lotfan}

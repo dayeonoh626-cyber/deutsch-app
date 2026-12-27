@@ -206,6 +206,30 @@ hidas|느린|Kilpikonna on hidas.|거북이는 느려요.
 nauraa|웃다|Sinä naurat usein.|당신은 자주 웃어요.
 laulaa|노래하다|Haluan laulaa.|저는 노래하고 싶어요.
 aina|항상|Juon aina kahvia.|저는 항상 커피를 마셔요.
+# day
+kuusi|여섯|kuusi kirjaa|책 여섯 권
+seitsemän|일곱|seitsemän kirjaa|책 일곱 권
+kahdeksan|여덟|kahdeksan kirjaa|책 여덟 권
+yhdeksän|아홉|yhdeksän kirjaa|책 아홉 권
+nenä|코|Nenäni on kylmä.|제 코가 차가워요.
+suu|입|Avaa suu.|입을 벌리세요.
+korva|귀|Korvaani sattuu.|귀가 아파요.
+kengät|신발|Kenkäni ovat uudet.|제 신발은 새것이에요.
+puhelin|전화기|Missä puhelimeni on?|제 전화기가 어디 있어요?
+oikea|오른쪽|Mene oikealle.|오른쪽으로 가세요.
+vasen|왼쪽|Mene vasemmalle.|왼쪽으로 가세요.
+juna|기차|Juna tulee.|기차가 와요.
+lentokone|비행기|Lentokone on iso.|비행기가 커요.
+saari|섬|Saari on kaunis.|섬이 아름다워요.
+kevät|봄|Kevät tulee.|봄이 와요.
+syksy|가을|Syksy on kaunis.|가을은 아름다워요.
+lyhyt|짧은|Tarina on lyhyt.|이야기가 짧아요.
+raskas|무거운|Laukku on raskas.|가방이 무거워요.
+kevyt|가벼운|Laukku on kevyt.|가방이 가벼워요.
+lukea|읽다|Haluan lukea.|저는 읽고 싶어요.
+kirjoittaa|쓰다|Haluan kirjoittaa.|저는 쓰고 싶어요.
+ostaa|사다|Haluan ostaa kirjan.|저는 책을 사고 싶어요.
+kuunnella|듣다|Haluan kuunnella musiikkia.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Yksi kahvi, kiitos.|Paljonko se maksaa?|Voinko maksaa kortilla?|Mitä suosittelet?|Tosi hyvää!|Saisinko laskun?

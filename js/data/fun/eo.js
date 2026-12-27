@@ -182,6 +182,30 @@ malrapida|느린|La testudo estas malrapida.|거북이는 느려요.
 ridi|웃다|Vi ofte ridas.|당신은 자주 웃어요.
 kanti|노래하다|Mi volas kanti.|저는 노래하고 싶어요.
 ĉiam|항상|Mi ĉiam trinkas kafon.|저는 항상 커피를 마셔요.
+# day
+ses|여섯|ses libroj|책 여섯 권
+sep|일곱|sep libroj|책 일곱 권
+ok|여덟|ok libroj|책 여덟 권
+naŭ|아홉|naŭ libroj|책 아홉 권
+nazo|코|Mia nazo estas malvarma.|제 코가 차가워요.
+buŝo|입|Malfermu la buŝon.|입을 벌리세요.
+orelo|귀|Mia orelo doloras.|귀가 아파요.
+ŝuoj|신발|Miaj ŝuoj estas novaj.|제 신발은 새것이에요.
+telefono|전화기|Kie estas mia telefono?|제 전화기가 어디 있어요?
+dekstren|오른쪽|Iru dekstren.|오른쪽으로 가세요.
+maldekstren|왼쪽|Iru maldekstren.|왼쪽으로 가세요.
+trajno|기차|La trajno venas.|기차가 와요.
+aviadilo|비행기|La aviadilo estas granda.|비행기가 커요.
+insulo|섬|La insulo estas bela.|섬이 아름다워요.
+printempo|봄|Printempo venas.|봄이 와요.
+aŭtuno|가을|Aŭtuno estas bela.|가을은 아름다워요.
+mallonga|짧은|La rakonto estas mallonga.|이야기가 짧아요.
+peza|무거운|La sako estas peza.|가방이 무거워요.
+malpeza|가벼운|La sako estas malpeza.|가방이 가벼워요.
+legi|읽다|Mi volas legi.|저는 읽고 싶어요.
+skribi|쓰다|Mi volas skribi.|저는 쓰고 싶어요.
+aĉeti|사다|Mi volas aĉeti libron.|저는 책을 사고 싶어요.
+aŭskulti|듣다|Mi volas aŭskulti muzikon.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Unu kafon, mi petas.|Kiom ĝi kostas?|Ĉu mi povas pagi per karto?|Kion vi rekomendas?|Tre bongusta!|La kalkulon, mi petas.

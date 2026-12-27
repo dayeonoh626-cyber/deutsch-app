@@ -182,6 +182,29 @@ window.FUN_VOCAB(`
 γελάω|웃다|Γελάς συχνά. {yelas sichna}|당신은 자주 웃어요.|yelao
 τραγουδάω|노래하다|Θέλω να τραγουδήσω. {thelo na tragoudiso}|저는 노래하고 싶어요.|tragoudao
 πάντα|항상|Πάντα πίνω καφέ. {panda pino kafe}|저는 항상 커피를 마셔요.|panda
+# day
+έξι|여섯|έξι βιβλία {exi vivlia}|책 여섯 권|exi
+επτά|일곱|επτά βιβλία {epta vivlia}|책 일곱 권|epta
+οκτώ|여덟|οκτώ βιβλία {okto vivlia}|책 여덟 권|okto
+εννέα|아홉|εννέα βιβλία {ennea vivlia}|책 아홉 권|ennea
+μύτη|코|Η μύτη μου είναι κρύα. {i miti mou ine kria}|제 코가 차가워요.|miti
+στόμα|입|Ανοίξτε το στόμα σας. {anixte to stoma sas}|입을 벌리세요.|stoma
+αυτί|귀|Με πονάει το αυτί μου. {me ponai to afti mou}|귀가 아파요.|afti
+παπούτσια|신발|Τα παπούτσια μου είναι καινούρια. {ta papoutsia mou ine kenouria}|제 신발은 새것이에요.|papoutsia
+τηλέφωνο|전화기|Πού είναι το τηλέφωνό μου; {pou ine to tilefono mou}|제 전화기가 어디 있어요?|tilefono
+δεξιά|오른쪽|Πηγαίνετε δεξιά. {piyenete dexia}|오른쪽으로 가세요.|dexia
+αριστερά|왼쪽|Πηγαίνετε αριστερά. {piyenete aristera}|왼쪽으로 가세요.|aristera
+τρένο|기차|Το τρένο έρχεται. {to treno erchete}|기차가 와요.|treno
+αεροπλάνο|비행기|Το αεροπλάνο είναι μεγάλο. {to aeroplano ine megalo}|비행기가 커요.|aeroplano
+άνοιξη|봄|Έρχεται η άνοιξη. {erchete i anixi}|봄이 와요.|anixi
+φθινόπωρο|가을|Το φθινόπωρο είναι όμορφο. {to fthinoporo ine omorfo}|가을은 아름다워요.|fthinoporo
+σύντομος|짧은|Η ιστορία είναι σύντομη. {i istoria ine sintomi}|이야기가 짧아요.|sintomos
+βαρύς|무거운|Η τσάντα είναι βαριά. {i tsanta ine varia}|가방이 무거워요.|varis
+ελαφρύς|가벼운|Η τσάντα είναι ελαφριά. {i tsanta ine elafria}|가방이 가벼워요.|elafris
+διαβάζω|읽다|Θέλω να διαβάσω. {thelo na diavaso}|저는 읽고 싶어요.|diavazo
+γράφω|쓰다|Θέλω να γράψω. {thelo na grapso}|저는 쓰고 싶어요.|grafo
+αγοράζω|사다|Θέλω να αγοράσω ένα βιβλίο. {thelo na agoraso ena vivlio}|저는 책을 사고 싶어요.|agorazo
+ακούω|듣다|Θέλω να ακούσω μουσική. {thelo na akouso mousiki}|저는 음악을 듣고 싶어요.|akouo
 `);
 window.FUN_TALK(`
 P Έναν καφέ, παρακαλώ. {enan kafe, parakalo}|Πόσο κάνει; {poso kani}|Μπορώ να πληρώσω με κάρτα; {boro na pliroso me karta}|Τι προτείνετε; {ti protinete}|Πολύ νόστιμο! {poli nostimo}|Τον λογαριασμό, παρακαλώ. {ton logariasmo, parakalo}

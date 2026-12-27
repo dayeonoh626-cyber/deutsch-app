@@ -185,6 +185,29 @@ hægur|느린|Skjaldbakan er hæg.|거북이는 느려요.
 hlæja|웃다|Þú hlærð oft.|당신은 자주 웃어요.
 syngja|노래하다|Ég vil syngja.|저는 노래하고 싶어요.
 alltaf|항상|Ég drekk alltaf kaffi.|저는 항상 커피를 마셔요.
+# day
+sex|여섯|sex bækur|책 여섯 권
+sjö|일곱|sjö bækur|책 일곱 권
+átta|여덟|átta bækur|책 여덟 권
+níu|아홉|níu bækur|책 아홉 권
+nef|코|Nefið á mér er kalt.|제 코가 차가워요.
+munnur|입|Opnaðu munninn.|입을 벌리세요.
+eyra|귀|Mér er illt í eyranu.|귀가 아파요.
+skór|신발|Skórnir mínir eru nýir.|제 신발은 새것이에요.
+hægri|오른쪽|Farðu til hægri.|오른쪽으로 가세요.
+vinstri|왼쪽|Farðu til vinstri.|왼쪽으로 가세요.
+lest|기차|Lestin kemur.|기차가 와요.
+flugvél|비행기|Flugvélin er stór.|비행기가 커요.
+eyja|섬|Eyjan er falleg.|섬이 아름다워요.
+vor|봄|Vorið kemur.|봄이 와요.
+haust|가을|Haustið er fallegt.|가을은 아름다워요.
+stuttur|짧은|Sagan er stutt.|이야기가 짧아요.
+þungur|무거운|Taskan er þung.|가방이 무거워요.
+léttur|가벼운|Taskan er létt.|가방이 가벼워요.
+lesa|읽다|Ég vil lesa.|저는 읽고 싶어요.
+skrifa|쓰다|Ég vil skrifa.|저는 쓰고 싶어요.
+kaupa|사다|Ég vil kaupa bók.|저는 책을 사고 싶어요.
+hlusta|듣다|Ég vil hlusta á tónlist.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Einn kaffibolla, takk.|Hvað kostar þetta?|Má ég borga með korti?|Hverju mælir þú með?|Þetta er mjög gott!|Má ég fá reikninginn?

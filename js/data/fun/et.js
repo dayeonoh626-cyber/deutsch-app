@@ -177,6 +177,28 @@ aeglane|느린|Kilpkonn on aeglane.|거북이는 느려요.
 naerma|웃다|Sa naerad tihti.|당신은 자주 웃어요.
 laulma|노래하다|Ma tahan laulda.|저는 노래하고 싶어요.
 alati|항상|Ma joon alati kohvi.|저는 항상 커피를 마셔요.
+# day
+kuus|여섯|kuus raamatut|책 여섯 권
+seitse|일곱|seitse raamatut|책 일곱 권
+kaheksa|여덟|kaheksa raamatut|책 여덟 권
+üheksa|아홉|üheksa raamatut|책 아홉 권
+nina|코|Mu nina on külm.|제 코가 차가워요.
+suu|입|Tehke suu lahti.|입을 벌리세요.
+kõrv|귀|Mu kõrv valutab.|귀가 아파요.
+kingad|신발|Mu kingad on uued.|제 신발은 새것이에요.
+parem|오른쪽|Minge paremale.|오른쪽으로 가세요.
+vasak|왼쪽|Minge vasakule.|왼쪽으로 가세요.
+rong|기차|Rong tuleb.|기차가 와요.
+lennuk|비행기|Lennuk on suur.|비행기가 커요.
+saar|섬|Saar on ilus.|섬이 아름다워요.
+kevad|봄|Kevad tuleb.|봄이 와요.
+sügis|가을|Sügis on ilus.|가을은 아름다워요.
+lühike|짧은|Lugu on lühike.|이야기가 짧아요.
+kerge|가벼운|Kott on kerge.|가방이 가벼워요.
+lugema|읽다|Ma tahan lugeda.|저는 읽고 싶어요.
+kirjutama|쓰다|Ma tahan kirjutada.|저는 쓰고 싶어요.
+ostma|사다|Ma tahan raamatu osta.|저는 책을 사고 싶어요.
+kuulama|듣다|Ma tahan muusikat kuulata.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Üks kohv, palun.|Kui palju see maksab?|Kas kaardiga saab maksta?|Mida te soovitate?|Väga maitsev!|Arve, palun.

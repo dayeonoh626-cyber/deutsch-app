@@ -175,6 +175,29 @@ window.FUN_VOCAB(`
 ہنسنا|웃다|تم اکثر ہنستے ہو۔ {tum aksar hanste ho}|당신은 자주 웃어요.|hansna
 گانا|노래하다|میں گانا چاہتی ہوں۔ {main gaana chaahti hun}|저는 노래하고 싶어요.|gaana
 ہمیشہ|항상|میں ہمیشہ کافی پیتی ہوں۔ {main hamesha coffee peeti hun}|저는 항상 커피를 마셔요.|hamesha
+# day
+چھ|여섯|چھ کتابیں {chhe kitaaben}|책 여섯 권|chhe
+سات|일곱|سات کتابیں {saat kitaaben}|책 일곱 권|saat
+آٹھ|여덟|آٹھ کتابیں {aath kitaaben}|책 여덟 권|aath
+نو|아홉|نو کتابیں {nau kitaaben}|책 아홉 권|nau
+ناک|코|میری ناک ٹھنڈی ہے۔ {meri naak thandi hai}|제 코가 차가워요.|naak
+منہ|입|منہ کھولیے۔ {munh kholiye}|입을 벌리세요.|munh
+کان|귀|میرے کان میں درد ہے۔ {mere kaan mein dard hai}|귀가 아파요.|kaan
+جوتے|신발|میرے جوتے نئے ہیں۔ {mere joote naye hain}|제 신발은 새것이에요.|joote
+دائیں|오른쪽|دائیں طرف جائیے۔ {daayen taraf jaiye}|오른쪽으로 가세요.|daayen
+بائیں|왼쪽|بائیں طرف جائیے۔ {baayen taraf jaiye}|왼쪽으로 가세요.|baayen
+ریل گاڑی|기차|ریل گاڑی آ رہی ہے۔ {rail gaari aa rahi hai}|기차가 와요.|rail gaari
+ہوائی جہاز|비행기|ہوائی جہاز بڑا ہے۔ {hawai jahaaz bara hai}|비행기가 커요.|hawai jahaaz
+جزیرہ|섬|جزیرہ خوبصورت ہے۔ {jazeera khubsurat hai}|섬이 아름다워요.|jazeera
+بہار|봄|بہار آ رہی ہے۔ {bahaar aa rahi hai}|봄이 와요.|bahaar
+خزاں|가을|خزاں خوبصورت ہے۔ {khizaan khubsurat hai}|가을은 아름다워요.|khizaan
+مختصر|짧은|کہانی مختصر ہے۔ {kahani mukhtasar hai}|이야기가 짧아요.|mukhtasar
+بھاری|무거운|بیگ بھاری ہے۔ {bag bhaari hai}|가방이 무거워요.|bhaari
+ہلکا|가벼운|بیگ ہلکا ہے۔ {bag halka hai}|가방이 가벼워요.|halka
+پڑھنا|읽다|میں پڑھنا چاہتی ہوں۔ {main parhna chaahti hun}|저는 읽고 싶어요.|parhna
+لکھنا|쓰다|میں لکھنا چاہتی ہوں۔ {main likhna chaahti hun}|저는 쓰고 싶어요.|likhna
+خریدنا|사다|میں ایک کتاب خریدنا چاہتی ہوں۔ {main ek kitaab khareedna chaahti hun}|저는 책을 사고 싶어요.|khareedna
+سننا|듣다|میں موسیقی سننا چاہتی ہوں۔ {main mausiqi sunna chaahti hun}|저는 음악을 듣고 싶어요.|sunna
 `);
 window.FUN_TALK(`
 P ایک کافی دیجیے۔ {ek coffee dijiye}|یہ کتنے کا ہے؟ {yeh kitne ka hai}|کیا کارڈ چلے گا؟ {kya card chalega}|آپ کیا تجویز کریں گے؟ {aap kya tajweez karenge}|بہت مزیدار ہے! {bahut mazedar hai}|بل دیجیے۔ {bill dijiye}

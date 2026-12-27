@@ -179,6 +179,29 @@ window.FUN_VOCAB(`
 לצחוק|웃다|אתה צוחק הרבה. {ata tzochek harbe}|당신은 많이 웃어요.|litzchok
 לשיר|노래하다|אני רוצה לשיר. {ani rotza lashir}|저는 노래하고 싶어요.|lashir
 תמיד|항상|אני תמיד שותה קפה. {ani tamid shota kafe}|저는 항상 커피를 마셔요.|tamid
+# day
+שישה|여섯|שישה ספרים {shisha sfarim}|책 여섯 권|shisha
+שבעה|일곱|שבעה ספרים {shiv'a sfarim}|책 일곱 권|shiv'a
+שמונה|여덟|שמונה ספרים {shmona sfarim}|책 여덟 권|shmona
+תשעה|아홉|תשעה ספרים {tish'a sfarim}|책 아홉 권|tish'a
+אף|코|האף שלי קר. {haaf sheli kar}|제 코가 차가워요.|af
+פה|입|תפתחו את הפה. {tiftechu et hape}|입을 벌리세요.|pe
+אוזן|귀|כואבת לי האוזן. {ko'evet li haozen}|귀가 아파요.|ozen
+נעליים|신발|הנעליים שלי חדשות. {hana'alayim sheli chadashot}|제 신발은 새것이에요.|na'alayim
+ימינה|오른쪽|פנו ימינה. {pnu yamina}|오른쪽으로 가세요.|yamina
+שמאלה|왼쪽|פנו שמאלה. {pnu smola}|왼쪽으로 가세요.|smola
+רכבת|기차|הרכבת מגיעה. {harakevet magi'a}|기차가 와요.|rakevet
+מטוס|비행기|המטוס גדול. {hamatos gadol}|비행기가 커요.|matos
+אי|섬|האי יפה. {hai yafe}|섬이 아름다워요.|i
+אביב|봄|האביב מגיע. {haaviv magi'a}|봄이 와요.|aviv
+סתיו|가을|הסתיו יפה. {hastav yafe}|가을은 아름다워요.|stav
+קצר|짧은|הסיפור קצר. {hasipur katzar}|이야기가 짧아요.|katzar
+כבד|무거운|התיק כבד. {hatik kaved}|가방이 무거워요.|kaved
+קליל|가벼운|התיק קליל. {hatik klil}|가방이 가벼워요.|klil
+לקרוא|읽다|אני רוצה לקרוא. {ani rotza likro}|저는 읽고 싶어요.|likro
+לכתוב|쓰다|אני רוצה לכתוב. {ani rotza lichtov}|저는 쓰고 싶어요.|lichtov
+לקנות|사다|אני רוצה לקנות ספר. {ani rotza liknot sefer}|저는 책을 사고 싶어요.|liknot
+לשמוע|듣다|אני רוצה לשמוע מוזיקה. {ani rotza lishmo'a muzika}|저는 음악을 듣고 싶어요.|lishmo'a
 `);
 window.FUN_TALK(`
 P קפה בבקשה. {kafe bevakasha}|כמה זה עולה? {kama ze ole}|אפשר לשלם בכרטיס? {efshar leshalem bekartis}|מה טעים פה? {ma ta'im po}|טעים מאוד! {ta'im meod}|חשבון בבקשה. {cheshbon bevakasha}

@@ -196,6 +196,27 @@ haraka|빨리|Treni inakwenda haraka.|기차가 빨리 가요.
 kucheka|웃다|Unacheka mara nyingi.|당신은 자주 웃어요.
 kuimba|노래하다|Ninataka kuimba.|저는 노래하고 싶어요.
 daima|항상|Ninakunywa kahawa daima.|저는 항상 커피를 마셔요.
+# day
+sita|여섯|vitabu sita|책 여섯 권
+saba|일곱|vitabu saba|책 일곱 권
+nane|여덟|vitabu vinane|책 여덟 권
+tisa|아홉|vitabu tisa|책 아홉 권
+pua|코|Pua yangu ni baridi.|제 코가 차가워요.
+mdomo|입|Fungua mdomo.|입을 벌리세요.
+sikio|귀|Sikio langu linauma.|귀가 아파요.
+viatu|신발|Viatu vyangu ni vipya.|제 신발은 새것이에요.
+simu|전화기|Simu yangu iko wapi?|제 전화기가 어디 있어요?
+kulia|오른쪽|Nenda kulia.|오른쪽으로 가세요.
+kushoto|왼쪽|Nenda kushoto.|왼쪽으로 가세요.
+treni|기차|Treni inakuja.|기차가 와요.
+kisiwa|섬|Kisiwa ni kizuri.|섬이 아름다워요.
+fupi|짧은|Hadithi ni fupi.|이야기가 짧아요.
+nzito|무거운|Mzigo ni mzito.|짐이 무거워요.
+nyepesi|가벼운|Mzigo ni mwepesi.|짐이 가벼워요.
+kusoma|읽다|Ninataka kusoma.|저는 읽고 싶어요.
+kuandika|쓰다|Ninataka kuandika.|저는 쓰고 싶어요.
+kununua|사다|Ninataka kununua kitabu.|저는 책을 사고 싶어요.
+kusikiliza|듣다|Ninataka kusikiliza muziki.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Naomba kahawa moja.|Ni bei gani?|Naweza kulipa kwa kadi?|Unapendekeza nini?|Tamu sana!|Naomba bili.

@@ -179,6 +179,31 @@ tardus|느린|Testudo tarda est.|거북이는 느려요.
 ridere|웃다|Saepe rides.|당신은 자주 웃어요.
 cantare|노래하다|Cantare volo.|저는 노래하고 싶어요.
 semper|항상|Semper caffeam bibo.|저는 항상 커피를 마셔요.
+# day
+sex|여섯|sex libri|책 여섯 권
+septem|일곱|septem libri|책 일곱 권
+octo|여덟|octo libri|책 여덟 권
+novem|아홉|novem libri|책 아홉 권
+nasus|코|Nasus meus frigidus est.|제 코가 차가워요.
+os|입|Aperi os.|입을 벌리세요.
+auris|귀|Auris mihi dolet.|귀가 아파요.
+calcei|신발|Calcei mei novi sunt.|제 신발은 새것이에요.
+telephonum|전화기|Ubi est telephonum meum?|제 전화기가 어디 있어요?
+dextra|오른쪽|I ad dextram.|오른쪽으로 가세요.
+sinistra|왼쪽|I ad sinistram.|왼쪽으로 가세요.
+hamaxostichus|기차|Hamaxostichus venit.|기차가 와요.
+aeroplanum|비행기|Aeroplanum magnum est.|비행기가 커요.
+insula|섬|Insula pulchra est.|섬이 아름다워요.
+ver|봄|Ver venit.|봄이 와요.
+autumnus|가을|Autumnus pulcher est.|가을은 아름다워요.
+brevis|짧은|Fabula brevis est.|이야기가 짧아요.
+gravis|무거운|Saccus gravis est.|가방이 무거워요.
+levis|가벼운|Saccus levis est.|가방이 가벼워요.
+esurio|배고프다|Esurio.|배고파요.
+legere|읽다|Legere volo.|저는 읽고 싶어요.
+scribere|쓰다|Scribere volo.|저는 쓰고 싶어요.
+emere|사다|Librum emere volo.|저는 책을 사고 싶어요.
+audire|듣다|Musicam audire volo.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Da mihi cafeam, quaeso.|Quanti constat?|Licetne charta solvere?|Quid hic bonum est?|Optime sapit!|Rationem, quaeso.

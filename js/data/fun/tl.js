@@ -186,6 +186,30 @@ mabagal|느린|Mabagal ang pagong.|거북이는 느려요.
 tumawa|웃다|Madalas kang tumawa.|당신은 자주 웃어요.
 kumanta|노래하다|Gusto kong kumanta.|저는 노래하고 싶어요.
 palagi|항상|Palagi akong umiinom ng kape.|저는 항상 커피를 마셔요.
+# day
+anim|여섯|anim na libro|책 여섯 권
+pito|일곱|pitong libro|책 일곱 권
+walo|여덟|walong libro|책 여덟 권
+siyam|아홉|siyam na libro|책 아홉 권
+ilong|코|Malamig ang ilong ko.|제 코가 차가워요.
+bibig|입|Buksan mo ang bibig mo.|입을 벌리세요.
+tainga|귀|Masakit ang tainga ko.|귀가 아파요.
+sapatos|신발|Bago ang sapatos ko.|제 신발은 새것이에요.
+telepono|전화기|Nasaan ang telepono ko?|제 전화기가 어디 있어요?
+kanan|오른쪽|Kumanan ka.|오른쪽으로 가세요.
+kaliwa|왼쪽|Kumaliwa ka.|왼쪽으로 가세요.
+tren|기차|Parating na ang tren.|기차가 와요.
+eroplano|비행기|Malaki ang eroplano.|비행기가 커요.
+isla|섬|Maganda ang isla.|섬이 아름다워요.
+tagsibol|봄|Parating na ang tagsibol.|봄이 와요.
+taglagas|가을|Maganda ang taglagas.|가을은 아름다워요.
+maikli|짧은|Maikli ang kuwento.|이야기가 짧아요.
+mabigat|무거운|Mabigat ang bag.|가방이 무거워요.
+magaan|가벼운|Magaan ang bag.|가방이 가벼워요.
+magbasa|읽다|Gusto kong magbasa.|저는 읽고 싶어요.
+magsulat|쓰다|Gusto kong magsulat.|저는 쓰고 싶어요.
+bumili|사다|Gusto kong bumili ng libro.|저는 책을 사고 싶어요.
+makinig|듣다|Gusto kong makinig ng musika.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Isang kape po.|Magkano po?|Puwede po bang card?|Ano po ang masarap dito?|Ang sarap!|Bill po.

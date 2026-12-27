@@ -180,6 +180,29 @@ window.FUN_VOCAB(`
 სიცილი|웃음|ხშირად იცინი. {khshirad itsini}|당신은 자주 웃어요.|sitsili
 სიმღერა|노래|სიმღერა მინდა. {simghera minda}|저는 노래하고 싶어요.|simghera
 ყოველთვის|항상|ყოველთვის ყავას ვსვამ. {qoveltvis qavas vsvam}|저는 항상 커피를 마셔요.|qoveltvis
+# day
+ექვსი|여섯|ექვსი წიგნი {ekvsi tsigni}|책 여섯 권|ekvsi
+შვიდი|일곱|შვიდი წიგნი {shvidi tsigni}|책 일곱 권|shvidi
+რვა|여덟|რვა წიგნი {rva tsigni}|책 여덟 권|rva
+ცხრა|아홉|ცხრა წიგნი {tskhra tsigni}|책 아홉 권|tskhra
+ცხვირი|코|ცხვირი ცივი მაქვს. {tskhviri tsivi makvs}|제 코가 차가워요.|tskhviri
+პირი|입|გააღეთ პირი. {gaaghet piri}|입을 벌리세요.|piri
+ყური|귀|ყური მტკივა. {quri mtkiva}|귀가 아파요.|quri
+ფეხსაცმელი|신발|ჩემი ფეხსაცმელი ახალია. {chemi pekhsatsmeli akhalia}|제 신발은 새것이에요.|pekhsatsmeli
+მარჯვნივ|오른쪽|წადით მარჯვნივ. {tsadit marjvniv}|오른쪽으로 가세요.|marjvniv
+მარცხნივ|왼쪽|წადით მარცხნივ. {tsadit martskhniv}|왼쪽으로 가세요.|martskhniv
+მატარებელი|기차|მატარებელი მოდის. {matarebeli modis}|기차가 와요.|matarebeli
+თვითმფრინავი|비행기|თვითმფრინავი დიდია. {tvitmprinavi didia}|비행기가 커요.|tvitmprinavi
+კუნძული|섬|კუნძული ლამაზია. {kundzuli lamazia}|섬이 아름다워요.|kundzuli
+გაზაფხული|봄|გაზაფხული მოდის. {gazapkhuli modis}|봄이 와요.|gazapkhuli
+შემოდგომა|가을|შემოდგომა ლამაზია. {shemodgoma lamazia}|가을은 아름다워요.|shemodgoma
+მოკლე|짧은|ამბავი მოკლეა. {ambavi moklea}|이야기가 짧아요.|mokle
+მძიმე|무거운|ჩანთა მძიმეა. {chanta mdzimea}|가방이 무거워요.|mdzime
+მსუბუქი|가벼운|ჩანთა მსუბუქია. {chanta msubukia}|가방이 가벼워요.|msubuki
+წაკითხვა|읽기|წიგნის წაკითხვა მინდა. {tsignis tsakitkhva minda}|책을 읽고 싶어요.|tsakitkhva
+დაწერა|쓰기|წერილის დაწერა მინდა. {tserilis datsera minda}|편지를 쓰고 싶어요.|datsera
+ყიდვა|사기|წიგნის ყიდვა მინდა. {tsignis qidva minda}|책을 사고 싶어요.|qidva
+მოსმენა|듣기|მუსიკის მოსმენა მინდა. {musikis mosmena minda}|음악을 듣고 싶어요.|mosmena
 `);
 window.FUN_TALK(`
 P ერთი ყავა, თუ შეიძლება. {erti qava, tu sheidzleba}|რა ღირს? {ra ghirs}|ბარათით შეიძლება? {baratit sheidzleba}|რას მირჩევთ? {ras mirchevt}|ძალიან გემრიელია! {dzalian gemrielia}|ანგარიში, თუ შეიძლება. {angarishi, tu sheidzleba}

@@ -184,6 +184,28 @@ alon|느린|Bulus iku alon.|거북이는 느려요.
 ngguyu|웃다|Kowe asring ngguyu.|당신은 자주 웃어요.
 nyanyi|노래하다|Aku arep nyanyi.|저는 노래하고 싶어요.
 tansah|항상|Aku tansah ngombe kopi.|저는 항상 커피를 마셔요.
+# day
+enem|여섯|enem buku|책 여섯 권
+pitu|일곱|pitu buku|책 일곱 권
+wolu|여덟|wolu buku|책 여덟 권
+sanga|아홉|sanga buku|책 아홉 권
+irung|코|Irungku adhem.|제 코가 차가워요.
+cangkem|입|Bukaken cangkemmu.|입을 벌리세요.
+kuping|귀|Kupingku lara.|귀가 아파요.
+sepatu|신발|Sepatuku anyar.|제 신발은 새것이에요.
+telpon|전화기|Telponku ana ngendi?|제 전화기가 어디 있어요?
+tengen|오른쪽|Menggok nengen.|오른쪽으로 가세요.
+kiwa|왼쪽|Menggok ngiwa.|왼쪽으로 가세요.
+sepur|기차|Sepure teka.|기차가 와요.
+montor mabur|비행기|Montor mabure gedhe.|비행기가 커요.
+pulo|섬|Pulone apik.|섬이 아름다워요.
+cendhak|짧은|Critane cendhak.|이야기가 짧아요.
+abot|무거운|Tase abot.|가방이 무거워요.
+entheng|가벼운|Tase entheng.|가방이 가벼워요.
+maca|읽다|Aku arep maca.|저는 읽고 싶어요.
+nulis|쓰다|Aku arep nulis.|저는 쓰고 싶어요.
+tuku|사다|Aku arep tuku buku.|저는 책을 사고 싶어요.
+ngrungokake|듣다|Aku arep ngrungokake musik.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Kopi setunggal, nggih.|Pinten regine?|Saged mbayar ngangge kertu?|Ingkang eca punapa?|Enak tenan!|Nyuwun nota, nggih.

@@ -210,6 +210,30 @@ yavaş|느린|Kaplumbağa yavaştır.|거북이는 느려요.
 gülmek|웃다|Sık sık gülüyorsun.|당신은 자주 웃어요.
 şarkı söylemek|노래하다|Şarkı söylemek istiyorum.|저는 노래하고 싶어요.
 her zaman|항상|Her zaman kahve içerim.|저는 항상 커피를 마셔요.
+# day
+altı|여섯|altı kitap|책 여섯 권
+yedi|일곱|yedi kitap|책 일곱 권
+sekiz|여덟|sekiz kitap|책 여덟 권
+dokuz|아홉|dokuz kitap|책 아홉 권
+burun|코|Burnum soğuk.|제 코가 차가워요.
+ağız|입|Ağzınızı açın.|입을 벌리세요.
+kulak|귀|Kulağım ağrıyor.|귀가 아파요.
+ayakkabı|신발|Ayakkabılarım yeni.|제 신발은 새것이에요.
+telefon|전화기|Telefonum nerede?|제 전화기가 어디 있어요?
+sağ|오른쪽|Sağa gidin.|오른쪽으로 가세요.
+sol|왼쪽|Sola gidin.|왼쪽으로 가세요.
+tren|기차|Tren geliyor.|기차가 와요.
+uçak|비행기|Uçak büyük.|비행기가 커요.
+ada|섬|Ada çok güzel.|섬이 아름다워요.
+ilkbahar|봄|İlkbahar geliyor.|봄이 와요.
+sonbahar|가을|Sonbahar güzeldir.|가을은 아름다워요.
+kısa|짧은|Hikâye kısa.|이야기가 짧아요.
+ağır|무거운|Çanta ağır.|가방이 무거워요.
+hafif|가벼운|Çanta hafif.|가방이 가벼워요.
+okumak|읽다|Okumak istiyorum.|저는 읽고 싶어요.
+yazmak|쓰다|Yazmak istiyorum.|저는 쓰고 싶어요.
+satın almak|사다|Bir kitap satın almak istiyorum.|저는 책을 사고 싶어요.
+dinlemek|듣다|Müzik dinlemek istiyorum.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Bir kahve, lütfen.|Ne kadar?|Kart geçiyor mu?|Ne tavsiye edersiniz?|Çok lezzetli!|Hesap, lütfen.

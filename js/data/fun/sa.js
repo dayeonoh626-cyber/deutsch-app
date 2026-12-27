@@ -175,6 +175,28 @@ window.FUN_VOCAB(`
 हसति|웃다|त्वं बहुधा हससि। {tvam bahudha hasasi}|당신은 자주 웃어요.|hasati
 गायति|노래하다|अहं गातुम् इच्छामि। {aham gatum ichchhami}|저는 노래하고 싶어요.|gayati
 सर्वदा|항상|अहं सर्वदा जलं पिबामि। {aham sarvada jalam pibami}|저는 항상 물을 마셔요.|sarvada
+# day
+षट्|여섯|षट् पुस्तकानि {shat pustakani}|책 여섯 권|shat
+सप्त|일곱|सप्त पुस्तकानि {sapta pustakani}|책 일곱 권|sapta
+अष्ट|여덟|अष्ट पुस्तकानि {ashta pustakani}|책 여덟 권|ashta
+नव|아홉|नव पुस्तकानि {nava pustakani}|책 아홉 권|nava
+नासिका|코|मम नासिका शीतला अस्ति। {mama nasika shitala asti}|제 코가 차가워요.|nasika
+मुखम्|입|मुखम् उद्घाटय। {mukham udghataya}|입을 벌리세요.|mukham
+कर्णः|귀|मम कर्णे वेदना अस्ति। {mama karne vedana asti}|귀가 아파요.|karnah
+पादुका|신발|मम पादुका नवा अस्ति। {mama paduka nava asti}|제 신발은 새것이에요.|paduka
+दक्षिणतः|오른쪽|दक्षिणतः गच्छतु। {dakshinatah gachchhatu}|오른쪽으로 가세요.|dakshinatah
+वामतः|왼쪽|वामतः गच्छतु। {vamatah gachchhatu}|왼쪽으로 가세요.|vamatah
+रेलयानम्|기차|रेलयानम् आगच्छति। {relayanam agachchhati}|기차가 와요.|relayanam
+विमानम्|비행기|विमानं विशालम् अस्ति। {vimanam vishalam asti}|비행기가 커요.|vimanam
+द्वीपः|섬|द्वीपः सुन्दरः अस्ति। {dvipah sundarah asti}|섬이 아름다워요.|dvipah
+वसन्तः|봄|वसन्तः आगच्छति। {vasantah agachchhati}|봄이 와요.|vasantah
+शरद्|가을|शरद् सुन्दरी अस्ति। {sharad sundari asti}|가을은 아름다워요.|sharad
+ह्रस्वः|짧은|दण्डः ह्रस्वः अस्ति। {dandah hrasvah asti}|막대기가 짧아요.|hrasvah
+बुभुक्षा|배고픔|मम बुभुक्षा अस्ति। {mama bubhuksha asti}|저는 배고파요.|bubhuksha
+पठति|읽다|अहं पठितुम् इच्छामि। {aham pathitum ichchhami}|저는 읽고 싶어요.|pathati
+लिखति|쓰다|अहं लेखितुम् इच्छामि। {aham lekhitum ichchhami}|저는 쓰고 싶어요.|likhati
+क्रीणाति|사다|अहं पुस्तकं क्रेतुम् इच्छामि। {aham pustakam kretum ichchhami}|저는 책을 사고 싶어요.|krinati
+शृणोति|듣다|अहं सङ्गीतं श्रोतुम् इच्छामि। {aham sangitam shrotum ichchhami}|저는 음악을 듣고 싶어요.|shrinoti
 `);
 window.FUN_TALK(`
 P कृपया काफीं ददातु। {kripaya kaphim dadatu}|मूल्यं कियत्? {mulyam kiyat}|पत्रेण दातुं शक्यते वा? {patrena datum shakyate va}|अत्र किम् उत्तमम्? {atra kim uttamam}|अति मधुरम्! {ati madhuram}|कृपया मूल्यपत्रं ददातु। {kripaya mulyapatram dadatu}

@@ -213,6 +213,29 @@ langsom|느린|Skildpadden er langsom.|거북이는 느려요.
 grine|웃다|Du griner tit.|당신은 자주 웃어요.
 synge|노래하다|Jeg vil synge.|저는 노래하고 싶어요.
 altid|항상|Jeg drikker altid kaffe.|저는 항상 커피를 마셔요.
+# day
+seks|여섯|seks bøger|책 여섯 권
+syv|일곱|syv bøger|책 일곱 권
+otte|여덟|otte bøger|책 여덟 권
+ni|아홉|ni bøger|책 아홉 권
+næse|코|Min næse er kold.|제 코가 차가워요.
+mund|입|Åbn munden.|입을 벌리세요.
+øre|귀|Jeg har ondt i øret.|귀가 아파요.
+sko|신발|Mine sko er nye.|제 신발은 새것이에요.
+telefon|전화기|Hvor er min telefon?|제 전화기가 어디 있어요?
+højre|오른쪽|Gå til højre.|오른쪽으로 가세요.
+venstre|왼쪽|Gå til venstre.|왼쪽으로 가세요.
+tog|기차|Toget kommer.|기차가 와요.
+fly|비행기|Flyet er stort.|비행기가 커요.
+ø|섬|Øen er smuk.|섬이 아름다워요.
+forår|봄|Foråret kommer.|봄이 와요.
+efterår|가을|Efteråret er smukt.|가을은 아름다워요.
+kort|짧은|Historien er kort.|이야기가 짧아요.
+tung|무거운|Tasken er tung.|가방이 무거워요.
+læse|읽다|Jeg vil gerne læse.|저는 읽고 싶어요.
+skrive|쓰다|Jeg vil gerne skrive.|저는 쓰고 싶어요.
+købe|사다|Jeg vil gerne købe en bog.|저는 책을 사고 싶어요.
+lytte|듣다|Jeg vil gerne lytte til musik.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P En kaffe, tak.|Hvad koster det?|Kan jeg betale med kort?|Hvad kan du anbefale?|Det smager rigtig godt!|Må jeg bede om regningen?

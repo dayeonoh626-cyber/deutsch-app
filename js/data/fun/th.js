@@ -185,6 +185,30 @@ window.FUN_VOCAB(`
 หัวเราะ|웃다|คุณหัวเราะบ่อย {khun huaro boi}|당신은 자주 웃어요.|huaro
 ร้องเพลง|노래하다|ฉันอยากร้องเพลง {chan yak rong phleng}|저는 노래하고 싶어요.|rong phleng
 เสมอ|항상|ฉันดื่มกาแฟเสมอ {chan duem kafae samoe}|저는 항상 커피를 마셔요.|samoe
+# day
+หก|여섯|หนังสือหกเล่ม {nangsue hok lem}|책 여섯 권|hok
+เจ็ด|일곱|หนังสือเจ็ดเล่ม {nangsue chet lem}|책 일곱 권|chet
+แปด|여덟|หนังสือแปดเล่ม {nangsue paet lem}|책 여덟 권|paet
+เก้า|아홉|หนังสือเก้าเล่ม {nangsue kao lem}|책 아홉 권|kao
+จมูก|코|จมูกฉันเย็น {chamuk chan yen}|제 코가 차가워요.|chamuk
+ปาก|입|อ้าปากหน่อย {a pak noi}|입을 벌리세요.|pak
+หู|귀|ฉันเจ็บหู {chan chep hu}|귀가 아파요.|hu
+รองเท้า|신발|รองเท้าฉันใหม่ {rongthao chan mai}|제 신발은 새것이에요.|rongthao
+โทรศัพท์|전화기|โทรศัพท์ฉันอยู่ไหน {thorasap chan yu nai}|제 전화기가 어디 있어요?|thorasap
+ขวา|오른쪽|เลี้ยวขวา {liao khwa}|오른쪽으로 도세요.|khwa
+ซ้าย|왼쪽|เลี้ยวซ้าย {liao sai}|왼쪽으로 도세요.|sai
+รถไฟ|기차|รถไฟมาแล้ว {rotfai ma laeo}|기차가 왔어요.|rotfai
+เครื่องบิน|비행기|เครื่องบินใหญ่ {khrueang bin yai}|비행기가 커요.|khrueang bin
+เกาะ|섬|เกาะสวย {ko suai}|섬이 아름다워요.|ko
+ฤดูใบไม้ผลิ|봄|ฤดูใบไม้ผลิมาแล้ว {ruedu baimai phli ma laeo}|봄이 왔어요.|ruedu baimai phli
+ฤดูใบไม้ร่วง|가을|ฤดูใบไม้ร่วงสวย {ruedu baimai ruang suai}|가을은 아름다워요.|ruedu baimai ruang
+สั้น|짧은|เรื่องสั้น {rueang san}|이야기가 짧아요.|san
+หนัก|무거운|กระเป๋าหนัก {krapao nak}|가방이 무거워요.|nak
+เบา|가벼운|กระเป๋าเบา {krapao bao}|가방이 가벼워요.|bao
+อ่าน|읽다|ฉันอยากอ่านหนังสือ {chan yak an nangsue}|저는 책을 읽고 싶어요.|an
+เขียน|쓰다|ฉันอยากเขียน {chan yak khian}|저는 쓰고 싶어요.|khian
+ซื้อ|사다|ฉันอยากซื้อหนังสือ {chan yak sue nangsue}|저는 책을 사고 싶어요.|sue
+ฟัง|듣다|ฉันอยากฟังเพลง {chan yak fang phleng}|저는 노래를 듣고 싶어요.|fang
 `);
 window.FUN_TALK(`
 P ขอกาแฟหนึ่งแก้ว {kho kafae nueng kaeo}|เท่าไรคะ {thao rai kha}|จ่ายด้วยบัตรได้ไหม {chai duai bat dai mai}|มีอะไรแนะนำไหม {mi arai naenam mai}|อร่อยมาก! {aroi mak}|เก็บเงินด้วย {kep ngoen duai}

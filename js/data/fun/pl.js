@@ -214,6 +214,30 @@ powolny|느린|Żółw jest powolny.|거북이는 느려요.
 śmiać się|웃다|Często się śmiejesz.|당신은 자주 웃어요.
 śpiewać|노래하다|Chcę śpiewać.|저는 노래하고 싶어요.
 zawsze|항상|Zawsze piję kawę.|저는 항상 커피를 마셔요.
+# day
+sześć|여섯|sześć książek|책 여섯 권
+siedem|일곱|siedem książek|책 일곱 권
+osiem|여덟|osiem książek|책 여덟 권
+dziewięć|아홉|dziewięć książek|책 아홉 권
+nos|코|Mam zimny nos.|제 코가 차가워요.
+usta|입|Proszę otworzyć usta.|입을 벌리세요.
+ucho|귀|Boli mnie ucho.|귀가 아파요.
+buty|신발|Moje buty są nowe.|제 신발은 새것이에요.
+telefon|전화기|Gdzie jest mój telefon?|제 전화기가 어디 있어요?
+prawo|오른쪽|Proszę iść w prawo.|오른쪽으로 가세요.
+lewo|왼쪽|Proszę iść w lewo.|왼쪽으로 가세요.
+pociąg|기차|Pociąg jedzie.|기차가 와요.
+samolot|비행기|Samolot jest duży.|비행기가 커요.
+wyspa|섬|Wyspa jest piękna.|섬이 아름다워요.
+wiosna|봄|Idzie wiosna.|봄이 와요.
+jesień|가을|Jesień jest piękna.|가을은 아름다워요.
+krótki|짧은|Opowieść jest krótka.|이야기가 짧아요.
+ciężki|무거운|Torba jest ciężka.|가방이 무거워요.
+lekki|가벼운|Torba jest lekka.|가방이 가벼워요.
+czytać|읽다|Chcę czytać.|저는 읽고 싶어요.
+pisać|쓰다|Chcę pisać.|저는 쓰고 싶어요.
+kupić|사다|Chcę kupić książkę.|저는 책을 사고 싶어요.
+słuchać|듣다|Chcę słuchać muzyki.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Poproszę kawę.|Ile to kosztuje?|Czy można zapłacić kartą?|Co pan poleca?|Pyszne!|Poproszę rachunek.

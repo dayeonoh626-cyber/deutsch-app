@@ -180,6 +180,29 @@ sekin|느리게|Toshbaqa sekin yuradi.|거북이가 느리게 걸어요.
 kulmoq|웃다|Siz tez-tez kulasiz.|당신은 자주 웃어요.
 qo'shiq aytmoq|노래하다|Men qo'shiq aytmoqchiman.|저는 노래하고 싶어요.
 doim|항상|Men doim qahva ichaman.|저는 항상 커피를 마셔요.
+# day
+olti|여섯|oltita kitob|책 여섯 권
+yetti|일곱|yettita kitob|책 일곱 권
+sakkiz|여덟|sakkizta kitob|책 여덟 권
+to'qqiz|아홉|to'qqizta kitob|책 아홉 권
+burun|코|Burnim sovuq.|제 코가 차가워요.
+og'iz|입|Og'zingizni oching.|입을 벌리세요.
+quloq|귀|Qulog'im og'riyapti.|귀가 아파요.
+poyabzal|신발|Poyabzalim yangi.|제 신발은 새것이에요.
+o'ng|오른쪽|O'ngga yuring.|오른쪽으로 가세요.
+chap|왼쪽|Chapga yuring.|왼쪽으로 가세요.
+poyezd|기차|Poyezd kelyapti.|기차가 와요.
+samolyot|비행기|Samolyot katta.|비행기가 커요.
+orol|섬|Orol chiroyli.|섬이 아름다워요.
+bahor|봄|Bahor kelyapti.|봄이 와요.
+kuz|가을|Kuz chiroyli.|가을은 아름다워요.
+qisqa|짧은|Hikoya qisqa.|이야기가 짧아요.
+og'ir|무거운|Sumka og'ir.|가방이 무거워요.
+yengil|가벼운|Sumka yengil.|가방이 가벼워요.
+o'qimoq|읽다|Men o'qimoqchiman.|저는 읽고 싶어요.
+yozmoq|쓰다|Men yozmoqchiman.|저는 쓰고 싶어요.
+sotib olmoq|사다|Men kitob sotib olmoqchiman.|저는 책을 사고 싶어요.
+tinglamoq|듣다|Men musiqa tinglamoqchiman.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Bitta kofe, iltimos.|Qancha turadi?|Karta bilan to'lasam bo'ladimi?|Nima mazali?|Juda mazali!|Hisobni bering, iltimos.

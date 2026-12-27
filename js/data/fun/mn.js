@@ -177,6 +177,30 @@ window.FUN_VOCAB(`
 инээх|웃다|Чи байнга инээдэг. {chi bainga ineedeg}|당신은 자주 웃어요.|ineekh
 дуулах|노래하다|Би дуулмаар байна. {bi duulmaar baina}|저는 노래하고 싶어요.|duulakh
 үргэлж|항상|Би үргэлж кофе уудаг. {bi ürgelj kofe uudag}|저는 항상 커피를 마셔요.|ürgelj
+# day
+зургаа|여섯|зургаан ном {zurgaan nom}|책 여섯 권|zurgaa
+долоо|일곱|долоон ном {doloon nom}|책 일곱 권|doloo
+найм|여덟|найман ном {naiman nom}|책 여덟 권|naim
+ес|아홉|есөн ном {yösön nom}|책 아홉 권|yös
+хамар|코|Миний хамар даарч байна. {minii khamar daarch baina}|제 코가 시려요.|khamar
+ам|입|Амаа ангайна уу. {amaa angaina uu}|입을 벌리세요.|am
+чих|귀|Миний чих өвдөж байна. {minii chikh övdöj baina}|귀가 아파요.|chikh
+гутал|신발|Миний гутал шинэ. {minii gutal shine}|제 신발은 새것이에요.|gutal
+баруун|오른쪽|Баруун тийш эргээрэй. {baruun tiish ergeerei}|오른쪽으로 가세요.|baruun
+зүүн|왼쪽|Зүүн тийш эргээрэй. {züün tiish ergeerei}|왼쪽으로 가세요.|züün
+галт тэрэг|기차|Галт тэрэг ирж байна. {galt tereg irj baina}|기차가 와요.|galt tereg
+онгоц|비행기|Онгоц том. {ongots tom}|비행기가 커요.|ongots
+арал|섬|Арал үзэсгэлэнтэй. {aral üzesgelentei}|섬이 아름다워요.|aral
+хавар|봄|Хавар болж байна. {khavar bolj baina}|봄이 와요.|khavar
+намар|가을|Намар үзэсгэлэнтэй. {namar üzesgelentei}|가을은 아름다워요.|namar
+богино|짧은|Түүх богино. {tüükh bogino}|이야기가 짧아요.|bogino
+хүнд|무거운|Цүнх хүнд. {tsünkh khünd}|가방이 무거워요.|khünd
+хөнгөн|가벼운|Цүнх хөнгөн. {tsünkh khöngön}|가방이 가벼워요.|khöngön
+өлсөх|배고프다|Би өлсөж байна. {bi ölsöj baina}|저는 배고파요.|ölsökh
+унших|읽다|Би ном уншмаар байна. {bi nom unshmaar baina}|저는 책을 읽고 싶어요.|unshikh
+бичих|쓰다|Би бичмээр байна. {bi bichmeer baina}|저는 쓰고 싶어요.|bichikh
+худалдаж авах|사다|Би ном худалдаж авмаар байна. {bi nom khudaldaj avmaar baina}|저는 책을 사고 싶어요.|khudaldaj avakh
+сонсох|듣다|Би хөгжим сонсмоор байна. {bi khögjim sonsmoor baina}|저는 음악을 듣고 싶어요.|sonsokh
 `);
 window.FUN_TALK(`
 P Нэг кофе өгөөч. {neg kofe ögööch}|Энэ ямар үнэтэй вэ? {ene yamar ünetei ve}|Картаар төлж болох уу? {kartaar tölj bolokh uu}|Юу амттай вэ? {yuu amttai ve}|Маш амттай байна! {mash amttai baina}|Тооцоогоо хийе. {tootsoogoo khiiye}

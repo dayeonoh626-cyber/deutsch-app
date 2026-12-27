@@ -182,6 +182,29 @@ pōturi|느린|He pōturi te honu.|거북이는 느려요.
 ngāwari|쉬운|He ngāwari tēnei.|이것은 쉬워요.
 kata|웃다|He rite tonu tō kata.|당신은 자주 웃어요.
 waiata|노래하다|Kei te hiahia au ki te waiata.|저는 노래하고 싶어요.
+# day
+ono|여섯|e ono ngā pukapuka|책 여섯 권
+whitu|일곱|e whitu ngā pukapuka|책 일곱 권
+waru|여덟|e waru ngā pukapuka|책 여덟 권
+iwa|아홉|e iwa ngā pukapuka|책 아홉 권
+ihu|코|He makariri taku ihu.|제 코가 차가워요.
+waha|입|Huakina tō waha.|입을 벌리세요.
+taringa|귀|Kei te mamae taku taringa.|귀가 아파요.
+hū|신발|He hou aku hū.|제 신발은 새것이에요.
+waea|전화기|Kei hea taku waea?|제 전화기가 어디 있어요?
+matau|오른쪽|Haere ki te taha matau.|오른쪽으로 가세요.
+mauī|왼쪽|Haere ki te taha mauī.|왼쪽으로 가세요.
+tereina|기차|Kei te haere mai te tereina.|기차가 와요.
+waka rererangi|비행기|He nui te waka rererangi.|비행기가 커요.
+motu|섬|He ātaahua te motu.|섬이 아름다워요.
+kōanga|봄|Kei te tata mai te kōanga.|봄이 와요.
+ngahuru|가을|He ātaahua te ngahuru.|가을은 아름다워요.
+poto|짧은|He poto te kōrero.|이야기가 짧아요.
+taumaha|무거운|He taumaha te pēke.|가방이 무거워요.
+pānui|읽다|Kei te hiahia au ki te pānui.|저는 읽고 싶어요.
+tuhi|쓰다|Kei te hiahia au ki te tuhi.|저는 쓰고 싶어요.
+hoko|사다|Kei te hiahia au ki te hoko pukapuka.|저는 책을 사고 싶어요.
+whakarongo|듣다|Kei te hiahia au ki te whakarongo ki te puoro.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P He kawhe māku.|He aha te utu?|Ka taea te utu mā te kāri?|He aha te kai pai i konei?|He tino reka!|Homai te pire.

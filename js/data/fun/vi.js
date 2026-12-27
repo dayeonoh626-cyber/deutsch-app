@@ -202,6 +202,30 @@ chậm|느린|Con rùa chậm.|거북이는 느려요.
 cười|웃다|Bạn hay cười.|당신은 자주 웃어요.
 hát|노래하다|Tôi muốn hát.|저는 노래하고 싶어요.
 luôn luôn|항상|Tôi luôn luôn uống cà phê.|저는 항상 커피를 마셔요.
+# day
+sáu|여섯|sáu quyển sách|책 여섯 권
+bảy|일곱|bảy quyển sách|책 일곱 권
+tám|여덟|tám quyển sách|책 여덟 권
+chín|아홉|chín quyển sách|책 아홉 권
+mũi|코|Mũi tôi lạnh.|제 코가 차가워요.
+miệng|입|Hãy mở miệng ra.|입을 벌리세요.
+tai|귀|Tôi bị đau tai.|저는 귀가 아파요.
+giày|신발|Giày của tôi mới.|제 신발은 새것이에요.
+điện thoại|전화기|Điện thoại của tôi ở đâu?|제 전화기가 어디 있어요?
+bên phải|오른쪽|Đi sang bên phải.|오른쪽으로 가세요.
+bên trái|왼쪽|Đi sang bên trái.|왼쪽으로 가세요.
+tàu hỏa|기차|Tàu hỏa đang đến.|기차가 와요.
+máy bay|비행기|Máy bay rất to.|비행기가 커요.
+đảo|섬|Hòn đảo đẹp.|섬이 아름다워요.
+mùa xuân|봄|Mùa xuân đang đến.|봄이 와요.
+mùa thu|가을|Mùa thu rất đẹp.|가을은 아름다워요.
+ngắn|짧은|Câu chuyện ngắn.|이야기가 짧아요.
+nặng|무거운|Cái túi nặng.|가방이 무거워요.
+nhẹ|가벼운|Cái túi nhẹ.|가방이 가벼워요.
+đọc|읽다|Tôi muốn đọc.|저는 읽고 싶어요.
+viết|쓰다|Tôi muốn viết.|저는 쓰고 싶어요.
+mua|사다|Tôi muốn mua một quyển sách.|저는 책을 사고 싶어요.
+nghe|듣다|Tôi muốn nghe nhạc.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Cho tôi một ly cà phê.|Bao nhiêu tiền?|Trả bằng thẻ được không?|Ở đây có gì ngon?|Ngon quá!|Tính tiền nhé.

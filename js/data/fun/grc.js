@@ -173,6 +173,28 @@ window.FUN_VOCAB(`
 γελάω|웃다|πολλάκις γελᾷς. {pollakis gelais}|당신은 자주 웃어요.|gelao
 ᾄδω|노래하다|ᾄδειν βούλομαι. {aidein boulomai}|저는 노래하고 싶어요.|aido
 ἀεί|항상|ἀεὶ ὕδωρ πίνω. {aei hudor pino}|저는 항상 물을 마셔요.|aei
+# day
+ἕξ|여섯|ἓξ βιβλία {hex biblia}|책 여섯 권|hex
+ἑπτά|일곱|ἑπτὰ βιβλία {hepta biblia}|책 일곱 권|hepta
+ὀκτώ|여덟|ὀκτὼ βιβλία {okto biblia}|책 여덟 권|okto
+ἐννέα|아홉|ἐννέα βιβλία {ennea biblia}|책 아홉 권|ennea
+ῥίς|코|ἡ ῥὶς ψυχρά ἐστιν. {he rhis psuchra estin}|제 코가 차가워요.|rhis
+στόμα|입|ἄνοιξον τὸ στόμα. {anoixon to stoma}|입을 벌리세요.|stoma
+οὖς|귀|τὸ οὖς ἀλγῶ. {to ous algo}|귀가 아파요.|ous
+ὑποδήματα|신발|τὰ ὑποδήματά μου καινά ἐστιν. {ta hupodemata mou kaina estin}|제 신발은 새것이에요.|hupodemata
+δεξιά|오른쪽|ἐπὶ δεξιὰ ἴθι. {epi dexia ithi}|오른쪽으로 가세요.|dexia
+ἀριστερά|왼쪽|ἐπ' ἀριστερὰ ἴθι. {ep' aristera ithi}|왼쪽으로 가세요.|aristera
+νῆσος|섬|ἡ νῆσος καλή ἐστιν. {he nesos kale estin}|섬이 아름다워요.|nesos
+ἔαρ|봄|τὸ ἔαρ ἔρχεται. {to ear erchetai}|봄이 와요.|ear
+μετόπωρον|가을|τὸ μετόπωρον καλόν ἐστιν. {to metoporon kalon estin}|가을은 아름다워요.|metoporon
+βραχύς|짧은|ὁ λόγος βραχύς ἐστιν. {ho logos brachus estin}|이야기가 짧아요.|brachus
+βαρύς|무거운|ὁ λίθος βαρύς ἐστιν. {ho lithos barus estin}|돌이 무거워요.|barus
+κοῦφος|가벼운|τὸ πτερὸν κοῦφόν ἐστιν. {to pteron kouphon estin}|깃털이 가벼워요.|kouphos
+πεινάω|배고프다|πεινῶ. {peino}|배고파요.|peinao
+ἀναγιγνώσκω|읽다|ἀναγνῶναι βούλομαι. {anagnonai boulomai}|저는 읽고 싶어요.|anagignosko
+γράφω|쓰다|γράφειν βούλομαι. {graphein boulomai}|저는 쓰고 싶어요.|grapho
+ὠνέομαι|사다|βιβλίον πρίασθαι βούλομαι. {biblion priasthai boulomai}|저는 책을 사고 싶어요.|oneomai
+ἀκούω|듣다|μουσικῆς ἀκούειν βούλομαι. {mousikes akouein boulomai}|저는 음악을 듣고 싶어요.|akouo
 `);
 window.FUN_TALK(`
 P οἶνον δός μοι. {oinon dos moi}|πόσου ἐστίν; {posou estin}|τί ἐστι τοῦτο; {ti esti touto}|τί ἀγαθόν ἐστιν ἐνθάδε; {ti agathon estin enthade}|ἡδύ ἐστιν! {hedu estin}|ἅλις. {halis}

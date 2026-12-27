@@ -184,6 +184,29 @@ lento|느린|A tartaruga é lenta.|거북이는 느려요.
 rir|웃다|Tu ris muitas vezes.|당신은 자주 웃어요.
 cantar|노래하다|Quero cantar.|저는 노래하고 싶어요.
 sempre|항상|Bebo sempre café.|저는 항상 커피를 마셔요.
+# day
+seis|여섯|seis livros|책 여섯 권
+sete|일곱|sete livros|책 일곱 권
+oito|여덟|oito livros|책 여덟 권
+nove|아홉|nove livros|책 아홉 권
+nariz|코|Tenho o nariz frio.|제 코가 차가워요.
+boca|입|Abra a boca.|입을 벌리세요.
+ouvido|귀|Dói-me o ouvido.|귀가 아파요.
+sapatos|신발|Os meus sapatos são novos.|제 신발은 새것이에요.
+direita|오른쪽|Vá para a direita.|오른쪽으로 가세요.
+esquerda|왼쪽|Vá para a esquerda.|왼쪽으로 가세요.
+comboio|기차|O comboio vem aí.|기차가 와요.
+avião|비행기|O avião é grande.|비행기가 커요.
+ilha|섬|A ilha é bonita.|섬이 아름다워요.
+primavera|봄|A primavera está a chegar.|봄이 와요.
+outono|가을|O outono é bonito.|가을은 아름다워요.
+curto|짧은|O conto é curto.|이야기가 짧아요.
+pesado|무거운|A mala é pesada.|가방이 무거워요.
+leve|가벼운|A mala é leve.|가방이 가벼워요.
+ler|읽다|Quero ler.|저는 읽고 싶어요.
+escrever|쓰다|Quero escrever.|저는 쓰고 싶어요.
+comprar|사다|Quero comprar um livro.|저는 책을 사고 싶어요.
+ouvir|듣다|Quero ouvir música.|저는 음악을 듣고 싶어요.
 `);
 window.FUN_TALK(`
 P Um café, por favor.|Quanto custa?|Posso pagar com cartão?|O que recomenda?|Que delícia!|A conta, por favor.
