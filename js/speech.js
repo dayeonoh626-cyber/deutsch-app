@@ -25,7 +25,7 @@ window.Speech = (function () {
     return [...voices].sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
   }
   // 애플 무료 고품질 음성(아이폰·맥: 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성에서 '향상됨/프리미엄' 내려받기)
-  const GOOD = { de: /anna|petra|helena|markus|yannick|martin|viktor|sandra/i, fr: /am[ée]lie|audrey|aur[ée]lie|thomas|marie|jacques|daniel/i, hu: /t[üu]nde|mariska/i, pl: /zosia|krzysztof|ewa/i };
+  const GOOD = { de: /anna|petra|helena|markus|yannick|martin|viktor|sandra/i, fr: /am[ée]lie|audrey|aur[ée]lie|thomas|marie|jacques|daniel/i, hu: /t[üu]nde|mariska/i, es: /m[óo]nica|marisol|jorge/i, ru: /milena|katya|yuri/i, ja: /kyoko|o-?ren|hattori|otoya/i, zh: /ting-?ting|li-?li|yu-?shu|han\b/i, ar: /maged|majed|laila|tarik/i, pl: /zosia|krzysztof|ewa/i };
   const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|junior|ralph|fred|kathy/i;
   function voiceScore(v) {
     const id = (v.name + " " + (v.voiceURI || "")).toLowerCase();
@@ -36,7 +36,8 @@ window.Speech = (function () {
     if (/google/.test(id)) s += 15;
     if ((GOOD[LG.code] || /$^/).test(v.name)) s += 12;
     if (new RegExp(LG.tts, "i").test(v.lang)) s += 5;
-    if (NOVELTY.test(v.name)) s -= 80;
+    if (NOVELTY.test(v.name) || /eloquence/.test(id)) s -= 80;
+    if (/super-?compact|espeak/.test(id)) s -= 20; // 가장 로봇 같은 목소리
     // 중국어: 광둥어(홍콩)·대만 음성보다 표준 중국어(zh-CN)를 먼저
     if (LG.code === "zh" && /hk|yue|tw|hant/i.test(v.lang + " " + v.name)) s -= 50;
     return s;
@@ -379,19 +380,33 @@ window.Speech = (function () {
     if (LG.code === "zh" && opts.lang && opts.lang.toLowerCase() !== LG.tts.toLowerCase()) return deviceSpeak(text, opts, btn);
     opts = Object.assign({}, opts, { _text: text });
     if (useRecorded && recorded.has(h)) return playUrl(LG.audio + h + ".mp3", opts, btn);
+    const clean = sayable(text, opts.lang), h2 = hashText(clean);
+    if (useRecorded && h2 !== h && recorded.has(h2)) return playUrl(LG.audio + h2 + ".mp3", opts, btn);
     if (useRecorded && fishKey() && !opts.device) {
       const token = (speakToken = {});
-      return fishUrl(text)
+      return fishUrl(clean)
         .then((url) => (token === speakToken ? playUrl(url, opts, btn) : null))
         .catch(() => (token === speakToken ? deviceSpeak(text, opts, btn) : null));
     }
     return deviceSpeak(text, opts, btn);
   }
+  /* 소리로 읽을 말만 남겨요: (m)·(f pl) 같은 성 표시, 뜻을 가르는 괄호, qn·+ inf. 같은 약어, 〜·…·이모지는 읽지 않아요 */
+  function sayable(text, lang) {
+    const c = String(lang || LG.code).slice(0, 2).toLowerCase();
+    let t = String(text);
+    t = t.replace(/\s*[(（]\s*(?:m|f|n|mpl|fpl|pl|m\/f|f\/m|[mf]\.? ?pl)\.?\s*[)）]/gi, "");
+    if (c === "de") t = t.replace(/\s*\([A-ZÄÖÜ][^)]*\)\s*$/, "");
+    if (c === "hu" || c === "zh" || c === "ja") t = t.replace(/\s*[(（][^)）]*[)）]\s*/g, " ");
+    if (c === "fr") t = t.replace(/(^|[^\p{L}])(?:qqn|qn)(?!\p{L})/gu, "$1quelqu'un").replace(/(^|[^\p{L}])(?:qqch|qc)(?!\p{L})/gu, "$1quelque chose");
+    if (c === "es") t = t.replace(/\s*\(?\+ ?(?:inf\.?|gerundio|tiempo)\)?/g, "").replace(/\s*\((?:hay|de colores)\)/g, "");
+    t = t.replace(/[〜～~]/g, "").replace(/\s+\/\s+/g, ", ").replace(/[()（）]/g, " ").replace(/\p{Extended_Pictographic}|\ufe0f|\u200d|[\u{1f1e6}-\u{1f1ff}]/gu, "").replace(/\s+/g, " ").trim();
+    return /[\p{L}\p{N}]/u.test(t) ? t : String(text);
+  }
   let speakToken = null;
   function deviceSpeak(text, opts, btn) {
     if (!synth) return Promise.resolve();
     return new Promise((resolve) => {
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(sayable(text, opts.lang));
       u.lang = opts.lang || LG.tts;
       // 다른 언어(인사말 등)나 지역 변형(de-AT)은 그 언어의 기기 음성을 고른다
       const L = (opts.lang || "").toLowerCase(), norm = (x) => (x.lang || "").toLowerCase().replace("_", "-");
@@ -556,7 +571,7 @@ window.Speech = (function () {
     setLevel,
     // 효과음(축하 소리·게임)도 같은 단계로
     fxGain: () => Math.min(2.2, getBoost() * 0.7),
-    _test: { buildOut, stretch },
+    _test: { buildOut, stretch, sayable },
     isIOS,
     get mix() { return mix; },
     setMix(on) { mix = !!on; localStorage.setItem("deutsch-app-mix2", on ? "on" : "off"); stopAll(); applySession(); },
