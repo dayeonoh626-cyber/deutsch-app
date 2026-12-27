@@ -359,3 +359,8 @@ window.FUN_PLUS("el", `
 ένα {éna}|δύο {dío}|τρία {tría}|τέσσερα {téssera}|πέντε {pénde}|έξι {éxi}|επτά {eptá}|οκτώ {októ}|εννέα {ennéa}|δέκα {déka}|εκατό {ekató}
 Ήπια καφέ. {ípia kafé}|Πίνω καφέ. {píno kafé}|Θα πιω καφέ. {tha pio kafé}|Πήγα στην αγορά. {píga stin agorá}|Πάω στην αγορά. {páo stin agorá}|Θα πάω στην αγορά. {tha páo stin agorá}|Διάβασα ένα βιβλίο. {diávasa éna vivlío}|Διαβάζω ένα βιβλίο. {diavázo éna vivlío}|Θα διαβάσω ένα βιβλίο. {tha diaváso éna vivlío}
 `, {"price": "10유로"});
+FUN_READS(`
+Το πρωί μου {to proí mou}|Ξυπνάω νωρίς. {xypnáo norís}|Πίνω νερό και τρώω ψωμί. {píno neró ke tróo psomí}|Στο παράθυρο είναι ένα πουλί. {sto paráthyro íne éna poulí}|Σήμερα έχει καλό καιρό. {símera échi kaló keró}|Πηγαίνω στην αγορά. {pigéno stin agorá}
+Στο εργαστήριο {sto ergastírio}|Φτιάχνω ένα μικρό μπολ. {ftiáchno éna mikró bol}|Το μπολ είναι μπλε. {to bol íne ble}|Η δασκάλα χαμογελάει. {i daskála chamogelái}|«Πολύ όμορφο!» λέει. {polý ómorfo, léi}|Θα δώσω αυτό το μπολ στη μαμά μου. {tha dóso aftó to bol sti mamá mou}
+Ένας παλιός πίνακας {énas paliós pínakas}|Αυτός είναι ένας παλιός πίνακας. {aftós íne énas paliós pínakas}|Στον πίνακα είναι η γιαγιά μου. {ston pínaka íne i giagiá mou}|Είναι νέα και όμορφη. {íne néa ke ómorfi}|Παλιά ζούσε κοντά στη θάλασσα. {paliá zoúse kontá sti thálassa}|Μου αρέσει αυτός ο πίνακας. {mou arési aftós o pínakas}
+`);

@@ -356,3 +356,8 @@ Mwen grangou.|Dlo, tanpri.|Mwen pa manje vyann.|Li te bon anpil!#soup|pwason|dlo
 en|de|twa|kat|senk|sis|sèt|uit|nèf|dis|san
 Mwen te bwè kafe.|M ap bwè kafe.|Mwen pral bwè kafe.|Mwen te ale nan mache.|M ap ale nan mache.|Mwen pral ale nan mache.|Mwen te li yon liv.|M ap li yon liv.|Mwen pral li yon liv.
 `, {"price": "100구르드", "fruit": "망고"});
+FUN_READS(`
+Maten mwen|Mwen leve bonè.|Mwen bwè dlo epi mwen manje pen.|Gen yon zwazo bò fenèt la.|Jodi a li fè bèl tan.|M ap ale nan mache.
+Nan atelye a|M ap fè yon ti bòl.|Bòl la ble.|Pwofesè a souri.|"Li bèl anpil!" li di.|M ap bay manman m bòl sa a.
+Yon vye tablo|Sa a se yon vye tablo.|Grann mwen nan tablo a.|Li jèn epi li bèl.|Lontan, li te viv bò lanmè a.|Mwen renmen tablo sa a.
+`);

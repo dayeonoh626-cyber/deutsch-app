@@ -350,3 +350,8 @@ window.FUN_PLUS("kk", `
 бір {bir}|екі {eki}|үш {üsh}|төрт {tört}|бес {bes}|алты {alty}|жеті {zheti}|сегіз {segiz}|тоғыз {toghyz}|он {on}|жүз {zhüz}
 Кофе іштім. {kofe ishtim}|Кофе ішіп отырмын. {kofe iship otyrmyn}|Кофе ішпекпін. {kofe ishpekpin}|Базарға бардым. {bazargha bardym}|Базарға бара жатырмын. {bazargha bara zhatyrmyn}|Базарға бармақпын. {bazargha barmaqpyn}|Кітап оқыдым. {kitap oqydym}|Кітап оқып отырмын. {kitap oqyp otyrmyn}|Кітап оқымақпын. {kitap oqymaqpyn}
 `, {"price": "500텡게", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+Менің таңым {meniń tańym}|Мен ерте тұрамын. {men erte turamyn}|Су ішемін және нан жеймін. {su ishemin jäne nan jeimin}|Терезеде бір құс отыр. {terezede bir qus otyr}|Бүгін ауа райы жақсы. {bügin aua raiy jaqsy}|Мен базарға барамын. {men bazarǵa baramyn}
+Шеберханада {sheberhanada}|Мен кішкентай тостаған жасаймын. {men kishkentai tostaǵan jasaimyn}|Тостаған көк түсті. {tostaǵan kök tüsti}|Мұғалім күлімсірейді. {muǵalim külimsireidi}|«Өте әдемі!» дейді ол. {öte ädemi, deidi ol}|Бұл тостағанды анама беремін. {bul tostaǵandy anama beremin}
+Ескі сурет {eski suret}|Бұл — ескі сурет. {bul eski suret}|Суретте менің әжем бар. {surette meniń äjem bar}|Ол жас және сұлу. {ol jas jäne sulu}|Бұрын ол теңіз жағасында тұрған. {buryn ol teńiz jaǵasynda turǵan}|Маған бұл сурет ұнайды. {maǵan bul suret unaidy}
+`);

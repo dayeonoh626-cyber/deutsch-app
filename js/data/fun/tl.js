@@ -364,3 +364,8 @@ May kuwarto po ba?|Nasaan po ang kuwarto ko?|Anong oras po ang almusal?|Ang susi
 isa|dalawa|tatlo|apat|lima|anim|pito|walo|siyam|sampu|sandaan
 Uminom ako ng kape.|Umiinom ako ng kape.|Iinom ako ng kape.|Pumunta ako sa palengke.|Pumupunta ako sa palengke.|Pupunta ako sa palengke.|Nagbasa ako ng libro.|Nagbabasa ako ng libro.|Magbabasa ako ng libro.
 `, {"price": "100페소", "fruit": "망고"});
+FUN_READS(`
+Ang umaga ko|Maaga akong gumigising.|Umiinom ako ng tubig at kumakain ng tinapay.|May ibon sa bintana.|Maganda ang panahon ngayon.|Pupunta ako sa palengke.
+Sa talyer|Gumagawa ako ng maliit na mangkok.|Asul ang mangkok.|Nakangiti ang guro.|"Ang ganda!" sabi niya.|Ibibigay ko ang mangkok na ito kay Nanay.
+Lumang larawan|Ito ay isang lumang larawan.|Nasa larawan ang lola ko.|Bata pa siya at maganda.|Noon, nakatira siya sa tabi ng dagat.|Gusto ko ang larawang ito.
+`);

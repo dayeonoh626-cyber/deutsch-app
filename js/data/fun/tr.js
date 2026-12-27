@@ -415,3 +415,8 @@ Bu [ne]?|Sen [kimsin]?|Pazar [nerede]?|[Ne zaman] gidiyoruz?|[Neden] buradasın?
 bir|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yüz
 Kahve içtim.|Kahve içiyorum.|Kahve içeceğim.|Pazara gittim.|Pazara gidiyorum.|Pazara gideceğim.|Kitap okudum.|Kitap okuyorum.|Kitap okuyacağım.
 `, {"price": "10리라"});
+FUN_READS(`
+Sabahım|Erken uyanırım.|Su içerim ve ekmek yerim.|Pencerede bir kuş var.|Bugün hava güzel.|Pazara gidiyorum.
+Atölyede|Küçük bir kâse yapıyorum.|Kâse mavi.|Öğretmen gülümsüyor.|"Çok güzel!" diyor.|Bu kâseyi anneme vereceğim.
+Eski bir tablo|Bu eski bir tablo.|Tabloda büyükannem var.|Genç ve güzel.|Eskiden deniz kenarında yaşardı.|Bu tabloyu seviyorum.
+`);

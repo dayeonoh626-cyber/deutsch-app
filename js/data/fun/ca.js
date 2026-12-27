@@ -367,3 +367,8 @@ Té una habitació?|On és la meva habitació?|A quina hora és l'esmorzar?|La c
 un|dos|tres|quatre|cinc|sis|set|vuit|nou|deu|cent
 Vaig beure un cafè.|Bec un cafè.|Beuré un cafè.|Vaig anar al mercat.|Vaig al mercat.|Aniré al mercat.|Vaig llegir un llibre.|Llegeixo un llibre.|Llegiré un llibre.
 `, {"price": "10유로"});
+FUN_READS(`
+El meu matí|Em llevo d'hora.|Bec aigua i menjo pa.|A la finestra hi ha un ocell.|Avui fa bon temps.|Vaig al mercat.
+Al taller|Faig un bol petit.|El bol és blau.|La mestra somriu.|"Que bonic!", diu.|Donaré aquest bol a la meva mare.
+Un quadre antic|Aquest és un quadre antic.|Al quadre hi ha la meva àvia.|És jove i bonica.|Abans vivia a la vora del mar.|M'agrada aquest quadre.
+`);

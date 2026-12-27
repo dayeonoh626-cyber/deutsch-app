@@ -360,3 +360,8 @@ Ini [apa]?|[Siapa] awak?|[Di mana] pasar?|[Bila] kita pergi?|[Kenapa] awak di si
 satu|dua|tiga|empat|lima|enam|tujuh|lapan|sembilan|sepuluh|seratus
 Saya dah minum kopi.|Saya sedang minum kopi.|Saya akan minum kopi.|Saya dah pergi ke pasar.|Saya sedang pergi ke pasar.|Saya akan pergi ke pasar.|Saya dah baca buku.|Saya sedang baca buku.|Saya akan baca buku.
 `, {"price": "10링깃"});
+FUN_READS(`
+Pagi saya|Saya bangun awal.|Saya minum air dan makan roti.|Ada seekor burung di tingkap.|Hari ini cuaca baik.|Saya pergi ke pasar.
+Di bengkel seni|Saya membuat mangkuk kecil.|Mangkuk itu biru.|Cikgu tersenyum.|"Cantik sekali!" katanya.|Saya akan beri mangkuk ini kepada emak.
+Lukisan lama|Ini lukisan lama.|Nenek saya ada dalam lukisan ini.|Dia muda dan cantik.|Dahulu dia tinggal di tepi laut.|Saya suka lukisan ini.
+`);

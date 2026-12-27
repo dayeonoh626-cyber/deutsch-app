@@ -357,3 +357,8 @@ window.FUN_PLUS("fa", `
 یک {yek}|دو {do}|سه {se}|چهار {chahâr}|پنج {panj}|شش {shesh}|هفت {haft}|هشت {hasht}|نه {noh}|ده {dah}|صد {sad}
 قهوه نوشیدم. {ghahve nushidam}|قهوه می‌نوشم. {ghahve minusham}|قهوه خواهم نوشید. {ghahve khâham nushid}|به بازار رفتم. {be bâzâr raftam}|به بازار می‌روم. {be bâzâr miravam}|به بازار خواهم رفت. {be bâzâr khâham raft}|کتاب خواندم. {ketâb khândam}|کتاب می‌خوانم. {ketâb mikhânam}|کتاب خواهم خواند. {ketâb khâham khând}
 `, {"price": "만 토만"});
+FUN_READS(`
+صبح من {sobh-e man}|من زود بیدار می‌شوم. {man zud bidār mishavam}|آب می‌نوشم و نان می‌خورم. {āb minusham va nān mikhoram}|کنار پنجره یک پرنده هست. {kenār-e panjare yek parande hast}|امروز هوا خوب است. {emruz havā khub ast}|به بازار می‌روم. {be bāzār miravam}
+در کارگاه {dar kārgāh}|یک کاسه‌ی کوچک می‌سازم. {yek kāse-ye kuchak misāzam}|کاسه آبی است. {kāse ābi ast}|معلم لبخند می‌زند. {mo'allem labkhand mizanad}|می‌گوید: «خیلی قشنگ است!» {miguyad: kheyli ghashang ast}|این کاسه را به مادرم می‌دهم. {in kāse rā be mādaram midaham}
+یک نقاشی قدیمی {yek naghghāshi-ye ghadimi}|این یک نقاشی قدیمی است. {in yek naghghāshi-ye ghadimi ast}|مادربزرگم در این نقاشی است. {mādarbozorgam dar in naghghāshi ast}|او جوان و زیباست. {u javān va zibāst}|او قدیم‌ها کنار دریا زندگی می‌کرد. {u ghadimhā kenār-e daryā zendegi mikard}|این نقاشی را دوست دارم. {in naghghāshi rā dust dāram}
+`);

@@ -349,3 +349,8 @@ window.FUN_PLUS("sa", `
 एकम् {ekam}|द्वे {dve}|त्रीणि {trini}|चत्वारि {chatvari}|पञ्च {pancha}|षट् {shat}|सप्त {sapta}|अष्ट {ashta}|नव {nava}|दश {dasha}|शतम् {shatam}
 अहं जलम् अपिबम्। {aham jalam apibam}|अहं जलं पिबामि। {aham jalam pibami}|अहं जलं पास्यामि। {aham jalam pasyami}|अहम् आपणम् अगच्छम्। {aham apanam agaccham}|अहम् आपणं गच्छामि। {aham apanam gacchami}|अहम् आपणं गमिष्यामि। {aham apanam gamishyami}|अहं पुस्तकम् अपठम्। {aham pustakam apatham}|अहं पुस्तकं पठामि। {aham pustakam pathami}|अहं पुस्तकं पठिष्यामि। {aham pustakam pathishyami}
 `, {"price": "10루피", "fruit": "과일", "fish": "밥", "drink": "물", "dear": "값", "bread": "납작한 빵", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+मम प्रभातम् {mama prabhātam}|अहं शीघ्रम् उत्तिष्ठामि। {ahaṃ śīghram uttiṣṭhāmi}|अहं जलं पिबामि रोटिकां च खादामि। {ahaṃ jalaṃ pibāmi roṭikāṃ ca khādāmi}|वातायने एकः पक्षी अस्ति। {vātāyane ekaḥ pakṣī asti}|अद्य दिनं सुन्दरम् अस्ति। {adya dinaṃ sundaram asti}|अहम् आपणं गच्छामि। {aham āpaṇaṃ gacchāmi}
+शिल्पशालायाम् {śilpaśālāyām}|अहं लघु पात्रं रचयामि। {ahaṃ laghu pātraṃ racayāmi}|पात्रं नीलम् अस्ति। {pātraṃ nīlam asti}|शिक्षिका स्मयते। {śikṣikā smayate}|सा वदति — अतीव सुन्दरम्! {sā vadati — atīva sundaram}|इदं पात्रं मात्रे दास्यामि। {idaṃ pātraṃ mātre dāsyāmi}
+पुरातनं चित्रम् {purātanaṃ citram}|इदं पुरातनं चित्रम् अस्ति। {idaṃ purātanaṃ citram asti}|चित्रे मम पितामही अस्ति। {citre mama pitāmahī asti}|सा तरुणी सुन्दरी च अस्ति। {sā taruṇī sundarī ca asti}|पुरा सा समुद्रतीरे अवसत्। {purā sā samudratīre avasat}|इदं चित्रं मम प्रियम्। {idaṃ citraṃ mama priyam}
+`);

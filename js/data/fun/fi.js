@@ -410,3 +410,8 @@ Onko teillä huonetta?|Missä huoneeni on?|Milloin on aamiainen?|Avain, kiitos.#
 yksi|kaksi|kolme|neljä|viisi|kuusi|seitsemän|kahdeksan|yhdeksän|kymmenen|sata
 Join kahvia.|Juon kahvia.|Aion juoda kahvia.|Kävin torilla.|Menen torille.|Aion mennä torille.|Luin kirjaa.|Luen kirjaa.|Aion lukea kirjaa.
 `, {"price": "10유로"});
+FUN_READS(`
+Minun aamuni|Herään aikaisin.|Juon vettä ja syön leipää.|Ikkunalla on lintu.|Tänään on kaunis ilma.|Menen torille.
+Työpajassa|Teen pienen kulhon.|Kulho on sininen.|Opettaja hymyilee.|"Tosi kaunis!" hän sanoo.|Annan tämän kulhon äidilleni.
+Vanha maalaus|Tämä on vanha maalaus.|Maalauksessa on mummoni.|Hän on nuori ja kaunis.|Ennen hän asui meren rannalla.|Pidän tästä maalauksesta.
+`);

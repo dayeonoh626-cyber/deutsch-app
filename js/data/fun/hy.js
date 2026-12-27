@@ -361,3 +361,8 @@ window.FUN_PLUS("hy", `
 մեկ {mek}|երկու {yerku}|երեք {yerek}|չորս {chors}|հինգ {hing}|վեց {vets}|յոթ {yot}|ութ {ut}|ինը {iny}|տասը {tasy}|հարյուր {haryur}
 Ես սուրճ խմեցի։ {yes surch khmetsi}|Ես սուրճ եմ խմում։ {yes surch em khmum}|Ես սուրճ կխմեմ։ {yes surch kkhmem}|Ես շուկա գնացի։ {yes shuka gnatsi}|Ես շուկա եմ գնում։ {yes shuka em gnum}|Ես շուկա կգնամ։ {yes shuka kgnam}|Ես գիրք կարդացի։ {yes girk kardatsi}|Ես գիրք եմ կարդում։ {yes girk em kardum}|Ես գիրք կկարդամ։ {yes girk kkardam}
 `, {"price": "천 드람"});
+FUN_READS(`
+Իմ առավոտը {im aravote}|Ես շուտ եմ արթնանում։ {yes shut em artnanum}|Ջուր եմ խմում և հաց եմ ուտում։ {jur em khmum yev hats em utum}|Պատուհանի մոտ մի թռչուն կա։ {patuhani mot mi trchun ka}|Այսօր լավ եղանակ է։ {aysor lav yeghanak e}|Ես գնում եմ շուկա։ {yes gnum em shuka}
+Արվեստանոցում {arvestanotsum}|Ես մի փոքրիկ աման եմ պատրաստում։ {yes mi pokrik aman em patrastum}|Ամանը կապույտ է։ {amane kapuyt e}|Ուսուցչուհին ժպտում է։ {usutschuhin zhptum e}|«Շատ գեղեցիկ է»,— ասում է նա։ {shat geghetsik e, asum e na}|Այս ամանը կտամ մայրիկիս։ {ays amane ktam mayrikis}
+Հին նկար {hin nkar}|Սա հին նկար է։ {sa hin nkar e}|Նկարում տատիկս է։ {nkarum tatiks e}|Նա երիտասարդ է և գեղեցիկ։ {na yeritasard e yev geghetsik}|Առաջ նա ապրում էր ծովի ափին։ {araj na aprum er tsovi apin}|Ես սիրում եմ այս նկարը։ {yes sirum em ays nkare}
+`);

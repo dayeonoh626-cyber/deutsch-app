@@ -399,3 +399,8 @@ Czy są wolne pokoje?|Gdzie jest mój pokój?|O której jest śniadanie?|Poprosz
 jeden|dwa|trzy|cztery|pięć|sześć|siedem|osiem|dziewięć|dziesięć|sto
 Wypiłam kawę.|Piję kawę.|Wypiję kawę.|Poszłam na targ.|Idę na targ.|Pójdę na targ.|Przeczytałam książkę.|Czytam książkę.|Przeczytam książkę.
 `, {"price": "10즈워티"});
+FUN_READS(`
+Mój poranek|Wstaję wcześnie.|Piję wodę i jem chleb.|Przy oknie siedzi ptak.|Dzisiaj jest ładna pogoda.|Idę na targ.
+W pracowni|Robię małą miskę.|Miska jest niebieska.|Nauczycielka się uśmiecha.|„Bardzo ładna!” – mówi.|Dam tę miskę mamie.
+Stary obraz|To jest stary obraz.|Na obrazie jest moja babcia.|Jest młoda i piękna.|Dawniej mieszkała nad morzem.|Lubię ten obraz.
+`);

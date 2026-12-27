@@ -389,3 +389,8 @@ window.FUN_PLUS("grc", `
 εἷς {heis}|δύο {dyo}|τρεῖς {treis}|τέτταρες {tettares}|πέντε {pente}|ἕξ {hex}|ἑπτά {hepta}|ὀκτώ {okto}|ἐννέα {ennea}|δέκα {deka}|ἑκατόν {hekaton}
 Οἶνον ἔπιον. {oinon epion}|Οἶνον πίνω. {oinon pino}|Οἶνον πίομαι. {oinon piomai}|Εἰς τὴν ἀγορὰν ἦλθον. {eis ten agoran elthon}|Εἰς τὴν ἀγορὰν βαδίζω. {eis ten agoran badizo}|Εἰς τὴν ἀγορὰν βαδιοῦμαι. {eis ten agoran badioumai}|Βιβλίον ἀνέγνων. {biblion anegnon}|Βιβλίον ἀναγιγνώσκω. {biblion anagignosko}|Βιβλίον ἀναγνώσομαι. {biblion anagnosomai}
 `, {"price": "10오볼", "drink": "포도주", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+Ὁ ἐμὸς ὄρθρος {ho emos orthros}|Πρῲ ἐγείρομαι. {prōi egeiromai}|Ὕδωρ πίνω καὶ ἄρτον ἐσθίω. {hydōr pinō kai arton esthiō}|Ὄρνις ἐστὶν ἐπὶ τῇ θυρίδι. {ornis estin epi tēi thyridi}|Τήμερον καλή ἐστιν ἡ ἡμέρα. {tēmeron kalē estin hē hēmera}|Εἰς τὴν ἀγορὰν βαδίζω. {eis tēn agoran badizō}
+Ἐν τῷ ἐργαστηρίῳ {en tōi ergastēriōi}|Μικρὰν φιάλην ποιῶ. {mikran phialēn poiō}|Ἡ φιάλη κυανῆ ἐστιν. {hē phialē kyanē estin}|Ἡ διδάσκαλος μειδιᾷ. {hē didaskalos meidiāi}|«Πάνυ καλή,» λέγει. {pany kalē, legei}|Τήνδε τὴν φιάλην τῇ μητρὶ δώσω. {tēnde tēn phialēn tēi mētri dōsō}
+Γραφὴ παλαιά {graphē palaia}|Ἥδε ἐστὶ γραφὴ παλαιά. {hēde esti graphē palaia}|Ἐν τῇ γραφῇ ἐστιν ἡ ἐμὴ τήθη. {en tēi graphēi estin hē emē tēthē}|Νέα ἐστὶ καὶ καλή. {nea esti kai kalē}|Πάλαι παρὰ τῇ θαλάττῃ ᾤκει. {palai para tēi thalattēi ōikei}|Φιλῶ τήνδε τὴν γραφήν. {philō tēnde tēn graphēn}
+`);

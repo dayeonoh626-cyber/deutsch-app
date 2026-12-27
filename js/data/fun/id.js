@@ -402,3 +402,8 @@ Ini [apa]?|[Siapa] kamu?|[Di mana] pasar?|[Kapan] kita pergi?|[Kenapa] kamu di s
 satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|seratus
 Saya sudah minum kopi.|Saya sedang minum kopi.|Saya akan minum kopi.|Saya sudah pergi ke pasar.|Saya sedang pergi ke pasar.|Saya akan pergi ke pasar.|Saya sudah membaca buku.|Saya sedang membaca buku.|Saya akan membaca buku.
 `, {"price": "만 루피아"});
+FUN_READS(`
+Pagiku|Aku bangun pagi-pagi.|Aku minum air dan makan roti.|Ada seekor burung di jendela.|Hari ini cuacanya bagus.|Aku pergi ke pasar.
+Di bengkel seni|Aku membuat mangkuk kecil.|Mangkuknya biru.|Gurunya tersenyum.|"Bagus sekali!" katanya.|Mangkuk ini akan kuberikan kepada ibuku.
+Lukisan lama|Ini lukisan lama.|Di lukisan ini ada nenekku.|Dia muda dan cantik.|Dulu dia tinggal di tepi laut.|Aku suka lukisan ini.
+`);

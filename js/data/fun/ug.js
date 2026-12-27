@@ -350,3 +350,8 @@ window.FUN_PLUS("ug", `
 بىر {bir}|ئىككى {ikki}|ئۈچ {üch}|تۆت {töt}|بەش {besh}|ئالتە {alte}|يەتتە {yette}|سەككىز {sekkiz}|توققۇز {toqquz}|ئون {on}|يۈز {yüz}
 قەھۋە ئىچتىم. {qehwe ichtim}|قەھۋە ئىچىۋاتىمەن. {qehwe ichiwatimen}|قەھۋە ئىچمەكچىمەن. {qehwe ichmekchimen}|بازارغا باردىم. {bazargha bardim}|بازارغا كېتىۋاتىمەن. {bazargha këtiwatimen}|بازارغا بارماقچىمەن. {bazargha barmaqchimen}|كىتاب ئوقۇدۇم. {kitab oqudum}|كىتاب ئوقۇۋاتىمەن. {kitab oquwatimen}|كىتاب ئوقۇماقچىمەن. {kitab oqumaqchimen}
 `, {"price": "10위안", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+ئەتىگەنلىكىم {etigenlikim}|مەن بالدۇر ئورنۇمدىن تۇرىمەن. {men baldur ornumdin turimen}|سۇ ئىچىمەن ۋە نان يەيمەن. {su ichimen we nan yeymen}|دېرىزىدە بىر قۇش بار. {dërizide bir qush bar}|بۈگۈن ھاۋا ياخشى. {bügün hawa yaxshi}|مەن بازارغا بارىمەن. {men bazargha barimen}
+ھۈنەر سېخىدا {hüner sëxida}|مەن كىچىك قاچا ياسايمەن. {men kichik qacha yasaymen}|قاچا كۆك رەڭلىك. {qacha kök renglik}|مۇئەللىم كۈلۈمسىرەيدۇ. {muellim külümsireydu}|«بەك چىرايلىق!» دەيدۇ ئۇ. {bek chirayliq, deydu u}|بۇ قاچىنى ئانامغا بېرىمەن. {bu qachini anamgha bërimen}
+كونا رەسىم {kona resim}|بۇ بىر كونا رەسىم. {bu bir kona resim}|رەسىمدە مومام بار. {resimde momam bar}|ئۇ ياش ۋە چىرايلىق. {u yash we chirayliq}|ئۇ بۇرۇن دېڭىز بويىدا ياشىغان. {u burun dëngiz boyida yashighan}|بۇ رەسىمنى ياخشى كۆرىمەن. {bu resimni yaxshi körimen}
+`);

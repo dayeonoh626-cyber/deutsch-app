@@ -2071,9 +2071,9 @@ body.in-quiz .view:has(> .wr-out) { overflow-y: auto; }
 .rq-o button { text-align: start; min-height: 44px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); font-size: 14.5px; color: var(--ink); } .rq-o .yes { background: #E3F3EB; border-color: #7CC5A2; } .rq-o .no { opacity: .45; text-decoration: line-through; }
 @media (min-width: 900px) { .rd-wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; } .rd-wrap .rd-q { margin-top: 0; } }
 .rd-top .back-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); font-size: 20px; line-height: 1; text-decoration: none; }
-html[dir="rtl"] .rd-top .back-btn, .rd-top { direction: ltr; } html[lang="ar"] .rd-text, html[lang="ar"] .rd-top h1 { direction: rtl; text-align: start; } html[lang="ar"] .rd-one { direction: ltr; text-align: left; }
+html[dir="rtl"] .rd-top .back-btn, .rd-top { direction: ltr; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .rd-text, html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .rd-top h1 { direction: rtl; text-align: start; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .rd-one { direction: ltr; text-align: left; }
 html:is([lang="ja"], [lang="zh"]) .rd-text { word-break: normal; line-break: strict; text-align: justify; } html:is([lang="ja"], [lang="zh"]) .rd-one { text-align: start; }
-html[lang="ar"] body .rd-text { unicode-bidi: isolate; } html[lang="ar"] body .rd-text .rd-s { unicode-bidi: normal; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) body .rd-text { unicode-bidi: isolate; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) body .rd-text .rd-s { unicode-bidi: normal; }
 /* 오늘 할 일 두 칸 */
 .dues { margin-top: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card, #fff); overflow: hidden; } .dues .due { margin: 0; border: 0; border-radius: 0; background: none; } .dues .due + .due { border-top: 1px solid var(--line); }
 /* 직접 쓰기 문제 */
@@ -2195,3 +2195,5 @@ html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang=
 .rd-k { padding-top: 2px; text-wrap: balance; }
 html[lang] body .ko-dir { direction: ltr; unicode-bidi: isolate; } html[lang] body :is(h1, h2, h3, p, td, th, .tip, .s).ko-dir { text-align: left; }
 html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .example > div { flex: 1; min-width: 0; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .example :is(.de, .ko, .rd-t) { text-align: right; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .rd-top h1, html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .rd-one .rd-t { text-align: left; }
+html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .list-item .body > .t { text-align: left; }

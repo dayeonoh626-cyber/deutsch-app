@@ -361,3 +361,8 @@ Eigið þið laust herbergi?|Hvar er herbergið mitt?|Hvenær er morgunmatur?|M�
 einn|tveir|þrír|fjórir|fimm|sex|sjö|átta|níu|tíu|hundrað
 Ég drakk kaffi.|Ég drekk kaffi.|Ég ætla að drekka kaffi.|Ég fór á markaðinn.|Ég fer á markaðinn.|Ég ætla að fara á markaðinn.|Ég las bók.|Ég les bók.|Ég ætla að lesa bók.
 `, {"price": "천 크로나"});
+FUN_READS(`
+Morgunninn minn|Ég vakna snemma.|Ég drekk vatn og borða brauð.|Það er fugl við gluggann.|Veðrið er gott í dag.|Ég fer á markaðinn.
+Á vinnustofunni|Ég bý til litla skál.|Skálin er blá.|Kennarinn brosir.|„Mjög falleg!“ segir hún.|Ég ætla að gefa mömmu þessa skál.
+Gamalt málverk|Þetta er gamalt málverk.|Amma mín er á málverkinu.|Hún er ung og falleg.|Einu sinni bjó hún við sjóinn.|Mér þykir vænt um þetta málverk.
+`);

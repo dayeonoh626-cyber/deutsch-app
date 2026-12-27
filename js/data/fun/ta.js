@@ -364,3 +364,8 @@ window.FUN_PLUS("ta", `
 ஒன்று {ondru}|இரண்டு {irandu}|மூன்று {moondru}|நான்கு {naangu}|ஐந்து {aindhu}|ஆறு {aaru}|ஏழு {ezhu}|எட்டு {ettu}|ஒன்பது {onbadhu}|பத்து {paththu}|நூறு {nooru}
 நான் காபி குடித்தேன். {naan kaapi kudiththen}|நான் காபி குடிக்கிறேன். {naan kaapi kudikkiren}|நான் காபி குடிப்பேன். {naan kaapi kudippen}|நான் சந்தைக்குப் போனேன். {naan sandhaikku ponen}|நான் சந்தைக்குப் போகிறேன். {naan sandhaikku pogiren}|நான் சந்தைக்குப் போவேன். {naan sandhaikku poven}|நான் புத்தகம் படித்தேன். {naan puththagam padiththen}|நான் புத்தகம் படிக்கிறேன். {naan puththagam padikkiren}|நான் புத்தகம் படிப்பேன். {naan puththagam padippen}
 `, {"price": "100루피", "dear": "값", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+என் காலை {en kālai}|நான் சீக்கிரம் எழுகிறேன். {nāṉ cīkkiram eḻukiṟēṉ}|நான் தண்ணீர் குடிக்கிறேன், ரொட்டி சாப்பிடுகிறேன். {nāṉ taṇṇīr kuṭikkiṟēṉ, roṭṭi cāppiṭukiṟēṉ}|ஜன்னலில் ஒரு பறவை இருக்கிறது. {jaṉṉalil oru paṟavai irukkiṟatu}|இன்று வானிலை நன்றாக இருக்கிறது. {iṉṟu vāṉilai naṉṟāka irukkiṟatu}|நான் சந்தைக்குப் போகிறேன். {nāṉ cantaikkup pōkiṟēṉ}
+பட்டறையில் {paṭṭaṟaiyil}|நான் ஒரு சிறிய கிண்ணம் செய்கிறேன். {nāṉ oru ciṟiya kiṇṇam ceykiṟēṉ}|கிண்ணம் நீல நிறம். {kiṇṇam nīla niṟam}|ஆசிரியர் புன்னகைக்கிறார். {āciriyar puṉṉakaikkiṟār}|"மிகவும் அழகு!" என்கிறார். {mikavum aḻaku, eṉkiṟār}|இந்தக் கிண்ணத்தை அம்மாவுக்குக் கொடுப்பேன். {intak kiṇṇattai ammāvukkuk koṭuppēṉ}
+ஒரு பழைய ஓவியம் {oru paḻaiya ōviyam}|இது ஒரு பழைய ஓவியம். {itu oru paḻaiya ōviyam}|ஓவியத்தில் என் பாட்டி இருக்கிறார். {ōviyattil eṉ pāṭṭi irukkiṟār}|அவர் இளமையாகவும் அழகாகவும் இருக்கிறார். {avar iḷamaiyākavum aḻakākavum irukkiṟār}|முன்பு அவர் கடற்கரையில் வாழ்ந்தார். {muṉpu avar kaṭaṟkaraiyil vāḻntār}|எனக்கு இந்த ஓவியம் பிடிக்கும். {eṉakku inta ōviyam piṭikkum}
+`);

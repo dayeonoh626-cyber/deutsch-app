@@ -402,3 +402,8 @@ Cái này là [gì]?|Bạn là [ai]?|Chợ ở [đâu]?|[Khi nào] chúng ta đi
 một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|một trăm
 Tôi đã uống cà phê.|Tôi đang uống cà phê.|Tôi sẽ uống cà phê.|Tôi đã đi chợ.|Tôi đang đi chợ.|Tôi sẽ đi chợ.|Tôi đã đọc sách.|Tôi đang đọc sách.|Tôi sẽ đọc sách.
 `, {"price": "십만 동"});
+FUN_READS(`
+Buổi sáng của tôi|Tôi dậy sớm.|Tôi uống nước và ăn bánh mì.|Bên cửa sổ có một con chim.|Hôm nay trời đẹp.|Tôi đi chợ.
+Ở xưởng gốm|Tôi làm một cái bát nhỏ.|Cái bát màu xanh dương.|Cô giáo mỉm cười.|"Đẹp quá!" cô nói.|Tôi sẽ tặng mẹ cái bát này.
+Một bức tranh cũ|Đây là một bức tranh cũ.|Trong tranh có bà tôi.|Bà trẻ và đẹp.|Ngày xưa bà sống bên bờ biển.|Tôi thích bức tranh này.
+`);

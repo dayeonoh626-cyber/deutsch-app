@@ -347,3 +347,8 @@ Ninalo igumbi?|Liphi igumbi lami?|Ibhulakufesi inini?|Ngicela ukhiye.#igumbi|ubu
 kunye|kubili|kuthathu|kune|kuhlanu|isithupha|isikhombisa|isishiyagalombili|isishiyagalolunye|ishumi|ikhulu
 Ngiphuze ikhofi.|Ngiphuza ikhofi.|Ngizophuza ikhofi.|Ngiye emakethe.|Ngiya emakethe.|Ngizoya emakethe.|Ngifunde incwadi.|Ngifunda incwadi.|Ngizofunda incwadi.
 `, {"price": "10랜드", "dear": "비싸요"});
+FUN_READS(`
+Ukusa kwami|Ngivuka ekuseni kakhulu.|Ngiphuza amanzi futhi ngidla isinkwa.|Kunenyoni efasiteleni.|Izulu lihle namuhla.|Ngiya emakethe.
+Esitudiyo|Ngenza isitsha esincane.|Isitsha siluhlaza okwesibhakabhaka.|Uthisha uyamamatheka.|"Sihle kakhulu!" kusho yena.|Ngizonika umama lesi sitsha.
+Umdwebo omdala|Lona umdwebo omdala.|Ugogo wami ukulo mdwebo.|Usemusha futhi muhle.|Kudala wayehlala ngasolwandle.|Ngiyawuthanda lo mdwebo.
+`);

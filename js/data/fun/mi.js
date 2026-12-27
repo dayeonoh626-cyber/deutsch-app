@@ -355,3 +355,8 @@ He [aha] tēnei?|Ko [wai] koe?|Kei [hea] te mākete?|[Āhea] tātou haere ai?|[H
 tahi|rua|toru|whā|rima|ono|whitu|waru|iwa|tekau|kotahi rau
 I inu kawhe ahau.|Kei te inu kawhe ahau.|Ka inu kawhe ahau.|I haere ahau ki te mākete.|Kei te haere ahau ki te mākete.|Ka haere ahau ki te mākete.|I pānui pukapuka ahau.|Kei te pānui pukapuka ahau.|Ka pānui pukapuka ahau.
 `, {"price": "10달러", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+Taku ata|Ka oho moata au.|Ka inu wai au, ka kai parāoa.|He manu kei te matapihi.|He pai te rangi i tēnei rā.|Ka haere au ki te mākete.
+Kei te taupuni mahi|Kei te hanga au i tētahi oko iti.|He kikorangi te oko.|Kei te menemene te kaiako.|"He ātaahua!" tāna kī.|Ka hoatu e au tēnei oko ki taku māmā.
+He peita tawhito|He peita tawhito tēnei.|Kei roto taku kuia i te peita.|He taitamariki ia, he ātaahua hoki.|I mua, i noho ia ki te taha o te moana.|He pai ki a au tēnei peita.
+`);

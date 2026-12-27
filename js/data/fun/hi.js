@@ -368,3 +368,8 @@ window.FUN_PLUS("hi", `
 एक {ek}|दो {do}|तीन {teen}|चार {chaar}|पाँच {paanch}|छह {chhah}|सात {saat}|आठ {aath}|नौ {nau}|दस {das}|सौ {sau}
 मैंने कॉफ़ी पी। {maine coffee pi}|मैं कॉफ़ी पीती हूँ। {main coffee peeti hoon}|मैं कॉफ़ी पिऊँगी। {main coffee pioongi}|मैं बाज़ार गई। {main baazaar gayi}|मैं बाज़ार जाती हूँ। {main baazaar jaati hoon}|मैं बाज़ार जाऊँगी। {main baazaar jaaoongi}|मैंने किताब पढ़ी। {maine kitaab padhi}|मैं किताब पढ़ती हूँ। {main kitaab padhti hoon}|मैं किताब पढ़ूँगी। {main kitaab padhoongi}
 `, {"price": "100루피"});
+FUN_READS(`
+मेरी सुबह {merī subah}|मैं जल्दी उठती हूँ। {maiṁ jaldī uṭhtī hū̃}|मैं पानी पीती हूँ और रोटी खाती हूँ। {maiṁ pānī pītī hū̃ aur roṭī khātī hū̃}|खिड़की पर एक चिड़िया है। {khiṛkī par ek ciṛiyā hai}|आज मौसम अच्छा है। {āj mausam acchā hai}|मैं बाज़ार जा रही हूँ। {maiṁ bāzār jā rahī hū̃}
+कार्यशाला में {kāryaśālā meṁ}|मैं एक छोटा कटोरा बना रही हूँ। {maiṁ ek choṭā kaṭorā banā rahī hū̃}|कटोरा नीला है। {kaṭorā nīlā hai}|अध्यापिका मुस्कुराती हैं। {adhyāpikā muskurātī haiṁ}|वे कहती हैं, "बहुत सुंदर!" {ve kahtī haiṁ, bahut sundar}|मैं यह कटोरा अपनी माँ को दूँगी। {maiṁ yah kaṭorā apnī mā̃ ko dū̃gī}
+एक पुराना चित्र {ek purānā citra}|यह एक पुराना चित्र है। {yah ek purānā citra hai}|चित्र में मेरी नानी हैं। {citra meṁ merī nānī haiṁ}|वे जवान और सुंदर हैं। {ve javān aur sundar haiṁ}|पहले वे समुद्र के किनारे रहती थीं। {pahle ve samudra ke kināre rahtī thīṁ}|मुझे यह चित्र पसंद है। {mujhe yah citra pasand hai}
+`);

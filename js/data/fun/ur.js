@@ -349,3 +349,8 @@ window.FUN_PLUS("ur", `
 ایک {ek}|دو {do}|تین {teen}|چار {chaar}|پانچ {paanch}|چھ {chhe}|سات {saat}|آٹھ {aath}|نو {nau}|دس {das}|سو {sau}
 میں نے کافی پی۔ {main ne coffee pi}|میں کافی پیتی ہوں۔ {main coffee peeti hoon}|میں کافی پیوں گی۔ {main coffee piyoongi}|میں بازار گئی۔ {main baazaar gayi}|میں بازار جاتی ہوں۔ {main baazaar jaati hoon}|میں بازار جاؤں گی۔ {main baazaar jaaoongi}|میں نے کتاب پڑھی۔ {main ne kitaab parhi}|میں کتاب پڑھتی ہوں۔ {main kitaab parhti hoon}|میں کتاب پڑھوں گی۔ {main kitaab parhoongi}
 `, {"price": "100루피"});
+FUN_READS(`
+میری صبح {meri subah}|میں جلدی اٹھتی ہوں۔ {main jaldi uthti hoon}|میں پانی پیتی ہوں اور روٹی کھاتی ہوں۔ {main paani peeti hoon aur roti khaati hoon}|کھڑکی پر ایک پرندہ ہے۔ {khirki par ek parinda hai}|آج موسم اچھا ہے۔ {aaj mausam achha hai}|میں بازار جا رہی ہوں۔ {main bazaar ja rahi hoon}
+کارخانے میں {kaarkhane mein}|میں ایک چھوٹا پیالہ بنا رہی ہوں۔ {main ek chhota pyaala bana rahi hoon}|پیالہ نیلا ہے۔ {pyaala neela hai}|استانی مسکراتی ہیں۔ {ustaani muskuraati hain}|وہ کہتی ہیں: "بہت خوبصورت!" {woh kehti hain: bahut khoobsurat}|میں یہ پیالہ اپنی امی کو دوں گی۔ {main yeh pyaala apni ammi ko doongi}
+ایک پرانی تصویر {ek puraani tasveer}|یہ ایک پرانی تصویر ہے۔ {yeh ek puraani tasveer hai}|تصویر میں میری نانی ہیں۔ {tasveer mein meri naani hain}|وہ جوان اور خوبصورت ہیں۔ {woh jawaan aur khoobsurat hain}|پہلے وہ سمندر کے کنارے رہتی تھیں۔ {pehle woh samundar ke kinaare rehti theen}|مجھے یہ تصویر پسند ہے۔ {mujhe yeh tasveer pasand hai}
+`);

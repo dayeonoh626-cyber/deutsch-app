@@ -2202,9 +2202,10 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   }
 
   /* 문장 속 단어를 단어장에서 찾아요 (AI 채팅 → 단어 저장) */
-  let WIDX = null;
+  let WIDX = null, LIDX = null;
   /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
   let AIDX = null;
+  const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "" };
   const arN = (t) => t.replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
   function arWord(tok) {
     if (!AIDX) {
@@ -2220,18 +2221,26 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         const v = arN(w.de).match(/^(\S+) (علي|الي|عن|في|من|ب|ل|مع)$/); if (v) put(AIDX.w, v[1], w); // اعتمد على
       });
     }
-    const t = arN(tok), SUF = ["", "ه", "ها", "هم", "هما", "ك", "كم", "نا", "ني", "ي", "ا", "ت", "تم", "وا", "ون", "ين", "ان", "ات"];
+    const t = arN(tok), SUF = ["", "ه", "ها", "هم", "هما", "ك", "كم", "نا", "ني", "ي", "ا", "ت", "تم", "وا", "ون", "ين", "ان", "ات", "ة"].filter((x) => x !== "ي" || !/ى$/.test(tok));
+    // 글자는 같지만 다른 말이 먼저 걸리는 것들
+    const ov = AR_FIX[t] || AR_FIX[t.replace(/^[وفبل]/, "")];
+    if (ov !== undefined) { const w = ov && AIDX.w.get(ov); return w ? [w] : []; }
+    // 겹글자 표시나 آ 가 다르면 다른 말일 수 있어서 뒤로 미뤄요 (تأكل 먹다 ≠ تآكل 부식되다, كان ≠ كأنّ)
+    let weak = null;
+    const same = (w) => { if (!w) return null; if (/آ/.test(w.de) === /آ/.test(tok) && (!/ّ/.test(w.de) || /ّ/.test(tok))) return w; weak = weak || w; return null; };
     const pre = [""].concat(["و", "ف", "ال", "وال", "فال", "بال", "كال", "لل", "ولل", "ب", "ل", "ك", "وب", "ول"].filter((p) => t.startsWith(p) && t.length - p.length >= 3));
-    const hit = AIDX.w.get(t), noun = AIDX.n.get(t); if (hit) return noun && noun !== hit ? [noun, hit] : [hit];
+    const hit = same(AIDX.w.get(t)), noun = same(AIDX.n.get(t)); if (hit) return noun && noun !== hit ? [noun, hit] : [hit];
+    if (noun) return [noun];
     for (const p of pre) for (const x of SUF) {
       if (!t.endsWith(x)) continue;
       const b = t.slice(p.length, t.length - x.length); if (b.length < 3) continue;
       const M = /ال$|لل$/.test(p) ? AIDX.n : AIDX.w;
-      const w = M.get(b) || (x && M.get(b + "ة")) || (x && b.endsWith("ت") && M.get(b.slice(0, -1) + "ة")); if (w) return [w];
+      const w = same(M.get(b)) || (x && same(M.get(b + "ة"))) || (x && b.endsWith("ت") && same(M.get(b.slice(0, -1) + "ة"))); if (w) return [w];
     }
+    if (weak && /^ت/.test(weak.de) && /(ت|نا|وا)$/.test(t)) return [weak]; // توقفت تحدثنا (과거)
     const v = t.match(/^[وف]?س?[ايتن](\S{2,})$/); // 현재형: اكتب تكتب نكتب يكتب
     if (v) for (const x of SUF) if (v[1].endsWith(x) && v[1].length - x.length >= 2) { const w = AIDX.v.get(v[1].slice(0, v[1].length - x.length)); if (w) return [w]; }
-    return [];
+    return weak ? [weak] : [];
   }
   const JA_TAIL = { く: "かきけこい", ぐ: "がぎげごい", す: "さしせそ", つ: "たちてとっ", ぬ: "なにねのん", ぶ: "ばびべぼん", む: "まみめもん", う: "わいえおっ", る: "らりれろってたなまよず", い: "くかけさ" };
   /* 한자권 글의 낱말 경계 (기능이 없는 옛 브라우저면 null → 글자만 견줘요) */
@@ -2270,6 +2279,31 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         out.push([p, h[0]]);
       });
       return out.sort((a, b) => a[0] - b[0]).map((x) => x[1]).slice(0, 14);
+    }
+    if (window.Lemma && Lemma.of("a", L.code)) {
+      if (!LIDX) {
+        LIDX = new Map();
+        ALL_WORDS.forEach((w) => {
+          const k = w.de.replace(DICT_ART, "").replace(/\s*\(.*?\)\s*/g, "").trim();
+          if (!k || /\s/.test(k)) return;
+          const low = k.toLowerCase(), a = LIDX.get(low); a ? a.push(w) : LIDX.set(low, [w]);
+        });
+      }
+      const de = L.code === "de";
+      (text.match(/[\p{L}\p{M}'’-]+/gu) || []).forEach((t, i, all) => {
+        const cap = /^\p{Lu}/u.test(t), body = L.code === "fr" ? t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, "") : t;
+        const fix = L.code === "ru" ? body.replace(/\u0301/g, "") : body;
+        const knows = de && t === "weiß" && /^(ich|er|sie|es|man|wer|niemand|jemand|keiner)$/i.test(all[i - 1] || ""); // ich weiß(알다) ↔ weiß(흰)
+        for (const k of knows ? ["wissen"] : Lemma.of(fix, L.code)) {
+          // 독일어: 소문자로 쓴 말은 명사가 아니에요 (sitzt ≠ der Sitz)
+          const c = (LIDX.get(k) || []).filter((w) => !de || (/^(der|die|das)\s/.test(w.de) ? cap : !cap || i === 0 || k === fix.toLowerCase()));
+          if (!c.length) continue;
+          const w = de && cap && c.find((x) => /^(der|die|das)\s/.test(x.de)) || c[0];
+          if (!seen.has(w.id)) { seen.add(w.id); out.push(w); }
+          break;
+        }
+      });
+      return out;
     }
     if (!WIDX) {
       WIDX = new Map();
@@ -3140,7 +3174,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       $$(".rd-s").forEach((e) => e.classList.toggle("on", e === el));
       const low = t.toLowerCase(), toks = (low.match(/[\p{L}\p{M}]+/gu) || []);
       // 부호만 다른 엉뚱한 단어(mais ↔ maïs)는 힌트에서 빼요
-      const ws = wordsIn(t).filter((w) => { const h = w.de.replace(DICT_ART, "").trim().toLowerCase(), f = foldDe(h); return !(toks.some((k) => foldDe(k) === f) && !toks.includes(h) && !low.includes(h)); }).slice(0, 6);
+      let ws = wordsIn(t).filter((w) => { const h = w.de.replace(DICT_ART, "").trim().toLowerCase(), f = foldDe(h); return !(toks.some((k) => foldDe(k) === f) && !toks.includes(h) && !low.includes(h)); });
+      // 여섯 개가 넘으면 어려운 말부터 남겨요 (순서는 문장 그대로)
+      if (ws.length > 6) { const keep = new Set(ws.map((w, k) => [LEVELS.indexOf(w.level), k]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 6).map((a) => a[1])); ws = ws.filter((w, k) => keep.has(k)); }
       box.hidden = false;
       box.innerHTML = `<div class="rd-h">${Speech.can(t) ? sayBtn(t) : ""}<div><div class="rd-de" lang="${L.code}">${esc(t)}</div>${rdT(t)}<div class="rd-k">${esc(x.ko[i])}</div></div>${keepBtn(t, x.ko[i], "읽기")}</div>
         ${ws.length ? `<div class="rd-ws">${ws.map((w) => `<span><b lang="${L.code}">${esc(w.de)}</b>${w.py ? ` <i>${esc(w.py)}</i>` : ""} ${esc(w.ko)}</span>`).join("")}</div>` : ""}`;

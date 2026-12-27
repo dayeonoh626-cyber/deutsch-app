@@ -363,3 +363,8 @@ Heeft u een kamer?|Waar is mijn kamer?|Hoe laat is het ontbijt?|De sleutel, alst
 een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|honderd
 Ik dronk koffie.|Ik drink koffie.|Ik ga koffie drinken.|Ik ging naar de markt.|Ik ga naar de markt.|Ik zal naar de markt gaan.|Ik las een boek.|Ik lees een boek.|Ik ga een boek lezen.
 `, {"price": "10유로"});
+FUN_READS(`
+Mijn ochtend|Ik word vroeg wakker.|Ik drink water en eet brood.|Bij het raam zit een vogel.|Het weer is mooi vandaag.|Ik ga naar de markt.
+In het atelier|Ik maak een kleine kom.|De kom is blauw.|De lerares glimlacht.|"Heel mooi!" zegt ze.|Ik geef deze kom aan mijn moeder.
+Een oud schilderij|Dit is een oud schilderij.|Op het schilderij staat mijn oma.|Ze is jong en mooi.|Vroeger woonde ze aan zee.|Ik hou van dit schilderij.
+`);

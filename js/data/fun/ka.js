@@ -356,3 +356,8 @@ window.FUN_PLUS("ka", `
 ერთი {erti}|ორი {ori}|სამი {sami}|ოთხი {otkhi}|ხუთი {khuti}|ექვსი {ekvsi}|შვიდი {shvidi}|რვა {rva}|ცხრა {tskhra}|ათი {ati}|ასი {asi}
 ყავა დავლიე. {qava davlie}|ყავას ვსვამ. {qavas vsvam}|ყავას დავლევ. {qavas davlev}|ბაზარში წავედი. {bazarshi tsavedi}|ბაზარში მივდივარ. {bazarshi mivdivar}|ბაზარში წავალ. {bazarshi tsaval}|წიგნი წავიკითხე. {tsigni tsavikitkhe}|წიგნს ვკითხულობ. {tsigns vkitkhulob}|წიგნს წავიკითხავ. {tsigns tsavikitkhav}
 `, {"price": "10라리", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+ჩემი დილა {chemi dila}|ადრე ვიღვიძებ. {adre vighvidzeb}|წყალს ვსვამ და პურს ვჭამ. {tsqals vsvam da purs vch'am}|ფანჯარასთან ჩიტი ზის. {panjarastan chit'i zis}|დღეს კარგი ამინდია. {dghes k'argi amindia}|ბაზარში მივდივარ. {bazarshi mivdivar}
+სახელოსნოში {sakhelosnoshi}|პატარა ჯამს ვაკეთებ. {p'at'ara jams vak'eteb}|ჯამი ლურჯია. {jami lurjia}|მასწავლებელი იღიმის. {masts'avlebeli ighimis}|„ძალიან ლამაზია!“ — ამბობს ის. {dzalian lamazia, ambobs is}|ამ ჯამს დედას მივცემ. {am jams dedas mivtsem}
+ძველი სურათი {dzveli surati}|ეს ძველი სურათია. {es dzveli suratia}|სურათზე ჩემი ბებიაა. {suratze chemi bebiaa}|ის ახალგაზრდა და ლამაზია. {is akhalgazrda da lamazia}|ადრე ზღვასთან ცხოვრობდა. {adre zghvastan tskhovrobda}|მიყვარს ეს სურათი. {miqvars es surati}
+`);

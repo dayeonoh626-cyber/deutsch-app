@@ -351,3 +351,8 @@ Oes ystafell gyda chi?|Ble mae fy ystafell?|Pryd mae brecwast?|Yr allwedd, os gw
 un|dau|tri|pedwar|pump|chwech|saith|wyth|naw|deg|cant
 Yfais i goffi.|Dw i'n yfed coffi.|Bydda i'n yfed coffi.|Es i i'r farchnad.|Dw i'n mynd i'r farchnad.|Bydda i'n mynd i'r farchnad.|Darllenais i lyfr.|Dw i'n darllen llyfr.|Bydda i'n darllen llyfr.
 `, {"price": "10파운드"});
+FUN_READS(`
+Fy more i|Dw i'n deffro'n gynnar.|Dw i'n yfed dŵr ac yn bwyta bara.|Mae aderyn wrth y ffenest.|Mae'r tywydd yn braf heddiw.|Dw i'n mynd i'r farchnad.
+Yn y gweithdy|Dw i'n gwneud powlen fach.|Mae'r bowlen yn las.|Mae'r athrawes yn gwenu.|"Hyfryd iawn!" meddai hi.|Dw i'n mynd i roi'r bowlen yma i Mam.
+Hen lun|Hen lun ydy hwn.|Mae fy mam-gu yn y llun.|Mae hi'n ifanc ac yn hardd.|Ers talwm roedd hi'n byw wrth y môr.|Dw i'n hoffi'r llun yma.
+`);

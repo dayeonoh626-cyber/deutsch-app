@@ -361,3 +361,8 @@ window.FUN_PLUS("th", `
 หนึ่ง {nueng}|สอง {song}|สาม {sam}|สี่ {si}|ห้า {ha}|หก {hok}|เจ็ด {chet}|แปด {paet}|เก้า {kao}|สิบ {sip}|หนึ่งร้อย {nueng roi}
 ฉันดื่มกาแฟแล้ว {chan duem kafae laeo}|ฉันกำลังดื่มกาแฟ {chan kamlang duem kafae}|ฉันจะดื่มกาแฟ {chan cha duem kafae}|ฉันไปตลาดแล้ว {chan pai talat laeo}|ฉันกำลังไปตลาด {chan kamlang pai talat}|ฉันจะไปตลาด {chan cha pai talat}|ฉันอ่านหนังสือแล้ว {chan an nangsue laeo}|ฉันกำลังอ่านหนังสือ {chan kamlang an nangsue}|ฉันจะอ่านหนังสือ {chan cha an nangsue}
 `, {"price": "100바트"});
+FUN_READS(`
+ตอนเช้าของฉัน {tawn cháo khǎwng chǎn}|ฉันตื่นเช้า {chǎn tùen cháo}|ฉันดื่มน้ำและกินขนมปัง {chǎn dùem náam láe kin khà-nǒm-pang}|ที่หน้าต่างมีนกหนึ่งตัว {thîi nâa-tàang mii nók nùeng tua}|วันนี้อากาศดี {wan-níi aa-kàat dii}|ฉันไปตลาด {chǎn pai tà-làat}
+ในเวิร์กช็อป {nai wóek-chòp}|ฉันทำชามใบเล็ก {chǎn tham chaam bai lék}|ชามสีฟ้า {chaam sǐi fáa}|คุณครูยิ้ม {khun khruu yím}|ครูพูดว่า "สวยมาก" {khruu phûut wâa sǔai mâak}|ฉันจะให้ชามนี้กับแม่ {chǎn jà hâi chaam níi kàp mâe}
+ภาพวาดเก่า {phâap-wâat kào}|นี่คือภาพวาดเก่า {nîi khue phâap-wâat kào}|ในภาพมีคุณยายของฉัน {nai phâap mii khun yaai khǎwng chǎn}|ท่านยังสาวและสวย {thân yang sǎao láe sǔai}|เมื่อก่อนท่านอยู่ริมทะเล {mûea kàwn thân yùu rim thá-lee}|ฉันชอบภาพนี้ {chǎn châwp phâap níi}
+`);

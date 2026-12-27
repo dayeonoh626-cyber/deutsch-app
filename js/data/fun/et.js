@@ -354,3 +354,8 @@ Kas teil on tuba?|Kus on minu tuba?|Millal on hommikusöök?|Võti, palun.#tuba|
 üks|kaks|kolm|neli|viis|kuus|seitse|kaheksa|üheksa|kümme|sada
 Ma jõin kohvi.|Ma joon kohvi.|Ma hakkan kohvi jooma.|Ma käisin turul.|Ma lähen turule.|Ma lähen homme turule.|Ma lugesin raamatut.|Ma loen raamatut.|Ma hakkan raamatut lugema.
 `, {"price": "10유로"});
+FUN_READS(`
+Minu hommik|Ma ärkan vara.|Ma joon vett ja söön leiba.|Akna peal on lind.|Täna on ilus ilm.|Ma lähen turule.
+Töökojas|Ma teen väikese kausi.|Kauss on sinine.|Õpetaja naeratab.|„Väga ilus!“ ütleb ta.|Ma annan selle kausi emale.
+Vana maal|See on vana maal.|Maalil on minu vanaema.|Ta on noor ja ilus.|Vanasti elas ta mere ääres.|Mulle meeldib see maal.
+`);

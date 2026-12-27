@@ -400,3 +400,8 @@ Har ni ett rum?|Var är mitt rum?|När är det frukost?|Nyckeln, tack.#rum|natt|
 ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|hundra
 Jag drack kaffe.|Jag dricker kaffe.|Jag ska dricka kaffe.|Jag gick till marknaden.|Jag går till marknaden.|Jag ska gå till marknaden.|Jag läste en bok.|Jag läser en bok.|Jag ska läsa en bok.
 `, {"price": "10크로나"});
+FUN_READS(`
+Min morgon|Jag vaknar tidigt.|Jag dricker vatten och äter bröd.|Det sitter en fågel vid fönstret.|Vädret är fint i dag.|Jag går till marknaden.
+I ateljén|Jag gör en liten skål.|Skålen är blå.|Läraren ler.|"Så fin!" säger hon.|Jag ska ge skålen till min mamma.
+En gammal tavla|Det här är en gammal tavla.|På tavlan är min mormor.|Hon är ung och vacker.|Förr bodde hon vid havet.|Jag tycker om den här tavlan.
+`);

@@ -350,3 +350,8 @@ Ebi ń pa mí.|Ẹ fún mi ní omi.|Mi ò jẹ ẹran.|Ó dùn gan-an!#ọbẹ̀
 ọ̀kan|èjì|ẹ̀ta|ẹ̀rin|àrún|ẹ̀fà|èje|ẹ̀jọ|ẹ̀sán|ẹ̀wá|ọgọ́rùn-ún
 Mo mu kọfí.|Mò ń mu kọfí.|Màá mu kọfí.|Mo lọ sí ọjà.|Mò ń lọ sí ọjà.|Màá lọ sí ọjà.|Mo ka ìwé.|Mò ń ka ìwé.|Màá ka ìwé.
 `, {"price": "100나이라", "fruit": "과일"});
+FUN_READS(`
+Òwúrọ̀ mi|Mo máa ń jí ní kùtùkùtù.|Mo mu omi, mo sì jẹ búrẹ́dì.|Ẹyẹ kan wà lójú fèrèsé.|Ojú ọjọ́ dára lónìí.|Mo ń lọ sí ọjà.
+Ní ibi iṣẹ́ ọnà|Mo ń ṣe abọ́ kékeré kan.|Abọ́ náà ní àwọ̀ búlúù.|Olùkọ́ ń rẹ́rìn-ín músẹ́.|"Ó dára gan-an!" ni ó wí.|Màá fún ìyá mi ní abọ́ yìí.
+Àwòrán àtijọ́|Àwòrán àtijọ́ ni èyí.|Ìyá àgbà mi wà nínú àwòrán náà.|Ọ̀dọ́ ni, ó sì rẹwà.|Nígbà àtijọ́, ó ń gbé létí òkun.|Mo fẹ́ràn àwòrán yìí.
+`);

@@ -361,3 +361,8 @@ Avete una stanza?|Dov'è la mia stanza?|A che ora è la colazione?|La chiave, pe
 uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|cento
 Ho bevuto un caffè.|Bevo un caffè.|Berrò un caffè.|Sono andata al mercato.|Vado al mercato.|Andrò al mercato.|Ho letto un libro.|Leggo un libro.|Leggerò un libro.
 `, {"price": "10유로"});
+FUN_READS(`
+La mia mattina|Mi sveglio presto.|Bevo acqua e mangio il pane.|Alla finestra c'è un uccellino.|Oggi il tempo è bello.|Vado al mercato.
+In laboratorio|Faccio una piccola ciotola.|La ciotola è blu.|La maestra sorride.|«Che bella!» dice.|Darò questa ciotola a mia madre.
+Un vecchio quadro|Questo è un vecchio quadro.|Nel quadro c'è mia nonna.|È giovane e bella.|Una volta viveva al mare.|Mi piace questo quadro.
+`);

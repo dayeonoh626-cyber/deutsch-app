@@ -362,3 +362,8 @@ Tem um quarto?|Onde é o meu quarto?|A que horas é o pequeno-almoço?|A chave, 
 um|dois|três|quatro|cinco|seis|sete|oito|nove|dez|cem
 Bebi um café.|Bebo um café.|Vou beber um café.|Fui ao mercado.|Vou ao mercado.|Irei ao mercado.|Li um livro.|Leio um livro.|Vou ler um livro.
 `, {"price": "10유로"});
+FUN_READS(`
+A minha manhã|Acordo cedo.|Bebo água e como pão.|Há um pássaro à janela.|Hoje está bom tempo.|Vou ao mercado.
+Na oficina|Faço uma taça pequena.|A taça é azul.|A professora sorri.|"Muito bonita!", diz ela.|Vou dar esta taça à minha mãe.
+Um quadro antigo|Este é um quadro antigo.|No quadro está a minha avó.|É jovem e bonita.|Antigamente vivia à beira-mar.|Gosto deste quadro.
+`);

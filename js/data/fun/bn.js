@@ -356,3 +356,8 @@ window.FUN_PLUS("bn", `
 এক {ek}|দুই {dui}|তিন {tin}|চার {char}|পাঁচ {pach}|ছয় {chhoy}|সাত {shat}|আট {at}|নয় {noy}|দশ {dosh}|একশো {eksho}
 আমি কফি খেয়েছি। {ami kofi kheyechhi}|আমি কফি খাই। {ami kofi khai}|আমি কফি খাব। {ami kofi khabo}|আমি বাজারে গিয়েছি। {ami bajare giyechhi}|আমি বাজারে যাই। {ami bajare jai}|আমি বাজারে যাব। {ami bajare jabo}|আমি বই পড়েছি। {ami boi porechhi}|আমি বই পড়ি। {ami boi pori}|আমি বই পড়ব। {ami boi porbo}
 `, {"price": "100타카"});
+FUN_READS(`
+আমার সকাল {amar sokal}|আমি তাড়াতাড়ি উঠি। {ami taratari uthi}|আমি জল খাই আর রুটি খাই। {ami jol khai ar ruti khai}|জানালায় একটা পাখি আছে। {janalay ekta pakhi achhe}|আজ আবহাওয়া ভালো। {aj abohawa bhalo}|আমি বাজারে যাচ্ছি। {ami bajare jachchhi}
+কর্মশালায় {kormoshalay}|আমি একটা ছোট বাটি বানাচ্ছি। {ami ekta chhoto bati banachchhi}|বাটিটা নীল। {batita nil}|শিক্ষিকা হাসছেন। {shikkhika hashchhen}|তিনি বলেন, "খুব সুন্দর!" {tini bolen, khub shundor}|আমি এই বাটিটা মাকে দেব। {ami ei batita make debo}
+একটা পুরোনো ছবি {ekta purono chhobi}|এটা একটা পুরোনো ছবি। {eta ekta purono chhobi}|ছবিতে আমার দিদিমা আছেন। {chhobite amar didima achhen}|তিনি তরুণী আর সুন্দরী। {tini toruni ar shundori}|আগে তিনি সমুদ্রের ধারে থাকতেন। {age tini shomudrer dhare thakten}|এই ছবিটা আমার ভালো লাগে। {ei chhobita amar bhalo lage}
+`);

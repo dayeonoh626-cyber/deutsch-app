@@ -395,3 +395,8 @@ Hii ni [nini]?|Wewe ni [nani]?|Soko liko [wapi]?|Tutaenda [lini]?|[Kwa nini] uko
 moja|mbili|tatu|nne|tano|sita|saba|nane|tisa|kumi|mia
 Nilikunywa kahawa.|Ninakunywa kahawa.|Nitakunywa kahawa.|Nilienda sokoni.|Ninaenda sokoni.|Nitaenda sokoni.|Nilisoma kitabu.|Ninasoma kitabu.|Nitasoma kitabu.
 `, {"price": "천 실링"});
+FUN_READS(`
+Asubuhi yangu|Ninaamka mapema.|Ninakunywa maji na kula mkate.|Kuna ndege dirishani.|Leo hali ya hewa ni nzuri.|Ninaenda sokoni.
+Katika karakana|Ninatengeneza bakuli dogo.|Bakuli ni la bluu.|Mwalimu anatabasamu.|"Zuri sana!" anasema.|Nitampa mama bakuli hili.
+Mchoro wa zamani|Huu ni mchoro wa zamani.|Bibi yangu yuko kwenye mchoro.|Yeye ni kijana na mrembo.|Zamani aliishi kando ya bahari.|Ninapenda mchoro huu.
+`);

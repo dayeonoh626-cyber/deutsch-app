@@ -393,3 +393,8 @@ Har I et værelse?|Hvor er mit værelse?|Hvornår er der morgenmad?|Nøglen, tak
 en|to|tre|fire|fem|seks|syv|otte|ni|ti|hundrede
 Jeg drak kaffe.|Jeg drikker kaffe.|Jeg vil drikke kaffe.|Jeg gik på markedet.|Jeg går på markedet.|Jeg vil gå på markedet.|Jeg læste en bog.|Jeg læser en bog.|Jeg vil læse en bog.
 `, {"price": "10크로네"});
+FUN_READS(`
+Min morgen|Jeg vågner tidligt.|Jeg drikker vand og spiser brød.|Der sidder en fugl ved vinduet.|Vejret er godt i dag.|Jeg går på markedet.
+I værkstedet|Jeg laver en lille skål.|Skålen er blå.|Læreren smiler.|"Hvor er den fin!" siger hun.|Jeg giver skålen til min mor.
+Et gammelt maleri|Det her er et gammelt maleri.|På maleriet er min mormor.|Hun er ung og smuk.|Før i tiden boede hun ved havet.|Jeg holder af det her maleri.
+`);

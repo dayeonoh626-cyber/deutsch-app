@@ -360,3 +360,8 @@ Iki [apa]?|Kowe [sapa]?|Pasare ana [ngendi]?|[Kapan] awake dhewe mangkat?|[Kena 
 siji|loro|telu|papat|lima|enem|pitu|wolu|sanga|sepuluh|satus
 Aku wis ngombe kopi.|Aku lagi ngombe kopi.|Aku arep ngombe kopi.|Aku wis lunga menyang pasar.|Aku lagi lunga menyang pasar.|Aku arep lunga menyang pasar.|Aku wis maca buku.|Aku lagi maca buku.|Aku arep maca buku.
 `, {"price": "만 루피아", "fruit": "망고"});
+FUN_READS(`
+Esukku|Aku tangi esuk.|Aku ngombe banyu lan mangan roti.|Ana manuk ing cendhela.|Dina iki hawane apik.|Aku lunga menyang pasar.
+Ing sanggar|Aku gawe mangkok cilik.|Mangkoke wernane biru.|Gurune mesem.|"Apik banget!" kandhane.|Mangkok iki arep dakwenehake ibuku.
+Lukisan lawas|Iki lukisan lawas.|Ing lukisan iki ana mbahku.|Dheweke isih enom lan ayu.|Biyen dheweke manggon ing pinggir segara.|Aku seneng lukisan iki.
+`);

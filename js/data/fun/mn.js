@@ -353,3 +353,8 @@ window.FUN_PLUS("mn", `
 нэг {neg}|хоёр {khoyor}|гурав {gurav}|дөрөв {döröv}|тав {tav}|зургаа {zurgaa}|долоо {doloo}|найм {naim}|ес {yes}|арав {arav}|зуу {zuu}
 Би кофе уусан. {bi kofe uusan}|Би кофе ууж байна. {bi kofe uuj baina}|Би кофе ууна. {bi kofe uuna}|Би зах руу явсан. {bi zakh ruu yavsan}|Би зах руу явж байна. {bi zakh ruu yavj baina}|Би зах руу явна. {bi zakh ruu yavna}|Би ном уншсан. {bi nom unshsan}|Би ном уншиж байна. {bi nom unshij baina}|Би ном уншина. {bi nom unshina}
 `, {"price": "만 투그릭", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+Миний өглөө {minii öglöö}|Би эрт босдог. {bi ert bosdog}|Ус ууж, талх иддэг. {us uuj, talkh iddeg}|Цонхон дээр шувуу байна. {tsonkhon deer shuvuu baina}|Өнөөдөр цаг агаар сайхан байна. {önöödör tsag agaar saikhan baina}|Би зах руу явна. {bi zakh ruu yavna}
+Урланд {urland}|Би жижиг аяга хийж байна. {bi jijig ayaga khiij baina}|Аяга цэнхэр өнгөтэй. {ayaga tsenkher öngötei}|Багш инээмсэглэж байна. {bagsh ineemseglej baina}|«Их сайхан байна!» гэж хэлэв. {ikh saikhan baina, gej khelev}|Би энэ аягыг ээждээ өгнө. {bi ene ayagyg eejdee ögnö}
+Хуучин зураг {khuuchin zurag}|Энэ бол хуучин зураг. {ene bol khuuchin zurag}|Зураг дээр манай эмээ байна. {zurag deer manai emee baina}|Тэр залуу, үзэсгэлэнтэй. {ter zaluu, üzesgelentei}|Эрт цагт тэр далайн эрэг дээр амьдардаг байсан. {ert tsagt ter dalain ereg deer amidardag baisan}|Би энэ зурагт дуртай. {bi ene zuragt durtai}
+`);

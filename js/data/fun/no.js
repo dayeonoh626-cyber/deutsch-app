@@ -362,3 +362,8 @@ Har dere et rom?|Hvor er rommet mitt?|Når er det frokost?|Nøkkelen, takk.#rom|
 en|to|tre|fire|fem|seks|sju|åtte|ni|ti|hundre
 Jeg drakk kaffe.|Jeg drikker kaffe.|Jeg skal drikke kaffe.|Jeg gikk på markedet.|Jeg går på markedet.|Jeg skal gå på markedet.|Jeg leste en bok.|Jeg leser en bok.|Jeg skal lese en bok.
 `, {"price": "10크로네"});
+FUN_READS(`
+Min morgen|Jeg våkner tidlig.|Jeg drikker vann og spiser brød.|Det sitter en fugl ved vinduet.|Været er fint i dag.|Jeg går til markedet.
+I verkstedet|Jeg lager en liten skål.|Skålen er blå.|Læreren smiler.|"Så fin!" sier hun.|Jeg skal gi skålen til mamma.
+Et gammelt maleri|Dette er et gammelt maleri.|På maleriet er bestemoren min.|Hun er ung og vakker.|Før bodde hun ved havet.|Jeg er glad i dette maleriet.
+`);

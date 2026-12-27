@@ -358,3 +358,8 @@ Habesne cubiculum?|Ubi est cubiculum meum?|Quando est ientaculum?|Clavem, quaeso
 unus|duo|tres|quattuor|quinque|sex|septem|octo|novem|decem|centum
 Vinum bibi.|Vinum bibo.|Vinum bibam.|Ad forum ii.|Ad forum eo.|Ad forum ibo.|Librum legi.|Librum lego.|Librum legam.
 `, {"price": "열 냥", "drink": "포도주"});
+FUN_READS(`
+Mane meum|Mane surgo.|Aquam bibo et panem edo.|Avis est in fenestra.|Hodie caelum serenum est.|Ad forum eo.
+In officina|Parvam pateram facio.|Patera caerulea est.|Magistra ridet.|"Pulcherrima est!" inquit.|Hanc pateram matri dabo.
+Pictura vetus|Haec est pictura vetus.|In pictura est avia mea.|Iuvenis et pulchra est.|Olim prope mare habitabat.|Hanc picturam amo.
+`);

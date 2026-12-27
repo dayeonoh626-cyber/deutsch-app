@@ -362,3 +362,8 @@ Mi malsatas.|Akvon, mi petas.|Mi ne manĝas viandon.|Ĝi estis bongusta!#supo|fi
 unu|du|tri|kvar|kvin|ses|sep|ok|naŭ|dek|cent
 Mi trinkis kafon.|Mi trinkas kafon.|Mi trinkos kafon.|Mi iris al la bazaro.|Mi iras al la bazaro.|Mi iros al la bazaro.|Mi legis libron.|Mi legas libron.|Mi legos libron.
 `, {"price": "10유로"});
+FUN_READS(`
+Mia mateno|Mi vekiĝas frue.|Mi trinkas akvon kaj manĝas panon.|Ĉe la fenestro estas birdo.|Hodiaŭ la vetero estas bela.|Mi iras al la merkato.
+En la ateliero|Mi faras malgrandan bovlon.|La bovlo estas blua.|La instruistino ridetas.|"Tre bela!" ŝi diras.|Mi donos ĉi tiun bovlon al mia patrino.
+Malnova pentraĵo|Ĉi tio estas malnova pentraĵo.|En la pentraĵo estas mia avino.|Ŝi estas juna kaj bela.|Iam ŝi loĝis ĉe la maro.|Mi ŝatas ĉi tiun pentraĵon.
+`);

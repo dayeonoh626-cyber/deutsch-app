@@ -357,3 +357,8 @@ Bu [nima]?|Siz [kimsiz]?|Bozor [qayerda]?|Biz [qachon] boramiz?|[Nega] bu yerdas
 bir|ikki|uch|to'rt|besh|olti|yetti|sakkiz|to'qqiz|o'n|yuz
 Kofe ichdim.|Kofe ichyapman.|Kofe ichmoqchiman.|Bozorga bordim.|Bozorga ketyapman.|Bozorga bormoqchiman.|Kitob o'qidim.|Kitob o'qiyapman.|Kitob o'qimoqchiman.
 `, {"price": "만 숨", "fresh": "새로 들어온 거예요?"});
+FUN_READS(`
+Mening tongim|Men erta turaman.|Suv ichaman va non yeyman.|Derazada bir qush bor.|Bugun havo yaxshi.|Men bozorga boraman.
+Ustaxonada|Men kichik kosa yasayman.|Kosa ko'k rangda.|O'qituvchi jilmayadi.|"Juda chiroyli!" deydi u.|Bu kosani onamga beraman.
+Eski rasm|Bu eski rasm.|Rasmda mening buvim bor.|U yosh va chiroyli.|Ilgari u dengiz bo'yida yashagan.|Menga bu rasm yoqadi.
+`);

@@ -355,3 +355,8 @@ Misy efitrano ve?|Aiza ny efitranoko?|Amin'ny firy ny sakafo maraina?|Ny fanalah
 iray|roa|telo|efatra|dimy|enina|fito|valo|sivy|folo|zato
 Nisotro kafe aho.|Misotro kafe aho.|Hisotro kafe aho.|Nankany an-tsena aho.|Mankany an-tsena aho.|Hankany an-tsena aho.|Namaky boky aho.|Mamaky boky aho.|Hamaky boky aho.
 `, {"price": "만 아리아리"});
+FUN_READS(`
+Ny maraiko|Mifoha maraina aho.|Misotro rano sy mihinana mofo aho.|Misy vorona eo am-baravarankely.|Tsara ny andro androany.|Mandeha any an-tsena aho.
+Ao amin'ny atrikasa|Manao lovia kely aho.|Manga ny lovia.|Mitsiky ny mpampianatra.|"Tena tsara!" hoy izy.|Homeko an'i Neny ity lovia ity.
+Sary taloha|Ity dia sary taloha.|Ao amin'ny sary ny renibeko.|Tanora sy tsara tarehy izy.|Nonina teo amoron-dranomasina izy fahiny.|Tiako ity sary ity.
+`);

@@ -355,3 +355,8 @@ window.FUN_PLUS("he", `
 אחת {achat}|שתיים {shtayim}|שלוש {shalosh}|ארבע {arba}|חמש {chamesh}|שש {shesh}|שבע {sheva}|שמונה {shmone}|תשע {tesha}|עשר {eser}|מאה {mea}
 שתיתי קפה. {shatiti kafe}|אני שותה קפה. {ani shote kafe}|אני אשתה קפה. {ani eshte kafe}|הלכתי לשוק. {halachti lashuk}|אני הולך לשוק. {ani holech lashuk}|אני אלך לשוק. {ani elech lashuk}|קראתי ספר. {karati sefer}|אני קורא ספר. {ani kore sefer}|אני אקרא ספר. {ani ekra sefer}
 `, {"price": "10셰켈"});
+FUN_READS(`
+הבוקר שלי {ha-boker sheli}|אני קמה מוקדם. {ani kama mukdam}|אני שותה מים ואוכלת לחם. {ani shota mayim ve-okhelet lekhem}|ליד החלון יש ציפור. {leyad ha-khalon yesh tsipor}|היום מזג האוויר יפה. {ha-yom mezeg ha-avir yafe}|אני הולכת לשוק. {ani holekhet la-shuk}
+בסדנה {ba-sadna}|אני מכינה קערה קטנה. {ani mekhina ke'ara ktana}|הקערה כחולה. {ha-ke'ara kkhula}|המורה מחייכת. {ha-mora mekhayekhet}|"יפה מאוד!" היא אומרת. {yafe me'od, hi omeret}|אתן את הקערה הזאת לאמא שלי. {eten et ha-ke'ara ha-zot le-ima sheli}
+ציור ישן {tsiyur yashan}|זה ציור ישן. {ze tsiyur yashan}|בציור רואים את סבתא שלי. {ba-tsiyur ro'im et savta sheli}|היא צעירה ויפה. {hi tse'ira ve-yafa}|פעם היא גרה ליד הים. {pa'am hi gara leyad ha-yam}|אני אוהבת את הציור הזה. {ani ohevet et ha-tsiyur ha-ze}
+`);
