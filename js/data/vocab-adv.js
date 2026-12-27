@@ -35,7 +35,7 @@
   ["zuletzt", "마지막으로", "Wann hast du sie zuletzt gesehen?", "그녀를 마지막으로 본 게 언제야?"],
   ["neulich", "최근에, 일전에", "Neulich habe ich deinen Bruder getroffen.", "얼마 전에 네 동생을 만났어."],
   ["nämlich", "왜냐하면, 즉", "Ich komme nicht, ich bin nämlich krank.", "나 못 가, 아프거든."],
-  ["beinahe", "하마터면", "Ich hätte beinahe den Zug verpasst.", "하마터면 기차를 놓칠 뻔했다."],
+  ["beinahe", "하마터면, 거의", "Ich hätte beinahe den Zug verpasst.", "하마터면 기차를 놓칠 뻔했다."],
   ["bisher", "지금까지", "Bisher läuft alles gut.", "지금까지는 다 잘되고 있다."],
   ["bloß", "단지, 제발", "Mach bloß keinen Fehler!", "제발 실수하지 마!"],
   ["deswegen", "그래서", "Ich war müde, deswegen bin ich früh gegangen.", "피곤해서 일찍 갔다."],

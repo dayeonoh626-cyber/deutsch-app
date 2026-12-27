@@ -294,7 +294,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["el reciclaje", "재활용", "El reciclaje es fácil aquí.", "여기는 재활용이 쉬워요."],
   ["el plástico", "플라스틱", "Uso menos plástico.", "나는 플라스틱을 덜 써요."],
   ["el vidrio", "유리", "Las botellas de vidrio van aquí.", "유리병은 여기에 넣어요."],
-  ["el cartón", "판지, 골판지", "Las cajas de cartón van al contenedor azul.", "종이 상자는 파란 수거함에 넣어요."],
+  ["el cartón", "판지, 골판지; 종이 팩", "Las cajas de cartón van al contenedor azul.", "종이 상자는 파란 수거함에 넣어요."],
   ["la energía", "에너지", "Ahorramos energía en casa.", "우리는 집에서 에너지를 아껴요."],
   ["proteger", "보호하다", "Queremos proteger los bosques.", "우리는 숲을 보호하고 싶어요."],
   ["el cambio climático", "기후 변화", "El cambio climático nos afecta a todos.", "기후 변화는 우리 모두에게 영향을 줘요."],

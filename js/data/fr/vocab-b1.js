@@ -83,7 +83,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["l'actualité (f)", "시사, 뉴스", "Je suis l'actualité tous les matins.", "매일 아침 뉴스를 챙겨 본다."],
   ["les informations (f)", "뉴스", "Tu as vu les informations ce soir ?", "오늘 저녁 뉴스 봤어?"],
   ["le journaliste", "기자", "Le journaliste pose des questions.", "기자가 질문을 한다."],
-  ["l'article (m)", "기사", "J'ai lu un article intéressant.", "흥미로운 기사를 읽었다."],
+  ["l'article (m)", "기사; 상품", "J'ai lu un article intéressant.", "흥미로운 기사를 읽었다."],
   ["le problème", "문제", "Il y a un problème de chauffage.", "난방에 문제가 있다."],
   ["la solution", "해결책", "On va trouver une solution.", "해결책을 찾을 거야."],
   ["la crise", "위기", "La crise économique touche tout le monde.", "경제 위기가 모두에게 영향을 준다."],
