@@ -68,7 +68,9 @@ function loadData() {
 function collect(kind) {
   const W = loadData();
   const map = new Map();
-  const add = (t, v) => { t = t && String(t).trim(); if (t && !map.has(t)) map.set(t, v); };
+  // fish_skip.json: 웃음·기침 소리를 연기하거나 약어까지 읽어서 뺀 말 → 다시 만들지 않아요
+  const skipF = path.join(ROOT, "tools", "fish_skip.json"), skip = new Set(fs.existsSync(skipF) ? JSON.parse(fs.readFileSync(skipF, "utf8")) : []);
+  const add = (t, v) => { t = t && String(t).trim(); if (t && !map.has(t) && !skip.has(hashText(t))) map.set(t, v); };
   if (kind === "talk" || kind === "all") {
     for (const s of W.SITUATIONS.filter((x) => lvOk(x.level))) {
       for (const d of s.dialogues || [{ lines: s.dialogue, keywords: [] }]) {

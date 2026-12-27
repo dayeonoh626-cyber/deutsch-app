@@ -80,6 +80,7 @@
     if (h[0] === "vocab" && h[1] === "sent") return "예문 쓰기 · " + (h[2] === "mine" ? "내 단어장" : (h[2] || "").replace("FUN", "전체"));
     if (h[0] === "vocab" && h[1] === "trace") return "단어장 · 따라 쓰기";
     if (h[0] === "vocab" && h[1] === "due") return "오늘 복습";
+    if (h[0] === "vocab" && h[1] === "fresh") return "새 단어 떠올리기";
     if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체").replace("FUN", "전체"));
     if (h[0] === "grammar") return "문법 · " + (G ? G.title : "연습");
     if (h[0] === "hear") return "듣기";
@@ -684,6 +685,7 @@
         if (parts[1] === "final") return levelFinal(parts[2]);
         if (parts[1] === "wrong") return wrongNote();
         if (parts[1] === "due") return dueQuiz();
+        if (parts[1] === "fresh") return freshQuiz();
         if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
         if (parts[1] === "trace") return dictTrace();
@@ -1163,7 +1165,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     let i = Math.min(D.pos.learn || 0, words.length - 1);
     document.body.classList.add("in-quiz");
     onCleanup(() => document.body.classList.remove("in-quiz"));
-    const finish = () => { delete D.pos.learn; stepMark("learn"); addXP(10); location.hash = nextStepHref(); };
+    const finish = () => { delete D.pos.learn; freshAdd(words.map((w) => w.id)); stepMark("learn"); addXP(10); location.hash = nextStepHref(); };
     const draw = () => {
       D.pos.learn = i; save();
       const w = words[i];
@@ -1886,7 +1888,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       const w = d.w;
       return `<div class="dict-entry">
         <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)}${rd(w)} ${LIGHT ? "" : `<span class="lv-tag">${lvName(w.level)}</span>`}${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div><button class="trace-btn" data-trace="${w.id}" aria-label="따라 쓰기" title="따라 쓰기">${TRACE_ICO}</button>${starBtn(w)}</div>
-        <div class="dict-ko">${esc(w.ko)}</div>
+        <div class="dict-ko">${esc(w.ko)}</div>${memoBox(w, false)}
         ${w.ex ? `<div class="dict-ex"><button class="mini-btn ex-say" data-say="${esc(w.ex)}" aria-label="예문 듣기">${ICON.speaker}</button> <span class="de">${esc(w.ex)}</span>${keepBtn(w.ex, w.exKo, "단어 예문")}${rdT(w.ex)}<div class="ko">${esc(w.exKo || "")}${tone(w.ex, w.exKo)}</div></div>` : ""}
       </div>`;
     };
@@ -1993,10 +1995,44 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     runQuiz({ questions: ws.map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS)), redo: [], backHref: "#/", xpPer: 10,
       onDone: (r) => { const n = dueWords().length; quizResult({ r, title: "오늘 복습", review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: n ? "#/vocab/due" : "#/vocab", againLabel: n ? `${Math.min(n, DUE_N)}개 더` : "단어", back: "#/", backLabel: "홈으로" }); } });
   }
+  /* 🌙 자기 전, ☀️ 다음 날 아침에 새 단어를 한 번씩 떠올리기. S.fresh[날] = "id,id", S.freshOk["날n|날m"] = true */
+  function freshAdd(ids) {
+    const t = dayNo(), F = S.fresh = S.fresh || {}, old = F[t] ? F[t].split(",") : [];
+    F[t] = [...new Set([...old, ...ids])].slice(-30).join(",");
+    Object.keys(F).forEach((k) => { if (+k < t - 3) delete F[k]; });
+    Object.keys(S.freshOk || {}).forEach((k) => { if (parseInt(k, 10) < t - 3) delete S.freshOk[k]; });
+  }
+  function freshNow() {
+    const h = new Date().getHours(), t = dayNo(), night = h >= 18 || h < 4, d = h >= 18 ? t : t - 1;
+    if (h >= 14 && h < 18) return null;
+    const key = d + (night ? "n" : "m"), ws = ((S.fresh && S.fresh[d]) || "").split(",").map(wordById).filter(Boolean);
+    return ws.length && !(S.freshOk && S.freshOk[key]) ? { key, ws, night, t: night ? "자기 전 떠올리기" : "어제 단어 떠올리기" } : null;
+  }
+  function freshQuiz() {
+    const f = freshNow();
+    if (!f) return (location.hash = "#/");
+    runQuiz({ questions: shuffle(f.ws).map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS)), redo: [], backHref: "#/", xpPer: 5,
+      onDone: (r) => { S.freshOk = S.freshOk || {}; S.freshOk[f.key] = true; save(); quizResult({ r, title: f.t, review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: "#/vocab", againLabel: "단어", back: "#/", backLabel: "홈으로" }); } });
+  }
   const dueRow = (href, ico, t, n) => `<a class="due" href="${href}"><span class="due-i">${ico}</span><span class="due-t"><b>${t}</b><small>${n}개</small></span><span class="due-go">시작</span></a>`;
-  const dueCard = () => { const n = dueWords().length, m = mistDue().length; return n || m ? `<div class="dues">${n ? dueRow("#/vocab/due", STEP_ICO.review, "오늘 복습", n) : ""}${m ? dueRow("#/mist/fix", STEP_ICO.write, "실수 고치기", m) : ""}</div>` : ""; };
+  const dueCard = () => { const n = dueWords().length, m = mistDue().length, f = freshNow(); return n || m || f ? `<div class="dues">${f ? dueRow("#/vocab/fresh", f.night ? "🌙" : "☀️", f.t, f.ws.length) : ""}${n ? dueRow("#/vocab/due", STEP_ICO.review, "오늘 복습", n) : ""}${m ? dueRow("#/mist/fix", STEP_ICO.write, "실수 고치기", m) : ""}</div>` : ""; };
 
   /* ✍️ 직접 쓰기: 한 글자만 다르면 한 번 더 */
+  /* 💡 나만의 기억법: 단어마다 한 줄 (S.memo). 틀린 단어를 다시 쓸 때 적고, 힌트와 단어장에서 보여요 */
+  const memoOf = (w) => (S.memo && S.memo[w.id]) || "";
+  const memoBox = (w, add = true) => { const m = memoOf(w); return m || add ? `<div class="memo${m ? " has" : ""}" data-memo="${w.id}"><button type="button" class="memo-b">💡 <span>${m ? esc(m) : "나만의 기억법"}</span></button></div>` : ""; };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".memo-b"); if (!b) return;
+    e.stopPropagation();
+    const box = b.parentNode, id = box.dataset.memo, w = wordById(id); if (!w) return;
+    box.innerHTML = `<input class="input memo-in" maxlength="80" enterkeyhint="done" autocomplete="off" placeholder="비슷한 소리 · 떠오르는 장면" aria-label="나만의 기억법">`;
+    const inp = box.firstChild; inp.value = memoOf(w); inp.focus();
+    let shut = false;
+    const end = () => { if (shut) return; shut = true; const v = inp.value.trim(); S.memo = S.memo || {}; if (v || S.memo[id]) S.memo[id] = v; save(); box.outerHTML = memoBox(w); };
+    inp.onblur = end;
+    inp.onkeydown = (k) => { k.stopPropagation(); if (k.key === "Enter" && !k.isComposing) { k.preventDefault(); end(); } };
+  });
+
   const wordForms = (w) => {
     const c = String(w.de).replace(/\s*[(（][^)）]*[)）]\s*/g, " ").replace(/,\s*-\p{L}+/gu, "").trim();
     return [c, ...c.split(/\s*\/\s*/)].map((x) => x.trim()).filter(Boolean);
@@ -2019,7 +2055,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const b0 = wordForms(w)[0].replace(DICT_ART, "");
     const tip = w.py && w.py !== w.de ? w.py : `${[...b0][0]}${" ·".repeat(Math.min(11, Math.max(0, [...b0].length - 1)))}`;
     return { kind: "input", word: w, label: "직접 써 보세요", answers: [w.de.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").trim()], reading: w.py || null, sayAfter: w.de,
-      prompt: `<div class="q-word sm">${esc(w.ko)}</div>${cut ? `<div class="tq-ex" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(w.ex.slice(0, at))}<i></i>${esc(w.ex.slice(at + hit.length))}</div><div class="tq-ko">${esc(w.exKo)}</div>` : ""}<button type="button" class="wr-hb tq-h" data-tip="${esc(tip)}">힌트</button>`,
+      prompt: `<div class="q-word sm">${esc(w.ko)}</div>${cut ? `<div class="tq-ex" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(w.ex.slice(0, at))}<i></i>${esc(w.ex.slice(at + hit.length))}</div><div class="tq-ko">${esc(w.exKo)}</div>` : ""}<button type="button" class="wr-hb tq-h" data-tip="${esc(memoOf(w) ? `💡 ${memoOf(w)}` : tip)}">힌트</button>`,
       judge: (text) => { // true / false / "한 번 더" 안내
         const n = Speech.normalize(text), py = w.py ? latin(w.py) : "";
         if (forms.some((f) => Speech.normalize(f) === n) || (py && latin(text) === py && !/[^\x00-\u024f\u1e00-\u1eff\u0300-\u036f\u02be\u02bf\s'’-]/.test(text))) return true;
@@ -2512,6 +2548,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div class="q-label">보고 한 번 써 보세요</div>
         <div class="q-card cw-card">${starBtn(w, "corner")}<div class="q-word sm">${esc(w.de)}${rd(w)}</div><div class="cw-ko">${esc(w.ko)}</div>${sayBtn(w.de)}</div>
         <div id="qAnswer"></div>
+        ${memoBox(w)}
         <button class="btn btn-ghost btn-sm btn-block q-skip" id="qSkip">건너뛰기</button>`;
       $("#qSkip").onclick = () => { Speech.stop(); go(); };
       if ($("#qPrev")) $("#qPrev").onclick = () => { if (gone) return; gone = true; Speech.stop(); renderPrev(2, () => renderCopy(c), 2); };

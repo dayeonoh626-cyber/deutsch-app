@@ -2216,3 +2216,9 @@ html[lang] body :is(.gd-x, .gd-o) { direction: ltr; text-align: left; } .gd-t { 
 .pv-mine { margin-top: 6px; font-size: 15px; } .pv-mine small { color: var(--ink-3, var(--ink-2)); margin-right: 4px; } .pv-mine.ok { color: #2E8B57; } .pv-mine.no { color: #C4532F; }
 .pv-ex { width: 100%; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; text-wrap: balance; } .pv-ex small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2); }
 .pv-ans { margin-top: 8px; font-size: 18px; font-weight: 700; }
+/* 나만의 기억법 */
+.memo { margin: 10px 0; display: flex; justify-content: center; }
+.memo-b { max-width: 100%; padding: 7px 14px; border-radius: 999px; border: 1px dashed var(--line); background: none; color: var(--muted); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.memo.has .memo-b { border-style: solid; border-radius: 14px; color: var(--ink); background: var(--bg-soft); }
+.memo-in { width: 100%; font-size: 16px; }
+.dict-entry .memo { justify-content: flex-start; margin: 6px 0; }
