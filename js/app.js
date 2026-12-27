@@ -2207,15 +2207,15 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   // 활용형을 되돌리다 엉뚱한 말에 걸리는 것들: 맞는 기본형으로 (빈 글자 = 힌트 없음)
   const HINT_FIX = {
     de: { zu: "", gar: "", seine: "", seiner: "", seinen: "", seinem: "", seines: "", raus: "", lauter: "", "rühren": "", einigen: "", einige: "", einiger: "", gleichen: "gleich", gehört: "gehören", gehörte: "gehören" },
-    fr: { plus: "", vrai: "", vraie: "", vrais: "", dois: "", doit: "", doivent: "", devons: "", devez: "", "dû": "", joue: "jouer", joues: "jouer", vide: "", paie: "payer", face: "", sois: "être", dose: "", car: "", "pièce": "", "pièces": "", certains: "", certaines: "", trace: "", traces: "", essaie: "essayer", essaies: "essayer", ores: "", moins: "", but: "", peine: "", reprise: "", reprises: "" },
-    es: { "puesto": "", sola: "solo", solas: "solo", esta: "este", estas: "este", estos: "este", esa: "ese", esas: "ese", esos: "ese", baja: "bajar", caso: "", cuenta: "la cuenta", pena: "", paga: "pagar", "río": "el río", punto: "", pulsa: "", parte: "", partes: "", sala: "", camino: "", tarde: "", recuerdo: "", derecho: "", embargo: "", silencio: "" },
+    fr: { "accroche": "", "peignait": "peindre", "peignais": "peindre", "peignaient": "peindre", "levers": "", "appelé": "", "appelée": "", plus: "", vrai: "", vraie: "", vrais: "", dois: "", doit: "", doivent: "", devons: "", devez: "", "dû": "", joue: "jouer", joues: "jouer", vide: "", paie: "payer", face: "", sois: "être", dose: "", car: "", "pièce": "", "pièces": "", certains: "", certaines: "", trace: "", traces: "", essaie: "essayer", essaies: "essayer", ores: "", moins: "", but: "", peine: "", reprise: "", reprises: "" },
+    es: { "punta": "", "puesto": "", sola: "solo", solas: "solo", esta: "este", estas: "este", estos: "este", esa: "ese", esas: "ese", esos: "ese", baja: "bajar", caso: "", cuenta: "la cuenta", pena: "", paga: "pagar", "río": "el río", punto: "", pulsa: "", parte: "", partes: "", sala: "", camino: "", tarde: "", recuerdo: "", derecho: "", embargo: "", silencio: "" },
     hu: { "nyúltam": "", "tüntetni": "", "függően": "", ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "", "kések": "késik", "vezető": "", arra: "" },
-    ru: { "пока": "", "раз": "", "раза": "", "буду": "быть", "мою": "мой", "купи": "купить", "душа": "", "души": "", "первым": "", "потому": "", "банки": "банка", "стоит": "", "дома": "" },
+    ru: { "родом": "", "пока": "", "раз": "", "раза": "", "буду": "быть", "мою": "мой", "купи": "купить", "душа": "", "души": "", "первым": "", "потому": "", "банки": "банка", "стоит": "", "дома": "" },
   };
   const HINT_NO = { ht: ["li", "te"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
   /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
   let AIDX = null;
-  const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "", "وقع": "", "العقده": "", "العقدة": "", "مواربه": "", "مواربة": "", "خال": "", "اعد": "", "ضللت": "ضل", "صوت": "", "الصوت": "", "اسرع": "", "اخرج": "خرج", "اجل": "", "ادري": "", "غيره": "", "تطلب": "" };
+  const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "", "وقع": "", "العقده": "", "العقدة": "", "مواربه": "", "مواربة": "", "خال": "", "اعد": "", "ضللت": "ضل", "صوت": "", "الصوت": "", "اسرع": "", "اخرج": "خرج", "اجل": "", "ادري": "", "غيره": "", "تطلب": "", "لكنتهم": "", "لكنتي": "", "لكنة": "", "لكنه": "لكن", "اللكنة": "", "اللكنه": "", "الانسان": "", "انسان": "", "يظهر": "", "الامر": "", "مفهومين": "", "بالا": "" };
   const arN = (t) => t.replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
   function arWord(tok) {
     if (!AIDX) {
@@ -2262,6 +2262,15 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     for (const x of SEGR.segment(text)) c.add(x.index);
     return c;
   };
+  // 옆말에 따라 뜻이 갈리는 말: la mañana(아침) ↔ mañana(내일), am Morgen ↔ morgen, fängt … an
+  function hintNear(t, all, i) {
+    const p = (all[i - 1] || "").toLowerCase();
+    if (L.code === "es" && t === "mañana") return /^(la|esta|cada|una|toda|misma|buena)$/.test(p) ? "la mañana" : "mañana";
+    if (L.code !== "de") return undefined;
+    if (t === "morgen") return /^(am|der|den|dem|des|vom|zum|ein|einem|einen|guten|jeden|jedem|diesem|diesen|nächsten|heute|gestern)$/.test(p) ? "der Morgen" : "morgen";
+    if (/^(fang|fange|fängt|fängst|fangen|fing|fingen)$/.test(t) && all.slice(i + 1).includes("an")) return "anfangen";
+    return undefined;
+  }
   function wordsIn(text) {
     const out = [], seen = new Set();
     if (L.code === "ar") {
@@ -2306,7 +2315,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         const cap = /^\p{Lu}/u.test(t), body = L.code === "fr" ? t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, "") : t;
         const fix = L.code === "ru" ? body.replace(/\u0301/g, "") : body;
         const knows = de && t === "weiß" && /^(ich|er|sie|es|man|wer|niemand|jemand|keiner)$/i.test(all[i - 1] || "") || de && t === "weiß" && /^ich$/i.test(all[i + 1] || ""); // ich weiß(알다) ↔ weiß(흰)
-        const fx = (HINT_FIX[L.code] || {})[fix.toLowerCase()];
+        const fx = hintNear(fix.toLowerCase(), all, i) ?? (HINT_FIX[L.code] || {})[fix.toLowerCase()];
         if (fx === "") return;
         const byDe = fx && ALL_WORDS.find((x) => x.de === fx);
         if (byDe) { if (!seen.has(byDe.id)) { seen.add(byDe.id); out.push(byDe); } return; }

@@ -42,7 +42,7 @@
   ["tausend", "1000, 천", "Die Stadt ist tausend Jahre alt.", "그 도시는 천 년 됐다."],
   ["die Zahl", "숫자", "Schreib die Zahl auf.", "숫자를 적어."],
   ["halb", "반, 30분", "Es ist halb acht.", "7시 반이다."],
-  ["das Viertel", "4분의 1, 15분", "Es ist Viertel nach drei.", "3시 15분이다."],
+  ["das Viertel", "4분의 1, 15분; 동네", "Es ist Viertel nach drei.", "3시 15분이다."],
   ["der Mittag", "정오, 점심때", "Am Mittag esse ich in der Mensa.", "점심때 나는 학생 식당에서 먹는다."],
   ["der Nachmittag", "오후", "Am Nachmittag habe ich frei.", "오후에 나는 쉰다."],
   ["der Vormittag", "오전", "Am Vormittag arbeite ich.", "오전에 나는 일한다."],

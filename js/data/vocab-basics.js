@@ -77,7 +77,7 @@
   // 시각
   ["die Uhr", "시계, ~시", "Es ist drei Uhr.", "3시예요."],
   ["halb", "반, 30분 (halb drei = 2시 반)", "Wir treffen uns um halb drei.", "2시 반에 만나요."],
-  ["das Viertel", "4분의 1, 15분", "Es ist Viertel nach vier.", "4시 15분이에요."],
+  ["das Viertel", "4분의 1, 15분; 동네", "Es ist Viertel nach vier.", "4시 15분이에요."],
   ["Viertel vor", "~시 15분 전", "Es ist Viertel vor acht.", "8시 15분 전이에요."],
   ["die Minute", "분", "Ich komme in zehn Minuten.", "10분 뒤에 갈게요."],
   ["die Sekunde", "초", "Warte eine Sekunde!", "잠깐만 기다려!"],
