@@ -15695,4 +15695,22 @@ oim5zf Zhèyàng kànlái, huīchén cái shì zuì chéngshí de wénjiàn, jì
 1pxxwib Lìshǐ shì yòng liú xiàlai de wénzì xiěchéng de, ér chénmò zhǐnéng cóng jīhuī de hòudù lǐ dú chūlái.
 i88n2n Tuìxiū nàtiān, tā tiāo le huīchén zuìduō de yí gè xiāngzi, bǎ lǐmiàn de nèiróng cóngtóudàowěi dàshēng dú le yí biàn.
 xhxqzm Méiyǒu rén zài tīng, kěshì huīchén piāojìn yángguāng lǐ, jiǔjiǔ bùkěn luòxià.
+1hf5fat Wǒ zài jiù shūdiàn mǎi de cídiǎn lǐ, mǎn shì qián yí wèi zhǔrén liúxià de xiàhuàxiàn, ér wǒ lián tā de míngzi dōu bù zhīdào.
+1g1i6lz Qǐchū, huà le xiàn de zhǐyǒu “dàodá”“fángjiān” zhè lèi huóxiàqù bìxū de cí.
+194gfkb Yuèwǎnghòu fān, xiàntiáo jiù yuè duō de yí dào le “yóuyù”“jǐnguǎn rúcǐ”“xiāngchóu” zhèyàng de cí xiàmiàn.
+ccod Wǒ jièkǒu chá dāncí, qíshí shì zài tōutōu yuèdú yí gè rén de jǐ nián guāngyīn.
+1y95dar Zuìhòu yídào xiàn zài “jiā” zì xiàmiàn huà le liǎng biàn, zhìyú nà shì tā líkāi de dìfang, háishi tā zhǎodào de dìfang, yǐjīng wúcóng dézhī.
+wn20y0 Jìnlái wǒ fānkāi cídiǎn shí zǒng wò zhe yì zhī qiānbǐ, xiǎngxiàng xià yí wèi zhǔrén huì zěnyàng cāicè wǒ.
+fuwrxx Yímā zuò le sānshí nián kǒuyì, piānpiān bú shàncháng shuōchū zìjǐ de yìjiàn.
+kpu3f1 Biérén de fènnù yěhǎo, biérén de wánxiào yěhǎo, dōu děi yòng “wǒ” zì lái chuándá, suǒyǐ tā de “wǒ” zǒngshì bèi biérén zhàn zhe.
+6vm3wn Tuìxiū nàtiān, yǒurén qǐng tā tántán gǎnxiǎng, tā xíguànxìng de děng zhe biérén xiān kāikǒu.
+hlhk9q Guò le hěn jiǔ de chénmò, tā cái yìshí dào zhèlǐ méiyǒu shénme huà xūyào fānyì, bùjīn xiào chū shēng lái.
+12r423f Ránhòu tā fēicháng huǎnmàn de jiǎng qǐ zìjǐ de gùshi, fǎngfú zài chūcì chángshì yìmén mòshēng de yǔyán.
+1jby0kv Nàtiān wǒmen tīngdào de huà yuǎnyuǎn tánbúshàng liúlì, què bǐ tā yìshēng fānyì guò de rènhé yì piān yǎnjiǎng dōu gèng zhǔnquè.
+1rxrubx Rǎnfáng de shīfu ràng kèrén zài dìngdān shàng bù xiě yánsè de míngzi, ér xiě shíjiān hé dìdiǎn.
+ntfhh4 Xiě “yǔ hòu de shíqiáng” de rén, hé xiě “jiǔ yuè bàngwǎn de hǎi” de rén, názǒu de shì liǎng zhǒng bùtóng de huī.
+1klc6l6 Yǒurén wèn tā biān shàng hàomǎ qǐ bú gèng jiǎndān, tā huídá shuō, yòng hàomǎ de huà, lián chūcuò de yúdì dōu méiyǒu.
+hla26y Tīngdào tóngyàng de huà, gèrén xiǎngdào de yánsè què bùtóng, zhèzhǒng cuòwèi sìhū zhèngshì tā gōngzuò de qǐdiǎn.
+1d4zztk Kèrén shōudào de bù jīhū cónglái bú huì hé xīnlǐ de yánsè yìmúyíyàng, kě jùshuō yě jīhū méiyǒu rén tuìhuí lái.
+seneyh Yěxǔ wǒmen fùqián, yǔqíshuōshì wèile zhǎohuí jìyì zhōng de yánsè, bùrú shuō shì yīnwèi yǒurén péi wǒmen yìqǐ zhǎo guò tā.
 `;

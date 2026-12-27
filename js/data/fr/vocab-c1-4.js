@@ -408,7 +408,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["l'harmonie (f)", "화성, 조화", "L'harmonie de ce morceau est audacieuse.", "이 곡의 화성은 대담하다."],
   ["la dissonance", "불협화음", "Le compositeur aime les dissonances.", "그 작곡가는 불협화음을 좋아한다."],
   ["le compositeur", "작곡가", "Ce compositeur écrit pour le cinéma.", "이 작곡가는 영화 음악을 쓴다."],
-  ["l'interprète (m/f)", "연주자, 해석자", "L'interprète apporte sa sensibilité à l'œuvre.", "연주자는 작품에 자신의 감성을 더한다."],
+  ["l'interprète (m/f)", "통역사; 연주자, 해석자", "L'interprète apporte sa sensibilité à l'œuvre.", "연주자는 작품에 자신의 감성을 더한다."],
   ["l'interprétation (f)", "해석, 연주", "Son interprétation de Chopin est sublime.", "그의 쇼팽 해석은 숭고하다."],
   ["le répertoire", "레퍼토리", "Le répertoire baroque est sa spécialité.", "바로크 레퍼토리가 그의 전문이다."],
   ["la cinématographie", "영화 촬영술, 영화 예술", "La cinématographie de ce film est somptueuse.", "이 영화의 촬영은 화려하다."],
