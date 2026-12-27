@@ -310,7 +310,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la dépêche", "(통신사) 속보", "Une dépêche annonce la démission du ministre.", "속보가 장관 사임을 전한다."],
   ["le pigiste", "프리랜서 기자", "Elle est pigiste pour plusieurs magazines.", "그녀는 여러 잡지의 프리랜서 기자다."],
   ["le lectorat", "독자층", "Le journal cherche à rajeunir son lectorat.", "그 신문은 독자층을 젊게 하려 한다."],
-  ["le tirage", "발행 부수", "Le tirage des quotidiens baisse chaque année.", "일간지 발행 부수가 해마다 줄어든다."],
+  ["le tirage", "발행 부수; (판화·사진) 찍은 것", "Le tirage des quotidiens baisse chaque année.", "일간지 발행 부수가 해마다 줄어든다."],
   ["le kiosque", "가판대", "J'achète mon journal au kiosque de la gare.", "나는 역 가판대에서 신문을 산다."],
   ["la presse people", "연예 잡지", "La presse people suit les stars en vacances.", "연예 잡지는 휴가 중인 스타를 쫓는다."],
   ["l'impartialité (f)", "공정성", "On reproche à la chaîne son manque d'impartialité.", "그 채널은 공정성이 부족하다는 비판을 받는다."],

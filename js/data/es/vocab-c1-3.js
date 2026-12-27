@@ -281,7 +281,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["el certificado", "증명서", "Necesito un certificado de antecedentes penales.", "범죄 경력 증명서가 필요해."],
   ["la firma digital", "전자 서명", "Firmé el contrato con firma digital desde casa.", "집에서 전자 서명으로 계약서에 서명했어."],
   ["darse de baja", "탈퇴하다, 해지하다", "Quiero darme de baja del gimnasio.", "헬스장 회원 해지하고 싶어요."],
-  ["el borrador", "(세금 신고) 초안, 가안", "Revisé el borrador antes de confirmarlo.", "확정하기 전에 신고 초안을 검토했어."],
+  ["el borrador", "초안, 가안", "Revisé el borrador antes de confirmarlo.", "확정하기 전에 신고 초안을 검토했어."],
   ["el funcionario / la funcionaria", "공무원", "La funcionaria me explicó todo con mucha paciencia.", "공무원이 아주 친절하게 다 설명해 줬어."],
   ["el opositor / la opositora", "공무원 시험 준비생", "Las bibliotecas están llenas de opositores.", "도서관은 공시생으로 가득해."],
   ["el poder notarial", "위임장 (공증)", "Le di un poder notarial a mi hermano para vender el piso.", "집을 팔 수 있게 동생에게 공증 위임장을 줬어."],

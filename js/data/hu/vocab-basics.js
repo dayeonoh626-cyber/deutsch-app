@@ -122,7 +122,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["az ünnepnap", "공휴일, 명절", "Ünnepnapon minden zárva van.", "공휴일에는 전부 닫아요."],
   ["az évszázad", "세기, 100년", "A templom a tizenkettedik évszázadból való.", "그 교회는 12세기 것이에요."],
   ["belül", "안쪽에", "Belül a lakás nagyon világos.", "집 안쪽은 아주 밝아요."],
-  ["kívül", "바깥쪽에", "Kívül zöld a ház.", "집 바깥은 초록색이에요."],
+  ["kívül", "바깥쪽에; ~ 외에", "Kívül zöld a ház.", "집 바깥은 초록색이에요."],
   ["körül", "~주위에", "A ház körül fák vannak.", "집 주위에 나무들이 있어요."],
   ["mentén", "~을 따라", "A Duna mentén sétálunk.", "도나우강을 따라 산책해요."],
   ["felé", "~쪽으로", "Az állomás felé megy.", "그는 역 쪽으로 가요."],

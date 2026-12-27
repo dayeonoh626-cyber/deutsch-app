@@ -74,7 +74,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["türelmetlen", "참을성 없는", "Ne légy türelmetlen!", "조급해하지 마!"],
   ["pontos", "정확한, 시간을 잘 지키는", "Mindig pontos vagyok.", "나는 항상 시간을 지켜."],
   ["pontatlan", "부정확한, 늦는", "Pontatlan és rendetlen.", "그는 시간도 안 지키고 정리도 못 해."],
-  ["rendes", "단정한, 착한", "Rendes srác.", "착한 녀석이야."],
+  ["rendes", "단정한, 착한; 제대로 된", "Rendes srác.", "착한 녀석이야."],
   ["rendetlen", "어질러진, 지저분한", "Rendetlen a szobád.", "네 방 어질러져 있어."],
   ["szerény", "겸손한", "Túl szerény vagy.", "너는 너무 겸손해."],
   ["beképzelt", "잘난 척하는", "Kicsit beképzelt.", "그는 좀 잘난 척해."],

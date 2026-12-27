@@ -65,7 +65,7 @@ el trineo|썰매|Los niños se tiran en trineo por la colina.|아이들이 언�
 el remo|노 (배)|He perdido un remo.|노를 하나 잃어버렸어요.
 el ancla (f)|닻|El barco ha echado el ancla.|배가 닻을 내렸어요.
 el faro|등대|El faro brilla de noche.|밤에 등대가 빛나요.
-la cubierta|갑판|Vemos el mar desde la cubierta.|우리는 갑판에서 바다를 봐요.
+la cubierta|갑판; (책) 표지|Vemos el mar desde la cubierta.|우리는 갑판에서 바다를 봐요.
 el fondo de pantalla|배경화면|He cambiado el fondo de pantalla.|배경화면을 바꿨어.
 silenciado|음소거된|Estás silenciado.|너 지금 음소거야.
 pegar|붙여넣다|Pegue el enlace aquí.|링크를 여기에 붙여넣으세요.

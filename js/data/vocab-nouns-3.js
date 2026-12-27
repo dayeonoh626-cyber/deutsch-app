@@ -60,7 +60,7 @@
   ["das Tuch", "천, 수건", "Wisch den Tisch mit einem Tuch ab.", "천으로 탁자를 닦아."],
   ["der Turm", "탑", "Vom Turm sieht man die ganze Stadt.", "탑에서 도시 전체가 보인다."],
   ["der Typ", "녀석, 유형", "Er ist ein netter Typ.", "그는 괜찮은 녀석이다."],
-  ["der Umschlag", "봉투", "Steck den Brief in den Umschlag.", "편지를 봉투에 넣어."],
+  ["der Umschlag", "봉투; (책) 표지", "Steck den Brief in den Umschlag.", "편지를 봉투에 넣어."],
   ["das Unglück", "불행, 사고", "Zum Glück ist kein Unglück passiert.", "다행히 사고는 없었다."],
   ["die Unterhaltung", "대화, 오락", "Wir hatten eine nette Unterhaltung.", "우리는 즐겁게 대화를 나눴다."],
   ["die Vorspeise", "전채", "Als Vorspeise nehme ich die Suppe.", "전채로 수프를 먹을게요."],

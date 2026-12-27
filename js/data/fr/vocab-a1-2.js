@@ -51,7 +51,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["le rideau", "커튼", "Ferme les rideaux, il fait nuit.", "커튼을 닫아, 밤이야."],
   ["le coussin", "쿠션", "Ce coussin est très doux.", "이 쿠션은 아주 부드럽다."],
   ["l'oreiller (m)", "베개", "J'ai besoin d'un autre oreiller.", "베개가 하나 더 필요하다."],
-  ["la couverture", "담요, 이불", "Il fait froid, prends une couverture.", "추워, 담요를 가져가."],
+  ["la couverture", "담요, 이불; (책) 표지", "Il fait froid, prends une couverture.", "추워, 담요를 가져가."],
   ["le drap", "침대 시트", "Je change les draps le samedi.", "나는 토요일에 침대 시트를 간다."],
   ["la douche", "샤워", "Je prends une douche le matin.", "나는 아침에 샤워를 한다."],
   ["la baignoire", "욕조", "La baignoire est pleine.", "욕조가 가득 찼다."],

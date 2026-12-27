@@ -145,7 +145,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la fecha límite", "마감일", "La fecha límite es el viernes a las doce.", "마감은 금요일 12시예요."],
   ["el balance", "결산, 대차대조표; 평가", "El balance del año es positivo.", "올해 결산은 긍정적이에요."],
   ["la auditoría", "회계 감사", "La auditoría detectó varias irregularidades.", "회계 감사에서 몇 가지 부정이 드러났어요."],
-  ["el objetivo", "목표", "Hemos cumplido los objetivos del trimestre.", "분기 목표를 달성했어요."],
+  ["el objetivo", "목표; (카메라) 렌즈", "Hemos cumplido los objetivos del trimestre.", "분기 목표를 달성했어요."],
   ["la expansión", "확장, 확대", "La cadena prevé su expansión por Latinoamérica.", "그 체인은 중남미로의 확장을 계획하고 있어요."],
   ["la deslocalización", "(생산 시설의) 해외 이전", "La deslocalización de fábricas destruyó empleo local.", "공장의 해외 이전으로 지역 일자리가 사라졌어요."],
   ["la exportación", "수출", "Las exportaciones de vino batieron récords.", "와인 수출이 기록을 경신했어요."],

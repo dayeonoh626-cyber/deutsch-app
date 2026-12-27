@@ -71,7 +71,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["le décollage", "이륙", "Le décollage est prévu à midi.", "이륙은 정오 예정이에요."],
   ["l'atterrissage (m)", "착륙", "L'atterrissage s'est bien passé.", "착륙이 순조로웠어요."],
   ["l'escale (f)", "경유", "Le vol fait une escale à Dubaï.", "그 비행기는 두바이를 경유해요."],
-  ["décoller", "이륙하다", "L'avion décolle dans dix minutes.", "비행기가 10분 뒤에 이륙해요."],
+  ["décoller", "이륙하다; 떼어 내다", "L'avion décolle dans dix minutes.", "비행기가 10분 뒤에 이륙해요."],
   ["atterrir", "착륙하다", "Nous allons atterrir à Nice.", "곧 니스에 착륙합니다."],
   ["embarquer", "탑승하다", "Les passagers peuvent embarquer.", "승객 여러분은 탑승하실 수 있습니다."],
   ["direct", "직행의", "Il y a un vol direct pour Séoul ?", "서울행 직항이 있나요?"],

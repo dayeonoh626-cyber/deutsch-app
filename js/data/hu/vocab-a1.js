@@ -238,7 +238,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["lassú", "느린", "Az internet ma lassú.", "오늘 인터넷이 느리다."],
   ["közel", "가까이", "A bolt közel van.", "가게가 가까워."],
   ["messze", "멀리", "Az állomás messze van?", "역이 멀어요?"],
-  ["tiszta", "깨끗한", "A szoba tiszta.", "방이 깨끗하다."],
+  ["tiszta", "깨끗한, 맑은", "A szoba tiszta.", "방이 깨끗하다."],
   ["piros", "빨간", "Piros ruhát veszek.", "빨간 원피스를 산다."],
   ["kék", "파란", "Kék az ég.", "하늘이 파랗다."],
   ["zöld", "초록색의", "A park nagyon zöld.", "공원이 아주 푸르다."],

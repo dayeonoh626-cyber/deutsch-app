@@ -116,7 +116,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la cause", "원인, 대의", "Quelle est la cause du problème ?", "문제의 원인이 뭐야?"],
   ["l'enjeu (m)", "쟁점, 걸린 것", "L'enjeu est énorme.", "걸린 게 엄청나다."],
   ["le défi", "도전", "Apprendre le français est un défi.", "프랑스어 배우기는 도전이다."],
-  ["l'objectif (m)", "목표", "Mon objectif est de parler couramment.", "내 목표는 유창하게 말하는 것이다."],
+  ["l'objectif (m)", "목표; (카메라) 렌즈", "Mon objectif est de parler couramment.", "내 목표는 유창하게 말하는 것이다."],
   ["la priorité", "우선순위", "La santé est ma priorité.", "건강이 내 최우선이다."],
   ["la tendance", "경향, 트렌드", "C'est la nouvelle tendance.", "새로운 트렌드다."],
   ["le phénomène", "현상", "C'est un phénomène de société.", "사회 현상이다."],
