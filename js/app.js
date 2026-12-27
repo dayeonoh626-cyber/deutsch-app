@@ -976,9 +976,9 @@
       if (!p || !p.ids || (p.i >= p.ids.length && !(p.redo && p.redo.length))) p = D.pos[key] = { ids: shuffle(list).map((w) => w.id), i: 0, res: [] };
       save();
       const ws = p.ids.map(wordById).filter(Boolean);
-      return { ws, start: Math.min(p.i, ws.length), prior: p.res.slice(0, p.i).map(([id, ok]) => ({ q: { word: wordById(id) }, ok })).filter((x) => x.q.word),
+      return { ws, start: Math.min(p.i, ws.length), prior: p.res.slice(0, p.i).map(([id, ok, mine]) => ({ q: { word: wordById(id) }, ok, mine })).filter((x) => x.q.word),
         redo: (p.redo || []).slice(),
-        onProgress: (n, res, redo) => { p.i = n; p.res = res.map((x) => [x.q.word.id, x.ok]); if (redo) p.redo = redo.map((q) => q.word.id); save(); } };
+        onProgress: (n, res, redo) => { p.i = n; p.res = res.map((x) => x.mine ? [x.q.word.id, x.ok, x.mine] : [x.q.word.id, x.ok]); if (redo) p.redo = redo.map((q) => q.word.id); save(); } };
     };
     if (step === "listen") {
       const items = earItems(D), end = () => { delete D.pos.ear; stepMark("listen"); location.hash = nextStepHref(); };
@@ -2460,6 +2460,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     // redo: 틀린 문제는 마지막에 맞힐 때까지 다시 나와요 (점수와 복습 날짜는 처음 답으로만)
     const more = () => i >= questions.length;
     const results = prior.slice();
+    const hist = prior.slice(); // 푼 차례대로 (다시 나온 문제까지): 이전 문제 보기에 써요
+    const canSee = (x) => !!(x && (x.q.options || x.q.word || x.q.answers));
+    let draft = null; // 쓰다가 이전 문제를 보고 와도 글자가 남게
     document.body.classList.add("in-quiz");
     onCleanup(() => document.body.classList.remove("in-quiz"));
 
@@ -2473,9 +2476,10 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       renderQ(questions[i]);
     }
 
-    function finishAnswer(q, ok, extraHtml = "", picked = null) {
-      const again = more();
-      if (again) redo.shift(); else results.push({ q, ok, picked });
+    function finishAnswer(q, ok, extraHtml = "", picked = null, mine = "") {
+      const again = more(), rec = { q, ok, picked, mine };
+      if (again) redo.shift(); else results.push(rec);
+      hist.push(rec); draft = null;
       if (redo && !ok) redo.push(q);
       const copy = !ok && !quiet && q.word && q.word.de ? typeQuestion(q.word) : null;
       if (onProgress) onProgress(again ? i : i + 1, results, redo);
@@ -2501,6 +2505,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       view.innerHTML = `
         <div class="quiz-top">
           <a class="x" href="${backHref}" aria-label="그만하기">✕</a>
+          ${hist.length > 1 && canSee(hist[hist.length - 2]) ? `<button class="q-back" id="qPrev" aria-label="이전 문제 보기">‹</button>` : ""}
           <div class="bar"><i style="width:${Math.min(1, i / questions.length) * 100}%"></i></div>
           <span class="count">${status ? "" : `${Math.min(i, questions.length)}/${questions.length}`}</span>
         </div>
@@ -2509,6 +2514,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div id="qAnswer"></div>
         <button class="btn btn-ghost btn-sm btn-block q-skip" id="qSkip">건너뛰기</button>`;
       $("#qSkip").onclick = () => { Speech.stop(); go(); };
+      if ($("#qPrev")) $("#qPrev").onclick = () => { if (gone) return; gone = true; Speech.stop(); renderPrev(2, () => renderCopy(c), 2); };
       keyHandler = null;
       const inp = answerInput({
         placeholder: "여기에 써 보세요", mic: false, target: c.answers, reading: c.reading || null,
@@ -2524,32 +2530,38 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     }
 
     // 이전 문제 다시 보기 (답은 바꿀 수 없고, 정답·내 답만 보여줘요)
-    function renderPrev(k) {
+    function renderPrev(k, back = next, first = 1) {
       hideSheet();
-      const prev = results[results.length - k];
-      if (!prev || !prev.q.options) return;
-      const q = prev.q;
+      const prev = hist[hist.length - k];
+      if (!canSee(prev)) return;
+      const q = prev.q, w = q.word, older = canSee(hist[hist.length - k - 1]);
+      const mine = prev.mine ? `<div class="pv-mine ${prev.ok ? "ok" : "no"}"><small>내 답</small> ${prev.ok ? esc(prev.mine) : `<s>${esc(prev.mine)}</s>`}</div>` : "";
       view.innerHTML = `
         <div class="quiz-top">
-          <button class="q-back" id="qPrevMore" ${results.length - k - 1 >= 0 && results[results.length - k - 1] && results[results.length - k - 1].q.options ? "" : "disabled"} aria-label="더 이전 문제">‹</button>
-          <div class="bar"><i style="width:${(i / questions.length) * 100}%"></i></div>
+          <a class="x" href="${backHref}" aria-label="그만하기">✕</a>
+          <div class="bar"><i style="width:${Math.min(1, i / questions.length) * 100}%"></i></div>
           <span class="count">이전 문제</span>
         </div>
-        <div class="q-label">${q.label} · 다시 보기</div>
-        <div class="q-card">${q.word ? starBtn(q.word, "corner") : ""}${q.prompt}</div>
-        <div class="options">${q.options.map((o, j) => `<button class="opt ${j === q.answer ? "correct" : ""} ${j === prev.picked && !prev.ok ? "wrong" : ""}" disabled><span class="n">${j + 1}</span><span>${o}</span>${q.notes ? `<small class="opt-note">${esc(q.notes[j])}</small>` : ""}</button>`).join("")}</div>
-        ${q.explain ? `<div class="card prev-explain">${q.explain}</div>` : ""}
-        <button class="btn btn-block" id="qResume" style="margin-top:12px">지금 문제로 돌아가기 →</button>`;
-      if (q.word) setTimeout(() => Speech.speak(q.word.de, { btn: $(".q-card .speak-btn") }), 200);
-      $("#qResume").onclick = () => next();
-      $("#qPrevMore").onclick = () => renderPrev(k + 1);
+        <div class="q-label">${q.label ? `${q.label} · ` : ""}다시 보기</div>
+        ${q.options ? `<div class="q-card">${w ? starBtn(w, "corner") : ""}${q.prompt}</div>
+        <div class="options">${q.options.map((o, j) => `<button class="opt ${j === q.answer ? "correct" : ""} ${j === prev.picked && !prev.ok ? "wrong" : ""}" disabled><span class="n">${j + 1}</span><span>${o}</span>${q.notes ? `<small class="opt-note">${esc(q.notes[j])}</small>` : ""}</button>`).join("")}</div>`
+        : w ? `<div class="q-card cw-card pv-card">${starBtn(w, "corner")}<div class="q-word sm">${esc(w.de)}${rd(w)}</div><div class="cw-ko">${esc(w.ko)}</div>${sayBtn(w.de)}${mine}${w.ex ? `<div class="pv-ex"><div lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(w.ex)}</div><small>${esc(w.exKo || "")}</small></div>` : ""}</div>`
+        : `<div class="q-card pv-card">${q.prompt}<div class="pv-ans">${esc(q.answers[0])}</div>${mine}</div>`}
+        ${q.explain && (q.options || !w) ? `<div class="card prev-explain">${q.explain}</div>` : ""}
+        <div class="wnav"><button class="btn btn-ghost" id="qOlder" ${older ? "" : "disabled"}>← 이전</button><button class="btn" id="qNewer">${k > first ? "다음 →" : "지금 문제로 →"}</button></div>
+        ${k > first ? `<button class="btn btn-ghost btn-sm btn-block q-skip" id="qResume">지금 문제로</button>` : ""}`;
+      const hb = $(".q-card .tq-h"); if (hb) hb.remove();
+      if (w) setTimeout(() => { const b = $(".q-card .speak-btn"); if (b) Speech.speak(w.de, { btn: b }); }, 200);
+      $("#qOlder").onclick = () => renderPrev(k + 1, back, first);
+      $("#qNewer").onclick = () => { Speech.stop(); k > first ? renderPrev(k - 1, back, first) : back(); };
+      if ($("#qResume")) $("#qResume").onclick = () => { Speech.stop(); back(); };
       keyHandler = null;
     }
 
     function renderQ(q) {
       const st = status ? status(i) : null;
       const pct = st ? st.pct : (i / questions.length) * 100;
-      const canPrev = !more() && results.length && results[results.length - 1].q.options;
+      const canPrev = canSee(hist[hist.length - 1]);
       view.innerHTML = `
         <div class="quiz-top">
           <a class="x" href="${backHref}" aria-label="그만하기">✕</a>
@@ -2562,7 +2574,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div id="qAnswer"></div>
         ${skip ? `<button class="btn btn-ghost btn-sm btn-block q-skip" id="qSkip">${skip.label}</button>` : ""}`;
       const box = $("#qAnswer");
-      if (canPrev) $("#qPrev").onclick = () => renderPrev(1);
+      let typed = null;
+      if (canPrev) $("#qPrev").onclick = () => { draft = typed && typed.value ? { q, v: typed.value } : null; Speech.stop(); renderPrev(1); };
       if (skip) $("#qSkip").onclick = () => { Speech.stop(); skip.onSkip(); };
       if (q.sayFirst) setTimeout(() => Speech.speak(q.sayFirst, { btn: $(".q-card .speak-btn"), lang: q.sayLang }), 250);
 
@@ -2603,13 +2616,15 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
             }
             inp.setDisabled(true);
             if (!more() && q.onAnswer) q.onAnswer(ok);
-            finishAnswer(q, ok, ok ? "" : `내 답: <s>${esc(text)}</s> → 정답: <b>${esc(q.answers[0])}</b><br/>`);
+            finishAnswer(q, ok, ok ? "" : `내 답: <s>${esc(text)}</s> → 정답: <b>${esc(q.answers[0])}</b><br/>`, null, String(text).slice(0, 60));
           },
         });
         box.appendChild(inp.el);
         // 치는 글자가 문제 빈칸 안에 바로 보여요
         const mk = $(".q-card .mark"), inEl = inp.input;
+        typed = inEl || null;
         if (mk && inEl) inEl.addEventListener("input", () => { const v = inEl.value.trim(); mk.textContent = v || " ? "; mk.classList.toggle("typed", !!v); });
+        if (inEl && draft && draft.q === q) { inEl.value = draft.v; inEl.dispatchEvent(new Event("input", { bubbles: true })); }
         setTimeout(() => inp.focus(), 100);
       }
     }

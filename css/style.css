@@ -2213,3 +2213,6 @@ body.kb-typing.kb-open .cw-card :is(.speak-btn, .ja-pr) { display: none !importa
 @media (max-height: 480px) { .cw-card :is(.speak-btn, .ja-pr) { display: none !important; } .cw-card { gap: 4px !important; } }
 html[lang] body :is(.gd-x, .gd-o) { direction: ltr; text-align: left; } .gd-t { unicode-bidi: plaintext; } html:is([lang="ar"], [lang="he"], [lang="fa"], [lang="ur"], [lang="ug"]) .gd-t { direction: rtl; unicode-bidi: isolate; display: inline-block; }
 .gd-memo { margin-left: 6px; font-size: 12.5px; font-weight: 500; color: var(--ink-3, var(--ink-2)); }
+.pv-mine { margin-top: 6px; font-size: 15px; } .pv-mine small { color: var(--ink-3, var(--ink-2)); margin-right: 4px; } .pv-mine.ok { color: #2E8B57; } .pv-mine.no { color: #C4532F; }
+.pv-ex { width: 100%; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; text-wrap: balance; } .pv-ex small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2); }
+.pv-ans { margin-top: 8px; font-size: 18px; font-weight: 700; }
