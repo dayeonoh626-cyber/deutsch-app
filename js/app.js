@@ -3335,7 +3335,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   function talkHome() {
     const lvs = LEVELS.filter((l) => SITUATIONS.some((x) => x.level === l)), cur = pickLv(lvs);
     const here = SITUATIONS.filter((x) => x.level === cur || lvs.length < 2);
-    const cats = [["fun", "가볍게 한마디"], ["life", "생활 회화"], ["art", "미술·공예 현장"]].map(([k, t]) => [t, here.filter((x) => (x.category || "life") === k)]).filter(([, a]) => a.length);
+    const cats = [["fun", "가볍게 한마디"], ["life", "생활 회화"], ["art", "미술·공예 현장"]].map(([k, t]) => [t, byDone(here.filter((x) => (x.category || "life") === k), (x) => { const n = dlgDone(x); return n >= x.dialogues.length ? 2 : n ? 0 : 1; })]).filter(([, a]) => a.length);
     view.innerHTML = `
       <div class="page-head"><h1>실생활 회화</h1></div>
       ${lvBar(lvs, cur, (l) => SITUATIONS.filter((x) => x.level === l).length + "개")}
@@ -3429,7 +3429,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       <div class="page-head"><h1>듣기</h1></div>
       ${keepN ? `<div class="list" style="margin-bottom:14px">${row("#/hear/keep", "🔖", "저장한 문장", Math.min(20, keepN) + "문장", "keep")}</div>` : ""}
       ${lvBar(lvs, cur, (l) => rds.filter((x) => x.lv === l).length + sits.filter((x) => x.level === l).length + "개")}
-      <div class="list two">${rds.filter((x) => x.lv === cur).map((x) => row("#/hear/" + x.id, x.emo, x.t, `읽기 글 · ${x.s.length}문장`, x.id)).join("")}${sits.filter((x) => x.level === cur).map((x) => row("#/hear/" + x.id, x.emoji, x.title, `회화 · ${n(x)}문장`, x.id)).join("")}</div>`;
+      <div class="list two">${byDone(rds.filter((x) => x.lv === cur).concat(sits.filter((x) => x.level === cur)), (x) => ((S.ear || {})[x.id] != null ? 1 : 0)).map((x) => (x.s ? row("#/hear/" + x.id, x.emo, x.t, `읽기 글 · ${x.s.length}문장`, x.id) : row("#/hear/" + x.id, x.emoji, x.title, `회화 · ${n(x)}문장`, x.id))).join("")}</div>`;
     lvBind(() => { hearHome(); view.insertAdjacentHTML("afterbegin", subTabs("convo", "hear")); });
   }
   function hearOne(id) {
@@ -3441,10 +3441,12 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   }
 
   /* ================= 📖 읽기 ================= */
+  // 목록: 하다 만 것 → 안 한 것 → 다 한 것 순서 (같은 무리 안에서는 원래 순서)
+  const byDone = (a, rank) => a.map((x, i) => [rank(x), i, x]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map((e) => e[2]);
   function readHome() {
     if (!window.READINGS) return (location.hash = "#/talk");
     const lvs = LEVELS.filter((l) => READINGS.some((x) => x.lv === l)), cur = pickLv(lvs);
-    const here = READINGS.filter((x) => lvs.length < 2 || x.lv === cur);
+    const here = byDone(READINGS.filter((x) => lvs.length < 2 || x.lv === cur), (x) => ((S.read || {})[x.id] ? 1 : 0));
     view.innerHTML = `
       <div class="page-head"><h1>읽기</h1></div>
       ${lvBar(lvs, cur, (l) => READINGS.filter((x) => x.lv === l).length + "편")}
@@ -3496,7 +3498,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         S.read = S.read || {};
         if (!S.read[x.id]) { S.read[x.id] = 1; addXP(30); }
         save();
-        const k = READINGS.indexOf(x), n = READINGS[k + 1];
+        const k = READINGS.indexOf(x), un = (y) => y.lv === x.lv && !S.read[y.id];
+        const n = READINGS.slice(k + 1).find(un) || READINGS.find(un) || READINGS[k + 1];
         $(".rd-q").insertAdjacentHTML("beforeend", `<a class="btn btn-primary btn-block" href="#/read${n ? "/" + n.id : ""}">${n ? "다음 글" : "목록으로"}</a>`);
       }
     }));
