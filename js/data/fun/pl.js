@@ -403,4 +403,6 @@ FUN_READS(`
 Mój poranek|Wstaję wcześnie.|Piję wodę i jem chleb.|Przy oknie siedzi ptak.|Dzisiaj jest ładna pogoda.|Idę na targ.
 W pracowni|Robię małą miskę.|Miska jest niebieska.|Nauczycielka się uśmiecha.|„Bardzo ładna!” – mówi.|Dam tę miskę mamie.
 Stary obraz|To jest stary obraz.|Na obrazie jest moja babcia.|Jest młoda i piękna.|Dawniej mieszkała nad morzem.|Lubię ten obraz.
+Deszczowy dzień|Pada deszcz.|Jestem w domu.|Przychodzi przyjaciel.|Jemy chleb.|Śmiejemy się razem.
+Noc|Jest noc.|Księżyc jest duży.|Jest dużo gwiazd.|Kot śpi.|Teraz ja też śpię.
 `);

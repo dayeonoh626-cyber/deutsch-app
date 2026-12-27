@@ -393,4 +393,6 @@ FUN_READS(`
 Ὁ ἐμὸς ὄρθρος {ho emos orthros}|Πρῲ ἐγείρομαι. {prōi egeiromai}|Ὕδωρ πίνω καὶ ἄρτον ἐσθίω. {hydōr pinō kai arton esthiō}|Ὄρνις ἐστὶν ἐπὶ τῇ θυρίδι. {ornis estin epi tēi thyridi}|Τήμερον καλή ἐστιν ἡ ἡμέρα. {tēmeron kalē estin hē hēmera}|Εἰς τὴν ἀγορὰν βαδίζω. {eis tēn agoran badizō}
 Ἐν τῷ ἐργαστηρίῳ {en tōi ergastēriōi}|Μικρὰν φιάλην ποιῶ. {mikran phialēn poiō}|Ἡ φιάλη κυανῆ ἐστιν. {hē phialē kyanē estin}|Ἡ διδάσκαλος μειδιᾷ. {hē didaskalos meidiāi}|«Πάνυ καλή,» λέγει. {pany kalē, legei}|Τήνδε τὴν φιάλην τῇ μητρὶ δώσω. {tēnde tēn phialēn tēi mētri dōsō}
 Γραφὴ παλαιά {graphē palaia}|Ἥδε ἐστὶ γραφὴ παλαιά. {hēde esti graphē palaia}|Ἐν τῇ γραφῇ ἐστιν ἡ ἐμὴ τήθη. {en tēi graphēi estin hē emē tēthē}|Νέα ἐστὶ καὶ καλή. {nea esti kai kalē}|Πάλαι παρὰ τῇ θαλάττῃ ᾤκει. {palai para tēi thalattēi ōikei}|Φιλῶ τήνδε τὴν γραφήν. {philō tēnde tēn graphēn}
+Ἡμέρα ὑετοῦ {hēmera hyetou}|Ὕει. {hyei}|Οἴκοι εἰμί. {oikoi eimi}|Φίλος ἔρχεται. {philos erchetai}|Ἄρτον ἐσθίομεν. {arton esthiomen}|Ἅμα γελῶμεν. {hama gelōmen}
+Νύξ {nyx}|Νύξ ἐστιν. {nyx estin}|Ἡ σελήνη μεγάλη ἐστίν. {hē selēnē megalē estin}|Πολλοί εἰσιν ἀστέρες. {polloi eisin asteres}|Ὁ αἴλουρος καθεύδει. {ho ailouros katheudei}|Νῦν καὶ ἐγὼ καθεύδω. {nyn kai egō katheudō}
 `);

@@ -361,4 +361,6 @@ FUN_READS(`
 Mening tongim|Men erta turaman.|Suv ichaman va non yeyman.|Derazada bir qush bor.|Bugun havo yaxshi.|Men bozorga boraman.
 Ustaxonada|Men kichik kosa yasayman.|Kosa ko'k rangda.|O'qituvchi jilmayadi.|"Juda chiroyli!" deydi u.|Bu kosani onamga beraman.
 Eski rasm|Bu eski rasm.|Rasmda mening buvim bor.|U yosh va chiroyli.|Ilgari u dengiz bo'yida yashagan.|Menga bu rasm yoqadi.
+Yomg'irli kun|Yomg'ir yog'yapti.|Men uydaman.|Do'stim keladi.|Biz non yeymiz.|Biz birga kulamiz.
+Tun|Hozir tun.|Oy katta.|Yulduzlar ko'p.|Mushuk uxlayapti.|Endi men ham uxlayman.
 `);

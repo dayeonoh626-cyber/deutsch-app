@@ -404,4 +404,6 @@ FUN_READS(`
 Min morgon|Jag vaknar tidigt.|Jag dricker vatten och äter bröd.|Det sitter en fågel vid fönstret.|Vädret är fint i dag.|Jag går till marknaden.
 I ateljén|Jag gör en liten skål.|Skålen är blå.|Läraren ler.|"Så fin!" säger hon.|Jag ska ge skålen till min mamma.
 En gammal tavla|Det här är en gammal tavla.|På tavlan är min mormor.|Hon är ung och vacker.|Förr bodde hon vid havet.|Jag tycker om den här tavlan.
+En regnig dag|Det regnar.|Jag är hemma.|En vän kommer.|Vi äter bröd.|Vi skrattar tillsammans.
+Natt|Det är natt.|Månen är stor.|Det finns många stjärnor.|Katten sover.|Nu sover jag också.
 `);

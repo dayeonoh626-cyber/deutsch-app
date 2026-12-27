@@ -351,4 +351,6 @@ FUN_READS(`
 Ukusa kwami|Ngivuka ekuseni kakhulu.|Ngiphuza amanzi futhi ngidla isinkwa.|Kunenyoni efasiteleni.|Izulu lihle namuhla.|Ngiya emakethe.
 Esitudiyo|Ngenza isitsha esincane.|Isitsha siluhlaza okwesibhakabhaka.|Uthisha uyamamatheka.|"Sihle kakhulu!" kusho yena.|Ngizonika umama lesi sitsha.
 Umdwebo omdala|Lona umdwebo omdala.|Ugogo wami ukulo mdwebo.|Usemusha futhi muhle.|Kudala wayehlala ngasolwandle.|Ngiyawuthanda lo mdwebo.
+Usuku lwemvula|Liyana.|Ngisekhaya.|Kufika umngani.|Sidla isinkwa.|Siyahleka ndawonye.
+Ubusuku|Sekusebusuku.|Inyanga inkulu.|Izinkanyezi ziningi.|Ikati lilele.|Manje nami ngiyalala.
 `);

@@ -367,4 +367,6 @@ FUN_READS(`
 Mijn ochtend|Ik word vroeg wakker.|Ik drink water en eet brood.|Bij het raam zit een vogel.|Het weer is mooi vandaag.|Ik ga naar de markt.
 In het atelier|Ik maak een kleine kom.|De kom is blauw.|De lerares glimlacht.|"Heel mooi!" zegt ze.|Ik geef deze kom aan mijn moeder.
 Een oud schilderij|Dit is een oud schilderij.|Op het schilderij staat mijn oma.|Ze is jong en mooi.|Vroeger woonde ze aan zee.|Ik hou van dit schilderij.
+Een regenachtige dag|Het regent.|Ik ben thuis.|Er komt een vriend.|We eten brood.|We lachen samen.
+Nacht|Het is nacht.|De maan is groot.|Er zijn veel sterren.|De kat slaapt.|Nu slaap ik ook.
 `);

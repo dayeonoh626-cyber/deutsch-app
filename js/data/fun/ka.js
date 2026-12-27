@@ -360,4 +360,6 @@ FUN_READS(`
 ჩემი დილა {chemi dila}|ადრე ვიღვიძებ. {adre vighvidzeb}|წყალს ვსვამ და პურს ვჭამ. {tsqals vsvam da purs vch'am}|ფანჯარასთან ჩიტი ზის. {panjarastan chit'i zis}|დღეს კარგი ამინდია. {dghes k'argi amindia}|ბაზარში მივდივარ. {bazarshi mivdivar}
 სახელოსნოში {sakhelosnoshi}|პატარა ჯამს ვაკეთებ. {p'at'ara jams vak'eteb}|ჯამი ლურჯია. {jami lurjia}|მასწავლებელი იღიმის. {masts'avlebeli ighimis}|„ძალიან ლამაზია!“ — ამბობს ის. {dzalian lamazia, ambobs is}|ამ ჯამს დედას მივცემ. {am jams dedas mivtsem}
 ძველი სურათი {dzveli surati}|ეს ძველი სურათია. {es dzveli suratia}|სურათზე ჩემი ბებიაა. {suratze chemi bebiaa}|ის ახალგაზრდა და ლამაზია. {is akhalgazrda da lamazia}|ადრე ზღვასთან ცხოვრობდა. {adre zghvastan tskhovrobda}|მიყვარს ეს სურათი. {miqvars es surati}
+წვიმიანი დღე {tsvimiani dghe}|წვიმს. {tsvims}|სახლში ვარ. {sakhlshi var}|მეგობარი მოდის. {megobari modis}|პურს ვჭამთ. {p'urs vch'amt}|ერთად ვიცინით. {ertad vitsinit}
+ღამე {ghame}|ღამეა. {ghamea}|მთვარე დიდია. {mtvare didia}|ბევრი ვარსკვლავია. {bevri varsk'vlavia}|კატას სძინავს. {k'at'as sdzinavs}|ახლა მეც ვიძინებ. {akhla mets vidzineb}
 `);

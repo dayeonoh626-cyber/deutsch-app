@@ -406,4 +406,6 @@ FUN_READS(`
 Pagiku|Aku bangun pagi-pagi.|Aku minum air dan makan roti.|Ada seekor burung di jendela.|Hari ini cuacanya bagus.|Aku pergi ke pasar.
 Di bengkel seni|Aku membuat mangkuk kecil.|Mangkuknya biru.|Gurunya tersenyum.|"Bagus sekali!" katanya.|Mangkuk ini akan kuberikan kepada ibuku.
 Lukisan lama|Ini lukisan lama.|Di lukisan ini ada nenekku.|Dia muda dan cantik.|Dulu dia tinggal di tepi laut.|Aku suka lukisan ini.
+Hari hujan|Hujan turun.|Saya di rumah.|Seorang teman datang.|Kami makan roti.|Kami tertawa bersama.
+Malam|Sekarang malam.|Bulannya besar.|Ada banyak bintang.|Kucing tidur.|Sekarang saya juga tidur.
 `);

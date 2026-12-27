@@ -365,4 +365,6 @@ FUN_READS(`
 Morgunninn minn|Ég vakna snemma.|Ég drekk vatn og borða brauð.|Það er fugl við gluggann.|Veðrið er gott í dag.|Ég fer á markaðinn.
 Á vinnustofunni|Ég bý til litla skál.|Skálin er blá.|Kennarinn brosir.|„Mjög falleg!“ segir hún.|Ég ætla að gefa mömmu þessa skál.
 Gamalt málverk|Þetta er gamalt málverk.|Amma mín er á málverkinu.|Hún er ung og falleg.|Einu sinni bjó hún við sjóinn.|Mér þykir vænt um þetta málverk.
+Rigningardagur|Það rignir.|Ég er heima.|Vinur kemur.|Við borðum brauð.|Við hlæjum saman.
+Nótt|Það er nótt.|Tunglið er stórt.|Það eru margar stjörnur.|Kötturinn sefur.|Núna sef ég líka.
 `);

@@ -365,4 +365,6 @@ FUN_READS(`
 Իմ առավոտը {im aravote}|Ես շուտ եմ արթնանում։ {yes shut em artnanum}|Ջուր եմ խմում և հաց եմ ուտում։ {jur em khmum yev hats em utum}|Պատուհանի մոտ մի թռչուն կա։ {patuhani mot mi trchun ka}|Այսօր լավ եղանակ է։ {aysor lav yeghanak e}|Ես գնում եմ շուկա։ {yes gnum em shuka}
 Արվեստանոցում {arvestanotsum}|Ես մի փոքրիկ աման եմ պատրաստում։ {yes mi pokrik aman em patrastum}|Ամանը կապույտ է։ {amane kapuyt e}|Ուսուցչուհին ժպտում է։ {usutschuhin zhptum e}|«Շատ գեղեցիկ է»,— ասում է նա։ {shat geghetsik e, asum e na}|Այս ամանը կտամ մայրիկիս։ {ays amane ktam mayrikis}
 Հին նկար {hin nkar}|Սա հին նկար է։ {sa hin nkar e}|Նկարում տատիկս է։ {nkarum tatiks e}|Նա երիտասարդ է և գեղեցիկ։ {na yeritasard e yev geghetsik}|Առաջ նա ապրում էր ծովի ափին։ {araj na aprum er tsovi apin}|Ես սիրում եմ այս նկարը։ {yes sirum em ays nkare}
+Անձրևոտ օր {andzrevot or}|Անձրև է գալիս։ {andzrev e galis}|Ես տանն եմ։ {yes tann em}|Ընկերս գալիս է։ {enkers galis e}|Մենք հաց ենք ուտում։ {menk hats enk utum}|Մենք միասին ծիծաղում ենք։ {menk miasin tsitsaghum enk}
+Գիշեր {gisher}|Գիշեր է։ {gisher e}|Լուսինը մեծ է։ {lusine mets e}|Շատ աստղեր կան։ {shat astgher kan}|Կատուն քնած է։ {katun knats e}|Հիմա ես էլ եմ քնում։ {hima yes el em knum}
 `);

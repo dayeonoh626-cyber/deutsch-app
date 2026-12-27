@@ -365,4 +365,6 @@ FUN_READS(`
 Мій ранок {Mii ranok}|Я рано прокидаюся. {Ya rano prokydaiusia}|Я п'ю воду і їм хліб. {Ya piu vodu i yim khlib}|Біля вікна сидить пташка. {Bilia vikna sydyt ptashka}|Сьогодні гарна погода. {Sohodni harna pohoda}|Я йду на ринок. {Ya idu na rynok}
 У майстерні {U maisterni}|Я роблю маленьку миску. {Ya robliu malenku mysku}|Миска синя. {Myska synia}|Вчителька усміхається. {Vchytelka usmikhaietsia}|«Дуже гарна!» — каже вона. {Duzhe harna, kazhe vona}|Я подарую цю миску мамі. {Ya podaruiu tsiu mysku mami}
 Стара картина {Stara kartyna}|Це стара картина. {Tse stara kartyna}|На картині моя бабуся. {Na kartyni moia babusia}|Вона молода і гарна. {Vona moloda i harna}|Колись вона жила біля моря. {Kolys vona zhyla bilia moria}|Я люблю цю картину. {Ya liubliu tsiu kartynu}
+Дощовий день {Doshchovyi den}|Іде дощ. {Ide doshch}|Я вдома. {Ya vdoma}|Приходить друг. {Prykhodyt druh}|Ми їмо хліб. {My yimo khlib}|Ми разом сміємося. {My razom smiiemosia}
+Ніч {Nich}|Уже ніч. {Uzhe nich}|Місяць великий. {Misiats velykyi}|Багато зірок. {Bahato zirok}|Кіт спить. {Kit spyt}|Тепер і я сплю. {Teper i ya spliu}
 `);

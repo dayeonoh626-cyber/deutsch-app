@@ -414,4 +414,6 @@ FUN_READS(`
 Minun aamuni|Herään aikaisin.|Juon vettä ja syön leipää.|Ikkunalla on lintu.|Tänään on kaunis ilma.|Menen torille.
 Työpajassa|Teen pienen kulhon.|Kulho on sininen.|Opettaja hymyilee.|"Tosi kaunis!" hän sanoo.|Annan tämän kulhon äidilleni.
 Vanha maalaus|Tämä on vanha maalaus.|Maalauksessa on mummoni.|Hän on nuori ja kaunis.|Ennen hän asui meren rannalla.|Pidän tästä maalauksesta.
+Sadepäivä|Sataa.|Olen kotona.|Ystävä tulee.|Syömme leipää.|Nauramme yhdessä.
+Yö|On yö.|Kuu on suuri.|Tähtiä on paljon.|Kissa nukkuu.|Nyt minäkin nukun.
 `);

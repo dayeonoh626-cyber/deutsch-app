@@ -359,4 +359,6 @@ FUN_READS(`
 Taku ata|Ka oho moata au.|Ka inu wai au, ka kai parāoa.|He manu kei te matapihi.|He pai te rangi i tēnei rā.|Ka haere au ki te mākete.
 Kei te taupuni mahi|Kei te hanga au i tētahi oko iti.|He kikorangi te oko.|Kei te menemene te kaiako.|"He ātaahua!" tāna kī.|Ka hoatu e au tēnei oko ki taku māmā.
 He peita tawhito|He peita tawhito tēnei.|Kei roto taku kuia i te peita.|He taitamariki ia, he ātaahua hoki.|I mua, i noho ia ki te taha o te moana.|He pai ki a au tēnei peita.
+He rā ua|Kei te ua.|Kei te kāinga au.|Ka tae mai taku hoa.|Ka kai parāoa māua.|Ka kata tahi māua.
+Te pō|Kua pō.|He nui te marama.|He maha ngā whetū.|Kei te moe te ngeru.|Ka moe hoki au ināianei.
 `);

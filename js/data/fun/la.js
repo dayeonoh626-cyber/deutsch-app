@@ -362,4 +362,6 @@ FUN_READS(`
 Mane meum|Mane surgo.|Aquam bibo et panem edo.|Avis est in fenestra.|Hodie caelum serenum est.|Ad forum eo.
 In officina|Parvam pateram facio.|Patera caerulea est.|Magistra ridet.|"Pulcherrima est!" inquit.|Hanc pateram matri dabo.
 Pictura vetus|Haec est pictura vetus.|In pictura est avia mea.|Iuvenis et pulchra est.|Olim prope mare habitabat.|Hanc picturam amo.
+Dies pluvius|Pluit.|Domi sum.|Amicus venit.|Panem edimus.|Una ridemus.
+Nox|Nox est.|Luna magna est.|Multae stellae sunt.|Feles dormit.|Nunc ego quoque dormio.
 `);

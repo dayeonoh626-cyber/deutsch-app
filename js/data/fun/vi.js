@@ -406,4 +406,6 @@ FUN_READS(`
 Buổi sáng của tôi|Tôi dậy sớm.|Tôi uống nước và ăn bánh mì.|Bên cửa sổ có một con chim.|Hôm nay trời đẹp.|Tôi đi chợ.
 Ở xưởng gốm|Tôi làm một cái bát nhỏ.|Cái bát màu xanh dương.|Cô giáo mỉm cười.|"Đẹp quá!" cô nói.|Tôi sẽ tặng mẹ cái bát này.
 Một bức tranh cũ|Đây là một bức tranh cũ.|Trong tranh có bà tôi.|Bà trẻ và đẹp.|Ngày xưa bà sống bên bờ biển.|Tôi thích bức tranh này.
+Ngày mưa|Trời mưa.|Tôi ở nhà.|Một người bạn đến.|Chúng tôi ăn bánh mì.|Chúng tôi cùng cười.
+Ban đêm|Trời tối rồi.|Mặt trăng to.|Có nhiều ngôi sao.|Con mèo đang ngủ.|Bây giờ tôi cũng ngủ.
 `);

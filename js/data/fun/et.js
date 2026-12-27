@@ -358,4 +358,6 @@ FUN_READS(`
 Minu hommik|Ma ärkan vara.|Ma joon vett ja söön leiba.|Akna peal on lind.|Täna on ilus ilm.|Ma lähen turule.
 Töökojas|Ma teen väikese kausi.|Kauss on sinine.|Õpetaja naeratab.|„Väga ilus!“ ütleb ta.|Ma annan selle kausi emale.
 Vana maal|See on vana maal.|Maalil on minu vanaema.|Ta on noor ja ilus.|Vanasti elas ta mere ääres.|Mulle meeldib see maal.
+Vihmane päev|Sajab vihma.|Ma olen kodus.|Sõber tuleb.|Me sööme leiba.|Me naerame koos.
+Öö|On öö.|Kuu on suur.|Tähti on palju.|Kass magab.|Nüüd magan mina ka.
 `);

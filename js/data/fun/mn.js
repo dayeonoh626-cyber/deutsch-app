@@ -357,4 +357,6 @@ FUN_READS(`
 Миний өглөө {minii öglöö}|Би эрт босдог. {bi ert bosdog}|Ус ууж, талх иддэг. {us uuj, talkh iddeg}|Цонхон дээр шувуу байна. {tsonkhon deer shuvuu baina}|Өнөөдөр цаг агаар сайхан байна. {önöödör tsag agaar saikhan baina}|Би зах руу явна. {bi zakh ruu yavna}
 Урланд {urland}|Би жижиг аяга хийж байна. {bi jijig ayaga khiij baina}|Аяга цэнхэр өнгөтэй. {ayaga tsenkher öngötei}|Багш инээмсэглэж байна. {bagsh ineemseglej baina}|«Их сайхан байна!» гэж хэлэв. {ikh saikhan baina, gej khelev}|Би энэ аягыг ээждээ өгнө. {bi ene ayagyg eejdee ögnö}
 Хуучин зураг {khuuchin zurag}|Энэ бол хуучин зураг. {ene bol khuuchin zurag}|Зураг дээр манай эмээ байна. {zurag deer manai emee baina}|Тэр залуу, үзэсгэлэнтэй. {ter zaluu, üzesgelentei}|Эрт цагт тэр далайн эрэг дээр амьдардаг байсан. {ert tsagt ter dalain ereg deer amidardag baisan}|Би энэ зурагт дуртай. {bi ene zuragt durtai}
+Бороотой өдөр {borootoi ödör}|Бороо орж байна. {boroo orj baina}|Би гэртээ байна. {bi gertee baina}|Найз минь ирлээ. {naiz mini irlee}|Бид талх иднэ. {bid talkh idne}|Бид хамтдаа инээнэ. {bid khamtdaa ineene}
+Шөнө {shönö}|Шөнө болжээ. {shönö boljee}|Сар том байна. {sar tom baina}|Од олон байна. {od olon baina}|Муур унтаж байна. {muur untaj baina}|Одоо би ч бас унтана. {odoo bi ch bas untana}
 `);

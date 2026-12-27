@@ -419,4 +419,6 @@ FUN_READS(`
 Sabahım|Erken uyanırım.|Su içerim ve ekmek yerim.|Pencerede bir kuş var.|Bugün hava güzel.|Pazara gidiyorum.
 Atölyede|Küçük bir kâse yapıyorum.|Kâse mavi.|Öğretmen gülümsüyor.|"Çok güzel!" diyor.|Bu kâseyi anneme vereceğim.
 Eski bir tablo|Bu eski bir tablo.|Tabloda büyükannem var.|Genç ve güzel.|Eskiden deniz kenarında yaşardı.|Bu tabloyu seviyorum.
+Yağmurlu bir gün|Yağmur yağıyor.|Evdeyim.|Bir arkadaşım geliyor.|Ekmek yiyoruz.|Birlikte gülüyoruz.
+Gece|Şimdi gece.|Ay büyük.|Çok yıldız var.|Kedi uyuyor.|Şimdi ben de uyuyorum.
 `);

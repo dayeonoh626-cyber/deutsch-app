@@ -371,4 +371,6 @@ FUN_READS(`
 El meu matí|Em llevo d'hora.|Bec aigua i menjo pa.|A la finestra hi ha un ocell.|Avui fa bon temps.|Vaig al mercat.
 Al taller|Faig un bol petit.|El bol és blau.|La mestra somriu.|"Que bonic!", diu.|Donaré aquest bol a la meva mare.
 Un quadre antic|Aquest és un quadre antic.|Al quadre hi ha la meva àvia.|És jove i bonica.|Abans vivia a la vora del mar.|M'agrada aquest quadre.
+Un dia de pluja|Plou.|Soc a casa.|Ve un amic.|Mengem pa.|Riem junts.
+La nit|És de nit.|La lluna és grossa.|Hi ha moltes estrelles.|El gat dorm.|Ara jo també dormo.
 `);

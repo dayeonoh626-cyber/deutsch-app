@@ -361,4 +361,6 @@ FUN_READS(`
 صبح من {sobh-e man}|من زود بیدار می‌شوم. {man zud bidār mishavam}|آب می‌نوشم و نان می‌خورم. {āb minusham va nān mikhoram}|کنار پنجره یک پرنده هست. {kenār-e panjare yek parande hast}|امروز هوا خوب است. {emruz havā khub ast}|به بازار می‌روم. {be bāzār miravam}
 در کارگاه {dar kārgāh}|یک کاسه‌ی کوچک می‌سازم. {yek kāse-ye kuchak misāzam}|کاسه آبی است. {kāse ābi ast}|معلم لبخند می‌زند. {mo'allem labkhand mizanad}|می‌گوید: «خیلی قشنگ است!» {miguyad: kheyli ghashang ast}|این کاسه را به مادرم می‌دهم. {in kāse rā be mādaram midaham}
 یک نقاشی قدیمی {yek naghghāshi-ye ghadimi}|این یک نقاشی قدیمی است. {in yek naghghāshi-ye ghadimi ast}|مادربزرگم در این نقاشی است. {mādarbozorgam dar in naghghāshi ast}|او جوان و زیباست. {u javān va zibāst}|او قدیم‌ها کنار دریا زندگی می‌کرد. {u ghadimhā kenār-e daryā zendegi mikard}|این نقاشی را دوست دارم. {in naghghāshi rā dust dāram}
+یک روز بارانی {yek ruz-e bārāni}|باران می‌بارد. {bārān mibārad}|من در خانه هستم. {man dar khāne hastam}|یک دوست می‌آید. {yek dust miāyad}|ما نان می‌خوریم. {mā nān mikhorim}|با هم می‌خندیم. {bā ham mikhandim}
+شب {shab}|شب است. {shab ast}|ماه بزرگ است. {māh bozorg ast}|ستاره‌های زیادی هست. {setāre-hā-ye ziādi hast}|گربه خوابیده است. {gorbe khābide ast}|حالا من هم می‌خوابم. {hālā man ham mikhābam}
 `);

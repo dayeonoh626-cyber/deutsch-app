@@ -366,4 +366,6 @@ FUN_READS(`
 A minha manhã|Acordo cedo.|Bebo água e como pão.|Há um pássaro à janela.|Hoje está bom tempo.|Vou ao mercado.
 Na oficina|Faço uma taça pequena.|A taça é azul.|A professora sorri.|"Muito bonita!", diz ela.|Vou dar esta taça à minha mãe.
 Um quadro antigo|Este é um quadro antigo.|No quadro está a minha avó.|É jovem e bonita.|Antigamente vivia à beira-mar.|Gosto deste quadro.
+Um dia de chuva|Está a chover.|Estou em casa.|Chega um amigo.|Comemos pão.|Rimos juntos.
+A noite|É de noite.|A lua está grande.|Há muitas estrelas.|O gato dorme.|Agora eu também durmo.
 `);

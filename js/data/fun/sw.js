@@ -399,4 +399,6 @@ FUN_READS(`
 Asubuhi yangu|Ninaamka mapema.|Ninakunywa maji na kula mkate.|Kuna ndege dirishani.|Leo hali ya hewa ni nzuri.|Ninaenda sokoni.
 Katika karakana|Ninatengeneza bakuli dogo.|Bakuli ni la bluu.|Mwalimu anatabasamu.|"Zuri sana!" anasema.|Nitampa mama bakuli hili.
 Mchoro wa zamani|Huu ni mchoro wa zamani.|Bibi yangu yuko kwenye mchoro.|Yeye ni kijana na mrembo.|Zamani aliishi kando ya bahari.|Ninapenda mchoro huu.
+Siku ya mvua|Mvua inanyesha.|Niko nyumbani.|Rafiki anakuja.|Tunakula mkate.|Tunacheka pamoja.
+Usiku|Ni usiku.|Mwezi ni mkubwa.|Kuna nyota nyingi.|Paka analala.|Sasa mimi pia ninalala.
 `);

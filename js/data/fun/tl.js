@@ -368,4 +368,6 @@ FUN_READS(`
 Ang umaga ko|Maaga akong gumigising.|Umiinom ako ng tubig at kumakain ng tinapay.|May ibon sa bintana.|Maganda ang panahon ngayon.|Pupunta ako sa palengke.
 Sa talyer|Gumagawa ako ng maliit na mangkok.|Asul ang mangkok.|Nakangiti ang guro.|"Ang ganda!" sabi niya.|Ibibigay ko ang mangkok na ito kay Nanay.
 Lumang larawan|Ito ay isang lumang larawan.|Nasa larawan ang lola ko.|Bata pa siya at maganda.|Noon, nakatira siya sa tabi ng dagat.|Gusto ko ang larawang ito.
+Isang maulang araw|Umuulan.|Nasa bahay ako.|Dumating ang kaibigan ko.|Kumakain kami ng tinapay.|Tumatawa kami.
+Gabi|Gabi na.|Malaki ang buwan.|Maraming bituin.|Natutulog ang pusa.|Matutulog na rin ako.
 `);

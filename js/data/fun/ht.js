@@ -360,4 +360,6 @@ FUN_READS(`
 Maten mwen|Mwen leve bonè.|Mwen bwè dlo epi mwen manje pen.|Gen yon zwazo bò fenèt la.|Jodi a li fè bèl tan.|M ap ale nan mache.
 Nan atelye a|M ap fè yon ti bòl.|Bòl la ble.|Pwofesè a souri.|"Li bèl anpil!" li di.|M ap bay manman m bòl sa a.
 Yon vye tablo|Sa a se yon vye tablo.|Grann mwen nan tablo a.|Li jèn epi li bèl.|Lontan, li te viv bò lanmè a.|Mwen renmen tablo sa a.
+Yon jou lapli|Lapli ap tonbe.|Mwen lakay mwen.|Yon zanmi vini.|Nou manje pen.|Nou ri ansanm.
+Lannwit|Li fè nwa.|Lalin nan gwo.|Gen anpil zetwal.|Chat la ap dòmi.|Kounye a mwen menm tou m ap dòmi.
 `);

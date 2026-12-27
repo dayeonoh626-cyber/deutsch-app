@@ -354,4 +354,6 @@ FUN_READS(`
 ئەتىگەنلىكىم {etigenlikim}|مەن بالدۇر ئورنۇمدىن تۇرىمەن. {men baldur ornumdin turimen}|سۇ ئىچىمەن ۋە نان يەيمەن. {su ichimen we nan yeymen}|دېرىزىدە بىر قۇش بار. {dërizide bir qush bar}|بۈگۈن ھاۋا ياخشى. {bügün hawa yaxshi}|مەن بازارغا بارىمەن. {men bazargha barimen}
 ھۈنەر سېخىدا {hüner sëxida}|مەن كىچىك قاچا ياسايمەن. {men kichik qacha yasaymen}|قاچا كۆك رەڭلىك. {qacha kök renglik}|مۇئەللىم كۈلۈمسىرەيدۇ. {muellim külümsireydu}|«بەك چىرايلىق!» دەيدۇ ئۇ. {bek chirayliq, deydu u}|بۇ قاچىنى ئانامغا بېرىمەن. {bu qachini anamgha bërimen}
 كونا رەسىم {kona resim}|بۇ بىر كونا رەسىم. {bu bir kona resim}|رەسىمدە مومام بار. {resimde momam bar}|ئۇ ياش ۋە چىرايلىق. {u yash we chirayliq}|ئۇ بۇرۇن دېڭىز بويىدا ياشىغان. {u burun dëngiz boyida yashighan}|بۇ رەسىمنى ياخشى كۆرىمەن. {bu resimni yaxshi körimen}
+يامغۇرلۇق كۈن {yamghurluq kün}|يامغۇر يېغىۋاتىدۇ. {yamghur yëghiwatidu}|مەن ئۆيدە. {men öyde}|دوستۇم كېلىدۇ. {dostum këlidu}|بىز نان يەيمىز. {biz nan yeymiz}|بىز بىللە كۈلىمىز. {biz bille külimiz}
+كېچە {këche}|ھازىر كېچە. {hazir këche}|ئاي چوڭ. {ay chong}|يۇلتۇز كۆپ. {yultuz köp}|مۈشۈك ئۇخلاۋاتىدۇ. {müshük uxlawatidu}|ئەمدى مەنمۇ ئۇخلايمەن. {emdi menmu uxlaymen}
 `);

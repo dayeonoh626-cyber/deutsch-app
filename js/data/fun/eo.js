@@ -366,4 +366,6 @@ FUN_READS(`
 Mia mateno|Mi vekiĝas frue.|Mi trinkas akvon kaj manĝas panon.|Ĉe la fenestro estas birdo.|Hodiaŭ la vetero estas bela.|Mi iras al la merkato.
 En la ateliero|Mi faras malgrandan bovlon.|La bovlo estas blua.|La instruistino ridetas.|"Tre bela!" ŝi diras.|Mi donos ĉi tiun bovlon al mia patrino.
 Malnova pentraĵo|Ĉi tio estas malnova pentraĵo.|En la pentraĵo estas mia avino.|Ŝi estas juna kaj bela.|Iam ŝi loĝis ĉe la maro.|Mi ŝatas ĉi tiun pentraĵon.
+Pluva tago|Pluvas.|Mi estas hejme.|Amiko venas.|Ni manĝas panon.|Ni ridas kune.
+Nokto|Estas nokto.|La luno estas granda.|Estas multaj steloj.|La kato dormas.|Nun ankaŭ mi dormas.
 `);

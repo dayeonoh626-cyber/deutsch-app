@@ -364,4 +364,6 @@ FUN_READS(`
 Esukku|Aku tangi esuk.|Aku ngombe banyu lan mangan roti.|Ana manuk ing cendhela.|Dina iki hawane apik.|Aku lunga menyang pasar.
 Ing sanggar|Aku gawe mangkok cilik.|Mangkoke wernane biru.|Gurune mesem.|"Apik banget!" kandhane.|Mangkok iki arep dakwenehake ibuku.
 Lukisan lawas|Iki lukisan lawas.|Ing lukisan iki ana mbahku.|Dheweke isih enom lan ayu.|Biyen dheweke manggon ing pinggir segara.|Aku seneng lukisan iki.
+Dina udan|Saiki udan.|Aku ana ing omah.|Kancaku teka.|Aku lan kancaku mangan roti.|Aku lan kancaku ngguyu bareng.
+Wengi|Saiki wis wengi.|Rembulane gedhe.|Lintange akeh.|Kucinge turu.|Saiki aku uga turu.
 `);

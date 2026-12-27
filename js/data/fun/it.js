@@ -365,4 +365,6 @@ FUN_READS(`
 La mia mattina|Mi sveglio presto.|Bevo acqua e mangio il pane.|Alla finestra c'è un uccellino.|Oggi il tempo è bello.|Vado al mercato.
 In laboratorio|Faccio una piccola ciotola.|La ciotola è blu.|La maestra sorride.|«Che bella!» dice.|Darò questa ciotola a mia madre.
 Un vecchio quadro|Questo è un vecchio quadro.|Nel quadro c'è mia nonna.|È giovane e bella.|Una volta viveva al mare.|Mi piace questo quadro.
+Un giorno di pioggia|Piove.|Sono a casa.|Arriva un amico.|Mangiamo il pane.|Ridiamo insieme.
+La notte|È notte.|La luna è grande.|Ci sono molte stelle.|Il gatto dorme.|Adesso dormo anch'io.
 `);

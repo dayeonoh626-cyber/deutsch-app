@@ -363,4 +363,6 @@ FUN_READS(`
 Το πρωί μου {to proí mou}|Ξυπνάω νωρίς. {xypnáo norís}|Πίνω νερό και τρώω ψωμί. {píno neró ke tróo psomí}|Στο παράθυρο είναι ένα πουλί. {sto paráthyro íne éna poulí}|Σήμερα έχει καλό καιρό. {símera échi kaló keró}|Πηγαίνω στην αγορά. {pigéno stin agorá}
 Στο εργαστήριο {sto ergastírio}|Φτιάχνω ένα μικρό μπολ. {ftiáchno éna mikró bol}|Το μπολ είναι μπλε. {to bol íne ble}|Η δασκάλα χαμογελάει. {i daskála chamogelái}|«Πολύ όμορφο!» λέει. {polý ómorfo, léi}|Θα δώσω αυτό το μπολ στη μαμά μου. {tha dóso aftó to bol sti mamá mou}
 Ένας παλιός πίνακας {énas paliós pínakas}|Αυτός είναι ένας παλιός πίνακας. {aftós íne énas paliós pínakas}|Στον πίνακα είναι η γιαγιά μου. {ston pínaka íne i giagiá mou}|Είναι νέα και όμορφη. {íne néa ke ómorfi}|Παλιά ζούσε κοντά στη θάλασσα. {paliá zoúse kontá sti thálassa}|Μου αρέσει αυτός ο πίνακας. {mou arési aftós o pínakas}
+Μια βροχερή μέρα {mia vrocherí méra}|Βρέχει. {vréchi}|Είμαι στο σπίτι. {íme sto spíti}|Έρχεται ένας φίλος. {érchete énas fílos}|Τρώμε ψωμί. {tróme psomí}|Γελάμε μαζί. {geláme mazí}
+Νύχτα {nýchta}|Είναι νύχτα. {íne nýchta}|Το φεγγάρι είναι μεγάλο. {to fengári íne megálo}|Έχει πολλά αστέρια. {échi pollá astéria}|Η γάτα κοιμάται. {i gáta kimáte}|Τώρα κοιμάμαι κι εγώ. {tóra kimáme ki egó}
 `);

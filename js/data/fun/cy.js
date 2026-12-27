@@ -355,4 +355,6 @@ FUN_READS(`
 Fy more i|Dw i'n deffro'n gynnar.|Dw i'n yfed dŵr ac yn bwyta bara.|Mae aderyn wrth y ffenest.|Mae'r tywydd yn braf heddiw.|Dw i'n mynd i'r farchnad.
 Yn y gweithdy|Dw i'n gwneud powlen fach.|Mae'r bowlen yn las.|Mae'r athrawes yn gwenu.|"Hyfryd iawn!" meddai hi.|Dw i'n mynd i roi'r bowlen yma i Mam.
 Hen lun|Hen lun ydy hwn.|Mae fy mam-gu yn y llun.|Mae hi'n ifanc ac yn hardd.|Ers talwm roedd hi'n byw wrth y môr.|Dw i'n hoffi'r llun yma.
+Diwrnod glawog|Mae hi'n bwrw glaw.|Dw i gartref.|Mae ffrind yn dod.|Dyn ni'n bwyta bara.|Dyn ni'n chwerthin gyda'n gilydd.
+Nos|Mae hi'n nos.|Mae'r lleuad yn fawr.|Mae llawer o sêr.|Mae'r gath yn cysgu.|Nawr dw i'n cysgu hefyd.
 `);

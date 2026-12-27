@@ -354,4 +354,6 @@ FUN_READS(`
 Òwúrọ̀ mi|Mo máa ń jí ní kùtùkùtù.|Mo mu omi, mo sì jẹ búrẹ́dì.|Ẹyẹ kan wà lójú fèrèsé.|Ojú ọjọ́ dára lónìí.|Mo ń lọ sí ọjà.
 Ní ibi iṣẹ́ ọnà|Mo ń ṣe abọ́ kékeré kan.|Abọ́ náà ní àwọ̀ búlúù.|Olùkọ́ ń rẹ́rìn-ín músẹ́.|"Ó dára gan-an!" ni ó wí.|Màá fún ìyá mi ní abọ́ yìí.
 Àwòrán àtijọ́|Àwòrán àtijọ́ ni èyí.|Ìyá àgbà mi wà nínú àwòrán náà.|Ọ̀dọ́ ni, ó sì rẹwà.|Nígbà àtijọ́, ó ń gbé létí òkun.|Mo fẹ́ràn àwòrán yìí.
+Ọjọ́ òjò|Òjò ń rọ̀.|Mo wà nílé.|Ọ̀rẹ́ mi dé.|A jẹ búrẹ́dì.|A jọ rẹ́rìn-ín.
+Òru|Ilẹ̀ ti ṣú.|Òṣùpá tóbi.|Ìràwọ̀ pọ̀.|Ológbò ń sùn.|Nísinsin yìí, èmi náà ń sùn.
 `);

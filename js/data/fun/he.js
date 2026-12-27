@@ -359,4 +359,6 @@ FUN_READS(`
 הבוקר שלי {ha-boker sheli}|אני קמה מוקדם. {ani kama mukdam}|אני שותה מים ואוכלת לחם. {ani shota mayim ve-okhelet lekhem}|ליד החלון יש ציפור. {leyad ha-khalon yesh tsipor}|היום מזג האוויר יפה. {ha-yom mezeg ha-avir yafe}|אני הולכת לשוק. {ani holekhet la-shuk}
 בסדנה {ba-sadna}|אני מכינה קערה קטנה. {ani mekhina ke'ara ktana}|הקערה כחולה. {ha-ke'ara kkhula}|המורה מחייכת. {ha-mora mekhayekhet}|"יפה מאוד!" היא אומרת. {yafe me'od, hi omeret}|אתן את הקערה הזאת לאמא שלי. {eten et ha-ke'ara ha-zot le-ima sheli}
 ציור ישן {tsiyur yashan}|זה ציור ישן. {ze tsiyur yashan}|בציור רואים את סבתא שלי. {ba-tsiyur ro'im et savta sheli}|היא צעירה ויפה. {hi tse'ira ve-yafa}|פעם היא גרה ליד הים. {pa'am hi gara leyad ha-yam}|אני אוהבת את הציור הזה. {ani ohevet et ha-tsiyur ha-ze}
+יום גשום {yom gashum}|יורד גשם. {yored geshem}|אני בבית. {ani ba-bayit}|חבר בא. {khaver ba}|אנחנו אוכלים לחם. {anakhnu okhlim lekhem}|אנחנו צוחקים יחד. {anakhnu tsokhakim yakhad}
+לילה {layla}|עכשיו לילה. {akhshav layla}|הירח גדול. {ha-yareakh gadol}|יש הרבה כוכבים. {yesh harbe kokhavim}|החתול ישן. {ha-khatul yashen}|עכשיו גם אני ישנה. {akhshav gam ani yeshena}
 `);

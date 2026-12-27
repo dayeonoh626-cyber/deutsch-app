@@ -360,4 +360,6 @@ FUN_READS(`
 আমার সকাল {amar sokal}|আমি তাড়াতাড়ি উঠি। {ami taratari uthi}|আমি জল খাই আর রুটি খাই। {ami jol khai ar ruti khai}|জানালায় একটা পাখি আছে। {janalay ekta pakhi achhe}|আজ আবহাওয়া ভালো। {aj abohawa bhalo}|আমি বাজারে যাচ্ছি। {ami bajare jachchhi}
 কর্মশালায় {kormoshalay}|আমি একটা ছোট বাটি বানাচ্ছি। {ami ekta chhoto bati banachchhi}|বাটিটা নীল। {batita nil}|শিক্ষিকা হাসছেন। {shikkhika hashchhen}|তিনি বলেন, "খুব সুন্দর!" {tini bolen, khub shundor}|আমি এই বাটিটা মাকে দেব। {ami ei batita make debo}
 একটা পুরোনো ছবি {ekta purono chhobi}|এটা একটা পুরোনো ছবি। {eta ekta purono chhobi}|ছবিতে আমার দিদিমা আছেন। {chhobite amar didima achhen}|তিনি তরুণী আর সুন্দরী। {tini toruni ar shundori}|আগে তিনি সমুদ্রের ধারে থাকতেন। {age tini shomudrer dhare thakten}|এই ছবিটা আমার ভালো লাগে। {ei chhobita amar bhalo lage}
+বৃষ্টির দিন {brishtir din}|বৃষ্টি হচ্ছে। {brishti hochchhe}|আমি বাড়িতে আছি। {ami barite achhi}|একজন বন্ধু আসে। {ekjon bondhu ashe}|আমরা রুটি খাই। {amra ruti khai}|আমরা একসঙ্গে হাসি। {amra ekshonge hashi}
+রাত {rat}|এখন রাত। {ekhon rat}|চাঁদটা বড়। {chandta boro}|অনেক তারা আছে। {onek tara achhe}|বিড়ালটা ঘুমাচ্ছে। {biralta ghumachchhe}|এখন আমিও ঘুমাই। {ekhon amio ghumai}
 `);
