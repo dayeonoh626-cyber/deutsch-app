@@ -192,6 +192,7 @@ const run = (f) => {
   } else { fs.writeFileSync(R + `js/data/${LG}/yomi.js`, `/* 자동으로 만든 문장 읽기 (tools/dev/yomi.cjs) — 손으로 고치지 마세요 */\nwindow.YOMI = \`\n${out.join("\n").replace(/[`\\]/g, "")}\n\`;\n`); }
   console.log(LG, "문장", T.size, "읽기", out.length, "없음", no);
   if (MODE === "poly") { const g = {}; Object.keys(POLY).forEach((k) => (g[k[0]] = g[k[0]] || []).push(k)); Object.values(g).filter((a) => a.length > 1 || a[0][1] === ":").forEach((a) => { a.sort((x, y) => POLY[y].size - POLY[x].size); a.forEach((k) => console.log("@" + k, POLY[k].size, [...POLY[k]].slice(0, 400).join(" "))); }); }
+  if (MODE === "dump") T.forEach((t) => console.log(t + "\t" + f(t)));
   if (MODE === "sample") { const a = [...T]; for (let i = 0; i < 60; i++) { const t = a[(i * 7919 + 13) % a.length]; console.log(t, "|", f(t)); } }
 };
 if (LG === "zh") run(zh()); else require(path.resolve(NPM, "node_modules/kuromoji")).builder({ dicPath: path.resolve(NPM, "node_modules/kuromoji/dict") }).build((e, t) => { if (e) throw e; run(ja(t)); });

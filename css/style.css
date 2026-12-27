@@ -2161,3 +2161,4 @@ html:is([lang="ja"], [lang="zh"]) small.rd-t { overflow-wrap: anywhere; word-bre
 .msg small.rd-t { padding: 0 6px; }
 h1 .lvl { margin-inline-start: 4px; }
 @media (max-width: 340px) { .v-chips { gap: 4px; } .v-chips button { padding-inline: 0; } .v-chips button small { font-size: 9.5px; letter-spacing: -.04em; } }
+.mode-btn small:empty { display: none; }

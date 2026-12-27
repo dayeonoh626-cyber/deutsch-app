@@ -3679,7 +3679,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const fillVoices = () => {
       const vs = Speech.voices();
       $("#voice").innerHTML = `<option value="">자동 선택</option>` + vs.map((v) => `<option value="${esc(v.name)}" ${v.name === st.voice ? "selected" : ""}>${Speech.voiceScore(v) >= 40 ? "⭐ " : ""}${esc(v.name)} (${esc(v.lang)})</option>`).join("");
-      if (!vs.length) $("#voice").innerHTML = `<option value="">${L.name} 목소리를 찾지 못했어요 (기본 목소리 사용)</option>`;
+      if (!vs.length) $("#voice").innerHTML = `<option value="">기본 목소리</option>`;
     };
     fillVoices();
     if (window.speechSynthesis) {
