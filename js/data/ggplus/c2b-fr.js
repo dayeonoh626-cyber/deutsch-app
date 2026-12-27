@@ -11,8 +11,6 @@ w|Il ___ parti, d'après les voisins. (être, 조건법 현재)|이웃들 말로
 = fr-c2-ellipse
 c|Loin des yeux, loin du ___.|눈에서 멀어지면 마음에서도 멀어진다.|cœur ; corps ; lit ; regard|속담
 c|Tel père, tel ___.|그 아버지에 그 아들.|fils ; frère ; père ; homme|속담
-c|Chose promise, chose ___.|약속은 지켜야 한다.|due ; dite ; faite ; donnée|속담 <b>chose promise, chose due</b>
-c|Mieux vaut tard que ___.|늦더라도 안 하는 것보다 낫다.|jamais ; toujours ; rien ; plus|속담
 c|Plus on est de fous, ___ on rit.|사람이 많을수록 즐겁다.|plus ; moins ; mieux que ; tant|<b>plus … plus …</b>
 c|Elle aime le thé, ___ le café.|그녀는 차를, 나는 커피를 좋아한다.|moi ; je ; me ; mon|되풀이되는 동사를 빼고 강세형을 써요
 w|Aussitôt dit, aussitôt ___. (faire)|말하자마자 바로 했다.|fait|과거분사만으로 줄여요

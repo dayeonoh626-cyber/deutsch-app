@@ -3,7 +3,6 @@ window.GG_PLUS(`
 = hu-c2-bizonyossag
 c|___ esik majd, nézd azt a felhőt!|틀림없이 비가 올 거야, 저 구름 좀 봐!|Biztosan ; Biztos vagyok ; Bizony nem ; Bízva|<b>biztosan</b> = 틀림없이
 c|A szomszédok ___ elköltöznek.|이웃들은 이사 간다고들 한다.|állítólag ; állítva ; állító ; álló|<b>állítólag</b> = 들리는 말로는
-c|Nem veszi fel, ___ alszik.|전화를 안 받네. 아마 자나 봐.|valószínűleg ; valószínű ; valóság ; valós|<b>valószínűleg</b> = 아마
 c|Ez akár igaz is ___.|이건 사실일 수도 있다.|lehet ; lesz lenni ; való ; volna lenni|<b>akár … is lehet</b> = ~일 수도 있다
 c|Úgy ___, mindenki elment.|다들 간 것 같다.|tűnik ; néz ; lát ; hall|<b>úgy tűnik</b> = ~인 것 같다
 c|Bizonyára ___ a vonatot.|그는 틀림없이 기차를 놓쳤을 것이다.|lekéste ; lekésni ; lekésés ; lekésve|추측 부사 + 과거형
