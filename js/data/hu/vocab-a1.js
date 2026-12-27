@@ -170,7 +170,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["lát", "보다, 보이다", "Látod azt a madarat?", "저 새 보여?"],
   ["néz", "보다 (주의해서)", "Filmet nézünk.", "우리는 영화를 본다."],
   ["hall", "듣다, 들리다", "Nem hallak jól.", "네 말이 잘 안 들려."],
-  ["hallgat", "듣다 (음악 등)", "Zenét hallgatok.", "음악을 듣는다."],
+  ["hallgat", "듣다 (음악 등); 침묵하다", "Zenét hallgatok.", "음악을 듣는다."],
   ["kér", "부탁하다, 주문하다", "Mit kérsz?", "뭐 줄까?"],
   ["vesz", "사다, 가져가다", "Veszek egy új cipőt.", "새 신발을 산다."],
   ["fizet", "지불하다", "Kártyával fizetek.", "카드로 계산할게요."],

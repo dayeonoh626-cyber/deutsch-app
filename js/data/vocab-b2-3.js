@@ -152,7 +152,7 @@
   ["die Entwicklung", "발전, 개발", "Die Entwicklung dauert Jahre.", "개발에는 몇 년이 걸린다."],
   ["ermöglichen", "가능하게 하다", "Das Stipendium ermöglicht ihr das Studium.", "장학금 덕분에 그녀는 공부할 수 있다."],
   ["verursachen", "일으키다", "Der Sturm hat große Schäden verursacht.", "폭풍이 큰 피해를 일으켰다."],
-  ["der Schaden", "피해, 손해", "Der Schaden ist nicht so groß.", "피해가 그렇게 크지 않다."],
+  ["der Schaden", "피해, 손해; 고장", "Der Schaden ist nicht so groß.", "피해가 그렇게 크지 않다."],
   ["bewältigen", "극복하다, 해내다", "Wir haben die Krise bewältigt.", "우리는 위기를 극복했다."],
   ["die Herausforderung", "도전, 과제", "Das ist eine echte Herausforderung.", "그건 진짜 도전이다."],
   ["sich herausstellen", "드러나다", "Es hat sich herausgestellt, dass er Recht hatte.", "그가 옳았다는 게 드러났다."],

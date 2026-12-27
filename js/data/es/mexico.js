@@ -111,7 +111,7 @@ window.MEXICO = {
     ["checar", "comprobar / revisar", "확인하다", "구어", "Déjame checar mi agenda.", "일정 좀 확인해 볼게."],
     ["apurarse", "darse prisa", "서두르다", "구어", "¡Apúrate, ya llegó el camión!", "서둘러, 버스 왔어!"],
     ["voltear", "girarse / darse la vuelta", "뒤돌아보다, 돌리다", "구어", "Voltea, ahí está el Ángel.", "뒤 돌아봐, 저기 독립기념탑이야."],
-    ["regresar", "volver", "돌아오다", "구어", "Regreso en diez minutos.", "10분 뒤에 돌아올게."],
+    ["regresar", "volver", "돌아오다; 다시 ~하다", "구어", "Regreso en diez minutos.", "10분 뒤에 돌아올게."],
     ["tomar", "beber / coger", "마시다, 교통수단을 타다", "구어", "Toma mucha agua, hace calor.", "물 많이 마셔, 더워."],
     ["¿Qué tanto?", "¿Cuánto?", "얼마나?", "구어", "¿Qué tanto falta para llegar?", "도착까지 얼마나 남았어?"],
     ["un ratito", "un momento", "잠깐만", "구어", "Espérame un ratito.", "잠깐만 기다려 줘."],

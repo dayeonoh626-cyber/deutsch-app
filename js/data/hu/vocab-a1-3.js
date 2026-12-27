@@ -82,7 +82,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["jár", "다니다; (교통편이) 운행하다", "Ez a busz hétvégén is jár?", "이 버스 주말에도 다녀요?"],
   ["vonatjegy", "기차표", "Már megvettem a vonatjegyet.", "기차표는 이미 샀어요."],
   ["buszjegy", "버스표", "Hol lehet buszjegyet venni?", "버스표는 어디서 살 수 있어요?"],
-  ["kocsi", "차 (구어)", "Kölcsönadod a kocsidat?", "네 차 좀 빌려줄래?"],
+  ["kocsi", "차 (구어); 객차", "Kölcsönadod a kocsidat?", "네 차 좀 빌려줄래?"],
   // 직업
   ["táncos", "무용수, 댄서", "A lánya táncos az Operaházban.", "그분 딸은 오페라 극장 무용수예요."],
   ["recepciós", "접수 직원", "A recepciós adja oda a kulcsot.", "리셉션 직원이 열쇠를 건네줘요."],

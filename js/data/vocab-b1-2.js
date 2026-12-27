@@ -21,7 +21,7 @@
   ["gründen", "설립하다", "Er hat ein Start-up gegründet.", "그는 스타트업을 세웠다."],
   ["die Konferenz", "회의, 컨퍼런스", "Die Konferenz findet in Berlin statt.", "회의는 베를린에서 열린다."],
   ["die Sitzung", "회의", "Die Sitzung dauert zwei Stunden.", "회의는 두 시간 걸린다."],
-  ["das Protokoll", "회의록", "Wer schreibt heute das Protokoll?", "오늘 회의록은 누가 써?"],
+  ["das Protokoll", "회의록; 기록", "Wer schreibt heute das Protokoll?", "오늘 회의록은 누가 써?"],
   ["die Präsentation", "발표", "Ich muss morgen eine Präsentation halten.", "나는 내일 발표를 해야 한다."],
   ["die Dienstreise", "출장", "Nächste Woche bin ich auf Dienstreise.", "다음 주에 나는 출장 간다."],
   ["der Urlaubsantrag", "휴가 신청서", "Ich habe meinen Urlaubsantrag abgegeben.", "휴가 신청서를 냈다."],

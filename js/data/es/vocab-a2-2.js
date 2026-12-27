@@ -58,7 +58,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["la biología", "생물", "Estudio biología en la universidad.", "나는 대학에서 생물을 공부해요."],
   ["la educación física", "체육", "Hoy hay educación física.", "오늘 체육 수업이 있어요."],
   ["el curso", "강좌; 학년", "Hago un curso de inglés.", "나는 영어 강좌를 들어요."],
-  ["la nota", "점수, 성적; 메모", "He sacado una buena nota.", "나는 좋은 점수를 받았어요."],
+  ["la nota", "점수, 성적; 메모; 음", "He sacado una buena nota.", "나는 좋은 점수를 받았어요."],
   ["aprobar", "합격하다, 통과하다", "¡He aprobado el examen!", "나 시험 통과했어!"],
   ["suspender", "낙제하다, 떨어지다", "Suspendí química el año pasado.", "작년에 화학에서 낙제했어요."],
   ["el título", "학위; 제목", "Tiene un título de economía.", "그는 경제학 학위가 있어요."],

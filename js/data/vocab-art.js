@@ -40,7 +40,7 @@ VOCAB_MORE.ART = [
   ["der Schmuck", "장신구, 주얼리", "Sie entwirft Schmuck aus Silber.", "그녀는 은으로 장신구를 디자인한다."],
   // 재료
   ["das Material", "재료", "Welches Material verwendest du?", "어떤 재료를 써?"],
-  ["der Ton", "점토, 흙; 음색", "Der Ton muss gut geknetet werden.", "점토는 잘 반죽해야 한다."],
+  ["der Ton", "점토, 흙; 소리, 음색", "Der Ton muss gut geknetet werden.", "점토는 잘 반죽해야 한다."],
   ["das Porzellan", "자기, 도자기", "Porzellan ist feiner als Steingut.", "자기는 도기보다 섬세하다."],
   ["die Glasur", "유약", "Die Glasur wird beim Brennen glänzend.", "유약은 소성하면 윤이 난다."],
   ["die Leinwand", "캔버스", "Ich male mit Acryl auf Leinwand.", "나는 캔버스에 아크릴로 그린다."],

@@ -55,7 +55,7 @@ VOCAB_MORE.A2 = [
   ["la monnaie", "잔돈", "Vous avez de la monnaie ?", "잔돈 있으세요?"],
   ["coûter", "값이 ~이다", "Ça coûte combien ?", "이거 얼마예요?"],
   ["dépenser", "(돈을) 쓰다", "J'ai trop dépensé ce mois-ci.", "이번 달에 돈을 너무 많이 썼다."],
-  ["rendre", "돌려주다", "Je te rends ton livre demain.", "내일 책 돌려줄게."],
+  ["rendre", "돌려주다; ~하게 만들다", "Je te rends ton livre demain.", "내일 책 돌려줄게."],
   ["le cadeau d'anniversaire", "생일 선물", "C'est un cadeau d'anniversaire pour ma sœur.", "언니 생일 선물이에요."],
   // 집·생활
   ["le loyer", "월세", "Le loyer est cher à Paris.", "파리는 월세가 비싸다."],
@@ -151,7 +151,7 @@ VOCAB_MORE.A2 = [
   ["le cours", "수업", "J'ai cours de dessin le mardi.", "화요일에 드로잉 수업이 있다."],
   ["l'examen (m)", "시험", "J'ai réussi mon examen !", "시험에 붙었어!"],
   ["les devoirs (m)", "숙제", "Tu as fini tes devoirs ?", "숙제 다 했어?"],
-  ["la note", "점수, 메모", "J'ai eu une bonne note.", "좋은 점수를 받았다."],
+  ["la note", "점수, 메모; 음", "J'ai eu une bonne note.", "좋은 점수를 받았다."],
   ["le diplôme", "학위, 졸업장", "Elle a un diplôme en design.", "그녀는 디자인 학위가 있다."],
   ["l'emploi (m)", "일자리", "Il cherche un emploi.", "그는 일자리를 찾고 있다."],
   ["le CV", "이력서", "J'ai envoyé mon CV à trois galeries.", "갤러리 세 곳에 이력서를 보냈다."],

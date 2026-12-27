@@ -773,7 +773,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["limitált kiadás", "한정판", "A limitált kiadású cipőért egész éjjel sorban álltak.", "한정판 신발을 사려고 밤새 줄을 섰다."],
   ["kézzel készült", "수제의", "Kézzel készült kerámiát vettem ajándékba.", "선물로 수제 도자기를 샀다."],
   ["egyedi", "독특한, 맞춤의", "Egyedi tervezésű ékszereket árulnak.", "그곳은 독자적으로 디자인한 장신구를 판다."],
-  ["eredeti", "진품의, 원래의", "Ez eredeti bőr, nem műbőr.", "이건 진짜 가죽이지 인조 가죽이 아니다."],
+  ["eredeti", "진품의, 원래의; 원작", "Ez eredeti bőr, nem műbőr.", "이건 진짜 가죽이지 인조 가죽이 아니다."],
   ["vásárlási láz", "쇼핑 열풍", "Karácsony előtt elkapja az embereket a vásárlási láz.", "크리스마스 전에는 사람들이 쇼핑 열기에 휩싸인다."],
   ["shoppingol", "쇼핑하다(구어)", "Szombaton a barátnőimmel shoppingolok.", "토요일에 친구들이랑 쇼핑해."],
   ["árösszehasonlítás", "가격 비교", "Vásárlás előtt mindig végzek árösszehasonlítást.", "사기 전에 늘 가격 비교를 한다."],

@@ -300,7 +300,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["la notation", "신용 등급", "L'agence a dégradé la notation du pays.", "신용평가사가 그 나라의 등급을 하향했다."],
   // 기업·회계·노동
   ["le bénéfice net", "순이익", "Le bénéfice net est en recul.", "순이익이 감소했다."],
-  ["la marge", "마진, 여유", "Les marges se réduisent.", "마진이 줄어들고 있다."],
+  ["la marge", "여백; 여유; 마진", "Les marges se réduisent.", "마진이 줄어들고 있다."],
   ["le bilan comptable", "대차대조표", "Le bilan comptable sera publié en avril.", "대차대조표는 4월에 공개된다."],
   ["l'exercice (m)", "회계 연도, 연습", "L'exercice 2026 s'annonce positif.", "2026 회계 연도는 긍정적일 전망이다."],
   ["l'amortissement (m)", "감가상각, 상환", "L'amortissement des machines s'étale sur dix ans.", "기계의 감가상각은 10년에 걸쳐 이루어진다."],

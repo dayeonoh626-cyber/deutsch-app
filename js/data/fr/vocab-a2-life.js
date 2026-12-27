@@ -48,7 +48,7 @@ l'érable (m)|단풍나무|En automne, l'érable devient rouge.|가을에 단풍
 le toboggan|미끄럼틀|Les enfants font du toboggan.|아이들이 미끄럼틀을 타요.
 la balançoire|그네|Il y a deux balançoires dans le parc.|공원에 그네가 두 개 있어요.
 le bac à sable|모래밭 (놀이터)|L'enfant joue dans le bac à sable.|아이가 모래밭에서 놀아요.
-la couche|기저귀|Il faut changer la couche.|기저귀를 갈아야 해요.
+la couche|층, 겹; 기저귀|Il faut changer la couche.|기저귀를 갈아야 해요.
 le biberon|젖병|Le biberon est encore chaud.|젖병이 아직 따뜻해요.
 la bulle de savon|비눗방울|Les enfants font des bulles de savon.|아이들이 비눗방울을 불어요.
 le cache-cache|숨바꼭질|On joue à cache-cache !|숨바꼭질하자!

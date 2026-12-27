@@ -812,7 +812,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["la marca blanca", "PB 상품(자체 브랜드)", "Los productos de marca blanca son más baratos.", "자체 브랜드 상품이 더 싸요."],
   ["la marca de lujo", "명품 브랜드", "Trabaja en una tienda de una marca de lujo.", "명품 브랜드 매장에서 일해요."],
   ["la imitación", "모조품", "No es de oro, es una imitación.", "금이 아니라 모조품이에요."],
-  ["original", "정품의; 독창적인", "¿Seguro que el bolso es original?", "그 가방 정품 맞아?"],
+  ["original", "원래의; 정품의; 독창적인", "¿Seguro que el bolso es original?", "그 가방 정품 맞아?"],
   ["auténtico", "진짜의", "Es cuero auténtico, por eso es tan caro.", "진짜 가죽이라서 그렇게 비싼 거예요."],
   ["salir a cuenta", "이득이다, 남는 장사다", "Comprar el pack grande sale más a cuenta.", "큰 묶음으로 사는 게 더 이득이에요."],
   ["merecer la pena", "~할 만한 가치가 있다", "Es caro, pero merece la pena.", "비싸지만 그만한 가치가 있어요."],

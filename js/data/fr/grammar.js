@@ -82,7 +82,7 @@ window.GRAMMAR = [
       { h: "예/아니요 질문 세 가지", p: ["같은 질문을 세 가지로 말할 수 있어요. 말할 때는 ①, 격식 있게는 ③을 써요."],
         table: { head: ["방법", "예"], rows: [["① 억양만 올리기", "Tu parles français ?"], ["② Est-ce que + 문장", "Est-ce que tu parles français ?"], ["③ 동사-주어 도치", "Parles-tu français ?"]] },
         tip: "도치할 때 동사가 모음으로 끝나고 il/elle이 오면 <b>-t-</b>를 넣어요: Parle<b>-t-</b>il français ?" },
-      { h: "의문사", table: { head: ["의문사", "뜻"], rows: [["où", "어디"], ["quand", "언제"], ["comment", "어떻게"], ["pourquoi", "왜 (대답: parce que)"], ["qui", "누구"], ["combien", "얼마나"], ["que / qu'est-ce que", "무엇"], ["quel / quelle / quels / quelles", "어떤 (명사에 일치)"]] },
+      { h: "의문사", table: { head: ["의문사", "뜻"], rows: [["où", "어디"], ["quand", "언제; ~할 때"], ["comment", "어떻게"], ["pourquoi", "왜 (대답: parce que)"], ["qui", "누구"], ["combien", "얼마나"], ["que / qu'est-ce que", "무엇"], ["quel / quelle / quels / quelles", "어떤 (명사에 일치)"]] },
         examples: [["Où est la gare ?", "역이 어디예요?"], ["Quelle heure est-il ?", "몇 시예요?"], ["Qu'est-ce que tu fais ?", "뭐 해?"]] },
     ],
     exercises: [

@@ -383,7 +383,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["osztálykirándulás", "반 소풍, 수학여행", "Májusban osztálykirándulásra megyünk.", "5월에 반 소풍을 간다."],
   ["ötös", "5점(헝가리 최고 성적)", "Ötöst kaptam a dolgozatra!", "시험에서 5점 받았어!"],
   ["egyes", "1점(헝가리 낙제 점수)", "Egyest kapott, mert nem tanult.", "공부를 안 해서 낙제점을 받았다."],
-  ["felel", "(수업 중) 구술 평가를 받다", "Ma engem hívtak ki felelni.", "오늘 내가 불려 나가서 구술 평가를 받았어."],
+  ["felel", "대답하다; (수업 중) 구술 평가를 받다", "Ma engem hívtak ki felelni.", "오늘 내가 불려 나가서 구술 평가를 받았어."],
   ["puskázik", "커닝하다", "Aki puskázik, egyest kap.", "커닝하면 낙제점이다."],
   ["súg", "속삭여 알려 주다", "Ne súgj neki, hadd gondolkodjon!", "알려 주지 마, 스스로 생각하게 둬!"],
   ["feladatlap", "문제지, 활동지", "Töltsétek ki a feladatlapot!", "문제지를 풀어라!"],

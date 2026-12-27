@@ -219,7 +219,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   // 일상 동작
   ["encontrar", "발견하다, 찾아내다", "No encuentro el móvil.", "휴대폰을 못 찾겠어요."],
   ["traer", "가져오다", "¿Me traes un vaso de agua?", "물 한 잔 가져다줄래?"],
-  ["dejar", "두고 가다; 허락하다", "Deja la bolsa aquí.", "가방은 여기 둬."],
+  ["dejar", "두고 가다; 허락하다; 그만두다", "Deja la bolsa aquí.", "가방은 여기 둬."],
   ["recibir", "받다", "Recibo muchos mensajes.", "나는 메시지를 많이 받아요."],
   ["enviar", "보내다", "Envío una carta a mi abuela.", "할머니께 편지를 보내요."],
   ["creer", "믿다; 생각하다", "Creo que sí.", "그런 것 같아요."],

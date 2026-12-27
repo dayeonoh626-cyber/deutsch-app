@@ -200,7 +200,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["l'Union européenne (f)", "유럽 연합(EU)", "L'Union européenne compte vingt-sept membres.", "EU 회원국은 27개국이다."],
   ["la frontière", "국경", "Les contrôles à la frontière ont été renforcés.", "국경 검문이 강화됐다."],
   ["le cessez-le-feu", "휴전", "Un cessez-le-feu est entré en vigueur à minuit.", "자정부터 휴전이 발효됐다."],
-  ["l'accord (m)", "협정, 합의", "Les deux pays ont conclu un accord commercial.", "두 나라가 무역 협정을 맺었다."],
+  ["l'accord (m)", "협정, 합의; 화음", "Les deux pays ont conclu un accord commercial.", "두 나라가 무역 협정을 맺었다."],
   ["les sanctions (f)", "제재", "L'UE a adopté de nouvelles sanctions économiques.", "EU가 새 경제 제재를 채택했다."],
   ["le discours", "연설", "Son discours a été salué par l'opposition.", "그의 연설은 야당의 호평을 받았다."],
   ["la fonction publique", "공직, 공무원 조직", "Elle a passé un concours de la fonction publique.", "그녀는 공무원 시험에 합격했다."],

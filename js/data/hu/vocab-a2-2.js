@@ -23,7 +23,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["mondat", "문장", "Írj egy mondatot!", "문장을 하나 써 봐!"],
   ["kérdés", "질문", "Van kérdésed?", "질문 있어?"],
   ["válasz", "대답", "Nem tudom a választ.", "답을 모르겠어."],
-  ["hiba", "실수, 오류", "Ebben a mondatban van egy hiba.", "이 문장에 실수가 하나 있다."],
+  ["hiba", "실수, 오류; 고장", "Ebben a mondatban van egy hiba.", "이 문장에 실수가 하나 있다."],
   ["gyakorol", "연습하다", "Minden nap gyakorolok.", "매일 연습한다."],
   ["ismétel", "반복하다", "Kérem, ismételje meg!", "다시 한 번 말씀해 주세요!"],
   ["jelent", "뜻하다", "Mit jelent az, hogy „szia”?", "'szia'가 무슨 뜻이야?"],

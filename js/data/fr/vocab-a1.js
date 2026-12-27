@@ -284,7 +284,7 @@ VOCAB_MORE.A1 = [
   ["loin de", "~에서 먼", "C'est loin d'ici ?", "여기서 멀어요?"],
   ["combien", "얼마나, 몇", "C'est combien ?", "얼마예요?"],
   ["où", "어디", "Où sont les toilettes ?", "화장실이 어디예요?"],
-  ["quand", "언제", "Quand est-ce que tu pars ?", "언제 떠나?"],
+  ["quand", "언제; ~할 때", "Quand est-ce que tu pars ?", "언제 떠나?"],
   ["comment", "어떻게", "Comment ça va ?", "어떻게 지내?"],
   ["pourquoi", "왜", "Pourquoi tu ris ?", "왜 웃어?"],
   ["qui", "누구", "Qui est-ce ?", "누구예요?"],

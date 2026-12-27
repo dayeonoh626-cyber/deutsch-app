@@ -255,7 +255,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["carré / carrée", "네모난", "J'ai une boîte carrée.", "나는 네모난 상자가 있다."],
   ["premier / première", "첫 번째의", "C'est mon premier jour.", "오늘이 내 첫날이다."],
   ["autre", "다른", "Je voudrais une autre tasse.", "다른 컵을 주세요."],
-  ["même", "같은", "On a le même sac !", "우리 가방이 같네!"],
+  ["même", "같은; ~조차", "On a le même sac !", "우리 가방이 같네!"],
   ["tout / toute", "모든", "Toute la famille est là.", "온 가족이 여기 있다."],
   // 부사·의문사·전치사
   ["assez", "충분히, 꽤", "J'ai assez mangé.", "나는 충분히 먹었다."],

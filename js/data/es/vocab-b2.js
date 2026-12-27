@@ -633,7 +633,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la columna", "칼럼; 기둥", "Su columna es la más leída del periódico.", "그의 칼럼이 그 신문에서 가장 많이 읽혀요."],
   ["el columnista", "칼럼니스트", "Varios columnistas criticaron la decisión.", "여러 칼럼니스트가 그 결정을 비판했어요."],
   ["el editorial", "사설", "El editorial de hoy pide la dimisión del ministro.", "오늘 사설은 장관의 사퇴를 요구해요."],
-  ["la crónica", "현장 기사, 르포", "Envió una crónica desde la frontera.", "그는 국경에서 현장 기사를 보냈어요."],
+  ["la crónica", "연대기, 기록; 현장 기사", "Envió una crónica desde la frontera.", "그는 국경에서 현장 기사를 보냈어요."],
   ["el reportaje", "르포, 특집 기사", "Hicieron un reportaje sobre la España vaciada.", "인구가 빠져나간 스페인 농촌에 관한 특집 기사를 냈어요."],
   ["el corresponsal", "특파원", "Es corresponsal en Pekín desde hace diez años.", "그는 10년째 베이징 특파원이에요."],
   ["el enviado especial", "특파원(현장 파견 기자)", "Nuestra enviada especial nos cuenta la última hora.", "현장에 나가 있는 기자가 최신 소식을 전해 드립니다."],

@@ -202,7 +202,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["sombre", "어두운", "La pièce est un peu sombre.", "방이 좀 어둡다."],
   ["ancien", "오래된; 이전의", "Ils habitent dans un immeuble ancien.", "그들은 오래된 건물에 산다."],
   ["moderne", "현대적인", "Le musée est très moderne.", "그 박물관은 아주 현대적이다."],
-  ["original", "독창적인", "Ton idée est très originale.", "네 아이디어 아주 독창적이다."],
+  ["original", "독창적인; 원래의", "Ton idée est très originale.", "네 아이디어 아주 독창적이다."],
   ["banal", "평범한, 진부한", "C'est une histoire assez banale.", "꽤 흔한 이야기다."],
   ["rare", "드문", "Ce timbre est très rare.", "이 우표는 아주 희귀하다."],
   ["fréquent", "잦은", "Les orages sont fréquents en été.", "여름엔 뇌우가 잦다."],

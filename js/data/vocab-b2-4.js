@@ -219,7 +219,7 @@
   ["die Tarifzone", "요금 구역", "Der Flughafen liegt schon in einer anderen Tarifzone.", "공항은 이미 다른 요금 구역에 있다."],
   ["das Deutschlandticket", "도이칠란트 티켓(전국 근거리 정기권)", "Mit dem Deutschlandticket fahre ich im ganzen Land Regionalzug.", "도이칠란트 티켓으로 전국 어디서나 지역 열차를 탄다."],
   ["das Abonnement", "정기 구독, 정기권", "Das Abonnement verlängert sich automatisch.", "정기권은 자동으로 연장된다."],
-  ["verspätet", "연착된", "Der Zug kommt voraussichtlich 20 Minuten verspätet an.", "열차가 20분 정도 늦게 도착할 예정이다."],
+  ["verspätet", "연착된, 늦은", "Der Zug kommt voraussichtlich 20 Minuten verspätet an.", "열차가 20분 정도 늦게 도착할 예정이다."],
   ["der Zugausfall", "열차 운행 취소", "Bei einem Zugausfall darf man einen anderen Zug nehmen.", "열차가 취소되면 다른 열차를 타도 된다."],
   ["die Fahrplanänderung", "시간표 변경", "Ab Dezember gilt eine Fahrplanänderung.", "12월부터 시간표가 바뀐다."],
   ["die Streckensperrung", "노선 차단", "Wegen einer Streckensperrung fahren Ersatzbusse.", "노선 차단으로 대체 버스가 다닌다."],

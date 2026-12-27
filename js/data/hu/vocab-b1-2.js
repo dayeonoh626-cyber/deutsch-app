@@ -84,7 +84,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["nyilatkozik", "성명을 내다", "A szóvivő nem nyilatkozott.", "대변인은 입장을 밝히지 않았다."],
   ["állítólag", "듣자 하니, 소문에", "Állítólag holnap sztrájk lesz.", "듣자 하니 내일 파업이래."],
   ["valószínűleg", "아마", "Valószínűleg esni fog.", "아마 비가 올 거야."],
-  ["hamis", "가짜의", "Ez egy hamis hír.", "이건 가짜 뉴스야."],
+  ["hamis", "가짜의; 음이 안 맞는", "Ez egy hamis hír.", "이건 가짜 뉴스야."],
   ["igaz", "사실인, 진실한", "Ez nem igaz!", "그건 사실이 아니야!"],
   // 환경·자연
   ["környezet", "환경, 주변", "Védeni kell a környezetet.", "환경을 보호해야 해."],

@@ -52,7 +52,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["réviser", "복습하다", "Je révise pour l'examen.", "시험 공부(복습) 중이다."],
   ["réussir un examen", "시험에 붙다", "Elle a réussi son examen de conduite.", "그녀는 운전면허 시험에 붙었다."],
   ["rater", "놓치다, 떨어지다", "J'ai raté le bus et l'examen !", "버스도 놓치고 시험도 떨어졌어!"],
-  ["la note", "점수, 메모", "J'ai eu une bonne note en français.", "프랑스어에서 좋은 점수를 받았다."],
+  ["la note", "점수, 메모; 음", "J'ai eu une bonne note en français.", "프랑스어에서 좋은 점수를 받았다."],
   ["le mémoire", "논문", "J'écris mon mémoire sur Matisse.", "마티스에 관한 논문을 쓰고 있다."],
   ["la conférence", "강연, 학회", "Il y a une conférence sur l'art moderne.", "현대미술 강연이 있다."],
   ["l'exposé (m)", "발표", "Je fais un exposé sur Rodin.", "로댕에 대해 발표한다."],
@@ -67,7 +67,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["l'explication (f)", "설명", "Merci pour ton explication.", "설명해 줘서 고마워."],
   ["la bibliothèque", "도서관", "Je travaille à la bibliothèque le samedi.", "토요일엔 도서관에서 공부한다."],
   ["emprunter", "빌리다", "J'ai emprunté trois livres.", "책 세 권을 빌렸다."],
-  ["rendre", "돌려주다", "Je dois rendre ces livres demain.", "이 책들을 내일 반납해야 한다."],
+  ["rendre", "돌려주다; ~하게 만들다", "Je dois rendre ces livres demain.", "이 책들을 내일 반납해야 한다."],
   // 사회·뉴스
   ["la société", "사회, 회사", "La société change vite.", "사회가 빨리 변한다."],
   ["le gouvernement", "정부", "Le gouvernement a annoncé de nouvelles mesures.", "정부가 새 조치를 발표했다."],

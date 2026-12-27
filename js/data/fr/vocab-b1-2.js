@@ -191,7 +191,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["avoir l'habitude de", "~하는 습관이 있다", "J'ai l'habitude de me lever tôt.", "일찍 일어나는 게 습관이다."],
   ["faire attention", "조심하다", "Fais attention à la marche.", "계단 조심해."],
   ["se mettre à", "~하기 시작하다", "Il s'est mis à pleuvoir.", "비가 오기 시작했다."],
-  ["manquer", "그립다, 부족하다", "Tu me manques.", "네가 보고 싶어."],
+  ["manquer", "그립다, 부족하다; 놓치다", "Tu me manques.", "네가 보고 싶어."],
   ["valoir la peine", "~할 가치가 있다", "Ce musée vaut la peine.", "이 미술관은 가 볼 만하다."],
   // 형용사·부사·연결어
   ["actuel / actuelle", "현재의", "La situation actuelle est difficile.", "현재 상황은 어렵다."],

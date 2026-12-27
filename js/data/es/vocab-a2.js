@@ -415,7 +415,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["el campeonato", "선수권 대회", "Ganamos el campeonato.", "우리가 선수권 대회에서 우승했어요."],
   ["la competición", "대회, 경기", "Mañana tengo una competición.", "내일 대회가 있어요."],
   ["el gol", "골", "¡Qué gol tan bonito!", "정말 멋진 골이다!"],
-  ["marcar", "(골을) 넣다; (번호를) 누르다", "Marcó dos goles en el partido.", "그는 경기에서 두 골을 넣었어요."],
+  ["marcar", "표시하다; (골을) 넣다; (번호를) 누르다", "Marcó dos goles en el partido.", "그는 경기에서 두 골을 넣었어요."],
   ["el árbitro", "심판", "El árbitro pitó el final.", "심판이 경기 종료 휘슬을 불었어요."],
   ["el estadio", "경기장", "El estadio está lleno.", "경기장이 꽉 찼어요."],
   ["la pista", "코트, 트랙", "Reservamos la pista de tenis.", "테니스 코트를 예약했어요."],

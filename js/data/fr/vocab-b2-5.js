@@ -325,7 +325,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["exploiter", "활용하다; 착취하다", "Il faut mieux exploiter les données dont on dispose.", "가진 데이터를 더 잘 활용해야 한다."],
   ["faciliter", "쉽게 하다", "Cette application facilite les démarches administratives.", "이 앱은 행정 절차를 쉽게 해 준다."],
   ["financer", "자금을 대다", "Le projet est financé par la région.", "그 사업은 지역 정부가 자금을 댄다."],
-  ["fixer", "정하다; 고정하다", "On a fixé la date de la réunion au 12.", "회의 날짜를 12일로 정했다."],
+  ["fixer", "정하다; 고정하다; 응시하다", "On a fixé la date de la réunion au 12.", "회의 날짜를 12일로 정했다."],
   ["fonder", "설립하다; 근거를 두다", "Elle a fondé son association en 2010.", "그녀는 2010년에 단체를 설립했다."],
   ["garantir", "보장하다", "Le contrat garantit un salaire minimum.", "계약서는 최저 임금을 보장한다."],
   ["ignorer", "모르다; 무시하다", "J'ignorais que tu parlais japonais.", "네가 일본어를 하는 줄 몰랐어."],

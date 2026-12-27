@@ -328,7 +328,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["salir", "나가다, 외출하다", "Salgo de casa a las ocho.", "여덟 시에 집을 나서요."],
   ["entrar", "들어가다", "Entramos en el museo.", "박물관에 들어가요."],
   ["llegar", "도착하다", "El tren llega a las tres.", "기차는 세 시에 도착해요."],
-  ["volver", "돌아오다", "Vuelvo a casa tarde.", "늦게 집에 돌아와요."],
+  ["volver", "돌아오다; 다시 ~하다", "Vuelvo a casa tarde.", "늦게 집에 돌아와요."],
   ["dormir", "자다", "Duermo ocho horas.", "여덟 시간 자요."],
   ["levantarse", "일어나다", "Me levanto a las siete.", "일곱 시에 일어나요."],
   ["necesitar", "필요하다", "Necesito ayuda.", "도움이 필요해요."],

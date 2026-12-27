@@ -176,7 +176,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["le tricot", "뜨개질", "Ma tante fait du tricot le soir.", "이모는 저녁에 뜨개질을 해요."],
   ["les échecs (m)", "체스", "On joue aux échecs ?", "체스 둘래?"],
   ["le jeu de société", "보드게임", "On a joué à un jeu de société.", "보드게임을 했어요."],
-  ["marquer", "(골을) 넣다", "Elle a marqué deux buts.", "그녀가 두 골을 넣었어요."],
+  ["marquer", "표시하다; (골을) 넣다", "Elle a marqué deux buts.", "그녀가 두 골을 넣었어요."],
   ["sportif", "운동을 좋아하는", "Ma sœur est très sportive.", "언니는 운동을 아주 좋아해요."],
   // 여가·문화 나들이
   ["la séance", "(영화) 상영 회차", "La séance de vingt heures est complète.", "8시 상영은 매진이에요."],
