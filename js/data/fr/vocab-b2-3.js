@@ -20,7 +20,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la cotisation", "(사회보험) 분담금, 회비", "Les cotisations sont prélevées sur le salaire.", "분담금은 급여에서 공제된다."],
   ["la formation continue", "직무 재교육, 평생 교육", "L'entreprise finance la formation continue.", "회사가 직무 재교육 비용을 댄다."],
   ["l'alternance (f)", "일·학습 병행 과정", "Elle prépare son diplôme en alternance.", "그녀는 일·학습 병행으로 학위를 준비한다."],
-  ["le cadre", "관리직, 간부", "Les cadres ont souvent des horaires longs.", "관리직은 근무 시간이 긴 경우가 많다."],
+  ["le cadre", "액자, 틀; 관리직, 간부", "Les cadres ont souvent des horaires longs.", "관리직은 근무 시간이 긴 경우가 많다."],
   ["le collaborateur / la collaboratrice", "동료, 함께 일하는 사람", "Je vous présente ma nouvelle collaboratrice.", "제 새 동료를 소개합니다."],
   ["le supérieur hiérarchique", "직속 상사", "Parlez-en d'abord à votre supérieur hiérarchique.", "먼저 직속 상사와 이야기하세요."],
   ["l'organigramme (m)", "조직도", "L'organigramme a changé après la fusion.", "합병 후 조직도가 바뀌었다."],

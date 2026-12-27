@@ -13,7 +13,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["l'offre d'emploi (f)", "구인 공고", "J'ai vu une offre d'emploi intéressante.", "흥미로운 구인 공고를 봤어요."],
   ["la profession", "직업, 전문직", "Quelle est votre profession ?", "직업이 무엇인가요?"],
   ["la PME", "중소기업", "Je préfère travailler dans une PME.", "저는 중소기업에서 일하는 게 더 좋아요."],
-  ["le cadre", "관리직, 간부", "Les cadres travaillent souvent tard.", "관리직은 자주 늦게까지 일해요."],
+  ["le cadre", "액자, 틀; 관리직, 간부", "Les cadres travaillent souvent tard.", "관리직은 자주 늦게까지 일해요."],
   ["l'ouvrier (m)", "노동자, 공장 직원", "Les ouvriers commencent à six heures.", "노동자들은 6시에 일을 시작해요."],
   ["le travailleur indépendant", "자영업자, 프리랜서", "Comme travailleur indépendant, je choisis mes horaires.", "프리랜서라서 근무 시간을 직접 정해요."],
   ["télétravailler", "재택근무하다", "Beaucoup de gens télétravaillent depuis 2020.", "2020년부터 많은 사람이 재택근무를 해요."],

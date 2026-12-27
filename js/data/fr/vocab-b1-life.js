@@ -7,7 +7,7 @@ le satellite|위성|Le satellite tourne autour de la Terre.|위성이 지구 주
 le typhon|태풍|Le typhon arrive demain.|태풍이 내일 도착해요.
 l'oxygène (m)|산소|En haute montagne, il y a moins d'oxygène.|높은 산에는 산소가 적어요.
 l'hydrogène (m)|수소|L'hydrogène est très léger.|수소는 아주 가벼워요.
-le point|마침표|On met un point à la fin de la phrase.|문장 끝에 마침표를 찍어요.
+le point|점, 요점; 마침표|On met un point à la fin de la phrase.|문장 끝에 마침표를 찍어요.
 la virgule|쉼표|Il manque une virgule ici.|여기에 쉼표가 빠졌어요.
 le point d'interrogation|물음표|N'oublie pas le point d'interrogation.|물음표를 잊지 마세요.
 le point d'exclamation|느낌표|Il y a trop de points d'exclamation.|느낌표가 너무 많아요.

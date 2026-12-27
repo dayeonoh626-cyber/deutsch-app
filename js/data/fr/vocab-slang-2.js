@@ -36,7 +36,7 @@ VOCAB_MORE.SLANG = (VOCAB_MORE.SLANG || []).concat([
   ["canon", "끝내주게 멋진", "Elle est canon, ta robe.", "네 원피스 끝내준다."],
   ["dingue", "미친, 대단한", "C’est dingue !", "미쳤다!"],
   ["perché", "4차원인", "Il est un peu perché.", "걔 좀 4차원이야."],
-  ["lourd", "눈치 없이 부담스러운", "T’es lourd, là.", "너 지금 좀 부담스러워."],
+  ["lourd", "무거운; 눈치 없이 부담스러운", "T’es lourd, là.", "너 지금 좀 부담스러워."],
   ["radin", "짠돌이인", "Il est trop radin.", "걔 너무 짠돌이야."],
   ["un truc", "거시기, 그것", "C’est quoi, ce truc ?", "이게 뭐야?"],
   ["un machin", "거시기, 물건", "Passe-moi le machin, là.", "저기 그거 좀 줘."],

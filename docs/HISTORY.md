@@ -339,3 +339,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - v443: 눌러 본 문장의 단어 뜻: 옆말을 보고 고르기(la mañana/mañana, der Morgen/morgen, fangen … an), 프랑스어·러시아어·아랍어 엉뚱한 뜻 고침. вкус(맛), акцент(억양), Viertel(동네) 뜻 보탬.
 - v444: 읽기 글 79편(541문장)을 6개 언어에서 모두 눌러 단어 뜻을 모으고, 글과 글자가 안 맞는 뜻을 골라 고침(아랍어·스페인어·헝가리어·러시아어). scheinen(~인 것 같다) 뜻 보탬.
 - v445: 중국어·일본어 읽기 글(541문장씩)의 단어 뜻 검사. 앞뒤 말에 따라 가리는 규칙 HINT_SKIP(js/app.js) 추가, 只要·只有·只是가 제대로 나옴.
+- v446: 회화 전체(언어마다 약 3,000문장)의 단어 뜻 검사, 8개 언어에서 엉뚱한 뜻 고침(de Beste, fr bois·reste·gare, ar أهلًا·أم·الغاز, zh 美娜·拿铁·面, ja 額·違います 등). 빠진 뜻 보탬: 土(흙), le cadre(액자), le point(점, 요점), lourd(무거운), مادة(재료), пара(두어 개).
