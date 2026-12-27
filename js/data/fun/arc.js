@@ -98,7 +98,7 @@ window.FUN_VOCAB(`
 ܫܪܪܐ|진실|ܛܒ ܗܘ ܫܪܪܐ. {tav-u shrara}|진실은 좋은 거예요.|shrara
 ܠܠܝܐ|밤|ܫܦܝܪ ܗܘ ܠܠܝܐ. {shappir-u lelya}|밤이 아름다워요.|lelya
 ܡܚܪ|내일|ܬܐ ܡܚܪ! {ta mhar}|내일 와!|mhar
-ܡܢ|누구|ܡܢ ܟܬܒܗ؟ {man katbeh}|누가 그것을 썼어요?|man
+ܡܢ|누구, ~에서|ܡܢ ܟܬܒܗ؟ {man katbeh}|누가 그것을 썼어요?|man
 ܐܪܒܥܐ|넷|ܐܝܬ ܠܝ ܐܪܒܥܐ ܟܬ̈ܒܐ. {it li arb'a ktave}|책이 네 권 있어요.|arb'a
 ܚܡܫܐ|다섯|ܐܝܬ ܠܝ ܚܡܫܐ ܟܬ̈ܒܐ. {it li hamsha ktave}|책이 다섯 권 있어요.|hamsha
 ܥܣܪܐ|열|ܐܝܬ ܠܝ ܥܣܪܐ ܟܬ̈ܒܐ. {it li 'esra ktave}|책이 열 권 있어요.|'esra

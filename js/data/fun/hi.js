@@ -33,7 +33,7 @@ window.FUN_VOCAB(`
 अरे!|어머, 야!|अरे, तुम यहाँ? {are, tum yahaan}|어머, 네가 여기 웬일이야?|are
 अच्छा अच्छा|아 그렇구나|अच्छा अच्छा, समझ गई। {achchha achchha, samajh gaee}|아 그렇구나, 알겠어.|achchha achchha
 चलो|가자|चलो, चाय पीते हैं। {chalo, chai peete hain}|가자, 차 마시자.|chalo
-बस|그만, 됐어요|बस, शुक्रिया! {bas, shukriya}|됐어요, 고마워요!|bas
+बस|그만, 됐어요, 그냥|बस, शुक्रिया! {bas, shukriya}|됐어요, 고마워요!|bas
 क्या बात है!|대단한데!|वाह, क्या बात है! {vaah, kya baat hai}|와, 대단한데!|kya baat hai
 टाइम पास|시간 때우기|यह बस टाइम पास है। {yah bas taaim paas hai}|이건 그냥 시간 때우기야.|taaim paas
 कोई बात नहीं|괜찮아요, 별거 아니에요|कोई बात नहीं, यार। {koi baat naheen, yaar}|괜찮아, 친구야.|koi baat naheen
@@ -132,7 +132,7 @@ window.FUN_VOCAB(`
 संगीत|음악|मैं संगीत सुनती हूँ। {main sangeet sunti hoon}|저는 음악을 들어요.|sangeet
 प्यार|사랑|प्यार सुंदर है। {pyaar sundar hai}|사랑은 아름다워요.|pyaar
 क्यों|왜|आप क्यों हँस रहे हैं? {aap kyon hans rahe hain}|왜 웃어요?|kyon
-कौन|누구|आप कौन हैं? {aap kaun hain}|누구세요?|kaun
+कौन|누구, 어느|आप कौन हैं? {aap kaun hain}|누구세요?|kaun
 कब|언제|आप कब जा रहे हैं? {aap kab ja rahe hain}|언제 가요?|kab
 परिवार|가족|यह मेरा परिवार है। {yah mera parivaar hai}|우리 가족이에요.|parivaar
 औरत|여자|औरत किताब पढ़ती है। {aurat kitaab padhti hai}|여자가 책을 읽어요.|aurat
@@ -175,7 +175,7 @@ window.FUN_VOCAB(`
 गर्मी का मौसम|여름|गर्मी का मौसम गरम है। {garmi ka mausam garam hai}|여름은 더워요.|garmi ka mausam
 सर्दी का मौसम|겨울|सर्दी का मौसम ठंडा है। {sardi ka mausam thanda hai}|겨울은 추워요.|sardi ka mausam
 बादल|구름|बादल सफ़ेद है। {baadal safed hai}|구름이 하얘요.|baadal
-कल|어제|कल मैंने फ़िल्म देखी। {kal mainne film dekhi}|저는 어제 영화를 봤어요.|kal
+कल|어제, 내일|कल मैंने फ़िल्म देखी। {kal mainne film dekhi}|저는 어제 영화를 봤어요.|kal
 खुश|기쁜, 행복한|मैं खुश हूँ। {main khush hoon}|저는 행복해요.|khush
 उदास|슬픈|तुम उदास क्यों हो? {tum udaas kyon ho}|왜 슬퍼요?|udaas
 तेज़|빠른|रेलगाड़ी तेज़ है। {relgaari tez hai}|기차가 빨라요.|tez

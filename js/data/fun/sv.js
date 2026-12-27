@@ -259,7 +259,7 @@ hög|높은|ett högt berg|높은 산
 ren|깨끗한|Rummet är rent.|방이 깨끗해요.
 öppna|열다|Öppna dörren, tack.|문을 여세요.
 sitta|앉다|Sitt här!|여기 앉으세요.
-gå|걷다|Gå långsamt.|천천히 걸으세요.
+gå|걷다, 가다|Gå långsamt.|천천히 걸으세요.
 paraplyet|우산|Jag har ett paraply.|저는 우산이 있어요.
 sången|노래|en vacker sång|아름다운 노래
 `);

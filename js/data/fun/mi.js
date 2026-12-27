@@ -96,7 +96,7 @@ iti|작은|He whare iti tēnei.|작은 집이에요.
 hou|새로운|He pukapuka hou tēnei.|새 책이에요.
 wera|뜨거운|He wera te wai.|물이 뜨거워요.
 makariri|차가운|He makariri te wai.|물이 차가워요.
-rā|해|Kei te whiti te rā.|해가 빛나요.
+rā|해, 날|Kei te whiti te rā.|해가 빛나요.
 marama|달|He ātaahua te marama.|달이 아름다워요.
 whetū|별|Ka kite au i te whetū.|별이 보여요.
 ua|비|Kei te ua.|비가 와요.
@@ -218,7 +218,7 @@ reta|편지|Kei te tuhi reta au.|저는 편지를 써요.
 Rāhina|월요일|Ka kite i a koe ā te Rāhina!|월요일에 만나요!
 teitei|높은|he maunga teitei|높은 산
 huaki|열다|Huakina te tatau.|문을 여세요.
-noho|앉다|E noho ki konei.|여기 앉으세요.
+noho|앉다, 살다|E noho ki konei.|여기 앉으세요.
 hīkoi|걷다|Kia āta hīkoi.|천천히 걸으세요.
 `);
 window.FUN_TALK(`

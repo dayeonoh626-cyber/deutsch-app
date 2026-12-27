@@ -102,7 +102,7 @@ em bé|아이|Em bé đang ngủ.|아이가 자요.
 tên|이름|Tên tôi là Mina.|제 이름은 미나예요.
 người|사람|Cô ấy là người tốt.|좋은 사람이에요.
 bốn|넷|bốn người bạn|친구 네 명
-năm|다섯|năm người bạn|친구 다섯 명
+năm|다섯, 해|năm người bạn|친구 다섯 명
 mười|열|mười người bạn|친구 열 명
 đỏ|빨간|bông hoa đỏ|빨간 꽃
 xanh dương|파란|bầu trời xanh dương|파란 하늘

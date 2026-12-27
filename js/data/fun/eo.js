@@ -131,7 +131,7 @@ vestoj|옷|La vestoj estas novaj.|옷이 새것이에요.
 muziko|음악|Mi aŭskultas muzikon.|저는 음악을 들어요.
 amo|사랑|Amo estas bela.|사랑은 아름다워요.
 kial|왜|Kial vi ridas?|왜 웃어요?
-kiu|누구|Kiu vi estas?|누구세요?
+kiu|누구, 어느|Kiu vi estas?|누구세요?
 kiam|언제|Kiam vi iras?|언제 가요?
 familio|가족|Jen mia familio.|우리 가족이에요.
 viro|남자|La viro laboras.|남자가 일해요.

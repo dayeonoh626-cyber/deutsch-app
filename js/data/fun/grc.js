@@ -156,7 +156,7 @@ window.FUN_VOCAB(`
 ὄνειρος|꿈|Ὁ ὄνειρος καλός ἐστιν. {ho oneiros kalos estin}|꿈이 아름다워요.|oneiros
 εἰρήνη|평화|Εἰρήνην βούλομαι. {eirenen boulomai}|평화를 원해요.|eirene
 πούς|발|Ἀλγῶ τὸν πόδα. {algo ton poda}|발이 아파요.|pous
-μένω|기다리다|Μεῖνον, παρακαλῶ. {meinon, parakalo}|기다려 주세요.|meno
+μένω|기다리다, 머무르다|Μεῖνον, παρακαλῶ. {meinon, parakalo}|기다려 주세요.|meno
 ὁμοῦ|함께|Ὁμοῦ βαδίζωμεν! {homou badizomen}|함께 가요!|homou
 # day
 δίφρος|의자|ὁ δίφρος καινός ἐστιν. {ho diphros kainos estin}|의자가 새것이에요.|diphros

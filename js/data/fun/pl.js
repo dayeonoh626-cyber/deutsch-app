@@ -7,7 +7,7 @@ do widzenia|안녕히 계세요|Do widzenia, miłego dnia!|안녕히 계세요, 
 dziękuję|고맙습니다|Dziękuję bardzo!|정말 고맙습니다!
 przepraszam|죄송합니다, 실례합니다|Przepraszam, gdzie jest dworzec?|실례합니다, 역이 어디예요?
 tak|네|Tak, chętnie!|네, 좋아요!
-nie|아니요|Nie, dziękuję.|아니요, 괜찮아요.
+nie|아니요, 안|Nie, dziękuję.|아니요, 괜찮아요.
 ja|나|Ja jestem z Korei.|저는 한국에서 왔어요.
 ty|너|A ty?|너는?
 przyjaciel|친구|To mój przyjaciel.|이쪽은 내 친구예요.
@@ -255,7 +255,7 @@ wysoki|높은|wysoka góra|높은 산
 czysty|깨끗한|Pokój jest czysty.|방이 깨끗해요.
 otworzyć|열다|Proszę otworzyć drzwi.|문을 여세요.
 siadać|앉다|Proszę tu usiąść.|여기 앉으세요.
-iść|걷다|Proszę iść powoli.|천천히 걸으세요.
+iść|걷다, 가다|Proszę iść powoli.|천천히 걸으세요.
 parasol|우산|Mam parasol.|저는 우산이 있어요.
 piosenka|노래|piękna piosenka|아름다운 노래
 `);

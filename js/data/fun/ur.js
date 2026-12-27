@@ -126,7 +126,7 @@ window.FUN_VOCAB(`
 موسیقی|음악|میں موسیقی سنتی ہوں۔ {main mauseeqi sunti hun}|저는 음악을 들어요.|mauseeqi
 محبت|사랑|محبت خوبصورت ہے۔ {muhabbat khubsurat hai}|사랑은 아름다워요.|muhabbat
 کیوں|왜|آپ کیوں ہنس رہے ہیں؟ {aap kyun hans rahe hain}|왜 웃어요?|kyun
-کون|누구|آپ کون ہیں؟ {aap kaun hain}|누구세요?|kaun
+کون|누구, 어느|آپ کون ہیں؟ {aap kaun hain}|누구세요?|kaun
 کب|언제|آپ کب جا رہے ہیں؟ {aap kab ja rahe hain}|언제 가요?|kab
 مرد|남자|مرد کام کرتا ہے۔ {mard kaam karta hai}|남자가 일해요.|mard
 عورت|여자|عورت کتاب پڑھتی ہے۔ {aurat kitaab parhti hai}|여자가 책을 읽어요.|aurat

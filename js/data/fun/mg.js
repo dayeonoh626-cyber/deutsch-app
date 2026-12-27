@@ -220,7 +220,7 @@ avo|높은|tendrombohitra avo|높은 산
 madio|깨끗한|Madio ny efitrano.|방이 깨끗해요.
 manokatra|열다|Mba vohay ny varavarana.|문을 여세요.
 mipetraka|앉다|Mipetraha eto.|여기 앉으세요.
-mandeha|걷다|Mandehana moramora.|천천히 걸으세요.
+mandeha|가다, 걷다|Mandehana moramora.|천천히 걸으세요.
 elo|우산|Manana elo aho.|저는 우산이 있어요.
 `);
 window.FUN_TALK(`

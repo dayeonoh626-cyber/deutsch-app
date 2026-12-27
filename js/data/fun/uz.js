@@ -173,7 +173,7 @@ karavot|침대|Karavot katta.|침대가 커요.
 yoz|여름|Yoz issiq.|여름은 더워요.
 qish|겨울|Qish sovuq.|겨울은 추워요.
 bulut|구름|Bulut oq.|구름이 하얘요.
-kecha|어제|Kecha men film ko'rdim.|저는 어제 영화를 봤어요.
+kecha|어제, 밤|Kecha men film ko'rdim.|저는 어제 영화를 봤어요.
 xafa|슬픈|Nega xafasiz?|왜 슬퍼요?
 tez|빠른|Poyezd tez.|기차가 빨라요.
 sekin|느리게|Toshbaqa sekin yuradi.|거북이가 느리게 걸어요.

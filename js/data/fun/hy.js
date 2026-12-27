@@ -25,7 +25,7 @@ window.FUN_VOCAB(`
 այսօր|오늘|Այսօր արև է։ {aysor arev e}|오늘은 해가 났어요.|aysor
 # slang
 ջան|다정하게 부르는 말|Բարև, Աննա ջան։ {barev, anna jan}|안녕, 안나야!|jan
-լավ|좋아, 그래|Լավ, գնացինք։ {lav, gnatsink}|좋아, 가자!|lav
+լավ|좋아, 그래, 좋은|Լավ, գնացինք։ {lav, gnatsink}|좋아, 가자!|lav
 վայ|어머, 아이고|Վայ, մոռացա։ {vay, moratsa}|아이고, 깜빡했네!|vay
 հա|응|Հա, գիտեմ։ {ha, gitem}|응, 알아.|ha
 իսկապե՞ս|정말?|Իսկապե՞ս։ Չգիտեի։ {iskapes chgitei}|정말? 몰랐어.|iskapes

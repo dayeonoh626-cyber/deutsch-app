@@ -221,7 +221,7 @@ window.FUN_VOCAB(`
 จักรยาน|자전거|นี่จักรยานของฉัน {ni chakkrayan khong chan}|제 자전거예요.|chakkrayan
 จดหมาย|편지|ฉันเขียนจดหมาย {chan khian chotmai}|저는 편지를 써요.|chotmai
 วันจันทร์|월요일|เจอกันวันจันทร์ {choe kan wan chan}|월요일에 만나요!|wan chan
-ถูก|싼|ถูกมาก {thuk mak}|아주 싸요.|thuk
+ถูก|싼, 맞는|ถูกมาก {thuk mak}|아주 싸요.|thuk
 สูง|높은|ภูเขาสูง {phukhao sung}|높은 산|sung
 สะอาด|깨끗한|ห้องสะอาด {hong sa-at}|방이 깨끗해요.|sa-at
 เปิด|열다|ช่วยเปิดประตูหน่อย {chuai poet pratu noi}|문을 여세요.|poet

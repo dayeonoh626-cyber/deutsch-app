@@ -112,7 +112,7 @@ aɣaras|길|Manza aɣaras?|길이 어디예요?
 askka|내일|Ar askka!|내일 봐요!
 iḍ|밤|Iḍ ifulki.|밤이 아름다워요.
 tayri|사랑|Tayri tfulki.|사랑은 아름다워요.
-ma|누구|Ma tgit?|누구세요?
+ma|누구, 무엇|Ma tgit?|누구세요?
 managu|언제|Managu trit?|언제가 좋아요?
 max|왜|Max? Ur ssinɣ.|왜요? 몰라요.
 `);

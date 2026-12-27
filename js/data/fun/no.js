@@ -224,7 +224,7 @@ høy|높은|et høyt fjell|높은 산
 ren|깨끗한|Rommet er rent.|방이 깨끗해요.
 åpne|열다|Åpne døra, takk.|문을 여세요.
 sitte|앉다|Sitt her!|여기 앉으세요.
-gå|걷다|Gå sakte.|천천히 걸으세요.
+gå|걷다, 가다|Gå sakte.|천천히 걸으세요.
 paraplyen|우산|Jeg har en paraply.|저는 우산이 있어요.
 sangen|노래|en vakker sang|아름다운 노래
 `);

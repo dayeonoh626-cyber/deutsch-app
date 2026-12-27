@@ -22,7 +22,7 @@ tatlo|셋|Tatlong araw sa Maynila.|마닐라에서 사흘.
 masarap|맛있는|Ang sarap!|정말 맛있다!
 maganda|아름다운|Ang ganda ng lugar na ito!|정말 아름다운 곳이네요!
 nasaan|어디|Nasaan po ang banyo?|화장실이 어디예요?
-ngayon|오늘|Maaraw ngayon.|오늘은 해가 났어요.
+ngayon|오늘, 지금|Maaraw ngayon.|오늘은 해가 났어요.
 # slang
 astig|멋진, 끝내주는|Astig ng jacket mo!|네 재킷 멋지다!
 lodi|우상, 최고인 사람|Lodi kita!|넌 내 우상이야!

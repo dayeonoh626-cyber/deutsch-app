@@ -130,7 +130,7 @@ window.FUN_VOCAB(`
 μουσική|음악|Ακούω μουσική. {akouo mousiki}|저는 음악을 들어요.|mousiki
 αγάπη|사랑|Η αγάπη είναι όμορφη. {i agapi ine omorfi}|사랑은 아름다워요.|agapi
 γιατί|왜|Γιατί γελάς; {giati gelas}|왜 웃어요?|giati
-ποιος|누구|Ποιος είσαι; {pios ise}|누구세요?|pios
+ποιος|누구, 어느|Ποιος είσαι; {pios ise}|누구세요?|pios
 πότε|언제|Πότε φεύγεις; {pote fevgis}|언제 떠나요?|pote
 οικογένεια|가족|Αυτή είναι η οικογένειά μου. {aftí íne i ikoyéniá mou}|우리 가족이에요.|ikoyénia
 άντρας|남자|Ο άντρας δουλεύει. {o ándras doulévi}|남자가 일해요.|ándras

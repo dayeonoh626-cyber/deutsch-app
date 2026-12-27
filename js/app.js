@@ -2229,7 +2229,43 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     hu: { "nyúltunk": "", "nyúlt": "", "hittünk": "hisz", "hittem": "hisz", "nyúltam": "", "tüntetni": "", "függően": "", ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "", "kések": "késik", "vezető": "", arra: "" },
     ru: { "паром": "", "мере": "", "целом": "", "вини": "", "лечу": "лететь", "родом": "", "пока": "", "раз": "", "раза": "", "буду": "быть", "мою": "мой", "купи": "купить", "душа": "", "души": "", "первым": "", "потому": "", "банки": "банка", "стоит": "", "дома": "" },
   };
-  const HINT_NO = { ht: ["li", "te"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
+  /* 세계 한 바퀴: 강세·성조·점까지 같아야 같은 말로 봐요 (đến ≠ đen, sängen ≠ sången). 고대 그리스어는 억음을 양음으로, 라틴어는 표시를 지우고 */
+  const hintKey = (t) => { const x = String(t).toLowerCase(); return L.code === "la" ? foldDe(x) : L.code === "grc" ? x.normalize("NFD").replace(/\u0300/g, "\u0301").normalize("NFC") : x.normalize("NFC"); };
+  /* 옆말과 붙어 다른 뜻이 되는 말은 가려요: 단어: [앞말, 뒷말, 문장] */
+  const HINT_PAIR = {
+    da: { hvor: [null, /^mange$/, /!/], morgen: [/^i$/], lærer: [null, /^at$/] },
+    no: { hvor: [null, /^mange$/], morgen: [/^i$/], tre: [/^(av|et|grønt)$/], glad: [null, /^i$/] },
+    sv: { morgon: [/^i$/], var: [null, /^(?!är$|ligger$|finns$|bor$|kan$|har$|ska$)/], man: [/^(får|kan|ska|om)$/] },
+    nl: { heet: [/^(hoe|ik|je|hij|zij|ze)$/], weg: [/^is$/] },
+    cy: { llun: [/^d?dydd$/], amser: [/^bob$/] },
+    ca: { porta: [null, /^sort$/], cap: [null, /^de$/] },
+    it: { sei: [/^(chi|dove|tu|ci|mi|come|non|perché)$/, /^(ricc|bell|brav|simpatic|stanc|pront|matt|gentil)/], nuovo: [/^di$/] },
+    pt: { casa: [null, /^de$/], andar: [/^no$/] },
+    is: { morgun: [/^á$/], "úr": [/^(er|eru)$/] },
+    tr: { pazar: [null, /^günü$/], et: [/^kontrol$/], yaz: [/^komut$/], zaman: [/^(ne|her|o)$/] },
+    uz: { kecha: [/^(necha|ikki)$/], gap: [null, /^yo['’ʻ]q$/] },
+    kk: { "үй": [/^ас$/] },
+    mn: { "цаг": [null, /^агаар/], "баяртай": [null, /^байна$/], "гал": [null, /^тогоо/] },
+    he: { "שבעה": [/^אני$/], "ישן": [/^(הילד|החתול)$/], "ספר": [/^ל?בית$/] },
+    ur: { "ہوا": [/^تھکا$/] },
+    fa: { "کند": [/^(می|نمی)$/], "دوست": [null, /^دار/], "گوش": [null, /^(می|بده|کن)/], "راه": [null, /^(برو|می)/], "تخت": [null, /^جمشید$/] },
+    ht: { men: [null, /^(n|li|pa|kle)$/], mache: [/^(ap|papye|bon)$/, /^dousman$/], dwat: [/^tou$/], koute: [/^yo$/], tan: [/^bèl$/] },
+    id: { api: [/^kereta$/], rumah: [null, /^sakit$/], buah: [null, /^hati/] },
+    ms: { api: [/^kereta$/], buah: [/^(dua|tiga|empat|lima|enam|tujuh|lapan|sembilan|sepuluh|sebuah)$/, /^tangan$/], tangan: [/^(buah|jam)$/], bunga: [/^musim$/] },
+    jv: { dhuwur: [/^ing$/] },
+    mg: { alina: [/^iray$/], mora: [null, /^vidy$/] },
+    mi: { "mā": [/^hoa$/], wai: [/^(ko|nā)$/] },
+    tl: { bukas: [null, /^ang$/], bata: [null, /^pa$/] },
+    vi: { "cửa": [null, /^sổ$/], "ăn": [null, /^ảnh$/], "bảy": [/^thứ$/], "mới": [null, /^nhảy$/], "cá": [null, /^sấu/], "dài": [/^áo$/], "đầu": [/^lần$/] },
+    yo: { "ojú": [null, /^(ọ̀run|ọjọ́|irin)$/], "wọ́n": [/^ni$/], "rẹ̀": [/^(gbádùn|fẹ́ràn)$/] },
+    sw: { basi: [null, /^nita/] },
+    hy: { "նստել": [null, /^է$/] },
+    ta: { "ஆறு": [null, /^நீள/] },
+    bo: { "མི": [/^ཞི$/, /^(ན|དགོས)/], "པར": [/^(ཁ|ག)$/], "རི": [null, /^(མོ|ཡ)/] },
+    dz: { "མི": [null, /^(ན|དགོ)/], "རི": [null, /^(མོ|ཡ)/], "ཇ": [null, /^རིསམ/] },
+    ain: { e: [null, null, /e=/i] }
+  };
+  const HINT_NO = { ht: ["li", "te"], da: ["haven"], sv: ["heter"], cy: ["llawn"], et: ["kuuse"], fi: ["lähdet"], ca: ["quant"], he: ["פה"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
   /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
   let AIDX = null;
   const AR_FIX = { "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "", "وقع": "", "العقده": "", "العقدة": "", "مواربه": "", "مواربة": "", "خال": "", "اعد": "", "ضللت": "ضل", "صوت": "", "الصوت": "", "اسرع": "", "اخرج": "خرج", "اجل": "", "ادري": "", "غيره": "", "تطلب": "", "لكنتهم": "", "لكنتي": "", "لكنة": "", "لكنه": "لكن", "اللكنة": "", "اللكنه": "", "الانسان": "", "انسان": "", "يظهر": "", "الامر": "", "مفهومين": "", "بالا": "", "اضحك": "ضحك", "طرق": "", "اخاف": "خاف", "امر": "", "واعدت": "اعاد", "اذن": "", "الحي": "حي", "الية": "", "الام": "", "اهلا": "", "ام": "", "جنيها": "جنيه", "اطرقي": "طرق", "رايك": "راي", "رايكم": "راي", "تشكين": "شكا", "تشكو": "شكا", "اقدم": "", "الغاز": "غاز", "وجدته": "وجد", "اشارك": "شارك", "احدثك": "", "اجمعها": "جمع", "نم": "نام", "املا": "ملا", "املي": "", "للانسان": "", "اوضح": "", "اعداده": "", "اذني": "", "امري": "", "حد": "", "اقاموا": "", "اقيم": "", "سيول": "", "ماما": "", "ارضي": "", "يتبادلن": "" };
@@ -2281,6 +2317,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   };
   // 중국어·일본어: 앞(a)·뒤(b)에 이런 말이 오면 단어장에 적힌 뜻이 아니라서 가려요
   const HINT_SKIP = {
+    th: { "คุณ": (a, b) => /^(ยาย|ตา|แม่|พ่อ|ปู่|ย่า|ครู)/.test(b), "ทำมือ": (a, b) => /^ให้/.test(b), "รอ": (a) => /เห$/.test(a), "เล็ก": (a) => /อ$/.test(a) },
     zh: {
       "只": (a) => !/[一二两三四五六七八九十百千几这那哪每半]$/.test(a), "头": (a, b) => /^[一两三几]天/.test(b), "快": (a, b) => /^(结束|要|到)/.test(b),
       "要不": (a) => /只$/.test(a), "小号": (a, b) => /^这种/.test(b), "背": (a, b) => /^(下|单词|课文|诗)/.test(b), "难听": (a, b) => /^[懂清见到]/.test(b),
@@ -2336,7 +2373,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         if (!w.de || seen.has(w.de)) return;
         const sk = SK[w.de], ok = (i, k) => !sk || !sk(text.slice(0, i), text.slice(i + k));
         let at = [], n = w.de.length;
-        for (let i = text.indexOf(w.de); i >= 0; i = text.indexOf(w.de, i + 1)) if (!cut || n > 3 || (cut.has(i) && cut.has(i + n))) { if (ok(i, n)) at.push(i); }
+        for (let i = text.indexOf(w.de); i >= 0; i = text.indexOf(w.de, i + 1)) if (!cut || (n > 3 && L.code !== "th") || (cut.has(i) && cut.has(i + n))) { if (ok(i, n)) at.push(i); }
         const tail = L.code === "ja" && !at.length && JA_TAIL[w.de.slice(-1)], stem = tail && w.de.slice(0, -1);
         if (stem && /[㐀-鿿]/.test(stem)) {
           n = stem.length;
@@ -2384,14 +2421,16 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (!WIDX) {
       WIDX = new Map();
       ALL_WORDS.forEach((w) => {
-        const k = foldDe(w.de.replace(DICT_ART, "").replace(/\s*\(.*?\)\s*/g, "").trim());
+        const k = hintKey(w.de.replace(DICT_ART, "").replace(/\s*\(.*?\)\s*/g, "").trim());
         if (k && !/\s/.test(k) && !WIDX.has(k)) WIDX.set(k, w);
       });
     }
     (text.match(/[\p{L}\p{M}'’-]+/gu) || []).forEach((t, i, all) => {
       if ((HINT_NO[L.code] || []).includes(t.toLowerCase())) return;
       if (L.code === "de" && (t === "zu" || /^sein(e|en|em|er|es)$/i.test(t) || (/^sein$/i.test(t) && /^[A-ZÄÖÜ]/.test(all[i + 1] || "")))) return; // 그의 (~이다 아님)
-      const f = foldDe(t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, ""));
+      const pr = (HINT_PAIR[L.code] || {})[t.toLowerCase().normalize("NFC")];
+      if (pr && ((pr[0] && pr[0].test((all[i - 1] || "").toLowerCase().normalize("NFC"))) || (pr[1] && pr[1].test((all[i + 1] || "").toLowerCase().normalize("NFC"))) || (pr[2] && pr[2].test(text)))) return;
+      const f = hintKey(t.replace(/^(l|d|j|qu|n|s|m|t|c)['’]/i, ""));
       // 기본형이 아니어도 비슷하게 (gehst → gehen, maisons → maison)
       // 짧은 단어는 정확히 같을 때만 (Ein → das Ei 같은 엉뚱한 뜻 막기)
       const w = WIDX.get(f) || (f.length >= 5 ? (WIDX.get(f.replace(/(s|x|e|en|es|er|t|st|n)$/, "")) || WIDX.get(f.replace(/(st|t|e)$/, "en")) || WIDX.get(f + "n") || WIDX.get(f + "en")) : null);

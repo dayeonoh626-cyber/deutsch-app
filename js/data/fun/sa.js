@@ -86,7 +86,7 @@ window.FUN_VOCAB(`
 कृष्णः|검은|कृष्णः बिडालः {krishnah bidalah}|검은 고양이|krishnah
 हरितः|초록색의|हरितः वृक्षः {haritah vrikshah}|초록 나무|haritah
 विशालम्|큰|गृहं विशालम् अस्ति। {griham vishalam asti}|큰 집이에요.|vishalam
-लघु|작은|गृहं लघु अस्ति। {griham laghu asti}|작은 집이에요.|laghu
+लघु|작은, 짧은|गृहं लघु अस्ति। {griham laghu asti}|작은 집이에요.|laghu
 नूतनम्|새로운|पुस्तकं नूतनम् अस्ति। {pustakam nutanam asti}|새 책이에요.|nutanam
 उष्णम्|뜨거운|जलम् उष्णम् अस्ति। {jalam ushnam asti}|물이 뜨거워요.|ushnam
 शीतलम्|차가운|जलं शीतलम् अस्ति। {jalam shitalam asti}|물이 차가워요.|shitalam
