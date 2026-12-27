@@ -195,7 +195,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["kiábrándult", "환멸을 느낀", "Kiábrándult a politikából, már szavazni sem jár.", "그는 정치에 환멸을 느껴 이제 투표도 안 한다."],
   ["csüggedt", "풀이 죽은", "Ne légy ilyen csüggedt, lesz még alkalom!", "그렇게 풀 죽어 있지 마, 기회는 또 있어!"],
   ["levert", "기운이 없는, 처진", "Napok óta levert, alig beszél.", "그는 며칠째 기운이 없고 말도 거의 안 한다."],
-  ["lehangolt", "울적한, 기분이 가라앉은", "Az esős idő mindig lehangolt.", "비 오는 날씨는 늘 나를 울적하게 한다."],
+  ["lehangolt", "울적한, 기분이 가라앉은", "Egész nap lehangolt volt a rossz hír miatt.", "그는 나쁜 소식 때문에 하루 종일 울적했다."],
   ["melankolikus", "우수에 찬", "A dal lassú, melankolikus dallama megríkatott.", "그 노래의 느리고 우수 어린 선율에 눈물이 났다."],
   ["nosztalgia", "향수, 그리움", "Nosztalgiával gondol vissza az egyetemi évekre.", "그는 대학 시절을 그리움에 젖어 떠올린다."],
   ["honvágy", "향수병", "Az első hónapban nagyon gyötört a honvágy.", "첫 달에는 향수병에 몹시 시달렸다."],

@@ -241,7 +241,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["újraélesztés", "심폐소생술", "Az újraélesztést a mentők érkezéséig kell folytatni.", "구급대가 올 때까지 심폐소생술을 계속해야 한다."],
   ["eszméletlen", "의식이 없는", "Eszméletlenül találtak rá a lépcsőházban.", "그는 계단에서 의식이 없는 채로 발견되었다."],
   ["sérült", "부상자; 다친", "A sérülteket kórházba szállították.", "부상자들은 병원으로 이송되었다."],
-  ["törés", "골절", "A bokája nem tört el, csak megrándult.", "발목이 부러진 건 아니고 삐었을 뿐이다."],
+  ["törés", "골절", "A röntgen szerint szerencsére nincs törés.", "엑스레이를 보니 다행히 골절은 아니다."],
   ["gipsz", "깁스", "Hat hétig gipszben volt a karja.", "그의 팔은 6주 동안 깁스를 했다."],
   ["kötés", "붕대; 묶음", "Naponta cserélni kell a kötést.", "붕대는 매일 갈아야 한다."],
   ["véradás", "헌혈", "Évente háromszor megy véradásra.", "그는 1년에 세 번 헌혈을 한다."],
