@@ -206,6 +206,26 @@ legi|읽다|Mi volas legi.|저는 읽고 싶어요.
 skribi|쓰다|Mi volas skribi.|저는 쓰고 싶어요.
 aĉeti|사다|Mi volas aĉeti libron.|저는 책을 사고 싶어요.
 aŭskulti|듣다|Mi volas aŭskulti muzikon.|저는 음악을 듣고 싶어요.
+# more4
+kuirejo|부엌|Kie estas la kuirejo?|부엌이 어디예요?
+ĉemizo|셔츠|nova ĉemizo|새 셔츠
+horloĝo|시계|Ĝi estas mia horloĝo.|제 시계예요.
+glaso|컵|glaso da akvo|물 한 컵
+telero|접시|du teleroj|접시 두 개
+kulero|숟가락|Unu kuleron, mi petas.|숟가락 하나 주세요.
+hospitalo|병원|Kie estas la hospitalo?|병원이 어디예요?
+aŭtobuso|버스|La aŭtobuso venas.|버스가 와요.
+biciklo|자전거|Ĝi estas mia biciklo.|제 자전거예요.
+letero|편지|Mi skribas leteron.|저는 편지를 써요.
+lundo|월요일|Ĝis lundo!|월요일에 만나요!
+malmultekosta|싼|Ĝi estas tre malmultekosta.|아주 싸요.
+alta|높은|alta monto|높은 산
+pura|깨끗한|La ĉambro estas pura.|방이 깨끗해요.
+malfermi|열다|Bonvolu malfermi la pordon.|문을 여세요.
+sidi|앉다|Bonvolu sidi ĉi tie.|여기 앉으세요.
+marŝi|걷다|Marŝu malrapide.|천천히 걸어요.
+ombrelo|우산|Mi havas ombrelon.|저는 우산이 있어요.
+kanto|노래|bela kanto|아름다운 노래
 `);
 window.FUN_TALK(`
 P Unu kafon, mi petas.|Kiom ĝi kostas?|Ĉu mi povas pagi per karto?|Kion vi rekomendas?|Tre bongusta!|La kalkulon, mi petas.

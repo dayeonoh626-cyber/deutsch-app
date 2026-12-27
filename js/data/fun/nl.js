@@ -209,6 +209,25 @@ lezen|읽다|Ik wil lezen.|저는 읽고 싶어요.
 schrijven|쓰다|Ik wil schrijven.|저는 쓰고 싶어요.
 kopen|사다|Ik wil een boek kopen.|저는 책을 사고 싶어요.
 luisteren|듣다|Ik wil naar muziek luisteren.|저는 음악을 듣고 싶어요.
+# more4
+de keuken|부엌|Waar is de keuken?|부엌이 어디예요?
+het overhemd|셔츠|een nieuw overhemd|새 셔츠
+het horloge|시계|Het is mijn horloge.|제 시계예요.
+het glas|컵|een glas water|물 한 컵
+het bord|접시|twee borden|접시 두 개
+de lepel|숟가락|Een lepel, alstublieft.|숟가락 하나 주세요.
+het ziekenhuis|병원|Waar is het ziekenhuis?|병원이 어디예요?
+de bus|버스|De bus komt eraan.|버스가 와요.
+de brief|편지|Ik schrijf een brief.|저는 편지를 써요.
+maandag|월요일|Tot maandag!|월요일에 만나요!
+goedkoop|싼|Het is heel goedkoop.|아주 싸요.
+hoog|높은|een hoge berg|높은 산
+schoon|깨끗한|De kamer is schoon.|방이 깨끗해요.
+openen|열다|Open de deur, alstublieft.|문을 여세요.
+zitten|앉다|Ga hier maar zitten.|여기 앉으세요.
+lopen|걷다|Loop langzaam.|천천히 걸으세요.
+de paraplu|우산|Ik heb een paraplu.|저는 우산이 있어요.
+het lied|노래|een mooi lied|아름다운 노래
 `);
 window.FUN_TALK(`
 P Een koffie, alsjeblieft.|Hoeveel kost het?|Kan ik pinnen?|Wat is hier lekker?|Heerlijk!|Mag ik de rekening?

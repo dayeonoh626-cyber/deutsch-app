@@ -208,6 +208,25 @@ window.FUN_VOCAB(`
 писати|쓰다|Я хочу писати. {ya khochu pysaty}|저는 쓰고 싶어요.|pysaty
 купити|사다|Я хочу купити книгу. {ya khochu kupyty knyhu}|저는 책을 사고 싶어요.|kupyty
 слухати|듣다|Я хочу слухати музику. {ya khochu slukhaty muzyku}|저는 음악을 듣고 싶어요.|slukhaty
+# more4
+кухня|부엌|Де кухня? {de kukhnia}|부엌이 어디예요?
+сорочка|셔츠|нова сорочка {nova sorochka}|새 셔츠
+годинник|시계|Це мій годинник. {tse miy hodynnyk}|제 시계예요.
+тарілка|접시|дві тарілки {dvi tarilky}|접시 두 개
+ложка|숟가락|Ложку, будь ласка. {lozhku, bud laska}|숟가락 하나 주세요.
+лікарня|병원|Де лікарня? {de likarnia}|병원이 어디예요?
+автобус|버스|Автобус їде! {avtobus yide}|버스가 와요.
+велосипед|자전거|Це мій велосипед. {tse miy velosyped}|제 자전거예요.
+лист|편지|Я пишу листа. {ya pyshu lysta}|저는 편지를 써요.
+понеділок|월요일|Побачимося в понеділок! {pobachymosia v ponedilok}|월요일에 만나요!
+дешевий|싼|Це дуже дешево. {tse duzhe deshevo}|아주 싸요.
+високий|높은|висока гора {vysoka hora}|높은 산
+чистий|깨끗한|Кімната чиста. {kimnata chysta}|방이 깨끗해요.
+відчинити|열다|Відчиніть двері, будь ласка. {vidchynit dveri, bud laska}|문을 여세요.
+сідати|앉다|Сідайте тут. {sidaite tut}|여기 앉으세요.
+йти|걷다|Ідіть повільно. {idit povilno}|천천히 걸으세요.
+парасолька|우산|У мене є парасолька. {u mene ye parasolka}|저는 우산이 있어요.
+пісня|노래|гарна пісня {harna pisnia}|아름다운 노래
 `);
 window.FUN_TALK(`
 P Одну каву, будь ласка. {odnu kavu, bud laska}|Скільки це коштує? {skilky tse koshtuye}|Можна карткою? {mozhna kartkoyu}|Що ви порадите? {shcho vy poradyte}|Дуже смачно! {duzhe smachno}|Рахунок, будь ласка. {rakhunok, bud laska}

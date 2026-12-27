@@ -201,6 +201,25 @@ window.FUN_VOCAB(`
 бичих|쓰다|Би бичмээр байна. {bi bichmeer baina}|저는 쓰고 싶어요.|bichikh
 худалдаж авах|사다|Би ном худалдаж авмаар байна. {bi nom khudaldaj avmaar baina}|저는 책을 사고 싶어요.|khudaldaj avakh
 сонсох|듣다|Би хөгжим сонсмоор байна. {bi khögjim sonsmoor baina}|저는 음악을 듣고 싶어요.|sonsokh
+# more4
+гал тогоо|부엌|Гал тогоо хаана байдаг вэ? {gal togoo khaana baidag ve}|부엌이 어디예요?
+цамц|셔츠|шинэ цамц {shine tsamts}|새 셔츠
+аяга|컵|нэг аяга ус {neg ayaga us}|물 한 컵
+таваг|접시|хоёр таваг {khoyor tavag}|접시 두 개
+халбага|숟가락|Нэг халбага өгөөч. {neg khalbaga ögööch}|숟가락 하나 주세요.
+эмнэлэг|병원|Эмнэлэг хаана байдаг вэ? {emneleg khaana baidag ve}|병원이 어디예요?
+автобус|버스|Автобус ирж байна. {avtobus irj baina}|버스가 와요.
+дугуй|자전거|Энэ миний дугуй. {ene minii dugui}|제 자전거예요.
+захидал|편지|Би захидал бичиж байна. {bi zakhidal bichij baina}|저는 편지를 써요.
+даваа гараг|월요일|Даваа гарагт уулзъя! {davaa garagt uulzya}|월요일에 만나요!
+хямд|싼|Энэ их хямд. {ene ikh khyamd}|아주 싸요.
+өндөр|높은|өндөр уул {öndör uul}|높은 산
+цэвэрхэн|깨끗한|Өрөө цэвэрхэн байна. {öröö tseverkhen baina}|방이 깨끗해요.
+нээх|열다|Хаалгаа нээгээч. {khaalgaa neegeech}|문을 여세요.
+суух|앉다|Энд сууна уу. {end suuna uu}|여기 앉으세요.
+алхах|걷다|Удаан алхаарай. {udaan alkhaarai}|천천히 걸으세요.
+шүхэр|우산|Надад шүхэр бий. {nadad shükher bii}|저는 우산이 있어요.
+дуу|노래|сайхан дуу {saikhan duu}|아름다운 노래
 `);
 window.FUN_TALK(`
 P Нэг кофе өгөөч. {neg kofe ögööch}|Энэ ямар үнэтэй вэ? {ene yamar ünetei ve}|Картаар төлж болох уу? {kartaar tölj bolokh uu}|Юу амттай вэ? {yuu amttai ve}|Маш амттай байна! {mash amttai baina}|Тооцоогоо хийе. {tootsoogoo khiiye}

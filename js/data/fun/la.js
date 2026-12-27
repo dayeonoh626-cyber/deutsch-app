@@ -204,6 +204,20 @@ legere|읽다|Legere volo.|저는 읽고 싶어요.
 scribere|쓰다|Scribere volo.|저는 쓰고 싶어요.
 emere|사다|Librum emere volo.|저는 책을 사고 싶어요.
 audire|듣다|Musicam audire volo.|저는 음악을 듣고 싶어요.
+# more4
+culina|부엌|Ubi est culina?|부엌이 어디예요?
+tunica|튜닉|tunica nova|새 튜닉
+horologium|시계|Horologium meum est.|제 시계예요.
+catinus|접시|duo catini|접시 두 개
+cochlear|숟가락|Da mihi cochlear, quaeso.|숟가락 하나 주세요.
+epistula|편지|Epistulam scribo.|저는 편지를 써요.
+dies Lunae|월요일|Die Lunae te videbo!|월요일에 너를 볼 거야!
+vilis|값싼|Vilissimum est.|아주 값싸요.
+altus|높은|mons altus|높은 산
+mundus|깨끗한|Cubiculum mundum est.|방이 깨끗해요.
+aperire|열다|Aperi ianuam, quaeso.|문을 열어 줘.
+sedere|앉다|Hic sede.|여기 앉아.
+ambulare|걷다|Lente ambula.|천천히 걸어.
 `);
 window.FUN_TALK(`
 P Da mihi cafeam, quaeso.|Quanti constat?|Licetne charta solvere?|Quid hic bonum est?|Optime sapit!|Rationem, quaeso.

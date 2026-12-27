@@ -203,6 +203,26 @@ window.FUN_VOCAB(`
 نوشتن|쓰다|می‌خواهم بنویسم. {mikhaham benevisam}|저는 쓰고 싶어요.|neveshtan
 خریدن|사다|می‌خواهم یک کتاب بخرم. {mikhaham yek ketab bekharam}|저는 책을 사고 싶어요.|kharidan
 گوش دادن|듣다|می‌خواهم به موسیقی گوش بدهم. {mikhaham be musighi gush bedaham}|저는 음악을 듣고 싶어요.|gush dadan
+# more4
+آشپزخانه|부엌|آشپزخانه کجاست؟ {ashpazkhane kojast}|부엌이 어디예요?
+پیراهن|셔츠|پیراهن نو {pirahan-e no}|새 셔츠
+ساعت|시계|این ساعت من است. {in sa'at-e man ast}|제 시계예요.
+لیوان|컵|یک لیوان آب {yek livan ab}|물 한 컵
+بشقاب|접시|دو بشقاب {do boshghab}|접시 두 개
+قاشق|숟가락|یک قاشق، لطفاً. {yek ghashogh, lotfan}|숟가락 하나 주세요.
+بیمارستان|병원|بیمارستان کجاست؟ {bimarestan kojast}|병원이 어디예요?
+اتوبوس|버스|اتوبوس می‌آید. {otobus miayad}|버스가 와요.
+دوچرخه|자전거|این دوچرخهٔ من است. {in docharkhe-ye man ast}|제 자전거예요.
+نامه|편지|من نامه می‌نویسم. {man name minevisam}|저는 편지를 써요.
+دوشنبه|월요일|دوشنبه می‌بینمت! {doshanbe mibinamet}|월요일에 만나요!
+ارزان|싼|خیلی ارزان است. {kheyli arzan ast}|아주 싸요.
+بلند|높은|کوه بلند {kuh-e boland}|높은 산
+تمیز|깨끗한|اتاق تمیز است. {otagh tamiz ast}|방이 깨끗해요.
+باز کردن|열다|لطفاً در را باز کنید. {lotfan dar ra baz konid}|문을 여세요.
+نشستن|앉다|اینجا بنشینید. {inja beneshinid}|여기 앉으세요.
+راه رفتن|걷다|آهسته راه بروید. {aheste rah beravid}|천천히 걸으세요.
+چتر|우산|من چتر دارم. {man chatr daram}|저는 우산이 있어요.
+آهنگ|노래|آهنگ زیبا {ahang-e ziba}|아름다운 노래
 `);
 window.FUN_TALK(`
 P یک قهوه، لطفاً. {yek ghahve, lotfan}|چند است؟ {chand ast}|با کارت می‌شود؟ {ba kart mishavad}|چی پیشنهاد می‌کنید؟ {chi pishnahad mikonid}|خیلی خوشمزه است! {kheyli khoshmaze ast}|صورت‌حساب، لطفاً. {surathesab, lotfan}

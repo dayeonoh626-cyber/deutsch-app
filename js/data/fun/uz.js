@@ -203,6 +203,26 @@ o'qimoq|읽다|Men o'qimoqchiman.|저는 읽고 싶어요.
 yozmoq|쓰다|Men yozmoqchiman.|저는 쓰고 싶어요.
 sotib olmoq|사다|Men kitob sotib olmoqchiman.|저는 책을 사고 싶어요.
 tinglamoq|듣다|Men musiqa tinglamoqchiman.|저는 음악을 듣고 싶어요.
+# more4
+oshxona|부엌|Oshxona qayerda?|부엌이 어디예요?
+ko'ylak|셔츠|yangi ko'ylak|새 셔츠
+soat|시계|Bu mening soatim.|제 시계예요.
+stakan|컵|bir stakan suv|물 한 컵
+likopcha|접시|ikkita likopcha|접시 두 개
+qoshiq|숟가락|Bitta qoshiq bering.|숟가락 하나 주세요.
+kasalxona|병원|Kasalxona qayerda?|병원이 어디예요?
+avtobus|버스|Avtobus kelyapti.|버스가 와요.
+velosiped|자전거|Bu mening velosipedim.|제 자전거예요.
+xat|편지|Men xat yozyapman.|저는 편지를 써요.
+dushanba|월요일|Dushanba kuni ko'rishamiz!|월요일에 만나요!
+arzon|싼|Bu juda arzon.|아주 싸요.
+baland|높은|baland tog'|높은 산
+toza|깨끗한|Xona toza.|방이 깨끗해요.
+ochmoq|열다|Eshikni oching, iltimos.|문을 여세요.
+o'tirmoq|앉다|Bu yerga o'tiring.|여기 앉으세요.
+yurmoq|걷다|Sekin yuring.|천천히 걸으세요.
+soyabon|우산|Menda soyabon bor.|저는 우산이 있어요.
+qo'shiq|노래|chiroyli qo'shiq|아름다운 노래
 `);
 window.FUN_TALK(`
 P Bitta kofe, iltimos.|Qancha turadi?|Karta bilan to'lasam bo'ladimi?|Nima mazali?|Juda mazali!|Hisobni bering, iltimos.

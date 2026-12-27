@@ -236,6 +236,26 @@ læse|읽다|Jeg vil gerne læse.|저는 읽고 싶어요.
 skrive|쓰다|Jeg vil gerne skrive.|저는 쓰고 싶어요.
 købe|사다|Jeg vil gerne købe en bog.|저는 책을 사고 싶어요.
 lytte|듣다|Jeg vil gerne lytte til musik.|저는 음악을 듣고 싶어요.
+# more4
+køkkenet|부엌|Hvor er køkkenet?|부엌이 어디예요?
+skjorten|셔츠|en ny skjorte|새 셔츠
+uret|시계|Det er mit ur.|제 시계예요.
+glasset|컵|et glas vand|물 한 컵
+tallerkenen|접시|to tallerkener|접시 두 개
+skeen|숟가락|En ske, tak.|숟가락 하나 주세요.
+hospitalet|병원|Hvor ligger hospitalet?|병원이 어디예요?
+bussen|버스|Bussen kommer.|버스가 와요.
+cyklen|자전거|Det er min cykel.|제 자전거예요.
+brevet|편지|Jeg skriver et brev.|저는 편지를 써요.
+mandag|월요일|Vi ses på mandag!|월요일에 만나요!
+billig|싼|Det er meget billigt.|아주 싸요.
+høj|높은|et højt bjerg|높은 산
+ren|깨끗한|Værelset er rent.|방이 깨끗해요.
+åbne|열다|Åbn døren, tak.|문을 여세요.
+sidde|앉다|Sid her!|여기 앉으세요.
+gå|걷다|Gå langsomt.|천천히 걸으세요.
+paraplyen|우산|Jeg har en paraply.|저는 우산이 있어요.
+sangen|노래|en smuk sang|아름다운 노래
 `);
 window.FUN_TALK(`
 P En kaffe, tak.|Hvad koster det?|Kan jeg betale med kort?|Hvad kan du anbefale?|Det smager rigtig godt!|Må jeg bede om regningen?

@@ -203,6 +203,25 @@ mamaky|읽다|Te hamaky teny aho.|저는 읽고 싶어요.
 manoratra|쓰다|Te hanoratra aho.|저는 쓰고 싶어요.
 mividy|사다|Te hividy boky aho.|저는 책을 사고 싶어요.
 mihaino|듣다|Te hihaino mozika aho.|저는 음악을 듣고 싶어요.
+# more4
+lakozia|부엌|Aiza ny lakozia?|부엌이 어디예요?
+lobaka|셔츠|lobaka vaovao|새 셔츠
+famantaranandro|시계|Famantaranandroko ity.|제 시계예요.
+vera|컵|rano iray vera|물 한 컵
+lovia|접시|lovia roa|접시 두 개
+sotro|숟가락|Mba omeo sotro iray.|숟가락 하나 주세요.
+hopitaly|병원|Aiza ny hopitaly?|병원이 어디예요?
+aotobisy|버스|Avy ny aotobisy.|버스가 와요.
+bisikileta|자전거|Bisikiletako ity.|제 자전거예요.
+taratasy|편지|Manoratra taratasy aho.|저는 편지를 써요.
+alatsinainy|월요일|Mandra-pihaona amin'ny alatsinainy!|월요일에 만나요!
+mora vidy|싼|Mora vidy be ity.|아주 싸요.
+avo|높은|tendrombohitra avo|높은 산
+madio|깨끗한|Madio ny efitrano.|방이 깨끗해요.
+manokatra|열다|Mba vohay ny varavarana.|문을 여세요.
+mipetraka|앉다|Mipetraha eto.|여기 앉으세요.
+mandeha|걷다|Mandehana moramora.|천천히 걸으세요.
+elo|우산|Manana elo aho.|저는 우산이 있어요.
 `);
 window.FUN_TALK(`
 P Kafe iray, azafady.|Ohatrinona?|Afaka mandoa amin'ny karatra ve aho?|Inona no matsiro eto?|Matsiro be!|Ny faktiora, azafady.

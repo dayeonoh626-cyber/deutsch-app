@@ -230,6 +230,25 @@ lukea|읽다|Haluan lukea.|저는 읽고 싶어요.
 kirjoittaa|쓰다|Haluan kirjoittaa.|저는 쓰고 싶어요.
 ostaa|사다|Haluan ostaa kirjan.|저는 책을 사고 싶어요.
 kuunnella|듣다|Haluan kuunnella musiikkia.|저는 음악을 듣고 싶어요.
+# more4
+keittiö|부엌|Missä keittiö on?|부엌이 어디예요?
+paita|셔츠|uusi paita|새 셔츠
+kello|시계|Se on minun kelloni.|제 시계예요.
+lautanen|접시|kaksi lautasta|접시 두 개
+lusikka|숟가락|Yksi lusikka, kiitos.|숟가락 하나 주세요.
+sairaala|병원|Missä sairaala on?|병원이 어디예요?
+bussi|버스|Bussi tulee.|버스가 와요.
+polkupyörä|자전거|Se on minun polkupyöräni.|제 자전거예요.
+kirje|편지|Kirjoitan kirjettä.|저는 편지를 써요.
+maanantai|월요일|Nähdään maanantaina!|월요일에 만나요!
+halpa|싼|Se on tosi halpa.|아주 싸요.
+korkea|높은|korkea vuori|높은 산
+puhdas|깨끗한|Huone on puhdas.|방이 깨끗해요.
+avata|열다|Avaa ovi, kiitos.|문을 여세요.
+istua|앉다|Istu tähän.|여기 앉으세요.
+kävellä|걷다|Kävele hitaasti.|천천히 걸으세요.
+sateenvarjo|우산|Minulla on sateenvarjo.|저는 우산이 있어요.
+laulu|노래|kaunis laulu|아름다운 노래
 `);
 window.FUN_TALK(`
 P Yksi kahvi, kiitos.|Paljonko se maksaa?|Voinko maksaa kortilla?|Mitä suosittelet?|Tosi hyvää!|Saisinko laskun?

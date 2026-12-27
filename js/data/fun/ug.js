@@ -197,6 +197,26 @@ window.FUN_VOCAB(`
 يازماق|쓰다|مەن خەت يازىمەن. {men xet yazimen}|저는 편지를 써요.|yazmaq
 سېتىۋالماق|사다|مەن كىتاب سېتىۋالىمەن. {men kitab sétiwalimen}|저는 책을 사요.|sétiwalmaq
 ئاڭلىماق|듣다|مەن مۇزىكا ئاڭلايمەن. {men muzika anglaymen}|저는 음악을 들어요.|anglimaq
+# more4
+ئاشخانا|부엌|ئاشخانا نەدە؟ {ashxana nede}|부엌이 어디예요?
+كۆڭلەك|셔츠|يېڭى كۆڭلەك {yëngi könglek}|새 셔츠
+سائەت|시계|بۇ مېنىڭ سائىتىم. {bu mëning sa'itim}|제 시계예요.
+ئىستاكان|컵|بىر ئىستاكان سۇ {bir istakan su}|물 한 컵
+تەخسە|접시|ئىككى تەخسە {ikki texse}|접시 두 개
+قوشۇق|숟가락|بىر قوشۇق بېرىڭ. {bir qoshuq bëring}|숟가락 하나 주세요.
+دوختۇرخانا|병원|دوختۇرخانا نەدە؟ {doxturxana nede}|병원이 어디예요?
+ئاپتوبۇس|버스|ئاپتوبۇس كەلدى. {aptobus keldi}|버스가 왔어요.
+ۋېلىسىپىت|자전거|بۇ مېنىڭ ۋېلىسىپىتىم. {bu mëning wëlisipitim}|제 자전거예요.
+خەت|편지|مەن خەت يازىمەن. {men xet yazimen}|저는 편지를 써요.
+دۈشەنبە|월요일|دۈشەنبە كۆرۈشىمىز! {düshenbe körüshimiz}|월요일에 만나요!
+ئەرزان|싼|بۇ بەك ئەرزان. {bu bek erzan}|아주 싸요.
+ئېگىز|높은|ئېگىز تاغ {ëgiz tagh}|높은 산
+پاكىز|깨끗한|ئۆي پاكىز. {öy pakiz}|집이 깨끗해요.
+ئاچماق|열다|ئىشىكنى ئېچىڭ. {ishikni ëching}|문을 여세요.
+ئولتۇرماق|앉다|بۇ يەردە ئولتۇرۇڭ. {bu yerde olturung}|여기 앉으세요.
+ماڭماق|걷다|ئاستا مېڭىڭ. {asta mënging}|천천히 걸으세요.
+كۈنلۈك|우산|مېنىڭ كۈنلۈكۈم بار. {mëning künlüküm bar}|저는 우산이 있어요.
+ناخشا|노래|چىرايلىق ناخشا {chirayliq naxsha}|아름다운 노래
 `);
 window.FUN_TALK(`
 P بىر قەھۋە بېرىڭ. {bir qehwe béring}|قانچە پۇل؟ {qanche pul}|كارتا بىلەن بولامدۇ؟ {karta bilen bolamdu}|نېمە تەملىك؟ {néme temlik}|بەك تەملىك! {bek temlik}|ھېسابلاڭ. {hésablang}

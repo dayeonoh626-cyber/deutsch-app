@@ -217,6 +217,25 @@ kusoma|읽다|Ninataka kusoma.|저는 읽고 싶어요.
 kuandika|쓰다|Ninataka kuandika.|저는 쓰고 싶어요.
 kununua|사다|Ninataka kununua kitabu.|저는 책을 사고 싶어요.
 kusikiliza|듣다|Ninataka kusikiliza muziki.|저는 음악을 듣고 싶어요.
+# more4
+jikoni|부엌|Jikoni ni wapi?|부엌이 어디예요?
+shati|셔츠|shati jipya|새 셔츠
+saa|시계|Hii ni saa yangu.|제 시계예요.
+glasi|컵|glasi ya maji|물 한 컵
+sahani|접시|sahani mbili|접시 두 개
+kijiko|숟가락|Naomba kijiko kimoja.|숟가락 하나 주세요.
+hospitali|병원|Hospitali iko wapi?|병원이 어디예요?
+basi|버스|Basi linakuja.|버스가 와요.
+baiskeli|자전거|Hii ni baiskeli yangu.|제 자전거예요.
+barua|편지|Ninaandika barua.|저는 편지를 써요.
+Jumatatu|월요일|Tuonane Jumatatu!|월요일에 만나요!
+mrefu|높은|mlima mrefu|높은 산
+safi|깨끗한|Chumba ni safi.|방이 깨끗해요.
+kufungua|열다|Fungua mlango, tafadhali.|문을 여세요.
+kukaa|앉다|Karibu, kaa hapa.|여기 앉으세요.
+kutembea|걷다|Tembea polepole.|천천히 걸으세요.
+mwavuli|우산|Nina mwavuli.|저는 우산이 있어요.
+wimbo|노래|wimbo mzuri|아름다운 노래
 `);
 window.FUN_TALK(`
 P Naomba kahawa moja.|Ni bei gani?|Naweza kulipa kwa kadi?|Unapendekeza nini?|Tamu sana!|Naomba bili.

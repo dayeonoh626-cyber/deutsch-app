@@ -196,6 +196,26 @@ darllen|읽다|Dw i eisiau darllen.|저는 읽고 싶어요.
 ysgrifennu|쓰다|Dw i eisiau ysgrifennu.|저는 쓰고 싶어요.
 prynu|사다|Dw i eisiau prynu llyfr.|저는 책을 사고 싶어요.
 gwrando|듣다|Dw i eisiau gwrando ar gerddoriaeth.|저는 음악을 듣고 싶어요.
+# more4
+cegin|부엌|Ble mae'r gegin?|부엌이 어디예요?
+crys|셔츠|crys newydd|새 셔츠
+oriawr|시계|Fy oriawr i yw hi.|제 시계예요.
+gwydr|컵|gwydraid o ddŵr|물 한 컵
+plât|접시|dau blât|접시 두 개
+llwy|숟가락|Llwy, os gwelwch yn dda.|숟가락 하나 주세요.
+ysbyty|병원|Ble mae'r ysbyty?|병원이 어디예요?
+bws|버스|Mae'r bws yn dod.|버스가 와요.
+beic|자전거|Fy meic i yw e.|제 자전거예요.
+llythyr|편지|Dw i'n ysgrifennu llythyr.|저는 편지를 써요.
+dydd Llun|월요일|Wela i di ddydd Llun!|월요일에 만나요!
+rhad|싼|Mae'n rhad iawn.|아주 싸요.
+uchel|높은|mynydd uchel|높은 산
+glân|깨끗한|Mae'r ystafell yn lân.|방이 깨끗해요.
+agor|열다|Agorwch y drws, os gwelwch yn dda.|문을 여세요.
+eistedd|앉다|Eisteddwch yma.|여기 앉으세요.
+cerdded|걷다|Cerddwch yn araf.|천천히 걸으세요.
+ymbarél|우산|Mae gen i ymbarél.|저는 우산이 있어요.
+cân|노래|cân hyfryd|아름다운 노래
 `);
 window.FUN_TALK(`
 P Coffi, os gwelwch yn dda.|Faint yw e?|Ga i dalu â cherdyn?|Beth dych chi'n argymell?|Mae'n flasus!|Y bil, os gwelwch yn dda.

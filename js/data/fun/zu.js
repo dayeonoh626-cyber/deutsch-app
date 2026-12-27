@@ -197,6 +197,22 @@ ukufunda|읽다, 배우다|Ngifuna ukufunda.|저는 읽고 싶어요.
 ukubhala|쓰다|Ngifuna ukubhala.|저는 쓰고 싶어요.
 ukuthenga|사다|Ngifuna ukuthenga incwadi.|저는 책을 사고 싶어요.
 ukulalela|듣다|Ngifuna ukulalela umculo.|저는 음악을 듣고 싶어요.
+# more4
+ikhishi|부엌|Likuphi ikhishi?|부엌이 어디예요?
+ihembe|셔츠|ihembe elisha|새 셔츠
+iwashi|시계|Leli yiwashi lami.|제 시계예요.
+ingilazi|컵|ingilazi yamanzi|물 한 컵
+ipuleti|접시|amapuleti amabili|접시 두 개
+isipuni|숟가락|Ngicela isipuni.|숟가락 하나 주세요.
+isibhedlela|병원|Siphi isibhedlela?|병원이 어디예요?
+ibhasi|버스|Ibhasi liyeza.|버스가 와요.
+ibhayisikili|자전거|Leli yibhayisikili lami.|제 자전거예요.
+uMsombuluko|월요일|Sizobonana ngoMsombuluko!|월요일에 만나요!
+hlanzekile|깨끗한|Igumbi lihlanzekile.|방이 깨끗해요.
+ukuvula|열다|Ngicela uvule umnyango.|문을 여세요.
+ukuhlala|앉다|Hlala lapha.|여기 앉으세요.
+ukuhamba|걷다|Hamba kancane.|천천히 걸으세요.
+isambulela|우산|Nginesambulela.|저는 우산이 있어요.
 `);
 window.FUN_TALK(`
 P Ngicela ikhofi.|Yimalini?|Ngingakhokha ngekhadi?|Yini emnandi lapha?|Kumnandi!|Ngicela ukukhokha.

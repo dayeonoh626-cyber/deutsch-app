@@ -197,6 +197,22 @@ window.FUN_VOCAB(`
 लिखति|쓰다|अहं लेखितुम् इच्छामि। {aham lekhitum ichchhami}|저는 쓰고 싶어요.|likhati
 क्रीणाति|사다|अहं पुस्तकं क्रेतुम् इच्छामि। {aham pustakam kretum ichchhami}|저는 책을 사고 싶어요.|krinati
 शृणोति|듣다|अहं सङ्गीतं श्रोतुम् इच्छामि। {aham sangitam shrotum ichchhami}|저는 음악을 듣고 싶어요.|shrinoti
+# more4
+पाकशाला|부엌|पाकशाला कुत्र अस्ति? {pakashala kutra asti}|부엌이 어디예요?
+घटी|시계|एषा मम घटी। {esha mama ghati}|제 시계예요.
+चषकः|컵|जलस्य चषकः {jalasya chashakah}|물 한 컵
+स्थालिका|접시|द्वे स्थालिके {dve sthalike}|접시 두 개
+चमसः|숟가락|चमसं ददातु। {chamasam dadatu}|숟가락 하나 주세요.
+चिकित्सालयः|병원|चिकित्सालयः कुत्र अस्ति? {chikitsalayah kutra asti}|병원이 어디예요?
+द्विचक्रिका|자전거|एषा मम द्विचक्रिका। {esha mama dvichakrika}|제 자전거예요.
+पत्रम्|편지|अहं पत्रं लिखामि। {aham patram likhami}|저는 편지를 써요.
+सोमवासरः|월요일|सोमवासरे मिलामः। {somavasare milamah}|월요일에 만나요!
+उन्नतः|높은|उन्नतः पर्वतः {unnatah parvatah}|높은 산
+स्वच्छः|깨끗한|प्रकोष्ठः स्वच्छः अस्ति। {prakoshthah svachchhah asti}|방이 깨끗해요.
+उद्घाटयति|열다|द्वारम् उद्घाटयतु। {dvaram udghatayatu}|문을 여세요.
+उपविशति|앉다|अत्र उपविशतु। {atra upavishatu}|여기 앉으세요.
+चलति|걷다|शनैः चलतु। {shanaih chalatu}|천천히 걸으세요.
+छत्रम्|우산|मम छत्रम् अस्ति। {mama chhatram asti}|저는 우산이 있어요.
 `);
 window.FUN_TALK(`
 P कृपया काफीं ददातु। {kripaya kaphim dadatu}|मूल्यं कियत्? {mulyam kiyat}|पत्रेण दातुं शक्यते वा? {patrena datum shakyate va}|अत्र किम् उत्तमम्? {atra kim uttamam}|अति मधुरम्! {ati madhuram}|कृपया मूल्यपत्रं ददातु। {kripaya mulyapatram dadatu}

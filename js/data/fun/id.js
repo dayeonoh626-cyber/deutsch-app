@@ -228,6 +228,25 @@ membaca|읽다|Saya mau membaca.|저는 읽고 싶어요.
 menulis|쓰다|Saya mau menulis.|저는 쓰고 싶어요.
 membeli|사다|Saya mau membeli buku.|저는 책을 사고 싶어요.
 mendengarkan|듣다|Saya mau mendengarkan musik.|저는 음악을 듣고 싶어요.
+# more4
+dapur|부엌|Di mana dapur?|부엌이 어디예요?
+kemeja|셔츠|kemeja baru|새 셔츠
+jam tangan|시계|Ini jam tangan saya.|제 시계예요.
+gelas|컵|segelas air|물 한 컵
+piring|접시|dua piring|접시 두 개
+sendok|숟가락|Minta satu sendok.|숟가락 하나 주세요.
+bus|버스|Busnya datang.|버스가 와요.
+sepeda|자전거|Ini sepeda saya.|제 자전거예요.
+surat|편지|Saya menulis surat.|저는 편지를 써요.
+Senin|월요일|Sampai jumpa hari Senin!|월요일에 만나요!
+murah|싼|Murah sekali.|아주 싸요.
+tinggi|높은|gunung yang tinggi|높은 산
+bersih|깨끗한|Kamarnya bersih.|방이 깨끗해요.
+membuka|열다|Tolong buka pintunya.|문을 여세요.
+duduk|앉다|Silakan duduk di sini.|여기 앉으세요.
+berjalan|걷다|Jalan pelan-pelan.|천천히 걸으세요.
+payung|우산|Saya punya payung.|저는 우산이 있어요.
+lagu|노래|lagu yang indah|아름다운 노래
 `);
 window.FUN_TALK(`
 P Saya mau kopi satu.|Berapa harganya?|Bisa pakai kartu?|Apa yang enak di sini?|Enak sekali!|Minta bonnya.

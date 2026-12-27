@@ -199,6 +199,26 @@ lugema|읽다|Ma tahan lugeda.|저는 읽고 싶어요.
 kirjutama|쓰다|Ma tahan kirjutada.|저는 쓰고 싶어요.
 ostma|사다|Ma tahan raamatu osta.|저는 책을 사고 싶어요.
 kuulama|듣다|Ma tahan muusikat kuulata.|저는 음악을 듣고 싶어요.
+# more4
+köök|부엌|Kus on köök?|부엌이 어디예요?
+särk|셔츠|uus särk|새 셔츠
+kell|시계|See on minu kell.|제 시계예요.
+klaas|컵|klaas vett|물 한 컵
+taldrik|접시|kaks taldrikut|접시 두 개
+lusikas|숟가락|Üks lusikas, palun.|숟가락 하나 주세요.
+haigla|병원|Kus on haigla?|병원이 어디예요?
+buss|버스|Buss tuleb.|버스가 와요.
+jalgratas|자전거|See on minu jalgratas.|제 자전거예요.
+kiri|편지|Ma kirjutan kirja.|저는 편지를 써요.
+esmaspäev|월요일|Näeme esmaspäeval!|월요일에 만나요!
+odav|싼|See on väga odav.|아주 싸요.
+kõrge|높은|kõrge mägi|높은 산
+puhas|깨끗한|Tuba on puhas.|방이 깨끗해요.
+avama|열다|Avage uks, palun.|문을 여세요.
+istuma|앉다|Istuge siia.|여기 앉으세요.
+kõndima|걷다|Kõndige aeglaselt.|천천히 걸으세요.
+vihmavari|우산|Mul on vihmavari.|저는 우산이 있어요.
+laul|노래|ilus laul|아름다운 노래
 `);
 window.FUN_TALK(`
 P Üks kohv, palun.|Kui palju see maksab?|Kas kaardiga saab maksta?|Mida te soovitate?|Väga maitsev!|Arve, palun.

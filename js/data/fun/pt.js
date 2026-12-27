@@ -207,6 +207,26 @@ ler|읽다|Quero ler.|저는 읽고 싶어요.
 escrever|쓰다|Quero escrever.|저는 쓰고 싶어요.
 comprar|사다|Quero comprar um livro.|저는 책을 사고 싶어요.
 ouvir|듣다|Quero ouvir música.|저는 음악을 듣고 싶어요.
+# more4
+a cozinha|부엌|Onde é a cozinha?|부엌이 어디예요?
+a camisa|셔츠|uma camisa nova|새 셔츠
+o relógio|시계|É o meu relógio.|제 시계예요.
+o copo|컵|um copo de água|물 한 컵
+o prato|접시|dois pratos|접시 두 개
+a colher|숟가락|Uma colher, por favor.|숟가락 하나 주세요.
+o hospital|병원|Onde é o hospital?|병원이 어디예요?
+o autocarro|버스|O autocarro vem aí.|버스가 와요.
+a bicicleta|자전거|É a minha bicicleta.|제 자전거예요.
+a carta|편지|Estou a escrever uma carta.|저는 편지를 써요.
+segunda-feira|월요일|Até segunda-feira!|월요일에 만나요!
+barato|싼|É muito barato.|아주 싸요.
+alto|높은|uma montanha alta|높은 산
+limpo|깨끗한|O quarto está limpo.|방이 깨끗해요.
+abrir|열다|Abra a porta, por favor.|문을 여세요.
+sentar-se|앉다|Sente-se aqui.|여기 앉으세요.
+andar|걷다|Ande devagar.|천천히 걸으세요.
+o guarda-chuva|우산|Tenho um guarda-chuva.|저는 우산이 있어요.
+a canção|노래|uma canção bonita|아름다운 노래
 `);
 window.FUN_TALK(`
 P Um café, por favor.|Quanto custa?|Posso pagar com cartão?|O que recomenda?|Que delícia!|A conta, por favor.

@@ -208,6 +208,25 @@ window.FUN_VOCAB(`
 գրել|쓰다|Ուզում եմ գրել։ {uzum em grel}|저는 쓰고 싶어요.|grel
 գնել|사다|Ուզում եմ գիրք գնել։ {uzum em girk gnel}|저는 책을 사고 싶어요.|gnel
 լսել|듣다|Ուզում եմ երաժշտություն լսել։ {uzum em yerazhshtutyun lsel}|저는 음악을 듣고 싶어요.|lsel
+# more4
+խոհանոց|부엌|Որտե՞ղ է խոհանոցը։ {vortegh e khohanotsy}|부엌이 어디예요?
+վերնաշապիկ|셔츠|նոր վերնաշապիկ {nor vernashapik}|새 셔츠
+ժամացույց|시계|Սա իմ ժամացույցն է։ {sa im zhamatsuytsn e}|제 시계예요.
+ափսե|접시|երկու ափսե {yerku apse}|접시 두 개
+գդալ|숟가락|Մի գդալ, խնդրում եմ։ {mi gdal, khndrum em}|숟가락 하나 주세요.
+հիվանդանոց|병원|Որտե՞ղ է հիվանդանոցը։ {vortegh e hivandanotsy}|병원이 어디예요?
+ավտոբուս|버스|Ավտոբուսը գալիս է։ {avtobusy galis e}|버스가 와요.
+հեծանիվ|자전거|Սա իմ հեծանիվն է։ {sa im hetsanivn e}|제 자전거예요.
+նամակ|편지|Ես նամակ եմ գրում։ {yes namak em grum}|저는 편지를 써요.
+երկուշաբթի|월요일|Կհանդիպենք երկուշաբթի։ {khandipenk yerkushabti}|월요일에 만나요!
+էժան|싼|Շատ էժան է։ {shat ezhan e}|아주 싸요.
+բարձր|높은|բարձր սար {bardzr sar}|높은 산
+մաքուր|깨끗한|Սենյակը մաքուր է։ {senyaky makur e}|방이 깨끗해요.
+բացել|열다|Բացեք դուռը, խնդրում եմ։ {batsek dury, khndrum em}|문을 여세요.
+նստել|앉다|Նստեք այստեղ։ {nstek aystegh}|여기 앉으세요.
+քայլել|걷다|Դանդաղ քայլեք։ {dandagh kaylek}|천천히 걸으세요.
+հովանոց|우산|Ես հովանոց ունեմ։ {yes hovanots unem}|저는 우산이 있어요.
+երգ|노래|գեղեցիկ երգ {geghetsik yerg}|아름다운 노래
 `);
 window.FUN_TALK(`
 P Մեկ սուրճ, խնդրում եմ։ {mek surch, khndrum em}|Ի՞նչ արժե։ {inch arzhe}|Կարո՞ղ եմ քարտով վճարել։ {karogh em kartov vcharel}|Ի՞նչ խորհուրդ կտաք։ {inch khorhurd ktak}|Շատ համեղ է։ {shat hamegh e}|Հաշիվը, խնդրում եմ։ {hashivy, khndrum em}

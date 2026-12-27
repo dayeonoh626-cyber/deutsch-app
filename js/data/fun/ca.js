@@ -212,6 +212,26 @@ llegir|읽다|Vull llegir.|저는 읽고 싶어요.
 escriure|쓰다|Vull escriure.|저는 쓰고 싶어요.
 comprar|사다|Vull comprar un llibre.|저는 책을 사고 싶어요.
 escoltar|듣다|Vull escoltar música.|저는 음악을 듣고 싶어요.
+# more4
+la cuina|부엌|On és la cuina?|부엌이 어디예요?
+la camisa|셔츠|una camisa nova|새 셔츠
+el rellotge|시계|És el meu rellotge.|제 시계예요.
+el got|컵|un got d'aigua|물 한 컵
+el plat|접시|dos plats|접시 두 개
+la cullera|숟가락|Una cullera, si us plau.|숟가락 하나 주세요.
+l'hospital|병원|On és l'hospital?|병원이 어디예요?
+l'autobús|버스|Ja ve l'autobús.|버스가 와요.
+la bicicleta|자전거|És la meva bicicleta.|제 자전거예요.
+la carta|편지|Escric una carta.|저는 편지를 써요.
+dilluns|월요일|Ens veiem dilluns!|월요일에 만나요!
+barat|싼|És molt barat.|아주 싸요.
+alt|높은|una muntanya alta|높은 산
+net|깨끗한|L'habitació és neta.|방이 깨끗해요.
+obrir|열다|Obri la porta, si us plau.|문을 여세요.
+seure|앉다|Segui aquí.|여기 앉으세요.
+caminar|걷다|Camini a poc a poc.|천천히 걸으세요.
+el paraigua|우산|Tinc un paraigua.|저는 우산이 있어요.
+la cançó|노래|una cançó bonica|아름다운 노래
 `);
 window.FUN_TALK(`
 P Un cafè, si us plau.|Quant és?|Puc pagar amb targeta?|Què em recomana?|Que bo!|El compte, si us plau.

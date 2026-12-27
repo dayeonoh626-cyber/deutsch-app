@@ -202,6 +202,23 @@ li|읽다|Mwen vle li.|저는 읽고 싶어요.
 ekri|쓰다|Mwen vle ekri.|저는 쓰고 싶어요.
 achte|사다|Mwen vle achte yon liv.|저는 책을 사고 싶어요.
 koute|듣다|Mwen vle koute mizik.|저는 음악을 듣고 싶어요.
+# more4
+kizin|부엌|Kote kizin nan ye?|부엌이 어디예요?
+chemiz|셔츠|yon chemiz nèf|새 셔츠
+mont|시계|Se mont mwen.|제 시계예요.
+vè|컵|yon vè dlo|물 한 컵
+asyèt|접시|de asyèt|접시 두 개
+kiyè|숟가락|Yon kiyè, tanpri.|숟가락 하나 주세요.
+lopital|병원|Kote lopital la ye?|병원이 어디예요?
+otobis|버스|Otobis la ap vini.|버스가 와요.
+bisiklèt|자전거|Se bisiklèt mwen.|제 자전거예요.
+lendi|월요일|N a wè lendi!|월요일에 만나요!
+bon mache|싼|Li bon mache anpil.|아주 싸요.
+wo|높은|yon mòn wo|높은 산
+pwòp|깨끗한|Chanm nan pwòp.|방이 깨끗해요.
+louvri|열다|Louvri pòt la, tanpri.|문을 여세요.
+chita|앉다|Chita la a.|여기 앉으세요.
+parapli|우산|Mwen gen yon parapli.|저는 우산이 있어요.
 `);
 window.FUN_TALK(`
 P Ban m yon kafe, tanpri.|Konbyen li koute?|Èske m ka peye ak kat?|Kisa ki bon isit la?|Li bon anpil!|Ban m bòdwo a, tanpri.

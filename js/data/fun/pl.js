@@ -238,6 +238,26 @@ czytać|읽다|Chcę czytać.|저는 읽고 싶어요.
 pisać|쓰다|Chcę pisać.|저는 쓰고 싶어요.
 kupić|사다|Chcę kupić książkę.|저는 책을 사고 싶어요.
 słuchać|듣다|Chcę słuchać muzyki.|저는 음악을 듣고 싶어요.
+# more4
+kuchnia|부엌|Gdzie jest kuchnia?|부엌이 어디예요?
+koszula|셔츠|nowa koszula|새 셔츠
+zegarek|시계|To mój zegarek.|제 시계예요.
+szklanka|컵|szklanka wody|물 한 컵
+talerz|접시|dwa talerze|접시 두 개
+łyżka|숟가락|Poproszę łyżkę.|숟가락 하나 주세요.
+szpital|병원|Gdzie jest szpital?|병원이 어디예요?
+autobus|버스|Autobus jedzie!|버스가 와요.
+rower|자전거|To mój rower.|제 자전거예요.
+list|편지|Piszę list.|저는 편지를 써요.
+poniedziałek|월요일|Do zobaczenia w poniedziałek!|월요일에 만나요!
+tani|싼|To jest bardzo tanie.|아주 싸요.
+wysoki|높은|wysoka góra|높은 산
+czysty|깨끗한|Pokój jest czysty.|방이 깨끗해요.
+otworzyć|열다|Proszę otworzyć drzwi.|문을 여세요.
+siadać|앉다|Proszę tu usiąść.|여기 앉으세요.
+iść|걷다|Proszę iść powoli.|천천히 걸으세요.
+parasol|우산|Mam parasol.|저는 우산이 있어요.
+piosenka|노래|piękna piosenka|아름다운 노래
 `);
 window.FUN_TALK(`
 P Poproszę kawę.|Ile to kosztuje?|Czy można zapłacić kartą?|Co pan poleca?|Pyszne!|Poproszę rachunek.

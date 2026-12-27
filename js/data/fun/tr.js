@@ -234,6 +234,26 @@ okumak|읽다|Okumak istiyorum.|저는 읽고 싶어요.
 yazmak|쓰다|Yazmak istiyorum.|저는 쓰고 싶어요.
 satın almak|사다|Bir kitap satın almak istiyorum.|저는 책을 사고 싶어요.
 dinlemek|듣다|Müzik dinlemek istiyorum.|저는 음악을 듣고 싶어요.
+# more4
+mutfak|부엌|Mutfak nerede?|부엌이 어디예요?
+gömlek|셔츠|yeni bir gömlek|새 셔츠
+saat|시계|Bu benim saatim.|제 시계예요.
+bardak|컵|bir bardak su|물 한 컵
+tabak|접시|iki tabak|접시 두 개
+kaşık|숟가락|Bir kaşık, lütfen.|숟가락 하나 주세요.
+hastane|병원|Hastane nerede?|병원이 어디예요?
+otobüs|버스|Otobüs geliyor.|버스가 와요.
+bisiklet|자전거|Bu benim bisikletim.|제 자전거예요.
+mektup|편지|Mektup yazıyorum.|저는 편지를 써요.
+pazartesi|월요일|Pazartesi görüşürüz!|월요일에 만나요!
+ucuz|싼|Çok ucuz.|아주 싸요.
+yüksek|높은|yüksek bir dağ|높은 산
+temiz|깨끗한|Oda temiz.|방이 깨끗해요.
+açmak|열다|Kapıyı açın, lütfen.|문을 여세요.
+oturmak|앉다|Buraya oturun.|여기 앉으세요.
+yürümek|걷다|Yavaş yürüyün.|천천히 걸으세요.
+şemsiye|우산|Şemsiyem var.|저는 우산이 있어요.
+şarkı|노래|güzel bir şarkı|아름다운 노래
 `);
 window.FUN_TALK(`
 P Bir kahve, lütfen.|Ne kadar?|Kart geçiyor mu?|Ne tavsiye edersiniz?|Çok lezzetli!|Hesap, lütfen.

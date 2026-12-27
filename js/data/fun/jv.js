@@ -206,6 +206,26 @@ maca|읽다|Aku arep maca.|저는 읽고 싶어요.
 nulis|쓰다|Aku arep nulis.|저는 쓰고 싶어요.
 tuku|사다|Aku arep tuku buku.|저는 책을 사고 싶어요.
 ngrungokake|듣다|Aku arep ngrungokake musik.|저는 음악을 듣고 싶어요.
+# more4
+pawon|부엌|Pawone ing endi?|부엌이 어디예요?
+kemeja|셔츠|kemeja anyar|새 셔츠
+jam tangan|시계|Iki jam tanganku.|제 시계예요.
+gelas|컵|banyu sagelas|물 한 컵
+piring|접시|piring loro|접시 두 개
+sendhok|숟가락|Njaluk sendhok siji.|숟가락 하나 주세요.
+rumah sakit|병원|Rumah sakite ing endi?|병원이 어디예요?
+bis|버스|Bise teka.|버스가 와요.
+pit|자전거|Iki pitku.|제 자전거예요.
+layang|편지|Aku nulis layang.|저는 편지를 써요.
+Senen|월요일|Ketemu dina Senen!|월요일에 만나요!
+murah|싼|Murah banget.|아주 싸요.
+dhuwur|높은|gunung sing dhuwur|높은 산
+resik|깨끗한|Kamare resik.|방이 깨끗해요.
+mbukak|열다|Tulung bukaken lawange.|문을 여세요.
+lungguh|앉다|Lungguh kene.|여기 앉으세요.
+mlaku|걷다|Mlakua alon-alon.|천천히 걸으세요.
+payung|우산|Aku duwe payung.|저는 우산이 있어요.
+lagu|노래|lagu sing apik|아름다운 노래
 `);
 window.FUN_TALK(`
 P Kopi setunggal, nggih.|Pinten regine?|Saged mbayar ngangge kertu?|Ingkang eca punapa?|Enak tenan!|Nyuwun nota, nggih.

@@ -205,6 +205,21 @@ pānui|읽다|Kei te hiahia au ki te pānui.|저는 읽고 싶어요.
 tuhi|쓰다|Kei te hiahia au ki te tuhi.|저는 쓰고 싶어요.
 hoko|사다|Kei te hiahia au ki te hoko pukapuka.|저는 책을 사고 싶어요.
 whakarongo|듣다|Kei te hiahia au ki te whakarongo ki te puoro.|저는 음악을 듣고 싶어요.
+# more4
+kīhini|부엌|Kei hea te kīhini?|부엌이 어디예요?
+hāte|셔츠|he hāte hou|새 셔츠
+wati|시계|Ko taku wati tēnei.|제 시계예요.
+kapu|컵|he kapu wai|물 한 컵
+pereti|접시|e rua ngā pereti|접시 두 개
+hōhipera|병원|Kei hea te hōhipera?|병원이 어디예요?
+pahi|버스|Kei te haere mai te pahi.|버스가 와요.
+paihikara|자전거|Ko taku paihikara tēnei.|제 자전거예요.
+reta|편지|Kei te tuhi reta au.|저는 편지를 써요.
+Rāhina|월요일|Ka kite i a koe ā te Rāhina!|월요일에 만나요!
+teitei|높은|he maunga teitei|높은 산
+huaki|열다|Huakina te tatau.|문을 여세요.
+noho|앉다|E noho ki konei.|여기 앉으세요.
+hīkoi|걷다|Kia āta hīkoi.|천천히 걸으세요.
 `);
 window.FUN_TALK(`
 P He kawhe māku.|He aha te utu?|Ka taea te utu mā te kāri?|He aha te kai pai i konei?|He tino reka!|Homai te pire.

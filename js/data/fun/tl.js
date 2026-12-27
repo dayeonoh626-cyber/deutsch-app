@@ -210,6 +210,26 @@ magbasa|읽다|Gusto kong magbasa.|저는 읽고 싶어요.
 magsulat|쓰다|Gusto kong magsulat.|저는 쓰고 싶어요.
 bumili|사다|Gusto kong bumili ng libro.|저는 책을 사고 싶어요.
 makinig|듣다|Gusto kong makinig ng musika.|저는 음악을 듣고 싶어요.
+# more4
+kusina|부엌|Nasaan ang kusina?|부엌이 어디예요?
+polo|셔츠|bagong polo|새 셔츠
+relo|시계|Relo ko ito.|제 시계예요.
+baso|컵|isang basong tubig|물 한 컵
+plato|접시|dalawang plato|접시 두 개
+kutsara|숟가락|Pahingi po ng kutsara.|숟가락 하나 주세요.
+ospital|병원|Nasaan ang ospital?|병원이 어디예요?
+bus|버스|Paparating na ang bus.|버스가 와요.
+bisikleta|자전거|Bisikleta ko ito.|제 자전거예요.
+liham|편지|Sumusulat ako ng liham.|저는 편지를 써요.
+Lunes|월요일|Magkita tayo sa Lunes!|월요일에 만나요!
+mura|싼|Murang-mura ito.|아주 싸요.
+mataas|높은|mataas na bundok|높은 산
+malinis|깨끗한|Malinis ang kuwarto.|방이 깨끗해요.
+buksan|열다|Pakibuksan po ang pinto.|문을 여세요.
+umupo|앉다|Umupo po kayo rito.|여기 앉으세요.
+maglakad|걷다|Maglakad ka nang dahan-dahan.|천천히 걸으세요.
+payong|우산|May payong ako.|저는 우산이 있어요.
+kanta|노래|magandang kanta|아름다운 노래
 `);
 window.FUN_TALK(`
 P Isang kape po.|Magkano po?|Puwede po bang card?|Ano po ang masarap dito?|Ang sarap!|Bill po.

@@ -193,6 +193,22 @@ kàwé|읽다|Mo fẹ́ kàwé.|저는 읽고 싶어요.
 kọ̀wé|쓰다|Mo fẹ́ kọ̀wé.|저는 쓰고 싶어요.
 rà|사다|Mo fẹ́ ra ìwé.|저는 책을 사고 싶어요.
 gbọ́|듣다|Mo fẹ́ gbọ́ orin.|저는 노래를 듣고 싶어요.
+# more4
+ilé ìdáná|부엌|Níbo ni ilé ìdáná wà?|부엌이 어디예요?
+ṣẹ́ẹ̀tì|셔츠|ṣẹ́ẹ̀tì tuntun|새 셔츠
+aago|시계|Aago mi nìyí.|제 시계예요.
+ife|컵|ife omi kan|물 한 컵
+àwo|접시|àwo méjì|접시 두 개
+ṣíbí|숟가락|Ẹ fún mi ní ṣíbí kan.|숟가락 하나 주세요.
+ilé ìwòsàn|병원|Níbo ni ilé ìwòsàn wà?|병원이 어디예요?
+kẹ̀kẹ́|자전거|Kẹ̀kẹ́ mi nìyí.|제 자전거예요.
+lẹ́tà|편지|Mo ń kọ lẹ́tà.|저는 편지를 써요.
+gíga|높은|òkè gíga|높은 산
+mímọ́|깨끗한|Yàrá náà mọ́.|방이 깨끗해요.
+ṣí|열다|Ẹ ṣí ilẹ̀kùn.|문을 여세요.
+jókòó|앉다|Ẹ jókòó síbí.|여기 앉으세요.
+rìn|걷다|Ẹ rọra rìn.|천천히 걸으세요.
+agbòjò|우산|Mo ní agbòjò.|저는 우산이 있어요.
 `);
 window.FUN_TALK(`
 P Ẹ jọ̀ọ́, ẹ fún mi ní kọfí.|Èló ni?|Ṣé mo lè fi káàdì sanwó?|Kí ni ó dára níbí?|Ó dùn!|Mo fẹ́ sanwó.

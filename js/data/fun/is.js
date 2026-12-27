@@ -208,6 +208,25 @@ lesa|읽다|Ég vil lesa.|저는 읽고 싶어요.
 skrifa|쓰다|Ég vil skrifa.|저는 쓰고 싶어요.
 kaupa|사다|Ég vil kaupa bók.|저는 책을 사고 싶어요.
 hlusta|듣다|Ég vil hlusta á tónlist.|저는 음악을 듣고 싶어요.
+# more4
+eldhús|부엌|Hvar er eldhúsið?|부엌이 어디예요?
+skyrta|셔츠|ný skyrta|새 셔츠
+úr|시계|Þetta er úrið mitt.|제 시계예요.
+diskur|접시|tveir diskar|접시 두 개
+skeið|숟가락|Eina skeið, takk.|숟가락 하나 주세요.
+sjúkrahús|병원|Hvar er sjúkrahúsið?|병원이 어디예요?
+strætó|버스|Strætó er að koma.|버스가 와요.
+hjól|자전거|Þetta er hjólið mitt.|제 자전거예요.
+bréf|편지|Ég er að skrifa bréf.|저는 편지를 써요.
+mánudagur|월요일|Sjáumst á mánudaginn!|월요일에 만나요!
+ódýr|싼|Þetta er mjög ódýrt.|아주 싸요.
+hár|높은|hátt fjall|높은 산
+hreinn|깨끗한|Herbergið er hreint.|방이 깨끗해요.
+opna|열다|Opnaðu dyrnar, takk.|문을 여세요.
+sitja|앉다|Sestu hér.|여기 앉으세요.
+ganga|걷다|Gakktu hægt.|천천히 걸으세요.
+regnhlíf|우산|Ég er með regnhlíf.|저는 우산이 있어요.
+lag|노래|fallegt lag|아름다운 노래
 `);
 window.FUN_TALK(`
 P Einn kaffibolla, takk.|Hvað kostar þetta?|Má ég borga með korti?|Hverju mælir þú með?|Þetta er mjög gott!|Má ég fá reikninginn?

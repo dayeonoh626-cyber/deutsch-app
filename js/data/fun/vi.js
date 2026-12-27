@@ -226,6 +226,26 @@ nhẹ|가벼운|Cái túi nhẹ.|가방이 가벼워요.
 viết|쓰다|Tôi muốn viết.|저는 쓰고 싶어요.
 mua|사다|Tôi muốn mua một quyển sách.|저는 책을 사고 싶어요.
 nghe|듣다|Tôi muốn nghe nhạc.|저는 음악을 듣고 싶어요.
+# more4
+nhà bếp|부엌|Nhà bếp ở đâu?|부엌이 어디예요?
+áo sơ mi|셔츠|áo sơ mi mới|새 셔츠
+đồng hồ|시계|Đây là đồng hồ của tôi.|제 시계예요.
+cái cốc|컵|một cốc nước|물 한 컵
+cái đĩa|접시|hai cái đĩa|접시 두 개
+cái thìa|숟가락|Cho tôi một cái thìa.|숟가락 하나 주세요.
+bệnh viện|병원|Bệnh viện ở đâu?|병원이 어디예요?
+xe buýt|버스|Xe buýt đến rồi.|버스가 왔어요.
+xe đạp|자전거|Đây là xe đạp của tôi.|제 자전거예요.
+bức thư|편지|Tôi viết thư.|저는 편지를 써요.
+thứ Hai|월요일|Hẹn gặp thứ Hai!|월요일에 만나요!
+rẻ|싼|Rẻ lắm.|아주 싸요.
+cao|높은|núi cao|높은 산
+sạch|깨끗한|Phòng sạch.|방이 깨끗해요.
+mở|열다|Xin mở cửa.|문을 여세요.
+ngồi|앉다|Mời ngồi đây.|여기 앉으세요.
+đi bộ|걷다|Đi chậm thôi nhé.|천천히 걸으세요.
+cái ô|우산|Tôi có ô.|저는 우산이 있어요.
+bài hát|노래|một bài hát hay|아름다운 노래
 `);
 window.FUN_TALK(`
 P Cho tôi một ly cà phê.|Bao nhiêu tiền?|Trả bằng thẻ được không?|Ở đây có gì ngon?|Ngon quá!|Tính tiền nhé.
