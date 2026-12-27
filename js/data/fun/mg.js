@@ -167,6 +167,20 @@ fandriampahalemana|평화|Mila fandriampahalemana aho.|평화를 원해요.
 tongotra|발|Marary ny tongotro.|발이 아파요.
 miandry|기다리다|Miandrasa kely azafady.|기다려 주세요.
 miaraka|함께|Andao hiaraka!|함께 가요!
+# day
+seza|의자|Vaovao ny seza.|의자가 새것이에요.
+latabatra|탁자|Eo ambonin'ny latabatra ny boky.|책이 탁자 위에 있어요.
+fandriana|침대|Lehibe ny fandriana.|침대가 커요.
+fahavaratra|여름|Mafana ny fahavaratra.|여름은 더워요.
+ririnina|겨울|Mangatsiaka ny ririnina.|겨울은 추워요.
+rahona|구름|Fotsy ny rahona.|구름이 하얘요.
+omaly|어제|Nijery sarimihetsika aho omaly.|저는 어제 영화를 봤어요.
+malahelo|슬픈|Nahoana ianao no malahelo?|왜 슬퍼요?
+haingana|빠른|Haingana ny lamasinina.|기차가 빨라요.
+miadana|느린|Miadana ny sokatra.|거북이는 느려요.
+mihomehy|웃다|Mihomehy matetika ianao.|당신은 자주 웃어요.
+mihira|노래하다|Te hihira aho.|저는 노래하고 싶어요.
+foana|항상|Misotro kafe foana aho.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Kafe iray, azafady.|Ohatrinona?|Afaka mandoa amin'ny karatra ve aho?|Inona no matsiro eto?|Matsiro be!|Ny faktiora, azafady.

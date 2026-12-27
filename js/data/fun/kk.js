@@ -160,6 +160,21 @@ window.FUN_VOCAB(`
 аяқ|발|Аяғым ауырып тұр. {ayaghym auyryp tur}|발이 아파요.|ayaq
 күту|기다리다|Күте тұрыңызшы. {küte turyngyzshy}|기다려 주세요.|kütu
 бірге|함께|Бірге барайық! {birge baraiyq}|함께 가요!|birge
+# day
+орындық|의자|Орындық жаңа. {oryndyq zhanga}|의자가 새것이에요.|oryndyq
+үстел|탁자|Кітап үстелдің үстінде. {kitap üstelding üstinde}|책이 탁자 위에 있어요.|üstel
+төсек|침대|Төсек үлкен. {tösek ülken}|침대가 커요.|tösek
+жаз|여름|Жаз ыстық. {zhaz ystyq}|여름은 더워요.|zhaz
+қыс|겨울|Қыс суық. {qys suyq}|겨울은 추워요.|qys
+бұлт|구름|Бұлт ақ. {bult aq}|구름이 하얘요.|bult
+кеше|어제|Мен кеше фильм көрдім. {men keshe film kördim}|저는 어제 영화를 봤어요.|keshe
+көңілсіз|슬픈|Неге көңілсізсің? {nege köngilsizsing}|왜 슬퍼요?|köngilsiz
+шаршау|지치다|Мен шаршадым. {men sharshadym}|저는 지쳤어요.|sharshau
+жылдам|빠른|Пойыз жылдам. {poyyz zhyldam}|기차가 빨라요.|zhyldam
+баяу|느린|Тасбақа баяу. {tasbaqa bayau}|거북이는 느려요.|bayau
+күлу|웃다|Сен жиі күлесің. {sen zhii külesing}|당신은 자주 웃어요.|külu
+ән айту|노래하다|Менің ән айтқым келеді. {mening än aytqym keledi}|저는 노래하고 싶어요.|än aytu
+әрқашан|항상|Мен әрқашан кофе ішемін. {men ärqashan kofe ishemin}|저는 항상 커피를 마셔요.|ärqashan
 `);
 window.FUN_TALK(`
 P Бір кофе беріңізші. {bir kofe beringizshi}|Қанша тұрады? {qansha turady}|Картамен төлеуге бола ма? {kartamen töleuge bola ma}|Не ұсынасыз? {ne usynasyz}|Өте дәмді! {öte dämdi}|Есепшотты беріңізші. {esepshotty beringizshi}

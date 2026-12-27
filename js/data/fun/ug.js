@@ -161,6 +161,19 @@ window.FUN_VOCAB(`
 پۇت|발|پۇتۇم ئاغرىۋاتىدۇ. {putum aghriwatidu}|발이 아파요.|put
 ساقلىماق|기다리다|ساقلاپ تۇرۇڭ. {saqlap turung}|기다려 주세요.|saqlimaq
 بىللە|함께|بىللە بارايلى! {bille barayli}|함께 가요!|bille
+# day
+خانا|방|خانا پاكىز. {xana pakiz}|방이 깨끗해요.|xana
+ئورۇندۇق|의자|ئورۇندۇق يېڭى. {orunduq yéngi}|의자가 새것이에요.|orunduq
+ئۈستەل|탁자|كىتاب ئۈستەلنىڭ ئۈستىدە. {kitab üstelning üstide}|책이 탁자 위에 있어요.|üstel
+كارىۋات|침대|كارىۋات چوڭ. {kariwat chong}|침대가 커요.|kariwat
+ياز|여름|ياز ئىسسىق. {yaz issiq}|여름은 더워요.|yaz
+قىش|겨울|قىش سوغۇق. {qish soghuq}|겨울은 추워요.|qish
+بۇلۇت|구름|بۇلۇت ئاق. {bulut aq}|구름이 하얘요.|bulut
+تۈنۈگۈن|어제|مەن تۈنۈگۈن كىنو كۆردۈم. {men tünügün kino kördüm}|저는 어제 영화를 봤어요.|tünügün
+چارچىماق|지치다|مەن چارچىدىم. {men charchidim}|저는 지쳤어요.|charchimaq
+تېز|빠른|پويىز تېز. {poyiz téz}|기차가 빨라요.|téz
+كۈلمەك|웃다|سىز كۆپ كۈلىسىز. {siz köp külisiz}|당신은 많이 웃어요.|külmek
+ھەمىشە|항상|مەن ھەمىشە قەھۋە ئىچىمەن. {men hemishe qehwe ichimen}|저는 항상 커피를 마셔요.|hemishe
 `);
 window.FUN_TALK(`
 P بىر قەھۋە بېرىڭ. {bir qehwe béring}|قانچە پۇل؟ {qanche pul}|كارتا بىلەن بولامدۇ؟ {karta bilen bolamdu}|نېمە تەملىك؟ {néme temlik}|بەك تەملىك! {bek temlik}|ھېسابلاڭ. {hésablang}

@@ -172,6 +172,20 @@ kapayapaan|평화|Gusto ko ng kapayapaan.|평화를 원해요.
 paa|발|Masakit ang paa ko.|발이 아파요.
 maghintay|기다리다|Maghintay po kayo.|기다려 주세요.
 magkasama|함께|Magkasama tayong pumunta!|함께 가요!
+# day
+upuan|의자|Bago ang upuan.|의자가 새것이에요.
+mesa|탁자|Nasa ibabaw ng mesa ang libro.|책이 탁자 위에 있어요.
+kama|침대|Malaki ang kama.|침대가 커요.
+tag-init|여름|Mainit ang tag-init.|여름은 더워요.
+taglamig|겨울|Malamig ang taglamig.|겨울은 추워요.
+ulap|구름|Puti ang ulap.|구름이 하얘요.
+kahapon|어제|Nanood ako ng sine kahapon.|저는 어제 영화를 봤어요.
+malungkot|슬픈|Bakit ka malungkot?|왜 슬퍼요?
+mabilis|빠른|Mabilis ang tren.|기차가 빨라요.
+mabagal|느린|Mabagal ang pagong.|거북이는 느려요.
+tumawa|웃다|Madalas kang tumawa.|당신은 자주 웃어요.
+kumanta|노래하다|Gusto kong kumanta.|저는 노래하고 싶어요.
+palagi|항상|Palagi akong umiinom ng kape.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Isang kape po.|Magkano po?|Puwede po bang card?|Ano po ang masarap dito?|Ang sarap!|Bill po.

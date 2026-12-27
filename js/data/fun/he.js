@@ -165,6 +165,20 @@ window.FUN_VOCAB(`
 רגל|발|כואבת לי הרגל. {koevet li haregel}|발이 아파요.|regel
 לחכות|기다리다|חכה רגע, בבקשה. {chake rega, bevakasha}|기다려 주세요.|lechakot
 ביחד|함께|בוא נלך ביחד! {bo nelech beyachad}|함께 가요!|beyachad
+# day
+כיסא|의자|הכיסא חדש. {hakise chadash}|의자가 새것이에요.|kise
+שולחן|탁자|הספר על השולחן. {hasefer al hashulchan}|책이 탁자 위에 있어요.|shulchan
+מיטה|침대|המיטה גדולה. {hamita gdola}|침대가 커요.|mita
+קיץ|여름|הקיץ חם. {hakayitz cham}|여름은 더워요.|kayitz
+חורף|겨울|החורף קר. {hachoref kar}|겨울은 추워요.|choref
+ענן|구름|הענן לבן. {haanan lavan}|구름이 하얘요.|anan
+אתמול|어제|אתמול ראיתי סרט. {etmol ra'iti seret}|저는 어제 영화를 봤어요.|etmol
+עצוב|슬픈|למה אתה עצוב? {lama ata atzuv}|왜 슬퍼요?|atzuv
+מהיר|빠른|הרכבת מהירה. {harakevet mehira}|기차가 빨라요.|mahir
+איטי|느린|הצב איטי. {hatzav iti}|거북이는 느려요.|iti
+לצחוק|웃다|אתה צוחק הרבה. {ata tzochek harbe}|당신은 많이 웃어요.|litzchok
+לשיר|노래하다|אני רוצה לשיר. {ani rotza lashir}|저는 노래하고 싶어요.|lashir
+תמיד|항상|אני תמיד שותה קפה. {ani tamid shota kafe}|저는 항상 커피를 마셔요.|tamid
 `);
 window.FUN_TALK(`
 P קפה בבקשה. {kafe bevakasha}|כמה זה עולה? {kama ze ole}|אפשר לשלם בכרטיס? {efshar leshalem bekartis}|מה טעים פה? {ma ta'im po}|טעים מאוד! {ta'im meod}|חשבון בבקשה. {cheshbon bevakasha}

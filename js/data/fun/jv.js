@@ -171,6 +171,19 @@ tentrem|평온한|Uripku tentrem.|제 삶은 평온해요.
 sikil|발|Sikilku lara.|발이 아파요.
 ngenteni|기다리다|Entenana sedhela.|잠깐 기다려 줘.
 bareng|함께|Ayo lunga bareng!|함께 가요!
+# day
+kursi|의자|Kursine anyar.|의자가 새것이에요.
+meja|탁자|Bukune ana ing dhuwur meja.|책이 탁자 위에 있어요.
+amben|침대|Ambene gedhe.|침대가 커요.
+mangsa ketiga|여름|Mangsa ketiga iku panas.|여름은 더워요.
+mega|구름|Megane putih.|구름이 하얘요.
+wingi|어제|Wingi aku nonton film.|저는 어제 영화를 봤어요.
+sedhih|슬픈|Kena apa kowe sedhih?|왜 슬퍼요?
+cepet|빠른|Sepure cepet.|기차가 빨라요.
+alon|느린|Bulus iku alon.|거북이는 느려요.
+ngguyu|웃다|Kowe asring ngguyu.|당신은 자주 웃어요.
+nyanyi|노래하다|Aku arep nyanyi.|저는 노래하고 싶어요.
+tansah|항상|Aku tansah ngombe kopi.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Kopi setunggal, nggih.|Pinten regine?|Saged mbayar ngangge kertu?|Ingkang eca punapa?|Enak tenan!|Nyuwun nota, nggih.

@@ -159,6 +159,20 @@ heddwch|평화|Dw i eisiau heddwch.|평화를 원해요.
 troed|발|Mae fy nhroed yn brifo.|발이 아파요.
 aros|기다리다|Arhoswch, os gwelwch yn dda.|기다려 주세요.
 gyda'n gilydd|함께|Dewch i ni fynd gyda'n gilydd!|함께 가요!
+# day
+cadair|의자|Mae'r gadair yn newydd.|의자가 새것이에요.
+bwrdd|탁자|Mae'r llyfr ar y bwrdd.|책이 탁자 위에 있어요.
+gwely|침대|Mae'r gwely yn fawr.|침대가 커요.
+haf|여름|Mae'r haf yn boeth.|여름은 더워요.
+gaeaf|겨울|Mae'r gaeaf yn oer.|겨울은 추워요.
+cwmwl|구름|Mae'r cwmwl yn wyn.|구름이 하얘요.
+ddoe|어제|Gwyliais i ffilm ddoe.|저는 어제 영화를 봤어요.
+trist|슬픈|Pam wyt ti'n drist?|왜 슬퍼요?
+cyflym|빠른|Mae'r trên yn gyflym.|기차가 빨라요.
+araf|느린|Mae'r crwban yn araf.|거북이는 느려요.
+chwerthin|웃다|Rwyt ti'n chwerthin yn aml.|당신은 자주 웃어요.
+canu|노래하다|Dw i eisiau canu.|저는 노래하고 싶어요.
+bob amser|항상|Dw i bob amser yn yfed coffi.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Coffi, os gwelwch yn dda.|Faint yw e?|Ga i dalu â cherdyn?|Beth dych chi'n argymell?|Mae'n flasus!|Y bil, os gwelwch yn dda.

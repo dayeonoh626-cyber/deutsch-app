@@ -164,6 +164,20 @@ window.FUN_VOCAB(`
 পা|발|আমার পা ব্যথা করছে। {amar pa betha korchhe}|발이 아파요.|pa
 অপেক্ষা করা|기다리다|একটু অপেক্ষা করুন। {ektu opekkha korun}|기다려 주세요.|opekkha kora
 একসাথে|함께|চলুন একসাথে যাই! {cholun ekshathe jai}|함께 가요!|ekshathe
+# day
+চেয়ার|의자|চেয়ারটা নতুন। {cheyarta notun}|의자가 새것이에요.|cheyar
+টেবিল|탁자|বইটা টেবিলের উপর। {boita tebiler upor}|책이 탁자 위에 있어요.|tebil
+বিছানা|침대|বিছানাটা বড়। {bichhanata boro}|침대가 커요.|bichhana
+গ্রীষ্মকাল|여름|গ্রীষ্মকাল গরম। {grishshokal gorom}|여름은 더워요.|grishshokal
+শীতকাল|겨울|শীতকাল ঠান্ডা। {shitkal thanda}|겨울은 추워요.|shitkal
+মেঘ|구름|মেঘটা সাদা। {meghta shada}|구름이 하얘요.|megh
+গতকাল|어제|গতকাল আমি সিনেমা দেখেছি। {gotokal ami shinema dekhechhi}|저는 어제 영화를 봤어요.|gotokal
+দুঃখিত|슬픈|তুমি দুঃখিত কেন? {tumi dukkhito keno}|왜 슬퍼요?|dukkhito
+দ্রুত|빨리, 빠른|ট্রেনটা দ্রুত চলে। {trenta druto chole}|기차가 빨리 가요.|druto
+ধীর|느린|কচ্ছপ ধীর। {kochchhop dhir}|거북이는 느려요.|dhir
+হাসা|웃다|তুমি প্রায়ই হাসো। {tumi prayi hasho}|당신은 자주 웃어요.|hasha
+গান গাওয়া|노래하다|আমি গান গাইতে চাই। {ami gan gaite chai}|저는 노래하고 싶어요.|gan gaoya
+সবসময়|항상|আমি সবসময় কফি খাই। {ami shobshomoy kophi khai}|저는 항상 커피를 마셔요.|shobshomoy
 `);
 window.FUN_TALK(`
 P এক কাপ কফি দিন। {ek kap kofi din}|কত দাম? {koto dam}|কার্ডে দেওয়া যাবে? {karde deoya jabe}|এখানে কী ভালো? {ekhane ki bhalo}|খুব মজা! {khub moja}|বিলটা দিন। {bilta din}

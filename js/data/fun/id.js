@@ -189,6 +189,22 @@ perdamaian|평화|Saya ingin perdamaian.|평화를 원해요.
 kaki|발|Kaki saya sakit.|발이 아파요.
 menunggu|기다리다|Tolong tunggu sebentar.|기다려 주세요.
 bersama|함께|Ayo pergi bersama!|함께 가요!
+# day
+rumah|집|Rumah itu kecil.|집이 작아요.
+kursi|의자|Kursi itu baru.|의자가 새것이에요.
+meja|탁자|Buku itu ada di atas meja.|책이 탁자 위에 있어요.
+tempat tidur|침대|Tempat tidur itu besar.|침대가 커요.
+musim panas|여름|Musim panas itu panas.|여름은 더워요.
+musim dingin|겨울|Musim dingin itu dingin.|겨울은 추워요.
+awan|구름|Awan itu putih.|구름이 하얘요.
+hari ini|오늘|Hari ini saya bekerja.|저는 오늘 일해요.
+kemarin|어제|Kemarin saya menonton film.|저는 어제 영화를 봤어요.
+sedih|슬픈|Kenapa kamu sedih?|왜 슬퍼요?
+cepat|빠른|Kereta itu cepat.|기차가 빨라요.
+lambat|느린|Kura-kura itu lambat.|거북이는 느려요.
+tertawa|웃다|Kamu sering tertawa.|당신은 자주 웃어요.
+bernyanyi|노래하다|Saya mau bernyanyi.|저는 노래하고 싶어요.
+selalu|항상|Saya selalu minum kopi.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Saya mau kopi satu.|Berapa harganya?|Bisa pakai kartu?|Apa yang enak di sini?|Enak sekali!|Minta bonnya.

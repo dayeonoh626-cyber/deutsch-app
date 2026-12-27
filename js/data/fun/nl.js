@@ -170,6 +170,21 @@ vrede|평화|Ik wil vrede.|평화를 원해요.
 voet|발|Mijn voet doet pijn.|발이 아파요.
 wachten|기다리다|Wacht even, alstublieft.|기다려 주세요.
 samen|함께|Laten we samen gaan!|함께 가요!
+# day
+de stoel|의자|De stoel is nieuw.|의자가 새것이에요.
+de tafel|탁자|Het boek ligt op de tafel.|책이 탁자 위에 있어요.
+het bed|침대|Het bed is groot.|침대가 커요.
+de zomer|여름|De zomer is warm.|여름은 더워요.
+de winter|겨울|De winter is koud.|겨울은 추워요.
+de wolk|구름|De wolk is wit.|구름이 하얘요.
+gisteren|어제|Gisteren heb ik een film gezien.|저는 어제 영화를 봤어요.
+blij|기쁜, 행복한|Ik ben blij.|저는 행복해요.
+verdrietig|슬픈|Waarom ben je verdrietig?|왜 슬퍼요?
+snel|빠른|De trein is snel.|기차가 빨라요.
+langzaam|느린|De schildpad is langzaam.|거북이는 느려요.
+lachen|웃다|Je lacht vaak.|당신은 자주 웃어요.
+zingen|노래하다|Ik wil zingen.|저는 노래하고 싶어요.
+altijd|항상|Ik drink altijd koffie.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Een koffie, alsjeblieft.|Hoeveel kost het?|Kan ik pinnen?|Wat is hier lekker?|Heerlijk!|Mag ik de rekening?

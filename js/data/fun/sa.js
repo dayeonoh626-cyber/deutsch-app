@@ -161,6 +161,20 @@ window.FUN_VOCAB(`
 पादः|발|मम पादे पीडा अस्ति। {mama pade pida asti}|발이 아파요.|padah
 प्रतीक्षा|기다리다|कृपया प्रतीक्षां करोतु। {kripaya pratiksham karotu}|기다려 주세요.|pratiksha
 सह|함께|सह गच्छामः! {saha gacchamah}|함께 가요!|saha
+# day
+आसनम्|의자|आसनं नवम् अस्ति। {asanam navam asti}|의자가 새것이에요.|asanam
+फलकम्|탁자|पुस्तकं फलके अस्ति। {pustakam phalake asti}|책이 탁자 위에 있어요.|phalakam
+शय्या|침대|शय्या विशाला अस्ति। {shayya vishala asti}|침대가 커요.|shayya
+ग्रीष्मः|여름|ग्रीष्मः उष्णः अस्ति। {grishmah ushnah asti}|여름은 더워요.|grishmah
+शिशिरः|겨울|शिशिरः शीतः अस्ति। {shishirah shitah asti}|겨울은 추워요.|shishirah
+मेघः|구름|मेघः श्वेतः अस्ति। {meghah shvetah asti}|구름이 하얘요.|meghah
+ह्यः|어제|ह्यः अहं चलच्चित्रम् अपश्यम्। {hyah aham chalachchitram apashyam}|저는 어제 영화를 봤어요.|hyah
+प्रसन्नः|기쁜, 행복한|अहं प्रसन्नः अस्मि। {aham prasannah asmi}|저는 행복해요.|prasannah
+दुःखितः|슬픈|त्वं किमर्थं दुःखितः असि? {tvam kimartham duhkhitah asi}|왜 슬퍼요?|duhkhitah
+शीघ्रम्|빨리|रेलयानं शीघ्रं गच्छति। {relayanam shighram gachchhati}|기차가 빨리 가요.|shighram
+हसति|웃다|त्वं बहुधा हससि। {tvam bahudha hasasi}|당신은 자주 웃어요.|hasati
+गायति|노래하다|अहं गातुम् इच्छामि। {aham gatum ichchhami}|저는 노래하고 싶어요.|gayati
+सर्वदा|항상|अहं सर्वदा जलं पिबामि। {aham sarvada jalam pibami}|저는 항상 물을 마셔요.|sarvada
 `);
 window.FUN_TALK(`
 P कृपया काफीं ददातु। {kripaya kaphim dadatu}|मूल्यं कियत्? {mulyam kiyat}|पत्रेण दातुं शक्यते वा? {patrena datum shakyate va}|अत्र किम् उत्तमम्? {atra kim uttamam}|अति मधुरम्! {ati madhuram}|कृपया मूल्यपत्रं ददातु। {kripaya mulyapatram dadatu}

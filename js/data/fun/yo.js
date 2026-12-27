@@ -158,6 +158,20 @@ mu|마시다|Mo fẹ́ mu omi.|물을 마시고 싶어요.
 ẹsẹ̀|발|Ẹsẹ̀ ń dùn mí.|발이 아파요.
 dúró|기다리다|Ẹ jọ̀ọ́, ẹ dúró.|기다려 주세요.
 papọ̀|함께|Ẹ jẹ́ ká lọ papọ̀!|함께 가요!
+# day
+àga|의자|Àga náà tuntun.|의자가 새것이에요.
+tábìlì|탁자|Ìwé náà wà lórí tábìlì.|책이 탁자 위에 있어요.
+ibùsùn|침대|Ibùsùn náà tóbi.|침대가 커요.
+ìgbà ẹ̀ẹ̀rùn|여름|Ìgbà ẹ̀ẹ̀rùn máa ń gbóná.|여름은 더워요.
+àwọsánmà|구름|Àwọsánmà náà funfun.|구름이 하얘요.
+àná|어제|Mo wo fíìmù lánàá.|저는 어제 영화를 봤어요.
+inú dídùn|기쁨|Inú mi dùn.|저는 기뻐요.
+ìbànújẹ́|슬픔|Kí ló dé tí inú rẹ bàjẹ́?|왜 속상해요?
+yára|빠르다|Ọkọ̀ ojú irin máa ń yára.|기차는 빨라요.
+lọ́ra|느리다|Ìjàpá máa ń lọ́ra.|거북이는 느려요.
+rẹ́rìn-ín|웃다|O máa ń rẹ́rìn-ín.|당신은 자주 웃어요.
+kọrin|노래하다|Mo fẹ́ kọrin.|저는 노래하고 싶어요.
+nígbà gbogbo|항상|Mo máa ń mu kọfí nígbà gbogbo.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Ẹ jọ̀ọ́, ẹ fún mi ní kọfí.|Èló ni?|Ṣé mo lè fi káàdì sanwó?|Kí ni ó dára níbí?|Ó dùn!|Mo fẹ́ sanwó.

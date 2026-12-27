@@ -169,6 +169,20 @@ keamanan|평화|Saya mahukan keamanan.|평화를 원해요.
 kaki|발|Kaki saya sakit.|발이 아파요.
 tunggu|기다리다|Tolong tunggu sekejap.|기다려 주세요.
 bersama|함께|Jom pergi bersama!|함께 가요!
+# day
+kerusi|의자|Kerusi itu baru.|의자가 새것이에요.
+meja|탁자|Buku itu ada di atas meja.|책이 탁자 위에 있어요.
+katil|침대|Katil itu besar.|침대가 커요.
+musim panas|여름|Musim panas itu panas.|여름은 더워요.
+musim sejuk|겨울|Musim sejuk itu sejuk.|겨울은 추워요.
+awan|구름|Awan itu putih.|구름이 하얘요.
+semalam|어제|Semalam saya menonton filem.|저는 어제 영화를 봤어요.
+sedih|슬픈|Kenapa awak sedih?|왜 슬퍼요?
+laju|빠른|Kereta api itu laju.|기차가 빨라요.
+perlahan|느린|Kura-kura itu perlahan.|거북이는 느려요.
+ketawa|웃다|Awak selalu ketawa.|당신은 자주 웃어요.
+menyanyi|노래하다|Saya mahu menyanyi.|저는 노래하고 싶어요.
+sentiasa|항상|Saya sentiasa minum kopi.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Kopi satu, tolong.|Berapa harganya?|Boleh bayar dengan kad?|Apa yang sedap di sini?|Sedapnya!|Tolong kira.

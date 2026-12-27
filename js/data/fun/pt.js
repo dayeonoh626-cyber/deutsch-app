@@ -170,6 +170,20 @@ paz|평화|Quero paz.|평화를 원해요.
 pé|발|Dói-me o pé.|발이 아파요.
 esperar|기다리다|Espere, por favor.|기다려 주세요.
 juntos|함께|Vamos juntos!|함께 가요!
+# day
+cadeira|의자|A cadeira é nova.|의자가 새것이에요.
+mesa|탁자|O livro está na mesa.|책이 탁자 위에 있어요.
+cama|침대|A cama é grande.|침대가 커요.
+verão|여름|O verão é quente.|여름은 더워요.
+inverno|겨울|O inverno é frio.|겨울은 추워요.
+nuvem|구름|A nuvem é branca.|구름이 하얘요.
+ontem|어제|Ontem vi um filme.|저는 어제 영화를 봤어요.
+triste|슬픈|Porque estás triste?|왜 슬퍼요?
+rápido|빠른|O comboio é rápido.|기차가 빨라요.
+lento|느린|A tartaruga é lenta.|거북이는 느려요.
+rir|웃다|Tu ris muitas vezes.|당신은 자주 웃어요.
+cantar|노래하다|Quero cantar.|저는 노래하고 싶어요.
+sempre|항상|Bebo sempre café.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Um café, por favor.|Quanto custa?|Posso pagar com cartão?|O que recomenda?|Que delícia!|A conta, por favor.

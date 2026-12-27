@@ -171,6 +171,20 @@ friður|평화|Ég vil frið.|평화를 원해요.
 fótur|발|Mér er illt í fætinum.|발이 아파요.
 bíða|기다리다|Bíddu aðeins.|잠깐 기다려 줘.
 saman|함께|Förum saman!|함께 가요!
+# day
+stóll|의자|Stóllinn er nýr.|의자가 새것이에요.
+borð|탁자|Bókin er á borðinu.|책이 탁자 위에 있어요.
+rúm|침대|Rúmið er stórt.|침대가 커요.
+sumar|여름|Sumarið er hlýtt.|여름은 더워요.
+vetur|겨울|Veturinn er kaldur.|겨울은 추워요.
+ský|구름|Skýið er hvítt.|구름이 하얘요.
+í gær|어제|Í gær sá ég bíómynd.|저는 어제 영화를 봤어요.
+leiður|슬픈|Af hverju ertu leiður?|왜 슬퍼요?
+hraður|빠른|Lestin er hröð.|기차가 빨라요.
+hægur|느린|Skjaldbakan er hæg.|거북이는 느려요.
+hlæja|웃다|Þú hlærð oft.|당신은 자주 웃어요.
+syngja|노래하다|Ég vil syngja.|저는 노래하고 싶어요.
+alltaf|항상|Ég drekk alltaf kaffi.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Einn kaffibolla, takk.|Hvað kostar þetta?|Má ég borga með korti?|Hverju mælir þú með?|Þetta er mjög gott!|Má ég fá reikninginn?

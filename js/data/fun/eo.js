@@ -168,6 +168,20 @@ sonĝo|꿈|La sonĝo estas bela.|꿈이 아름다워요.
 piedo|발|Mia piedo doloras.|발이 아파요.
 atendi|기다리다|Atendu, mi petas.|기다려 주세요.
 kune|함께|Ni iru kune!|함께 가요!
+# day
+seĝo|의자|La seĝo estas nova.|의자가 새것이에요.
+tablo|탁자|La libro estas sur la tablo.|책이 탁자 위에 있어요.
+lito|침대|La lito estas granda.|침대가 커요.
+somero|여름|Somero estas varma.|여름은 더워요.
+vintro|겨울|Vintro estas malvarma.|겨울은 추워요.
+nubo|구름|La nubo estas blanka.|구름이 하얘요.
+hieraŭ|어제|Hieraŭ mi spektis filmon.|저는 어제 영화를 봤어요.
+malĝoja|슬픈|Kial vi estas malĝoja?|왜 슬퍼요?
+rapida|빠른|La trajno estas rapida.|기차가 빨라요.
+malrapida|느린|La testudo estas malrapida.|거북이는 느려요.
+ridi|웃다|Vi ofte ridas.|당신은 자주 웃어요.
+kanti|노래하다|Mi volas kanti.|저는 노래하고 싶어요.
+ĉiam|항상|Mi ĉiam trinkas kafon.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Unu kafon, mi petas.|Kiom ĝi kostas?|Ĉu mi povas pagi per karto?|Kion vi rekomendas?|Tre bongusta!|La kalkulon, mi petas.

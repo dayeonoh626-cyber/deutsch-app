@@ -167,6 +167,21 @@ moemoeā|꿈|He ātaahua te moemoeā.|꿈이 아름다워요.
 rangimārie|평화|Kei te hiahia rangimārie ahau.|평화를 원해요.
 waewae|발|Kei te mamae taku waewae.|발이 아파요.
 tatari|기다리다|Taihoa, tatari mai.|기다려 주세요.
+# day
+tūru|의자|He hou te tūru.|의자가 새것이에요.
+tēpu|탁자|Kei runga te pukapuka i te tēpu.|책이 탁자 위에 있어요.
+moenga|침대|He nui te moenga.|침대가 커요.
+raumati|여름|He wera te raumati.|여름은 더워요.
+hōtoke|겨울|He makariri te hōtoke.|겨울은 추워요.
+kapua|구름|He mā te kapua.|구름이 하얘요.
+inanahi|어제|I mātakitaki kiriata au inanahi.|저는 어제 영화를 봤어요.
+harikoa|기쁜, 행복한|Kei te harikoa au.|저는 행복해요.
+pōuri|슬픈|He aha koe i pōuri ai?|왜 슬퍼요?
+tere|빠른|He tere te tereina.|기차가 빨라요.
+pōturi|느린|He pōturi te honu.|거북이는 느려요.
+ngāwari|쉬운|He ngāwari tēnei.|이것은 쉬워요.
+kata|웃다|He rite tonu tō kata.|당신은 자주 웃어요.
+waiata|노래하다|Kei te hiahia au ki te waiata.|저는 노래하고 싶어요.
 `);
 window.FUN_TALK(`
 P He kawhe māku.|He aha te utu?|Ka taea te utu mā te kāri?|He aha te kai pai i konei?|He tino reka!|Homai te pire.

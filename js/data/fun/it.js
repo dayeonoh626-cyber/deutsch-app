@@ -169,6 +169,20 @@ pace|평화|Voglio la pace.|평화를 원해요.
 piede|발|Mi fa male il piede.|발이 아파요.
 aspettare|기다리다|Aspetti, per favore.|기다려 주세요.
 insieme|함께|Andiamo insieme!|함께 가요!
+# day
+sedia|의자|La sedia è nuova.|의자가 새것이에요.
+tavolo|탁자|Il libro è sul tavolo.|책이 탁자 위에 있어요.
+letto|침대|Il letto è grande.|침대가 커요.
+estate|여름|L'estate è calda.|여름은 더워요.
+inverno|겨울|L'inverno è freddo.|겨울은 추워요.
+nuvola|구름|La nuvola è bianca.|구름이 하얘요.
+ieri|어제|Ieri ho visto un film.|저는 어제 영화를 봤어요.
+triste|슬픈|Perché sei triste?|왜 슬퍼요?
+veloce|빠른|Il treno è veloce.|기차가 빨라요.
+lento|느린|La tartaruga è lenta.|거북이는 느려요.
+ridere|웃다|Ridi spesso.|당신은 자주 웃어요.
+cantare|노래하다|Voglio cantare.|저는 노래하고 싶어요.
+sempre|항상|Bevo sempre il caffè.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Un caffè, per favore.|Quanto costa?|Posso pagare con la carta?|Che cosa mi consiglia?|Buonissimo!|Il conto, per favore.

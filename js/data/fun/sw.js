@@ -181,6 +181,21 @@ amani|평화|Ninataka amani.|평화를 원해요.
 mguu|발|Mguu unaniuma.|발이 아파요.
 kusubiri|기다리다|Subiri, tafadhali.|기다려 주세요.
 pamoja|함께|Twende pamoja!|함께 가요!
+# day
+nyumba|집|Nyumba ni ndogo.|집이 작아요.
+kiti|의자|Kiti ni kipya.|의자가 새것이에요.
+meza|탁자|Kitabu kiko juu ya meza.|책이 탁자 위에 있어요.
+kitanda|침대|Kitanda ni kikubwa.|침대가 커요.
+kiangazi|여름|Wakati wa kiangazi kuna joto.|여름은 더워요.
+majira ya baridi|겨울|Majira ya baridi ni baridi.|겨울은 추워요.
+wingu|구름|Wingu ni jeupe.|구름이 하얘요.
+leo|오늘|Leo ninafanya kazi.|저는 오늘 일해요.
+jana|어제|Jana niliangalia filamu.|저는 어제 영화를 봤어요.
+huzuni|슬픔|Kwa nini una huzuni?|왜 슬퍼요?
+haraka|빨리|Treni inakwenda haraka.|기차가 빨리 가요.
+kucheka|웃다|Unacheka mara nyingi.|당신은 자주 웃어요.
+kuimba|노래하다|Ninataka kuimba.|저는 노래하고 싶어요.
+daima|항상|Ninakunywa kahawa daima.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Naomba kahawa moja.|Ni bei gani?|Naweza kulipa kwa kadi?|Unapendekeza nini?|Tamu sana!|Naomba bili.

@@ -168,6 +168,21 @@ window.FUN_VOCAB(`
 पैर|발|मेरे पैर में दर्द है। {mere pair mein dard hai}|발이 아파요.|pair
 इंतज़ार करना|기다리다|कृपया इंतज़ार कीजिए। {kripaya intazaar kijiye}|기다려 주세요.|intazaar karna
 साथ|함께|साथ चलें! {saath chalein}|함께 가요!|saath
+# day
+कुर्सी|의자|कुर्सी नई है। {kursi nai hai}|의자가 새것이에요.|kursi
+मेज़|탁자|किताब मेज़ पर है। {kitaab mez par hai}|책이 탁자 위에 있어요.|mez
+बिस्तर|침대|बिस्तर बड़ा है। {bistar bara hai}|침대가 커요.|bistar
+गर्मी का मौसम|여름|गर्मी का मौसम गरम है। {garmi ka mausam garam hai}|여름은 더워요.|garmi ka mausam
+सर्दी का मौसम|겨울|सर्दी का मौसम ठंडा है। {sardi ka mausam thanda hai}|겨울은 추워요.|sardi ka mausam
+बादल|구름|बादल सफ़ेद है। {baadal safed hai}|구름이 하얘요.|baadal
+कल|어제|कल मैंने फ़िल्म देखी। {kal mainne film dekhi}|저는 어제 영화를 봤어요.|kal
+खुश|기쁜, 행복한|मैं खुश हूँ। {main khush hoon}|저는 행복해요.|khush
+उदास|슬픈|तुम उदास क्यों हो? {tum udaas kyon ho}|왜 슬퍼요?|udaas
+तेज़|빠른|रेलगाड़ी तेज़ है। {relgaari tez hai}|기차가 빨라요.|tez
+धीमा|느린|कछुआ धीमा है। {kachhua dheema hai}|거북이는 느려요.|dheema
+हँसना|웃다|तुम अक्सर हँसते हो। {tum aksar hanste ho}|당신은 자주 웃어요.|hansna
+गाना|노래하다|मैं गाना चाहती हूँ। {main gaana chaahti hoon}|저는 노래하고 싶어요.|gaana
+हमेशा|항상|मैं हमेशा कॉफ़ी पीती हूँ। {main hamesha kofi peeti hoon}|저는 항상 커피를 마셔요.|hamesha
 `);
 window.FUN_TALK(`
 P एक कॉफ़ी दीजिए। {ek kofi deejie}|कितने का है? {kitne ka hai}|कार्ड चलेगा? {kaard chalega}|यहाँ क्या अच्छा है? {yahaan kya achchha hai}|बहुत स्वादिष्ट! {bahut svaadisht}|बिल दीजिए। {bil deejie}

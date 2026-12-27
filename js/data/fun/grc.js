@@ -158,6 +158,21 @@ window.FUN_VOCAB(`
 πούς|발|Ἀλγῶ τὸν πόδα. {algo ton poda}|발이 아파요.|pous
 μένω|기다리다|Μεῖνον, παρακαλῶ. {meinon, parakalo}|기다려 주세요.|meno
 ὁμοῦ|함께|Ὁμοῦ βαδίζωμεν! {homou badizomen}|함께 가요!|homou
+# day
+δίφρος|의자|ὁ δίφρος καινός ἐστιν. {ho diphros kainos estin}|의자가 새것이에요.|diphros
+τράπεζα|탁자|τὸ βιβλίον ἐπὶ τῆς τραπέζης ἐστίν. {to biblion epi tes trapezes estin}|책이 탁자 위에 있어요.|trapeza
+κλίνη|침대|ἡ κλίνη μεγάλη ἐστίν. {he kline megale estin}|침대가 커요.|kline
+θέρος|여름|τὸ θέρος θερμόν ἐστιν. {to theros thermon estin}|여름은 더워요.|theros
+χειμών|겨울|ὁ χειμὼν ψυχρός ἐστιν. {ho cheimon psuchros estin}|겨울은 추워요.|cheimon
+νεφέλη|구름|ἡ νεφέλη λευκή ἐστιν. {he nephele leuke estin}|구름이 하얘요.|nephele
+χθές|어제|χθὲς τραγῳδίαν εἶδον. {chthes tragoidian eidon}|저는 어제 비극을 봤어요.|chthes
+λυπηρός|괴로운|διὰ τί λυπεῖ; {dia ti lupei}|왜 슬퍼해요?|luperos
+κάμνω|지치다|κάμνω. {kamno}|저는 지쳤어요.|kamno
+ταχύς|빠른|ὁ ἵππος ταχύς ἐστιν. {ho hippos tachus estin}|말이 빨라요.|tachus
+βραδύς|느린|ἡ χελώνη βραδεῖά ἐστιν. {he chelone bradeia estin}|거북이는 느려요.|bradus
+γελάω|웃다|πολλάκις γελᾷς. {pollakis gelais}|당신은 자주 웃어요.|gelao
+ᾄδω|노래하다|ᾄδειν βούλομαι. {aidein boulomai}|저는 노래하고 싶어요.|aido
+ἀεί|항상|ἀεὶ ὕδωρ πίνω. {aei hudor pino}|저는 항상 물을 마셔요.|aei
 `);
 window.FUN_TALK(`
 P οἶνον δός μοι. {oinon dos moi}|πόσου ἐστίν; {posou estin}|τί ἐστι τοῦτο; {ti esti touto}|τί ἀγαθόν ἐστιν ἐνθάδε; {ti agathon estin enthade}|ἡδύ ἐστιν! {hedu estin}|ἅλις. {halis}

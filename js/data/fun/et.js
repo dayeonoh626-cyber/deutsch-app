@@ -163,6 +163,20 @@ rahu|평화|Ma tahan rahu.|평화를 원해요.
 jalg|발|Mu jalg valutab.|발이 아파요.
 ootama|기다리다|Oodake, palun.|기다려 주세요.
 koos|함께|Lähme koos!|함께 가요!
+# day
+tool|의자|Tool on uus.|의자가 새것이에요.
+laud|탁자|Raamat on laual.|책이 탁자 위에 있어요.
+voodi|침대|Voodi on suur.|침대가 커요.
+suvi|여름|Suvi on soe.|여름은 더워요.
+talv|겨울|Talv on külm.|겨울은 추워요.
+pilv|구름|Pilv on valge.|구름이 하얘요.
+eile|어제|Eile vaatasin filmi.|저는 어제 영화를 봤어요.
+kurb|슬픈|Miks sa kurb oled?|왜 슬퍼요?
+kiire|빠른|Rong on kiire.|기차가 빨라요.
+aeglane|느린|Kilpkonn on aeglane.|거북이는 느려요.
+naerma|웃다|Sa naerad tihti.|당신은 자주 웃어요.
+laulma|노래하다|Ma tahan laulda.|저는 노래하고 싶어요.
+alati|항상|Ma joon alati kohvi.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Üks kohv, palun.|Kui palju see maksab?|Kas kaardiga saab maksta?|Mida te soovitate?|Väga maitsev!|Arve, palun.

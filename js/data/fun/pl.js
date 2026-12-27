@@ -200,6 +200,20 @@ pokój na świecie|세계 평화|Chcemy pokoju na świecie.|우리는 세계 평
 stopa|발|Boli mnie stopa.|발이 아파요.
 czekać|기다리다|Proszę czekać.|기다려 주세요.
 razem|함께|Chodźmy razem!|함께 가요!
+# day
+krzesło|의자|Krzesło jest nowe.|의자가 새것이에요.
+stół|탁자|Książka leży na stole.|책이 탁자 위에 있어요.
+łóżko|침대|Łóżko jest duże.|침대가 커요.
+lato|여름|Lato jest gorące.|여름은 더워요.
+zima|겨울|Zima jest zimna.|겨울은 추워요.
+chmura|구름|Chmura jest biała.|구름이 하얘요.
+wczoraj|어제|Wczoraj oglądałam film.|저는 어제 영화를 봤어요.
+smutny|슬픈|Dlaczego jesteś smutny?|왜 슬퍼요?
+szybki|빠른|Pociąg jest szybki.|기차가 빨라요.
+powolny|느린|Żółw jest powolny.|거북이는 느려요.
+śmiać się|웃다|Często się śmiejesz.|당신은 자주 웃어요.
+śpiewać|노래하다|Chcę śpiewać.|저는 노래하고 싶어요.
+zawsze|항상|Zawsze piję kawę.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Poproszę kawę.|Ile to kosztuje?|Czy można zapłacić kartą?|Co pan poleca?|Pyszne!|Poproszę rachunek.

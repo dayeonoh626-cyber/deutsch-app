@@ -166,6 +166,20 @@ tinchlik|평화|Men tinchlik istayman.|평화를 원해요.
 oyoq|발|Oyog'im og'riyapti.|발이 아파요.
 kutmoq|기다리다|Kutib turing.|기다려 주세요.
 birga|함께|Birga boramiz!|함께 가요!
+# day
+stul|의자|Stul yangi.|의자가 새것이에요.
+stol|탁자|Kitob stol ustida.|책이 탁자 위에 있어요.
+karavot|침대|Karavot katta.|침대가 커요.
+yoz|여름|Yoz issiq.|여름은 더워요.
+qish|겨울|Qish sovuq.|겨울은 추워요.
+bulut|구름|Bulut oq.|구름이 하얘요.
+kecha|어제|Kecha men film ko'rdim.|저는 어제 영화를 봤어요.
+xafa|슬픈|Nega xafasiz?|왜 슬퍼요?
+tez|빠른|Poyezd tez.|기차가 빨라요.
+sekin|느리게|Toshbaqa sekin yuradi.|거북이가 느리게 걸어요.
+kulmoq|웃다|Siz tez-tez kulasiz.|당신은 자주 웃어요.
+qo'shiq aytmoq|노래하다|Men qo'shiq aytmoqchiman.|저는 노래하고 싶어요.
+doim|항상|Men doim qahva ichaman.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Bitta kofe, iltimos.|Qancha turadi?|Karta bilan to'lasam bo'ladimi?|Nima mazali?|Juda mazali!|Hisobni bering, iltimos.

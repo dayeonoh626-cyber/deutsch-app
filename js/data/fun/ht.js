@@ -166,6 +166,20 @@ lapè|평화|Mwen vle lapè.|평화를 원해요.
 pye|발|Pye mwen fè m mal.|발이 아파요.
 tann|기다리다|Tann yon ti moman, tanpri.|기다려 주세요.
 ansanm|함께|Ann ale ansanm!|함께 가요!
+# day
+chèz|의자|Chèz la nèf.|의자가 새것이에요.
+tab|탁자|Liv la sou tab la.|책이 탁자 위에 있어요.
+kabann|침대|Kabann nan gwo.|침대가 커요.
+ete|여름|Ete a cho.|여름은 더워요.
+ivè|겨울|Ivè a frèt.|겨울은 추워요.
+nyaj|구름|Nyaj la blan.|구름이 하얘요.
+yè|어제|Yè mwen te gade yon fim.|저는 어제 영화를 봤어요.
+tris|슬픈|Poukisa ou tris?|왜 슬퍼요?
+rapid|빠른|Tren an rapid.|기차가 빨라요.
+dousman|천천히|Tòti mache dousman.|거북이가 천천히 걸어요.
+ri|웃다|Ou ri souvan.|당신은 자주 웃어요.
+chante|노래하다|Mwen vle chante.|저는 노래하고 싶어요.
+toujou|항상|Mwen toujou bwè kafe.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Ban m yon kafe, tanpri.|Konbyen li koute?|Èske m ka peye ak kat?|Kisa ki bon isit la?|Li bon anpil!|Ban m bòdwo a, tanpri.

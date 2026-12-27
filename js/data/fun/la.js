@@ -164,6 +164,21 @@ pax|평화|Pacem volo.|평화를 원해요.
 pes|발|Pes mihi dolet.|발이 아파요.
 exspectare|기다리다|Exspecta, quaeso.|기다려 주세요.
 una|함께|Eamus una!|함께 가요!
+# day
+sella|의자|Sella nova est.|의자가 새것이에요.
+mensa|탁자|Liber in mensa est.|책이 탁자 위에 있어요.
+lectus|침대|Lectus magnus est.|침대가 커요.
+aestas|여름|Aestas calida est.|여름은 더워요.
+hiems|겨울|Hiems frigida est.|겨울은 추워요.
+nubes|구름|Nubes alba est.|구름이 하얘요.
+heri|어제|Heri pelliculam spectavi.|저는 어제 영화를 봤어요.
+laetus|기쁜, 행복한|Laetus sum.|저는 행복해요.
+tristis|슬픈|Cur tristis es?|왜 슬퍼요?
+celer|빠른|Hamaxostichus celer est.|기차가 빨라요.
+tardus|느린|Testudo tarda est.|거북이는 느려요.
+ridere|웃다|Saepe rides.|당신은 자주 웃어요.
+cantare|노래하다|Cantare volo.|저는 노래하고 싶어요.
+semper|항상|Semper caffeam bibo.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Da mihi cafeam, quaeso.|Quanti constat?|Licetne charta solvere?|Quid hic bonum est?|Optime sapit!|Rationem, quaeso.

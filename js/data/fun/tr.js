@@ -196,6 +196,20 @@ barış|평화|Barış istiyorum.|평화를 원해요.
 ayak|발|Ayağım ağrıyor.|발이 아파요.
 beklemek|기다리다|Bekleyin, lütfen.|기다려 주세요.
 birlikte|함께|Birlikte gidelim!|함께 가요!
+# day
+sandalye|의자|Sandalye yeni.|의자가 새것이에요.
+masa|탁자|Kitap masanın üstünde.|책이 탁자 위에 있어요.
+yatak|침대|Yatak büyük.|침대가 커요.
+yaz|여름|Yaz sıcaktır.|여름은 더워요.
+kış|겨울|Kış soğuktur.|겨울은 추워요.
+bulut|구름|Bulut beyaz.|구름이 하얘요.
+dün|어제|Dün film izledim.|저는 어제 영화를 봤어요.
+üzgün|슬픈|Neden üzgünsün?|왜 슬퍼요?
+hızlı|빠른|Tren hızlı.|기차가 빨라요.
+yavaş|느린|Kaplumbağa yavaştır.|거북이는 느려요.
+gülmek|웃다|Sık sık gülüyorsun.|당신은 자주 웃어요.
+şarkı söylemek|노래하다|Şarkı söylemek istiyorum.|저는 노래하고 싶어요.
+her zaman|항상|Her zaman kahve içerim.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Bir kahve, lütfen.|Ne kadar?|Kart geçiyor mu?|Ne tavsiye edersiniz?|Çok lezzetli!|Hesap, lütfen.

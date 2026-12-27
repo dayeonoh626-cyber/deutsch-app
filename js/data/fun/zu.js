@@ -161,6 +161,21 @@ ukuthula|평화|Ngifuna ukuthula.|평화를 원해요.
 unyawo|발|Unyawo lwami lubuhlungu.|발이 아파요.
 ukulinda|기다리다|Ngicela ulinde.|기다려 주세요.
 ndawonye|함께|Asihambe ndawonye!|함께 가요!
+# day
+isihlalo|의자|Isihlalo sisha.|의자가 새것이에요.
+itafula|탁자|Incwadi iphezu kwetafula.|책이 탁자 위에 있어요.
+umbhede|침대|Umbhede mkhulu.|침대가 커요.
+ihlobo|여름|Ihlobo liyashisa.|여름은 더워요.
+ubusika|겨울|Ubusika buyabanda.|겨울은 추워요.
+ifu|구름|Ifu limhlophe.|구름이 하얘요.
+izolo|어제|Izolo ngibuke ifilimu.|저는 어제 영화를 봤어요.
+ukujabula|기뻐하다|Ngijabulile.|저는 기뻐요.
+ukudabuka|슬퍼하다|Kungani udabukile?|왜 슬퍼요?
+ukukhathala|지치다|Ngikhathele.|저는 피곤해요.
+ukushesha|서두르다, 빠르다|Isitimela siyashesha.|기차가 빨라요.
+ukuhleka|웃다|Uvame ukuhleka.|당신은 자주 웃어요.
+ukucula|노래하다|Ngifuna ukucula.|저는 노래하고 싶어요.
+njalo|언제나|Ngiphuza ikhofi njalo.|저는 언제나 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Ngicela ikhofi.|Yimalini?|Ngingakhokha ngekhadi?|Yini emnandi lapha?|Kumnandi!|Ngicela ukukhokha.

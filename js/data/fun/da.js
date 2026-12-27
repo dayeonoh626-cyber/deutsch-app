@@ -198,6 +198,21 @@ fred|평화|Jeg ønsker fred.|평화를 원해요.
 fod|발|Jeg har ondt i foden.|발이 아파요.
 vente|기다리다|Vent lidt, tak.|기다려 주세요.
 sammen|함께|Lad os gå sammen!|함께 가요!
+# day
+stol|의자|Stolen er ny.|의자가 새것이에요.
+bord|탁자|Bogen ligger på bordet.|책이 탁자 위에 있어요.
+seng|침대|Sengen er stor.|침대가 커요.
+sommer|여름|Sommeren er varm.|여름은 더워요.
+vinter|겨울|Vinteren er kold.|겨울은 추워요.
+sky|구름|Skyen er hvid.|구름이 하얘요.
+i går|어제|I går så jeg en film.|저는 어제 영화를 봤어요.
+glad|기쁜, 행복한|Jeg er glad.|저는 행복해요.
+ked af det|슬픈|Hvorfor er du ked af det?|왜 슬퍼요?
+hurtig|빠른|Toget er hurtigt.|기차가 빨라요.
+langsom|느린|Skildpadden er langsom.|거북이는 느려요.
+grine|웃다|Du griner tit.|당신은 자주 웃어요.
+synge|노래하다|Jeg vil synge.|저는 노래하고 싶어요.
+altid|항상|Jeg drikker altid kaffe.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P En kaffe, tak.|Hvad koster det?|Kan jeg betale med kort?|Hvad kan du anbefale?|Det smager rigtig godt!|Må jeg bede om regningen?

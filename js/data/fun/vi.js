@@ -186,6 +186,22 @@ hòa bình|평화|Tôi muốn hòa bình.|평화를 원해요.
 chân|발|Tôi đau chân.|발이 아파요.
 đợi|기다리다|Xin đợi một chút.|기다려 주세요.
 cùng nhau|함께|Chúng ta cùng nhau đi nhé!|함께 가요!
+# day
+nhà|집|Ngôi nhà nhỏ.|집이 작아요.
+ghế|의자|Cái ghế này mới.|의자가 새것이에요.
+bàn|탁자|Quyển sách ở trên bàn.|책이 탁자 위에 있어요.
+giường|침대|Cái giường to.|침대가 커요.
+mùa hè|여름|Mùa hè nóng.|여름은 더워요.
+mùa đông|겨울|Mùa đông lạnh.|겨울은 추워요.
+mây|구름|Mây trắng.|구름이 하얘요.
+hôm nay|오늘|Hôm nay tôi làm việc.|저는 오늘 일해요.
+hôm qua|어제|Hôm qua tôi xem phim.|저는 어제 영화를 봤어요.
+buồn|슬픈|Sao bạn buồn?|왜 슬퍼요?
+nhanh|빠른, 빨리|Tàu chạy nhanh.|기차가 빨리 달려요.
+chậm|느린|Con rùa chậm.|거북이는 느려요.
+cười|웃다|Bạn hay cười.|당신은 자주 웃어요.
+hát|노래하다|Tôi muốn hát.|저는 노래하고 싶어요.
+luôn luôn|항상|Tôi luôn luôn uống cà phê.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Cho tôi một ly cà phê.|Bao nhiêu tiền?|Trả bằng thẻ được không?|Ở đây có gì ngon?|Ngon quá!|Tính tiền nhé.

@@ -171,6 +171,20 @@ window.FUN_VOCAB(`
 เท้า|발|ฉันเจ็บเท้า {chan chep thao}|발이 아파요.|thao
 รอ|기다리다|รอสักครู่ {ro sak khru}|기다려 주세요.|ro
 ด้วยกัน|함께|ไปด้วยกันเถอะ {pai duai kan thoe}|함께 가요!|duai kan
+# day
+เก้าอี้|의자|เก้าอี้ใหม่ {kao-i mai}|의자가 새것이에요.|kao-i
+โต๊ะ|탁자|หนังสืออยู่บนโต๊ะ {nangsue yu bon to}|책이 탁자 위에 있어요.|to
+เตียง|침대|เตียงใหญ่ {tiang yai}|침대가 커요.|tiang
+ฤดูร้อน|여름|ฤดูร้อนอากาศร้อน {ruedu ron akat ron}|여름은 더워요.|ruedu ron
+ฤดูหนาว|겨울|ฤดูหนาวอากาศหนาว {ruedu nao akat nao}|겨울은 추워요.|ruedu nao
+เมฆ|구름|เมฆสีขาว {mek si khao}|구름이 하얘요.|mek
+เมื่อวาน|어제|เมื่อวานฉันดูหนัง {muea wan chan du nang}|저는 어제 영화를 봤어요.|muea wan
+เศร้า|슬픈|ทำไมคุณเศร้า {thammai khun sao}|왜 슬퍼요?|sao
+เร็ว|빠른|รถไฟเร็ว {rotfai reo}|기차가 빨라요.|reo
+ช้า|느린|เต่าช้า {tao cha}|거북이는 느려요.|cha
+หัวเราะ|웃다|คุณหัวเราะบ่อย {khun huaro boi}|당신은 자주 웃어요.|huaro
+ร้องเพลง|노래하다|ฉันอยากร้องเพลง {chan yak rong phleng}|저는 노래하고 싶어요.|rong phleng
+เสมอ|항상|ฉันดื่มกาแฟเสมอ {chan duem kafae samoe}|저는 항상 커피를 마셔요.|samoe
 `);
 window.FUN_TALK(`
 P ขอกาแฟหนึ่งแก้ว {kho kafae nueng kaeo}|เท่าไรคะ {thao rai kha}|จ่ายด้วยบัตรได้ไหม {chai duai bat dai mai}|มีอะไรแนะนำไหม {mi arai naenam mai}|อร่อยมาก! {aroi mak}|เก็บเงินด้วย {kep ngoen duai}

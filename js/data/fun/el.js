@@ -168,6 +168,20 @@ window.FUN_VOCAB(`
 πόδι|발|Πονάει το πόδι μου. {ponái to pódi mou}|발이 아파요.|pódi
 περιμένω|기다리다|Περιμένετε, παρακαλώ. {periménete, parakaló}|기다려 주세요.|periméno
 μαζί|함께|Πάμε μαζί! {páme mazí}|함께 가요!|mazí
+# day
+καρέκλα|의자|Η καρέκλα είναι καινούρια. {i karekla ine kenouria}|의자가 새것이에요.|karekla
+τραπέζι|탁자|Το βιβλίο είναι πάνω στο τραπέζι. {to vivlio ine pano sto trapezi}|책이 탁자 위에 있어요.|trapezi
+κρεβάτι|침대|Το κρεβάτι είναι μεγάλο. {to krevati ine megalo}|침대가 커요.|krevati
+καλοκαίρι|여름|Το καλοκαίρι είναι ζεστό. {to kalokeri ine zesto}|여름은 더워요.|kalokeri
+χειμώνας|겨울|Ο χειμώνας είναι κρύος. {o chimonas ine krios}|겨울은 추워요.|chimonas
+σύννεφο|구름|Το σύννεφο είναι άσπρο. {to sinnefo ine aspro}|구름이 하얘요.|sinnefo
+χθες|어제|Χθες είδα μια ταινία. {chthes ida mia tenia}|저는 어제 영화를 봤어요.|chthes
+λυπημένος|슬픈|Γιατί είσαι λυπημένος; {yiati ise lipimenos}|왜 슬퍼요?|lipimenos
+γρήγορος|빠른|Το τρένο είναι γρήγορο. {to treno ine grigoro}|기차가 빨라요.|grigoros
+αργός|느린|Η χελώνα είναι αργή. {i chelona ine aryi}|거북이는 느려요.|argos
+γελάω|웃다|Γελάς συχνά. {yelas sichna}|당신은 자주 웃어요.|yelao
+τραγουδάω|노래하다|Θέλω να τραγουδήσω. {thelo na tragoudiso}|저는 노래하고 싶어요.|tragoudao
+πάντα|항상|Πάντα πίνω καφέ. {panda pino kafe}|저는 항상 커피를 마셔요.|panda
 `);
 window.FUN_TALK(`
 P Έναν καφέ, παρακαλώ. {enan kafe, parakalo}|Πόσο κάνει; {poso kani}|Μπορώ να πληρώσω με κάρτα; {boro na pliroso me karta}|Τι προτείνετε; {ti protinete}|Πολύ νόστιμο! {poli nostimo}|Τον λογαριασμό, παρακαλώ. {ton logariasmo, parakalo}

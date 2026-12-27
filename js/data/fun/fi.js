@@ -189,6 +189,23 @@ rauha|평화|Haluan rauhaa.|평화를 원해요.
 jalka|발|Jalkaan sattuu.|발이 아파요.
 odottaa|기다리다|Odottakaa hetki.|기다려 주세요.
 yhdessä|함께|Mennään yhdessä!|함께 가요!
+# day
+talo|집|Talo on pieni.|집이 작아요.
+tuoli|의자|Tuoli on uusi.|의자가 새것이에요.
+pöytä|탁자|Kirja on pöydällä.|책이 탁자 위에 있어요.
+sänky|침대|Sänky on iso.|침대가 커요.
+kesä|여름|Kesä on lämmin.|여름은 더워요.
+talvi|겨울|Talvi on kylmä.|겨울은 추워요.
+pilvi|구름|Pilvi on valkoinen.|구름이 하얘요.
+tänään|오늘|Olen tänään töissä.|저는 오늘 일해요.
+eilen|어제|Katsoin eilen elokuvan.|저는 어제 영화를 봤어요.
+iloinen|기쁜, 행복한|Olen iloinen.|저는 행복해요.
+surullinen|슬픈|Miksi olet surullinen?|왜 슬퍼요?
+nopea|빠른|Juna on nopea.|기차가 빨라요.
+hidas|느린|Kilpikonna on hidas.|거북이는 느려요.
+nauraa|웃다|Sinä naurat usein.|당신은 자주 웃어요.
+laulaa|노래하다|Haluan laulaa.|저는 노래하고 싶어요.
+aina|항상|Juon aina kahvia.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P Yksi kahvi, kiitos.|Paljonko se maksaa?|Voinko maksaa kortilla?|Mitä suosittelet?|Tosi hyvää!|Saisinko laskun?

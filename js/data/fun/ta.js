@@ -167,6 +167,22 @@ window.FUN_VOCAB(`
 கால்|발|எனக்குக் கால் வலிக்கிறது. {enakku kaal valikkiradhu}|발이 아파요.|kaal
 காத்திரு|기다리다|கொஞ்சம் காத்திருங்கள். {konjam kaaththirungal}|기다려 주세요.|kaaththiru
 சேர்ந்து|함께|சேர்ந்து போகலாம்! {serndhu pogalaam}|함께 가요!|serndhu
+# day
+நாற்காலி|의자|நாற்காலி புதியது. {naarkaali pudhiyadhu}|의자가 새것이에요.|naarkaali
+மேசை|탁자|புத்தகம் மேசை மேல் இருக்கிறது. {puththagam mesai mel irukkiradhu}|책이 탁자 위에 있어요.|mesai
+படுக்கை|침대|படுக்கை பெரியது. {padukkai periyadhu}|침대가 커요.|padukkai
+சோறு|쌀, 밥|நான் சோறு சாப்பிடுகிறேன். {naan soru saappidugiren}|저는 밥을 먹어요.|soru
+கோடைகாலம்|여름|கோடைகாலம் வெப்பமானது. {kodaikaalam veppamaanadhu}|여름은 더워요.|kodaikaalam
+குளிர்காலம்|겨울|குளிர்காலம் குளிரானது. {kulirkaalam kuliraanadhu}|겨울은 추워요.|kulirkaalam
+மேகம்|구름|மேகம் வெள்ளையாக இருக்கிறது. {megam vellaiyaaga irukkiradhu}|구름이 하얘요.|megam
+நேற்று|어제|நேற்று நான் படம் பார்த்தேன். {netru naan padam paarththen}|저는 어제 영화를 봤어요.|netru
+சோகம்|슬픔|ஏன் சோகமாக இருக்கிறாய்? {en sogamaaga irukkiraay}|왜 슬퍼요?|sogam
+சோர்வு|피로|நான் சோர்வாக இருக்கிறேன். {naan sorvaaga irukkiren}|저는 피곤해요.|sorvu
+வேகமாக|빠르게|ரயில் வேகமாகப் போகிறது. {rayil vegamaagap pogiradhu}|기차가 빠르게 가요.|vegamaaga
+மெதுவாக|천천히|ஆமை மெதுவாக நடக்கிறது. {aamai medhuvaaga nadakkiradhu}|거북이가 천천히 걸어요.|medhuvaaga
+சிரி|웃다|நீ அடிக்கடி சிரிக்கிறாய். {nee adikkadi sirikkiraay}|당신은 자주 웃어요.|siri
+பாடு|노래하다|நான் பாட விரும்புகிறேன். {naan paada virumbugiren}|저는 노래하고 싶어요.|paadu
+எப்போதும்|항상|நான் எப்போதும் காபி குடிக்கிறேன். {naan eppodhum kaapi kudikkiren}|저는 항상 커피를 마셔요.|eppodhum
 `);
 window.FUN_TALK(`
 P ஒரு காபி கொடுங்கள். {oru kaapi kodungal}|எவ்வளவு? {evvalavu}|கார்டு எடுப்பீர்களா? {kaardu eduppeergalaa}|இங்கே எது நல்லா இருக்கும்? {inge edhu nallaa irukkum}|ரொம்ப சுவை! {romba suvai}|பில் கொடுங்கள். {bil kodungal}

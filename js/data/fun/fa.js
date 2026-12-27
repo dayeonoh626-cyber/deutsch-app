@@ -166,6 +166,20 @@ window.FUN_VOCAB(`
 پا|발|پایم درد می‌کند. {pâyam dard mikonad}|발이 아파요.|pâ
 صبر کردن|기다리다|لطفاً صبر کنید. {lotfan sabr konid}|기다려 주세요.|sabr kardan
 با هم|함께|با هم برویم! {bâ ham beravim}|함께 가요!|bâ ham
+# day
+صندلی|의자|صندلی نو است. {sandali now ast}|의자가 새것이에요.|sandali
+میز|탁자|کتاب روی میز است. {ketab ru-ye miz ast}|책이 탁자 위에 있어요.|miz
+تخت|침대|تخت بزرگ است. {takht bozorg ast}|침대가 커요.|takht
+تابستان|여름|تابستان گرم است. {tabestan garm ast}|여름은 더워요.|tabestan
+زمستان|겨울|زمستان سرد است. {zemestan sard ast}|겨울은 추워요.|zemestan
+ابر|구름|ابر سفید است. {abr sefid ast}|구름이 하얘요.|abr
+دیروز|어제|دیروز فیلم دیدم. {diruz film didam}|저는 어제 영화를 봤어요.|diruz
+غمگین|슬픈|چرا غمگینی؟ {chera ghamgini}|왜 슬퍼요?|ghamgin
+سریع|빠른|قطار سریع است. {ghatar sari ast}|기차가 빨라요.|sari
+کند|느린|لاک‌پشت کند است. {lakposht kond ast}|거북이는 느려요.|kond
+خندیدن|웃다|تو زیاد می‌خندی. {to ziyad mikhandi}|당신은 많이 웃어요.|khandidan
+آواز خواندن|노래하다|می‌خواهم آواز بخوانم. {mikhaham avaz bekhanam}|저는 노래하고 싶어요.|avaz khandan
+همیشه|항상|من همیشه قهوه می‌نوشم. {man hamishe ghahve minusham}|저는 항상 커피를 마셔요.|hamishe
 `);
 window.FUN_TALK(`
 P یک قهوه، لطفاً. {yek ghahve, lotfan}|چند است؟ {chand ast}|با کارت می‌شود؟ {ba kart mishavad}|چی پیشنهاد می‌کنید؟ {chi pishnahad mikonid}|خیلی خوشمزه است! {kheyli khoshmaze ast}|صورت‌حساب، لطفاً. {surathesab, lotfan}

@@ -170,6 +170,21 @@ window.FUN_VOCAB(`
 ոտք|발|Ոտքս ցավում է։ {votks tsavum e}|발이 아파요.|votk
 սպասել|기다리다|Սպասեք, խնդրում եմ։ {spasek, khndrum em}|기다려 주세요.|spasel
 միասին|함께|Գնանք միասին։ {gnank miasin}|함께 가요!|miasin
+# day
+աթոռ|의자|Աթոռը նոր է։ {atory nor e}|의자가 새것이에요.|ator
+սեղան|탁자|Գիրքը սեղանի վրա է։ {girky seghani vra e}|책이 탁자 위에 있어요.|seghan
+մահճակալ|침대|Մահճակալը մեծ է։ {mahchakaly mets e}|침대가 커요.|mahchakal
+ամառ|여름|Ամառը շոգ է։ {amary shog e}|여름은 더워요.|amar
+ձմեռ|겨울|Ձմեռը ցուրտ է։ {dzmery tsurt e}|겨울은 추워요.|dzmer
+ամպ|구름|Ամպը սպիտակ է։ {ampy spitak e}|구름이 하얘요.|amp
+երեկ|어제|Երեկ ֆիլմ դիտեցի։ {yerek film ditetsi}|저는 어제 영화를 봤어요.|yerek
+ուրախ|기쁜, 행복한|Ես ուրախ եմ։ {yes urakh em}|저는 행복해요.|urakh
+տխուր|슬픈|Ինչո՞ւ ես տխուր։ {inchu es tkhur}|왜 슬퍼요?|tkhur
+արագ|빠른|Գնացքն արագ է։ {gnatskn arag e}|기차가 빨라요.|arag
+դանդաղ|느린|Կրիան դանդաղ է։ {krian dandagh e}|거북이는 느려요.|dandagh
+ծիծաղել|웃다|Դու հաճախ ես ծիծաղում։ {du hachakh es tsitsaghum}|당신은 자주 웃어요.|tsitsaghel
+երգել|노래하다|Ուզում եմ երգել։ {uzum em yergel}|저는 노래하고 싶어요.|yergel
+միշտ|항상|Ես միշտ սուրճ եմ խմում։ {yes misht surch em khmum}|저는 항상 커피를 마셔요.|misht
 `);
 window.FUN_TALK(`
 P Մեկ սուրճ, խնդրում եմ։ {mek surch, khndrum em}|Ի՞նչ արժե։ {inch arzhe}|Կարո՞ղ եմ քարտով վճարել։ {karogh em kartov vcharel}|Ի՞նչ խորհուրդ կտաք։ {inch khorhurd ktak}|Շատ համեղ է։ {shat hamegh e}|Հաշիվը, խնդրում եմ։ {hashivy, khndrum em}

@@ -162,6 +162,19 @@ window.FUN_VOCAB(`
 پاؤں|발|میرے پاؤں میں درد ہے۔ {mere paaon mein dard hai}|발이 아파요.|paaon
 انتظار کرنا|기다리다|براہ کرم انتظار کیجیے۔ {baraah-e-karam intezaar kijiye}|기다려 주세요.|intezaar karna
 ساتھ|함께|ساتھ چلیں! {saath chalein}|함께 가요!|saath
+# day
+کرسی|의자|کرسی نئی ہے۔ {kursi nayi hai}|의자가 새것이에요.|kursi
+میز|탁자|کتاب میز پر ہے۔ {kitaab mez par hai}|책이 탁자 위에 있어요.|mez
+بستر|침대|بستر بڑا ہے۔ {bistar bara hai}|침대가 커요.|bistar
+گرمی کا موسم|여름|گرمی کا موسم گرم ہے۔ {garmi ka mausam garm hai}|여름은 더워요.|garmi ka mausam
+سردی کا موسم|겨울|سردی کا موسم ٹھنڈا ہے۔ {sardi ka mausam thanda hai}|겨울은 추워요.|sardi ka mausam
+بادل|구름|بادل سفید ہے۔ {baadal safed hai}|구름이 하얘요.|baadal
+اداس|슬픈|تم اداس کیوں ہو؟ {tum udaas kyon ho}|왜 슬퍼요?|udaas
+تیز|빠른|ریل گاڑی تیز ہے۔ {rail gaari tez hai}|기차가 빨라요.|tez
+سست|느린|کچھوا سست ہے۔ {kachhua sust hai}|거북이는 느려요.|sust
+ہنسنا|웃다|تم اکثر ہنستے ہو۔ {tum aksar hanste ho}|당신은 자주 웃어요.|hansna
+گانا|노래하다|میں گانا چاہتی ہوں۔ {main gaana chaahti hun}|저는 노래하고 싶어요.|gaana
+ہمیشہ|항상|میں ہمیشہ کافی پیتی ہوں۔ {main hamesha coffee peeti hun}|저는 항상 커피를 마셔요.|hamesha
 `);
 window.FUN_TALK(`
 P ایک کافی دیجیے۔ {ek coffee dijiye}|یہ کتنے کا ہے؟ {yeh kitne ka hai}|کیا کارڈ چلے گا؟ {kya card chalega}|آپ کیا تجویز کریں گے؟ {aap kya tajweez karenge}|بہت مزیدار ہے! {bahut mazedar hai}|بل دیجیے۔ {bill dijiye}

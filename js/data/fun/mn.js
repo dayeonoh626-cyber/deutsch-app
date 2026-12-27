@@ -161,6 +161,22 @@ window.FUN_VOCAB(`
 хөл|발|Миний хөл өвдөж байна. {minii khöl övdöj baina}|발이 아파요.|khöl
 хүлээх|기다리다|Түр хүлээгээрэй. {tür khüleegeerei}|기다려 주세요.|khüleekh
 хамт|함께|Хамт явъя! {khamt yavya}|함께 가요!|khamt
+# day
+сандал|의자|Сандал шинэ. {sandal shine}|의자가 새것이에요.|sandal
+ширээ|탁자|Ном ширээн дээр байна. {nom shireen deer baina}|책이 탁자 위에 있어요.|shiree
+ор|침대|Ор том. {or tom}|침대가 커요.|or
+зун|여름|Зун халуун. {zun khaluun}|여름은 더워요.|zun
+өвөл|겨울|Өвөл хүйтэн. {övöl khüiten}|겨울은 추워요.|övöl
+үүл|구름|Үүл цагаан. {üül tsagaan}|구름이 하얘요.|üül
+өчигдөр|어제|Би өчигдөр кино үзсэн. {bi öchigdör kino üzsen}|저는 어제 영화를 봤어요.|öchigdör
+баяртай байх|기쁘다|Би баяртай байна. {bi bayartai baina}|저는 기뻐요.|bayartai baikh
+гунигтай|슬픈|Чи яагаад гунигтай байна вэ? {chi yaagaad gunigtai baina ve}|왜 슬퍼요?|gunigtai
+ядрах|지치다|Би ядарч байна. {bi yadarch baina}|저는 피곤해요.|yadrakh
+хурдан|빠른|Галт тэрэг хурдан. {galt tereg khurdan}|기차가 빨라요.|khurdan
+удаан|느린|Яст мэлхий удаан. {yast melkhii udaan}|거북이는 느려요.|udaan
+инээх|웃다|Чи байнга инээдэг. {chi bainga ineedeg}|당신은 자주 웃어요.|ineekh
+дуулах|노래하다|Би дуулмаар байна. {bi duulmaar baina}|저는 노래하고 싶어요.|duulakh
+үргэлж|항상|Би үргэлж кофе уудаг. {bi ürgelj kofe uudag}|저는 항상 커피를 마셔요.|ürgelj
 `);
 window.FUN_TALK(`
 P Нэг кофе өгөөч. {neg kofe ögööch}|Энэ ямар үнэтэй вэ? {ene yamar ünetei ve}|Картаар төлж болох уу? {kartaar tölj bolokh uu}|Юу амттай вэ? {yuu amttai ve}|Маш амттай байна! {mash amttai baina}|Тооцоогоо хийе. {tootsoogoo khiiye}

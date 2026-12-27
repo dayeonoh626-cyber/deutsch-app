@@ -172,6 +172,20 @@ window.FUN_VOCAB(`
 нога|발|У мене болить нога. {u mene bolyt noha}|발이 아파요.|noha
 чекати|기다리다|Зачекайте, будь ласка. {zachekayte, bud laska}|기다려 주세요.|chekaty
 разом|함께|Ходімо разом! {khodimo razom}|함께 가요!|razom
+# day
+стілець|의자|Стілець новий. {stilets novyy}|의자가 새것이에요.|stilets
+стіл|탁자|Книга на столі. {knyha na stoli}|책이 탁자 위에 있어요.|stil
+ліжко|침대|Ліжко велике. {lizhko velyke}|침대가 커요.|lizhko
+літо|여름|Літо спекотне. {lito spekotne}|여름은 더워요.|lito
+зима|겨울|Зима холодна. {zyma kholodna}|겨울은 추워요.|zyma
+хмара|구름|Хмара біла. {khmara bila}|구름이 하얘요.|khmara
+вчора|어제|Вчора я дивилася фільм. {vchora ya dyvylasya film}|저는 어제 영화를 봤어요.|vchora
+сумний|슬픈|Чому ти сумний? {chomu ty sumnyy}|왜 슬퍼요?|sumnyy
+швидкий|빠른|Потяг швидкий. {potyah shvydkyy}|기차가 빨라요.|shvydkyy
+повільний|느린|Черепаха повільна. {cherepakha povilna}|거북이는 느려요.|povilnyy
+сміятися|웃다|Ти часто смієшся. {ty chasto smiyeshsya}|당신은 자주 웃어요.|smiyatysya
+співати|노래하다|Я хочу співати. {ya khochu spivaty}|저는 노래하고 싶어요.|spivaty
+завжди|항상|Я завжди п'ю каву. {ya zavzhdy pyu kavu}|저는 항상 커피를 마셔요.|zavzhdy
 `);
 window.FUN_TALK(`
 P Одну каву, будь ласка. {odnu kavu, bud laska}|Скільки це коштує? {skilky tse koshtuye}|Можна карткою? {mozhna kartkoyu}|Що ви порадите? {shcho vy poradyte}|Дуже смачно! {duzhe smachno}|Рахунок, будь ласка. {rakhunok, bud laska}

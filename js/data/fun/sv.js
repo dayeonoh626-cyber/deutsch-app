@@ -204,6 +204,21 @@ dröm|꿈|Drömmen är vacker.|꿈이 아름다워요.
 fot|발|Jag har ont i foten.|발이 아파요.
 vänta|기다리다|Vänta lite, tack.|기다려 주세요.
 tillsammans|함께|Vi går tillsammans!|함께 가요!
+# day
+stol|의자|Stolen är ny.|의자가 새것이에요.
+bord|탁자|Boken ligger på bordet.|책이 탁자 위에 있어요.
+säng|침대|Sängen är stor.|침대가 커요.
+sommar|여름|Sommaren är varm.|여름은 더워요.
+vinter|겨울|Vintern är kall.|겨울은 추워요.
+moln|구름|Molnet är vitt.|구름이 하얘요.
+igår|어제|Igår såg jag en film.|저는 어제 영화를 봤어요.
+glad|기쁜, 행복한|Jag är glad.|저는 행복해요.
+ledsen|슬픈|Varför är du ledsen?|왜 슬퍼요?
+snabb|빠른|Tåget är snabbt.|기차가 빨라요.
+långsam|느린|Sköldpaddan är långsam.|거북이는 느려요.
+skratta|웃다|Du skrattar ofta.|당신은 자주 웃어요.
+sjunga|노래하다|Jag vill sjunga.|저는 노래하고 싶어요.
+alltid|항상|Jag dricker alltid kaffe.|저는 항상 커피를 마셔요.
 `);
 window.FUN_TALK(`
 P En kaffe, tack.|Vad kostar det?|Kan jag betala med kort?|Vad rekommenderar du?|Det är jättegott!|Kan jag få betala?
