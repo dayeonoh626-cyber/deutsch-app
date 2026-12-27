@@ -80,7 +80,7 @@
     if (h[0] === "vocab" && h[1] === "sent") return "예문 쓰기 · " + (h[2] === "mine" ? "내 단어장" : (h[2] || "").replace("FUN", "전체"));
     if (h[0] === "vocab" && h[1] === "trace") return "단어장 · 따라 쓰기";
     if (h[0] === "vocab" && h[1] === "due") return "오늘 복습";
-    if (h[0] === "vocab" && h[1] === "fresh") return "새 단어 떠올리기";
+    if (h[0] === "vocab" && h[1] === "hard") return "어려운 단어";
     if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체").replace("FUN", "전체"));
     if (h[0] === "grammar") return "문법 · " + (G ? G.title : "연습");
     if (h[0] === "hear") return "듣기";
@@ -685,7 +685,7 @@
         if (parts[1] === "final") return levelFinal(parts[2]);
         if (parts[1] === "wrong") return wrongNote();
         if (parts[1] === "due") return dueQuiz();
-        if (parts[1] === "fresh") return freshQuiz();
+        if (parts[1] === "hard") return hardQuiz();
         if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
         if (parts[1] === "trace") return dictTrace();
@@ -982,6 +982,7 @@
         redo: (p.redo || []).slice(),
         onProgress: (n, res, redo) => { p.i = n; p.res = res.map((x) => x.mine ? [x.q.word.id, x.ok, x.mine] : [x.q.word.id, x.ok]); if (redo) p.redo = redo.map((q) => q.word.id); save(); } };
     };
+    if (["grammar", "talk", "write", "listen"].includes(step) && warmUp(step, D)) return;
     if (step === "listen") {
       const items = earItems(D), end = () => { delete D.pos.ear; stepMark("listen"); location.hash = nextStepHref(); };
       if (!items.length) { stepMark("listen"); return (location.hash = nextStepHref()); }
@@ -989,7 +990,7 @@
     }
     if (step === "quiz") {
       if (!words.length) return (location.hash = "#/");
-      const R = resume(step, words);
+      const R = resume(step, [...words, ...hardWords(5, D.words).filter((w) => S.wrong[w.id])]);
       // 단어 퀴즈: 단어→뜻, 뜻→단어를 섞어서 (순서는 고정이라 이어 풀어도 같아요)
       const MIX = [0, 1, 1, 0, 1, 0, 0, 1];
       const qs = R.ws.map((w, k) => vocabQuestion(w, MIX[k % 8] ? "word" : "meaning", VOCAB[w.level] || words));
@@ -1995,27 +1996,47 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     runQuiz({ questions: ws.map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS)), redo: [], backHref: "#/", xpPer: 10,
       onDone: (r) => { const n = dueWords().length; quizResult({ r, title: "오늘 복습", review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: n ? "#/vocab/due" : "#/vocab", againLabel: n ? `${Math.min(n, DUE_N)}개 더` : "단어", back: "#/", backLabel: "홈으로" }); } });
   }
-  /* 🌙 자기 전, ☀️ 다음 날 아침에 새 단어를 한 번씩 떠올리기. S.fresh[날] = "id,id", S.freshOk["날n|날m"] = true */
+  /* 🔁 어려운 단어: 많이 틀린 것부터, 방금 본 것은 뒤로. 모자라면 요즘 배운 새 단어로 채워요.
+     홈 카드(언제나), 레슨 단어 퀴즈(5개 섞기), 문법·회화·작문·듣기 단계 앞(3개)에 나와요.
+     S.fresh[날] = "id,id" (최근 3일), S.hardAt[id] = 마지막으로 낸 때(분) */
+  const nowMin = () => Math.floor(Date.now() / 6e4);
   function freshAdd(ids) {
     const t = dayNo(), F = S.fresh = S.fresh || {}, old = F[t] ? F[t].split(",") : [];
-    F[t] = [...new Set([...old, ...ids])].slice(-30).join(",");
+    F[t] = [...new Set([...old, ...ids])].slice(-60).join(",");
     Object.keys(F).forEach((k) => { if (+k < t - 3) delete F[k]; });
-    Object.keys(S.freshOk || {}).forEach((k) => { if (parseInt(k, 10) < t - 3) delete S.freshOk[k]; });
+    const H = S.hardAt || {};
+    Object.keys(H).forEach((k) => { if (H[k] < nowMin() - 4320) delete H[k]; });
   }
-  function freshNow() {
-    const h = new Date().getHours(), t = dayNo(), night = h >= 18 || h < 4, d = h >= 18 ? t : t - 1;
-    if (h >= 14 && h < 18) return null;
-    const key = d + (night ? "n" : "m"), ws = ((S.fresh && S.fresh[d]) || "").split(",").map(wordById).filter(Boolean);
-    return ws.length && !(S.freshOk && S.freshOk[key]) ? { key, ws, night, t: night ? "자기 전 떠올리기" : "어제 단어 떠올리기" } : null;
+  const freshIds = () => Object.values(S.fresh || {}).filter(Boolean).flatMap((x) => x.split(","));
+  function hardWords(n, not = []) {
+    const no = new Set(not), H = S.hardAt || {}, t = nowMin(), rest = (id) => (H[id] && t - H[id] < 20 ? 1 : 0);
+    const bad = Object.keys(S.wrong).filter((id) => !no.has(id) && wordById(id)).sort((a, b) => rest(a) - rest(b) || S.wrong[b] - S.wrong[a] || (H[a] || 0) - (H[b] || 0));
+    const out = bad.slice(0, n), has = new Set(out);
+    if (out.length < n) shuffle([...new Set(freshIds())].filter((id) => !no.has(id) && !has.has(id) && wordById(id) && !S.wrong[id])).sort((a, b) => (H[a] || 0) - (H[b] || 0)).slice(0, n - out.length).forEach((id) => out.push(id));
+    return out.map(wordById);
   }
-  function freshQuiz() {
-    const f = freshNow();
-    if (!f) return (location.hash = "#/");
-    runQuiz({ questions: shuffle(f.ws).map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS)), redo: [], backHref: "#/", xpPer: 5,
-      onDone: (r) => { S.freshOk = S.freshOk || {}; S.freshOk[f.key] = true; save(); quizResult({ r, title: f.t, review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: "#/vocab", againLabel: "단어", back: "#/", backLabel: "홈으로" }); } });
+  function hardSeen(ws) { S.hardAt = S.hardAt || {}; ws.forEach((w) => (S.hardAt[w.id] = nowMin())); save(); }
+  const hardQs = (ws) => ws.map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS));
+  function hardQuiz() {
+    const ws = hardWords(10);
+    if (!ws.length) return (location.hash = "#/");
+    hardSeen(ws);
+    runQuiz({ questions: hardQs(ws), redo: [], backHref: "#/", xpPer: 10,
+      onDone: (r) => quizResult({ r, title: "어려운 단어", review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: "#/vocab/hard", againLabel: "10개 더", back: "#/", backLabel: "홈으로" }) });
+  }
+  // 레슨 단계 앞에 3개: 틀린 단어가 있을 때만, 단계마다 한 번
+  function warmUp(step, D) {
+    D.warm = D.warm || {};
+    if (D.warm[step] || D.done[step] || (D.pos && D.pos[step])) return false;
+    const ws = hardWords(3).filter((w) => S.wrong[w.id]);
+    if (!ws.length) return false;
+    const go = () => { D.warm[step] = true; save(); route(); };
+    hardSeen(ws);
+    runQuiz({ questions: hardQs(ws).map((q) => ({ ...q, label: "어려운 단어" })), redo: [], backHref: "#/", xpPer: 10, endLabel: "계속하기", skip: { label: "건너뛰기", onSkip: go }, onDone: go });
+    return true;
   }
   const dueRow = (href, ico, t, n) => `<a class="due" href="${href}"><span class="due-i">${ico}</span><span class="due-t"><b>${t}</b><small>${n}개</small></span><span class="due-go">시작</span></a>`;
-  const dueCard = () => { const n = dueWords().length, m = mistDue().length, f = freshNow(); return n || m || f ? `<div class="dues">${f ? dueRow("#/vocab/fresh", f.night ? "🌙" : "☀️", f.t, f.ws.length) : ""}${n ? dueRow("#/vocab/due", STEP_ICO.review, "오늘 복습", n) : ""}${m ? dueRow("#/mist/fix", STEP_ICO.write, "실수 고치기", m) : ""}</div>` : ""; };
+  const dueCard = () => { const n = dueWords().length, m = mistDue().length, f = hardWords(10).length; return n || m || f ? `<div class="dues">${f ? dueRow("#/vocab/hard", "🔁", "어려운 단어", f) : ""}${n ? dueRow("#/vocab/due", STEP_ICO.review, "오늘 복습", n) : ""}${m ? dueRow("#/mist/fix", STEP_ICO.write, "실수 고치기", m) : ""}</div>` : ""; };
 
   /* ✍️ 직접 쓰기: 한 글자만 다르면 한 번 더 */
   /* 💡 나만의 기억법: 단어마다 한 줄 (S.memo). 틀린 단어를 다시 쓸 때 적고, 힌트와 단어장에서 보여요 */
@@ -2491,7 +2512,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   }
 
   /* ================= QUIZ ENGINE ================= */
-  function runQuiz({ questions, backHref, onDone, xpPer = 10, quiet = false, status = null, skip = null, start = 0, prior = [], onProgress = null, redo = null }) {
+  function runQuiz({ questions, backHref, onDone, xpPer = 10, quiet = false, status = null, skip = null, start = 0, prior = [], onProgress = null, redo = null, endLabel = "결과 보기" }) {
     let i = start;
     // redo: 틀린 문제는 마지막에 맞힐 때까지 다시 나와요 (점수와 복습 날짜는 처음 답으로만)
     const more = () => i >= questions.length;
@@ -2527,7 +2548,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       showSheet({
         ok, title,
         html: quiet ? "" : extraHtml + (q.explain || ""),
-        btn: copy ? "다시 써 보기" : i >= questions.length - 1 && !status && !(redo && redo.length) ? "결과 보기" : "계속하기",
+        btn: copy ? "다시 써 보기" : i >= questions.length - 1 && !status && !(redo && redo.length) ? endLabel : "계속하기",
         onNext: () => { if (!again) i++; if (copy) renderCopy(copy); else next(); },
       });
     }
