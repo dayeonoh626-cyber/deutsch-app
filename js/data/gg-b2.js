@@ -18,7 +18,7 @@
       const e = `과거완료 = <b>hatte/war</b> + 과거분사 · ${ph.v}는 ${s ? "sein" : "haben"}과 → <b>${r}</b> … ${v.pc}`;
       const wr = [(s ? HATTE : WAR)[p.k], (s ? IST : HAT)[p.k], s ? "wurde" : "hätte"];
       const t = (i + j) % 3;
-      if (t === 0) items.push(choice(cap(`${p.de} ___ schon ${ph.de} ${v.pc}, als ich ankam.`), `내가 도착했을 때 ${p.ko} 이미 ${ph.past}.`, r, wr, e));
+      if (t === 0) items.push(choice(cap(`${p.de} ___ schon ${ph.de} ${v.pc}, als ${p.de === "ich" ? "Lena" : "ich"} ankam.`), `${p.de === "ich" ? "레나가" : "내가"} 도착했을 때 ${p.ko} 이미 ${ph.past}.`, r, wr, e));
       else if (t === 1 && ph.v !== "bleiben") items.push(choice(cap(`Nachdem ${p.de} ${ph.de} ${v.pc} ___, ${preterite("gehen")[p.k]} ${PRON[i]} nach Hause.`), `${p.ko} ${ph.adn.replace(/을$/, "은").replace(/(.)$/, (c) => ((c.charCodeAt(0) - 0xac00) % 28 === 8 ? String.fromCharCode(c.charCodeAt(0) - 4) : c)).replace(/돕은|도운$/, "도운")} 뒤에 집에 갔다.`, r, wr, `nachdem 절 안에서는 과거완료, 동사는 끝 → <b>${r}</b>`));
       else items.push(write(cap(`${p.de} ${r} schon ${ph.de} ___. (${ph.v})`), `${p.ko} 이미 ${ph.past}. (과거완료)`, v.pc, `${ph.v}의 과거분사 → <b>${v.pc}</b>`));
     }));

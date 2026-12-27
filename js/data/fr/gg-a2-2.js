@@ -64,7 +64,8 @@
       if (i % 2 === 0) items.push(choice(`___ ${c} !`, `${st}자!`, cap(no), [cap(vo), cap(t), cap(v)].filter((x) => x !== cap(no)), `'~하자' → nous 명령형 <b>${no}</b>`));
       else items.push(write(`___ ${c}, s'il vous plaît. (${v})`, `${seyo(st)}.`, [cap(vo), vo], `vous 명령형 → <b>${vo}</b>`));
       const negC = c.replace(/^(du|de la|des|un|une) /, "de ").replace(/^de l'/, "d'");
-      items.push(choice(`Ne ___ pas ${negC} !`, `${st}지 마!`, t, [present(v)[1], v, vo].filter((x) => x !== t), `부정 명령: Ne + <b>${t}</b> + pas${negC !== c ? " (부정문에서 " + c.split(" ")[0] + " → de)" : ""}`));
+      const ne = (w) => (vowel(w) ? "N'" : "Ne ") + w;
+      items.push(choice(`___ pas ${negC} !`, `${st}지 마!`, ne(t), [present(v)[1], v, vo].filter((x) => x !== t).map(ne), `부정 명령: <b>${ne(t)}</b> + pas${negC !== c ? " (부정문에서 " + c.split(" ")[0] + " → de)" : ""}`));
     });
     [["Donne-___ !", "le-moi", ["moi-le", "me-le", "le-me"], "그거 나한테 줘!", "긍정 명령: 동사-<b>le-moi</b> (me → moi)"],
      ["Ne ___ donne pas !", "me le", ["le me", "moi le", "le-moi"], "그거 나한테 주지 마!", "부정 명령: Ne + <b>me le</b> + 동사 + pas"],

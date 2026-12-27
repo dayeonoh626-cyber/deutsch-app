@@ -17,7 +17,7 @@ c|___ nem felejtetted el?|설마 잊은 거 아니지?|Ugye ; Majd ; Bezzeg ; Na
 c|Ez ___ nem igaz!|이거 말도 안 돼!|egyszerűen ; ugye ; majd ; bezzeg
 c|___ mondtam, hogy esni fog!|비 온다고 말했잖아!|Hiszen ; Majd ; Ugyan már ; Bezzeg
 c|Miért nem jössz? – ___.|왜 안 와? 그냥.|Csak ; Ugye ; Majd ; Bezzeg
-c|___ , ne sírj!|에이, 울지 마!|Na ; Bezzeg ; Hisz ; Majd
+c|___, ne sírj!|에이, 울지 마!|Na ; Bezzeg ; Hisz ; Majd
 = hu-n-diminutive
 c|„Köszi” az:||köszönöm ; köszönés ; kosz ; köszönt
 c|fénykép → ___|사진|fotó ; fényci ; képecs ; fényke

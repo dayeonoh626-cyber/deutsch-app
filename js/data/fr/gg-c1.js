@@ -146,12 +146,13 @@
     });
     P.forEach((p) => {
       const ai = subjonctif("aller")[p.k], fa = subjonctif("faire")[p.k], so = subjonctif("être")[p.k];
-      const qu = (w) => (p.fr === "je" ? `${w} que je` : vowel(p.fr) ? `${w} qu'${p.fr}` : `${w} que ${p.fr}`);
-      items.push(write(`${cap(qu("où"))} ___, je penserai à toi. (aller)`, `${KOSUBJ[p.ko]} 어디에 가든 너를 생각할게.`, ai, `où que + 접속법 → <b>${ai}</b>`));
+      const qu = (w) => (p.fr === "je" ? (w === "où" ? "où que j'" : `${w} que je`) : vowel(p.fr) ? `${w} qu'${p.fr}` : `${w} que ${p.fr}`);
+      const V = p.fr === "vous", sp = p.fr === "je" ? "" : " ";
+      items.push(write(`${cap(qu("où"))}${sp}___, je penserai à ${V ? "vous" : "toi"}. (aller)`, `${KOSUBJ[p.ko]} 어디에 가든 ${V ? "너희를" : "너를"} 생각할게.`, ai, `où que + 접속법 → <b>${ai}</b>`));
       items.push(write(`${cap(qu("quoi"))} ___, ce sera bien. (faire)`, `${KOSUBJ[p.ko]} 무엇을 하든 괜찮을 거야.`, fa, `quoi que + 접속법 → <b>${fa}</b>`));
-      items.push(choice(`${cap(qu("où"))} ___, je penserai à toi.`, `${KOSUBJ[p.ko]} 어디에 가든 너를 생각할게.`, ai, uniq([present("aller")[p.k], futur("aller")[p.k], imparfait("aller")[p.k]]).filter((x) => x !== ai), "où que + <b>접속법</b> = 어디에 ~하든"));
-      items.push(choice(`${cap(qu("quoi"))} ___, ${p.fr === "je" ? "on" : "je"} t'aimerai toujours.`, `${KOSUBJ[p.ko]} 무엇을 하든 나는 너를 늘 사랑할 거야.`.replace(/^내가 무엇을 하든 나는/, "내가 무엇을 하든 사람들은"), fa, uniq([present("faire")[p.k], futur("faire")[p.k], conditionnel("faire")[p.k]]).filter((x) => x !== fa), "quoi que (두 단어) + 접속법 = 무엇을 ~하든 / quoique (한 단어) = bien que"));
-      items.push(choice(`${cap(qu("qui"))} ___, tu dois respecter les règles.`.replace(/^Qui que je ___/, "Qui que tu ___"), `네가 누구든 규칙을 지켜야 한다.`, p.fr === "je" ? subjonctif("être")[1] : so, [present("être")[p.fr === "je" ? 1 : p.k], futur("être")[p.fr === "je" ? 1 : p.k], "est"], "qui que + être 접속법 = 누구든"));
+      items.push(choice(`${cap(qu("où"))}${sp}___, je penserai à ${V ? "vous" : "toi"}.`, `${KOSUBJ[p.ko]} 어디에 가든 ${V ? "너희를" : "너를"} 생각할게.`, ai, uniq([present("aller")[p.k], futur("aller")[p.k], imparfait("aller")[p.k]]).filter((x) => x !== ai), "où que + <b>접속법</b> = 어디에 ~하든"));
+      items.push(choice(`${cap(qu("quoi"))} ___, ${p.fr === "je" ? "on m'aimera" : V ? "je vous aimerai" : "je t'aimerai"} toujours.`, `${KOSUBJ[p.ko]} 무엇을 하든 나는 ${V ? "너희를" : "너를"} 늘 사랑할 거야.`.replace(/^내가 무엇을 하든 나는 너를/, "내가 무엇을 하든 사람들은 나를"), fa, uniq([present("faire")[p.k], futur("faire")[p.k], conditionnel("faire")[p.k]]).filter((x) => x !== fa), "quoi que (두 단어) + 접속법 = 무엇을 ~하든 / quoique (한 단어) = bien que"));
+      items.push(choice(`${cap(qu("qui"))} ___, ${p.fr === "je" ? "tu dois" : p.fr + " " + present("devoir")[p.k]} respecter les règles.`.replace(/^Qui que je ___/, "Qui que tu ___"), `${p.fr === "je" ? "네가" : KOSUBJ[p.ko]} 누구든 규칙을 지켜야 한다.`, p.fr === "je" ? subjonctif("être")[1] : so, [present("être")[p.fr === "je" ? 1 : p.k], futur("être")[p.fr === "je" ? 1 : p.k], "est"], "qui que + être 접속법 = 누구든"));
     });
     curated(items, [
       ["___ il fasse, il échoue.", "Quoi qu'", ["Quoiqu'", "Quel qu'", "Qui qu'"], "그가 무엇을 하든 실패한다.", "무엇을 ~하든 → <b>quoi que</b> (두 단어)"],
@@ -393,4 +394,15 @@
     ]);
     add("fr-accord-pronominaux", take(items, 140));
   }
+  // 여성형 표시는 성 일치가 보이는 문제에만 남겨요
+  Object.values(GG.pool).forEach((list) => {
+    const seen = new Set(list.map((e) => e.t + e.q + "|" + e.ko));
+    for (let i = list.length - 1; i >= 0; i--) {
+      const e = list[i]; if (!/나\(여\)/.test(e.ko || "")) continue;
+      const full = e.q.replace("___", e.t === "c" ? e.o[e.a] : e.a[0]);
+      if (/\b(suis|étais|serai|serais|sois|fusse|être|étant)\b|m'être/.test(full) && !/\b(jeune|malade|timide|triste|calme|libre|en) ?/.test(full)) { e.ko = e.ko.replace(/나\(여\)/, "나 · 여자 · "); e.ko = e.ko.replace(/나 · 여자 · (는|가)/, "나는").replace(/\.?$/, ". · 말하는 사람은 여자"); continue; }
+      const ko = e.ko.replace(/나\(여\)는/, "나는"), k = e.t + e.q + "|" + ko;
+      if (seen.has(k)) list.splice(i, 1); else { seen.add(k); e.ko = ko; }
+    }
+  });
 })();

@@ -37,7 +37,7 @@
       items.push(choice(`Je suis ___ ${ci}.`, `나는 ${ko}에 있다.`, "à", ["en", "au", "aux"], "도시 이름 앞 → 항상 <b>à</b>"));
       items.push(write(`Elle habite ___ ${ci}.`, `그녀는 ${ko}에 산다.`, "à", "도시 → <b>à</b>"));
     });
-    [["Tu es ___ ?", "coréenne", ["coréen", "Coréenne", "coréens"], "너 한국인(여)이야?", "국적 형용사는 <b>소문자</b>, 여성 -enne"],
+    [["Tu es ___ ?", "coréenne", ["coréen", "Coréenne", "coréens"], "너 한국 여자야?", "국적 형용사는 <b>소문자</b>, 여성 -enne"],
      ["Les ___ aiment le fromage.", "Français", ["français", "Française", "France"], "프랑스 사람들은 치즈를 좋아한다.", "사람을 가리키는 명사는 <b>대문자</b>: les Français"],
      ["Je parle ___.", "français", ["Français", "française", "France"], "나는 프랑스어를 한다.", "언어 이름은 <b>소문자 남성</b>: le français"],
      ["Il est ___ Japon.", "au", ["en", "à", "du"], "그는 일본에 있다.", "Japon(m) → <b>au</b>"],
@@ -54,12 +54,12 @@
     const S = [
       ["Ce cadeau est pour ___.", (k) => `이 선물은 ${josa(k, "을", "를")} 위한 거야.`, []],
       ["Ce soir, je dîne chez ___.", (k) => `오늘 저녁 나는 ${k}네 집에서 먹는다.`, ["moi"]],
-      ["Tu viens avec ___ ?", (k) => `${josa(k, "이랑", "랑")} 같이 갈래?`, ["toi"]],
+      ["Tu viens avec ___ ?", (k) => `${josa(k, "이랑", "랑")} 같이 갈래?`, ["toi", "vous"]],
       ["On part sans ___ ?", (k) => `${k} 없이 떠날까?`, ["nous"]],
-      ["Je m'assois à côté de ___.", (k) => `나는 ${k === "너" ? "네" : k} 옆에 앉는다.`, ["moi"]],
+      ["Je m'assois devant ___.", (k) => `나는 ${k === "너" ? "네" : k} 앞에 앉는다.`, ["moi"]],
       ["Je pense souvent à ___.", (k) => `나는 자주 ${josa(k, "을", "를")} 생각한다.`, ["moi"]],
       ["Ce sac est à ___.", (k) => `이 가방은 ${{ 나: "내", 너: "네", 그: "그 사람" }[k] || k} 거야.`, []],
-      ["Paul est plus grand que ___.", (k) => `폴은 ${k}보다 키가 크다.`, ["lui"]],
+      ["Paul est assis derrière ___.", (k) => `폴은 ${k} 뒤에 앉아 있다.`, ["lui"]],
       ["— Qui est là ? — C'est ___ !", (k) => `— 누구세요? — ${josa(k, "이야", "야")}!`, []],
     ];
     const items = [];

@@ -9,7 +9,7 @@ w|Der Minister sagte, er ___ davon nichts. (wissen)|장관은 그 일을 전혀 
 c|Man teilte uns mit, der Zug ___ ausgefallen.|기차가 취소됐다고 우리에게 알렸다.|sei ; habe ; werde ; hätte|ausfallen은 sein과 함께 → <b>sei ausgefallen</b>
 c|„Komm sofort!“ → Sie sagte, ich ___ sofort kommen.|그녀는 나에게 당장 오라고 말했다.|solle ; könne ; dürfe ; wolle|명령을 전할 때는 <b>solle</b>
 = de-c2-optativ
-c|___, wer kann!|살아남을 수 있는 사람은 살아남아라!|Rette sich ; Rettet sich ; Retten sich ; Rettete sich|요구의 접속법 <b>rette sich</b>
+c|___, wer kann!|살 사람은 알아서 살아남아라!|Rette sich ; Rettet sich ; Retten sich ; Rettete sich|요구의 접속법 <b>rette sich</b>
 c|Mögen all deine Wünsche in Erfüllung ___!|네 소원이 모두 이루어지길!|gehen ; geht ; ging ; gegangen
 c|___ gegeben, dass er recht hat: Was dann?|그가 옳다고 치자. 그러면?|Es sei ; Es ist ; Es hat ; Es wird|수학 글에도 쓰는 <b>es sei gegeben</b>
 c|Dem Himmel ___ Dank!|천만다행이야!|sei ; ist ; war ; wäre

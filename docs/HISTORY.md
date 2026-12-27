@@ -355,3 +355,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - v459: 짧은 글 읽기 13번째 묶음(빨간 자전거·매운 국수·정류장의 의자·풀어낸 스웨터·실패한 파랑), 8개 언어. C2 읽기 id 중복 수정(rd-accent2).
 - v460: 생활 회화 18번째 묶음(사진 찍어 주세요 A1 · 신발 수선집 A2 · 동네 축제 준비 B1 · 일하는 방식의 세대 차이 C1), 8개 언어. 대화 카드 제목 정리, げらげら 녹음 뺌.
 - v461: C2 회화 7번째 묶음(누구의 작품인가 · 슬픔 곁에 있기 · 농담의 기술)과 C2 읽기 6번째 묶음(여백의 글씨 · 개미의 지도 · 고치지 않는 용기 · 메아리에 대하여), 8개 언어.
+- v462: 프랑스어 문법 문제 고침 — Ne achète → N'achète, que je aille → que j'aille, plus grand que elle 꼴 문장 바꿈, vous 문장에 tu·toi 가 섞이던 것, 필요 없는 (여) 표시 정리.

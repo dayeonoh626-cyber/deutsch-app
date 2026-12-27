@@ -12,7 +12,7 @@ c|___ va, on est en retard !|가자, 우리 늦었어!|On y ; On en ; On a ; On 
 = fr-n-question
 c|T'as ___ âge ?|몇 살이야?|quel ; quelle ; quoi ; combien
 c|Tu rentres ___ ?|어떻게 집에 가?|comment ; quoi ; qui ; quel
-c|C'est ___ , ce sac ?|이 가방 누구 거야?|à qui ; de quoi ; qui à ; quoi
+c|C'est ___, ce sac ?|이 가방 누구 거야?|à qui ; de quoi ; qui à ; quoi
 c|Tu penses ___ quoi ?|무슨 생각해?|à ; en ; sur ; avec
 c|Vous êtes ___ ?|몇 분이세요?|combien ; quand ; quoi ; lequel
 c|Il fait ___ temps chez toi ?|거기 날씨 어때?|quel ; quoi ; quelle ; comment
@@ -20,13 +20,13 @@ c|Tu viens d'___ ?|어디서 왔어?|où ; quoi ; qui ; quand
 c|T'en veux ___ ?|몇 개 줄까?|combien ; quel ; quoi ; qui
 = fr-n-fillers
 c|___, c'est l'heure !|자, 시간 됐어!|Allez ; Bref ; Bof ; Genre
-c|C'est bon ? – ___ , ça va.|맛있어? 뭐, 괜찮아.|Ouais ; Au fait ; Du coup ; Genre
-c|Attends, ___ , j'ai oublié mes clés.|잠깐, 아차, 열쇠를 두고 왔어.|mince ; bref ; genre ; bof
-c|___ , comment va ta mère ?|참, 어머니는 잘 계셔?|Au fait ; Du coup ; Bof ; Quoi
+c|C'est bon ? – ___, ça va.|맛있어? 뭐, 괜찮아.|Ouais ; Au fait ; Du coup ; Genre
+c|Attends, ___, j'ai oublié mes clés.|잠깐, 아차, 열쇠를 두고 왔어.|mince ; bref ; genre ; bof
+c|___, comment va ta mère ?|참, 어머니는 잘 계셔?|Au fait ; Du coup ; Bof ; Quoi
 c|Il coûte ___ vingt euros.|한 20유로 정도 해.|genre ; bof ; bah ; hein
 c|Tu vois ___ je veux dire ?|무슨 말인지 알지?|ce que ; ce qui ; que ; quoi
 c|« Bof » exprime …||별로라는 느낌 ; 큰 기쁨 ; 놀람 ; 고마움
-c|___ , on fait comme ça.|좋아, 그렇게 하자.|Bon ; Bof ; Genre ; Quoi
+c|___, on fait comme ça.|좋아, 그렇게 하자.|Bon ; Bof ; Genre ; Quoi
 = fr-n-soft
 c|Tu ___ pas me prêter un stylo ?|펜 좀 빌려줄래?|pourrais ; peut ; pourra ; pouvait
 c|Ce ___ bien de partir tôt.|일찍 떠나면 좋을 것 같아.|serait ; soit ; aurait ; être
