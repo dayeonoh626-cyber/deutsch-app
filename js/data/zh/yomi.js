@@ -953,7 +953,7 @@ zj50pm Wèile jiànkāng, wǒ měitiān pǎobù.
 1aa15jw Gēnjù tiānqì yùbào, míngtiān xià yǔ.
 1dq9s45 Xiàngqiánzǒu liǎngbǎi mǐ jiù dào le.
 9mh8ni Nǐ zhǎng de hěn xiàng nǐ māma.
-1qyt03g Zhǐyǒu nǔlì, cáinéng chénggōng.
+1qyt03g Zhǐyǒu nǔlì, cái néng chénggōng.
 snbu87 Tā yìbiān chīfàn yìbiān kàn shǒujī.
 3rggnp Wǒ yìbān qī diǎn qǐchuáng.
 6vzgb9 Tā jīhū měitiān dōu lái.
@@ -3561,7 +3561,7 @@ ydlytz Wǒ nìngkě zǒulù, yě bùxiǎng jǐ dìtiě.
 4hqxy6 Zhìyú jiàgé, wǒmen kěyǐ zài shāngliang.
 1kewg09 Xué yǔyán jiù hǎobǐ páshān, yào yí bù yí bù lái.
 1ci6azw Nǐ jiūjìng xiǎng shuō shénme?
-p9627p Zhème diǎn xiǎoshì, hébì shēng qì ne?
+p9627p Zhème diǎn xiǎoshì, hébì shēngqì ne?
 1glwt3n Jiàgé dàoshì bú guì, jiùshì tài yuǎn le.
 lhsby3 Gāng kāishǐ gōngzuò, fàncuò shì nánmiǎn de.
 1d248k6 Nǐ zhème shuō wèimiǎn tài guòfèn le.
@@ -13260,6 +13260,9 @@ owf8bd Liǎng gè rén, liǎng běn shū
 198e68u Wǒ xiǎng hē yìdiǎnr shuǐ.
 b7ykw3 Tā liù diǎn jiù qǐchuáng le.
 1hcynqr Cóng zhèr dào chēzhàn yào shí fēnzhōng.
+m2tcn4 Zhǐyǒu nǔlì, cái néng xuéhǎo.
+1lqo5xi Bùguǎn tiānqì zěnmeyàng, wǒ dōu qù pǎobù.
+1moy65r Hébì shēngqì ne?
 1mp5eql Jīntiān shì xīngqīliù zǎoshang.
 1i64e18 Mǐ nà qǐ de hěn wǎn.
 1m84sf2 Wàimiàn zài xià yǔ.

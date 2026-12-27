@@ -302,3 +302,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - v411: 독일어 문법 A1·A2 6과 추가(gramx/de-basic.js): 의문문, 어순, 복수형, 인칭대명사, 접속사, dieser·welcher.
 - v412: 문법 A1·A2 4과씩 추가(gramx/<언어>-basic.js, fr es hu ru zh ja ar).
 - v413: 특수 글자 줄이 앞 글자부터 보이게.
+- v414: 문법 B1·B2 2과씩 추가(gramx/<언어>-mid.js, 8개 언어).
