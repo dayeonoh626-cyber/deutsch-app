@@ -2208,8 +2208,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   const HINT_FIX = {
     de: { zu: "", gar: "", seine: "", seiner: "", seinen: "", seinem: "", seines: "", raus: "", lauter: "", "rühren": "", einigen: "", einige: "", einiger: "", gleichen: "gleich", gehört: "gehören", gehörte: "gehören" },
     fr: { plus: "", vrai: "", vraie: "", vrais: "", dois: "", doit: "", doivent: "", devons: "", devez: "", "dû": "", joue: "jouer", joues: "jouer", vide: "", paie: "payer", face: "", sois: "être", dose: "", car: "", "pièce": "", "pièces": "", certains: "", certaines: "", trace: "", traces: "", essaie: "essayer", essaies: "essayer", ores: "", moins: "", but: "", peine: "", reprise: "", reprises: "" },
-    es: { sola: "solo", solas: "solo", esta: "este", estas: "este", estos: "este", esa: "ese", esas: "ese", esos: "ese", baja: "bajar", caso: "", cuenta: "la cuenta", pena: "", paga: "pagar", "río": "el río", punto: "", pulsa: "", parte: "", partes: "", sala: "", camino: "", tarde: "", recuerdo: "", derecho: "", embargo: "", silencio: "" },
-    hu: { ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "", "kések": "késik", "vezető": "", arra: "" },
+    es: { "puesto": "", sola: "solo", solas: "solo", esta: "este", estas: "este", estos: "este", esa: "ese", esas: "ese", esos: "ese", baja: "bajar", caso: "", cuenta: "la cuenta", pena: "", paga: "pagar", "río": "el río", punto: "", pulsa: "", parte: "", partes: "", sala: "", camino: "", tarde: "", recuerdo: "", derecho: "", embargo: "", silencio: "" },
+    hu: { "nyúltam": "", "tüntetni": "", "függően": "", ki: "", meg: "", "légy": "", fog: "", "hány": "", "hát": "", "érte": "", "pár": "", "késtem": "késik", "késtél": "késik", "ideje": "idő", "lóg": "", "bír": "", "bírom": "", "kések": "késik", "vezető": "", arra: "" },
     ru: { "пока": "", "раз": "", "раза": "", "буду": "быть", "мою": "мой", "купи": "купить", "душа": "", "души": "", "первым": "", "потому": "", "банки": "банка", "стоит": "", "дома": "" },
   };
   const HINT_NO = { ht: ["li", "te"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
@@ -2633,7 +2633,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
 
   function grammarHome() {
     // 학습지 주차(week)가 있으면 그 순서대로 (프랑스어: 가벼운학습지 커리큘럼)
-    const groups = LEVELS.map((L) => ({ L, items: GRAMMAR.filter((g) => g.level === L).sort((a, b) => (a.week || 0) - (b.week || 0)) })).filter((g) => g.items.length);
+    const groups = LEVELS.map((L) => ({ L, items: GRAMMAR.filter((g) => g.level === L).sort((a, b) => (a.week || 99) - (b.week || 99)) })).filter((g) => g.items.length);
     const lvs = groups.map((g) => g.L), cur = pickLv(lvs);
     const redraw = () => { grammarHome(); view.insertAdjacentHTML("afterbegin", subTabs("study", "grammar")); };
     view.innerHTML = `
