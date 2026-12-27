@@ -67,7 +67,7 @@ js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one 
 js/data/gramx/<lang>.js      more grammar lessons (NATIVE_GRAM format, 5th field = level); <lang>-basic.js = A1/A2, <lang>-mid.js = B1/B2; ggplus/c2-<lang>.js = extra C2 questions (c2b-<lang>.js = second set)
 js/data/gramdeep/<lang>*.js  detailed explanations appended to existing grammar lessons (format in core.js: h p x t r ! and n = wrong | right | why). A new grammar lesson needs a block here too
 js/data/read/               short graded readings (#/read): core.js = Korean + questions (first option is correct), <lang>.js = one sentence per line
-                            core2–19.js + <lang>2–19.js = later sets (READ_FILL2–19; ids must be unique across all sets). Next set: READ_ADD(R, txt) in a new coreN.js
+                            core2–20.js + <lang>2–20.js = later sets (READ_FILL2–20; ids must be unique across all sets). Next set: READ_ADD(R, txt) in a new coreN.js
 js/data/reels/<lang>.js     FEED_REELS: {id, yt, ch, lvl, topic, t, ko, q, w, x, g; optional s,e = clip seconds for long Shorts} written from each video's captions (zh adds pinyin)
 js/feed.js, js/sync.js (Firebase), js/ai.js (Gemini/Claude chat), js/mascots.js, js/config.js
 js/data/*.js                German data; js/data/<lang>/*.js for other languages
