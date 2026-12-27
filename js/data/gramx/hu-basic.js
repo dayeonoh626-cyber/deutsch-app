@@ -92,7 +92,7 @@ r ~와|ezzel a …-val|azzal a …-val
 ! ez의 z가 뒤 소리를 닮아 <b>ebben, ennek, ettől</b>처럼 바뀌어요.
 c ___ a szobában alszom. | 나는 이 방에서 자요. | Ebben | Ezben ; Ez ; Ebbe | 안에 → <b>ebben</b>
 c ___ a filmet már láttam. | 이 영화는 벌써 봤어요. | Ezt | Ez ; Ennek ; Ebben | 목적어 → <b>ezt</b>
-c Ebben a ___ lakik Anna. | 안나는 이 거리에 살아요. | utcában | utca ; utcát ; utcába | ebben → <b>-ban</b>이 한 번 더
+c Ebben az ___ lakik Anna. | 안나는 이 거리에 살아요. | utcában | utca ; utcát ; utcába | ebben → <b>-ban</b>이 한 번 더
 c ___ a gyereknek adtam a labdát. | 저 아이에게 공을 줬어요. | Annak | Az ; Azt ; Abban | ~에게 → <b>annak</b>
 c ___ a héten sokat dolgozom. | 이번 주에는 일을 많이 해요. | Ezen | Ezt ; Ebben ; Ez | a héten → <b>ezen</b>
 c Azt a ___ kérem. | 저 케이크 주세요. | tortát | torta ; tortának ; tortában | azt → <b>-t</b>가 한 번 더

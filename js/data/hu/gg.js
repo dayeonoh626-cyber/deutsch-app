@@ -326,7 +326,7 @@ window.GG = (function () {
     });
     // 사람한테 / 사람한테서
     [["orvos", "의사"], ["fodrász", "미용사"], ["tanár", "선생님"], ["Anna", "안나"], ["Péter", "페테르"], ["nagymama", "할머니"]].forEach(([w, ko]) => {
-      const a = /^[A-Z]/.test(w) ? "" : "a ";
+      const a = /^[A-Z]/.test(w) ? "" : art(w) + " ";
       items.push(choice(`${cap(a)}___ megyek.`.replace(/^___/, "___"), `${ko}한테 간다.`, hoz(w), uniq([hoz(w), nal(w), tol(w), ba(w), ra(w)]).filter((x) => x !== hoz(w)), `사람에게(로) → <b>-hoz/-hez/-höz</b>: <b>${hoz(w)}</b>`));
       items.push(choice(`${cap(a)}___ jövök.`.replace(/^___/, "___"), `${ko}한테서 오는 길이야.`, tol(w), uniq([tol(w), nal(w), hoz(w), bol(w), rol(w)]).filter((x) => x !== tol(w)), `사람에게서 → <b>-tól/-től</b>: <b>${tol(w)}</b>`));
     });

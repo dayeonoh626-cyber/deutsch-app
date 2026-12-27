@@ -109,7 +109,7 @@
         items.push(choice(`Ez ${own} ___.`, `이건 ${ko} ${josa(n.ko, "이야", "야")}.`, n.f[k], persWrong(n.f, k), `${ko} → <b>${n.f[k]}</b>${k === 5 ? " (ők 의 소유: 소유자 대명사는 ő 그대로, 어미 -uk/-ük)" : ""}`));
       }
       const k = i % 6;
-      items.push(write(`Hol van a ___? (${n.hu}, ${OWN[k][1]})`, `${OWN[k][1]} ${n.ko} 어디 있어?`, n.f[k], `<b>${n.f[k]}</b>`));
+      items.push(write(`Hol van ${/^[aáeéiíoóöőuúüű]/i.test(n.f[k]) ? "az" : "a"} ___? (${n.hu}, ${OWN[k][1]})`, `${OWN[k][1]} ${n.ko} 어디 있어?`, n.f[k], `<b>${n.f[k]}</b>`));
     });
     add("hu-birtok", take(items, 150));
   }

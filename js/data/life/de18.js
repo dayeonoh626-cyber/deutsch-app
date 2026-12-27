@@ -53,7 +53,7 @@ T Oh nein, uns fehlen drei Tische.
 M Vielleicht können wir uns welche vom Café nebenan ausleihen.
 T Gute Idee. Fragst du mal nach?
 M Hab ich schon. Sie leihen uns vier.
-T Du bist die Beste! Aber für die Musik brauchen wir Strom.
+T Du bist super! Aber für die Musik brauchen wir Strom.
 M Ich lege ein Kabel aus meinem Fenster.
 T Was würden wir nur ohne dich machen!
 M Zusammen macht es einfach Spaß.
