@@ -73,9 +73,9 @@
       const r2 = inv(Pr, pr);
       items.push(choice(`Sans doute ___ ${c}.`, `아마 ${p.ko} ${k1}.`, r2, uniq([`${Pr}-${pr}`, `${Pr}-t-${pr}`, `${pr}-${Pr}`, `${Pr} ${pr}`]).filter((x) => x !== r2), "문장 앞 <b>sans doute</b> → 도치 (구어: Il … sans doute)"));
       if (i % 2 === 0) items.push(write(`Peut-être ___ ${c}. (${v}, ${pr}, 미래)`, `어쩌면 ${p.ko} ${k3}.`, r1, `<b>${r1}</b>`));
-      if (i % 3 === 0) {
+      if (i % 3 === 0 && !/^(parler|étudier|habiter|aimer)$/.test(v)) {
         const aux = IRR[auxOf(v) === "être" ? "être" : "avoir"], ai = imparfait(auxOf(v))[p.k], part = auxOf(v) === "être" ? agree(pp(v), p) : pp(v);
-        items.push(choice(`À peine ___ ${part} ${c} qu'il s'est mis à pleuvoir.`, `${p.ko} ${k2.replace(/다$/, "자마자")} 비가 오기 시작했다.`, inv(ai, pr), [`${pr} ${ai}`, `${ai} ${pr}`, inv(aux.p[p.k], pr)], "<b>à peine</b> + 도치 + que = ~하자마자"));
+        items.push(choice(`À peine ___ ${part} ${c} qu'il s'est mis à pleuvoir.`, `${p.ko.replace(/는$/, "가").replace(/은$/, "이")} ${PHR[i][5].replace(/곤 했다$|았었다$|했었다$/, (m) => (m === "했었다" ? "하" : m === "았었다" ? "" : "")).trim()}자마자 비가 오기 시작했다.`, inv(ai, pr), [`${pr} ${ai}`, `${ai} ${pr}`, inv(aux.p[p.k], pr)], "<b>à peine</b> + 도치 + que = ~하자마자"));
       }
     });
     curated(items, [

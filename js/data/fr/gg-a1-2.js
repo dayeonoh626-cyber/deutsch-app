@@ -59,7 +59,7 @@
       ["Je m'assois devant ___.", (k) => `나는 ${k === "너" ? "네" : k} 앞에 앉는다.`, ["moi"]],
       ["Je pense souvent à ___.", (k) => `나는 자주 ${josa(k, "을", "를")} 생각한다.`, ["moi"]],
       ["Ce sac est à ___.", (k) => `이 가방은 ${{ 나: "내", 너: "네", 그: "그 사람" }[k] || k} 거야.`, []],
-      ["Paul est assis derrière ___.", (k) => `폴은 ${k} 뒤에 앉아 있다.`, ["lui"]],
+      ["Paul est assis derrière ___.", (k) => `폴은 ${{ 나: "내", 너: "네" }[k] || k} 뒤에 앉아 있다.`, ["lui"]],
       ["— Qui est là ? — C'est ___ !", (k) => `— 누구세요? — ${josa(k, "이야", "야")}!`, []],
     ];
     const items = [];

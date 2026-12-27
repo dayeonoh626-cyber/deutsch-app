@@ -7,17 +7,75 @@
 
   /* ===== nebensatz ===== */
   {
-    const CL = [["ich", "krank", "bin", "내가 아프다"], ["er", "heute keine Zeit", "hat", "그가 오늘 시간이 없다"], ["es", "draußen", "regnet", "밖에 비가 온다"], ["der Bus", "wieder zu spät", "kommt", "버스가 또 늦게 온다"], ["sie", "morgen eine Prüfung", "hat", "그녀가 내일 시험이 있다"], ["wir", "kein Geld mehr", "haben", "우리가 돈이 더 없다"], ["du", "so gut Deutsch", "sprichst", "네가 독일어를 아주 잘한다"], ["das Museum", "montags geschlossen", "ist", "박물관이 월요일에 문을 닫는다"], ["ich", "den Schlüssel vergessen", "habe", "내가 열쇠를 깜빡했다"], ["er", "heute nicht kommen", "kann", "그가 오늘 올 수 없다"], ["sie", "noch arbeiten", "muss", "그녀가 아직 일해야 한다"], ["die Ausstellung", "sehr gut", "war", "전시가 아주 좋았다"], ["ihr", "am Wochenende nach Wien", "fahrt", "너희가 주말에 빈에 간다"], ["mein Bruder", "gerade in Berlin", "wohnt", "내 형제가 지금 베를린에 산다"], ["der Film", "um acht Uhr", "beginnt", "영화가 8시에 시작한다"], ["ich", "gestern lange gearbeitet", "habe", "내가 어제 오래 일했다"], ["es", "heute sehr kalt", "ist", "오늘 아주 춥다"], ["du", "mir helfen", "kannst", "네가 나를 도와줄 수 있다"], ["Lena", "sehr gern", "malt", "레나가 그림 그리기를 아주 좋아한다"], ["wir", "den Zug verpasst", "haben", "우리가 기차를 놓쳤다"], ["er", "jeden Tag Deutsch", "lernt", "그가 매일 독일어를 배운다"], ["das Wetter", "morgen besser", "wird", "내일 날씨가 좋아진다"], ["Lena", "schon nach Hause gegangen", "ist", "레나가 벌써 집에 갔다"], ["die Kinder", "früh ins Bett gehen", "müssen", "아이들이 일찍 자야 한다"], ["ich", "nicht genug geschlafen", "habe", "내가 잠을 충분히 못 잤다"], ["der Laptop", "nicht mehr", "funktioniert", "노트북이 더 이상 작동하지 않는다"]];
-    const MAIN = [["weil", "Ich bleibe heute zu Hause, ___.", "오늘 집에 있어 — 왜냐하면"], ["dass", "Ich glaube, ___.", "내 생각엔"], ["dass", "Er sagt, ___.", "그가 말하길"], ["obwohl", "Ich gehe trotzdem spazieren, ___.", "~인데도 산책 간다"], ["ob", "Ich weiß nicht, ___.", "~인지 모르겠다"]];
+    /* 접속사|앞 문장|주어|가운데|동사|해석 */
+    const NS = `
+weil|Ich bleibe heute zu Hause|ich|krank|bin|아파서 오늘 집에 있어.
+weil|Er kommt nicht mit|er|heute keine Zeit|hat|그는 오늘 시간이 없어서 같이 안 가.
+weil|Wir nehmen einen Schirm mit|es|draußen|regnet|밖에 비가 와서 우리는 우산을 가져가.
+weil|Ich komme zu spät|der Bus|wieder zu spät|kommt|버스가 또 늦어서 나는 지각해.
+weil|Lena lernt den ganzen Abend|sie|morgen eine Prüfung|hat|레나는 내일 시험이 있어서 저녁 내내 공부해.
+weil|Wir kochen heute zu Hause|wir|kein Geld mehr|haben|돈이 더 없어서 오늘은 집에서 요리해.
+weil|Ich rufe meinen Bruder an|ich|den Schlüssel vergessen|habe|열쇠를 두고 와서 남동생에게 전화해.
+weil|Sie kommt später|sie|noch arbeiten|muss|그녀는 아직 일해야 해서 나중에 와.
+weil|Ich bin müde|ich|gestern lange gearbeitet|habe|어제 오래 일해서 피곤해.
+weil|Ich ziehe einen Mantel an|es|heute sehr kalt|ist|오늘 아주 추워서 코트를 입어.
+weil|Wir warten auf den nächsten Zug|wir|den Zug verpasst|haben|기차를 놓쳐서 다음 기차를 기다려.
+weil|Lena hat viele Pinsel|Lena|sehr gern|malt|레나는 그림 그리는 걸 아주 좋아해서 붓이 많아.
+weil|Es ist ruhig im Haus|die Kinder|früh ins Bett gegangen|sind|아이들이 일찍 자러 가서 집이 조용해.
+weil|Ich trinke noch einen Kaffee|ich|nicht genug geschlafen|habe|잠을 충분히 못 자서 커피를 한 잔 더 마셔.
+weil|Ich brauche Hilfe|der Laptop|nicht mehr|funktioniert|노트북이 안 돼서 도움이 필요해.
+weil|Wir gehen heute nicht ins Museum|das Museum|montags geschlossen|ist|박물관이 월요일에는 문을 닫아서 우리는 오늘 안 가.
+dass|Ich glaube|er|heute keine Zeit|hat|그는 오늘 시간이 없는 것 같아.
+dass|Ich finde|du|sehr gut Deutsch|sprichst|나는 네가 독일어를 아주 잘한다고 생각해.
+dass|Er sagt|die Ausstellung|sehr gut|war|그는 전시가 아주 좋았다고 해.
+dass|Ich weiß|ihr|am Wochenende nach Wien|fahrt|너희가 주말에 빈에 가는 거 알아.
+dass|Sie sagt|sie|gerade in Berlin|wohnt|그녀는 지금 베를린에 산다고 해.
+dass|Ich glaube|der Film|um acht Uhr|beginnt|영화가 8시에 시작하는 것 같아.
+dass|Ich freue mich|du|mir helfen|kannst|네가 나를 도와줄 수 있어서 기뻐.
+dass|Ich hoffe|das Wetter|morgen besser|wird|내일 날씨가 좋아지면 좋겠어.
+dass|Ich glaube|Lena|schon nach Hause gegangen|ist|레나는 벌써 집에 간 것 같아.
+dass|Tom sagt|er|heute nicht kommen|kann|톰은 오늘 못 온다고 해.
+dass|Es ist schön|wir|zusammen in Wien|sind|우리가 함께 빈에 있어서 좋아.
+dass|Er sagt|der Laptop|nicht mehr|funktioniert|그는 노트북이 안 된다고 해.
+dass|Mein Chef sagt|ich|morgen zu Hause arbeiten|darf|사장님이 내일 집에서 일해도 된다고 하셔.
+dass|Wir wissen|das Museum|montags geschlossen|ist|우리는 박물관이 월요일에 문을 닫는 걸 알아.
+obwohl|Ich gehe spazieren|es|draußen|regnet|밖에 비가 오는데도 나는 산책을 가.
+obwohl|Er geht zur Arbeit|er|krank|ist|그는 아픈데도 일하러 가.
+obwohl|Sie kauft das Bild|sie|kein Geld|hat|그녀는 돈이 없는데도 그 그림을 사.
+obwohl|Ich bin wach|ich|kaum geschlafen|habe|나는 거의 못 잤는데도 안 졸려.
+obwohl|Die Kinder spielen draußen|es|heute sehr kalt|ist|오늘 아주 추운데도 아이들은 밖에서 놀아.
+obwohl|Er versteht den Film nicht|er|jeden Tag Deutsch|lernt|그는 매일 독일어를 공부하는데도 그 영화를 이해 못 해.
+obwohl|Wir kommen pünktlich an|der Zug|zu spät|war|기차가 늦었는데도 우리는 제시간에 도착해.
+obwohl|Lena malt weiter|sie|sehr müde|ist|레나는 아주 피곤한데도 계속 그림을 그려.
+obwohl|Das Café ist voll|der Kaffee|dort teuer|ist|거기 커피가 비싼데도 카페가 꽉 찼어.
+obwohl|Ich finde den Weg nicht|ich|eine Karte|habe|지도가 있는데도 길을 못 찾겠어.
+ob|Ich weiß nicht|er|heute|kommt|그가 오늘 오는지 모르겠어.
+ob|Ich weiß nicht|das Museum|montags geschlossen|ist|박물관이 월요일에 문을 닫는지 모르겠어.
+ob|Weißt du|es|morgen|regnet|내일 비가 오는지 알아?
+ob|Weißt du|der Bus|heute pünktlich|ist|오늘 버스가 제시간에 오는지 알아?
+ob|Ich frage sie|sie|mir helfen|kann|나를 도와줄 수 있는지 그녀에게 물어볼게.
+ob|Er fragt|wir|am Wochenende Zeit|haben|그는 우리가 주말에 시간이 있는지 물어봐.
+ob|Ich bin nicht sicher|ich|die Tür abgeschlossen|habe|문을 잠갔는지 잘 모르겠어.
+ob|Ich weiß nicht|Lena|schon zu Hause|ist|레나가 벌써 집에 있는지 모르겠어.
+ob|Kannst du sehen|noch jemand|im Atelier|arbeitet|작업실에서 아직 누가 일하는지 보여?
+ob|Sie fragt|die Kinder|gern Suppe|essen|그녀는 아이들이 수프를 좋아하는지 물어봐.
+wenn|Ich rufe dich an|ich|zu Hause|bin|집에 오면 전화할게.
+wenn|Wir gehen an den See|das Wetter|morgen besser|wird|내일 날씨가 좋아지면 우리는 호수에 가.
+wenn|Sag mir bitte Bescheid|du|Hilfe|brauchst|도움이 필요하면 말해 줘.
+wenn|Ich male gern|es|draußen|regnet|나는 밖에 비가 올 때 그림 그리는 걸 좋아해.
+wenn|Wir essen im Garten|die Sonne|am Abend noch|scheint|저녁에도 해가 비치면 우리는 정원에서 먹어.
+wenn|Sie hört Musik|sie|allein im Atelier|arbeitet|그녀는 작업실에서 혼자 일할 때 음악을 들어.
+`;
     const items = [];
-    CL.forEach(([s, mid, fin, ko], i) => MAIN.forEach(([cj, frame, mko], j) => {
-      const right = `${cj} ${s} ${mid} ${fin}`;
-      const mw = mid.split(" ");
+    NS.trim().split("\n").forEach((l, i) => {
+      const [cj, main, s, mid, fin, ko] = l.split("|"), end = /^(Weißt du|Kannst du sehen)$/.test(main) ? "?" : ".";
+      const right = `${cj} ${s} ${mid} ${fin}`, mw = mid.split(" ");
       const w3 = mw.length > 1 ? `${cj} ${s} ${mw.slice(0, -1).join(" ")} ${fin} ${mw[mw.length - 1]}` : `${cj} ${mid} ${s} ${fin}`;
-      const q = `${frame}  (${cap(s)} ${fin} ${mid}.)`;
-      const e = `종속접속사 <b>${cj}</b> 뒤에서는 <b>동사(${fin})가 맨 끝</b>으로 가요 → …, ${right}.`;
-      items.push(Object.assign(choice(q, `${mko}: ${ko}`, right, [`${cj} ${s} ${fin} ${mid}`, `${cj} ${fin} ${s} ${mid}`, w3], e), { say: frame.replace("___", right) }));
-    }));
+      const e = `종속접속사 <b>${cj}</b> 뒤에서는 <b>동사(${fin})가 맨 끝</b>으로 가요 → …, ${right}${end}`, frame = `${main}, ___${end}`;
+      items.push(Object.assign(choice(frame, ko, right, [`${cj} ${s} ${fin} ${mid}`, `${cj} ${fin} ${s} ${mid}`, w3], e), { say: frame.replace("___", right) }));
+      const f2 = `${main}, ___ ${s} ${mid} ${fin}${end}`;
+      items.push(Object.assign(choice(f2, ko, cj, [["weil", "obwohl", "ob"], ["dass", "denn", "wenn"], ["ob", "dass", "aber"]][i % 3].concat(["denn", "aber"]).filter((x) => x !== cj && !(cj === "weil" && x === "wenn") && !(cj === "wenn" && /weil|obwohl|ob/.test(x)) && !(cj === "obwohl" && /weil|wenn/.test(x)) && !(cj === "dass" && x === "wenn") && !(cj === "ob" && /dass|wenn/.test(x)) && !(cj === "weil" && x === "obwohl") && !(cj === "dass" && x === "ob")).slice(0, 3), `<b>${cj}</b> + 동사 맨 끝(${fin})`), { say: frame.replace("___", right) }));
+    });
     add("nebensatz", take(items, 130));
   }
 
@@ -81,6 +139,7 @@
         items.push(choice(`${A} ${n.de}, ___ ich dir gezeigt habe, ist sehr schön.`.replace("sehr schön", n.de === "Rechnung" ? "falsch" : "sehr schön"), `내가 너에게 보여 준 ${josa(n.ko, "은", "는")} ${n.de === "Rechnung" ? "틀렸다" : "아주 예쁘다"}.`, REL.akk[n.g], ALL, `관계절에서 목적어(4격) · ${GENKO[n.g]} → <b>${REL.akk[n.g]}</b>`));
         return;
       }
+      if (["Hund", "Katze", "Ei", "Tomate", "Banane", "Brot", "Zeitung", "Haus", "Garten", "Wohnung", "Fenster", "Film", "Apfel"].includes(n.de)) return;
       items.push(choice(`${A} ${n.de}, ___ mir gefällt, ist leider teuer.`, `내 마음에 드는 ${josa(n.ko, "은", "는")} 아쉽게도 비싸다.`, REL.nom[n.g], ALL, `관계절에서 주어(1격) · ${GENKO[n.g]} → <b>${REL.nom[n.g]}</b>`));
       items.push((i % 3 ? choice : (q, ko, r, w, e) => write(q, ko, r, e))(`${A} ${n.de}, ___ ich gestern gekauft habe, ist super.`, `내가 어제 산 ${josa(n.ko, "은", "는")} 정말 좋다.`, REL.akk[n.g], ALL, `관계절에서 목적어(4격) · ${GENKO[n.g]} → <b>${REL.akk[n.g]}</b>`));
     });
@@ -89,7 +148,7 @@
       items.push(choice(`${np}, ___ ich oft helfe, ${g === "p" ? "wohnen" : "wohnt"} in Wien.`, `내가 자주 돕는 ${josa(ko, "은", "는")} 빈에 산다.`, REL.dat[g], ALL, `helfen은 3격 동사 → 관계대명사도 3격 · ${GENKO[g]} → <b>${REL.dat[g]}</b>`));
       items.push(choice(`${np}, mit ___ ich gesprochen habe, ${g === "p" ? "sind" : "ist"} sehr nett.`, `내가 이야기를 나눈 ${josa(ko, "은", "는")} 아주 친절하다.`, REL.dat[g], ALL, `mit + 3격 · ${GENKO[g]} → mit <b>${REL.dat[g]}</b>`));
       items.push(choice(`${np}, ___ Auto kaputt ist, ${g === "p" ? "kommen" : "kommt"} zu Fuß.`, `차가 고장 난 ${josa(ko, "은", "는")} 걸어서 온다.`, REL.gen[g], ALL, `'~의'(소유) 관계대명사 2격 · ${GENKO[g]} → <b>${REL.gen[g]}</b>`));
-      items.push(choice(`${np}, ___ dort ${g === "p" ? "stehen" : "steht"}, ${g === "p" ? "kenne" : "kenne"} ich.`, `저기 서 있는 ${josa(ko, "을", "를")} 나는 안다.`, REL.nom[g], ALL, `관계절의 주어(1격) · ${GENKO[g]} → <b>${REL.nom[g]}</b>`));
+      items.push(choice(`${g === "m" ? np.replace(/^Der /, "Den ").replace(/^(Den )(Student|Nachbar|Kollege)$/, (m, x, y) => x + ({ Student: "Studenten", Nachbar: "Nachbarn", Kollege: "Kollegen" })[y]) : np}, ___ dort ${g === "p" ? "stehen" : "steht"}, ${g === "p" ? "kenne" : "kenne"} ich.`, `저기 서 있는 ${josa(ko, "을", "를")} 나는 안다.`, REL.nom[g], ALL, `관계절의 주어(1격) · ${GENKO[g]} → <b>${REL.nom[g]}</b>`));
     });
     add("relativ", take(items, 170));
   }
@@ -184,12 +243,55 @@
         items.push(choice(fr.replace("{N}", form), ko, a, ["der", "des", "dem", "den"], `2격(~의) ${GENKO[n.g]} → <b>${a}</b> ${form}${n.g !== "f" ? " (남·중성은 명사에도 -s/-es)" : ""}`));
       });
     });
-    const T = [["n", "Wetter", "Wetters", "날씨"], ["m", "Regen", "Regens", "비"], ["m", "Stau", "Staus", "교통 체증"], ["m", "Streik", "Streiks", "파업"], ["f", "Arbeit", "Arbeit", "일"], ["f", "Krankheit", "Krankheit", "병"], ["f", "Prüfung", "Prüfung", "시험"], ["m", "Termin", "Termins", "약속"], ["f", "Reise", "Reise", "여행"], ["f", "Feier", "Feier", "파티"], ["f", "Pause", "Pause", "쉬는 시간"], ["n", "Konzert", "Konzerts", "콘서트"], ["m", "Unterricht", "Unterrichts", "수업"], ["f", "Ausstellung", "Ausstellung", "전시"], ["m", "Urlaub", "Urlaubs", "휴가"], ["n", "Projekt", "Projekts", "프로젝트"], ["n", "Gewitter", "Gewitters", "뇌우"], ["m", "Lärm", "Lärms", "소음"], ["f", "Baustelle", "Baustelle", "공사"], ["n", "Fest", "Festes", "축제"]];
-    T.forEach(([g, de, gen, ko]) => {
-      const a = ART.def.gen[g];
-      [["Wegen ___ {N} komme ich später.", `${ko} 때문에 늦게 와.`, "wegen"], ["Trotz ___ {N} gehen wir raus.", `${ko}에도 불구하고 우리는 나간다.`, "trotz"], ["Während ___ {N} habe ich viel gelernt.", `${ko} 동안 많이 배웠다.`, "während"]].forEach(([fr, kk, pr]) => {
-        items.push(choice(fr.replace("{N}", gen), kk, a, ["der", "des", "dem", "den", "die"], `${pr} + 2격 · ${GENKO[g]} → <b>${a}</b> ${gen}`));
-      });
+    const GS = `
+Wegen|des|Staus|komme ich später.|차가 막혀서 나는 늦게 가.
+Wegen|des|Streiks|fahren heute keine Züge.|파업 때문에 오늘 기차가 안 다녀.
+Wegen|der|Baustelle|ist die Straße gesperrt.|공사 때문에 길이 막혀 있어.
+Wegen|des|Gewitters|bleiben wir im Café.|천둥번개 때문에 우리는 카페에 있어.
+Wegen|des|Lärms|kann ich nicht schlafen.|시끄러워서 잠을 못 자겠어.
+Wegen|der|Prüfung|bin ich nervös.|시험 때문에 긴장돼.
+Wegen|der|Krankheit|konnte sie nicht reisen.|병 때문에 그녀는 여행을 못 갔어.
+Wegen|des|Wetters|haben wir das Picknick abgesagt.|날씨 때문에 소풍을 취소했어.
+Wegen|des|Termins|muss ich früher gehen.|약속 때문에 먼저 가 봐야 해.
+Wegen|des|Festes|ist die Stadt voll.|축제 때문에 도시가 붐벼.
+Wegen|der|Ausstellung|habe ich viel zu tun.|전시 때문에 할 일이 많아.
+Wegen|des|Schnees|kommt der Bus nicht.|눈 때문에 버스가 안 와.
+Trotz|des|Regens|gehen wir raus.|비가 오는데도 우리는 나가.
+Trotz|des|Wetters|war der Ausflug schön.|날씨가 안 좋았는데도 나들이는 즐거웠어.
+Trotz|der|Kälte|sitzen sie draußen.|추운데도 그들은 밖에 앉아 있어.
+Trotz|des|Lärms|schläft das Baby.|시끄러운데도 아기는 자.
+Trotz|der|Krankheit|arbeitet er weiter.|아픈데도 그는 계속 일해.
+Trotz|des|Preises|kauft sie die Lampe.|비싼데도 그녀는 그 램프를 사.
+Trotz|des|Staus|sind wir pünktlich.|차가 막혔는데도 우리는 제시간에 왔어.
+Trotz|der|Prüfung|ist er ganz ruhig.|시험이 있는데도 그는 아주 차분해.
+Trotz|der|Pause|bin ich noch müde.|쉬었는데도 아직 피곤해.
+Trotz|des|Streiks|kommt der Zug.|파업인데도 기차가 와.
+Trotz|der|Verspätung|hat alles geklappt.|늦었는데도 다 잘됐어.
+Während|des|Konzerts|darf man nicht telefonieren.|콘서트 중에는 통화하면 안 돼.
+Während|des|Unterrichts|ist das Handy aus.|수업 중에는 휴대폰을 꺼 둬.
+Während|der|Pause|trinken wir Kaffee.|쉬는 시간에 우리는 커피를 마셔.
+Während|der|Reise|habe ich viel gezeichnet.|여행하는 동안 그림을 많이 그렸어.
+Während|des|Urlaubs|lese ich keine E-Mails.|휴가 동안 나는 이메일을 안 읽어.
+Während|der|Prüfung|war es ganz still.|시험 보는 동안 아주 조용했어.
+Während|des|Gewitters|ist der Strom ausgefallen.|천둥번개가 치는 동안 정전이 됐어.
+Während|der|Feier|haben alle getanzt.|파티하는 동안 모두 춤췄어.
+Während|des|Films|ist er eingeschlafen.|영화를 보다가 그는 잠들었어.
+Während|der|Fahrt|hören wir Musik.|차를 타고 가는 동안 우리는 음악을 들어.
+Während|des|Sommers|wohnt sie am Meer.|여름 동안 그녀는 바닷가에 살아.
+Während|der|Woche|habe ich wenig Zeit.|평일에는 시간이 별로 없어.
+Statt|des|Autos|nehmen wir das Fahrrad.|우리는 차 대신 자전거를 타.
+Statt|der|Suppe|nehme ich einen Salat.|나는 수프 대신 샐러드로 할게.
+Statt|des|Mantels|trägt sie eine Jacke.|그녀는 코트 대신 재킷을 입어.
+Statt|der|Blumen|bringe ich Wein mit.|나는 꽃 대신 와인을 가져갈게.
+Außerhalb|der|Stadt|ist die Luft besser.|도시 밖은 공기가 더 좋아.
+Innerhalb|der|Woche|bekommen Sie eine Antwort.|이번 주 안에 답을 받으실 거예요.
+Innerhalb|des|Museums|gibt es ein Café.|박물관 안에 카페가 있어.
+`;
+    GS.trim().split("\n").forEach((l) => {
+      const [pr, a, n, rest, ko] = l.split("|");
+      const e = `${pr.toLowerCase()} + 2격 → <b>${a}</b> ${n}`;
+      items.push(choice(`${pr} ___ ${n} ${rest}`, ko, a, a === "des" ? ["der", "den", "die"] : ["des", "die", "das"], e));
+      items.push(choice(`___ ${a} ${n} ${rest}`, ko, pr, { Wegen: ["Trotz", "Statt", "Innerhalb"], Trotz: ["Statt", "Innerhalb", "Außerhalb"], "Während": ["Statt", "Außerhalb", "Mit"], Statt: ["Während", "Innerhalb", "Mit"], "Außerhalb": ["Während", "Statt", "Mit"], Innerhalb: ["Statt", "Trotz", "Mit"] }[pr], e));
     });
     add("genitiv", take(items, 150));
   }

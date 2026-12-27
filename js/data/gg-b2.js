@@ -17,9 +17,9 @@
       const v = V[ph.v], s = v.aux === "s", r = (s ? WAR : HATTE)[p.k];
       const e = `과거완료 = <b>hatte/war</b> + 과거분사 · ${ph.v}는 ${s ? "sein" : "haben"}과 → <b>${r}</b> … ${v.pc}`;
       const wr = [(s ? HATTE : WAR)[p.k], (s ? IST : HAT)[p.k], s ? "wurde" : "hätte"];
-      const t = (i + j) % 3;
-      if (t === 0) items.push(choice(cap(`${p.de} ___ schon ${ph.de} ${v.pc}, als ${p.de === "ich" ? "Lena" : "ich"} ankam.`), `${p.de === "ich" ? "레나가" : "내가"} 도착했을 때 ${p.ko} 이미 ${ph.past}.`, r, wr, e));
-      else if (t === 1 && ph.v !== "bleiben") items.push(choice(cap(`Nachdem ${p.de} ${ph.de} ${v.pc} ___, ${preterite("gehen")[p.k]} ${PRON[i]} nach Hause.`), `${p.ko} ${ph.adn.replace(/을$/, "은").replace(/(.)$/, (c) => ((c.charCodeAt(0) - 0xac00) % 28 === 8 ? String.fromCharCode(c.charCodeAt(0) - 4) : c)).replace(/돕은|도운$/, "도운")} 뒤에 집에 갔다.`, r, wr, `nachdem 절 안에서는 과거완료, 동사는 끝 → <b>${r}</b>`));
+      const t = (i + j) % 3, when = /heute|jeden Tag|am Wochenende/.test(ph.de);
+      if (t === 0 && !when && !/^(warten|tragen|bleiben|schlafen)$/.test(ph.v)) items.push(choice(cap(`${p.de} ___ schon ${ph.de} ${v.pc}, als ${p.de === "ich" ? "Lena" : "ich"} ankam.`), `${p.de === "ich" ? "레나가" : "내가"} 도착했을 때 ${p.ko} 이미 ${ph.past}.`, r, wr, e));
+      else if (t === 1 && !when && !/nach |sehr/.test(ph.de) && !/^(bleiben|tragen|warten|besuchen)$/.test(ph.v)) items.push(choice(cap(`Nachdem ${p.de} ${ph.de} ${v.pc} ___, ${preterite("gehen")[p.k]} ${PRON[i]} nach Hause.`), `${p.ko} ${ph.adn.replace(/을$/, "은").replace(/(.)$/, (c) => ((c.charCodeAt(0) - 0xac00) % 28 === 8 ? String.fromCharCode(c.charCodeAt(0) - 4) : c)).replace(/돕은|도운$/, "도운")} 뒤에 집에 갔다.`, r, wr, `nachdem 절 안에서는 과거완료, 동사는 끝 → <b>${r}</b>`));
       else items.push(write(cap(`${p.de} ${r} schon ${ph.de} ___. (${ph.v})`), `${p.ko} 이미 ${ph.past}. (과거완료)`, v.pc, `${ph.v}의 과거분사 → <b>${v.pc}</b>`));
     }));
     add("plusquam", take(items, 160));
@@ -97,7 +97,7 @@
 
   /* ===== n-dekl ===== */
   {
-    const ND = [["Student", "Studenten", "대학생"], ["Kollege", "Kollegen", "동료"], ["Junge", "Jungen", "소년"], ["Kunde", "Kunden", "고객"], ["Nachbar", "Nachbarn", "이웃"], ["Herr", "Herrn", "신사(~씨)"], ["Mensch", "Menschen", "사람"], ["Präsident", "Präsidenten", "대통령"], ["Tourist", "Touristen", "관광객"], ["Polizist", "Polizisten", "경찰관"], ["Journalist", "Journalisten", "기자"], ["Architekt", "Architekten", "건축가"], ["Praktikant", "Praktikanten", "인턴"], ["Elefant", "Elefanten", "코끼리"], ["Experte", "Experten", "전문가"], ["Franzose", "Franzosen", "프랑스인"], ["Biologe", "Biologen", "생물학자"], ["Fotograf", "Fotografen", "사진작가"], ["Komponist", "Komponisten", "작곡가"], ["Kandidat", "Kandidaten", "후보자"], ["Held", "Helden", "영웅"], ["Bär", "Bären", "곰"], ["Löwe", "Löwen", "사자"], ["Affe", "Affen", "원숭이"], ["Prinz", "Prinzen", "왕자"], ["Soldat", "Soldaten", "군인"], ["Assistent", "Assistenten", "조수"], ["Patient", "Patienten", "환자"], ["Psychologe", "Psychologen", "심리학자"], ["Kunststudent", "Kunststudenten", "미대생"]];
+    const ND = [["Student", "Studenten", "대학생"], ["Kollege", "Kollegen", "동료"], ["Junge", "Jungen", "소년"], ["Kunde", "Kunden", "고객"], ["Nachbar", "Nachbarn", "이웃"], ["Herr", "Herrn", "신사(~씨)"], ["Mensch", "Menschen", "사람"], ["Präsident", "Präsidenten", "대통령"], ["Tourist", "Touristen", "관광객"], ["Polizist", "Polizisten", "경찰관"], ["Journalist", "Journalisten", "기자"], ["Architekt", "Architekten", "건축가"], ["Praktikant", "Praktikanten", "인턴"], ["Experte", "Experten", "전문가"], ["Franzose", "Franzosen", "프랑스인"], ["Biologe", "Biologen", "생물학자"], ["Fotograf", "Fotografen", "사진작가"], ["Komponist", "Komponisten", "작곡가"], ["Kandidat", "Kandidaten", "후보자"], ["Held", "Helden", "영웅"], ["Zeuge", "Zeugen", "증인"], ["Pilot", "Piloten", "조종사"], ["Dirigent", "Dirigenten", "지휘자"], ["Prinz", "Prinzen", "왕자"], ["Soldat", "Soldaten", "군인"], ["Assistent", "Assistenten", "조수"], ["Patient", "Patienten", "환자"], ["Psychologe", "Psychologen", "심리학자"], ["Kunststudent", "Kunststudenten", "미대생"]];
     const FR = [["akk", "Ich kenne den ___ gut.", "나는 그 {K}{을} 잘 안다."], ["dat", "Ich helfe dem ___.", "나는 그 {K}{을} 돕는다."], ["gen", "Das ist die Tasche des ___.", "이건 그 {K}의 가방이다."], ["nom", "Der ___ wartet draußen.", "그 {K}{이} 밖에서 기다린다."], ["dat", "Ich spreche mit einem ___.", "나는 어떤 {K}와(과) 이야기한다."], ["akk", "Wir fragen einen ___.", "우리는 어떤 {K}에게 묻는다."]];
     const items = [];
     ND.forEach(([nom, n, ko], i) => FR.forEach(([c, de, kk], j) => {
@@ -160,17 +160,69 @@
   /* ===== nominalstil ===== */
   {
     const NV = [["ankommen", "Ankunft", "f", "도착", "Ankommung"], ["abfahren", "Abfahrt", "f", "출발", "Abfahrung"], ["entscheiden", "Entscheidung", "f", "결정", "Entscheid"], ["untersuchen", "Untersuchung", "f", "검사", "Untersuch"], ["beginnen", "Beginn", "m", "시작", "Beginnung"], ["verbessern", "Verbesserung", "f", "개선", "Verbesserheit"], ["eröffnen", "Eröffnung", "f", "개막", "Eröffnis"], ["renovieren", "Renovierung", "f", "보수", "Renovation"], ["bewerben", "Bewerbung", "f", "지원", "Bewerb"], ["besuchen", "Besuch", "m", "방문", "Besuchung"], ["verkaufen", "Verkauf", "m", "판매", "Verkaufung"], ["entwickeln", "Entwicklung", "f", "발전", "Entwickel"], ["erklären", "Erklärung", "f", "설명", "Erklär"], ["gründen", "Gründung", "f", "설립", "Grund"], ["abschließen", "Abschluss", "m", "졸업·마무리", "Abschließung"], ["verlieren", "Verlust", "m", "손실", "Verlierung"], ["teilnehmen", "Teilnahme", "f", "참가", "Teilnehmung"], ["ausstellen", "Ausstellung", "f", "전시", "Ausstell"], ["veröffentlichen", "Veröffentlichung", "f", "출판", "Veröffentlich"], ["erhöhen", "Erhöhung", "f", "인상", "Erhöhe"], ["schließen", "Schließung", "f", "폐쇄", "Schluss"], ["landen", "Landung", "f", "착륙", "Land"], ["umziehen", "Umzug", "m", "이사", "Umziehung"], ["kündigen", "Kündigung", "f", "해지·퇴사", "Kündung"], ["lösen", "Lösung", "f", "해결", "Lös"], ["empfehlen", "Empfehlung", "f", "추천", "Empfahl"], ["anmelden", "Anmeldung", "f", "등록", "Anmeld"], ["zahlen", "Zahlung", "f", "지불", "Zahl"], ["liefern", "Lieferung", "f", "배송", "Liefer"], ["reparieren", "Reparatur", "f", "수리", "Reparierung"], ["diskutieren", "Diskussion", "f", "토론", "Diskutierung"], ["produzieren", "Produktion", "f", "생산", "Produzierung"], ["fliegen", "Flug", "m", "비행", "Fliegung"], ["helfen", "Hilfe", "f", "도움", "Helfung"], ["sprechen", "Gespräch", "n", "대화", "Sprechung"], ["ergeben", "Ergebnis", "n", "결과", "Ergebung"], ["wachsen", "Wachstum", "n", "성장", "Wachsung"], ["essen", "Essen", "n", "식사", "Essung"], ["arbeiten", "Arbeit", "f", "일", "Arbeitung"], ["vorbereiten", "Vorbereitung", "f", "준비", "Vorbereit"]];
-    const PREP = [["Nach", "dat", "뒤에"], ["Vor", "dat", "전에"], ["Bei", "dat", "때"], ["Während", "gen", "동안"], ["Wegen", "gen", "때문에"]];
     const items = [];
     NV.forEach(([vb, n, g, ko, bad], i) => {
       items.push(choice(`${vb} → die/der/das ___`, `${ko}`, n, [bad, cap(vb), n + (n.endsWith("ung") ? "en" : "e")], `동사 ${vb} → 명사 <b>${ART.def.nom[g]} ${n}</b>`));
       items.push(choice(`___ ${n}`, ko, ART.def.nom[g], ["der", "die", "das"], `${n.endsWith("ung") || n.endsWith("ion") || n.endsWith("ur") ? "-ung/-ion/-ur는 항상 die · " : ""}<b>${ART.def.nom[g]} ${n}</b>`));
-      PREP.forEach(([pr, c, pk], j) => {
-        if ((i + j) % 2) return;
-        const a = ART.def[c][g], gen = c === "gen" && g !== "f" ? (n.endsWith("s") || n.endsWith("ss") ? n + "es" : n + "s") : n;
-        const [q1, q2] = pr === "Bei" && g !== "f" ? ["Vor", "전에"] : [pr, pk]; // bei dem 은 보통 beim 으로 줄여요
-        items.push(choice(`${q1} ___ ${gen} müssen wir noch viel organisieren.`, `${ko} ${q2} 아직 정리할 게 많다.`.replace(/^일 때/, "일할 때"), a, ["der", "die", "das", "dem", "den", "des"].filter((x) => x !== a).slice(0, 3), `${q1} + ${c === "dat" ? "3격" : "2격"} · ${GENKO[g]} → <b>${a}</b> ${gen}`));
-      });
+    });
+    const NVS = `
+Vor|der|Abfahrt|kaufen wir noch Brötchen.|출발 전에 빵을 좀 사자.
+Nach|der|Ankunft|gehen wir zuerst ins Hotel.|도착한 뒤에 먼저 호텔로 간다.
+Bei|der|Ankunft|hat es geregnet.|도착했을 때 비가 왔다.
+Vor|der|Entscheidung|möchte ich noch eine Nacht schlafen.|결정하기 전에 하룻밤 더 생각하고 싶다.
+Wegen|der|Entscheidung|gab es viel Streit.|그 결정 때문에 다툼이 많았다.
+Während|der|Untersuchung|dürfen Sie nicht sprechen.|검사하는 동안 말씀하시면 안 됩니다.
+Vor|der|Untersuchung|sollten Sie nichts essen.|검사 전에는 아무것도 안 드시는 게 좋습니다.
+Vor|dem|Beginn|schalten Sie bitte Ihr Handy aus.|시작하기 전에 휴대폰을 꺼 주세요.
+Nach|dem|Beginn|darf niemand mehr in den Saal.|시작한 뒤에는 아무도 홀에 못 들어간다.
+Trotz|der|Verbesserung|sind viele noch unzufrieden.|개선됐는데도 많은 사람이 아직 불만이다.
+Bei|der|Eröffnung|hat die Künstlerin selbst gesprochen.|개막식에서 작가가 직접 말했다.
+Nach|der|Eröffnung|gab es Wein und Brot.|개막식 뒤에 와인과 빵이 나왔다.
+Während|der|Vorbereitung|haben wir viel gelacht.|준비하는 동안 우리는 많이 웃었다.
+Bei|der|Anmeldung|brauchen Sie Ihren Ausweis.|등록할 때 신분증이 필요합니다.
+Nach|der|Anmeldung|bekommen Sie eine E-Mail.|등록한 뒤에 이메일을 받으실 겁니다.
+Bei|der|Bewerbung|hat mir eine Freundin geholfen.|지원할 때 친구가 도와줬다.
+Trotz|der|Kündigung|bleibt er freundlich.|해고당했는데도 그는 친절하다.
+Vor|der|Kündigung|sollte man den Vertrag genau lesen.|해지하기 전에 계약서를 꼼꼼히 읽는 게 좋다.
+Nach|dem|Umzug|waren wir alle müde.|이사한 뒤에 우리는 모두 지쳤다.
+Während|des|Umzugs|ist eine Vase zerbrochen.|이사하는 동안 꽃병이 하나 깨졌다.
+Während|des|Besuchs|hat es die ganze Zeit geschneit.|방문하는 내내 눈이 왔다.
+Vor|dem|Besuch|räume ich die Wohnung auf.|손님이 오기 전에 집을 치운다.
+Während|des|Flugs|habe ich zwei Filme gesehen.|비행하는 동안 영화를 두 편 봤다.
+Nach|dem|Flug|hatte ich Ohrenschmerzen.|비행 뒤에 귀가 아팠다.
+Während|der|Landung|bleiben alle sitzen.|착륙하는 동안 모두 앉아 있는다.
+Nach|der|Landung|haben alle geklatscht.|착륙한 뒤에 모두 박수를 쳤다.
+Während|des|Gesprächs|klingelte dreimal das Telefon.|대화하는 동안 전화가 세 번 울렸다.
+Nach|dem|Gespräch|ging es mir besser.|대화하고 나니 기분이 나아졌다.
+Während|der|Diskussion|wurde es laut.|토론하는 동안 시끄러워졌다.
+Nach|der|Diskussion|haben wir abgestimmt.|토론한 뒤에 우리는 투표했다.
+Während|des|Essens|reden wir nicht über die Arbeit.|식사하는 동안 우리는 일 얘기를 안 한다.
+Vor|dem|Essen|wasche ich mir die Hände.|식사 전에 나는 손을 씻는다.
+Während|der|Arbeit|hört sie gern Musik.|일하는 동안 그녀는 음악을 즐겨 듣는다.
+Nach|der|Arbeit|gehen wir schwimmen.|일이 끝난 뒤에 우리는 수영하러 간다.
+Während|der|Ausstellung|ist Fotografieren verboten.|전시 동안 사진 촬영은 금지다.
+Wegen|der|Renovierung|bleibt das Museum bis Mai geschlossen.|보수 공사 때문에 박물관은 5월까지 닫는다.
+Während|der|Reparatur|bekommen Sie ein Ersatzgerät.|수리하는 동안 대체 기기를 받으실 수 있습니다.
+Nach|der|Reparatur|läuft das Rad wieder wie neu.|수리하고 나니 자전거가 다시 새것처럼 달린다.
+Wegen|der|Schließung|suchen viele eine neue Stelle.|폐업 때문에 많은 사람이 새 일자리를 찾는다.
+Vor|der|Lieferung|rufen wir Sie an.|배송 전에 전화드리겠습니다.
+Bei|der|Lieferung|war der Karton schon offen.|배송받을 때 상자가 이미 열려 있었다.
+Nach|der|Zahlung|schicken wir Ihnen die Rechnung.|결제하신 뒤에 영수증을 보내 드립니다.
+Wegen|der|Erhöhung|der Miete ziehen viele weg.|집세 인상 때문에 많은 사람이 떠난다.
+Nach|dem|Abschluss|will sie ein Jahr reisen.|졸업한 뒤에 그녀는 일 년 동안 여행하려 한다.
+Vor|dem|Abschluss|muss er noch zwei Prüfungen machen.|졸업하기 전에 그는 시험을 두 개 더 봐야 한다.
+Trotz|der|Hilfe|sind wir nicht fertig geworden.|도움을 받았는데도 우리는 끝내지 못했다.
+Wegen|des|Ergebnisses|war niemand überrascht.|그 결과 때문에 놀란 사람은 없었다.
+Nach|der|Erklärung|habe ich alles verstanden.|설명을 듣고 나서 다 이해했다.
+Trotz|des|Verlusts|gab sie nicht auf.|잃은 것이 있는데도 그녀는 포기하지 않았다.
+Nach|der|Veröffentlichung|wurde der Autor berühmt.|출간된 뒤에 그 작가는 유명해졌다.
+Nach|dem|Verkauf|des Hauses zogen sie aufs Land.|집을 판 뒤에 그들은 시골로 이사했다.
+Bei|der|Gründung|waren sie nur zu dritt.|창립할 때 그들은 겨우 세 명이었다.
+`;
+    NVS.trim().split("\n").forEach((l) => {
+      const [pr, a, n, rest, ko] = l.split("|"), dat = pr === "Nach" || pr === "Vor" || pr === "Bei";
+      const m = a === "dem" || a === "des", all = ["der", "die", "das", "dem", "den", "des"];
+      items.push(choice(`${pr} ___ ${n} ${rest}`, ko, a, all.filter((x) => x !== a && !(pr === "Trotz" || pr === "Wegen" || pr === "Während" ? m && x === "dem" : 0)).slice(0, 3), `${pr} + ${dat ? "3격" : "2격"} → <b>${a}</b> ${n}`));
     });
     [["Nachdem wir gegessen hatten, gingen wir spazieren.", "Nach dem ___ gingen wir spazieren.", "Essen"], ["Als das Flugzeug landete, applaudierten alle.", "Bei der ___ des Flugzeugs applaudierten alle.", "Landung"], ["Weil es regnete, fiel das Fest aus.", "Wegen des ___ fiel das Fest aus.", "Regens"], ["Bevor die Ausstellung eröffnet wird, müssen wir alles aufhängen.", "Vor der ___ der Ausstellung müssen wir alles aufhängen.", "Eröffnung"], ["Während wir umzogen, half mir mein Bruder.", "Während des ___ half mir mein Bruder.", "Umzugs"], ["Wenn man sich anmeldet, braucht man einen Ausweis.", "Bei der ___ braucht man einen Ausweis.", "Anmeldung"], ["Nachdem sie das Studium abgeschlossen hatte, zog sie nach Wien.", "Nach dem ___ des Studiums zog sie nach Wien.", "Abschluss"], ["Weil die Preise erhöht wurden, protestierten viele.", "Wegen der ___ der Preise protestierten viele.", "Erhöhung"]]
       .forEach(([v, q, r]) => items.push(write(`${v} → ${q}`, "동사 문장을 명사 표현으로 바꿔요", r, `명사화: <b>${r}</b>`)));

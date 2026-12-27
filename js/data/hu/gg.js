@@ -273,7 +273,7 @@ window.GG = (function () {
     ["kávézó", "카페", "b"], ["szálloda", "호텔", "b"], ["park", "공원", "b"], ["mozi", "영화관", "b"], ["bank", "은행", "b"], ["konyha", "부엌", "b"],
     ["fürdőszoba", "욕실", "b"], ["kert", "정원", "b"], ["iroda", "사무실", "b"], ["színház", "극장", "b"], ["uszoda", "수영장", "b"], ["templom", "교회", "b"],
     ["egyetem", "대학교", "o"], ["posta", "우체국", "o"], ["pályaudvar", "기차역", "o"], ["állomás", "역", "o"], ["piac", "시장", "o"], ["repülőtér", "공항", "o"],
-    ["strand", "야외 수영장", "o"], ["koncert", "콘서트", "o"], ["utca", "거리", "o"], ["emelet", "층", "o"], ["munkahely", "직장", "o"],
+    ["strand", "야외 수영장", "o"], ["koncert", "콘서트", "o"], ["utca", "거리", "o"], ["emelet", "위층", "o"], ["munkahely", "직장", "o"],
   ].map(([hu, ko, t]) => ({ hu, ko, t }));
   const CITY = [
     ["Budapest", "부다페스트", "o"], ["Szeged", "세게드", "o"], ["Magyarország", "헝가리", "o"], ["Korea", "한국", "b"], ["Szöul", "서울", "b"], ["Bécs", "빈", "b"],

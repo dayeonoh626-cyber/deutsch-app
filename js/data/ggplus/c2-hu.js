@@ -2,7 +2,7 @@
 window.GG_PLUS(`
 = hu-c2-archaic
 c|láta = ||látta ; lát ; látna ; lásson
-c|Isten ___! (성탄, 헤어질 때)|신이 함께하시길!|veled ; neked ; rólad ; tőled|<b>Isten veled!</b> = 안녕히
+c|Isten ___! (헤어질 때, 예스럽게)|신이 함께하시길!|veled ; neked ; rólad ; tőled|<b>Isten veled!</b> = 안녕히
 c|Áldás, ___! (교회에서 하는 인사)|축복과 평화를!|békesség ; béke van ; békés ; békésen
 c|Légy ___! (환영)|어서 와!|üdvözölve ; üdvözöl ; üdvözlet ; üdvözölni
 c|Jöjjön el a te ___! (주기도문)|나라가 임하시오며|országod ; ország ; országom ; országuk
