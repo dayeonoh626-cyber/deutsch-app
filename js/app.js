@@ -801,12 +801,26 @@
         pool.sort((a, b) => (S.vocab.known[a.id] ? 1 : 0) - (S.vocab.known[b.id] ? 1 : 0));
         shuffle(pool.slice(0, n * 2)).slice(0, n).forEach((w) => { spaced.push(w.id); taken.add(w.id); });
       });
-      dueWords().filter((w) => !taken.has(w.id)).slice(0, 10).forEach((w) => { spaced.push(w.id); taken.add(w.id); });
-      const knownIds = shuffle(Object.keys(S.vocab.known).filter((id) => !taken.has(id) && wordById(id))).slice(0, Math.max(0, 24 - wrongIds.length - spaced.length));
-      S.lesson = { ...P, k, review: shuffle([...wrongIds, ...spaced, ...knownIds]), done: {}, pos: {} };
+      const due = dueWords().filter((w) => !taken.has(w.id)).slice(0, 10).map((w) => w.id);
+      S.lesson = { ...P, k, review: reviewFill([...wrongIds, ...due, ...spaced], C.lv, k, P.words), rv: 1, done: {}, pos: {} };
       save();
+    } else if (!S.lesson.rv) { // 예전에 만들어 둔 레슨도 복습 수를 맞춰요 (이미 풀고 있으면 그대로)
+      const D = S.lesson;
+      if (!(D.done && D.done.review) && !(D.pos && D.pos.review)) D.review = reviewFill(D.review || [], C.lv, k, D.words);
+      D.rv = 1; save();
     }
     return S.lesson;
+  }
+  // 레슨 복습 단어 20~30개: 앞에 온 것(틀린 것, 복습 날이 된 것) 먼저 → 외운 단어 → 앞 레슨 단어 → 오늘 단어
+  const RV_MIN = 20, RV_MAX = 30;
+  function reviewFill(ids, lv, k, today) {
+    const out = [...new Set(ids)].filter(wordById).slice(0, RV_MAX), has = new Set(out);
+    const add = (list, n) => { for (const id of list) { if (out.length >= n) break; if (!has.has(id) && wordById(id)) { has.add(id); out.push(id); } } };
+    const mine = new Set(today);
+    if (out.length < 24) add(shuffle(Object.keys(S.vocab.known).filter((id) => !mine.has(id))), 24);
+    if (out.length < RV_MIN) add(shuffle((VOCAB[lv] || []).slice(0, k * WPL).map((w) => w.id)), RV_MIN);
+    if (out.length < RV_MIN) add(shuffle(today), RV_MIN);
+    return shuffle(out);
   }
   function stepDone(id) {
     const D = lesson();
@@ -832,7 +846,7 @@
       talk: s ? `${s.emoji} ${s.title}` : "상황 대화",
       write: `뜻 보고 ${writeItems(D).length}문장 쓰기 · 첨삭`,
       listen: `섀도잉 · 받아쓰기 ${earItems(D).length}문장`,
-      review: D.review.length >= 4 ? `지난 단어 ${D.review.length}개 직접 쓰기` : "아직 복습할 단어가 없어요",
+      review: D.review.length >= 4 ? `단어 ${D.review.length}개 직접 쓰기` : "아직 복습할 단어가 없어요",
     }[id];
   }
 
@@ -957,11 +971,12 @@
     D.pos = D.pos || {};
     const resume = (key, list) => {
       let p = D.pos[key];
-      if (!p || !p.ids || p.i >= p.ids.length) p = D.pos[key] = { ids: shuffle(list).map((w) => w.id), i: 0, res: [] };
+      if (!p || !p.ids || (p.i >= p.ids.length && !(p.redo && p.redo.length))) p = D.pos[key] = { ids: shuffle(list).map((w) => w.id), i: 0, res: [] };
       save();
       const ws = p.ids.map(wordById).filter(Boolean);
       return { ws, start: Math.min(p.i, ws.length), prior: p.res.slice(0, p.i).map(([id, ok]) => ({ q: { word: wordById(id) }, ok })).filter((x) => x.q.word),
-        onProgress: (n, res) => { p.i = n; p.res = res.map((x) => [x.q.word.id, x.ok]); save(); } };
+        redo: (p.redo || []).slice(),
+        onProgress: (n, res, redo) => { p.i = n; p.res = res.map((x) => [x.q.word.id, x.ok]); if (redo) p.redo = redo.map((q) => q.word.id); save(); } };
     };
     if (step === "listen") {
       const items = earItems(D), end = () => { delete D.pos.ear; stepMark("listen"); location.hash = nextStepHref(); };
@@ -984,7 +999,7 @@
       if (rw.length < 4) { stepMark("review"); return (location.hash = nextStepHref()); }
       const R = resume("review", rw);
       const qs = R.ws.map((w) => vocabQuestion(w, "type", VOCAB[w.level] || ALL_WORDS));
-      return runQuiz({ questions: qs, start: R.start, prior: R.prior, onProgress: R.onProgress, backHref: "#/", xpPer: 10, onDone: (r) => { delete D.pos.review; finish("review", "복습")(r); } });
+      return runQuiz({ questions: qs, start: R.start, prior: R.prior, onProgress: R.onProgress, redo: R.redo.map((id) => qs.find((q) => q.word.id === id)).filter(Boolean), backHref: "#/", xpPer: 10, onDone: (r) => { delete D.pos.review; finish("review", "복습")(r); } });
     }
     if (step === "grammar" && D.gid && D.gIntro !== D.gid) {
       // 퀴즈 전에 그 문법을 한 장으로 짧게 보여 줘요
@@ -1973,7 +1988,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   function dueQuiz() {
     const ws = shuffle(dueWords().slice(0, DUE_N));
     if (!ws.length) return (location.hash = "#/");
-    runQuiz({ questions: ws.map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS)), backHref: "#/", xpPer: 10,
+    runQuiz({ questions: ws.map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS)), redo: [], backHref: "#/", xpPer: 10,
       onDone: (r) => { const n = dueWords().length; quizResult({ r, title: "오늘 복습", review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: n ? "#/vocab/due" : "#/vocab", againLabel: n ? `${Math.min(n, DUE_N)}개 더` : "단어", back: "#/", backLabel: "홈으로" }); } });
   }
   const dueRow = (href, ico, t, n) => `<a class="due" href="${href}"><span class="due-i">${ico}</span><span class="due-t"><b>${t}</b><small>${n}개</small></span><span class="due-go">시작</span></a>`;
@@ -2399,14 +2414,17 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   }
 
   /* ================= QUIZ ENGINE ================= */
-  function runQuiz({ questions, backHref, onDone, xpPer = 10, quiet = false, status = null, skip = null, start = 0, prior = [], onProgress = null }) {
+  function runQuiz({ questions, backHref, onDone, xpPer = 10, quiet = false, status = null, skip = null, start = 0, prior = [], onProgress = null, redo = null }) {
     let i = start;
+    // redo: 틀린 문제는 마지막에 맞힐 때까지 다시 나와요 (점수와 복습 날짜는 처음 답으로만)
+    const more = () => i >= questions.length;
     const results = prior.slice();
     document.body.classList.add("in-quiz");
     onCleanup(() => document.body.classList.remove("in-quiz"));
 
     function next() {
-      if (i >= questions.length) {
+      if (more() && redo && redo.length) return renderQ(redo[0]);
+      if (more()) {
         keyHandler = null;
         const correct = results.filter((x) => x.ok).length;
         return onDone({ correct, total: questions.length, results });
@@ -2415,8 +2433,10 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     }
 
     function finishAnswer(q, ok, extraHtml = "", picked = null) {
-      results.push({ q, ok, picked });
-      if (onProgress) onProgress(i + 1, results);
+      const again = more();
+      if (again) redo.shift(); else results.push({ q, ok, picked });
+      if (redo && !ok) redo.push(q);
+      if (onProgress) onProgress(again ? i : i + 1, results, redo);
       if (ok) { addXP(xpPer); buzz(18); burst($(".opt.correct") || $(".q-card"), 16); }
       else { buzz([30, 60, 30]); const c = $(".q-card"); if (c) { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); } }
       if (q.sayAfter) Speech.speak(q.sayAfter);
@@ -2425,8 +2445,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       showSheet({
         ok, title,
         html: quiet ? "" : extraHtml + (q.explain || ""),
-        btn: i === questions.length - 1 && !status ? "결과 보기" : "계속하기",
-        onNext: () => { i++; next(); },
+        btn: i >= questions.length - 1 && !status && !(redo && redo.length) ? "결과 보기" : "계속하기",
+        onNext: () => { if (!again) i++; next(); },
       });
     }
 
@@ -2456,13 +2476,13 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     function renderQ(q) {
       const st = status ? status(i) : null;
       const pct = st ? st.pct : (i / questions.length) * 100;
-      const canPrev = results.length && results[results.length - 1].q.options;
+      const canPrev = !more() && results.length && results[results.length - 1].q.options;
       view.innerHTML = `
         <div class="quiz-top">
           <a class="x" href="${backHref}" aria-label="그만하기">✕</a>
           ${canPrev ? `<button class="q-back" id="qPrev" aria-label="이전 문제 보기">‹</button>` : ""}
           <div class="bar"><i style="width:${pct}%"></i></div>
-          <span class="count">${st ? st.text : `${i + 1}/${questions.length}`}</span>
+          <span class="count">${st ? st.text : more() ? `다시 ${redo.length}` : `${i + 1}/${questions.length}`}</span>
         </div>
         <div class="q-label">${q.label}</div>
         <div class="q-card">${q.word ? starBtn(q.word, "corner") : ""}${q.prompt}</div>
@@ -2486,7 +2506,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
           if (!ok) btns[k].classList.add("wrong");
           // 정답이 아닌 보기들도 뜻을 같이 보여줘요
           if (q.notes) btns.forEach((b, j) => b.insertAdjacentHTML("beforeend", `<small class="opt-note">${esc(q.notes[j])}</small>`));
-          q.onAnswer && q.onAnswer(ok);
+          if (!more() && q.onAnswer) q.onAnswer(ok);
           finishAnswer(q, ok, "", k);
         };
         btns.forEach((b) => (b.onclick = () => choose(+b.dataset.k)));
@@ -2509,7 +2529,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
               ok = j === true;
             }
             inp.setDisabled(true);
-            q.onAnswer && q.onAnswer(ok);
+            if (!more() && q.onAnswer) q.onAnswer(ok);
             finishAnswer(q, ok, ok ? "" : `내 답: <s>${esc(text)}</s> → 정답: <b>${esc(q.answers[0])}</b><br/>`);
           },
         });

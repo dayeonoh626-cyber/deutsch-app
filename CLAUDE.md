@@ -110,6 +110,7 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 ## Review, mistakes, listening (js/app.js)
 - `S.srs[id] = dueDay*10 + stage`: 1/2/3 = recheck after 3/7/16 days, `GRAD` = done, 0 = daily until it leaves `S.wrong`. At most 60 a day (`S.dueCnt = day*1000 + n`). Keep these as single numbers: sync keeps the larger one.
 - Review, the lesson's review step and 오답노트 use typed questions (`typeQuestion`, one-letter slip = one more try).
+- Lesson review = 20–30 words (`reviewFill`; user, 2026-12-27). `runQuiz({redo: []})`: wrong answers come back at the end until right; score and `srsMark` use the first answer only; the queue is saved in `D.pos.review.redo`.
 - `S.mist` = 내 실수 노트 (`#/mist`): saved from AI corrections in 작문 and chat, fixed again after 3 and 7 days, up to 5 in each lesson's 작문. `n: 9` = deleted by the user (keep the key, or sync brings it back).
 - `earRun` = 🎧 듣기 (`#/hear` and the lesson's listen step): 섀도잉 / 받아쓰기 per sentence. Hidden where `Speech.mute`.
 
