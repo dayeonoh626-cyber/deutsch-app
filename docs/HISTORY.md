@@ -371,3 +371,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - v472: 독일어 문법 문제 손질(관계절 Den Freund, der…, 접속사·2격·명사화 문장을 자연스러운 문장으로 새로 씀), 프랑스어 à peine 해석.
 - v473: C2 문법 문제를 8개 언어에 과마다 5개씩 추가(ggplus/c2c-<언어>.js, 모두 435개), 겹치던 문제 12개 뺌.
 - v474: 생활 회화 22 (b-newdoor A1, b-fabric A2, b-walltext C1, b-tradition C1).
+- v475: 읽기 17 (rd-birthday17 … rd-drying17, 5편). 언어마다 읽기 112편.
