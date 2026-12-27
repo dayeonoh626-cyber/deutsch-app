@@ -2187,3 +2187,9 @@ html:is([lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .dict-
 html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .sx-row :is(b, small) { text-align: right; }
 html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) :is(.body > .s, .dict-ex > .de, .dict-ex > .ko) { text-align: left; }
 .mute-lang .snd-only { display: none !important; }
+/* 읽기: 누른 문장 풀이는 소리·책갈피를 윗줄에 두고 글은 칸 폭을 다 써요 */
+.rd-h { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 8px; }
+.rd-h > div { grid-column: 1 / -1; grid-row: 2; }
+.rd-h > .keep-btn { grid-column: 3; grid-row: 1; }
+.rd-h:not(:has(> .speak-btn, > .mini-btn)) > div { grid-column: 1 / 3; grid-row: 1; }
+.rd-k { padding-top: 2px; text-wrap: balance; }
