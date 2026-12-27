@@ -9,11 +9,11 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   const LIST = {
-    de: { id: "sort", emoji: "🧪", name: "단어 병 정렬", desc: "같은 관사(der·die·das)끼리 병에 모아요" },
-    fr: { id: "park", emoji: "🚗", name: "주차장 탈출", desc: "le 차는 왼쪽·위로, la 차는 오른쪽·아래로 빠져나가요" },
-    hu: { id: "shelf", emoji: "🛒", name: "진열대 정리", desc: "같은 주제 단어 3개를 한 칸에 모으면 쏙!" },
-    ja: { id: "flow", emoji: "🔗", name: "가나 잇기", desc: "같은 소리 히라가나·가타카나를 선으로 이어 판을 채워요" },
-    zh: { id: "tiles", emoji: "🀄", name: "한자 타일 3개 맞추기", desc: "한자·병음·뜻 타일 3개를 트레이에 모으면 펑!" },
+    de: { id: "sort", emoji: "🧪", name: "단어 병 정렬", desc: "der·die·das끼리 모으기" },
+    fr: { id: "park", emoji: "🚗", name: "주차장 탈출", desc: "le 차, la 차 빼내기" },
+    hu: { id: "shelf", emoji: "🛒", name: "진열대 정리", desc: "같은 주제 단어 3개 모으기" },
+    ja: { id: "flow", emoji: "🔗", name: "가나 잇기", desc: "히라가나와 가타카나 잇기" },
+    zh: { id: "tiles", emoji: "🀄", name: "한자 타일 3개 맞추기", desc: "한자 · 병음 · 뜻 모으기" },
   };
   const gameOf = (code) => LIST[code] || (window.GAME_EXT && GAME_EXT[code] && GAME_EXT[code].meta) || null;
   const LVS = [...(window.VOCAB && VOCAB.FUN ? ["FUN"] : []), "A1", "A2", "B1", "B2", "C1", "C2"];

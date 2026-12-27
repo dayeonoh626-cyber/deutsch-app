@@ -1601,7 +1601,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const secs = [["나라별", RKIND(false)], ["지역별", RKIND(true)]].filter(([, vs]) => vs.length);
     const card = ([k, v]) => `<a class="menu-card wide" href="#/${k}"><span class="emo" style="font-size:24px">${v.flag}</span><div><h3>${v.name}</h3><p>${v.card}</p></div></a>`;
     view.innerHTML = `
-      <div class="page-head"><h1>${RGN}${L.name}</h1><p>같은 언어, 다른 표현</p></div>
+      <div class="page-head"><h1>${RGN}${L.name}</h1></div>
       ${secs.length ? secs.map(([t, vs]) => `${secs.length > 1 ? `<div class="section-title">${t}</div>` : ""}<div class="stack two">${vs.map(card).join("")}</div>`).join("")
         : `<div class="card center muted" style="padding:28px">${L.name}는 나라별 차이가 거의 없어요. 다른 언어에서 만나요! 🌍</div>`}`;
   }

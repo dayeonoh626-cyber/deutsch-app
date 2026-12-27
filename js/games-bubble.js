@@ -319,5 +319,5 @@
   }
 
   window.GAME_EXT = window.GAME_EXT || {};
-  window.GAME_EXT.ru = { meta: { id: "bubble", emoji: "🫧", name: "단어 버블 슈터", desc: "같은 색 단어 버블 3개를 붙여 펑! 판을 비워요" }, run };
+  window.GAME_EXT.ru = { meta: { id: "bubble", emoji: "🫧", name: "단어 버블 슈터", desc: "같은 색 버블 3개 터뜨리기" }, run };
 })();

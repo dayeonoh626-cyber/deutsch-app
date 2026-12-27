@@ -2222,3 +2222,4 @@ html[lang] body :is(.gd-x, .gd-o) { direction: ltr; text-align: left; } .gd-t { 
 .memo.has .memo-b { border-style: solid; border-radius: 14px; color: var(--ink); background: var(--bg-soft); }
 .memo-in { width: 100%; font-size: 16px; }
 .dict-entry .memo { justify-content: flex-start; margin: 6px 0; }
+.menu-card.wide > .emo { flex-shrink: 0; }

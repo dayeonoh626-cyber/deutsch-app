@@ -261,5 +261,5 @@
   }
 
   window.GAME_EXT = window.GAME_EXT || {};
-  window.GAME_EXT.ar = { meta: { id: "block", emoji: "🪵", name: "우드 블록 단어", desc: "나무 조각으로 줄을 지우면 아랍어 단어가 하나씩 열려요" }, run };
+  window.GAME_EXT.ar = { meta: { id: "block", emoji: "🪵", name: "우드 블록 단어", desc: "줄 지우고 단어 열기" }, run };
 })();
