@@ -2262,6 +2262,22 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     for (const x of SEGR.segment(text)) c.add(x.index);
     return c;
   };
+  // 중국어·일본어: 앞(a)·뒤(b)에 이런 말이 오면 단어장에 적힌 뜻이 아니라서 가려요
+  const HINT_SKIP = {
+    zh: {
+      "只": (a) => !/[一二两三四五六七八九十百千几这那哪每半]$/.test(a), "头": (a, b) => /^[一两三几]天/.test(b), "快": (a, b) => /^(结束|要|到)/.test(b),
+      "要不": (a) => /只$/.test(a), "小号": (a, b) => /^这种/.test(b), "背": (a, b) => /^(单词|课文|诗)/.test(b), "难听": (a, b) => /^[懂清见到]/.test(b),
+      "块": (a, b) => !/^钱/.test(b), "所": (a) => !/[一二两三四五六七八九十几这那哪每]$/.test(a), "还是": (a, b) => !/[？?]/.test(b), "到底": (a) => /坚持$/.test(a),
+      "当": (a, b) => /时|^作/.test(b) || /每$/.test(a),
+    },
+    ja: {
+      "一日": (a) => !/月$/.test(a), "よく": (a) => /気持ち$/.test(a), "上がる": (a) => /[きりみいしちえ]$/.test(a), "込む": (a) => /[きりみいしちえ]$/.test(a),
+      "そうです": (a) => /[たいるだなう]$/.test(a), "通り": (a, b) => /その$/.test(a) && /^(です|だ|！|。)/.test(b), "通る": (a, b) => /その$/.test(a) && /^り/.test(b), "空": (a, b) => /^の(ポケ|器|瓶|グラス|箱|席|皿|鍋|コップ)/.test(b),
+      "どうか": (a) => /か$/.test(a), "しまう": (a) => /[てで]$/.test(a), "十分": (a, b) => /^で負/.test(b), "熱": (a, b) => /^[くいか]/.test(b),
+      "ところで": (a) => !/(^|[。「、！？])$/.test(a), "方": (a) => /[きちりみえいびぎしけべめれ]$/.test(a), "下げる": (a) => /札を$/.test(a),
+      "丸": (a, b) => /^[一二三四五六七八九十]/.test(b), "調子": (a, b) => /^で話/.test(b), "もう": (a, b) => /^[一二]/.test(b),
+    },
+  };
   // 옆말에 따라 뜻이 갈리는 말: la mañana(아침) ↔ mañana(내일), am Morgen ↔ morgen, fängt … an
   function hintNear(t, all, i) {
     const p = (all[i - 1] || "").toLowerCase();
@@ -2280,17 +2296,18 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     }
     if (/[぀-ヿ㐀-鿿\u0e01-\u0e5b]/.test(text)) {
       // 이름과, 앞말에 붙어 다른 뜻이 되는 말은 가려요 (米娜 의 米, 窓のそば 의 そば, 三十分 의 十分, 二回目 의 目)
-      text = text.replace(/米娜|娜比|ナビ|(?<=[なたるい])ことに|(?<=[^、。「]{2})ことに|(?<=の)そば|(?<=[一二三四五六七八九])十分|十分(?=待|後|前|間|くら|ほど)|何も(?=.{0,8}(?:な[いかく]|ません))|(?<=[今れ])でも|分钟|才能(?=[\u4e00-\u9fff])(?![的和是得])|(?<=那)一刻|楼顶|只(?=[来有是写要想能会吃喝])|(?<=[回番つ日人])目|つい(?=て)/g, (m) => " ".repeat(m.length));
+      text = text.replace(/米娜|娜比|ナビ|(?<=[なたるい])ことに|(?<=[^、。「]{2})ことに|(?<=の)そば|(?<=[一二三四五六七八九])十分(?!钟)|国际象棋|(?<=小小的)名牌|(?<=说)出口|十分(?=待|後|前|間|くら|ほど)|何も|(?<=[今れ])でも|分钟|才能(?=[\u4e00-\u9fff])(?![的和是得])|(?<=那)一刻|楼顶|(?<=[回番つ日人])目|つい(?=て)/g, (m) => " ".repeat(m.length));
       // 긴 말부터 자리를 차지해요 (名前 안의 前 은 따로 안 나오게). 일본어는 활용한 꼴(書いた → 書く)도 찾아요
-      const hit = [], used = new Uint8Array(text.length), cut = cutsOf(text);
+      const SK = HINT_SKIP[L.code] || {}, hit = [], used = new Uint8Array(text.length), cut = cutsOf(text);
       ALL_WORDS.forEach((w) => {
         if (!w.de || seen.has(w.de)) return;
+        const sk = SK[w.de], ok = (i, k) => !sk || !sk(text.slice(0, i), text.slice(i + k));
         let at = [], n = w.de.length;
-        for (let i = text.indexOf(w.de); i >= 0; i = text.indexOf(w.de, i + 1)) if (!cut || n > 3 || (cut.has(i) && cut.has(i + n))) at.push(i);
+        for (let i = text.indexOf(w.de); i >= 0; i = text.indexOf(w.de, i + 1)) if (!cut || n > 3 || (cut.has(i) && cut.has(i + n))) { if (ok(i, n)) at.push(i); }
         const tail = L.code === "ja" && !at.length && JA_TAIL[w.de.slice(-1)], stem = tail && w.de.slice(0, -1);
         if (stem && /[㐀-鿿]/.test(stem)) {
           n = stem.length;
-          for (let i = text.indexOf(stem); i >= 0; i = text.indexOf(stem, i + 1)) if (tail.includes(text[i + n] || " ") && (!cut || cut.has(i))) at.push(i);
+          for (let i = text.indexOf(stem); i >= 0; i = text.indexOf(stem, i + 1)) if (tail.includes(text[i + n] || " ") && (!cut || cut.has(i)) && ok(i, n)) at.push(i);
         }
         if (at.length) { seen.add(w.de); hit.push([w, n, at]); }
       });

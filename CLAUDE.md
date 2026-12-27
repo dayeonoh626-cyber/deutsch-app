@@ -79,6 +79,7 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 ```
 
 ## Data conventions (breaking these corrupts user progress)
+- Wrong word hints under sentences: fix in `js/app.js` with `HINT_FIX` (de fr es hu ru), `AR_FIX` (ar), `HINT_SKIP` (zh ja, by neighbouring text).
 - Word IDs depend on position: `L.id + "-" + i`. **Only append new words**, never insert or reorder.
   - German: `VOCAB_ADD.push(...)` in a file loaded *before* `vocab.js`.
   - fr/hu and others: `VOCAB_MORE.X = (VOCAB_MORE.X||[]).concat([...])` in a file loaded before `<lang>/vocab.js`.
