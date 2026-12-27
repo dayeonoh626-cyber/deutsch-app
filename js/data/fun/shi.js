@@ -5,7 +5,7 @@ azul|안녕하세요|Azul! Ism inu Mina.|안녕하세요! 제 이름은 미나�
 manik antgit|어떻게 지내요|Azul, manik antgit?|안녕, 어떻게 지내?
 labas|잘 지내요|Labas, tanmmirt.|잘 지내요, 고마워요.
 tanmmirt|고마워요|Tanmmirt bahra!|정말 고마워요!
-εafak|부탁해요|Atay, εafak.|차 부탁해요.
+ɛafak|부탁해요|Atay, ɛafak.|차 부탁해요.
 bslama|안녕히 가세요|Bslama, ar askka!|안녕히 가세요, 내일 봐요!
 mrḥba|환영해요|Azul, mrḥba!|안녕하세요, 환영해요!
 yah|네|Yah, riɣ.|네, 원해요.
@@ -127,10 +127,10 @@ T Mani zɣ tgit?
 M Giɣ zɣ Korea.|Zɣ Korea
 T Ifulki! Bslama!
 M Bslama!|Ar askka
-P Atay, εafak.|Riɣ aman.|Imikk.|Ifulki!|Uhu, tanmmirt.|Mnck?
+P Atay, ɛafak.|Riɣ aman.|Imikk.|Ifulki!|Uhu, tanmmirt.|Mnck?
 K atay|ssukkar|aɣrum
 T Azul! Mad trit?
-M Atay, εafak.|Riɣ atay|Riɣ atay, εafak
+M Atay, ɛafak.|Riɣ atay|Riɣ atay, ɛafak
 T S ssukkar?
 M Yah, imikk.|Imikk
 T Is trit aɣrum?
@@ -221,7 +221,7 @@ r Riɣ …|…를 원해요, 좋아해요
 r Ur riɣ …|…를 원하지 않아요
 r Manza …?|…는 어디예요?
 r Is …?|…해요? (질문)
-x Riɣ atay, εafak. | 차 부탁해요.
+x Riɣ atay, ɛafak. | 차 부탁해요.
 x Ur riɣ ssukkar. | 설탕은 원하지 않아요.
 x Is trit aman? | 물 드릴까요?
 ! ur는 '안', is는 문장을 질문으로 바꿔요.
@@ -230,7 +230,7 @@ c ___ riɣ. | 원하지 않아요. | Ur | Is ; Yah ; Mnck | 부정 = ur
 c ___ ssuq? | 시장이 어디예요? | Manza | Mnck ; Riɣ ; Ur | 어디
 c ___ trit atay? | 차 마실래요? | Is | Ur ; Yah ; Mnck | 질문 = is
 c ___ ayad? | 이거 얼마예요? | Mnck | Manza ; Riɣ ; Uhu | 얼마
-c Atay, ___. | 차 부탁해요. | εafak | manza ; ur ; uhu | 부탁해요
+c Atay, ___. | 차 부탁해요. | ɛafak | manza ; ur ; uhu | 부탁해요
 c Ur ssinɣ.의 뜻은? | ur = 안 | 몰라요. | 알아요. ; 원해요. ; 좋아해요. | 부정
 w ___ akffay. | 우유를 원해요. | Riɣ | 원해요
 w ___ tigmmi? | 집이 어디예요? | Manza | 어디

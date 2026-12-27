@@ -93,7 +93,7 @@ function zh() {
     const cut = []; let i = 0;
     for (const s of seg.segment(t)) { let q = [...s.segment]; if (i > 0 && cut.length && cut.at(-1).e > i) { i += q.length; continue; } cut.push({ s: i, e: i + q.length }); i += q.length; }
     const at = new Map(); for (let k = 0; k < ch.length; k++) { for (let n = Math.min(6, ch.length - k); n > 1; n--) { const x = ch.slice(k, k + n).join(""); const ok = cut.some((c) => c.s === k) && cut.some((c) => c.e === k + n); if (voc.has(x) && ok) { at.set(k, [n, voc.get(x)]); k += n - 1; break; } } }
-    let out = ""; const push = (x) => { out += (out && !/[ “(]$/.test(out) ? " " : "") + x; };
+    let out = ""; const push = (x) => { out += (out && !/[ “(《]$/.test(out) ? " " : "") + x; };
     for (let k = 0; k < ch.length;) {
       if (at.has(k)) { const [n, p] = at.get(k); push(p); k += n; continue; }
       if (MODE === "poly" && "还为空倒重教转当种数应量调行干着觉处差发好相似降折系难切假卷背便乐强更落尽藏长得地了会少中分间正传弹曾朝冲看把担号荷和将结解禁卡壳可累露论没磨模宁漂片铺屈曲散扇舍省石宿提挑帖通同吐弯位血咽要饮晕扎涨载占挣只炸钻作".includes(ch[k])) { const key = ch[k] + "=" + py[k]; (POLY[key] = POLY[key] || new Set()).add((ch[k - 1] || "") + ch[k] + (ch[k + 1] || "")); }
@@ -102,7 +102,7 @@ function zh() {
     }
     out = out.replace(/\s+([,.!?:;”)])/g, "$1").replace(/([,!?:;.])(?=[^\s”).,!?0-9])/g, "$1 ").replace(/——|—/g, " — ").replace(/\s+/g, " ").trim();
     ZFIX.forEach(([k, x, y]) => { if (t.includes(k)) out = out.replace(x, y).replace(x[0].toLowerCase() + x.slice(1), y[0].toLowerCase() + y.slice(1)); });
-    return out.replace(/(^|[.!?] |“)([a-zāáǎàēéěèīíǐìōóǒòūúǔùǹ])/g, (z, a, b) => a + b.toUpperCase());
+    return out.replace(/《 /g, "《").replace(/ (?=[》…])/g, "").replace(/(^“?|[.!?]”? “?|: ?“|《)([a-zāáǎàēéěèīíǐìōóǒòūúǔùǹ])/g, (z, a, b) => a + b.toUpperCase());
   };
 }
 
