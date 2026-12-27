@@ -299,3 +299,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - 읽기 7번째 묶음(read/core7.js): 할머니의 부엌(A1), 나의 첫 그릇(A2), 벽 너머의 피아노(B1), 도구 도서관(B2), 지우지 않은 선(C1), 8개 언어.
 - v409: 단어장 첫 화면 속도 개선(정렬·40개씩 자동 이어 보기), 예문 기울임 없앰, 예문 소리 버튼 정리.
 - v410: C2 회화 4번째 묶음(c2/core4.js): 편집자와 작가, 동네의 앞날, 흔들리는 후배에게. 중국어 병음의 《》·따옴표 표기 정리.
+- v411: 독일어 문법 A1·A2 6과 추가(gramx/de-basic.js): 의문문, 어순, 복수형, 인칭대명사, 접속사, dieser·welcher.
