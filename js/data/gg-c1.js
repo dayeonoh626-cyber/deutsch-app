@@ -203,7 +203,7 @@
       ["zur Eröffnung", "eingeladen", "개막식에 초대받", "개막식에 초대받았"], ["vom Chef", "gelobt", "사장님께 칭찬받", "사장님께 칭찬받았"],
       ["in der Zeitung", "erwähnt", "신문에 언급되", "신문에 언급됐"], ["für den Preis", "nominiert", "상 후보로 지명되", "상 후보로 지명됐"],
       ["öffentlich", "kritisiert", "공개적으로 비판받", "공개적으로 비판받았"], ["ernst", "genommen", "진지하게 받아들여지", "진지하게 받아들여졌"],
-      ["bei der Arbeit", "gestört", "일할 때 방해받", "일할 때 방해받았"], ["nach meiner Meinung", "gefragt", "의견을 질문받", "의견을 질문받았"],
+      ["bei der Arbeit", "gestört", "일할 때 방해받", "일할 때 방해받았"], ["nach meiner Meinung", "gefragt", "의견을 묻는 질문을 받", "의견을 묻는 질문을 받았"],
 ["zum Essen", "eingeladen", "식사에 초대받", "식사에 초대받았"],
     ];
     const PSIM = [["Sie hofft,", (k) => `그녀는 ${k}기를 바란다.`], ["Er hat Angst davor,", (k) => `그는 ${k}는 것을 두려워한다.`], ["Niemand mag es,", (k) => `아무도 ${k}는 것을 좋아하지 않는다.`]];
@@ -223,10 +223,10 @@
     });
     PAS.forEach(([pre, pc, kst, kp], i) => {
       const bad = /^(kritisiert|gestört)$/.test(pc);
-      PSIM.filter((_, j) => (bad ? j > 0 : j === 0)).forEach(([intro, ko]) => items.push(choice(`${intro} ${pre} ___.`, ko(kst), `${pc} zu werden`, [`${pc} zu haben`, `${pc} worden zu sein`, `${pc} zu sein`], "수동 + 동시 → 과거분사 + <b>zu werden</b>")));
+      PSIM.filter((_, j) => (bad ? j > 0 : j === 0)).forEach(([intro, ko]) => items.push(choice(`${intro} ${pre.replace("meiner", intro.startsWith("Er") ? "seiner" : "ihrer")} ___.`, ko(kst), `${pc} zu werden`, [`${pc} zu haben`, `${pc} worden zu sein`, `${pc} zu sein`], "수동 + 동시 → 과거분사 + <b>zu werden</b>")));
       (bad ? PBAD : PANT).forEach(([intro, ko]) => {
-        items.push(choice(`${intro} ${pre} ___.`, ko(kp), `${pc} worden zu sein`, [`${pc} zu werden`, `${pc} geworden zu sein`, `${pc} zu haben`], "수동 + 이전 → 과거분사 + <b>worden zu sein</b>"));
-        items.push(write(`${intro} ${pre} ${pc} ___ zu sein.`, ko(kp), "worden", "수동 완료 부정사에서는 geworden이 아니라 <b>worden</b>"));
+        items.push(choice(`${intro} ${pre.replace("meiner", intro.startsWith("Er") ? "seiner" : "ihrer")} ___.`, ko(kp), `${pc} worden zu sein`, [`${pc} zu werden`, `${pc} geworden zu sein`, `${pc} zu haben`], "수동 + 이전 → 과거분사 + <b>worden zu sein</b>"));
+        items.push(write(`${intro} ${pre.replace("meiner", intro.startsWith("Er") ? "seiner" : "ihrer")} ${pc} ___ zu sein.`, ko(kp), "worden", "수동 완료 부정사에서는 geworden이 아니라 <b>worden</b>"));
       });
     });
     add("inf-perfekt", take(items, 140));

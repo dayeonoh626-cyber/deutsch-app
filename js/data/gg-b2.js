@@ -45,7 +45,7 @@
         if (inf === "dürfen" && !/nicht/.test(rest)) return;
         items.push(choice(`${s} ___ ${rest} werden. (${inf})`, `${say(ko, inf, /nicht/.test(rest))} (수동태)`, r, [pl ? sg : plf, pl ? "werden" : "wird", inf], `화법조동사 수동태: 조동사 + 과거분사 + <b>werden</b> · 주어가 ${pl ? "복수" : "단수"} → <b>${r}</b>`));
         if (j < 2) items.push(choice(`${s} ${r} ${rest} ___.`, `${say(ko, inf, /nicht/.test(rest))} (수동태)`, "werden", ["worden", "wird", "geworden"], `화법조동사 + 과거분사 + <b>werden</b>(원형)`));
-        if (j < 2) items.push(write(`${s} ___ gestern ${rest.replace(/^(heute|bis \w+|noch|jede Woche|sofort|schnell) /, "")} werden. (${inf}, Präteritum)`, `${say(ko, inf, /nicht/.test(rest), true)} (수동태)`, pl ? ppl : psg, `화법조동사 과거 + 과거분사 + werden: <b>${pl ? ppl : psg}</b>`));
+        if (j < 2) items.push(write(`${s} ___ gestern ${rest.replace(/^(heute|bis \w+|noch|jede Woche|sofort|schnell) /, "").replace(/^nachts /, "Nacht ")} werden. (${inf}, Präteritum)`, `${say(ko, inf, /nicht/.test(rest), true)} (수동태)`.replace("어제 밤에", "어젯밤에"), pl ? ppl : psg, `화법조동사 과거 + 과거분사 + werden: <b>${pl ? ppl : psg}</b>`));
       });
       if (i % 2 === 0) items.push(choice(`${s} ${pl ? "hätten" : "hätte"} ${rest} werden ___.`, `${say(ko, "müssen", false).replace("한다.", "했는데.").replace("아직 ", "").replace("마저 ", "")}`, "müssen", ["gemusst", "muss", "musste"], "과거에 대한 아쉬움: hätte + 과거분사 + werden + <b>müssen</b>(원형)"));
     });
@@ -169,7 +169,7 @@
         if ((i + j) % 2) return;
         const a = ART.def[c][g], gen = c === "gen" && g !== "f" ? (n.endsWith("s") || n.endsWith("ss") ? n + "es" : n + "s") : n;
         const [q1, q2] = pr === "Bei" && g !== "f" ? ["Vor", "전에"] : [pr, pk]; // bei dem 은 보통 beim 으로 줄여요
-        items.push(choice(`${q1} ___ ${gen} müssen wir noch viel organisieren.`, `${ko} ${q2} 아직 정리할 게 많다.`, a, ["der", "die", "das", "dem", "den", "des"].filter((x) => x !== a).slice(0, 3), `${q1} + ${c === "dat" ? "3격" : "2격"} · ${GENKO[g]} → <b>${a}</b> ${gen}`));
+        items.push(choice(`${q1} ___ ${gen} müssen wir noch viel organisieren.`, `${ko} ${q2} 아직 정리할 게 많다.`.replace(/^일 때/, "일할 때"), a, ["der", "die", "das", "dem", "den", "des"].filter((x) => x !== a).slice(0, 3), `${q1} + ${c === "dat" ? "3격" : "2격"} · ${GENKO[g]} → <b>${a}</b> ${gen}`));
       });
     });
     [["Nachdem wir gegessen hatten, gingen wir spazieren.", "Nach dem ___ gingen wir spazieren.", "Essen"], ["Als das Flugzeug landete, applaudierten alle.", "Bei der ___ des Flugzeugs applaudierten alle.", "Landung"], ["Weil es regnete, fiel das Fest aus.", "Wegen des ___ fiel das Fest aus.", "Regens"], ["Bevor die Ausstellung eröffnet wird, müssen wir alles aufhängen.", "Vor der ___ der Ausstellung müssen wir alles aufhängen.", "Eröffnung"], ["Während wir umzogen, half mir mein Bruder.", "Während des ___ half mir mein Bruder.", "Umzugs"], ["Wenn man sich anmeldet, braucht man einen Ausweis.", "Bei der ___ braucht man einen Ausweis.", "Anmeldung"], ["Nachdem sie das Studium abgeschlossen hatte, zog sie nach Wien.", "Nach dem ___ des Studiums zog sie nach Wien.", "Abschluss"], ["Weil die Preise erhöht wurden, protestierten viele.", "Wegen der ___ der Preise protestierten viele.", "Erhöhung"]]

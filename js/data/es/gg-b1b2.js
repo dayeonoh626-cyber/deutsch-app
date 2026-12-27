@@ -894,7 +894,7 @@
   /* ===== 대명사 겹쳐 쓰기 ===== */
   {
     const items = [];
-    const OBJ = [["el libro", "lo", "책"], ["la carta", "la", "편지"], ["los billetes", "los", "표"], ["las llaves", "las", "열쇠"], ["el coche", "lo", "차"], ["la foto", "la", "사진"], ["los apuntes", "los", "필기 노트"], ["las fotos", "las", "사진들"]];
+    const OBJ = [["el libro", "lo", "책"], ["la carta", "la", "편지"], ["los billetes", "los", "표"], ["las llaves", "las", "열쇠"], ["el paquete", "lo", "소포"], ["la foto", "la", "사진"], ["los apuntes", "los", "필기 노트"], ["las fotos", "las", "사진들"]];
     OBJ.forEach(([o, p, ko], i) => {
       const ok = josa(ko, "을", "를");
       items.push(choice(`¿Le das ${o} a Ana? — Sí, ahora ___ doy.`, `아나한테 ${ok} 줄 거야? — 응, 지금 줄게.`, `se ${p}`, [`le ${p}`, `${p} le`, `se le`], `le + ${p} → <b>se ${p}</b> (le 가 se 로 바뀌어요)`));

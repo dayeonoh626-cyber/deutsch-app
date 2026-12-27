@@ -454,15 +454,16 @@
     PHR.forEach(([v, c, k1, k2, k3], i) => {
       const p = P[i % P.length], p2 = P[(i + 4) % P.length];
       const IN = ["rester", "travailler", "dormir", "regarder", "lire", "cuisiner", "étudier", "écouter"].includes(v), W = IN ? "mauvais" : "beau", WK = IN ? "나쁘" : "좋으"; // 집에서 하는 일은 날씨가 나쁠 때
+      const TM = !IN && !["visiter", "jouer", "dessiner", "partir", "aller", "sortir", "faire", "voyager", "courir", "marcher", "se promener", "venir"].includes(v); // 날씨와 상관없는 일은 시간 이야기로
       const cp = condPasse(v, p), cpres = conditionnel(v)[p.k], fu = futur(v)[p.k], pq = pqp(v, p);
       const opts3 = [sv(p, cpres), sv(p, pq), sv(p, futur(v)[p.k])];
-      items.push(choice(`S'il avait fait ${W}, ___ ${c}.`, `날씨가 ${IN ? "나빴" : "좋았"}다면 ${p.ko} ${k2.replace(/다$/, "을 텐데")}.`, sv(p, cp), opts3, `Si + 대과거 → <b>조건법 과거</b> (${auxOf(v) === "être" ? "être" : "avoir"} 조건법 + 과거분사)`));
-      if (!STATE.has(v)) items.push(choice(`S'il faisait ${W}, ___ ${c}.`, `날씨가 ${WK}면 ${p2.ko} ${tende(k3)}.`, sv(p2, conditionnel(v)[p2.k]), [sv(p2, futur(v)[p2.k]), sv(p2, condPasse(v, p2)), sv(p2, imparfait(v)[p2.k])], "Si + 반과거 → <b>조건법 현재</b> (현재 사실 반대·상상)"));
-      if (i % 2 === 0) items.push(choice(`S'il fait ${W}, ___ ${c}.`, `날씨가 ${WK}면 ${p.ko} ${k3}.`, sv(p, fu), [sv(p, cpres), sv(p, cp), sv(p, present(v)[p.k] + "ait")].slice(0, 3), "Si + 현재 → <b>단순미래</b> (실제 가능한 조건)"));
+      items.push(choice(`S'il ${TM ? "y avait eu assez de temps" : `avait fait ${W}`}, ___ ${c}.`, `${TM ? "시간이 넉넉했" : IN ? "날씨가 나빴" : "날씨가 좋았"}다면 ${p.ko} ${k2.replace(/다$/, "을 텐데")}.`, sv(p, cp), opts3, `Si + 대과거 → <b>조건법 과거</b> (${auxOf(v) === "être" ? "être" : "avoir"} 조건법 + 과거분사)`));
+      if (!STATE.has(v)) items.push(choice(`S'il ${TM ? "y avait assez de temps" : `faisait ${W}`}, ___ ${c}.`, `${TM ? "시간이 넉넉하" : `날씨가 ${WK}`}면 ${p2.ko} ${tende(k3)}.`, sv(p2, conditionnel(v)[p2.k]), [sv(p2, futur(v)[p2.k]), sv(p2, condPasse(v, p2)), sv(p2, imparfait(v)[p2.k])], "Si + 반과거 → <b>조건법 현재</b> (현재 사실 반대·상상)"));
+      if (i % 2 === 0) items.push(choice(`S'il ${TM ? "y a assez de temps" : `fait ${W}`}, ___ ${c}.`, `${TM ? "시간이 넉넉하" : `날씨가 ${WK}`}면 ${p.ko} ${k3}.`, sv(p, fu), [sv(p, cpres), sv(p, cp), sv(p, present(v)[p.k] + "ait")].slice(0, 3), "Si + 현재 → <b>단순미래</b> (실제 가능한 조건)"));
       // 후회: aurais dû
       const dev = conditionnel("avoir")[p2.k];
       items.push(choice(`___ ${c}.`, `${p2.ko} ${aeo(k2)}야 했는데.`, cap(sv(p2, dev)) + " dû " + v, [cap(sv(p2, conditionnel("devoir")[p2.k])) + " " + v, cap(sv(p2, imparfait("avoir")[p2.k])) + " dû " + v, cap(sv(p2, dev)) + " " + pp(v)], "후회 '~했어야 했는데' → <b>avoir 조건법 + dû + 동사원형</b>"));
-      if (i % 3 === 0) items.push(write(`S'il avait fait beau, ${p.fr === "je" && vowel(conditionnel(auxOf(v))[0]) ? "j'" : p.fr + " "}___ ${c}. (${v})`, `날씨가 좋았다면 ${p.ko} ${k2.replace(/다$/, "을 텐데")}.`, cp, `조건법 과거 → <b>${cp}</b>`));
+      if (i % 3 === 0) items.push(write(`S'il ${TM ? "y avait eu assez de temps" : `avait fait ${W}`}, ${p.fr === "je" && vowel(conditionnel(auxOf(v))[0]) ? "j'" : p.fr + " "}___ ${c}. (${v})`, `${TM ? "시간이 넉넉했" : IN ? "날씨가 나빴" : "날씨가 좋았"}다면 ${p.ko} ${k2.replace(/다$/, "을 텐데")}.`, cp, `조건법 과거 → <b>${cp}</b>`));
     });
     P.forEach((p) => {
       const pq = imparfait("avoir")[p.k] + " eu";

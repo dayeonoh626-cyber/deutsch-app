@@ -329,7 +329,7 @@ wandern|in den Bergen|산에서 하이킹한다|산에서 하이킹했다|산에
       const wrong = [b + "er", "mehr " + b, c + "e", "am " + s].filter((w) => w !== c);
       items.push(choice(man ? `Er ist ___ als sie. (${b})` : `Das hier ist ___ als das da. (${b})`, `${man ? "그가 그녀보다" : "이것이 저것보다"} 더 ${ko}.`, c, wrong, `비교급: ${b} → <b>${c}</b> + als`));
       items.push(write(`${n[0]} ist ___ als ${n[1]}. (${b})`, `${n[2]} 더 ${ko}.`, c, `비교급: ${b} → <b>${c}</b>`));
-      items.push(choice(man ? `Von allen ist er am ___. (${b})` : `Von allen ist dieses am ___. (${b})`, man ? `모두 중에 그가 가장 ${ko}.` : `모든 것 중에 이것이 가장 ${ko}.`, s, [c, s.replace(/n$/, ""), "best" + s.slice(-2), b + "sten"].filter((w) => w !== s), `최상급: am <b>${s}</b>`));
+      items.push(choice(man ? `Von allen ist er am ___. (${b})` : `Von allen ist dieses am ___. (${b})`, man ? `모두 중에 그가 가장 ${ko}.` : `모든 것 중에 이것이 가장 ${ko.replace("춥다", "차갑다")}.`, s, [c, s.replace(/n$/, ""), "best" + s.slice(-2), b + "sten"].filter((w) => w !== s), `최상급: am <b>${s}</b>`));
       items.push(choice(man ? `Er ist so ___ wie sie. (${b})` : `Das hier ist so ___ wie das da. (${b})`, `${man ? "그는 그녀만큼" : "이것은 저것만큼"} ${ko}.`, b, [c, s, "am " + s], `so … wie (~만큼) 사이엔 <b>원급</b>: so ${b} wie`));
     });
     [["gern", "lieber", "am liebsten"], ["viel", "mehr", "am meisten"]].forEach(([b, c, s]) => {

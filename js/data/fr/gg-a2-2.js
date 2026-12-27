@@ -172,9 +172,9 @@
   {
     const pqp = (v, p) => (auxOf(v) === "être" ? sv(p, imparfait("être")[p.k] + " déjà " + agree(pp(v), p)) : sv(p, imparfait("avoir")[p.k] + " déjà " + pp(v)));
     const pcD = (v, p) => (auxOf(v) === "être" ? sv(p, IRR["être"].p[p.k] + " déjà " + agree(pp(v), p)) : sv(p, IRR.avoir.p[p.k] + " déjà " + pp(v)));
-    const EV = [["Quand Paul est arrivé", "폴이 도착했을 때"], ["Quand je t'ai appelé", "내가 너한테 전화했을 때"], ["Quand le film a commencé", "영화가 시작했을 때"], ["Quand nous sommes rentrés", "우리가 집에 왔을 때"]];
+    const EV = [["Quand Paul est arrivé", "폴이 도착했을 때"], ["Quand je t'ai appelé", "내가 너한테 전화했을 때"], ["Quand le film a commencé", "영화가 시작됐을 때"], ["Quand nous sommes rentrés", "우리가 집에 왔을 때"]];
     const items = [];
-    PHR.filter(([v]) => !STATE.has(v)).forEach(([v, c, , k2], i) => {
+    PHR.filter(([v]) => !STATE.has(v)).map((x) => (x[0] === "rester" ? ["monter", "dans le train", "", "기차에 탔다"] : x)).forEach(([v, c, , k2], i) => {
       const [ev, ek] = EV[i % 4];
       [P[i % 9], P[(i + 4) % 9], P[(i + 7) % 9]].forEach((p, j) => {
         const ko = `${ek} ${p.ko} 이미 ${k2.replace(/다$/, "었다")}.`;

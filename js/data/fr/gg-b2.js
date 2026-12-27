@@ -121,10 +121,10 @@
     PHR.filter(([v]) => !STATE.has(v)).forEach(([v, c, k1, k2, k3], i) => {
       const st = stem(v, k1), p = [P[2], P[3], P[4], P[6], P[7], P[8]][i % 6];
       const S = subjonctif(v)[p.k], C = conditionnel(v)[p.k];
-      items.push(choice(`Je viendrai à condition ${que2(p, S)}___ ${c}.`, `${KOSUBJ[p.ko]} ${k1}면 갈게.`, S, uniq([present(v)[p.k], C, futur(v)[p.k]]).filter((x) => x !== S), "à condition que + <b>접속법</b>"));
-      items.push(choice(`Je te laisse mon numéro au cas où ${svq(p, "___").replace(/^j'___/, "je ___")} ${c}.`.replace("où il", "où il"), `${KOSUBJ[p.ko]} ${k3.replace(/것이다$/, "경우를 대비해")} 내 번호를 줄게.`, C, uniq([S, futur(v)[p.k], present(v)[p.k]]).filter((x) => x !== C), "au cas où + <b>조건법</b>"));
+      items.push(choice(`C'est d'accord, à condition ${que2(p, S)}___ ${c}.`, `${KOSUBJ[p.ko]} ${k1}면 괜찮아.`, S, uniq([present(v)[p.k], C, futur(v)[p.k]]).filter((x) => x !== S), "à condition que + <b>접속법</b>"));
+      items.push(choice(`Appelle-moi au cas où ${svq(p, "___").replace(/^j'___/, "je ___")} ${c}.`.replace("où il", "où il"), `${KOSUBJ[p.ko]} ${k3.replace(/것이다$/, "경우에는")} 나한테 전화해.`, C, uniq([S, futur(v)[p.k], present(v)[p.k]]).filter((x) => x !== C), "au cas où + <b>조건법</b>"));
       if (i % 2 === 0) items.push(choice(`Je sortirai, à moins ${que2(p, S)}___ ${c}.`, `${KOSUBJ[p.ko]} ${st}지 않는다면 나는 나갈 거야.`.replace("않는다면", "않는다면"), S, uniq([present(v)[p.k], C, futur(v)[p.k]]).filter((x) => x !== S), "à moins que + <b>접속법</b> (~하지 않는 한)"));
-      if (i % 3 === 1) items.push(write(`Je viendrai à condition ${que2(p, S)}___ ${c}. (${v})`, `${KOSUBJ[p.ko]} ${k1}면 갈게.`, S, `à condition que + 접속법 → <b>${S}</b>`));
+      if (i % 3 === 1) items.push(write(`C'est d'accord, à condition ${que2(p, S)}___ ${c}. (${v})`, `${KOSUBJ[p.ko]} ${k1}면 괜찮아.`, S, `à condition que + 접속법 → <b>${S}</b>`));
     });
     curated(items, [
       ["Prends un parapluie au cas où il ___.", "pleuvrait", ["pleuve", "pleut", "pleuvra"], "비가 올 경우를 대비해 우산 가져가.", "au cas où + <b>조건법</b>"],
