@@ -304,3 +304,4 @@ The user approved a free, local, offline FLUX.1-schnell setup bound to 127.0.0.1
 - v413: 특수 글자 줄이 앞 글자부터 보이게.
 - v414: 문법 B1·B2 2과씩 추가(gramx/<언어>-mid.js, 8개 언어).
 - v415: 생활 회화 10번째 묶음(q-…): 자전거 수리, 배달, 등산, 어학원, 아이디어 회의, 여행 계획. 8개 언어.
+- v416: 중국어 병음 띄어쓰기 정리(긴 덩어리를 둘씩, 才能 → cái néng).

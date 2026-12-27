@@ -41,9 +41,15 @@ function zh() {
     if (n0 === 4 && /关系|朋友|东西|清楚|舒服|商量|事情|麻烦|困难|态度|意思/.test(x)) return [x.slice(0, 2), x.slice(2)];
     if (known.has(x.slice(1))) return [x[0], x.slice(1)];
     for (let i = n0 - 1; i >= 2; i--) if (known.has(x.slice(0, i))) { const r = parts(x.slice(i)); if (r.every((y) => known.has(y) || y.length === 1)) return [x.slice(0, i), ...r]; }
+    // 남은 긴 덩어리: 백분율, 시간, 그리고 둘씩 나눌 수 있는 네 글자
+    if (/^百分之/.test(x)) return ["百分之", x.slice(3)];
+    const mt = x.match(/^([一二三四五六七八九十百千万两半几多]+)(分钟|公里|年代|多个|多年|多万|万元|亿元|小时)$/); if (mt) return [mt[1], mt[2]];
+    const one1 = (y) => known.has(y) || (jb.cut(y, false).length === 1 && !/[的了着过在是不很把被就都也又]/.test(y));
+    if (n0 >= 4 && one1(x.slice(0, 2)) && one1(x.slice(2))) return [x.slice(0, 2), ...parts(x.slice(2))];
     return [x];
   };
-  const seg = { segment: (t) => jb.cut(t, false).flatMap(parts).map((segment) => ({ segment })) };
+  const cut0 = (t) => jb.cut(t, false).flatMap((x) => (x === "才能" && !/(的|有|[种项份艺术学乐挥现露])才能/.test(t) ? ["才", "能"] : /^(.)[不一]\1$/.test(x) ? [...x] : [x]));
+  const seg = { segment: (t) => cut0(t).flatMap(parts).map((segment) => ({ segment })) };
   const PU = { "，": ",", "。": ".", "！": "!", "？": "?", "、": ",", "：": ":", "；": ";", "“": "“", "”": "”", "（": "(", "）": ")" };
   return (t) => {
     const py = pinyin(t, { type: "array", nonZh: "spaced", toneSandhi: false }), ch = [...t];
@@ -92,7 +98,7 @@ function zh() {
     // 낱말로 묶기: 단어장에 있는 말을 먼저
     const cut = []; let i = 0;
     for (const s of seg.segment(t)) { let q = [...s.segment]; if (i > 0 && cut.length && cut.at(-1).e > i) { i += q.length; continue; } cut.push({ s: i, e: i + q.length }); i += q.length; }
-    const at = new Map(); for (let k = 0; k < ch.length; k++) { for (let n = Math.min(6, ch.length - k); n > 1; n--) { const x = ch.slice(k, k + n).join(""); const ok = cut.some((c) => c.s === k) && cut.some((c) => c.e === k + n); if (voc.has(x) && ok) { at.set(k, [n, voc.get(x)]); k += n - 1; break; } } }
+    const at = new Map(); for (let k = 0; k < ch.length; k++) { for (let n = Math.min(6, ch.length - k); n > 1; n--) { const x = ch.slice(k, k + n).join(""); const ok = !(x === "才能" && cut.some((c) => c.s === k + 1)) && cut.some((c) => c.s === k) && cut.some((c) => c.e === k + n); if (voc.has(x) && ok) { at.set(k, [n, voc.get(x)]); k += n - 1; break; } } }
     let out = ""; const push = (x) => { out += (out && !/[ “(《]$/.test(out) ? " " : "") + x; };
     for (let k = 0; k < ch.length;) {
       if (at.has(k)) { const [n, p] = at.get(k); push(p); k += n; continue; }
