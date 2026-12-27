@@ -2197,3 +2197,13 @@ html[lang] body .ko-dir { direction: ltr; unicode-bidi: isolate; } html[lang] bo
 html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .example > div { flex: 1; min-width: 0; } html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .example :is(.de, .ko, .rd-t) { text-align: right; }
 html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .rd-top h1, html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .rd-one .rd-t { text-align: left; }
 html:is([lang="ar"], [lang="fa"], [lang="ur"], [lang="arc"], [lang="he"], [lang="ug"]) .list-item .body > .t { text-align: left; }
+/* 문법: 자주 틀려요 */
+.gd-n { padding: 12px 0; border-top: 1px solid var(--line); }
+.gd-n:first-of-type { border-top: 0; padding-top: 4px; }
+.gd-x, .gd-o { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.gd-x { color: var(--ink-3, var(--ink-2)); }
+.gd-o { font-weight: 700; margin-top: 2px; }
+.gd-x::before, .gd-o::before { position: absolute; left: 0; font-weight: 800; }
+.gd-x::before { content: "✕"; color: #C4532F; }
+.gd-o::before { content: "○"; color: #2E8B57; }
+.lesson .gd-n p { margin: 4px 0 0; padding-left: 22px; font-size: 13.5px; }

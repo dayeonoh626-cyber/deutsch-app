@@ -991,7 +991,7 @@
       const g = GRAMMAR.find((x) => x.id === D.gid);
       if (g) {
         const tbl = (t) => t && t.rows ? `<div class="gi-tbl"><table>${t.head ? `<tr>${t.head.map((h) => `<th>${h}</th>`).join("")}</tr>` : ""}${t.rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>` : "";
-        const secs = (g.sections || []).map((x) => `
+        const secs = (g.sections || []).filter((x) => !x.more).map((x) => `
           <div class="card gi-sec"><b class="gi-h">${x.h || ""}</b>${(x.p || []).map((p) => `<p>${p}</p>`).join("")}${tbl(x.table)}${x.tip ? `<p class="gi-tip">💡 ${x.tip}</p>` : ""}
           ${(x.examples || []).slice(0, 2).map(([t, k]) => `<div class="ex">${sayBtn(t)}<div><div class="gi-ex">${esc(t)}</div>${rdT(t)}<div class="small">${esc(k || "")}</div></div>${keepBtn(t, k, "문법 예문")}</div>`).join("")}</div>`).join("");
         view.innerHTML = `
@@ -2715,7 +2715,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
 
   /* 문법 표 한 칸: 한국어만 있는 칸은 차분하게, 문장 뒤에 붙은 한국어 뜻은 아랫줄 작은 글씨로 */
   const gramCell = (c, k) => {
-    const t = String(c), koOnly = /[가-힣]/.test(t) && !/[^\s\d가-힣.,!?~·…()/+→:"'“”-]/.test(t);
+    const t = String(c), koOnly = /[가-힣]/.test(t) && !/[^\s\d가-힣.,!?~·…()/+→:"'“”-]/.test(t) || /^[가-힣~]/.test(t) && (t.match(/[가-힣]/g) || []).length > 2 * (t.match(/(?![가-힣])\p{L}/gu) || []).length;
     const ps = t.split(" · ").map((x) => /^([^가-힣(·]*[^가-힣(\s:=,·~+→/])\s+([가-힣][^A-Za-zぁ-ヿ一-龥]*)$/.exec(x));
     const two = ps.every((m) => m && (m[1].includes(" ") || /[ぁ-ん一-龥]/.test(m[1])));
     return `<td class="${k > 0 ? (koOnly ? "ko" : "hl") : t.length < 8 && /[ぁ-ヿ一-龥]/.test(t) ? "nb" : ""}">${two ? ps.map((m) => `<span>${esc(m[1])}</span><small>${esc(m[2])}</small>`).join("") : esc(t)}</td>`;
@@ -2734,6 +2734,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
             ${s.table ? `<div class="tbl-w"><table class="tbl"><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
               <tbody>${s.table.rows.map((r) => `<tr>${r.map((c, k) => gramCell(c, k)).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
             ${s.examples ? `<div class="examples">${s.examples.map(([de, ko]) => `<div class="example">${sayBtn(de)}<div><div class="de">${esc(de)}</div>${rdT(de)}<div class="ko">${esc(ko)}${tone(de, ko)}</div></div>${keepBtn(de, ko, "문법 예문")}</div>`).join("")}</div>` : ""}
+            ${s.wrong ? s.wrong.map(([bad, ok, why]) => `<div class="gd-n"><div class="gd-x">${esc(bad)}</div><div class="gd-o"><span>${esc(ok)}</span>${rdT(ok)}</div><p>${why}</p></div>`).join("") : ""}
             ${s.tip ? `<div class="tip">${s.tip}</div>` : ""}
           </div>`).join("")}
       </div>
