@@ -14651,6 +14651,50 @@ tylg33 Wǒ xiǎng, zhèng yīnwèi rúcǐ, zhèxiē shēngyīn cái xiāoshī le
 14i0nlh Tǎnbái shuō, zhège wèntí wǒ hái méiyǒu dá'àn. Búguò wǒ dǎsuàn ràng jùjué yě yǐ chénmò de xíngshì liúzài zhǎnlǎn lǐ.
 1lkoqum …… yǒu yìsi. Zuìhòu nín háiyǒu shénme xiǎng shuō de ma?
 1tq73mp Wǒ wúfǎ shìxiān chéngnuò jiéguǒ, dànshì wǒ kěyǐ chéngnuò, huì yìzhí qīngtīng dào zuìhòu.
+18up224 Zhège wèntí, qǐng yǔnxǔ wǒ rào gè wān lái huídá.
+1c08ccc Wǒ bìng búshì xiǎng shuō màn jiùshì měidé.
+1kqptcv Yǒuxiē shíhou, shǒu bǐ nǎozǐ xiān míngbai.
+37on84 Shuō shíhuà, tǎntèbù'ān de shíhou gèng duō.
+qkxw28 Zhège wèntí, kǒngpà lúnbúdào wǒ lái huídá.
+ze3zt2 Wǒ kěyǐ gěi tīngzhòng liú yí fèn zuòyè ma?
+1gxop7y Jīntiān wǒmen qǐnglái de zhèwèi jiābīn, yì zhī wǎn yào huā sān gè yuè. Wèishénme yào zhème jiǔ?
+58xmvf Qǐng yǔnxǔ wǒ rào gè wān lái huídá: nítǔ yào gān duō jiǔ, búshì wǒ shuōlesuàn de.
+176ehy6 Zài zhège shídài, zhè tīng qǐlai jīhū xiàng yì zhǒng dǐkàng.
+1iuonc3 Wǒ bìng búshì xiǎng shuō màn jiùshì měidé, wǒ zhǐshì búhuì biéde zuòfǎ.
+1ue3cpi Nà nín zěnme zhīdào yí jiàn zuòpǐn wánchéng le ne?
+1cqmw78 Shǒu bǐ nǎozǐ xiān míngbai. Dào le mǒu yíkè, tā zìjǐ jiù tíng xiàlai le.
+1sq4wff Zhēn xiànmù nín zhè fèn dǔdìng.
+u1uv50 Tīng qǐlai xiàngshì dǔdìng, kě shuō shíhuà, tǎntèbù'ān de shíhou gèng duō.
+100pdn6 Yǒu wèi tīngzhòng wèn: jīqì zuò de gèng zhěngqí huàyī, hébì háiyào yòng shǒu zuò?
+17qag4c Rúguǒ mùbiāo shì zhěngqí huàyī, nà jīqì yǐjīng yíng le. Wǒ cānjiā de shì lìng yì chǎng bǐsài.
+1s42was Nà nín huì jiànyì niánqīngrén zǒu zhè tiáo lù ma?
+11q90qs Zhège wèntí, kǒngpà lúnbúdào wǒ lái huídá. Búguò, quàn yě quàn búzhù de rén, wǒ shì búhuì lán de.
+rf6mmc Shíjiān bù duō le, zuìhòu qǐng nín shuō jǐ jù.
+1nuizf0 Nà wǒ liú yí fèn zuòyè: jīntiān wǎnshang, qǐng kànzhe nín tiāntiān yòng de nà zhī bēizi, kàn yì fēnzhōng.
+1ca54l Wǒ cóngméi juéde yì fēnzhōng yǒu zhème cháng. Xièxie nín.
+16auoqc Gāi shuō xièxie de shì wǒ, xièxie nǐmen lián zhè duàn chénmò yě bō le chūqù.
+1jp45ws Wǒ búshì zài guài nǐ, zhǐshì hàoqí cái wèn de.
+1oyrvhu Jùzi yuèshì liúchàng, wǒ yuè kànbúdào nǐ.
+nw5sbd Nǎpà bènzhuō, wǒ yě xīwàng shì nǐ zìjǐ de huà.
+tf2n2p Wǒ búshì shuō yòng gōngjù jiù bú duì.
+omhj6u Dào nǎlǐ suàn bāngmáng, cóng nǎlǐ kāishǐ suàn dàitì?
+ttddrw Bǐqǐ wánměi de jùzi, nǐ de yóuyù gèng néng ānwèi wǒ.
+dglmqk Wǒ de xìn nǐ shōudào le ba? Bù xǐhuan ma?
+qhv73q Wǒ búshì zài guài nǐ, zhǐshì hàoqí: nà fēng xìn zhēnde shì nǐ zìjǐ xiě de ma?
+1tyctxh Lòuxiàn le. Wǒ bù zhīdào gāi shuō shénme, jiùràng réngōng zhìnéng bāng wǒ xiě le.
+15gvnev Wǒ cāi yě shì. Jùzi yuèshì liúchàng, wǒ yuè kànbúdào nǐ.
+rsfrz2 Kěshì xīnyì shì zhēnde, zhè yì diǎn nǐ yào xiāngxìn wǒ.
+wuk2qz Nǐ de xīnyì wǒ bù huáiyí. Zhǐshì nǎpà bènzhuō, wǒ yě xīwàng shì nǐ zìjǐ de huà.
+5frwh1 Yàoshi wǒ zìjǐ xiě, kǒngpà lián liǎng háng dōu xiě bù chūlái.
+16wbl84 Nà liǎng háng zì, wǒ huì zhēncáng yíbèizi de.
+1awzlth Kě nǐ búshì yě yòng cídiǎn hé fānyì ruǎnjiàn ma? Yǒu shénme bù yíyàng?
+1t0d2sr Nǐ shuō de yǒu dàolǐ. Dào nǎlǐ suàn bāngmáng, cóng nǎlǐ kāishǐ suàn dàitì ne?
+e4fzws Ǹg…… rúguǒ xiǎng shuō de huà xīnlǐ yǐjīng yǒu le, nà jiùsuàn bāngmáng?
+1sel387 Yǒu jǐ fēn dàolǐ. Kě yàoshi lián “xiǎng shuō shénme” dōu jiāogěi tā qù zhǎo, nà jiùshì dàitì le.
+3higtd Nà wǒ xiànzài gāi zěnme bàn?
+1bqq2ck Shénme dōu búyòng zuò. Bǐqǐ wánměi de jùzi, nǐ de yóuyù gèng néng ānwèi wǒ.
+19xkl2y Nà wǒ xiànzài shuō: wǒ zhēnde bù zhīdào gāi shuō shénme hǎo.
+3zjv0h Zhè shì wǒ zhìjīn shōudào guò de zuìhǎo de yì fēng xìn.
 16iyx08 Tā shì bu shì lǎoshī?
 mppc6v Shì. / búshì.
 1e44mp3 Wǒ hěn máng.

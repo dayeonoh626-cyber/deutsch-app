@@ -947,7 +947,7 @@
       const back = document.createElement("div");
       back.className = "jump-sheet";
       back.innerHTML = `<div class="js-card"><div class="row-between"><b>${lvName(C.lv)} 레슨 고르기</b><button class="x" aria-label="닫기">✕</button></div>
-        <p class="small muted" style="margin:4px 0 10px">✓ 끝낸 레슨 · 원하는 번호로 되돌아가거나 미리 갈 수 있어요</p>
+        <p class="small muted" style="margin:4px 0 10px">✓ 끝낸 레슨</p>
         <div class="js-grid">${Array.from({ length: total }, (_, k) => `<button data-k="${k}" class="${k < doneN ? "done" : ""} ${k === atK ? "on" : ""}">${k < doneN ? "✓" : ""}${k + 1}</button>`).join("")}</div></div>`;
       document.body.appendChild(back);
       const close = () => back.remove();
@@ -2264,8 +2264,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
             </details>` : ""}
           </div>`).join("")}
           ${phr.map((x) => `<div class="list-item" data-kind="p"><button class="speak-btn" data-say="${esc(x.t)}"${x.l ? ` data-lang="${esc(x.l)}"` : ""} aria-label="듣기">${ICON.speaker}</button><div class="body"><div class="t">${esc(x.t)}</div><div class="s">${esc(x.ko || "")}</div>${x.n ? `<div class="small muted">🔖 ${esc(x.n)}</div>` : ""}</div><button class="mini-btn" data-pdel="${esc(x.k)}" aria-label="저장 취소">✕</button></div>`).join("")}
-        </div>
-        <p class="small muted center" style="margin-top:14px">★·✕를 누르면 저장이 취소돼요.</p>`
+        </div>`
       : `<div class="card center" style="padding:32px 18px"><div class="mascot" style="width:90px;height:90px;margin:0 auto 10px">${mascot("happy")}</div><b>아직 저장한 단어·문장이 없어요</b><p class="muted small" style="margin-top:4px">단어 옆 ☆, 문장 옆 🔖를 누르면 여기에 한꺼번에 모여요.</p><a class="btn btn-sm" style="margin-top:14px" href="#/vocab">단어 테스트 하러 가기</a></div>`}`;
     $$("#savedFilter button").forEach((b) => (b.onclick = () => {
       $$("#savedFilter button").forEach((x) => x.classList.toggle("on", x === b));
@@ -2815,7 +2814,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div class="page-head"><a class="back" href="${back}">‹ 글자표</a><h1>글자 퀴즈 결과</h1></div>
         <div class="q-card lq-card"><div class="lq-big">${firstTry === total ? "🏆" : firstTry >= total * 0.7 ? "🎉" : "💪"}</div>
           <b class="lq-score">${firstTry} / ${total}</b><p class="muted">한 번에 맞힌 글자 · 최고 ${best}</p>
-          ${missed.size ? `<div class="lq-miss">${[...missed].map((x) => `<button class="kc-ex" data-say="${esc(x.say)}"><b lang="${lang}">${esc(x.q)}</b><small>${esc(x.a)}</small></button>`).join("")}</div><p class="small muted">헷갈린 글자 · 눌러서 다시 들어 보세요</p>` : ""}</div>
+          ${missed.size ? `<div class="lq-miss">${[...missed].map((x) => `<button class="kc-ex" data-say="${esc(x.say)}"><b lang="${lang}">${esc(x.q)}</b><small>${esc(x.a)}</small></button>`).join("")}</div><p class="small muted">헷갈린 글자</p>` : ""}</div>
         <button class="btn btn-block" id="lqAgain">한 번 더 (새 글자)</button>
         <a class="btn btn-ghost btn-block" href="${back}" style="margin-top:8px">글자표로 돌아가기</a>`;
       $$("[data-say]", view).forEach((b) => (b.onclick = () => Speech.speak(b.dataset.say)));
@@ -3574,7 +3573,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
 
   function talkDialogList(s, body) {
     const d = (S.talk[s.id] || {}).dlgs || {};
-    body.innerHTML = `<p class="small muted" style="margin:0 4px 10px">대화를 골라 상대방과 직접 주고받아 보세요. <mark class="kwm">노란 줄</mark>은 핵심 단어예요.</p>
+    body.innerHTML = `<p class="small muted" style="margin:0 4px 10px"><mark class="kwm">노란 줄</mark> 핵심 단어</p>
       <div class="dlg-list">${s.dialogues.map((g, i) => `
         <a class="card dlg-item ${d[i] || (i === 0 && (S.talk[s.id] || {}).dialog) ? "done" : ""}" href="#/talk/${s.id}/dialog/${i}">
           <div class="num">${d[i] || (i === 0 && (S.talk[s.id] || {}).dialog) ? "✓" : i + 1}</div>
@@ -3673,7 +3672,6 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div class="row-between" style="margin:0 4px 10px"><span class="small muted" style="font-weight:700">듣고 그대로 써 보세요</span><span class="chip">${i + 1} / ${items.length}</span></div>
         <div class="q-card">
           <div class="row" style="justify-content:center;gap:14px">${sayBtn(de, "lg", "듣기")}<button class="speak-btn lg" data-say="${esc(de)}" data-rate="0.6" title="천천히" style="background:var(--sun-soft);font-size:26px">🐢</button></div>
-          <div class="q-sub" style="margin-top:10px">몇 번이든 다시 들을 수 있어요</div>
         </div>
         <div id="dicIn"></div><div id="dicRes" style="margin-top:12px"></div>`;
       const inp = answerInput({
@@ -3704,7 +3702,6 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
           <tr><th>내 역할</th><td>${esc(s.roleplay.user)}</td></tr>
           <tr><th>목표</th><td>${esc(s.roleplay.goal)}</td></tr>
         </tbody></table></div>
-        <p class="small muted" style="margin-top:10px">💡 '표현' 탭의 문장을 활용해 보세요. 모르는 말은 한국어로 물어봐도 돼요.</p>
         <button class="btn btn-block" style="margin-top:14px" id="startRp">역할극 시작하기</button>
       </div>`;
     $("#startRp").onclick = () => { startChat(s.id); location.hash = "#/chat"; };
