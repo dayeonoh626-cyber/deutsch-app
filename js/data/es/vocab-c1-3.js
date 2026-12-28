@@ -520,7 +520,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["preceptivo", "의무적인, 규정상 필요한 (격식)", "Es preceptivo presentar el informe médico.", "진단서 제출은 의무입니다."],
   ["el requisito indispensable", "필수 요건", "Hablar inglés es requisito indispensable.", "영어 구사는 필수 요건이다."],
   ["el escrito", "(공식) 서면, 문서 (격식)", "Presentó un escrito ante el juzgado.", "그는 법원에 서면을 제출했다."],
-  ["el oficio", "공문", "Recibimos un oficio del ministerio.", "정부 부처에서 공문을 받았다."],
+  ["el oficio", "공문; 직업", "Recibimos un oficio del ministerio.", "정부 부처에서 공문을 받았다."],
   ["la misiva", "서신, 편지 (문어)", "Recibí una larga misiva de mi tío desde Argentina.", "아르헨티나에 있는 삼촌에게서 긴 편지를 받았다."],
   ["el destinatario / la destinataria", "수신인", "Escriba el nombre del destinatario en mayúsculas.", "수신인 이름을 대문자로 쓰십시오."],
   ["la rúbrica", "서명, 사인 (격식)", "El documento lleva la rúbrica del director.", "그 문서에는 국장의 서명이 들어 있다."],

@@ -67,7 +67,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["indéniablement", "부인할 수 없이", "C'est indéniablement un progrès.", "부인할 수 없는 진전이다."],
   ["incontestablement", "명백히", "C'est incontestablement le meilleur.", "명백히 최고다."],
   ["inéluctablement", "피할 수 없이", "Le climat se réchauffe inéluctablement.", "기후는 피할 수 없이 더워지고 있다."],
-  ["ponctuellement", "때때로, 일시적으로", "Nous intervenons ponctuellement.", "우리는 필요할 때 개입한다."],
+  ["ponctuellement", "때때로, 일시적으로; 정각에", "Nous intervenons ponctuellement.", "우리는 필요할 때 개입한다."],
   ["d'ores et déjà", "이미, 지금부터", "Vous pouvez d'ores et déjà réserver.", "지금부터 예약하실 수 있습니다."],
   ["tant bien que mal", "그럭저럭", "On s'en sort tant bien que mal.", "그럭저럭 버티고 있다."],
   ["à bon escient", "적절하게", "Utilise cet argent à bon escient.", "이 돈을 현명하게 써."],

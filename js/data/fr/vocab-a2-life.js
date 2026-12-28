@@ -41,7 +41,7 @@ la coccinelle|무당벌레|Une coccinelle s'est posée sur ma main.|무당벌레
 le ver de terre|지렁이|Les vers de terre sont bons pour le sol.|지렁이는 흙에 좋아요.
 le pissenlit|민들레|Des pissenlits poussent au bord du chemin.|길가에 민들레가 피어요.
 le cactus|선인장|Un cactus n'a presque pas besoin d'eau.|선인장은 물이 거의 필요 없어요.
-la mousse|이끼|La pierre est couverte de mousse.|돌이 이끼로 덮여 있어요.
+la mousse|이끼; 거품|La pierre est couverte de mousse.|돌이 이끼로 덮여 있어요.
 le pin|소나무|Il y a un grand pin devant la maison.|집 앞에 큰 소나무가 있어요.
 le bambou|대나무|Les pandas mangent du bambou.|판다는 대나무를 먹어요.
 l'érable (m)|단풍나무|En automne, l'érable devient rouge.|가을에 단풍나무가 빨개져요.

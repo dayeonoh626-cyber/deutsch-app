@@ -3,7 +3,7 @@
   ["abraten", "말리다", "Ich rate dir davon ab.", "그건 하지 말라고 하고 싶어."],
   ["abweichen", "벗어나다, 다르다", "Das Ergebnis weicht stark von der Prognose ab.", "결과가 예측과 크게 다르다."],
   ["die Abweichung", "차이, 편차", "Kleine Abweichungen in der Farbe sind normal.", "색상의 작은 차이는 정상이다."],
-  ["angehen", "착수하다, 관계되다", "Das geht dich nichts an!", "네가 상관할 일 아니야!"],
+  ["angehen", "착수하다, 관계되다, 켜지다", "Das geht dich nichts an!", "네가 상관할 일 아니야!"],
   ["befürchten", "우려하다", "Ich befürchte, dass es regnet.", "비가 올까 봐 걱정된다."],
   ["beheben", "해결하다, 고치다", "Der Fehler wurde behoben.", "오류가 수정되었다."],
   ["beseitigen", "제거하다", "Wir müssen das Problem beseitigen.", "그 문제를 없애야 한다."],

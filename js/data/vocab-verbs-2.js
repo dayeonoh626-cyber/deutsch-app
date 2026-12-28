@@ -24,7 +24,7 @@
   ["nicken", "고개를 끄덕이다", "Er nickte zustimmend.", "그는 동의한다는 듯 고개를 끄덕였다."],
   ["nutzen", "이용하다", "Nutze die Zeit gut!", "시간을 잘 활용해!"],
   ["ordnen", "정리하다", "Ich ordne meine Fotos nach Datum.", "사진을 날짜별로 정리한다."],
-  ["pflegen", "돌보다, 관리하다", "Sie pflegt ihre kranke Mutter.", "그녀는 아픈 어머니를 돌본다."],
+  ["pflegen", "돌보다, 관리하다, ~하곤 하다", "Sie pflegt ihre kranke Mutter.", "그녀는 아픈 어머니를 돌본다."],
   ["pflücken", "따다(꽃·과일)", "Wir pflücken Äpfel im Garten.", "정원에서 사과를 딴다."],
   ["prüfen", "확인하다, 검사하다", "Bitte prüfen Sie die Angaben.", "기재 내용을 확인해 주세요."],
   ["raten", "조언하다, 추측하다", "Rate mal, wen ich getroffen habe!", "내가 누굴 만났는지 맞혀 봐!"],
