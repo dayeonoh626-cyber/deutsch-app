@@ -217,7 +217,7 @@
   ["das Wohlbefinden", "안녕, 쾌적함", "Schlaf ist entscheidend für unser Wohlbefinden.", "잠은 우리의 컨디션에 결정적이다."],
   ["die Arbeitsunfähigkeit", "근로 불능 (병가)", "Bei Arbeitsunfähigkeit brauchen Sie ab dem dritten Tag ein Attest.", "병가는 사흘째부터 진단서가 필요합니다."],
   ["das Attest", "진단서", "Für den Sportunterricht braucht sie ein Attest.", "체육 수업을 빠지려면 그녀는 진단서가 필요하다."],
-  ["die Beschwerden", "증상, 불편 (복수)", "Seit wann haben Sie diese Beschwerden?", "언제부터 이런 증상이 있으셨어요?"],
+  ["die Beschwerden", "증상, 불편; 항의, 불만 (복수)", "Seit wann haben Sie diese Beschwerden?", "언제부터 이런 증상이 있으셨어요?"],
   ["die Atemnot", "호흡 곤란", "Bei Atemnot sofort den Notruf wählen!", "숨이 차면 바로 응급 번호로 전화하세요!"],
   ["der Schwindel", "어지럼증", "Der Schwindel trat vor allem morgens auf.", "어지럼증은 주로 아침에 나타났다."],
   ["die Verstauchung", "염좌, 삠", "Eine Verstauchung braucht einige Wochen Ruhe.", "삔 데는 몇 주 쉬어야 한다."],

@@ -52,7 +52,7 @@
   ["der Stein", "돌", "Die Kinder werfen Steine ins Wasser.", "아이들이 물에 돌을 던진다."],
   ["die Stimme", "목소리, 표", "Sie hat eine schöne Stimme.", "그녀는 목소리가 예쁘다."],
   ["der Strauß", "꽃다발", "Ich kaufe einen Strauß Blumen.", "꽃다발 하나를 산다."],
-  ["die Taste", "키, 버튼", "Drück die Taste Enter.", "엔터 키를 눌러."],
+  ["die Taste", "키, 버튼; 건반", "Drück die Taste Enter.", "엔터 키를 눌러."],
   ["der Teich", "연못", "Im Teich schwimmen Fische.", "연못에서 물고기가 헤엄친다."],
   ["der Teil", "부분", "Der erste Teil war besser.", "1부가 더 좋았다."],
   ["der Titel", "제목", "Wie ist der Titel des Bildes?", "그림 제목이 뭐야?"],

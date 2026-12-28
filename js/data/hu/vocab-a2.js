@@ -129,7 +129,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["fok", "도 (온도)", "Ma harminc fok van.", "오늘 30도다."],
   ["tavasz", "봄", "Tavasszal minden virágzik.", "봄에는 모든 게 꽃 핀다."],
   ["nyár", "여름", "Nyáron a Balatonra megyünk.", "여름엔 발라톤에 간다."],
-  ["ősz", "가을", "Ősszel hullanak a levelek.", "가을엔 나뭇잎이 떨어진다."],
+  ["ősz", "가을; (머리가) 하얗게 센", "Ősszel hullanak a levelek.", "가을엔 나뭇잎이 떨어진다."],
   ["tél", "겨울", "Télen korán sötétedik.", "겨울엔 일찍 어두워진다."],
   ["folyó", "강", "A Duna Európa második leghosszabb folyója.", "도나우는 유럽에서 두 번째로 긴 강이다."],
   ["tó", "호수", "A Balaton Közép-Európa legnagyobb tava.", "발라톤은 중부 유럽 최대의 호수다."],

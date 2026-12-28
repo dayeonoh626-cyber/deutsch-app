@@ -124,7 +124,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["le message", "메시지", "Je t'envoie un message plus tard.", "나중에 메시지 보낼게."],
   ["le texto", "문자 메시지", "Elle m'a envoyé un texto.", "그녀가 나에게 문자를 보냈어요."],
   ["le chargeur", "충전기", "Tu as un chargeur à me prêter ?", "빌려줄 충전기 있어?"],
-  ["le clavier", "키보드", "Le clavier français est différent.", "프랑스어 키보드는 달라요."],
+  ["le clavier", "키보드; 건반", "Le clavier français est différent.", "프랑스어 키보드는 달라요."],
   ["le courriel", "이메일", "Je réponds à mes courriels le matin.", "아침에 이메일에 답장해요."],
   ["cliquer", "클릭하다", "Cliquez ici pour continuer.", "계속하려면 여기를 클릭하세요."],
   ["se connecter", "접속하다, 로그인하다", "Je n'arrive pas à me connecter.", "로그인이 안 돼요."],

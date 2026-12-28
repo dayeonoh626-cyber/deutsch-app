@@ -47,7 +47,7 @@ VOCAB_MORE.A2 = [
   ["die Pause", "휴식, 쉬는 시간", "Lass uns eine kurze Pause machen.", "잠깐 쉬자."],
   ["der Feierabend", "퇴근, 일과 후", "Endlich Feierabend!", "드디어 퇴근이다!"],
   ["die Prüfung", "시험", "Morgen habe ich eine Prüfung.", "나는 내일 시험이 있다."],
-  ["die Note", "성적, 점수", "Ich habe eine gute Note bekommen.", "나는 좋은 점수를 받았다."],
+  ["die Note", "성적, 점수; 음표", "Ich habe eine gute Note bekommen.", "나는 좋은 점수를 받았다."],
   ["der Kurs", "강좌, 수업", "Der Deutschkurs ist am Abend.", "독일어 수업은 저녁에 있다."],
   ["die Hausaufgabe", "숙제", "Hast du die Hausaufgaben gemacht?", "숙제 했어?"],
   ["die Ecke", "모퉁이, 구석", "Das Café ist an der Ecke.", "카페는 모퉁이에 있다."],

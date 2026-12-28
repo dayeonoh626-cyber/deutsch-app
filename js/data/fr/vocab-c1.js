@@ -119,7 +119,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["la toile", "캔버스, 그림", "Il a peint cette toile en une nuit.", "그는 이 그림을 하룻밤 만에 그렸다."],
   ["le clair-obscur", "명암법", "Le Caravage maîtrise le clair-obscur.", "카라바조는 명암법의 대가다."],
   ["la perspective", "원근법, 관점", "La perspective est volontairement fausse.", "원근법이 일부러 틀어져 있다."],
-  ["la touche", "붓 터치", "On reconnaît sa touche légère.", "그의 가벼운 붓 터치를 알아볼 수 있다."],
+  ["la touche", "붓 터치; 건반, 키", "On reconnaît sa touche légère.", "그의 가벼운 붓 터치를 알아볼 수 있다."],
   ["la palette", "팔레트, 색조", "Sa palette est très lumineuse.", "그의 색조는 아주 밝다."],
   ["le mouvement artistique", "예술 운동", "Le cubisme est un mouvement artistique.", "입체주의는 예술 운동이다."],
   ["l'avant-garde (f)", "아방가르드", "Ces artistes étaient à l'avant-garde.", "이 예술가들은 선구자였다."],
