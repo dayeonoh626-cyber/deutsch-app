@@ -2232,3 +2232,18 @@ body.kb-typing.kb-open .q-card { padding-top: 16px; padding-bottom: 16px; min-he
 #noteBtn { display: none; border: 0; background: none; }
 @media (min-width: 700px) and (min-height: 600px) and (any-pointer: coarse) { #noteBtn { display: grid; } }
 .framed #noteBtn { display: none; }
+/* 오늘의 레슨: 위 카드(레슨·시작) + 다섯 묶음 */
+.ls-hero, .ls-hero[class*="lv-"] { padding: 16px 18px 18px; }
+.ls-unit { margin-top: 0; align-items: center; } .ls-mascot { width: 56px; height: 56px; }
+.ls-start-b { margin-top: 14px; } .ls-end { margin-top: 12px; font-size: 14px; }
+.ls-jump .ls-chev { margin: 0; }
+.ls-node.cur .ls-go { background: none; color: var(--ink); padding: 0; font-size: 12px; } .ls-node.cur .ls-go::after { content: none; }
+.jump-sheet .ls-levels { flex: none; margin: 8px 0 10px; }
+/* 레슨 안: 지금 어느 묶음인지 */
+.ls-map { justify-content: stretch; gap: 6px; }
+.ls-map span { flex: 1 1 0; text-align: center; font-size: 11.5px; font-weight: 600; padding-top: 7px; border-top: 3px solid var(--line); color: var(--muted); }
+.ls-map span.done { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } .ls-map span.on { border-color: var(--accent); color: var(--ink); font-weight: 700; }
+.ls-cta { position: sticky; bottom: -24px; z-index: 3; margin: 14px -4px -24px; padding: 14px 4px 18px; background: linear-gradient(to top, var(--bg) 78%, transparent); }
+.ls-more-l { display: block; margin: 12px 4px 0; text-align: right; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+/* 빠뜨린 악센트 */
+.acc { font-style: normal; color: #fff; background: var(--accent); border-radius: 4px; padding: 0 2px; } .diff .miss-acc { background: var(--accent-soft); border-radius: 5px; padding: 0 2px; }

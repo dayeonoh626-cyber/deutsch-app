@@ -113,6 +113,8 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 - Review is ONE list of 50 words (user, 2026-12-28: no split into "어려운 단어" / "복습", lots of repetition): home card → `dueQuiz` / `reviewWords` (wrong → due → fresh → known; resumable via `mallang-rev-<lang>`), lesson review → `reviewFill`.
 - `runQuiz({redo: [], rep: 3})`: a wrong word comes back after 3, then 8, then 8 more questions until recalled 3 times (every other time without the example); score and `srsMark` use the first answer only; the queue is saved as `[id, left]`.
 - No "나만의 기억법" / mnemonic box (user hated it). Memory features must be real retrieval practice, no time-of-day conditions.
+- Accents are spelling (user, 2026-12-28): in `ACC` languages a typed `e` for `é` is not accepted (`accBad`, `accMark`, `ACC_TIP`; one more try, then wrong). `ae` = `ä` stays right; spoken answers are not checked. Every accented letter in the data needs a key in `SPECIAL_KEYS`.
+- 오늘의 레슨 is shown as five parts (`LESSON_PARTS`: 단어 · 문법 · 회화 · 작문 · 복습) over the seven `LESSON_STEPS`; home = one card with one button + the five rows. Keep it calm: no extra cards, no quizzes slipped in between steps.
 - `keepKeyboard` in js/app.js: ★ / 🔖 / 🔊 / 힌트 taps must never close the keyboard; add new such buttons to its `SOFT` list.
 - Tablet note = `note.html`: the app in an iframe on the left, a blank Apple Pencil canvas on the right (nothing is saved). Button `#noteBtn` shows only on touch screens ≥700px.
 - A wrong word question shows `renderCopy` (write the word once while seeing it, or skip) in every non-quiet `runQuiz` (user, 2026-12-27).

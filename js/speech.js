@@ -480,11 +480,12 @@ window.Speech = (function () {
   function stopListening() { if (active) { try { active.stop(); } catch (e) {} } }
 
   /* ---------- 텍스트 비교 ---------- */
-  function normalize(s) {
+  // keep: 악센트(é ç ñ …)를 지우지 않고 견줄 때
+  function normalize(s, keep) {
     return String(s || "")
-      .toLowerCase()
+      .toLowerCase().normalize("NFC")
       .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/œ/g, "oe")
-      .normalize("NFD").replace(/[\u0300-\u036f\u02bc\u200c]/g, "").replace(/ł/g, "l").replace(/[\u064b-\u0652\u0670\u0640]/g, "") // 아랍어 모음 부호는 안 써도 돼요
+      .normalize(keep ? "NFC" : "NFD").replace(keep ? /[\u02bc\u200c]/g : /[\u0300-\u036f\u02bc\u200c]/g, "").replace(keep ? /(?!)/g : /ł/g, "l").replace(/[\u064b-\u0652\u0670\u0640]/g, "") // 아랍어 모음 부호는 안 써도 돼요
       .replace(/[\u055a-\u055c\u055e]/g, "").replace(/[\u055d\u0589=]/g, " ") // 아르메니아 문장 부호, 아이누어 =
       .replace(/[\u0f0b-\u0f14]/g, " ") // 티베트 글자: 소리마디 점과 문장 끝 줄
       .replace(/[.,!?;:"'„“”‚‘’«»()\-–—…¿¡؟،؛।·，。！？、：；（）《》〈〉·「」『』【】・]/g, " ")
@@ -539,7 +540,8 @@ window.Speech = (function () {
     }
     const raw = /[\u0f40-\u0fbc]/.test(target) ? String(target).split(/(?<=[\u0f0b\u0f0d])\s*/).filter(Boolean) : CJK.test(target) ? String(target).match(/[぀-ヿ㐀-鿿][，。！？、：；」』）]?|[^\s぀-ヿ㐀-鿿]+/g) || [] : String(target).split(/\s+/).filter(Boolean);
     const tw = raw.map((w) => normalize(w));
-    const sw = words(said);
+    // puis-je, j'ai 처럼 붙여 쓰는 말은 정답과 똑같이 띄어쓰기로만 나눠요
+    const sw = CJK.test(target) || /[\u0f40-\u0fbc]/.test(target) ? words(said) : String(said).split(/\s+/).map((w) => normalize(w)).filter(Boolean);
     const dp = lcsTable(tw, sw);
     const ok = new Array(tw.length).fill(false);
     let i = 0, j = 0;
