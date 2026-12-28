@@ -3,7 +3,7 @@ window.VOCAB_MORE = window.VOCAB_MORE || {};
 VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   // 과학·연구
   ["empírico", "경험적인, 실증적인", "Faltan pruebas empíricas que lo demuestren.", "그것을 증명할 실증적 근거가 부족해요."],
-  ["replicar", "재현하다 (실험)", "Ningún laboratorio ha podido replicar el experimento.", "어느 연구소도 그 실험을 재현하지 못했어요."],
+  ["replicar", "되받아치다; 재현하다 (실험)", "Ningún laboratorio ha podido replicar el experimento.", "어느 연구소도 그 실험을 재현하지 못했어요."],
   ["la causalidad", "인과관계", "Es difícil demostrar la causalidad en estos casos.", "이런 경우엔 인과관계를 증명하기 어려워요."],
   ["el parámetro", "매개변수, 기준", "Ajustamos los parámetros del modelo.", "우리는 모델의 매개변수를 조정했어요."],
   ["la partícula", "입자", "Estudia el comportamiento de las partículas subatómicas.", "그녀는 아원자 입자의 움직임을 연구해요."],

@@ -155,7 +155,7 @@ VOCAB_MORE.A2 = [
   ["le diplôme", "학위, 졸업장", "Elle a un diplôme en design.", "그녀는 디자인 학위가 있다."],
   ["l'emploi (m)", "일자리", "Il cherche un emploi.", "그는 일자리를 찾고 있다."],
   ["le CV", "이력서", "J'ai envoyé mon CV à trois galeries.", "갤러리 세 곳에 이력서를 보냈다."],
-  ["l'entretien (m)", "면접", "J'ai un entretien demain matin.", "내일 아침에 면접이 있다."],
+  ["l'entretien (m)", "면접; 대담", "J'ai un entretien demain matin.", "내일 아침에 면접이 있다."],
   ["gagner", "벌다, 이기다", "Il gagne bien sa vie.", "그는 돈을 잘 번다."],
   ["réussir", "성공하다, 합격하다", "Tu vas réussir, j'en suis sûre.", "넌 해낼 거야, 확신해."],
   ["échouer", "실패하다", "Il a échoué à l'examen.", "그는 시험에 떨어졌다."],

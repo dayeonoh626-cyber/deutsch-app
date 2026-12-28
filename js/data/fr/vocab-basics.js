@@ -133,7 +133,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["autour de", "~주위에", "Il y a des arbres autour de la maison.", "집 주위에 나무들이 있어요."],
   ["au-dessus de", "~위쪽에", "La lampe est au-dessus de la table.", "램프가 탁자 위쪽에 있어요."],
   ["au-dessous de", "~아래쪽에", "Il fait au-dessous de zéro.", "영하예요."],
-  ["vers", "~쪽으로", "Il marche vers la gare.", "그는 역 쪽으로 걸어가요."],
+  ["vers", "~쪽으로; ~무렵", "Il marche vers la gare.", "그는 역 쪽으로 걸어가요."],
   ["traverser", "건너다, 가로지르다", "Traversez la place et tournez à gauche.", "광장을 건너서 왼쪽으로 도세요."],
   ["en haut à gauche", "왼쪽 위에", "Cliquez en haut à gauche.", "왼쪽 위를 누르세요."],
   ["vertical", "수직의, 세로의", "Tracez une ligne verticale.", "세로선을 그으세요."],

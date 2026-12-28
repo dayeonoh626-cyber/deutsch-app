@@ -125,7 +125,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["kívül", "바깥쪽에; ~ 외에", "Kívül zöld a ház.", "집 바깥은 초록색이에요."],
   ["körül", "~주위에", "A ház körül fák vannak.", "집 주위에 나무들이 있어요."],
   ["mentén", "~을 따라", "A Duna mentén sétálunk.", "도나우강을 따라 산책해요."],
-  ["felé", "~쪽으로", "Az állomás felé megy.", "그는 역 쪽으로 가요."],
+  ["felé", "~쪽으로; ~무렵", "Az állomás felé megy.", "그는 역 쪽으로 가요."],
   ["át", "건너서, 가로질러; ~ 내내", "Menjen át a hídon!", "다리를 건너가세요!"],
   ["a szél", "가장자리 (바람이라는 뜻도)", "Ne tedd a pohár szélére!", "컵을 가장자리에 두지 마!"],
   ["függőleges", "수직의, 세로의", "Rajzolj egy függőleges vonalat!", "세로선을 그려!"],

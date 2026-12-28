@@ -530,7 +530,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["érvrendszer", "논거 체계", "Az érvrendszere logikus és jól felépített.", "그의 논거 체계는 논리적이고 잘 짜여 있다."],
   ["megcáfol", "논박하다, 반증하다", "Az újabb adatok megcáfolták a korábbi feltevést.", "새 자료가 이전 가정을 반증했다."],
   ["állítás", "주장, 진술", "Ezt az állítást semmilyen adat nem támasztja alá.", "이 주장은 어떤 자료로도 뒷받침되지 않는다."],
-  ["tétel", "명제, 논제; 항목", "A dolgozat fő tétele, hogy a nyelv tükrözi a gondolkodást.", "논문의 핵심 명제는 언어가 사고를 반영한다는 것이다."],
+  ["tétel", "명제, 논제; 항목; 악장", "A dolgozat fő tétele, hogy a nyelv tükrözi a gondolkodást.", "논문의 핵심 명제는 언어가 사고를 반영한다는 것이다."],
   ["premissza", "전제", "Ha a premissza hamis, a következtetés sem állja meg a helyét.", "전제가 틀리면 결론도 성립하지 않는다."],
   ["konklúzió", "결론", "A konklúzió túlságosan messzemenő.", "그 결론은 지나치게 비약적이다."],
   ["messzemenő", "광범위한, 지나친", "Ebből messzemenő következtetéseket levonni hiba volna.", "여기서 섣부른 결론을 내리는 것은 실수일 것이다."],

@@ -135,7 +135,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la fausse information", "가짜 뉴스", "Méfie-toi des fausses informations.", "가짜 뉴스를 조심해."],
   ["la source", "출처, 샘", "Vérifie toujours tes sources.", "항상 출처를 확인해."],
   ["l'interview (f)", "인터뷰", "L'artiste a donné une interview.", "그 예술가가 인터뷰를 했다."],
-  ["la critique", "비평, 비판", "La critique a adoré le film.", "평론가들이 영화를 극찬했다."],
+  ["la critique", "비평, 비판; 비평가", "La critique a adoré le film.", "평론가들이 영화를 극찬했다."],
   ["l'œuvre (f)", "작품", "C'est une œuvre majeure du XXe siècle.", "20세기의 중요한 작품이다."],
   ["le chef-d'œuvre", "걸작", "La Joconde est un chef-d'œuvre.", "모나리자는 걸작이다."],
   ["le courant artistique", "예술 사조", "L'impressionnisme est un courant artistique.", "인상주의는 예술 사조다."],

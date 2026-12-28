@@ -103,7 +103,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["la escuela", "학교", "Mi hija va a la escuela.", "내 딸은 학교에 다녀요."],
   ["el colegio", "(초·중) 학교", "El colegio empieza en septiembre.", "학교는 9월에 시작해요."],
   ["la universidad", "대학교", "Estudio en la universidad.", "나는 대학교에서 공부해요."],
-  ["la clase", "수업; 교실", "La clase empieza a las nueve.", "수업은 9시에 시작해요."],
+  ["la clase", "수업; 교실; 종류", "La clase empieza a las nueve.", "수업은 9시에 시작해요."],
   ["el profesor", "선생님 (남)", "El profesor es muy simpático.", "선생님은 아주 친절해요."],
   ["la profesora", "선생님 (여)", "La profesora habla despacio.", "선생님은 천천히 말해요."],
   ["el estudiante", "학생", "Soy estudiante de español.", "나는 스페인어 학생이에요."],

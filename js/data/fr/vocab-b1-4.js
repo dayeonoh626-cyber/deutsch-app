@@ -48,7 +48,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["désapprouver", "반대하다", "Elle désapprouve cette décision.", "그녀는 이 결정에 반대한다."],
   ["convaincant", "설득력 있는", "Son discours était très convaincant.", "그의 연설은 매우 설득력 있었다."],
   ["discutable", "논란의 여지가 있는", "Ce choix est discutable.", "이 선택은 논란의 여지가 있다."],
-  ["certain", "확실한", "Je suis certain de l'avoir vu.", "그를 본 게 확실해."],
+  ["certain", "확실한; 어떤", "Je suis certain de l'avoir vu.", "그를 본 게 확실해."],
   ["favorable", "호의적인, 찬성하는", "Je suis favorable à ce projet.", "나는 이 프로젝트에 찬성한다."],
   ["opposé", "반대하는", "Beaucoup d'habitants sont opposés au projet.", "많은 주민이 그 계획에 반대한다."],
   ["subjectif", "주관적인", "Le goût est très subjectif.", "취향은 매우 주관적이다."],

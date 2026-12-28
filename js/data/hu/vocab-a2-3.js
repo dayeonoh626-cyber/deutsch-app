@@ -357,7 +357,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["ásít", "하품하다", "Ne ásíts, még csak kilenc óra!", "하품하지 마, 아직 9시밖에 안 됐어!"],
   // 학교
   ["tanterem", "교실", "A tanterem a második emeleten van.", "교실은 2층에 있다."],
-  ["tábla", "칠판", "Írd fel a táblára!", "칠판에 써!"],
+  ["tábla", "칠판; 표지판", "Írd fel a táblára!", "칠판에 써!"],
   ["kréta", "분필", "Elfogyott a kréta.", "분필이 떨어졌어."],
   ["filctoll", "사인펜, 마커", "Piros filctollal javítok.", "빨간 사인펜으로 고친다."],
   ["vonalzó", "자", "Kölcsönadnád a vonalzódat?", "자 좀 빌려줄래?"],

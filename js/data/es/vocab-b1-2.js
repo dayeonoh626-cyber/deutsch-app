@@ -277,7 +277,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["destacar", "강조하다; 돋보이다", "Quiero destacar el trabajo de todo el equipo.", "팀 전체의 노고를 강조하고 싶어요."],
   ["reconocer", "인정하다; 알아보다", "Reconozco que me equivoqué.", "내가 틀렸다는 걸 인정해요."],
   ["admitir", "인정하다, 받아들이다", "Tienes que admitir que es una buena idea.", "좋은 아이디어라는 건 인정해야 해."],
-  ["negar", "부인하다", "Negó haber dicho eso.", "그는 그런 말을 한 적 없다고 부인했어요."],
+  ["negar", "부인하다; 거절하다", "Negó haber dicho eso.", "그는 그런 말을 한 적 없다고 부인했어요."],
   ["criticar", "비판하다", "Es fácil criticar sin proponer nada.", "대안 없이 비판하는 건 쉬워요."],
   ["la crítica constructiva", "건설적인 비판", "Acepto bien la crítica constructiva.", "건설적인 비판은 잘 받아들여요."],
   ["justificar", "정당화하다", "No hay nada que justifique la violencia.", "폭력을 정당화할 수 있는 건 없어요."],
