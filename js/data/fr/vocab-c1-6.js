@@ -376,7 +376,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["le marché baissier", "약세장", "Les investisseurs se protègent en marché baissier.", "투자자들은 약세장에서 몸을 사린다."],
   ["le marché haussier", "강세장", "Le marché haussier dure depuis deux ans.", "강세장이 2년째 이어지고 있다."],
   ["la correction", "(시장) 조정", "Après la flambée, une correction était prévisible.", "급등 뒤 조정은 예견된 일이었다."],
-  ["dévisser", "(주가가) 급락하다", "Le titre a dévissé après l'annonce des résultats.", "실적 발표 후 주가가 급락했다."],
+  ["dévisser", "(주가가) 급락하다; (나사를) 풀다", "Le titre a dévissé après l'annonce des résultats.", "실적 발표 후 주가가 급락했다."],
   ["le fonds de pension", "연기금", "Les fonds de pension américains possèdent des parts du groupe.", "미국 연기금이 그룹 지분을 보유하고 있다."],
   ["le fonds souverain", "국부 펀드", "Un fonds souverain du Golfe a racheté l'hôtel.", "걸프 지역 국부 펀드가 그 호텔을 사들였다."],
   ["le business angel", "엔젤 투자자", "Un business angel a financé leurs débuts.", "엔젤 투자자가 초기 자금을 댔다."],

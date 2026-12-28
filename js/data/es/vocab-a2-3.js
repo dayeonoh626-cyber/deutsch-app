@@ -123,7 +123,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["ensuciar", "더럽히다", "No ensucies el suelo, que lo acabo de fregar.", "방금 닦았으니까 바닥 더럽히지 마."],
   ["quemarse", "데다; 타다", "Me he quemado con la sartén.", "프라이팬에 데었어요."],
   ["caber", "들어가다, 맞다 (공간)", "No cabe nada más en la maleta.", "가방에 더는 아무것도 안 들어가요."],
-  ["apuntar", "적어 두다, 메모하다", "Apunta mi número, que te lo digo.", "내 번호 불러 줄 테니까 적어."],
+  ["apuntar", "적어 두다, 메모하다; 등록하다", "Apunta mi número, que te lo digo.", "내 번호 불러 줄 테니까 적어."],
   ["repasar", "복습하다; 다시 확인하다", "Antes del examen repaso los apuntes.", "시험 전에 필기를 복습해요."],
   ["pedir perdón", "사과하다", "Le he pedido perdón por llegar tarde.", "늦어서 그 사람한테 사과했어요."],
   ["dar las gracias", "감사 인사를 하다", "Quiero darte las gracias por tu ayuda.", "도와줘서 고맙다고 말하고 싶어."],

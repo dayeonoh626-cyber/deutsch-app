@@ -443,7 +443,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["dépister", "검사로 찾아내다", "Ce test permet de dépister la maladie tôt.", "이 검사로 병을 일찍 발견할 수 있다."],
   ["les gestes barrières (m)", "(감염) 예방 수칙", "Respectez les gestes barrières en période d'épidémie.", "유행기에는 예방 수칙을 지키세요."],
   ["le confinement", "봉쇄, 격리 조치", "Le confinement a duré deux mois.", "봉쇄는 두 달간 이어졌다."],
-  ["la quarantaine", "검역, 격리", "Les voyageurs ont été placés en quarantaine.", "여행객들이 격리됐다."],
+  ["la quarantaine", "검역, 격리; 마흔쯤", "Les voyageurs ont été placés en quarantaine.", "여행객들이 격리됐다."],
   ["le taux d'incidence", "발생률", "Le taux d'incidence repart à la hausse.", "발생률이 다시 오르고 있다."],
   ["l'antibiotique (m)", "항생제", "Les antibiotiques ne soignent pas les virus.", "항생제는 바이러스를 치료하지 못한다."],
   ["l'anti-inflammatoire (m)", "소염제", "Évitez les anti-inflammatoires sans avis médical.", "의사 조언 없이 소염제를 먹지 마세요."],

@@ -22,7 +22,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["le CDD", "계약직", "C'est un CDD de six mois.", "6개월짜리 계약직이다."],
   ["les congés (m)", "휴가", "Je prends mes congés en août.", "8월에 휴가를 쓴다."],
   ["la retraite", "은퇴, 연금", "Mon père part à la retraite l'année prochaine.", "아버지는 내년에 은퇴하신다."],
-  ["l'expérience (f)", "경험, 경력", "Vous avez de l'expérience dans ce domaine ?", "이 분야에 경력이 있으세요?"],
+  ["l'expérience (f)", "경험, 경력; 실험", "Vous avez de l'expérience dans ce domaine ?", "이 분야에 경력이 있으세요?"],
   ["la compétence", "능력, 역량", "Les langues sont une compétence importante.", "언어는 중요한 역량이다."],
   ["le domaine", "분야", "Elle travaille dans le domaine de l'art.", "그녀는 미술 분야에서 일한다."],
   ["l'entreprise (f)", "회사, 기업", "C'est une petite entreprise familiale.", "작은 가족 회사다."],

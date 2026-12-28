@@ -256,7 +256,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["l'écran tactile (m)", "터치스크린", "L'écran tactile ne répond plus.", "터치스크린이 반응하지 않아요."],
   // 교통·도시
   ["le trajet", "이동 거리, 통근길", "Mon trajet dure quarante minutes.", "통근에 40분 걸려요."],
-  ["la ligne", "노선", "Prenez la ligne 4 jusqu'au terminus.", "4호선을 타고 종점까지 가세요."],
+  ["la ligne", "노선; 줄", "Prenez la ligne 4 jusqu'au terminus.", "4호선을 타고 종점까지 가세요."],
   ["le tramway", "트램", "Le tramway passe toutes les cinq minutes.", "트램은 5분마다 와요."],
   ["le périphérique", "순환 도로", "Le périphérique est bloqué ce matin.", "오늘 아침 순환 도로가 꽉 막혔어요."],
   ["l'embouteillage (m)", "교통 체증", "On est restés une heure dans les embouteillages.", "한 시간 동안 차가 막혔어요."],

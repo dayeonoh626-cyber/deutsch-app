@@ -543,7 +543,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["ridículo", "우스꽝스러운, 터무니없는", "Me sentí ridículo con ese disfraz.", "그 분장을 하니 우스꽝스러운 기분이었어요."],
   ["absurdo", "말도 안 되는", "Es absurdo pagar tanto por un café.", "커피 한 잔에 그렇게 많이 내는 건 말도 안 돼요."],
   ["razonable", "합리적인, 적당한", "Es un precio razonable para el centro.", "시내치고 적당한 가격이에요."],
-  ["justo", "공정한; 딱 맞는", "No es justo que siempre pague él.", "늘 그가 돈을 내는 건 공평하지 않아요."],
+  ["justo", "공정한; 딱 맞는; 바로", "No es justo que siempre pague él.", "늘 그가 돈을 내는 건 공평하지 않아요."],
   ["injusto", "불공평한", "Me parece injusto culparle a él.", "그를 탓하는 건 불공평하다고 생각해요."],
   ["intenso", "강렬한, 집중적인", "Fue un año muy intenso.", "아주 정신없이 바쁜 한 해였어요."],
   ["profundo", "깊은", "Sentí un respeto profundo por ella.", "그녀에게 깊은 존경심을 느꼈어요."],

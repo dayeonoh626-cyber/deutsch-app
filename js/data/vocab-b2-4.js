@@ -97,7 +97,7 @@
   ["der Mentor", "멘토", "In den ersten Monaten hatte ich eine erfahrene Kollegin als Mentorin.", "처음 몇 달은 경험 많은 동료가 멘토가 돼 주었다."],
   ["der Ausbildungsplatz", "직업 훈련 자리", "Im Handwerk bleiben viele Ausbildungsplätze unbesetzt.", "수공업 분야에선 훈련 자리가 많이 비어 있다."],
   ["die Lehre", "도제 수련, 직업 훈련", "Er hat eine Lehre als Schreiner gemacht.", "그는 목수 도제 과정을 밟았다."],
-  ["der Meister", "마이스터(장인 자격자)", "Erst mit dem Meister darf man einen eigenen Betrieb führen.", "마이스터 자격이 있어야 자기 사업장을 운영할 수 있다."],
+  ["der Meister", "마이스터(장인 자격자); 거장", "Erst mit dem Meister darf man einen eigenen Betrieb führen.", "마이스터 자격이 있어야 자기 사업장을 운영할 수 있다."],
   ["handwerklich", "손재주의, 수공업의", "Handwerklich bin ich leider ziemlich ungeschickt.", "아쉽게도 나는 손재주가 꽤 없다."],
   ["die duale Ausbildung", "이원화 직업 교육(현장+학교)", "Die duale Ausbildung verbindet Praxis im Betrieb mit der Berufsschule.", "이원화 교육은 회사 실습과 직업학교 수업을 결합한다."],
   ["die Berufsschule", "직업학교", "Zweimal pro Woche geht sie in die Berufsschule.", "그녀는 일주일에 두 번 직업학교에 간다."],

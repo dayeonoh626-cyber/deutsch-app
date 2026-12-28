@@ -160,7 +160,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["le comportement", "행동", "Son comportement m'étonne.", "그의 행동이 놀랍다."],
   ["l'attitude (f)", "태도", "Il a une attitude positive.", "그는 태도가 긍정적이다."],
   ["la personnalité", "성격, 인물", "Elle a une forte personnalité.", "그녀는 개성이 강하다."],
-  ["le caractère", "성격", "Il a mauvais caractère.", "그는 성격이 나쁘다."],
+  ["le caractère", "성격; 글자", "Il a mauvais caractère.", "그는 성격이 나쁘다."],
   ["l'émotion (f)", "감정", "Il a du mal à exprimer ses émotions.", "그는 감정 표현을 어려워한다."],
   ["le sentiment", "감정, 느낌", "J'ai le sentiment qu'il ment.", "그가 거짓말하는 것 같은 느낌이다."],
   ["la solitude", "외로움, 고독", "J'aime parfois la solitude.", "가끔은 혼자 있는 게 좋다."],

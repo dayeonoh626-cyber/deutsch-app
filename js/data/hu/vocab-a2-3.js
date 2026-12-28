@@ -465,7 +465,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["rajzfilm", "만화 영화", "A gyerekek reggel rajzfilmet néznek.", "아이들은 아침에 만화를 본다."],
   ["krimi", "추리물, 범죄물", "Imádom a skandináv krimiket.", "북유럽 범죄 소설을 정말 좋아해."],
   ["főszereplő", "주인공", "Ki játssza a főszereplőt?", "주인공은 누가 연기해?"],
-  ["felirat", "자막", "Magyar felirattal nézem a filmet.", "영화를 헝가리어 자막으로 본다."],
+  ["felirat", "자막; 안내문", "Magyar felirattal nézem a filmet.", "영화를 헝가리어 자막으로 본다."],
   ["szinkron", "더빙", "Inkább eredetiben nézem, nem szinkronnal.", "더빙 말고 원어로 보는 게 좋아."],
   ["zenész", "음악가", "A szomszédom zenész, sokat gyakorol.", "이웃이 음악가라 연습을 많이 한다."],
   ["énekes", "가수", "Ki ennek a dalnak az énekese?", "이 노래 가수가 누구야?"],
