@@ -305,7 +305,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la cocina de autor", "셰프 창작 요리", "No me convence mucho la cocina de autor.", "셰프 창작 요리는 제 취향이 아니에요."],
   ["apetecer", "~이 당기다, 하고 싶다", "¿Te apetece un helado?", "아이스크림 먹을래?"],
   ["tener buen saque", "(구어) 잘 먹다, 먹성이 좋다", "Mi hermano tiene un saque increíble.", "우리 오빠는 먹성이 엄청나요."],
-  ["picar", "(조금씩) 집어 먹다; 맵다", "¿Pedimos algo para picar?", "뭐 집어 먹을 거 좀 시킬까?"],
+  ["picar", "(조금씩) 집어 먹다; 맵다; 가렵다", "¿Pedimos algo para picar?", "뭐 집어 먹을 거 좀 시킬까?"],
   ["el picoteo", "이것저것 조금씩 먹기", "Cenamos de picoteo: queso, jamón y aceitunas.", "저녁은 치즈, 하몽, 올리브로 이것저것 집어 먹었어요."],
   ["chuparse los dedos", "손가락까지 빨 만큼 맛있다", "Estas costillas están para chuparse los dedos.", "이 갈비 정말 손가락까지 빨아 먹을 맛이야."],
   ["hacerse la boca agua", "군침이 돌다", "Solo de verlo se me hace la boca agua.", "보기만 해도 군침이 돌아요."],

@@ -185,7 +185,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["ad", "주다", "Adsz egy tollat?", "펜 하나 줄래?"],
   ["kap", "받다", "Virágot kaptam.", "꽃을 받았어."],
   ["nyit", "열다", "A bolt nyolckor nyit.", "가게는 8시에 연다."],
-  ["zár", "닫다", "A múzeum hatkor zár.", "박물관은 6시에 닫는다."],
+  ["zár", "닫다; 자물쇠", "A múzeum hatkor zár.", "박물관은 6시에 닫는다."],
   ["kezdődik", "시작되다", "A film hétkor kezdődik.", "영화는 7시에 시작한다."],
   ["utazik", "여행하다, (교통수단으로) 가다", "Nyáron Olaszországba utazunk.", "여름에 이탈리아로 여행 간다."],
   ["sétál", "산책하다", "A Duna-parton sétálunk.", "도나우 강변을 산책한다."],

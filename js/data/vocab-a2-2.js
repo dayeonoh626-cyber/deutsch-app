@@ -33,7 +33,7 @@
   ["das Mehl", "밀가루", "Für den Kuchen brauchen wir Mehl.", "케이크에는 밀가루가 필요하다."],
   ["das Öl", "기름", "Gib etwas Öl in die Pfanne.", "팬에 기름을 조금 둘러."],
   ["der Pfeffer", "후추", "Salz und Pfeffer, bitte.", "소금과 후추 주세요."],
-  ["die Dose", "캔, 통조림", "Ich öffne eine Dose Tomaten.", "토마토 통조림을 연다."],
+  ["die Dose", "캔, 통조림; 통", "Ich öffne eine Dose Tomaten.", "토마토 통조림을 연다."],
   ["die Packung", "포장, 한 팩", "Eine Packung Milch, bitte.", "우유 한 팩 주세요."],
   ["das Stück", "조각, 개", "Ein Stück Kuchen, bitte.", "케이크 한 조각 주세요."],
   ["das Kilo", "킬로그램", "Ein Kilo Äpfel kostet zwei Euro.", "사과 1킬로에 2유로다."],
@@ -119,7 +119,7 @@
   ["der Strand", "해변", "Wir liegen den ganzen Tag am Strand.", "우리는 하루 종일 해변에 누워 있다."],
   ["die Insel", "섬", "Wir machen Urlaub auf einer Insel.", "우리는 섬에서 휴가를 보낸다."],
   ["das Zelt", "텐트", "Wir schlafen im Zelt.", "우리는 텐트에서 잔다."],
-  ["wandern", "하이킹하다", "Am Wochenende wandern wir in den Alpen.", "주말에 우리는 알프스에서 하이킹한다."],
+  ["wandern", "하이킹하다; 떠돌다", "Am Wochenende wandern wir in den Alpen.", "주말에 우리는 알프스에서 하이킹한다."],
   ["die Landschaft", "풍경", "Die Landschaft ist wunderschön.", "풍경이 정말 아름답다."],
   // 날씨·자연
   ["die Temperatur", "기온", "Die Temperatur liegt bei 30 Grad.", "기온이 30도다."],
