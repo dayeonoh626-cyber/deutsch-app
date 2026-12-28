@@ -59,7 +59,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["la novia", "여자친구, 신부", "Mi novia es de Corea.", "제 여자친구는 한국 사람이에요."],
   ["el amigo", "친구 (남)", "Es mi mejor amigo.", "그는 내 가장 친한 친구야."],
   ["la amiga", "친구 (여)", "Salgo con una amiga.", "친구랑 나가요."],
-  ["el vecino", "이웃", "El vecino tiene un perro.", "이웃이 개를 키워요."],
+  ["el vecino", "이웃; 주민", "El vecino tiene un perro.", "이웃이 개를 키워요."],
   ["el nombre", "이름", "¿Cuál es tu nombre?", "네 이름은 뭐야?"],
   ["el apellido", "성 (姓)", "Mi apellido es Kim.", "제 성은 김이에요."],
   ["la edad", "나이", "¿Qué edad tiene tu hijo?", "아드님은 몇 살이에요?"],

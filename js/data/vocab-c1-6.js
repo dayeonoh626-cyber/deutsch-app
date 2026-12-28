@@ -403,7 +403,7 @@
   ["sich lustig machen (über)", "~을 놀리다, 비웃다", "Man sollte sich nicht über den Akzent anderer lustig machen.", "남의 억양을 놀려서는 안 된다."],
   ["necken", "(장난으로) 놀리다", "Er neckt seine kleine Schwester gern.", "그는 여동생을 장난으로 잘 놀린다."],
   ["hänseln", "(아이들이) 놀려 대다", "Wegen seiner Brille wurde er in der Schule gehänselt.", "그는 안경 때문에 학교에서 놀림을 받았다."],
-  ["aufziehen", "놀리다, 약 올리다", "Seine Freunde ziehen ihn mit seiner neuen Frisur auf.", "친구들이 그의 새 머리 모양을 가지고 놀린다."],
+  ["aufziehen", "(태엽을) 감다; 놀리다, 약 올리다", "Seine Freunde ziehen ihn mit seiner neuen Frisur auf.", "친구들이 그의 새 머리 모양을 가지고 놀린다."],
   ["der Sarkasmus", "빈정거림, 냉소", "Sein Sarkasmus kommt nicht bei allen gut an.", "그의 빈정거림을 모두가 좋게 받아들이진 않는다."],
   ["der Zynismus", "냉소주의", "Hinter seinem Zynismus verbirgt sich Enttäuschung.", "그의 냉소 뒤에는 실망이 숨어 있다."],
   ["zynisch", "냉소적인", "Nach zwanzig Jahren im Beruf ist er ziemlich zynisch geworden.", "그는 이 일을 20년 하면서 꽤 냉소적으로 변했다."],

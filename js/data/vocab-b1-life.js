@@ -81,7 +81,7 @@ der Gruppenchat|단체 채팅방|Im Gruppenchat ist zu viel los.|단체 채팅�
 aktualisieren|새로고침하다|Aktualisieren Sie mal die Seite.|페이지를 새로고침해 보세요.
 einfügen|붙여넣다|Fügen Sie den Link hier ein.|링크를 여기에 붙여넣으세요.
 das Suchfeld|검색창|Geben Sie den Namen in das Suchfeld ein.|검색창에 이름을 입력하세요.
-das Lesezeichen|즐겨찾기|Für diese Seite habe ich ein Lesezeichen gesetzt.|이 사이트를 즐겨찾기에 추가했어요.
+das Lesezeichen|책갈피; 즐겨찾기|Für diese Seite habe ich ein Lesezeichen gesetzt.|이 사이트를 즐겨찾기에 추가했어요.
 der Rabattcode|할인 코드|Der Rabattcode funktioniert nicht.|할인 코드가 안 돼요.
 der Tiefstpreis|최저가|Das ist der Tiefstpreis.|이게 최저가예요.
 zerknittert|구겨진|Das Hemd ist zerknittert.|셔츠가 구겨졌어요.

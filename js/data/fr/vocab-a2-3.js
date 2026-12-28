@@ -185,7 +185,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["les sous-titres (m)", "자막", "Je regarde le film avec les sous-titres.", "자막 켜고 영화를 봐요."],
   ["la version originale", "원어판", "Le film passe en version originale.", "영화가 원어로 상영돼요."],
   ["le spectateur", "관객", "Les spectateurs applaudissent.", "관객들이 박수를 쳐요."],
-  ["la scène", "무대", "Le chanteur monte sur scène.", "가수가 무대에 올라요."],
+  ["la scène", "무대; 장면", "Le chanteur monte sur scène.", "가수가 무대에 올라요."],
   ["l'entracte (m)", "중간 휴식", "On boit un verre pendant l'entracte.", "중간 휴식 때 한잔해요."],
   ["l'opéra (m)", "오페라", "Nous allons à l'opéra samedi.", "토요일에 오페라를 보러 가요."],
   ["la fête foraine", "놀이 장터", "Les enfants adorent la fête foraine.", "아이들은 놀이 장터를 좋아해요."],
