@@ -27,9 +27,18 @@
     return out;
   }
   const SKIP = "script,style,textarea,input,svg,.q-word,.tile,.fk,.kt-card,.kt-cand,.kc-cell,.ty-hint,.rd-t,.no-lb";
+  // 프랑스어처럼 띄어 쓴 ? ! : ; » 와 줄표(–)가 줄 맨 앞에 혼자 떨어지지 않게
+  function glue(root) {
+    if (!root || root.nodeType !== 1 || root.closest("script,style,textarea,input,svg")) return;
+    const t = document.createTreeWalker(root, 4); let n;
+    while ((n = t.nextNode())) {
+      if (/\S [?!:;»–—]|« /.test(n.data) && !n.parentElement.closest("script,style,textarea,option,svg")) n.data = n.data.replace(/(\S) (?=[?!:;»–—])/g, "$1\u00a0").replace(/« /g, "«\u00a0");
+    }
+  }
   function run(root) {
-    const l = code(); if (!root || (l !== "ja" && l !== "zh")) return;
+    const l = code(); if (!root) return;
     if (root.nodeType === 3) root = root.parentElement;
+    if (l !== "ja" && l !== "zh") return glue(root);
     if (!root || root.nodeType !== 1 || root.closest(SKIP)) return;
     while (root.parentElement && root !== document.body && getComputedStyle(root).display === "inline") root = root.parentElement; // 늘 문단 전체를 봐요 (일부만 보면 끝없이 다시 돌아요)
     const t = document.createTreeWalker(root, 4), blocks = new Map(); let n;
