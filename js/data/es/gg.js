@@ -514,7 +514,7 @@
   /* ===== A2 · 단순과거 (규칙) ===== */
   {
     const items = [];
-    const WH = [["Ayer", "어제"], ["Anoche", "어젯밤"], ["El lunes pasado", "지난 월요일에"], ["En 2020", "2020년에"], ["La semana pasada", "지난주에"]];
+    const WH = [["Ayer", "어제"], ["Anoche", "어젯밤"], ["El lunes pasado", "지난 월요일에"], ["Anteayer", "그저께"], ["La semana pasada", "지난주에"]];
     RV.filter((v) => v.inf !== "vivir").forEach((v, i) => {
       const f = conj(v.inf, "pret"), pr = conj(v.inf, "pres");
       [PS[i % PS.length], PS[(i + 3) % PS.length], PS[(i + 6) % PS.length]].forEach((p, j) => {

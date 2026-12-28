@@ -2391,7 +2391,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       "ないし": (a) => /[らかがさまたなわばれえけせてねべめげじちにみりしき]$/.test(a), "それで": (a, b) => /^[しもは十]/.test(b), "もし": (a, b) => /^な/.test(b) || (/か$/.test(a) && /^れ/.test(b)), "でも": (a) => /一人$/.test(a), "心": (a) => /け$/.test(a), "だって": (a) => !/(^|[。「！？、])$/.test(a), "すると": (a) => !/(^|[。「！？])$/.test(a), "そのため": (a, b) => /^らい/.test(b), "一日": (a) => !/月$/.test(a), "よく": (a) => /気持ち$/.test(a), "刺す": (a, b) => /^しゅう/.test(b), "まだ": (a) => /ま$/.test(a), "上がる": (a) => /[きりみいしちえ仕]$/.test(a), "込む": (a) => /[きりみいしちえ料費代金]$/.test(a),
       "そうです": (a) => /[たいるだなうき]$/.test(a), "通り": (a, b) => /^ま/.test(b) || /[るた]$/.test(a) || /その$/.test(a) && /^(です|だ|！|。)/.test(b), "通る": (a, b) => /その$/.test(a) && /^り/.test(b), "空": (a, b) => /^([いっけ]|の(ケ|ポケ|器|瓶|グラス|箱|席|皿|鍋|コップ))/.test(b), "外": (a, b) => /^[しれすさせ]/.test(b),
       "目": (a, b) => /^立/.test(b), "額": (a, b) => !/^(に汗|の汗|を拭|が熱)/.test(b), "実": (a, b) => /^のとこ/.test(b), "変": (a, b) => /^[わえ]/.test(b), "上": (a) => /[定仕]$/.test(a), "止む": (a) => /痛み$/.test(a), "風": (a) => /[欧和洋]$/.test(a), "本": (a, b) => /^当/.test(b) || /[一二三四五六七八九十何数]$/.test(a), "立つ": (a, b) => /(目|腹|役に)$/.test(a) || /^て[たるまよな]/.test(b), "別に": (a) => /[はが]$/.test(a),
-      "違い": (a, b) => /^ま/.test(b), "考え": (a, b) => /^[てるたさなまら]/.test(b), "遅れ": (a, b) => /^[てるたなまち]/.test(b), "通う": (a) => /道を$/.test(a), "細い": (a, b) => /^か/.test(b),
+      "違い": (a, b) => /^ま/.test(b), "考え": (a, b) => /^[てるたさなまら]/.test(b), "遅れ": (a, b) => /^[てるたなまち]/.test(b), "通う": (a) => /[道が]を?$/.test(a), "細い": (a, b) => /^か/.test(b),
       "どうか": (a) => /か$/.test(a), "しまう": (a) => /[てで]$/.test(a), "十分": (a, b) => /^で負/.test(b), "熱": (a, b) => /^[くいか]/.test(b),
       "ところで": (a) => !/(^|[。「、！？])$/.test(a), "方": (a) => /[きちりみえいびぎしけべめれ]$/.test(a), "下げる": (a) => /札を$/.test(a),
       "切る": (a, b) => /^れ/.test(b), "見合わせる": (a) => /顔を$/.test(a), "ところが": (a) => !/(^|[。「！？])$/.test(a), "種": (a) => /ある$/.test(a), "空く": (a) => /を$/.test(a),
@@ -3013,6 +3013,20 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   const lvBar = (lvs, cur, cnt) => lvs.length < 2 ? "" : `<div class="lv-bar" role="tablist">${lvs.map((l) => `<button role="tab" data-lv="${l}" aria-selected="${l === cur}" class="${l === cur ? "on" : ""}"><b>${lvName(l)}</b><small>${cnt(l)}</small></button>`).join("")}</div>`;
   const lvBind = (redraw) => $$(".lv-bar button").forEach((b) => (b.onclick = () => { S.settings.pickLv = b.dataset.lv; save(); redraw(); }));
 
+  // 목록 찾기: 제목·설명으로 모든 단계에서 찾아요
+  const findKey = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f]/g, "");
+  const findBox = (n) => n < 30 ? "" : `<div class="find-box"><input type="search" id="fq" placeholder="찾기" aria-label="찾기" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`;
+  const findBind = (items, text, row) => {
+    const q = $("#fq"), main = $("#fmain"), res = $("#fres"); if (!q || !main || !res) return;
+    q.oninput = () => {
+      const ws = findKey(q.value).trim().split(/\s+/).filter(Boolean);
+      main.hidden = !!ws.length; res.hidden = !ws.length;
+      if (!ws.length) { res.innerHTML = ""; return; }
+      const hit = items.filter((x) => { const k = findKey(text(x)); return ws.every((w) => k.includes(w)); }).slice(0, 60);
+      res.innerHTML = hit.length ? `<div class="list two">${hit.map((x) => row(x, true)).join("")}</div>` : `<p class="find-none">찾는 말이 없어요</p>`;
+    };
+  };
+
   function grammarHome() {
     // 학습지 주차(week)가 있으면 그 순서대로 (프랑스어: 가벼운학습지 커리큘럼)
     const groups = LEVELS.map((L) => ({ L, items: GRAMMAR.filter((g) => g.level === L).sort((a, b) => (a.week || 99) - (b.week || 99)) })).filter((g) => g.items.length);
@@ -3433,19 +3447,22 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const lvs = LEVELS.filter((l) => SITUATIONS.some((x) => x.level === l)), cur = pickLv(lvs);
     const here = SITUATIONS.filter((x) => x.level === cur || lvs.length < 2);
     const cats = [["fun", "가볍게 한마디"], ["life", "생활 회화"], ["art", "미술·공예 현장"]].map(([k, t]) => [t, byDone(here.filter((x) => (x.category || "life") === k), (x) => { const n = dlgDone(x); return n >= x.dialogues.length ? 2 : n ? 0 : 1; })]).filter(([, a]) => a.length);
+    const row = (x, tag) => {
+      const nd = dlgDone(x), tot = x.dialogues.length;
+      return `<a class="list-item" href="#/talk/${x.id}/dialog"><span class="ico">${x.emoji}</span>
+            <div class="body"><div class="t">${esc(x.title)}${tag && !LIGHT ? ` <span class="lv-tag">${lvName(x.level)}</span>` : ""}</div><div class="s">${esc(x.desc)}</div></div>
+            ${nd >= tot ? '<span class="done-badge">✓</span>' : nd ? `<span class="chip">${nd}/${tot}</span>` : `<span class="chev">›</span>`}</a>`;
+    };
     view.innerHTML = `
       <div class="page-head"><h1>실생활 회화</h1></div>
+      ${findBox(SITUATIONS.length)}<div id="fres" hidden></div><div id="fmain">
       ${lvBar(lvs, cur, (l) => SITUATIONS.filter((x) => x.level === l).length + "개")}
       ${cats.map(([label, a]) => `
       ${cats.length > 1 ? `<div class="section-title">${label} <small>${a.length}개</small></div>` : ""}
       <div class="list two">
-        ${a.map((x) => {
-          const nd = dlgDone(x), tot = x.dialogues.length;
-          return `<a class="list-item" href="#/talk/${x.id}/dialog"><span class="ico">${x.emoji}</span>
-            <div class="body"><div class="t">${esc(x.title)}</div><div class="s">${esc(x.desc)}</div></div>
-            ${nd >= tot ? '<span class="done-badge">✓</span>' : nd ? `<span class="chip">${nd}/${tot}</span>` : `<span class="chev">›</span>`}</a>`;
-        }).join("")}
-      </div>`).join("")}`;
+        ${a.map((x) => row(x)).join("")}
+      </div>`).join("")}</div>`;
+    findBind(SITUATIONS, (x) => x.title + " " + x.desc, row);
     lvBind(() => { talkHome(); view.insertAdjacentHTML("afterbegin", subTabs("convo", "talk")); });
   }
 
@@ -3544,12 +3561,15 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (!window.READINGS) return (location.hash = "#/talk");
     const lvs = LEVELS.filter((l) => READINGS.some((x) => x.lv === l)), cur = pickLv(lvs);
     const here = byDone(READINGS.filter((x) => lvs.length < 2 || x.lv === cur), (x) => ((S.read || {})[x.id] ? 1 : 0));
+    const row = (x, tag) => `<a class="list-item" href="#/read/${x.id}"><span class="ico">${x.emo}</span>
+        <div class="body"><div class="t" lang="${L.code}">${esc(x.title)}${tag && !LIGHT ? ` <span class="lv-tag">${lvName(x.lv)}</span>` : ""}</div><div class="s">${esc(x.t)} · ${x.s.length}문장</div></div>
+        ${(S.read || {})[x.id] ? '<span class="done-badge">✓</span>' : '<span class="chev">›</span>'}</a>`;
     view.innerHTML = `
       <div class="page-head"><h1>읽기</h1></div>
+      ${findBox(READINGS.length)}<div id="fres" hidden></div><div id="fmain">
       ${lvBar(lvs, cur, (l) => READINGS.filter((x) => x.lv === l).length + "편")}
-      <div class="list two">${here.map((x) => `<a class="list-item" href="#/read/${x.id}"><span class="ico">${x.emo}</span>
-        <div class="body"><div class="t" lang="${L.code}">${esc(x.title)}</div><div class="s">${esc(x.t)} · ${x.s.length}문장</div></div>
-        ${(S.read || {})[x.id] ? '<span class="done-badge">✓</span>' : '<span class="chev">›</span>'}</a>`).join("")}</div>`;
+      <div class="list two">${here.map((x) => row(x)).join("")}</div></div>`;
+    findBind(READINGS, (x) => x.title + " " + x.t, row);
     lvBind(() => { readHome(); view.insertAdjacentHTML("afterbegin", subTabs("convo", "read")); });
   }
   function readOne(id) {

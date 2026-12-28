@@ -113,6 +113,7 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 - Lesson review = 20–30 words (`reviewFill`; user, 2026-12-27). `runQuiz({redo: []})`: wrong answers come back at the end until right; score and `srsMark` use the first answer only; the queue is saved in `D.pos.review.redo`.
 - A wrong word question shows `renderCopy` (write the word once while seeing it, or skip) in every non-quiet `runQuiz` (user, 2026-12-27).
 - `S.mist` = 내 실수 노트 (`#/mist`): saved from AI corrections in 작문 and chat, fixed again after 3 and 7 days, up to 5 in each lesson's 작문. `n: 9` = deleted by the user (keep the key, or sync brings it back).
+- `findBox` / `findBind(items, text, row)` = 찾기 field above the 회화 and 읽기 lists (30+ items); searches every level.
 - `earRun` = 🎧 듣기 (`#/hear` and the lesson's listen step): 섀도잉 / 받아쓰기 per sentence. Hidden where `Speech.mute`.
 
 ## Speech internals (js/speech.js)
