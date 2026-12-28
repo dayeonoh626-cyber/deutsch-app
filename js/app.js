@@ -92,6 +92,7 @@
   new MutationObserver(() => {
     const top = document.querySelector(".view > .quiz-top");
     if (!top || (top.previousElementSibling && top.previousElementSibling.classList.contains("q-crumb"))) return;
+    if (!document.body.classList.contains("kb-open")) top.parentElement.scrollTop = 0; // 새 문제는 맨 위부터 (앞 화면의 스크롤 위치가 남지 않게)
     const t = quizCrumb(); if (!t) return;
     const step = (location.hash.match(/^#\/daily\/(\w+)/) || [])[1];
     if (step && step !== "finish") return top.insertAdjacentHTML("beforebegin", `<div class="q-crumb ls-map">${lessonParts(lesson()).map((p) => { const on = p.st.some((x) => x.id === step); return `<span class="${on ? "on" : p.n >= p.st.length ? "done" : ""}"${on ? ' aria-current="step"' : ""}>${p.t}</span>`; }).join("")}</div>`);
@@ -949,7 +950,7 @@
             <span class="ls-go">${full ? "완료" : p.n ? `${p.n}/${p.st.length}` : p.st.reduce((a, x) => a + x.min, 0) + "분"}</span>
           </a>`; }).join("")}
       </div>`}
-      ${dueCard(allDone || D.review.length < 4 || stepDone("review"))}
+      ${dueCard(allDone || today || D.review.length < 4 || stepDone("review"))}
 
       ${w ? `<div class="section-title">오늘의 단어 ${lvlBadge(w.level)}</div>
       <div class="card">
@@ -2071,7 +2072,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   function hardSeen(ws) { S.hardAt = S.hardAt || {}; ws.forEach((w) => (S.hardAt[w.id] = nowMin())); save(); }
   const hardQs = (ws) => ws.map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS));
   const dueRow = (href, ico, t, n, go = "시작") => `<a class="due" href="${href}"><span class="due-i">${ico}</span><span class="due-t"><b>${t}</b><small>${n}개</small></span><span class="due-go">${go}</span></a>`;
-  // word: 레슨의 복습을 아직 안 했으면 단어 복습 칸은 감춰요 (같은 복습이 두 번 보이지 않게). 풀던 것이 있으면 보여요
+  // word: 오늘 레슨을 아직 안 끝냈고 그 복습도 남았으면 단어 복습 칸은 감춰요 (같은 복습이 두 번 보이지 않게). 풀던 것이 있으면 보여요
   const dueCard = (word = true) => { const p = revGet(), n = p ? p.ids.length - p.i + p.redo.length : word ? reviewWords().length : 0, m = mistDue().length; return n || m ? `<div class="dues">${n ? dueRow("#/vocab/due", STEP_ICO.review, "단어 복습", n, p ? "이어서" : "시작") : ""}${m ? dueRow("#/mist/fix", STEP_ICO.write, "실수 고치기", m) : ""}</div>` : ""; };
 
   /* ✍️ 직접 쓰기: 한 글자만 다르면 한 번 더 */
