@@ -202,7 +202,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la balanza comercial", "무역 수지", "El turismo compensa el déficit de la balanza comercial.", "관광 수입이 무역 수지 적자를 메워 줘요."],
   ["la austeridad", "긴축", "Las medidas de austeridad provocaron protestas.", "긴축 조치가 시위를 불렀어요."],
   ["los recortes", "(예산) 삭감", "Los recortes en sanidad afectaron a las listas de espera.", "의료 예산 삭감이 대기 환자 명단에 영향을 줬어요."],
-  ["recortar", "삭감하다, 줄이다", "Han recortado el presupuesto de cultura.", "문화 예산이 삭감됐어요."],
+  ["recortar", "삭감하다, 줄이다; 오려 내다", "Han recortado el presupuesto de cultura.", "문화 예산이 삭감됐어요."],
   ["el gasto público", "공공 지출", "El gasto público en educación ha aumentado.", "교육 분야 공공 지출이 늘었어요."],
   ["el estímulo", "부양책; 자극", "El Gobierno aprobó un plan de estímulo económico.", "정부가 경기 부양책을 승인했어요."],
   ["los fondos europeos", "EU 기금", "Los fondos europeos financiarán la rehabilitación de viviendas.", "EU 기금이 주택 리모델링 비용을 지원할 거예요."],

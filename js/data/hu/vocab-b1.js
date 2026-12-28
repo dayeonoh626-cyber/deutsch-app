@@ -141,7 +141,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["pénzautomata", "현금 인출기", "Hol van a legközelebbi pénzautomata?", "가장 가까운 ATM이 어디 있어요?"],
   ["hitel", "대출", "Hitelt vettünk fel a lakásra.", "집 때문에 대출을 받았어."],
   ["kölcsön", "빌림, 대여", "Kölcsön tudnál adni ezer forintot?", "천 포린트 빌려줄 수 있어?"],
-  ["tartozik", "빚지다", "Mennyivel tartozom?", "내가 얼마 빚졌지?"],
+  ["tartozik", "빚지다; 속하다", "Mennyivel tartozom?", "내가 얼마 빚졌지?"],
   ["adósság", "빚", "Kifizette az adósságait.", "그는 빚을 다 갚았다."],
   ["megtakarítás", "저축", "Van egy kis megtakarításom.", "저축이 조금 있어."],
   ["spórol", "절약하다, 아끼다", "Spórolok egy új autóra.", "새 차를 사려고 돈을 모으고 있어."],

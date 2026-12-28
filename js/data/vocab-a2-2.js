@@ -221,7 +221,7 @@
   ["die Freundschaft", "우정", "Unsere Freundschaft ist mir wichtig.", "우리의 우정은 나에게 소중하다."],
   ["sich streiten", "다투다", "Die Kinder streiten sich oft.", "아이들은 자주 다툰다."],
   ["sich entschuldigen", "사과하다", "Ich möchte mich entschuldigen.", "사과하고 싶어요."],
-  ["Entschuldigung", "실례합니다, 죄송합니다", "Entschuldigung, wie spät ist es?", "실례지만 지금 몇 시예요?"],
+  ["Entschuldigung", "실례합니다, 죄송합니다; 사과", "Entschuldigung, wie spät ist es?", "실례지만 지금 몇 시예요?"],
   ["Herzlichen Glückwunsch!", "축하해요!", "Herzlichen Glückwunsch zum Geburtstag!", "생일 축하해!"],
   ["Gute Besserung!", "빨리 나으세요!", "Du bist krank? Gute Besserung!", "아파? 빨리 나아!"],
   ["Viel Glück!", "행운을 빌어!", "Viel Glück bei der Prüfung!", "시험 잘 봐!"],

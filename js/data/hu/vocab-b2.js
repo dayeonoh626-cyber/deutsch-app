@@ -302,7 +302,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["vitatott", "논란이 많은", "Ez egy erősen vitatott döntés.", "이건 논란이 아주 많은 결정이다."],
   ["reform", "개혁", "Az egészségügy reformja évek óta napirenden van.", "의료 개혁은 몇 년째 논의되고 있다."],
   ["intézkedés", "조치", "A kormány új intézkedéseket jelentett be.", "정부가 새로운 조치를 발표했다."],
-  ["ülés", "회의, 회기", "Az ülést a jövő hétre napolták el.", "회의가 다음 주로 연기됐다."],
+  ["ülés", "회의, 회기; 좌석", "Az ülést a jövő hétre napolták el.", "회의가 다음 주로 연기됐다."],
   ["elnapol", "연기하다", "A döntést elnapolták.", "결정이 미뤄졌다."],
   ["határozatképes", "정족수를 채운", "A testület nem volt határozatképes.", "위원회는 정족수를 채우지 못했다."],
   ["testület", "위원회, 기구", "A testület egyhangúlag döntött.", "위원회가 만장일치로 결정했다."],

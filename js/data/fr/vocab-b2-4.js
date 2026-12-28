@@ -127,7 +127,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["le partiel", "중간·학기 시험(대학)", "Les partiels commencent la semaine prochaine.", "다음 주부터 학기 시험이 시작된다."],
   ["le contrôle continu", "수시 평가", "La note finale repose sur le contrôle continu.", "최종 점수는 수시 평가로 정해진다."],
   ["la moyenne", "평균(점수)", "Il faut avoir la moyenne pour valider le semestre.", "학기를 이수하려면 평균 점수를 넘어야 한다."],
-  ["la mention", "우등 표시(성적 등급)", "Elle a eu son bac avec mention très bien.", "그녀는 최우등으로 바칼로레아에 합격했다."],
+  ["la mention", "우등 표시(성적 등급); 언급, 표기", "Elle a eu son bac avec mention très bien.", "그녀는 최우등으로 바칼로레아에 합격했다."],
   ["le redoublement", "유급", "Le redoublement est de plus en plus rare.", "유급은 점점 드물어지고 있다."],
   ["l'échec scolaire (m)", "학업 실패, 학습 부진", "L'école lutte contre l'échec scolaire.", "학교는 학습 부진에 맞서 싸운다."],
   ["le décrochage", "중도 이탈, 학업 포기", "Le décrochage touche surtout les lycéens fragiles.", "학업 중단은 주로 취약한 고등학생에게 일어난다."],

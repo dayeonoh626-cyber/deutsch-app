@@ -49,7 +49,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["la bourse", "장학금", "Elle a obtenu une bourse pour étudier à Paris.", "그녀는 파리 유학 장학금을 받았다."],
   ["s'inscrire", "등록하다", "Je me suis inscrite à un cours de poterie.", "도자기 수업에 등록했다."],
   ["l'inscription (f)", "등록", "Les inscriptions ferment vendredi.", "등록은 금요일에 마감한다."],
-  ["réviser", "복습하다", "Je révise pour l'examen.", "시험 공부(복습) 중이다."],
+  ["réviser", "복습하다; 개정하다", "Je révise pour l'examen.", "시험 공부(복습) 중이다."],
   ["réussir un examen", "시험에 붙다", "Elle a réussi son examen de conduite.", "그녀는 운전면허 시험에 붙었다."],
   ["rater", "놓치다, 떨어지다", "J'ai raté le bus et l'examen !", "버스도 놓치고 시험도 떨어졌어!"],
   ["la note", "점수, 메모; 음", "J'ai eu une bonne note en français.", "프랑스어에서 좋은 점수를 받았다."],
