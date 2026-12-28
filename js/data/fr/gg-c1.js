@@ -42,7 +42,7 @@
       const LG = ["attendre", "rester", "dormir", "parler", "regarder", "jouer"].includes(v), tr = v === "rentrer" ? "" : LG ? " trop longtemps" : " trop tard", KJ = KOSUBJ[p.ko] + (v === "rentrer" ? "" : LG ? " 너무 오래" : " 너무 늦게");
       items.push(choice(`Je crains ${qsub(p)} ${neP}___ ${c}${tr}.`.replace("que il", "qu'il"), `${KJ} ${kka} 걱정이다.`, S, uniq([present(v)[p.k], futur(v)[p.k], conditionnel(v)[p.k]]).filter((x) => x !== S), "craindre que + (허사 ne) + <b>접속법</b> — ne 는 부정이 아니에요!"));
       items.push(choice(`Je crains ${qsub(p)} ___ ${S} ${c}${tr}.`, `${KJ} ${kka} 걱정이다.`, neP.trim(), uniq([`${neP.trim()} pas`, "pas", "n'en"].concat(vowel(S) ? [] : ["n'"])).filter((x) => x !== neP.trim()), "두려움 뒤 허사 <b>ne</b> (뜻은 긍정). 'ne … pas' 를 쓰면 '안 할까 봐'가 돼요"));
-      items.push(choice(`Appelle-moi avant ${qsub(p)} ${neP}___ ${c}.`.replace("que il", "qu'il"), `${KOSUBJ[p.ko]} ${stem(v, k1)}기 전에 나한테 전화해.`, S, uniq([present(v)[p.k], futur(v)[p.k], v]).filter((x) => x !== S), "avant que + (ne) + <b>접속법</b>"));
+      items.push(choice(`Appelle-moi avant ${qsub(p)} ${neP}___ ${c}.`.replace("que il", "qu'il").replace(/^Appelle(?=.* vous )/, "Appelez"), `${KOSUBJ[p.ko]} ${stem(v, k1)}기 전에 나한테 전화해.`, S, uniq([present(v)[p.k], futur(v)[p.k], v]).filter((x) => x !== S), "avant que + (ne) + <b>접속법</b>"));
     });
     curated(items, [
       ["C'est plus difficile que je ___ pensais.", "ne le", ["le", "ne", "ne pas le"], "생각보다 더 어렵다.", "비교 + que + 허사 <b>ne</b> (le 는 앞 내용을 받음)"],

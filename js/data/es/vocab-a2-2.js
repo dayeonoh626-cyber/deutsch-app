@@ -286,7 +286,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["la cueva", "동굴", "Visitamos una cueva muy antigua.", "우리는 아주 오래된 동굴을 방문했어요."],
   ["la tierra", "땅, 흙; 지구", "La tierra está seca.", "땅이 말라 있어요."],
   ["la piedra", "돌", "El niño tira piedras al río.", "아이가 강에 돌을 던져요."],
-  ["la hoja", "잎; (종이) 한 장", "En otoño caen las hojas.", "가을에는 잎이 떨어져요."],
+  ["la hoja", "잎; (종이) 한 장; 날", "En otoño caen las hojas.", "가을에는 잎이 떨어져요."],
   ["la hierba", "풀, 잔디", "Nos sentamos en la hierba.", "우리는 풀밭에 앉아요."],
   ["el medio ambiente", "환경", "Hay que cuidar el medio ambiente.", "환경을 보호해야 해요."],
   ["la contaminación", "오염", "La contaminación es un gran problema.", "오염은 큰 문제예요."],

@@ -16474,4 +16474,22 @@ xhzt8x Dǎoyìngzài hélǐ de yún, jìng bǐ tiānshàng de yún háiyào měi
 kfzrmp Tóu jǐ tiān shéi yě méi juéde búbiàn, shènzhì yǒurén qìngxìng páiduì de shíjiān biànduǎn le.
 1lg9g6h Zhídào yǒurén hūrán yìshí dào, zìjǐ xiàbān huí jiā shí, zhěngzhěng yì tiān dōu méiyǒu rén jiào guò tā de míngzi.
 1w2ly0p Jīqì néng zhǔnquè wúwù de rènchū wǒmen shì shéi, què búhuì yīnwèi jiàndào wǒmen ér gāoxìng.
+1jhoflf Měinián chūntiān, tiělù gōngsī dōu huì pāimài nàxiē zhěngzhěng yì nián wúrén rènlǐng de dōngxi.
+1w35vnr Yǔsǎn zuìduō, qícì shì shū, ér shūqiān dàduō méi néng yuèguò qián sānshí yè.
+1nkpveq Qízhōng háiyǒu jiǎyá hé guǎizhàng, zhìyú shīzhǔ lí le tāmen shì zěnme zǒuchū chēzhàn de, shéi yě shuōbùqīng.
+3luihs Rénmen yǐwéi zìjǐ jiǎn le piányi, qíshí mǎixià de, shì yí gè mòshēngrén de yì tiān zhōngduàn de dìfang.
+1vmmc9b Qùnián wǒ mǎi le yì hé kèzhe míngzi de qiānbǐ, hǎo bù róngyì cái rěnzhù le yòng nàge míngzi xiěxìn de yòuhuò.
+1vyqd2y Diūshī de dōngxi shēnshàng yǒu yì zhǒng qímiào de zūnyán: tāmen bǐ zhǔrén gèng dǒngde děngdài.
+1mlygs7 Èrshí nián lái, tā yìzhí shì zhǔjué de tìbǔ, ér qíjiān zhēnzhèng dēngtái zhǐyǒu liǎng cì.
+1d5abkg Měitiān wǎnshang, tā huà hǎo zhuāng, mòniàn zhe táicí, zhēnxīn xīwàng shénme shì dōu búyào fāshēng.
+3up7i Biérén bǎ zhè jiàozuò děngdài, duì tā láishuō, zhè běnshēn yǐjīng shì yì zhǒng biǎoyǎn.
+oco9oj Tā háowú yuànyán de bànyǎnzhe yí gè zhǔnbèi hǎo le, què bú bèi xūyào de rén.
+1pn2oo4 Tuìxiū nàtiān, zhǔyǎn shuō, zìjǐ zhī suǒyǐ cónglái méiyǒu diēdǎo guò, shì yīnwèi shēnhòu yìzhí zhànzhe tā.
+6hv4ea Zhǎngshēng chíxù le shí fēnzhōng, ér tā zhídào dìjiǔ fēnzhōng cái yìshí dào, nà shì xiàngěi zìjǐ de.
+dylwrs Cūnlǐ hái zài yòng shǒugōng zuò jùzi de zhǐ shèngxià yí gè rén, ér tā de túdì, shì yóuguǎn shàng de sìwàn míng dìngyuè zhě.
+136ru2q Qǐchū tā kàn shèxiàngjī hěn bú shùnyǎn, yīnwèi tā rènwéi, shǒushàng de gōngfu bù kěnéng guāngkào yǎnjing xuéhuì.
+xze1tx Rán'ér, jiù zài líncūn méiyǒu yí gè rén lái xuéyì de shíhou, dìqiú lìngyìduān de yì míng hùshi zuòchū le tā de dì yī bǎ jùzi, jì lái le zhàopiàn.
+18z3u68 Jùtiáo shì wāi de, bǎshǒu yě tài dà, tā què bǎ nà zhāng zhàopiàn tiē zài le gōngzuò tái shàngfāng.
+1sy57bc Tā shuō, chuántǒng yěxǔ búshì yóu chuánshòu de rén lái xuǎnzé, érshì yóu shíqǐ tā de rén lái xuǎnzé de.
+keg1ih Shuōwán, tā miànduì jìngtóu, dì yī cì lùchū xiàoróng, yòu bǔ le yí jù: xià cì xiān bǎ bǎshǒu chóngxīn xiāo yì xiāo.
 `;

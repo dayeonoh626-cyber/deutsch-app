@@ -60,7 +60,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["el desastre natural", "자연재해", "Los desastres naturales son cada vez más frecuentes.", "자연재해가 점점 잦아지고 있어요."],
   ["la protección", "보호", "Es un área de protección especial para las aves.", "새들을 위한 특별 보호 구역이에요."],
   ["el medio rural", "농촌", "Muchos jóvenes se van del medio rural.", "많은 젊은이가 농촌을 떠나요."],
-  ["la sierra", "산맥, 산지", "Los domingos subimos a la sierra.", "일요일마다 산에 올라가요."],
+  ["la sierra", "산맥, 산지; 톱", "Los domingos subimos a la sierra.", "일요일마다 산에 올라가요."],
   ["la orilla", "물가, 강가", "Comimos a la orilla del río.", "강가에서 밥을 먹었어요."],
   ["el acantilado", "절벽", "Desde el acantilado se ve todo el pueblo.", "절벽에서 마을 전체가 보여요."],
   ["la marea", "조수, 밀물·썰물", "Con la marea baja se puede llegar a la isla andando.", "썰물 땐 섬까지 걸어갈 수 있어요."],
