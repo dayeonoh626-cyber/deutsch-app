@@ -2224,3 +2224,5 @@ html[lang] body :is(.gd-x, .gd-o) { direction: ltr; text-align: left; } .gd-t { 
 .dict-entry .memo { justify-content: flex-start; margin: 6px 0; }
 .menu-card.wide > .emo { flex-shrink: 0; }
 body.kb-typing.kb-open .q-card { padding-top: 16px; padding-bottom: 16px; min-height: 0; }
+/* 단어장: 읽는 법이 낱말 중간에서 끊기지 않게 통째로 다음 줄로 */
+.dict-word small.py { display: inline-block; max-width: 100%; }
