@@ -15832,6 +15832,13 @@ xdcdwi Chuāng biān yǒu yí gè xiǎo huāpén.
 gtk443 Wǒmen bǎ cǎoméi qièchéng liǎngbàn.
 19uca70 Cǎoméi hěnxiǎo, kěshì hěntián.
 1hgfz12 Míngtiān hái huì yǒu yìkē ma?
+2ofh23 Wǒmen tǎng zài cǎodì shàng.
+1prwi3l Tiān shì lán de, yún shì bái de.
+139gnyk Nà duǒ yún xiàng yì tiáo yú.
+hz87w7 Jiějie shuō: “Bù, nà shì yì zhī xié!”
+17eszvk Xiànzài yún biànchéng le tùzi.
+rpfpfp Wǒmen xiào de hěn kāixīn.
+1ccex9d Ránhòu, xià yǔ le!
 cqtplf Zuótiān wǒ zuò huǒchē qù le nǎinaijiā.
 1p8v5vq Wǒ zài huǒchē shàng kàn shū, kànzhe kànzhe jiù shuìzháo le.
 py2dpy Zhēngkāi yǎnjing de shíhou, yǐjīng dào zhàn le.
@@ -16001,6 +16008,13 @@ nvtzkj Fúwùyuán xiào zhe zhǐ le zhǐ chúfáng.
 f35s7c Chúfáng lǐ, yí wèi bái tóufa de nǎinai xiàng wǒ huī le huīshǒu.
 bsh2kp Wǔshí nián lái, tā yìzhí zuò tóng yì zhǒng tāng.
 ee7yeo Wǒ yòu diǎn le yì wǎn tāng.
+1jtdats Nǎinai bǎ niǔkòu shōu zài yí gè jiù bǐnggān hélǐ.
+14mpwpr Hézi lǐ yǒu jǐbǎikē niǔkòu.
+1s0plwy Wǒ de dàyī shǎo le yìkē niǔkòu.
+1ug1kzw Wǒmen zhǎo le hěn jiǔ, xiǎng zhǎo yìkē chàbuduō de.
+mjrpgv Yìmúyíyàng de méiyǒu.
+t9576k Suǒyǐ nǎinai gěi wǒ fèng le yìkē hóngsè de niǔkòu.
+2q8pgx Xiànzài wǒ bǐ yǐqián gèng xǐhuan zhè jiàn dàyī le.
 5pd4qo Wǒmen lóu lǐ de rén yǐqián jiàn miàn zhǐshì dǎgèzhāohū.
 mz6v1n Yǒu yì tiān, yǒurén zài diàntī lǐ tiē le yì zhāng zhǐtiáo.
 52mhad “Yǒu méiyǒu rén xiǎng yìqǐ zài lóudǐng zhòngcài?”
@@ -16176,6 +16190,13 @@ iqr378 Chūntiān de yì tiān, yí wèi línjū bǎ zìjǐ jiā de mén shuā c
 1y76969 Xiàtiān, gébì de mén biànchéng le huángsè, hòulái yòu chūxiàn le yíshàn lǜsè de mén.
 b8odup Xiànzài, yóukè men huì zài wǒmen xiàngzi lǐ pāi zhào.
 1h7i7ax Zuìxiān bàoyuàn de nàge rén, tājiā de mén xiànzài shì fěnhóng sè de.
+rgyzz Yí dào dōngtiān, gōngjiāochē de chuānghu shàng jiù huì méng shàng yì céng báibáide shuǐqì.
+1gi55o7 Yǒu yì tiān zǎoshang, wǒ pángbiān de chuānghu shàng huà zhe yì zhāng xiàoliǎn.
+b4z7d7 Wǒ zài pángbiān gěi tā tiān le yìdǐng xiǎo màozi.
+1iap4u8 Dì-èr tiān, tóngyàng de dìfang chūxiàn le yì zhī dài màozi de māo.
+kujayb Jiù zhèyàng, wǒmen yòng huà liáo le hǎojǐgè xīngqī.
+git3bs Nàge rén, wǒ yí cì yě méi jiàn guò.
+1grc254 Chūntiān lái le, chuānghu biànde tòumíng le, wǒ xīnlǐ yǒudiǎnr shěbude.
 blexd8 Dāng wǒ fāxiàn zìjǐ měitiān yào kàn sì gè xiǎoshí shǒujī shí, xiàleyítiào.
 xrtq3o Yúshì wǒ juédìng bǎ shǒujī fàngjìn chōuti lǐ yí gè xīngqī.
 bqi0k Tóu liǎng tiān bǐ wǒ xiǎngxiàng de nán'áo de duō.
@@ -16347,6 +16368,13 @@ a2c7p3 Huǒchē yí dào, tā zhuāqǐ wàitào, zhǎngshēng hái méi tíng ji
 zl6md1 Cóng nà yǐhòu, gāngqín méiyǒu yì tiān shì ānjìng de.
 1mfnjbc Yǒu liǎng gè qínjiàn bù xiǎng, dàn chángkè men yǐjīng xuéhuì le zěnme ràokāi nà liǎng gè yīn.
 131aifh Zhànzhǎng shuō, duì wǎndiǎn de tóusù míngxiǎn jiǎnshǎo le.
+poy3lf Wǒmen xiǎoqū de suǒjiàng sānshí nián lái yìzhí kào gěi biérén kāi mén guò rìzi.
+16ktf6l Kěshì tīngshuō, tā zìjǐ jiā de mén cónglái bù suǒ.
+y7kdo0 Yīnwèi tā bǐ shéi dōu qīngchu, shénmeyàng de suǒ dōu zhǐyào jǐ fēnzhōng jiù néng dǎkāi.
+1g35soq Zhào tā de shuōfǎ, suǒ fáng de búshì xiǎotōu, érshì lǎoshirén.
+deym3k Tā shuō, zhēnzhèng shǒuhù yí gè jiā de, shì tīngdào mòshēng de shēngyīn jiù huì dǎkāi chuānghu de línjū.
+rry4hd Yǒu yí cì tā dùjià huílái, fāxiàn chúfáng lǐ fàng zhe yí gè dàngāo.
+ob36zd Shì shéi jìnlái guò, tā shǐzhōng méi nòng qīngchu, nàge pánzi yě dào xiànzài dōu méi néng hái huíqù.
 17szv33 Měizhǒng yǔyán lǐ dōu yǒu yìxiē hěn nán yìchéng lìng yì zhǒng yǔyán de cí.
 gs8gpj Miànduì zhèyàng de cí, yìzhě měicì dōu bùdébù zuòchū xuǎnzé.
 1yex2ey Rúguǒ zhǔnquè bǎoliú yuányì, jùzi jiù huì xiǎnde shēngyìng; rúguǒ yì de zìrán, yòu huì shīqù yìxiē dōngxi.
@@ -16511,6 +16539,13 @@ fyvq19 Měicì mǎi xīn běnzi, wǒ dōu xiāngxìn zìjǐ zhè yí cì yídìn
 1bc68gm Chūhūyìliào de shì, bùtóng niánfèn xiěxià de wénzì, jìngrán dōu wéirào zhe tóngyígè wèntí dǎzhuǎn.
 1ujvo61 Yě jiù shì shuō, wǒ búshì fàngqì le shíqī cì, érshì bǎ tóngyì běn shū jiēzhe xiě le shíqī cì.
 kvur67 Suǒyǐ zhè yí cì, wǒ méiyǒu mǎi xīn běnzi, érshì fānkāi le zuì jiù nà yì běn de kòngbái yè.
+1mn2a2u Tā měizhōu sān cì zài měishù xuéxiào lǐngqián, gōngzuò nèiróng shì shénme dōu bú zuò.
+1pci5f3 Rán'ér èrshí fēnzhōng yídòngbúdòng yǒu duō xīnkǔ, zhǐyǒu qīnshēn shì guò de réncái zhīdào.
+1jsqgvb Xiānshì jiǎo fāmá, jiēzhe bízi fāyǎng, dào zuìhòu, sīxù kāishǐ dàochù luànpǎo.
+17vb35l Zài zhè duàn shíjiān lǐ, tā yǒushí zài xīnlǐ liè gòuwù qīngdān, yǒushí zài yì chǎng zǎoyǐ jiéshù de zhēngchǎo zhōng chíchí de yíng le huílái.
+hhmevg Dào le xiūxi shíjiān, tā zài huàjià zhījiān zǒudòng, yùjiàn èrshí gè rén yǎnzhōng de èrshí gè zìjǐ.
+a8ambi Yǒu de huà lǐ tā xiǎnde píjuàn, yǒu de huà lǐ tā zhǎng de xiàng mǔqīn.
+13pbhbs Tā shuō, jìngzi lǐ yǒngyuǎn shì tóng yì zhāng liǎn, ér zài nà jiān jiàoshì lǐ, tā xuédào de shì, zìjǐ bìng bù zhǐshì yí gè rén.
 96htxs Zài yǒuxiē yǔyán lǐ, chénmò yìwèizhe tóngyì; zài lìng yìxiē yǔyán lǐ, chénmò zé yìwèizhe jùjué.
 15hxqrm Yīncǐ, xué yìmén wàiyǔ, bùjǐn shì xuéhuì shuō huà, yě shì xuéhuì bù shuō huà.
 p6apcv Chūxuézhě shòubuliǎo kòngbái, hènbude bǎ huì de cí yìgǔ nǎo'ér quán dào chūlái.
