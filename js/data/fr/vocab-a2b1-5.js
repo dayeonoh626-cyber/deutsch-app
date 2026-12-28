@@ -59,7 +59,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["le gilet", "카디건, 조끼", "Prends un gilet, il fait frais le soir.", "저녁엔 쌀쌀하니 카디건 챙겨."],
   ["la doudoune", "패딩 점퍼", "En hiver, je porte une doudoune.", "겨울엔 패딩을 입는다."],
   ["la fermeture éclair", "지퍼", "La fermeture éclair de mon sac est cassée.", "가방 지퍼가 고장 났다."],
-  ["le bouton", "단추", "Il manque un bouton à ma chemise.", "셔츠 단추가 하나 떨어졌다."],
+  ["le bouton", "단추; 버튼", "Il manque un bouton à ma chemise.", "셔츠 단추가 하나 떨어졌다."],
   ["la poche", "주머니", "J'ai mis les clés dans ma poche.", "열쇠를 주머니에 넣었다."],
   ["la manche", "소매", "Les manches sont trop longues.", "소매가 너무 길다."],
   ["rayé", "줄무늬의", "Il porte un pull rayé.", "그는 줄무늬 스웨터를 입었다."],

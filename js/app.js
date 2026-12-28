@@ -2375,7 +2375,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   // 중국어·일본어: 앞(a)·뒤(b)에 이런 말이 오면 단어장에 적힌 뜻이 아니라서 가려요
   const HINT_SKIP = {
     th: { "คุณ": (a, b) => /^(ยาย|ตา|แม่|พ่อ|ปู่|ย่า|ครู)/.test(b), "ทำมือ": (a, b) => /^ให้/.test(b), "รอ": (a) => /เห$/.test(a), "เล็ก": (a) => /อ$/.test(a) },
-    zh: { "一边": (a, b) => /偏向$/.test(a), "声": (a, b) => /失$/.test(a), "家": (a, b) => /[琴论术作画科专]$/.test(a), "就算": (a, b) => /^了/.test(b), "还给": (a, b) => /^[这那]座/.test(b), "人才": (a, b) => /[的过]$/.test(a), "重": (a, b) => /^[读新复来]/.test(b), "架": (a) => /散$/.test(a),
+    zh: { "小": (a, b) => /^票/.test(b), "进出口": (a, b) => /放$/.test(a), "一边": (a, b) => /偏向$/.test(a), "声": (a, b) => /失$/.test(a), "家": (a, b) => /[琴论术作画科专]$/.test(a), "就算": (a, b) => /^了/.test(b), "还给": (a, b) => /^[这那]座/.test(b), "人才": (a, b) => /[的过]$/.test(a), "重": (a, b) => /^[读新复来]/.test(b), "架": (a) => /散$/.test(a),
       "好的": (a, b) => /[\u4e00-\u9fff]$/.test(a) || /^[\u4e00-\u9fff]/.test(b), "打的": (a, b) => /[匆急忙]/.test(a) || /^[结包招电]/.test(b), "只": (a) => !/[一二两三四五六七八九十百千几这那哪每半]$/.test(a), "头": (a, b) => /^[一两三几]天/.test(b), "快": (a, b) => /^(结束|要|到)/.test(b),
       "要不": (a) => /只$/.test(a), "一下": (a, b) => /^[雪雨]/.test(b), "小号": (a, b) => /^这种/.test(b), "背": (a, b) => /^(下|单词|课文|诗)/.test(b), "难听": (a, b) => /^[懂清见到]/.test(b),
       "块": (a, b) => !/^钱/.test(b), "所": (a) => !/[一二两三四五六七八九十几这那哪每]$/.test(a), "还是": (a, b) => !/[？?]/.test(b), "到底": (a) => /坚持$/.test(a),
@@ -2387,7 +2387,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       "好不好": (a) => /得$/.test(a), "最多": (a, b) => /^的/.test(b),
       "当": (a, b) => /时|^[作着真]/.test(b) || /每$/.test(a),
     },
-    ja: { "上り": (a, b) => /を$/.test(a), "振る": (a, b) => /^[り]?子/.test(b), "のし": (a, b) => /^お/.test(b), "得る": (a, b) => /あり$/.test(a), "何でも": (a, b) => /^ない/.test(b), "降りる": (a) => /[雨雪]が$/.test(a), "足": (a) => /き$/.test(a), "車": (a, b) => /[覧電列水風歯]$/.test(a), "指": (a, b) => /^[すさしせそ]/.test(b), "傷": (a, b) => /^[んむみめ]/.test(b), "上げる": (a) => /差し$/.test(a), "柄": (a, b) => /^(は大き|から削)/.test(b), "そのうち": (a, b) => /^(の|舞台)/.test(b), "通り": (a, b) => /^過ぎ/.test(b) || /[一二三何四五]$/.test(a), "あれ": (a) => /で$/.test(a), "決まる": (a, b) => /^って列/.test(b),
+    ja: { "ですから": (a, b) => /ない$/.test(a), "上り": (a, b) => /を$/.test(a), "振る": (a, b) => /^[り]?子/.test(b), "のし": (a, b) => /^お/.test(b), "得る": (a, b) => /あり$/.test(a), "何でも": (a, b) => /^ない/.test(b), "降りる": (a) => /[雨雪]が$/.test(a), "足": (a) => /き$/.test(a), "車": (a, b) => /[覧電列水風歯]$/.test(a), "指": (a, b) => /^[すさしせそ]/.test(b), "傷": (a, b) => /^[んむみめ]/.test(b), "上げる": (a) => /差し$/.test(a), "柄": (a, b) => /^(は大き|から削)/.test(b), "そのうち": (a, b) => /^(の|舞台)/.test(b), "通り": (a, b) => /^過ぎ/.test(b) || /[一二三何四五]$/.test(a), "あれ": (a) => /で$/.test(a), "決まる": (a, b) => /^って列/.test(b),
       "ないし": (a) => /[らかがさまたなわばれえけせてねべめげじちにみりしき]$/.test(a), "それで": (a, b) => /^[しもは十]/.test(b), "もし": (a, b) => /^な/.test(b) || (/か$/.test(a) && /^れ/.test(b)), "でも": (a) => /一人$/.test(a), "心": (a) => /け$/.test(a), "だって": (a) => !/(^|[。「！？、])$/.test(a), "すると": (a) => !/(^|[。「！？])$/.test(a), "そのため": (a, b) => /^らい/.test(b), "一日": (a) => !/月$/.test(a), "よく": (a) => /気持ち$/.test(a), "刺す": (a, b) => /^しゅう/.test(b), "まだ": (a) => /ま$/.test(a), "上がる": (a) => /[きりみいしちえ仕]$/.test(a), "込む": (a) => /[きりみいしちえ料費代金]$/.test(a),
       "そうです": (a) => /[たいるだなうき]$/.test(a), "通り": (a, b) => /^ま/.test(b) || /[るた]$/.test(a) || /その$/.test(a) && /^(です|だ|！|。)/.test(b), "通る": (a, b) => /その$/.test(a) && /^り/.test(b), "空": (a, b) => /^([いっけ]|の(ケ|ポケ|器|瓶|グラス|箱|席|皿|鍋|コップ))/.test(b), "外": (a, b) => /^[しれすさせ]/.test(b),
       "目": (a, b) => /^立/.test(b), "額": (a, b) => !/^(に汗|の汗|を拭|が熱)/.test(b), "実": (a, b) => /^のとこ/.test(b), "変": (a, b) => /^[わえ]/.test(b), "上": (a) => /[定仕]$/.test(a), "止む": (a, b) => /痛み$/.test(a) || /^ま/.test(b), "風": (a) => /[欧和洋]$/.test(a), "本": (a, b) => /^当/.test(b) || /[一二三四五六七八九十何数]$/.test(a), "立つ": (a, b) => /(目|腹|役に)$/.test(a) || /^て[たるまよな]/.test(b), "別に": (a) => /[はが]$/.test(a),
@@ -2489,6 +2489,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       if (t === "вроде" && nx === "того") return "";
       if (t === "бывшая") return "";
     }
+    if (L.code === "fr" && t === "sortie" && /^(la|une|l)$/.test(p)) return "";
+    if (L.code === "es" && t === "prometido" && /^(ha|he|has|han|había)$/.test(p)) return "";
+    if (L.code === "ru" && t === "села" && p === "батарейка") return "";
     if (L.code === "de" && t === "folgen" && /^(solche|die|schlimme|keine|den)$/.test(p)) return "die Folge";
     if (L.code === "fr" && t === "ligne" && p === "en") return "";
     if (L.code === "es" && t === "creas" && p === "lo") return "creer";

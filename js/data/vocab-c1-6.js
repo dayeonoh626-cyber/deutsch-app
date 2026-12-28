@@ -641,7 +641,7 @@
   ["beherzigen", "마음에 새기다", "Ich habe deinen Rat beherzigt und mehr geschlafen.", "네 조언을 마음에 새기고 잠을 더 잤어."],
   ["missbilligen", "못마땅해하다", "Die Eltern missbilligten die Wahl ihrer Tochter.", "부모는 딸의 선택을 못마땅해했다."],
   ["abwimmeln", "(귀찮은 사람을) 따돌리다", "Am Telefon wurde ich ständig abgewimmelt.", "전화를 할 때마다 계속 따돌림을 당했다."],
-  ["hinhalten", "질질 끌며 기다리게 하다", "Der Vermieter hält uns seit Wochen hin.", "집주인이 몇 주째 우리를 질질 끌고 있다."],
+  ["hinhalten", "(앞에) 대다, 내밀다; 질질 끌며 기다리게 하다", "Der Vermieter hält uns seit Wochen hin.", "집주인이 몇 주째 우리를 질질 끌고 있다."],
   ["abspeisen", "(말로만) 대충 때우다", "Mit dieser Antwort lasse ich mich nicht abspeisen.", "이런 대답으로 대충 넘어갈 생각 마세요."],
   ["einknicken", "굴복하다, 꺾이다", "Unter dem Druck der Öffentlichkeit ist die Regierung eingeknickt.", "여론의 압박에 정부가 결국 꺾였다."],
   ["klein beigeben", "꼬리를 내리다", "Nach langem Streit gab er schließlich klein bei.", "오랜 다툼 끝에 그는 결국 꼬리를 내렸다."],

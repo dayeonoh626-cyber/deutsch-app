@@ -69,7 +69,7 @@ VOCAB_MORE.A1 = [
   ["le livre", "책", "Je lis un livre intéressant.", "나는 재미있는 책을 읽고 있다."],
   ["le stylo", "펜", "Tu as un stylo ?", "펜 있어?"],
   ["le cahier", "공책", "J'écris dans mon cahier.", "나는 공책에 쓴다."],
-  ["le sac", "가방", "Mon sac est très lourd.", "내 가방은 아주 무겁다."],
+  ["le sac", "가방; 봉투", "Mon sac est très lourd.", "내 가방은 아주 무겁다."],
   ["le téléphone", "전화", "Le téléphone sonne.", "전화가 울린다."],
   ["le portable", "휴대폰", "J'ai oublié mon portable.", "휴대폰을 깜빡했어."],
   ["l'ordinateur (m)", "컴퓨터", "Mon ordinateur est lent.", "내 컴퓨터는 느리다."],
@@ -142,7 +142,7 @@ VOCAB_MORE.A1 = [
   ["l'avion (m)", "비행기", "L'avion arrive à Séoul demain.", "비행기는 내일 서울에 도착한다."],
   ["le taxi", "택시", "On prend un taxi ?", "택시 탈까?"],
   ["le billet", "표, 지폐", "J'ai deux billets pour le concert.", "콘서트 표가 두 장 있어."],
-  ["le ticket", "티켓 (지하철·버스)", "Un ticket de métro, s'il vous plaît.", "지하철 표 한 장 주세요."],
+  ["le ticket", "티켓 (지하철·버스); 영수증", "Un ticket de métro, s'il vous plaît.", "지하철 표 한 장 주세요."],
   // 시간·때
   ["le jour", "날, 하루", "Il fait beau aujourd'hui, c'est un beau jour.", "오늘 날씨가 좋다, 좋은 날이야."],
   ["la semaine", "주", "Je travaille cinq jours par semaine.", "나는 일주일에 5일 일한다."],
