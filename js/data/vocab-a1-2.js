@@ -182,7 +182,7 @@
   ["günstig", "저렴한, 유리한", "Das Hotel ist günstig.", "그 호텔은 저렴하다."],
   ["kaputt", "고장 난", "Mein Handy ist kaputt.", "내 휴대폰이 고장 났다."],
   ["wichtig", "중요한", "Das ist sehr wichtig.", "그건 아주 중요하다."],
-  ["einfach", "쉬운, 간단한", "Die Aufgabe ist einfach.", "그 과제는 쉽다."],
+  ["einfach", "쉬운, 간단한; 그냥", "Die Aufgabe ist einfach.", "그 과제는 쉽다."],
   ["schwierig", "어려운", "Die Grammatik ist schwierig.", "문법이 어렵다."],
   ["interessant", "흥미로운", "Der Film ist sehr interessant.", "그 영화는 아주 흥미롭다."],
   ["langweilig", "지루한", "Das Buch ist langweilig.", "그 책은 지루하다."],

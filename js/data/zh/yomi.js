@@ -15208,6 +15208,28 @@ mh5iop Bié déyì, xià yí jiàn huì gèng nán.
 1cmclew Wǒ zhīdào. Kāishǐ zuò xià yí jiàn zhīqián, néng qǐng nín xiān kàn yí kàn ma?
 aezihb Fǎnzhèng nǐ yòu búhuì tīng wǒ de.
 1lgss71 Dàgài búhuì. Kě wǒ háishi fēicháng xiǎng tīngtīng nín de yìjiàn.
+fz9wxs Nín de yóuyù, wǒ wánquán néng lǐjiě.
+1hkhjrp Shǎo le zhè fú zuòpǐn, zhǎnlǎn jiù zhǐ shèngxià yíbàn le.
+4auyhn Suǒyǒu tiáojiàn dōu huì xiě jìn shūmiàn wénjiàn.
+13k1vcp Yōngyǒu hé zhēncáng, wǒ juéde búshì yì huíshì.
+1mdf9jw Rúguǒ nín bú yuànyì gōngkāi xìngmíng, wǒmen huì zhàobàn.
+1t0r1i6 Rúguǒ nín dào xiànchǎng kàn le bù mǎnyì, suíshí kěyǐ shōuhuí.
+18ve5dm Chá kěyǐ qǐng nín hē, búguò dá'àn zǎojiù dìng le. Zhè fú huà cónglái méiyǒu líkāi guò zhège jiā.
+1s35k3u Nín de yóuyù, wǒ wánquán néng lǐjiě. Búguò, qǐng zhìshǎo ràng wǒ shuōmíng yíxià láiyì.
+8k718h Hǎo ba, gěi nín wǔ fēnzhōng.
+1lqylq6 Tóng yíxìliè de lìngwài liǎngfú yǐjīng dào qí le. Shǎo le zhè yì fú, zhǎnlǎn jiù zhǐ shèngxià yíbàn le.
+6cue1l Wànyī yùnshū túzhōng sǔnhuài le, bǎoxiǎnjīn néng bǎ huà huángěi wǒ ma?
+128iwzy Bùnéng, quèshí hái bùliǎo. Zhèng yīnwèi rúcǐ, yùnshū quánchéng dōu yǒu xiūfù shī péitóng.
+e4crqf Nín dàoshì hěn tǎnshuài. Biérén dōu shuō yìdiǎnr fēngxiǎn yě méiyǒu.
+ad21pv Wǒ yàoshi yě nàme shuō, nín kǒngpà fǎn'ér búhuì xiāngxìn wǒ le.
+14apwz Wǒ kǎolǜ guò le. Wǒ de míngzi bùnéng chūxiàn zài rènhé dìfang.
+1hjxhes Nín de míngzi búhuì chūxiàn zài rènhé dìfang. Suǒyǒu tiáojiàn yě dōu huì xiě jìn shūmiàn wénjiàn.
+fmk26m Qíshí zhè fú huà shì wǒ tàitài tiāo de. Gěi biérén kàn, wǒ zǒng juéde xiàngshì yào shīqù tā.
+1svozrv Yōngyǒu hé zhēncáng, wǒ juéde búshì yì huíshì. Gěi rén kàn le, tā yě búhuì yīncǐ biàn shǎo.
+10aed5v Wǒ tàitài yě shuō guò lèisì de huà. Zhǐshì qiáng kōng le, xīnlǐ yě huì kōngluòluò de ba.
+1rgnwpf Nín yuànyì de huà, wǒmen kěyǐ wéi zhè duàn shíjiān zhǔnbèi yì fú fùzhìpǐn. Zhǎntīng nín suíshí dōu kěyǐ lái, bìguǎn yǐhòu yě xíng.
+bsopdh Fùzhìpǐn jiù búbì le. Wǒ jiù shì zhe gēn kōng qiáng xiāngchǔ yízhènzǐ ba.
+5xzfof Zhēnde fēicháng gǎnxiè. Kāimù qián yì tiān, qǐng nín bǐ suǒyǒurén dōu xiān láikàn.
 16iyx08 Tā shì bu shì lǎoshī?
 mppc6v Shì. / búshì.
 1e44mp3 Wǒ hěn máng.

@@ -2386,7 +2386,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       "好不好": (a) => /得$/.test(a), "最多": (a, b) => /^的/.test(b),
       "当": (a, b) => /时|^[作着真]/.test(b) || /每$/.test(a),
     },
-    ja: { "柄": (a, b) => /^(は大き|から削)/.test(b), "そのうち": (a, b) => /^(の|舞台)/.test(b), "通り": (a, b) => /^過ぎ/.test(b), "あれ": (a) => /で$/.test(a), "決まる": (a, b) => /^って列/.test(b),
+    ja: { "傷": (a, b) => /^[んむみめ]/.test(b), "上げる": (a) => /差し$/.test(a), "柄": (a, b) => /^(は大き|から削)/.test(b), "そのうち": (a, b) => /^(の|舞台)/.test(b), "通り": (a, b) => /^過ぎ/.test(b), "あれ": (a) => /で$/.test(a), "決まる": (a, b) => /^って列/.test(b),
       "ないし": (a) => /[らかがさまたなわばれえけせてねべめげじちにみりしき]$/.test(a), "それで": (a, b) => /^[しもは十]/.test(b), "もし": (a, b) => /^な/.test(b), "でも": (a) => /一人$/.test(a), "心": (a) => /け$/.test(a), "だって": (a) => !/(^|[。「！？、])$/.test(a), "すると": (a) => !/(^|[。「！？])$/.test(a), "そのため": (a, b) => /^らい/.test(b), "一日": (a) => !/月$/.test(a), "よく": (a) => /気持ち$/.test(a), "刺す": (a, b) => /^しゅう/.test(b), "まだ": (a) => /ま$/.test(a), "上がる": (a) => /[きりみいしちえ仕]$/.test(a), "込む": (a) => /[きりみいしちえ料費代金]$/.test(a),
       "そうです": (a) => /[たいるだなうき]$/.test(a), "通り": (a, b) => /^ま/.test(b) || /[るた]$/.test(a) || /その$/.test(a) && /^(です|だ|！|。)/.test(b), "通る": (a, b) => /その$/.test(a) && /^り/.test(b), "空": (a, b) => /^([いっけ]|の(ケ|ポケ|器|瓶|グラス|箱|席|皿|鍋|コップ))/.test(b), "外": (a, b) => /^[しれすさせ]/.test(b),
       "目": (a, b) => /^立/.test(b), "額": (a, b) => !/^(に汗|の汗|を拭|が熱)/.test(b), "実": (a, b) => /^のとこ/.test(b), "変": (a, b) => /^[わえ]/.test(b), "上": (a) => /[定仕]$/.test(a), "止む": (a) => /痛み$/.test(a), "風": (a) => /[欧和洋]$/.test(a), "本": (a, b) => /^当/.test(b) || /[一二三四五六七八九十何数]$/.test(a), "立つ": (a, b) => /(目|腹|役に)$/.test(a) || /^て[たるまよな]/.test(b), "別に": (a) => /[はが]$/.test(a),
@@ -2433,6 +2433,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (L.code === "ru" && t === "света" && /^(конца|края)$/.test(p) || L.code === "hu" && t === "maga" && p === "már") return "";
     if (L.code === "fr" && t === "acquis" && /^(ai|as|a|avons|avez|ont|avait|j'ai)$/.test(p)) return "";
     if (L.code === "es" && (t === "grabado" && p === "nombre" || t === "duras" && p === "a" || t === "penas" && p === "duras" || t === "extraña" && /^(una|la|esa|esta)$/.test(p) || t === "subasta" && p === "ferroviaria")) return "";
+    if (L.code === "fr" && t === "part" && p === "nulle") return "";
+    if (L.code === "es" && t === "mejor" && p === "lo" && !/^(de|que|es)$/.test(nx)) return "";
+    if (L.code === "hu" && t === "fogsz") return "";
     if (L.code === "de" && t === "folgen" && /^(solche|die|schlimme|keine|den)$/.test(p)) return "die Folge";
     if (L.code === "fr" && t === "ligne" && p === "en") return "";
     if (L.code === "es" && t === "creas" && p === "lo") return "creer";
