@@ -46,7 +46,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["rész", "부분", "Ez a legjobb rész.", "여기가 제일 좋은 부분이야."],
   ["egész", "전체(의)", "Egész nap esett.", "하루 종일 비가 왔어."],
   ["fél", "반, 절반", "Fél kiló kenyeret kérek.", "빵 반 킬로 주세요."],
-  ["negyed", "4분의 1, 15분", "Negyed nyolc van.", "7시 15분이야."],
+  ["negyed", "4분의 1, 15분; 동네, 구역", "Negyed nyolc van.", "7시 15분이야."],
   ["százalék", "퍼센트", "Húsz százalék kedvezmény.", "20% 할인."],
   ["átlag", "평균", "Átlag felett van.", "평균 이상이야."],
   ["átlagos", "평균적인, 보통의", "Átlagos napom volt.", "평범한 하루였어."],

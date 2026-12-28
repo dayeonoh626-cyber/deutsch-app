@@ -117,7 +117,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["la pensión completa", "삼식 포함", "Con pensión completa no gastas más.", "삼식 포함이면 돈을 더 안 써요."],
   ["incluido", "포함된", "¿El desayuno está incluido?", "아침 식사 포함이에요?"],
   ["el ascensor", "엘리베이터", "El ascensor no funciona.", "엘리베이터가 고장 났어요."],
-  ["la escalera", "계단", "Subimos por la escalera.", "우리는 계단으로 올라갔어요."],
+  ["la escalera", "계단; 사다리", "Subimos por la escalera.", "우리는 계단으로 올라갔어요."],
   ["la almohada", "베개", "¿Me trae otra almohada, por favor?", "베개 하나 더 갖다 주시겠어요?"],
   ["la manta", "담요", "Hace frío, necesito una manta.", "추워서 담요가 필요해요."],
   ["la sábana", "시트, 침대보", "Cambian las sábanas cada día.", "매일 시트를 갈아 줘요."],

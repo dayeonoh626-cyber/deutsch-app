@@ -70,7 +70,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   // 시각
   ["az óra", "시, 시계, 시간", "Hány óra van?", "몇 시예요?"],
   ["fél", "반, ~시 30분 전 (fél három = 2시 반)", "Fél háromkor találkozunk.", "2시 반에 만나요."],
-  ["negyed", "4분의 1, 15분", "Negyed öt van.", "4시 15분이에요."],
+  ["negyed", "4분의 1, 15분; 동네, 구역", "Negyed öt van.", "4시 15분이에요."],
   ["háromnegyed", "4분의 3, 45분", "Háromnegyed nyolc van.", "7시 45분이에요."],
   ["dél", "정오, 낮 12시 (남쪽)", "Délben ebédelünk.", "정오에 점심을 먹어요."],
   ["éjfél", "자정", "Már éjfél van!", "벌써 자정이야!"],
