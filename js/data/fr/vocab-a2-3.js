@@ -56,7 +56,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["le panneau d'affichage", "전광판", "Le panneau d'affichage indique le quai.", "전광판에 승강장이 나와요."],
   ["la consigne", "짐 보관소", "On laisse les sacs à la consigne.", "가방을 짐 보관소에 맡겨요."],
   ["le terminal", "터미널", "Notre vol part du terminal 2.", "우리 비행기는 2터미널에서 출발해요."],
-  ["l'enregistrement (m)", "탑승 수속", "L'enregistrement ferme dans une heure.", "탑승 수속은 한 시간 뒤에 마감해요."],
+  ["l'enregistrement (m)", "탑승 수속; 녹음", "L'enregistrement ferme dans une heure.", "탑승 수속은 한 시간 뒤에 마감해요."],
   ["la carte d'embarquement", "탑승권", "Montrez votre carte d'embarquement.", "탑승권을 보여 주세요."],
   ["la porte d'embarquement", "탑승구", "La porte d'embarquement a changé.", "탑승구가 바뀌었어요."],
   ["l'embarquement (m)", "탑승", "L'embarquement commence à 14 h.", "탑승은 오후 2시에 시작해요."],

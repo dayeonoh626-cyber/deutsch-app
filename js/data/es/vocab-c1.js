@@ -107,7 +107,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["la derogación","(법률) 폐지","La derogación de la ley fue una promesa electoral.","그 법의 폐지는 선거 공약이었어요."],
   ["la laguna jurídica","법적 허점","El caso destapó una laguna jurídica.","그 사건으로 법적 허점이 드러났어요."],
   ["la disposición","조항, 규정","Según la disposición adicional segunda, hay excepciones.","부칙 제2조에 따르면 예외가 있어요."],
-  ["el artículo","(법) 조항, 조","El artículo 14 garantiza la igualdad ante la ley.","제14조는 법 앞의 평등을 보장해요."],
+  ["el artículo","(법) 조항, 조; 기사","El artículo 14 garantiza la igualdad ante la ley.","제14조는 법 앞의 평등을 보장해요."],
   ["el precepto","규정, 조문","Ese precepto admite varias interpretaciones.","그 조문은 여러 가지로 해석될 수 있어요."],
   ["el ordenamiento jurídico","법체계","La norma debe encajar en el ordenamiento jurídico.","그 규정은 법체계에 맞아야 해요."],
   ["el Código Penal","형법전","La reforma del Código Penal endurece las penas.","형법 개정으로 형량이 무거워져요."],

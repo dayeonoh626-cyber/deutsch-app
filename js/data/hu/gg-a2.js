@@ -248,15 +248,16 @@
   /* ===== 비교급·최상급 ===== */
   {
     const items = [];
-    const CMP = [["nagy", "nagyobb", "크다"], ["kicsi", "kisebb", "작다"], ["jó", "jobb", "좋다"], ["szép", "szebb", "예쁘다"], ["sok", "több", "많다"], ["drága", "drágább", "비싸다"], ["olcsó", "olcsóbb", "싸다"], ["gyors", "gyorsabb", "빠르다"], ["lassú", "lassabb", "느리다"], ["magas", "magasabb", "키가 크다"], ["hideg", "hidegebb", "춥다"], ["meleg", "melegebb", "덥다"], ["új", "újabb", "새롭다"], ["fiatal", "fiatalabb", "젊다"], ["idős", "idősebb", "나이가 많다"], ["könnyű", "könnyebb", "쉽다"], ["nehéz", "nehezebb", "어렵다"], ["hosszú", "hosszabb", "길다"], ["rövid", "rövidebb", "짧다"], ["okos", "okosabb", "똑똑하다"], ["érdekes", "érdekesebb", "재미있다"], ["finom", "finomabb", "맛있다"], ["közel", "közelebb", "가깝다"], ["kedves", "kedvesebb", "친절하다"], ["erős", "erősebb", "강하다"], ["boldog", "boldogabb", "행복하다"], ["csendes", "csendesebb", "조용하다"], ["fontos", "fontosabb", "중요하다"], ["híres", "híresebb", "유명하다"], ["tiszta", "tisztább", "깨끗하다"]];
+    const CMP = [["nagy", "nagyobb", "크다"], ["kicsi", "kisebb", "작다"], ["jó", "jobb", "좋다"], ["szép", "szebb", "예쁘다"], ["sok", "több", "많다"], ["drága", "drágább", "비싸다"], ["olcsó", "olcsóbb", "싸다"], ["gyors", "gyorsabb", "빠르다"], ["lassú", "lassabb", "느리다"], ["magas", "magasabb", "높다"], ["hideg", "hidegebb", "차갑다"], ["meleg", "melegebb", "따뜻하다"], ["új", "újabb", "새롭다"], ["fiatal", "fiatalabb", "젊다"], ["idős", "idősebb", "나이가 많다"], ["könnyű", "könnyebb", "쉽다"], ["nehéz", "nehezebb", "어렵다"], ["hosszú", "hosszabb", "길다"], ["rövid", "rövidebb", "짧다"], ["okos", "okosabb", "똑똑하다"], ["érdekes", "érdekesebb", "재미있다"], ["finom", "finomabb", "맛있다"], ["közel", "közelebb", "가깝다"], ["kedves", "kedvesebb", "친절하다"], ["erős", "erősebb", "강하다"], ["boldog", "boldogabb", "행복하다"], ["csendes", "csendesebb", "조용하다"], ["fontos", "fontosabb", "중요하다"], ["híres", "híresebb", "유명하다"], ["tiszta", "tisztább", "깨끗하다"]];
     const PAIR = [["Budapest", "Szeged", "부다페스트", "세게드"], ["Péter", "Anna", "페테르", "안나"], ["a vonat", "a busz", "기차", "버스"], ["ez a könyv", "az a könyv", "이 책", "저 책"], ["a kávé", "a tea", "커피", "차"], ["a tél", "az ősz", "겨울", "가을"]];
     CMP.forEach(([a, c, ko], i) => {
+      const S = /젊다|나이|똑똑|친절/.test(ko) ? ["이 사람이", "저 사람보다"] : ["이게", "저것보다"];
       const wr = uniq([a, a + "bb", a + "abb", a + "ebb", G.len(a) + "bb", "leg" + c]).filter((w) => w !== c);
-      items.push(choice(`Ez ___, mint az.`, `이게 저것보다 더 ${ko}.`, c, wr, `비교급 <b>-bb</b> (+ mint '~보다'): <b>${c}</b>${["kicsi", "jó", "szép", "sok", "lassú", "nehéz", "hosszú"].includes(a) ? " (불규칙)" : ""}`));
-      items.push(choice(`Ez a ___.`, `이게 가장 ${ko}.`, "leg" + c, uniq(["leg" + a, c, a + "leg", "leg" + a + "bb"]).filter((w) => w !== "leg" + c), `최상급 = <b>leg-</b> + 비교급: <b>leg${c}</b>`));
-      items.push(choice(`Ez sokkal ___.`, `이게 훨씬 더 ${ko}.`, c, wr, `sokkal(훨씬) + 비교급: <b>${c}</b>`));
-      if (i % 3 === 0) items.push(write(`Ez ___, mint az. (${a})`, `이게 저것보다 더 ${ko}.`, c, `<b>${c}</b>`));
-      if (i % 3 === 1) items.push(write(`Ez a ___. (${a}, 가장)`, `이게 가장 ${ko}.`, "leg" + c, `<b>leg${c}</b>`));
+      items.push(choice(`Ez ___, mint az.`, `${S[0]} ${S[1]} 더 ${ko}.`, c, wr, `비교급 <b>-bb</b> (+ mint '~보다'): <b>${c}</b>${["kicsi", "jó", "szép", "sok", "lassú", "nehéz", "hosszú"].includes(a) ? " (불규칙)" : ""}`));
+      items.push(choice(`Ez a ___.`, `${S[0]} 가장 ${ko}.`, "leg" + c, uniq(["leg" + a, c, a + "leg", "leg" + a + "bb"]).filter((w) => w !== "leg" + c), `최상급 = <b>leg-</b> + 비교급: <b>leg${c}</b>`));
+      items.push(choice(`Ez sokkal ___.`, `${S[0]} 훨씬 더 ${ko}.`, c, wr, `sokkal(훨씬) + 비교급: <b>${c}</b>`));
+      if (i % 3 === 0) items.push(write(`Ez ___, mint az. (${a})`, `${S[0]} ${S[1]} 더 ${ko}.`, c, `<b>${c}</b>`));
+      if (i % 3 === 1) items.push(write(`Ez a ___. (${a}, 가장)`, `${S[0]} 가장 ${ko}.`, "leg" + c, `<b>leg${c}</b>`));
     });
     // mint ↔ -nál/-nél
     [["Péter magasabb ___.", "페테르는 안나보다 키가 크다.", "Annánál", ["Annával", "Annában", "Annának"]], ["A vonat gyorsabb ___.", "기차가 버스보다 빠르다.", "a busznál", ["a busszal", "a buszban", "a busznak"]], ["Szöul nagyobb ___.", "서울이 부다페스트보다 크다.", "Budapestnél", ["Budapesten", "Budapesttel", "Budapestnek"]], ["A kávé drágább ___.", "커피가 차보다 비싸다.", "a teánál", ["a teával", "a teában", "a teának"]]].forEach(([q, ko, r, w]) => items.push(choice(q, ko, r, w, `'~보다' = mint … 또는 <b>-nál/-nél</b>: ${r}`)));
