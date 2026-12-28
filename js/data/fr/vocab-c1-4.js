@@ -35,7 +35,7 @@ VOCAB_MORE.C1 = (VOCAB_MORE.C1 || []).concat([
   ["la pathologie", "질환, 병리학", "Cette pathologie touche surtout les enfants.", "이 질환은 주로 아이들에게 나타난다."],
   ["aigu", "급성의, 날카로운", "Il a été hospitalisé pour une crise aiguë.", "그는 급성 발작으로 입원했다."],
   ["bénin", "양성의, 가벼운", "Rassurez-vous, la tumeur est bénigne.", "안심하세요, 종양은 양성입니다."],
-  ["malin", "악성의 (질병)", "Les cellules malignes se multiplient vite.", "악성 세포는 빠르게 증식한다."],
+  ["malin", "약삭빠른; 악성의 (질병)", "Les cellules malignes se multiplient vite.", "악성 세포는 빠르게 증식한다."],
   ["la tumeur", "종양", "La tumeur a été retirée sans complication.", "종양은 합병증 없이 제거되었다."],
   ["la métastase", "전이", "Heureusement, aucune métastase n'a été détectée.", "다행히 전이는 발견되지 않았다."],
   ["la rémission", "관해, 차도", "Après deux ans de traitement, il est en rémission.", "2년 치료 후 그는 관해 상태다."],

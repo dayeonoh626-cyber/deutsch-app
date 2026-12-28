@@ -131,7 +131,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["infectarse", "감염되다, 곪다", "Limpia bien la herida para que no se infecte.", "곪지 않게 상처를 잘 닦아."],
   ["el virus", "바이러스", "El virus se transmite por el aire.", "그 바이러스는 공기로 전파돼요."],
   ["la bacteria", "세균, 박테리아", "Algunas bacterias son buenas para el intestino.", "어떤 세균은 장에 좋아요."],
-  ["transmitir", "전파하다; 방송하다", "Los mosquitos pueden transmitir enfermedades.", "모기는 병을 옮길 수 있어요."],
+  ["transmitir", "전하다, 물려주다; 방송하다", "Los mosquitos pueden transmitir enfermedades.", "모기는 병을 옮길 수 있어요."],
   ["vacunarse", "백신을 맞다", "Me vacuné la semana pasada y no tuve ningún efecto.", "지난주에 백신 맞았는데 아무 이상 없었어요."],
   ["la vacunación", "예방 접종", "Ha empezado la campaña de vacunación.", "예방 접종 캠페인이 시작됐어요."],
   ["inmune", "면역이 있는", "Después de pasar la enfermedad, eres inmune durante un tiempo.", "그 병을 앓고 나면 한동안 면역이 생겨요."],

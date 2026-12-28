@@ -186,7 +186,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["comenzar", "시작하다", "El curso comienza en septiembre.", "강좌는 9월에 시작해요."],
   ["volar", "날다; 비행기로 가다", "Mañana volamos a Barcelona.", "내일 비행기로 바르셀로나에 가요."],
   ["saltar", "뛰다, 점프하다", "¡No saltéis en el sofá!", "소파에서 뛰지 마!"],
-  ["recoger", "줍다, 치우다; 데리러 가다", "Recojo a los niños del colegio a las cinco.", "5시에 학교로 아이들을 데리러 가요."],
+  ["recoger", "줍다, 모으다; 데리러 가다", "Recojo a los niños del colegio a las cinco.", "5시에 학교로 아이들을 데리러 가요."],
   ["gritar", "소리 지르다", "No grites, que el bebé está durmiendo.", "소리 지르지 마, 아기 자."],
   ["el cómic", "만화책", "Mi hijo lee cómics antes de dormir.", "아들은 자기 전에 만화책을 읽어요."],
   // 동네·교통
