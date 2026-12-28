@@ -474,7 +474,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["elsősegélydoboz", "구급상자", "Az autóban mindig legyen elsősegélydoboz!", "차에는 항상 구급상자가 있어야 해요!"],
   ["vérzés", "출혈", "Nyomd erősen a sebet, hogy elálljon a vérzés!", "피가 멈추게 상처를 세게 눌러!"],
   ["égési sérülés", "화상", "Égési sérülésre hideg vizet kell engedni.", "화상엔 찬물을 흘려 줘야 해요."],
-  ["megég", "데다, 타다", "Megégettem az ujjam a forró sütőn.", "뜨거운 오븐에 손가락을 뎄어요."],
+  ["megég", "데다, 타다", "Megégett az ujjam a forró sütőn.", "뜨거운 오븐에 손가락을 뎄어요."],
   ["horzsolás", "찰과상", "Csak egy kis horzsolás a térdén.", "무릎에 살짝 까진 것뿐이에요."],
   ["csípés", "(벌레) 물린 자국, 쏘임", "A szúnyogcsípés nagyon viszket.", "모기 물린 데가 엄청 가려워요."],
   ["megcsíp", "(벌레가) 물다, 쏘다", "Megcsípett egy darázs.", "말벌에 쏘였어요."],

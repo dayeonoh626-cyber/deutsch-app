@@ -168,7 +168,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["hányas", "몇 번 (번호)", "Hányas busszal jössz?", "몇 번 버스 타고 와?"],
   ["merre", "어느 쪽으로", "Merre van a Váci utca?", "바치 거리가 어느 쪽이에요?"],
   ["meddig", "언제까지; 어디까지", "Meddig maradsz Budapesten?", "부다페스트에 언제까지 있어?"],
-  ["mióta", "언제부터", "Mióta tanulsz magyarul?", "언제부터 헝가리어 배웠어?"],
+  ["mióta", "언제부터; ~한 이후로", "Mióta tanulsz magyarul?", "언제부터 헝가리어 배웠어?"],
   ["kié", "누구의 것", "Kié ez a kabát?", "이 코트 누구 거예요?"],
   ["még nem", "아직 ~ 않다", "Még nem ettem.", "아직 안 먹었어요."],
   ["már nem", "더 이상 ~ 않다", "Már nem lakom ott.", "이제 거기 안 살아요."],

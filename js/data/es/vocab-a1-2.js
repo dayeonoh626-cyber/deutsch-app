@@ -237,7 +237,7 @@ VOCAB_MORE.A1 = (VOCAB_MORE.A1 || []).concat([
   ["acostarse", "잠자리에 들다", "Me acuesto tarde.", "나는 늦게 자요."],
   ["ducharse", "샤워하다", "Me ducho por la mañana.", "나는 아침에 샤워해요."],
   ["despertarse", "잠에서 깨다", "Me despierto muy temprano.", "나는 아주 일찍 깨요."],
-  ["quedar", "(약속해서) 만나다", "¿Quedamos mañana?", "내일 만날까?"],
+  ["quedar", "(약속해서) 만나다; 남다", "¿Quedamos mañana?", "내일 만날까?"],
   ["charlar", "수다 떨다", "Charlamos en el bar.", "우리는 바에서 수다를 떨어요."],
   ["sacar", "꺼내다; (사진을) 찍다", "Saca la basura, por favor.", "쓰레기 좀 내다 줘."],
   ["mover", "움직이다, 옮기다", "¿Me ayudas a mover la mesa?", "탁자 옮기는 것 좀 도와줄래?"],
