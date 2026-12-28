@@ -126,7 +126,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["szél", "바람", "Erős szél fúj.", "바람이 세게 분다."],
   ["felhő", "구름", "Sok felhő van az égen.", "하늘에 구름이 많다."],
   ["vihar", "폭풍", "Este vihar lesz.", "저녁에 폭풍이 올 거다."],
-  ["fok", "도 (온도)", "Ma harminc fok van.", "오늘 30도다."],
+  ["fok", "도 (온도); 계단 한 칸", "Ma harminc fok van.", "오늘 30도다."],
   ["tavasz", "봄", "Tavasszal minden virágzik.", "봄에는 모든 게 꽃 핀다."],
   ["nyár", "여름", "Nyáron a Balatonra megyünk.", "여름엔 발라톤에 간다."],
   ["ősz", "가을; (머리가) 하얗게 센", "Ősszel hullanak a levelek.", "가을엔 나뭇잎이 떨어진다."],

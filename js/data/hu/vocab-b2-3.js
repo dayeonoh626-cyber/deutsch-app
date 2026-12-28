@@ -281,7 +281,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   // 음식·요리(심화)
   ["gasztronómia", "미식, 요리 문화", "Budapest gasztronómiája az utóbbi években sokat fejlődött.", "부다페스트의 미식 문화는 최근 몇 년간 크게 발전했다."],
   ["ínyenc", "미식가", "Ínyenceknek kötelező ez az étterem.", "미식가라면 이 식당은 꼭 가 봐야 한다."],
-  ["fogás", "(코스의) 요리, 접시", "A vacsora öt fogásból állt.", "저녁 식사는 다섯 코스였다."],
+  ["fogás", "(코스의) 요리, 접시; 잡은 것", "A vacsora öt fogásból állt.", "저녁 식사는 다섯 코스였다."],
   ["ízesít", "간하다, 양념하다", "Sóval és borssal ízesítsd ízlés szerint!", "입맛에 맞게 소금과 후추로 간을 해!"],
   ["fűszerez", "향신료를 넣다", "Ezt a levest kicsit erősebben is fűszerezhetnéd.", "이 수프는 향신료를 좀 더 넣어도 되겠다."],
   ["pirít", "볶다, 굽다(노릇하게)", "A hagymát üvegesre pirítjuk.", "양파를 투명해질 때까지 볶는다."],
