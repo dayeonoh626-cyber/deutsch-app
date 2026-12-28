@@ -303,7 +303,7 @@
   ["das Wertpapier", "유가증권", "Er hat sein Erspartes in Wertpapiere gesteckt.", "그는 저축한 돈을 증권에 넣었다."],
   ["die Anleihe", "채권", "Staatsanleihen gelten als relativ sicher.", "국채는 비교적 안전하다고 여겨진다."],
   ["der Fonds", "펀드", "Der Fonds investiert vor allem in Asien.", "그 펀드는 주로 아시아에 투자한다."],
-  ["das Depot", "증권 계좌", "Ein Depot kann man heute online in zehn Minuten eröffnen.", "요즘은 증권 계좌를 온라인으로 10분이면 만든다."],
+  ["das Depot", "보관소, 수장고; 증권 계좌", "Ein Depot kann man heute online in zehn Minuten eröffnen.", "요즘은 증권 계좌를 온라인으로 10분이면 만든다."],
   ["das Portfolio", "포트폴리오", "Ein breit gestreutes Portfolio senkt das Risiko.", "넓게 분산된 포트폴리오는 위험을 줄인다."],
   ["streuen", "분산하다; 뿌리다", "Man sollte sein Risiko streuen.", "위험은 분산해야 한다."],
   ["spekulieren", "투기하다; 추측하다", "Er hat mit Rohstoffen spekuliert und viel verloren.", "그는 원자재에 투기했다가 많이 잃었다."],

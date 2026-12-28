@@ -167,7 +167,7 @@ VOCAB_MORE.A2 = (VOCAB_MORE.A2 || []).concat([
   ["la boda", "결혼식", "La boda es en un pueblo.", "결혼식은 시골 마을에서 해요."],
   ["el cariño", "애정; 자기(호칭)", "Le tengo mucho cariño.", "나는 그를 아주 아껴요."],
   ["la amistad", "우정", "Nuestra amistad es muy importante.", "우리 우정은 아주 소중해요."],
-  ["el conocido", "아는 사람, 지인", "No es amigo, es un conocido.", "친구가 아니라 아는 사람이에요."],
+  ["el conocido", "아는 사람, 지인; 유명한", "No es amigo, es un conocido.", "친구가 아니라 아는 사람이에요."],
   ["conocerse", "서로 알게 되다", "Nos conocimos en la universidad.", "우리는 대학에서 만났어요."],
   ["llevarse bien", "사이좋게 지내다", "Me llevo bien con mi hermana.", "나는 언니와 사이가 좋아요."],
   ["llevarse mal", "사이가 나쁘다", "Se llevan mal desde niños.", "그들은 어릴 때부터 사이가 나빠요."],

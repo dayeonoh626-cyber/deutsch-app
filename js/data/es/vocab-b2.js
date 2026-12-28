@@ -355,7 +355,7 @@ VOCAB_MORE.B2 = (VOCAB_MORE.B2 || []).concat([
   ["la autonomía", "자치; 자치주", "Cada autonomía gestiona su sanidad.", "자치주마다 보건 의료를 운영해요."],
   ["la comunidad autónoma", "자치주", "España tiene diecisiete comunidades autónomas.", "스페인에는 17개 자치주가 있어요."],
   ["autonómico", "자치주의", "Las elecciones autonómicas serán en mayo.", "자치주 선거는 5월이에요."],
-  ["el Estado", "국가", "El Estado debe garantizar el acceso a la vivienda.", "국가는 주거권을 보장해야 해요."],
+  ["el Estado", "국가; 상태", "El Estado debe garantizar el acceso a la vivienda.", "국가는 주거권을 보장해야 해요."],
   ["la monarquía parlamentaria", "의회 군주제", "España es una monarquía parlamentaria.", "스페인은 의회 군주제 국가예요."],
   ["la Corona", "왕실", "La Corona tiene un papel sobre todo simbólico.", "왕실은 주로 상징적인 역할을 해요."],
   ["la república", "공화국; 공화제", "Algunos partidos defienden la república.", "일부 정당은 공화제를 지지해요."],

@@ -2217,11 +2217,6 @@ html[lang] body :is(.gd-x, .gd-o) { direction: ltr; text-align: left; } .gd-t { 
 .pv-ex { width: 100%; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; text-wrap: balance; } .pv-ex small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2); }
 .pv-ans { margin-top: 8px; font-size: 18px; font-weight: 700; }
 /* 나만의 기억법 */
-.memo { margin: 10px 0; display: flex; justify-content: center; }
-.memo-b { max-width: 100%; padding: 7px 14px; border-radius: 999px; border: 1px dashed var(--line); background: none; color: var(--muted); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
-.memo.has .memo-b { border-style: solid; border-radius: 14px; color: var(--ink); background: var(--bg-soft); }
-.memo-in { width: 100%; font-size: 16px; }
-.dict-entry .memo { justify-content: flex-start; margin: 6px 0; }
 .menu-card.wide > .emo { flex-shrink: 0; }
 body.kb-typing.kb-open .q-card { padding-top: 16px; padding-bottom: 16px; min-height: 0; }
 /* 단어장: 읽는 법이 낱말 중간에서 끊기지 않게 통째로 다음 줄로 */
@@ -2233,3 +2228,7 @@ body.kb-typing.kb-open .q-card { padding-top: 16px; padding-bottom: 16px; min-he
 .find-box input:focus { outline: none; border-color: var(--ink); }
 .find-none { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 0; }
 .find-box input::-webkit-search-cancel-button { filter: grayscale(1); opacity: .55; }
+/* ✏️ 필기 노트 버튼: 태블릿 크기의 터치 화면에서만 */
+#noteBtn { display: none; border: 0; background: none; }
+@media (min-width: 700px) and (min-height: 600px) and (any-pointer: coarse) { #noteBtn { display: grid; } }
+.framed #noteBtn { display: none; }

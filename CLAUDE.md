@@ -61,7 +61,7 @@ js/lemma.js                 word form in a sentence → dictionary form (de fr e
 js/categories.js            WORD_CATS topics {id,name,ex,re,pre} and catsOf(w)
 js/games-quick.js           short word games for every language (pair, ox, line); best scores in S.quick
 js/reels.js                 feed default screen: real YouTube Shorts (official youtube-nocookie embed) + 💬 learning sheet
-js/data/c2/                 C2 level (2026-12-26): core.js = talk + reading skeletons (core2–13 = later talk sets with <lang>2–13.js, read2–13 = later readings with <lang>r2–r13.js, <lang>g2–g4.js = more grammar), <lang>.js = grammar (NATIVE_GRAM, 5th field C2) + C2_TALK + C2_READ. Words: <lang>/vocab-c2-N.js. Before adding words to any lower level check they are not already in C2 (ids would shift)
+js/data/c2/                 C2 level (2026-12-26): core.js = talk + reading skeletons (core2–14 = later talk sets with <lang>2–14.js, read2–13 = later readings with <lang>r2–r13.js, <lang>g2–g4.js = more grammar), <lang>.js = grammar (NATIVE_GRAM, 5th field C2) + C2_TALK + C2_READ. Words: <lang>/vocab-c2-N.js. Before adding words to any lower level check they are not already in C2 (ids would shift)
 js/data/life/, native/, c1talk/   shared conversation skeletons (core.js) + one file per main language
                             life/core2.js + life/<lang>2.js = second set (ids y-…), core3.js + <lang>3.js = third (z-…), core4.js + <lang>4.js = fourth (w-…), core5.js (v-…), core6.js (u-…, C1), core7.js (t-…, A2·B1), core8.js (s-…, B2·C1), core9.js (s-…, A1·A2), core10.js (q-…, A2–B2), core11.js (p-…, C1), core12.js (o-…, A1·C1), core13.js (n-…, A2·B1), core14.js (m-…, A1·B1·B2), core15.js (l-…, A1·A2·B1·B2), core16.js (k-…, A1·C1), core17.js (j-…, A2·B1·B2), core18.js (i-…, A1·A2·B1·C1), core19.js (h-…, A1–B2), core20.js (g-…, A1–B2), core21.js (e-…, A1–B2), core22.js (b-…, A1·A2·C1), core24.js (c-…, A1–B2), core25.js (d-…, A1–B2), core26.js (a-…, A1–B2), core27.js (aa-…, A1·A2·C1), core28.js (ab-…, A1·B1·C1), core29.js (ac-…, A2·B1·B2), core30.js (ad-…, A1·A2·B1·C1), core31.js (ae-…, A1·A2·B2; next set af-…), core23.js (f-…, A1–B2; a new letter must also be added to the Arabic hush list in js/speech.js); ggplus/<lang>.js, more-<lang>.js = extra grammar questions (format in ggplus/core.js)
 js/data/gramx/<lang>.js      more grammar lessons (NATIVE_GRAM format, 5th field = level); <lang>-basic.js = A1/A2, <lang>-mid.js = B1/B2; ggplus/c2-<lang>.js = extra C2 questions (c2b-<lang>.js = second set)
@@ -108,9 +108,13 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 - Claude can't listen to audio, only measure it. Say so honestly.
 
 ## Review, mistakes, listening (js/app.js)
-- `S.srs[id] = dueDay*10 + stage`: 1/2/3 = recheck after 3/7/16 days, `GRAD` = done, 0 = daily until it leaves `S.wrong`. At most 60 a day (`S.dueCnt = day*1000 + n`). Keep these as single numbers: sync keeps the larger one.
+- `S.srs[id] = dueDay*10 + stage`: 1/2/3 = recheck after 3/7/16 days, `GRAD` = done, 0 = daily until it leaves `S.wrong`. At most 200 a day (`S.dueCnt = day*1000 + n`). Keep these as single numbers: sync keeps the larger one.
 - Review, the lesson's review step and 오답노트 use typed questions (`typeQuestion`, one-letter slip = one more try).
-- Lesson review = 20–30 words (`reviewFill`; user, 2026-12-27). `runQuiz({redo: []})`: wrong answers come back at the end until right; score and `srsMark` use the first answer only; the queue is saved in `D.pos.review.redo`.
+- Review is ONE list of 50 words (user, 2026-12-28: no split into "어려운 단어" / "복습", lots of repetition): home card → `dueQuiz` / `reviewWords` (wrong → due → fresh → known; resumable via `mallang-rev-<lang>`), lesson review → `reviewFill`.
+- `runQuiz({redo: [], rep: 3})`: a wrong word comes back after 3, then 8, then 8 more questions until recalled 3 times (every other time without the example); score and `srsMark` use the first answer only; the queue is saved as `[id, left]`.
+- No "나만의 기억법" / mnemonic box (user hated it). Memory features must be real retrieval practice, no time-of-day conditions.
+- `keepKeyboard` in js/app.js: ★ / 🔖 / 🔊 / 힌트 taps must never close the keyboard; add new such buttons to its `SOFT` list.
+- Tablet note = `note.html`: the app in an iframe on the left, a blank Apple Pencil canvas on the right (nothing is saved). Button `#noteBtn` shows only on touch screens ≥700px.
 - A wrong word question shows `renderCopy` (write the word once while seeing it, or skip) in every non-quiet `runQuiz` (user, 2026-12-27).
 - `S.mist` = 내 실수 노트 (`#/mist`): saved from AI corrections in 작문 and chat, fixed again after 3 and 7 days, up to 5 in each lesson's 작문. `n: 9` = deleted by the user (keep the key, or sync brings it back).
 - `findBox` / `findBind(items, text, row)` = 찾기 field above the 회화 and 읽기 lists (30+ items); searches every level.

@@ -79,8 +79,8 @@
     if (h[0] === "daily") return "오늘의 레슨 · " + (DAILY_T[h[1]] || "");
     if (h[0] === "vocab" && h[1] === "sent") return "예문 쓰기 · " + (h[2] === "mine" ? "내 단어장" : (h[2] || "").replace("FUN", "전체"));
     if (h[0] === "vocab" && h[1] === "trace") return "단어장 · 따라 쓰기";
-    if (h[0] === "vocab" && h[1] === "due") return "오늘 복습";
-    if (h[0] === "vocab" && h[1] === "hard") return "어려운 단어";
+    if (h[0] === "vocab" && h[1] === "due") return "단어 복습";
+    if (h[0] === "vocab" && h[1] === "hard") return "단어 복습";
     if (h[0] === "vocab") return "단어 테스트 · " + (/^cat-/.test(h[2] || "") ? "주제별" : (h[2] || "").replace("all", "전체").replace("FUN", "전체"));
     if (h[0] === "grammar") return "문법 · " + (G ? G.title : "연습");
     if (h[0] === "hear") return "듣기";
@@ -312,6 +312,16 @@
     if (!Speech.ttsSupported) return toast("이 브라우저는 음성 읽기를 지원하지 않아요.");
     Speech.speak(b.dataset.say, { btn: b, rate: b.dataset.rate ? +b.dataset.rate : undefined, lang: b.dataset.lang });
   });
+
+  // 쓰는 중에 별표·저장·소리·힌트를 눌러도 키보드가 내려가지 않게: 칸의 초점을 뺏지 않고, 그래도 빠졌으면 바로 돌려줘요
+  (function keepKeyboard() {
+    const SOFT = "[data-star],[data-keep],[data-say],.tq-h,.wr-hb,.kw", isIn = (x) => !!x && /^(INPUT|TEXTAREA)$/.test(x.tagName) && !x.readOnly && !x.disabled;
+    let was = null;
+    const down = (e) => { was = e.target.closest && e.target.closest(SOFT) && isIn(document.activeElement) ? document.activeElement : null; };
+    document.addEventListener("touchstart", down, { capture: true, passive: true });
+    document.addEventListener("mousedown", (e) => { if (!was) down(e); if (was && e.target.closest(SOFT)) e.preventDefault(); }, true);
+    document.addEventListener("click", (e) => { const i = was; was = null; if (i && e.target.closest(SOFT) && document.activeElement !== i && document.body.contains(i) && isIn(i)) i.focus({ preventScroll: true }); }, true);
+  })();
 
   // 모든 [data-star] 버튼 → 단어 저장/해제
   document.addEventListener("click", (e) => {
@@ -685,7 +695,7 @@
         if (parts[1] === "final") return levelFinal(parts[2]);
         if (parts[1] === "wrong") return wrongNote();
         if (parts[1] === "due") return dueQuiz();
-        if (parts[1] === "hard") return hardQuiz();
+        if (parts[1] === "hard") return dueQuiz();
         if (parts[1] === "saved") return savedWords();
         if (parts[1] === "list") return wordList(parts[2]);
         if (parts[1] === "trace") return dictTrace();
@@ -749,7 +759,7 @@
     { id: "talk", emo: "💬", t: "회화", min: 12, c: "#2FB57C" },
     { id: "write", emo: "✏️", t: "작문", min: 15, c: "#C4532F" },
     { id: "listen", emo: "🎧", t: "듣기", min: 6, c: "#3A8DFF" },
-    { id: "review", emo: "🔁", t: "복습", min: 8, c: "#E2559C" },
+    { id: "review", emo: "🔁", t: "복습", min: 15, c: "#E2559C" },
   ].filter((st) => st.id !== "listen" || !Speech.mute).map((st) => (LIGHT ? { ...st, min: Math.ceil(st.min / 2) } : st));
   const courseLevels = () => LEVELS.filter((l) => (VOCAB[l] || []).length);
   const lessonsIn = (lv) => Math.ceil((VOCAB[lv] || []).length / WPL);
@@ -792,7 +802,7 @@
     if (!S.lesson || S.lesson.lv !== C.lv || S.lesson.k !== k) {
       const P = lessonPlan(C.lv, Math.min(k, lessonsIn(C.lv) - 1));
       const mine = new Set(P.words);
-      const wrongIds = shuffle(Object.keys(S.wrong)).filter((id) => wordById(id) && !mine.has(id)).slice(0, 8);
+      const wrongIds = hardWords(25, P.words).filter((w) => S.wrong[w.id]).map((w) => w.id);
       const taken = new Set([...mine, ...wrongIds]);
       // 간격 반복: 1·2·4·7·14·30 레슨 전에 배운 단어를 다시 꺼내요 (가까운 레슨일수록 많이)
       const spaced = [];
@@ -805,23 +815,23 @@
         pool.sort((a, b) => (S.vocab.known[a.id] ? 1 : 0) - (S.vocab.known[b.id] ? 1 : 0));
         shuffle(pool.slice(0, n * 2)).slice(0, n).forEach((w) => { spaced.push(w.id); taken.add(w.id); });
       });
-      const due = dueWords().filter((w) => !taken.has(w.id)).slice(0, 10).map((w) => w.id);
-      S.lesson = { ...P, k, review: reviewFill([...wrongIds, ...due, ...spaced], C.lv, k, P.words), rv: 1, done: {}, pos: {} };
+      const due = dueWords().filter((w) => !taken.has(w.id)).slice(0, 15).map((w) => w.id);
+      S.lesson = { ...P, k, review: reviewFill([...wrongIds, ...due, ...spaced], C.lv, k, P.words), rv: 2, done: {}, pos: {} };
       save();
-    } else if (!S.lesson.rv) { // 예전에 만들어 둔 레슨도 복습 수를 맞춰요 (이미 풀고 있으면 그대로)
+    } else if ((S.lesson.rv || 0) < 2) { // 예전에 만들어 둔 레슨도 복습 수를 맞춰요 (이미 풀고 있으면 그대로)
       const D = S.lesson;
       if (!(D.done && D.done.review) && !(D.pos && D.pos.review)) D.review = reviewFill(D.review || [], C.lv, k, D.words);
-      D.rv = 1; save();
+      D.rv = 2; save();
     }
     return S.lesson;
   }
-  // 레슨 복습 단어 20~30개: 앞에 온 것(틀린 것, 복습 날이 된 것) 먼저 → 외운 단어 → 앞 레슨 단어 → 오늘 단어
-  const RV_MIN = 20, RV_MAX = 30;
+  // 레슨 복습 단어 50개: 앞에 온 것(틀린 것, 복습 날이 된 것) 먼저 → 외운 단어 → 앞 레슨 단어 → 오늘 단어
+  const RV_MIN = 50, RV_MAX = 50;
   function reviewFill(ids, lv, k, today) {
     const out = [...new Set(ids)].filter(wordById).slice(0, RV_MAX), has = new Set(out);
     const add = (list, n) => { for (const id of list) { if (out.length >= n) break; if (!has.has(id) && wordById(id)) { has.add(id); out.push(id); } } };
     const mine = new Set(today);
-    if (out.length < 24) add(shuffle(Object.keys(S.vocab.known).filter((id) => !mine.has(id))), 24);
+    if (out.length < RV_MIN) add(shuffle(Object.keys(S.vocab.known).filter((id) => !mine.has(id))), RV_MIN);
     if (out.length < RV_MIN) add(shuffle((VOCAB[lv] || []).slice(0, k * WPL).map((w) => w.id)), RV_MIN);
     if (out.length < RV_MIN) add(shuffle(today), RV_MIN);
     return shuffle(out);
@@ -980,7 +990,7 @@
       const ws = p.ids.map(wordById).filter(Boolean);
       return { ws, start: Math.min(p.i, ws.length), prior: p.res.slice(0, p.i).map(([id, ok, mine]) => ({ q: { word: wordById(id) }, ok, mine })).filter((x) => x.q.word),
         redo: (p.redo || []).slice(),
-        onProgress: (n, res, redo) => { p.i = n; p.res = res.map((x) => x.mine ? [x.q.word.id, x.ok, x.mine] : [x.q.word.id, x.ok]); if (redo) p.redo = redo.map((q) => q.word.id); save(); } };
+        onProgress: (n, res, redo) => { p.i = n; p.res = res.map((x) => x.mine ? [x.q.word.id, x.ok, x.mine] : [x.q.word.id, x.ok]); if (redo) p.redo = redo.filter((x) => x.q.word).map((x) => [x.q.word.id, x.left]); save(); } };
     };
     if (["grammar", "talk", "write", "listen"].includes(step) && warmUp(step, D)) return;
     if (step === "listen") {
@@ -1004,7 +1014,7 @@
       if (rw.length < 4) { stepMark("review"); return (location.hash = nextStepHref()); }
       const R = resume("review", rw);
       const qs = R.ws.map((w) => vocabQuestion(w, "type", VOCAB[w.level] || ALL_WORDS));
-      return runQuiz({ questions: qs, start: R.start, prior: R.prior, onProgress: R.onProgress, redo: R.redo.map((id) => qs.find((q) => q.word.id === id)).filter(Boolean), backHref: "#/", xpPer: 10, onDone: (r) => { delete D.pos.review; finish("review", "복습")(r); } });
+      return runQuiz({ questions: qs, start: R.start, prior: R.prior.map((x) => ({ ...x, q: qs.find((q) => q.word === x.q.word) || x.q })), onProgress: R.onProgress, redo: R.redo.map((x) => ({ q: qs.find((q) => q.word.id === (Array.isArray(x) ? x[0] : x)), left: Array.isArray(x) ? x[1] : 1 })).filter((x) => x.q), backHref: "#/", xpPer: 10, onDone: (r) => { delete D.pos.review; finish("review", "복습")(r); } });
     }
     if (step === "grammar" && D.gid && D.gIntro !== D.gid) {
       // 퀴즈 전에 그 문법을 한 장으로 짧게 보여 줘요
@@ -1093,6 +1103,8 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     draw();
   }
 
+  // 회화 따라 쓰기: 핵심 단어(소리와 함께) → 대사
+  const kwCopy = (g) => (g.keywords || []).map(([de, ko]) => ({ de: String(de).split(/\s+\/\s+/)[0].replace(/…|\.\.\./g, " ").replace(/\s+/g, " ").trim(), ko: ko || "", tag: "🔑 핵심 단어" })).filter((x) => x.de);
   // 레슨 회화: 대화 보고 듣기 → 내 대사 따라 쓰기
   function lessonTalk(D) {
     const s = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]);
@@ -1125,11 +1137,11 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
           ${rdT(l.de)}<div class="tr">${esc(l.ko)}</div>
           ${l.me ? lineAlts(l.de) : ""}
         </div>`).join("")}</div>
-      <button class="btn btn-block" id="toCopy" style="margin-top:10px">✍️ 모든 대사 따라 쓰기 →</button>`;
+      <button class="btn btn-block" id="toCopy" style="margin-top:10px">✍️ 단어와 대사 따라 쓰기 →</button>`;
     $("#playAll").onclick = () => playLines(lines, $("#dlg"), $("#playAll"));
     $("#toCopy").onclick = () => {
       Speech.stop();
-      const items = [];
+      const items = kwCopy(g);
       lines.forEach((l, i) => { const c = { ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }; items.push({ de: l.de, tag: l.me ? "🙋 내 대사" : s.emoji + " 상대방", ko: l.ko || "", k: l.ko, ...c }); if (l.me) altCopyItems(l.de).forEach((it) => items.push({ ...it, ...c })); });
       copyRunner({ items, title: `✍️ ${multi ? tag + " · " : ""}모든 대사 따라 쓰기`, exitHref: "#/", doneLabel: last ? "회화 끝 →" : "회화 2로 →", start: D.pos.talk || 0, onIndex: (k) => { D.pos.talk = k; save(); },
         onDone: () => {
@@ -1547,6 +1559,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       setTimeout(() => { location.hash = "#/"; }, 170);
     }, { passive: true });
   })();
+  // ✏️ 태블릿 필기 노트: 왼쪽 앱(이 화면을 틀 안에서 다시 열어요) + 오른쪽 빈 종이 → note.html
+  (() => { const b = $("#noteBtn"); if (b) b.onclick = () => { Speech.stop(); location.href = "note.html" + location.hash; }; if (window !== window.top) document.documentElement.classList.add("framed"); })();
   /* 채팅 입력 중: 화면 전체가 밀려 올라가지 않게, 키보드 위 공간에 대화창만 딱 맞춰요
      → 타이핑하면서 상대가 보낸 말을 계속 볼 수 있어요 */
   (function chatKeyboard() {
@@ -1889,7 +1903,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       const w = d.w;
       return `<div class="dict-entry">
         <div class="dict-head">${sayBtn(w.de)}<div class="dict-word">${headword(w.de)}${rd(w)} ${LIGHT ? "" : `<span class="lv-tag">${lvName(w.level)}</span>`}${S.vocab.known[w.id] ? " <span class='done-badge'>✓</span>" : ""}</div><button class="trace-btn" data-trace="${w.id}" aria-label="따라 쓰기" title="따라 쓰기">${TRACE_ICO}</button>${starBtn(w)}</div>
-        <div class="dict-ko">${esc(w.ko)}</div>${memoBox(w, false)}
+        <div class="dict-ko">${esc(w.ko)}</div>
         ${w.ex ? `<div class="dict-ex"><button class="mini-btn ex-say" data-say="${esc(w.ex)}" aria-label="예문 듣기">${ICON.speaker}</button> <span class="de">${esc(w.ex)}</span>${keepBtn(w.ex, w.exKo, "단어 예문")}${rdT(w.ex)}<div class="ko">${esc(w.exKo || "")}${tone(w.ex, w.exKo)}</div></div>` : ""}
       </div>`;
     };
@@ -1955,7 +1969,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
 
   /* 🔁 복습: S.srs[단어] = 다음 날(1970년부터의 날 수)*10 + 단계. 숫자 하나라 두 기기를 합칠 때 더 나중 것이 남아요.
      단계 1·2·3 = 맞힌 단어를 3·7·16일 뒤에 다시 확인, 4 = 졸업, 0 = 틀려서 매일 복습(오답이 다 지워지면 1로) */
-  const SRS_GAP = [1, 3, 7, 16], GRAD = 999994, DUE_MAX = 60, DUE_N = 20;
+  const SRS_GAP = [1, 3, 7, 16], GRAD = 999994, DUE_MAX = 200, DUE_N = 50;
   const dayNo = () => Math.round(Date.parse(dayStr() + "T00:00:00Z") / 864e5);
   function srsAll() {
     if (!S.srs) { // 처음 한 번: 이미 외운 단어는 2주에 나눠서, 틀린 단어는 오늘
@@ -1972,7 +1986,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   }
   const srsGet = (id) => { const v = srsAll()[id]; return v == null ? null : S.wrong[id] && v % 10 ? [0, 0] : [Math.floor(v / 10), v % 10]; };
   const dueDone = () => (Math.floor((S.dueCnt || 0) / 1000) === dayNo() ? S.dueCnt % 1000 : 0); // 날*1000 + 오늘 복습한 수: 동기화해도 어제 수와 섞이지 않아요
-  // 오늘 복습할 단어: 틀린 단어 먼저, 그다음 밀린 순서. 하루 60개까지
+  // 오늘 복습할 단어: 틀린 단어 먼저, 그다음 밀린 순서. 하루 200개까지
   function dueWords() {
     const t = dayNo();
     return Object.keys(srsAll()).map((id) => [id, srsGet(id)]).filter(([id, [d, st]]) => d <= t && st < 4 && wordById(id))
@@ -1990,14 +2004,36 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     else to(SRS_GAP[g[1] + 1], g[1] + 1);
   }
   const gradN = () => Object.values(srsAll()).filter((v) => v === GRAD).length;
+  /* 단어 복습 50개를 한 번에: 많이 틀린 것 → 복습 날이 된 것 → 요즘 배운 것 → 외운 것. 방금 본 것은 뒤로.
+     풀다 나가면 이어서 (REVK, 이 기기에만) */
+  const REVK = "mallang-rev-" + L.code;
+  const revGet = () => { try { const o = JSON.parse(localStorage.getItem(REVK) || "null"); return o && Array.isArray(o.ids) && dayNo() - o.d < 3 ? o : null; } catch (e) { return null; } };
+  function reviewWords(n = DUE_N) {
+    const H = S.hardAt || {}, t = nowMin(), out = [], has = new Set();
+    const rest = (id) => (H[id] && t - H[id] < 20 ? 1 : 0);
+    const add = (ids) => ids.forEach((id) => { if (!has.has(id) && wordById(id)) { has.add(id); out.push(id); } });
+    add(hardWords(n).map((w) => w.id).filter((id) => S.wrong[id]));
+    add(dueWords().map((w) => w.id));
+    add(shuffle([...new Set(freshIds())]));
+    add(shuffle(Object.keys(S.vocab.known)));
+    return out.map((id, k) => [id, k]).sort((a, b) => rest(a[0]) - rest(b[0]) || a[1] - b[1]).slice(0, n).map(([id]) => wordById(id));
+  }
   function dueQuiz() {
-    const ws = shuffle(dueWords().slice(0, DUE_N));
-    if (!ws.length) return (location.hash = "#/");
-    runQuiz({ questions: ws.map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS)), redo: [], backHref: "#/", xpPer: 10,
-      onDone: (r) => { const n = dueWords().length; quizResult({ r, title: "오늘 복습", review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: n ? "#/vocab/due" : "#/vocab", againLabel: n ? `${Math.min(n, DUE_N)}개 더` : "단어", back: "#/", backLabel: "홈으로" }); } });
+    let p = revGet();
+    if (!p) {
+      const ws = shuffle(reviewWords());
+      if (!ws.length) return (location.hash = "#/");
+      p = { d: dayNo(), ids: ws.map((w) => w.id), i: 0, res: [], redo: [] };
+      hardSeen(ws);
+    }
+    const ws = p.ids.map(wordById).filter(Boolean), qs = hardQs(ws), of = (id) => qs.find((q) => q.word.id === id);
+    runQuiz({ questions: qs, start: Math.min(p.i, qs.length), prior: p.res.map(([id, ok, mine]) => ({ q: of(id), ok, mine })).filter((x) => x.q), redo: p.redo.map(([id, left]) => ({ q: of(id), left })).filter((x) => x.q),
+      backHref: "#/", xpPer: 10,
+      onProgress: (n, res, redo) => localStorage.setItem(REVK, JSON.stringify({ d: dayNo(), ids: ws.map((w) => w.id), i: n, res: res.map((x) => [x.q.word.id, x.ok, x.mine || ""]), redo: redo.map((x) => [x.q.word.id, x.left]) })),
+      onDone: (r) => { localStorage.removeItem(REVK); quizResult({ r, title: "단어 복습", review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: "#/vocab/due", againLabel: `${reviewWords().length}개 더`, back: "#/", backLabel: "홈으로" }); } });
   }
   /* 🔁 어려운 단어: 많이 틀린 것부터, 방금 본 것은 뒤로. 모자라면 요즘 배운 새 단어로 채워요.
-     홈 카드(언제나), 레슨 단어 퀴즈(5개 섞기), 문법·회화·작문·듣기 단계 앞(3개)에 나와요.
+     단어 복습의 맨 앞, 레슨 단어 퀴즈(5개 섞기), 문법·회화·작문·듣기 단계 앞(3개)에 나와요.
      S.fresh[날] = "id,id" (최근 3일), S.hardAt[id] = 마지막으로 낸 때(분) */
   const nowMin = () => Math.floor(Date.now() / 6e4);
   function freshAdd(ids) {
@@ -2017,13 +2053,6 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   }
   function hardSeen(ws) { S.hardAt = S.hardAt || {}; ws.forEach((w) => (S.hardAt[w.id] = nowMin())); save(); }
   const hardQs = (ws) => ws.map((w) => vocabQuestion(w, "type", (VOCAB[w.level] || []).length >= 4 ? VOCAB[w.level] : ALL_WORDS));
-  function hardQuiz() {
-    const ws = hardWords(10);
-    if (!ws.length) return (location.hash = "#/");
-    hardSeen(ws);
-    runQuiz({ questions: hardQs(ws), redo: [], backHref: "#/", xpPer: 10,
-      onDone: (r) => quizResult({ r, title: "어려운 단어", review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: "#/vocab/hard", againLabel: "10개 더", back: "#/", backLabel: "홈으로" }) });
-  }
   // 레슨 단계 앞에 3개: 틀린 단어가 있을 때만, 단계마다 한 번
   function warmUp(step, D) {
     D.warm = D.warm || {};
@@ -2032,28 +2061,13 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (!ws.length) return false;
     const go = () => { D.warm[step] = true; save(); route(); };
     hardSeen(ws);
-    runQuiz({ questions: hardQs(ws).map((q) => ({ ...q, label: "어려운 단어" })), redo: [], backHref: "#/", xpPer: 10, endLabel: "계속하기", skip: { label: "건너뛰기", onSkip: go }, onDone: go });
+    runQuiz({ questions: hardQs(ws).map((q) => ({ ...q, label: "단어 복습" })), redo: [], rep: 1, backHref: "#/", xpPer: 10, endLabel: "계속하기", skip: { label: "건너뛰기", onSkip: go }, onDone: go });
     return true;
   }
-  const dueRow = (href, ico, t, n) => `<a class="due" href="${href}"><span class="due-i">${ico}</span><span class="due-t"><b>${t}</b><small>${n}개</small></span><span class="due-go">시작</span></a>`;
-  const dueCard = () => { const n = dueWords().length, m = mistDue().length, f = hardWords(10).length; return n || m || f ? `<div class="dues">${f ? dueRow("#/vocab/hard", "🔁", "어려운 단어", f) : ""}${n ? dueRow("#/vocab/due", STEP_ICO.review, "오늘 복습", n) : ""}${m ? dueRow("#/mist/fix", STEP_ICO.write, "실수 고치기", m) : ""}</div>` : ""; };
+  const dueRow = (href, ico, t, n, go = "시작") => `<a class="due" href="${href}"><span class="due-i">${ico}</span><span class="due-t"><b>${t}</b><small>${n}개</small></span><span class="due-go">${go}</span></a>`;
+  const dueCard = () => { const p = revGet(), n = p ? p.ids.length - p.i + p.redo.length : reviewWords().length, m = mistDue().length; return n || m ? `<div class="dues">${n ? dueRow("#/vocab/due", STEP_ICO.review, "단어 복습", n, p ? "이어서" : "시작") : ""}${m ? dueRow("#/mist/fix", STEP_ICO.write, "실수 고치기", m) : ""}</div>` : ""; };
 
   /* ✍️ 직접 쓰기: 한 글자만 다르면 한 번 더 */
-  /* 💡 나만의 기억법: 단어마다 한 줄 (S.memo). 틀린 단어를 다시 쓸 때 적고, 힌트와 단어장에서 보여요 */
-  const memoOf = (w) => (S.memo && S.memo[w.id]) || "";
-  const memoBox = (w, add = true) => { const m = memoOf(w); return m || add ? `<div class="memo${m ? " has" : ""}" data-memo="${w.id}"><button type="button" class="memo-b">💡 <span>${m ? esc(m) : "나만의 기억법"}</span></button></div>` : ""; };
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest(".memo-b"); if (!b) return;
-    e.stopPropagation();
-    const box = b.parentNode, id = box.dataset.memo, w = wordById(id); if (!w) return;
-    box.innerHTML = `<input class="input memo-in" maxlength="80" enterkeyhint="done" autocomplete="off" placeholder="비슷한 소리 · 떠오르는 장면" aria-label="나만의 기억법">`;
-    const inp = box.firstChild; inp.value = memoOf(w); inp.focus();
-    let shut = false;
-    const end = () => { if (shut) return; shut = true; const v = inp.value.trim(); S.memo = S.memo || {}; if (v || S.memo[id]) S.memo[id] = v; save(); box.outerHTML = memoBox(w); };
-    inp.onblur = end;
-    inp.onkeydown = (k) => { k.stopPropagation(); if (k.key === "Enter" && !k.isComposing) { k.preventDefault(); end(); } };
-  });
-
   const wordForms = (w) => {
     const c = String(w.de).replace(/\s*[(（][^)）]*[)）]\s*/g, " ").replace(/,\s*-\p{L}+/gu, "").trim();
     return [c, ...c.split(/\s*\/\s*/)].map((x) => x.trim()).filter(Boolean);
@@ -2075,8 +2089,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     const cut = hit && w.ex.length > hit.length + 2 && w.ex.toLowerCase().split(hit.toLowerCase()).length === 2;
     const b0 = wordForms(w)[0].replace(DICT_ART, "");
     const tip = w.py && w.py !== w.de ? w.py : `${[...b0][0]}${" ·".repeat(Math.min(11, Math.max(0, [...b0].length - 1)))}`;
-    return { kind: "input", word: w, label: "직접 써 보세요", answers: [w.de.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").trim()], reading: w.py || null, sayAfter: w.de,
-      prompt: `<div class="q-word sm">${esc(w.ko)}</div>${cut ? `<div class="tq-ex" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(w.ex.slice(0, at))}<i></i>${esc(w.ex.slice(at + hit.length))}</div><div class="tq-ko">${esc(w.exKo)}</div>` : ""}<button type="button" class="wr-hb tq-h" data-tip="${esc(memoOf(w) ? `💡 ${memoOf(w)}` : tip)}">힌트</button>`,
+    const hintB = `<button type="button" class="wr-hb tq-h" data-tip="${esc(tip)}">힌트</button>`;
+    return { kind: "input", word: w, bare: `<div class="q-word sm">${esc(w.ko)}</div>${hintB}`, label: "직접 써 보세요", answers: [w.de.replace(/\s*[(（][^)）]*[)）]\s*/g, " ").trim()], reading: w.py || null, sayAfter: w.de,
+      prompt: `<div class="q-word sm">${esc(w.ko)}</div>${cut ? `<div class="tq-ex" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(w.ex.slice(0, at))}<i></i>${esc(w.ex.slice(at + hit.length))}</div><div class="tq-ko">${esc(w.exKo)}</div>` : ""}${hintB}`,
       judge: (text) => { // true / false / "한 번 더" 안내
         const n = Speech.normalize(text), py = w.py ? latin(w.py) : "";
         if (forms.some((f) => Speech.normalize(f) === n) || (py && latin(text) === py && !/[^\x00-\u024f\u1e00-\u1eff\u0300-\u036f\u02be\u02bf\s'’-]/.test(text))) return true;
@@ -2324,7 +2339,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   const HINT_NO = { ht: ["li", "te"], da: ["haven"], sv: ["heter"], cy: ["llawn"], et: ["kuuse"], fi: ["lähdet"], ca: ["quant"], he: ["פה"], is: ["á"], mi: ["kī"], fa: ["در"], ug: ["بۇرۇن"], it: ["tempo"], pt: ["tempo"], ca: ["temps"] };
   /* 아랍어: 모음 부호를 지우고, 앞뒤에 붙은 말(و ال ب ل …, ها هم ون ات …)을 떼며 찾아요. 뜻에 적힌 복수형·현재형도 함께 */
   let AIDX = null;
-  const AR_FIX = { "المساعدة": "مساعدة", "العزف": "عزف", "فالعزف": "عزف", "عجزت": "", "دعوته": "", "الغره": "", "الغرة": "", "التعليمات": "", "مرجعيه": "", "رايك": "راي", "نكرم": "", "خطي": "خط", "نشرته": "نشر", "مرسوم": "رسم", "صوتا": "صوت", "الدوارة": "", "غيرهم": "", "هنيءا": "", "هنيئا": "", "بعبارة": "", "بحزم": "", "المعدلة": "", "يعلمون": "", "راوها": "راي", "تعجبني": "اعجب", "يعجبني": "اعجب", "احزن": "حزن", "بدل": "", "يلفت": "", "موجه": "", "تردد": "", "يلتقطها": "", "يصر": "", "يحسن": "", "درجاتها": "درجة", "درجاته": "درجة", "اصبت": "", "كلامك": "كلام", "ذهني": "", "عشرين": "عشرون", "سلك": "", "سلكا": "", "وحدها": "وحده", "قصة شعري": "", "تطلبين": "", "وسهلا": "", "اجرت": "", "اطول": "طويل", "فاتهم": "اتهم", "فقد": "قد", "اضعت": "", "الالات": "آلة", "صوته": "", "كلامي": "كلام", "بدافع": "", "تفقد": "", "عم": "", "تعلقي": "علق", "أركبها": "", "بخيبة": "", "وهم": "", "فتجري": "", "تجري": "", "يوميات": "", "يعد": "", "طبقات": "", "عرضت": "", "جانبا": "", "سر": "", "معين": "", "لنقل": "", "حسنا": "", "تثبت": "", "الحق": "", "ثوري": "", "لمشاهدة": "", "تنسي": "نسي", "غيري": "", "الفهم": "فهم", "العجلة": "", "احتجت": "احتاج", "اطلت": "", "بقدر": "", "الطلاقة": "", "عني": "", "مرسوما": "", "اللازمة": "", "الدرج": "", "تغطيه": "", "ظاهره": "", "سجل": "", "عجل": "", "بطلاقة": "", "بلغة": "لغة", "الثانية": "ثان", "اهداه": "", "اكبر": "", "لينا": "", "فاننا": "", "فاننى": "", "كلام": "", "خفت": "خاف", "فضلكم": "", "فضلك": "", "اصل": "وصل", "املك": "", "المراة": "امراة", "حاملها": "", "الفني": "فني", "للغرابة": "", "تعد": "", "تسلم": "", "موجهة": "", "اسرني": "", "اسرتني": "", "غير": "", "عاما": "", "تالفا": "", "تالف": "", "المتالفة": "", "قسمت": "", "بالعدل": "", "تقل": "", "سيبلغه": "بلغ", "اسكت": "", "حذرا": "", "رؤيته": "", "رؤيتها": "", "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "", "وقع": "", "العقده": "", "العقدة": "", "مواربه": "", "مواربة": "", "خال": "", "اعد": "", "ضللت": "ضل", "صوت": "", "الصوت": "", "اسرع": "", "اخرج": "خرج", "اجل": "", "ادري": "", "غيره": "", "تطلب": "", "لكنتهم": "", "لكنتي": "", "لكنة": "", "لكنه": "لكن", "اللكنة": "", "اللكنه": "", "الانسان": "", "انسان": "", "يظهر": "", "الامر": "", "مفهومين": "", "بالا": "", "اضحك": "ضحك", "طرق": "", "اخاف": "خاف", "امر": "", "واعدت": "اعاد", "اذن": "", "الحي": "حي", "الية": "", "الام": "", "اهلا": "", "ام": "", "جنيها": "جنيه", "اطرقي": "طرق", "رايك": "راي", "رايكم": "راي", "تشكين": "شكا", "تشكو": "شكا", "اقدم": "", "الغاز": "غاز", "وجدته": "وجد", "اشارك": "شارك", "احدثك": "", "اجمعها": "جمع", "نم": "نام", "املا": "ملا", "املي": "", "للانسان": "", "اوضح": "", "اعداده": "", "اذني": "", "امري": "", "حد": "", "اقاموا": "", "اقيم": "", "سيول": "", "ماما": "", "ارضي": "", "يتبادلن": "" };
+  const AR_FIX = { "اجلها": "", "مخزنا": "", "المساعدة": "مساعدة", "العزف": "عزف", "فالعزف": "عزف", "عجزت": "", "دعوته": "", "الغره": "", "الغرة": "", "التعليمات": "", "مرجعيه": "", "رايك": "راي", "نكرم": "", "خطي": "خط", "نشرته": "نشر", "مرسوم": "رسم", "صوتا": "صوت", "الدوارة": "", "غيرهم": "", "هنيءا": "", "هنيئا": "", "بعبارة": "", "بحزم": "", "المعدلة": "", "يعلمون": "", "راوها": "راي", "تعجبني": "اعجب", "يعجبني": "اعجب", "احزن": "حزن", "بدل": "", "يلفت": "", "موجه": "", "تردد": "", "يلتقطها": "", "يصر": "", "يحسن": "", "درجاتها": "درجة", "درجاته": "درجة", "اصبت": "", "كلامك": "كلام", "ذهني": "", "عشرين": "عشرون", "سلك": "", "سلكا": "", "وحدها": "وحده", "قصة شعري": "", "تطلبين": "", "وسهلا": "", "اجرت": "", "اطول": "طويل", "فاتهم": "اتهم", "فقد": "قد", "اضعت": "", "الالات": "آلة", "صوته": "", "كلامي": "كلام", "بدافع": "", "تفقد": "", "عم": "", "تعلقي": "علق", "أركبها": "", "بخيبة": "", "وهم": "", "فتجري": "", "تجري": "", "يوميات": "", "يعد": "", "طبقات": "", "عرضت": "", "جانبا": "", "سر": "", "معين": "", "لنقل": "", "حسنا": "", "تثبت": "", "الحق": "", "ثوري": "", "لمشاهدة": "", "تنسي": "نسي", "غيري": "", "الفهم": "فهم", "العجلة": "", "احتجت": "احتاج", "اطلت": "", "بقدر": "", "الطلاقة": "", "عني": "", "مرسوما": "", "اللازمة": "", "الدرج": "", "تغطيه": "", "ظاهره": "", "سجل": "", "عجل": "", "بطلاقة": "", "بلغة": "لغة", "الثانية": "ثان", "اهداه": "", "اكبر": "", "لينا": "", "فاننا": "", "فاننى": "", "كلام": "", "خفت": "خاف", "فضلكم": "", "فضلك": "", "اصل": "وصل", "املك": "", "المراة": "امراة", "حاملها": "", "الفني": "فني", "للغرابة": "", "تعد": "", "تسلم": "", "موجهة": "", "اسرني": "", "اسرتني": "", "غير": "", "عاما": "", "تالفا": "", "تالف": "", "المتالفة": "", "قسمت": "", "بالعدل": "", "تقل": "", "سيبلغه": "بلغ", "اسكت": "", "حذرا": "", "رؤيته": "", "رؤيتها": "", "ابي": "اب", "امي": "ام", "وفي": "في", "معي": "مع", "مني": "من", "نفسي": "نفس", "فضحك": "ضحك", "ضحكت": "ضحك", "اردت": "اراد", "كنت": "كان", "كنا": "كان", "تغني": "غني", "كانت": "كان", "نابي": "", "تغير": "تغير", "تحدث": "تحدث", "توقف": "توقف", "العودة": "", "الاولي": "اول", "مرتين": "مرتين", "شعرت": "شعر ب", "شعرنا": "شعر ب", "ظهرت": "", "انا": "انا", "حينا": "حي", "رايي": "", "دونت": "", "وقع": "", "العقده": "", "العقدة": "", "مواربه": "", "مواربة": "", "خال": "", "اعد": "", "ضللت": "ضل", "صوت": "", "الصوت": "", "اسرع": "", "اخرج": "خرج", "اجل": "", "ادري": "", "غيره": "", "تطلب": "", "لكنتهم": "", "لكنتي": "", "لكنة": "", "لكنه": "لكن", "اللكنة": "", "اللكنه": "", "الانسان": "", "انسان": "", "يظهر": "", "الامر": "", "مفهومين": "", "بالا": "", "اضحك": "ضحك", "طرق": "", "اخاف": "خاف", "امر": "", "واعدت": "اعاد", "اذن": "", "الحي": "حي", "الية": "", "الام": "", "اهلا": "", "ام": "", "جنيها": "جنيه", "اطرقي": "طرق", "رايك": "راي", "رايكم": "راي", "تشكين": "شكا", "تشكو": "شكا", "اقدم": "", "الغاز": "غاز", "وجدته": "وجد", "اشارك": "شارك", "احدثك": "", "اجمعها": "جمع", "نم": "نام", "املا": "ملا", "املي": "", "للانسان": "", "اوضح": "", "اعداده": "", "اذني": "", "امري": "", "حد": "", "اقاموا": "", "اقيم": "", "سيول": "", "ماما": "", "ارضي": "", "يتبادلن": "" };
   const arN = (t) => t.replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
   function arWord(tok) {
     if (!AIDX) {
@@ -2387,12 +2402,12 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       "好不好": (a) => /得$/.test(a), "最多": (a, b) => /^的/.test(b),
       "当": (a, b) => /时|^[作着真]/.test(b) || /每$/.test(a),
     },
-    ja: { "ですから": (a, b) => /ない$/.test(a), "上り": (a, b) => /を$/.test(a), "振る": (a, b) => /^[り]?子/.test(b), "のし": (a, b) => /^お/.test(b), "得る": (a, b) => /あり$/.test(a), "何でも": (a, b) => /^ない/.test(b), "降りる": (a) => /[雨雪]が$/.test(a), "足": (a) => /き$/.test(a), "車": (a, b) => /[覧電列水風歯]$/.test(a), "指": (a, b) => /^[すさしせそ]/.test(b), "傷": (a, b) => /^[んむみめ]/.test(b), "上げる": (a) => /差し$/.test(a), "柄": (a, b) => /^(は大き|から削)/.test(b), "そのうち": (a, b) => /^(の|舞台)/.test(b), "通り": (a, b) => /^過ぎ/.test(b) || /[一二三何四五]$/.test(a), "あれ": (a) => /で$/.test(a), "決まる": (a, b) => /^って列/.test(b),
+    ja: { "いたって": (a, b) => /[書聞置引]$/.test(a), "ですから": (a, b) => /[^。、？！\s]$/.test(a), "上り": (a, b) => /を$/.test(a), "振る": (a, b) => /^[り]?子/.test(b), "のし": (a, b) => /^お/.test(b), "得る": (a, b) => /あり$/.test(a), "何でも": (a, b) => /^ない/.test(b), "降りる": (a) => /[雨雪]が$/.test(a), "足": (a) => /き$/.test(a), "車": (a, b) => /[覧電列水風歯]$/.test(a), "指": (a, b) => /^[すさしせそ]/.test(b), "傷": (a, b) => /^[んむみめ]/.test(b), "上げる": (a) => /差し$/.test(a), "柄": (a, b) => /^(は大き|から削)/.test(b), "そのうち": (a, b) => /^(の|舞台)/.test(b), "通り": (a, b) => /^過ぎ/.test(b) || /[一二三何四五]$/.test(a), "あれ": (a) => /で$/.test(a), "決まる": (a, b) => /^って列/.test(b),
       "ないし": (a) => /[らかがさまたなわばれえけせてねべめげじちにみりしき]$/.test(a), "それで": (a, b) => /^[しもは十]/.test(b), "もし": (a, b) => /^な/.test(b) || (/か$/.test(a) && /^れ/.test(b)), "でも": (a) => /一人$/.test(a), "心": (a) => /け$/.test(a), "だって": (a) => !/(^|[。「！？、])$/.test(a), "すると": (a) => !/(^|[。「！？])$/.test(a), "そのため": (a, b) => /^らい/.test(b), "一日": (a) => !/月$/.test(a), "よく": (a) => /気持ち$/.test(a), "刺す": (a, b) => /^しゅう/.test(b), "まだ": (a) => /ま$/.test(a), "上がる": (a) => /[きりみいしちえ仕]$/.test(a), "込む": (a) => /[きりみいしちえ料費代金]$/.test(a),
       "そうです": (a) => /[たいるだなうき]$/.test(a), "通り": (a, b) => /^ま/.test(b) || /[るた]$/.test(a) || /その$/.test(a) && /^(です|だ|！|。)/.test(b), "通る": (a, b) => /その$/.test(a) && /^り/.test(b), "空": (a, b) => /^([いっけ]|の(ケ|ポケ|器|瓶|グラス|箱|席|皿|鍋|コップ))/.test(b), "外": (a, b) => /^[しれすさせ]/.test(b),
       "目": (a, b) => /^立/.test(b), "額": (a, b) => !/^(に汗|の汗|を拭|が熱)/.test(b), "実": (a, b) => /^のとこ/.test(b), "変": (a, b) => /^[わえ]/.test(b), "上": (a) => /[定仕]$/.test(a), "止む": (a, b) => /痛み$/.test(a) || /^ま/.test(b), "風": (a) => /[欧和洋]$/.test(a), "本": (a, b) => /^当/.test(b) || /[一二三四五六七八九十何数]$/.test(a), "立つ": (a, b) => /(目|腹|役に)$/.test(a) || /^て[たるまよな]/.test(b), "別に": (a) => /[はが]$/.test(a),
       "違い": (a, b) => /^ま/.test(b), "考え": (a, b) => /^[てるたさなまら]/.test(b), "遅れ": (a, b) => /^[てるたなまち]/.test(b), "通う": (a) => /[道が]を?$/.test(a), "細い": (a, b) => /^か/.test(b),
-      "どうか": (a) => /か$/.test(a), "しまう": (a) => /[てで]$/.test(a), "十分": (a, b) => /^で負/.test(b), "熱": (a, b) => /^[くいか]/.test(b),
+      "どうか": (a, b) => /か$/.test(a) || /^な/.test(b), "しまう": (a) => /[てで]$/.test(a), "十分": (a, b) => /^で負/.test(b), "熱": (a, b) => /^[くいか]/.test(b),
       "ところで": (a) => !/(^|[。「、！？])$/.test(a), "方": (a) => /[きちりみえいびぎしけべめれ]$/.test(a), "下げる": (a) => /札を$/.test(a),
       "切る": (a, b) => /^れ/.test(b), "見合わせる": (a) => /顔を$/.test(a), "ところが": (a) => !/(^|[。「！？])$/.test(a), "種": (a) => /ある$/.test(a), "空く": (a) => /を$/.test(a),
       "丸": (a, b) => /^[一二三四五六七八九十]/.test(b), "調子": (a, b) => /^で話/.test(b), "もう": (a, b) => /^[一二]/.test(b),
@@ -2492,6 +2507,12 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     if (L.code === "fr" && t === "sortie" && /^(la|une|l)$/.test(p)) return "";
     if (L.code === "es" && t === "prometido" && /^(ha|he|has|han|había)$/.test(p)) return "";
     if (L.code === "ru" && t === "села" && p === "батарейка") return "";
+    if (L.code === "fr") {
+      if (t === "place" && /à (ma|ta|sa|votre|notre|leur) place/i.test(all.join(" "))) return "";
+      if (t === "compte" && p === "du" && /bout/i.test(all[i - 2] || "")) return "";
+      if (/^réserves?$/.test(t) && /^(la|les|des|une|dire)$/.test(p)) return "";
+    }
+    if (L.code === "hu" && t === "mivel" && /^kezd/.test(nx)) return "";
     if (L.code === "de" && t === "folgen" && /^(solche|die|schlimme|keine|den)$/.test(p)) return "die Folge";
     if (L.code === "fr" && t === "ligne" && p === "en") return "";
     if (L.code === "es" && t === "creas" && p === "lo") return "creer";
@@ -2703,10 +2724,16 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
   }
 
   /* ================= QUIZ ENGINE ================= */
-  function runQuiz({ questions, backHref, onDone, xpPer = 10, quiet = false, status = null, skip = null, start = 0, prior = [], onProgress = null, redo = null, endLabel = "결과 보기" }) {
+  function runQuiz({ questions, backHref, onDone, xpPer = 10, quiet = false, status = null, skip = null, start = 0, prior = [], onProgress = null, redo = null, rep = 3, endLabel = "결과 보기" }) {
     let i = start;
-    // redo: 틀린 문제는 마지막에 맞힐 때까지 다시 나와요 (점수와 복습 날짜는 처음 답으로만)
-    const more = () => i >= questions.length;
+    /* redo: 틀린 문제는 3문제 뒤 → 8문제 뒤 → 8문제 뒤, rep번 맞힐 때까지 다시 나와요. 전에 틀렸던 단어는 맞혀도 한 번 더.
+       점수와 복습 날짜는 처음 답으로만. pend = [{q, left 남은 횟수, at 나올 차례}] */
+    let turn = 0, cur = null;
+    const pend = redo ? redo.map((x, k) => (x.q ? { q: x.q, left: x.left || 1, at: k * 2 + 1 } : { q: x, left: 1, at: k * 2 + 1 })) : [];
+    const pick = () => {
+      const P = pend.slice().sort((a, b) => a.at - b.at);
+      return P[0] && (P[0].at <= turn || i >= questions.length) ? P[0] : null;
+    };
     const results = prior.slice();
     const hist = prior.slice(); // 푼 차례대로 (다시 나온 문제까지): 이전 문제 보기에 써요
     const canSee = (x) => !!(x && (x.q.options || x.q.word || x.q.answers));
@@ -2715,8 +2742,9 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     onCleanup(() => document.body.classList.remove("in-quiz"));
 
     function next() {
-      if (more() && redo && redo.length) return renderQ(redo[0]);
-      if (more()) {
+      cur = pick();
+      if (cur) return renderQ(cur.q);
+      if (i >= questions.length) {
         keyHandler = null;
         const correct = results.filter((x) => x.ok).length;
         return onDone({ correct, total: questions.length, results });
@@ -2725,12 +2753,17 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     }
 
     function finishAnswer(q, ok, extraHtml = "", picked = null, mine = "") {
-      const again = more(), rec = { q, ok, picked, mine };
-      if (again) redo.shift(); else results.push(rec);
+      const e = cur, rec = { q, ok, picked, mine };
+      turn++;
+      if (e) pend.splice(pend.indexOf(e), 1); else { results.push(rec); i++; }
       hist.push(rec); draft = null;
-      if (redo && !ok) redo.push(q);
+      if (redo) {
+        if (!ok) pend.push({ q, left: rep, at: turn + 3 });
+        else if (e ? e.left > 1 : rep > 1 && q.word && S.wrong[q.word.id]) pend.push({ q, left: e ? e.left - 1 : 1, at: turn + 8 });
+        if (ok && i >= questions.length && pend.length === 1 && pend[0].q === q) pend.length = 0; // 하나만 남아 바로 또 나올 때는 그만
+      }
       const copy = !ok && !quiet && q.word && q.word.de ? typeQuestion(q.word) : null;
-      if (onProgress) onProgress(again ? i : i + 1, results, redo);
+      if (onProgress) onProgress(i, results, pend);
       if (ok) { addXP(xpPer); buzz(18); burst($(".opt.correct") || $(".q-card"), 16); }
       else { buzz([30, 60, 30]); const c = $(".q-card"); if (c) { c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); } }
       if (q.sayAfter) Speech.speak(q.sayAfter);
@@ -2739,8 +2772,8 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       showSheet({
         ok, title,
         html: quiet ? "" : extraHtml + (q.explain || ""),
-        btn: copy ? "다시 써 보기" : i >= questions.length - 1 && !status && !(redo && redo.length) ? endLabel : "계속하기",
-        onNext: () => { if (!again) i++; if (copy) renderCopy(copy); else next(); },
+        btn: copy ? "다시 써 보기" : i >= questions.length && !status && !pend.length ? endLabel : "계속하기",
+        onNext: () => { if (copy) renderCopy(copy); else next(); },
       });
     }
 
@@ -2760,7 +2793,6 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div class="q-label">보고 한 번 써 보세요</div>
         <div class="q-card cw-card">${starBtn(w, "corner")}<div class="q-word sm">${esc(w.de)}${rd(w)}</div><div class="cw-ko">${esc(w.ko)}</div>${sayBtn(w.de)}</div>
         <div id="qAnswer"></div>
-        ${memoBox(w)}
         <button class="btn btn-ghost btn-sm btn-block q-skip" id="qSkip">건너뛰기</button>`;
       $("#qSkip").onclick = () => { Speech.stop(); go(); };
       if ($("#qPrev")) $("#qPrev").onclick = () => { if (gone) return; gone = true; Speech.stop(); renderPrev(2, () => renderCopy(c), 2); };
@@ -2776,6 +2808,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       });
       $("#qAnswer").appendChild(inp.el);
       setTimeout(() => inp.focus(), 100);
+      setTimeout(() => { if (!gone) Speech.speak(w.de, { btn: $(".cw-card .speak-btn") }); }, 250);
     }
 
     // 이전 문제 다시 보기 (답은 바꿀 수 없고, 정답·내 답만 보여줘요)
@@ -2808,7 +2841,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     }
 
     function renderQ(q) {
-      const st = status ? status(i) : null;
+      const st = status ? status(i) : null, bare = cur && q.bare && cur.left < rep && cur.left % 2 === 0;
       const pct = st ? st.pct : (i / questions.length) * 100;
       const canPrev = canSee(hist[hist.length - 1]);
       view.innerHTML = `
@@ -2816,10 +2849,10 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
           <a class="x" href="${backHref}" aria-label="그만하기">✕</a>
           ${canPrev ? `<button class="q-back" id="qPrev" aria-label="이전 문제 보기">‹</button>` : ""}
           <div class="bar"><i style="width:${pct}%"></i></div>
-          <span class="count">${st ? st.text : more() ? `다시 ${redo.length}` : `${i + 1}/${questions.length}`}</span>
+          <span class="count">${st ? st.text : cur ? `다시 ${pend.length}` : `${i + 1}/${questions.length}`}</span>
         </div>
         <div class="q-label">${q.label}</div>
-        <div class="q-card">${q.word ? starBtn(q.word, "corner") : ""}${q.prompt}</div>
+        <div class="q-card">${q.word ? starBtn(q.word, "corner") : ""}${bare ? q.bare : q.prompt}</div>
         <div id="qAnswer"></div>
         ${skip ? `<button class="btn btn-ghost btn-sm btn-block q-skip" id="qSkip">${skip.label}</button>` : ""}`;
       const box = $("#qAnswer");
@@ -2841,7 +2874,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
           if (!ok) btns[k].classList.add("wrong");
           // 정답이 아닌 보기들도 뜻을 같이 보여줘요
           if (q.notes) btns.forEach((b, j) => b.insertAdjacentHTML("beforeend", `<small class="opt-note">${esc(q.notes[j])}</small>`));
-          if (!more() && q.onAnswer) q.onAnswer(ok);
+          if (!cur && q.onAnswer) q.onAnswer(ok);
           finishAnswer(q, ok, "", k);
         };
         btns.forEach((b) => (b.onclick = () => choose(+b.dataset.k)));
@@ -2864,7 +2897,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
               ok = j === true;
             }
             inp.setDisabled(true);
-            if (!more() && q.onAnswer) q.onAnswer(ok);
+            if (!cur && q.onAnswer) q.onAnswer(ok);
             finishAnswer(q, ok, ok ? "" : `내 답: <s>${esc(text)}</s> → 정답: <b>${esc(q.answers[0])}</b><br/>`, null, String(text).slice(0, 60));
           },
         });
@@ -3803,7 +3836,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
         <div class="small muted" style="margin-top:10px;font-weight:700">핵심 단어</div>
         ${kwChips(g.keywords)}
         <div class="grid-2" style="margin-top:12px"><button class="btn btn-sm" id="playAll"${sitQuiet(s) ? ' style="display:none"' : ""}>▶ 대화 전체 듣기</button><button class="btn btn-ghost btn-sm" id="trAll"${sitQuiet(s) ? ' style="grid-column:1/-1"' : ""}>해석 숨기기</button></div>
-        <button class="btn btn-ghost btn-sm btn-block" id="copyMine" style="margin-top:8px">✍️ 모든 대사 따라 쓰기</button>
+        <button class="btn btn-ghost btn-sm btn-block" id="copyMine" style="margin-top:8px">✍️ 단어와 대사 따라 쓰기</button>
       </div>
       <div class="dlg" id="dlg">${lines.map((l, i) => `
         <div class="msg ${l.me ? "me" : "them"}" data-i="${i}">
@@ -3828,7 +3861,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     $("#copyMine").onclick = () => {
       Speech.stop();
       const back = location.hash;
-      const items = [];
+      const items = kwCopy(g);
       lines.forEach((l, i) => { const c = { ctx: i ? lines[i - 1].de : "", ctxWho: i && lines[i - 1].me ? "🙋 나" : s.emoji + " 상대방" }; items.push({ de: l.de, tag: l.me ? "🙋 내 대사" : s.emoji + " 상대방", ko: l.ko || "", k: l.ko, ...c }); if (l.me) altCopyItems(l.de).forEach((it) => items.push({ ...it, ...c })); });
       copyRunner({ items, title: "✍️ 모든 대사 따라 쓰기", exitHref: back, doneLabel: "끝 →", onDone: () => { addXP(5); toast("✍️ 따라 쓰기 완료!"); route(); } });
     };

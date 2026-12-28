@@ -176,7 +176,7 @@ VOCAB_MORE.A2 = [
   ["déçu / déçue", "실망한", "Je suis un peu déçue du film.", "영화에 조금 실망했다."],
   ["fier / fière", "자랑스러운", "Je suis fière de toi.", "네가 자랑스러워."],
   ["sympa", "친절한, 좋은 (구어)", "Ton ami est très sympa.", "네 친구 정말 괜찮다."],
-  ["drôle", "웃긴", "C'est une histoire très drôle.", "아주 웃긴 이야기야."],
+  ["drôle", "웃긴; 이상한", "C'est une histoire très drôle.", "아주 웃긴 이야기야."],
   ["timide", "수줍은", "Il est un peu timide au début.", "그는 처음엔 좀 수줍어한다."],
   ["sérieux / sérieuse", "진지한, 성실한", "C'est une étudiante sérieuse.", "성실한 학생이다."],
   ["poli / polie", "예의 바른", "Sois poli avec les voisins.", "이웃들에게 예의 바르게 해."],

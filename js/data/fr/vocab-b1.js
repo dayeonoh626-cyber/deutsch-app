@@ -159,7 +159,7 @@ VOCAB_MORE.B1 = (VOCAB_MORE.B1 || []).concat([
   ["timide", "수줍은", "Mon fils est un peu timide.", "아들은 좀 수줍다."],
   ["curieux / curieuse", "호기심 많은", "Les chats sont curieux.", "고양이는 호기심이 많다."],
   ["sérieux / sérieuse", "진지한, 성실한", "C'est une étudiante sérieuse.", "성실한 학생이다."],
-  ["drôle", "웃긴", "Ton frère est vraiment drôle.", "네 오빠 진짜 웃겨."],
+  ["drôle", "웃긴; 이상한", "Ton frère est vraiment drôle.", "네 오빠 진짜 웃겨."],
   ["paresseux / paresseuse", "게으른", "Je suis paresseuse le dimanche.", "나는 일요일엔 게으르다."],
   ["têtu", "고집 센", "Il est têtu comme une mule.", "그는 고집이 황소 같다."],
   ["sensible", "예민한, 감수성 있는", "Elle est très sensible à la critique.", "그녀는 비판에 아주 예민하다."],
