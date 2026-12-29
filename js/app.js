@@ -793,6 +793,14 @@
   ].filter((st) => st.id !== "listen" || !Speech.mute).map((st) => (LIGHT ? { ...st, min: Math.ceil(st.min / 2) } : st));
   // 화면에는 다섯 묶음으로: 단어(새 단어 → 퀴즈) · 문법 · 회화(대화 → 듣기) · 작문 · 복습
   const LESSON_PARTS = [["단어", ["learn", "quiz"]], ["문법", ["grammar"]], ["회화", ["talk", "listen"]], ["작문", ["write"]], ["복습", ["review"]]];
+  /* 단어는 5개씩 배우고 바로 퀴즈: D.wst 짝수 = 배우기, 홀수 = 퀴즈 (동기화가 큰 숫자를 남기니 늘어나기만 해요).
+     퀴즈에는 앞에서 배운 단어도 섞이고, 틀린 단어(D.miss)는 다음 퀴즈·작문·복습에 먼저 나와요 */
+  const wordRound = (D) => {
+    const n = D.words.length, size = n <= 8 ? n : 5, last = Math.max(1, Math.ceil(n / size)) - 1;
+    if (D.wst == null) D.wst = D.done.learn ? last * 2 + 1 : Math.min(last, Math.floor(((D.pos || {}).learn || 0) / size)) * 2;
+    const k = Math.min(last, D.wst >> 1);
+    return { k, last, from: k * size, to: Math.min(n, k * size + size), quiz: D.wst % 2 === 1 };
+  };
   const lessonParts = (D) => LESSON_PARTS.map(([t, ids]) => { const st = ids.map((id) => LESSON_STEPS.find((x) => x.id === id)).filter((x) => x && (x.id !== "review" || D.review.length >= 4)); return { t, st, n: st.filter((x) => stepDone(x.id)).length }; }).filter((p) => p.st.length);
   const courseLevels = () => LEVELS.filter((l) => (VOCAB[l] || []).length);
   const lessonsIn = (lv) => Math.ceil((VOCAB[lv] || []).length / WPL);
@@ -988,7 +996,12 @@
       stepMark(id);
       quizResult({ r, title, review: r.results.map((x) => ({ ok: x.ok, de: x.q.word.de, ko: x.q.word.ko, w: x.q.word })), again: location.hash, back: nextStepHref(), backLabel: nextStepLabel() });
     };
-    if (step === "learn") return dailyLearn(words);
+    if (step === "learn") {
+      if (D.done.learn) return dailyLearn(words, 0, words.length); // 다 배운 뒤 다시 보기
+      const W = wordRound(D);
+      if (W.quiz) return location.replace("#/daily/quiz");
+      return dailyLearn(words, Math.min(W.from, words.length - 1), Math.min(W.to, words.length));
+    }
     // 나갔다 와도 이어서: 문제 순서와 푼 데까지 저장
     D.pos = D.pos || {};
     const resume = (key, list) => {
@@ -1007,13 +1020,29 @@
     }
     if (step === "quiz") {
       if (!words.length) return (location.hash = "#/");
-      const R = resume(step, [...words, ...hardWords(5, D.words).filter((w) => S.wrong[w.id])]);
-      // 단어 퀴즈: 단어→뜻, 뜻→단어를 섞어서 (순서는 고정이라 이어 풀어도 같아요)
-      const MIX = [0, 1, 1, 0, 1, 0, 0, 1];
-      const qs = R.ws.map((w, k) => vocabQuestion(w, MIX[k % 8] ? "word" : "meaning", VOCAB[w.level] || words));
+      const W = wordRound(D), whole = !!D.done.quiz, end = whole || W.k >= W.last;
+      if (!whole && !W.quiz) return location.replace("#/daily/learn");
+      const now = whole ? words : words.slice(W.from, W.to), seen = whole ? [] : words.slice(0, W.from), miss = new Set(D.miss || []);
+      const back = [...shuffle(seen.filter((w) => miss.has(w.id))), ...shuffle(seen.filter((w) => !miss.has(w.id)))].slice(0, end ? 5 : 3);
+      const R = resume(step, [...now, ...back]);
+      // 단어→뜻, 뜻→단어를 섞어서 (순서는 고정이라 이어 풀어도 같아요). 앞에서 배운 단어는 뜻→단어로
+      const MIX = [0, 1, 1, 0, 1, 0, 0, 1], nowId = new Set(now.map((w) => w.id));
+      const qs = R.ws.map((w, k) => vocabQuestion(w, MIX[k % 8] || !nowId.has(w.id) ? "word" : "meaning", VOCAB[w.level] || words));
       return runQuiz({
         questions: qs, start: R.start, prior: R.prior, onProgress: R.onProgress,
-        backHref: "#/", xpPer: 10, onDone: (r) => { delete D.pos[step]; finish(step, "단어 퀴즈")(r); },
+        backHref: "#/", xpPer: 10, onDone: (r) => {
+          delete D.pos[step];
+          D.qr = [...(whole ? [] : D.qr || []), ...r.results.map((x) => (x.mine ? [x.q.word.id, x.ok, x.mine] : [x.q.word.id, x.ok]))];
+          D.miss = [...new Set([...(D.miss || []), ...r.results.filter((x) => !x.ok).map((x) => x.q.word.id)])];
+          if (!end) { D.wst = W.k * 2 + 2; save(); return (location.hash = "#/daily/learn"); }
+          if (!whole && !D.done.review && !(D.pos && D.pos.review)) { // 오늘 배운 단어도 복습에 섞어요 (틀린 것부터)
+            const td = [...D.miss.filter((id) => D.words.includes(id)), ...shuffle(D.words)];
+            D.review = [...new Set([...[...new Set(td)].slice(0, Math.max(LIGHT ? 4 : 10, D.miss.length)), ...D.review])].slice(0, RV_MAX);
+          }
+          const results = D.qr.map(([id, ok, mine]) => ({ q: { word: wordById(id) }, ok, mine })).filter((x) => x.q.word);
+          delete D.qr;
+          finish(step, "단어 퀴즈")({ ...r, results, total: results.length, correct: results.filter((x) => x.ok).length });
+        },
       });
     }
     if (step === "review") {
@@ -1181,14 +1210,18 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
   }
 
   // 새 단어 카드: 듣고 → 따라 쓰기 → 맞으면 자동으로 다음 카드
-  function dailyLearn(words) {
+  function dailyLearn(words, from, to) {
     if (!words.length) return (location.hash = "#/");
     const D = lesson();
     D.pos = D.pos || {};
-    let i = Math.min(D.pos.learn || 0, words.length - 1);
+    let i = Math.max(from, Math.min(D.pos.learn || 0, to - 1));
     document.body.classList.add("in-quiz");
     onCleanup(() => document.body.classList.remove("in-quiz"));
-    const finish = () => { delete D.pos.learn; freshAdd(words.map((w) => w.id)); stepMark("learn"); addXP(10); location.hash = nextStepHref(); };
+    const finish = () => {
+      delete D.pos.learn; freshAdd(words.slice(from, to).map((w) => w.id));
+      if (!D.done.learn) { const W = wordRound(D); D.wst = W.k * 2 + 1; if (W.k >= W.last) { D.done.learn = true; addXP(10); } save(); location.hash = "#/daily/quiz"; }
+      else location.hash = nextStepHref();
+    };
     const draw = () => {
       D.pos.learn = i; save();
       const w = words[i];
@@ -1200,9 +1233,9 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
           ${w.ex ? wbHtml({ de: w.ex, ko: w.exKo, html: markKw(w.ex, kwForms([[typed, w.ko]])), sub: true, end: keepBtn(w.ex, w.exKo, "단어 예문") }) : ""}
         </div>
         <div class="wdock"></div>
-        ${wNav(i > 0, i + 1 < words.length ? "다음 →" : "퀴즈로 🎯")}`;
+        ${wNav(i > from, i + 1 < to ? "다음 →" : D.done.learn && D.done.quiz ? "끝" : "퀴즈로 🎯")}`;
       const secs = $$(".wb"), inps = [];
-      const go = () => { if (i + 1 < words.length) { i++; draw(); } else finish(); };
+      const go = () => { if (i + 1 < to) { i++; draw(); } else finish(); };
       const same = (a, b) => Speech.similarity(a, b) >= 0.99;
       const turnOn = (k) => secs.forEach((x, j) => { x.classList.toggle("on", j === k); if (inps[j]) inps[j].dock.classList.toggle("on", j === k); }); // 쓰는 칸의 조각·특수 글자만 보여요
       const okd = (k) => {
@@ -1221,7 +1254,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
       turnOn(0);
       setTimeout(() => Speech.speak(w.de, { btn: $(".wb .speak-btn") }), 200);
       if (keep) inps[0].focus();
-      $("#wPrev").onclick = () => { if (i) { i--; draw(); } };
+      $("#wPrev").onclick = () => { if (i > from) { i--; draw(); } };
       $("#wNext").onclick = go;
     };
     keyHandler = (e) => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === "ArrowRight") $("#wNext") && $("#wNext").click(); if (e.key === "ArrowLeft") $("#wPrev") && $("#wPrev").click(); };
@@ -1260,6 +1293,7 @@ ${it.ctx ? `<div class="cp-ctx"><span class="who">${it.ctxWho || "상대방"}</s
     const add = (t, k) => { t = plain(t); k = plain(k).replace(/^[^가-힣]+ · /, ""); if (!good(t, k) || seen.has(t)) return false; seen.add(t); out.push({ de: t, ko: k }); return true; };
     const ws = D.words.map(wordById).filter((w) => w && good(plain(w.ex), plain(w.exKo)));
     const N = LIGHT ? 6 : 10, n = N / 2, gap = Math.max(1, Math.floor(ws.length / n));
+    if (D.done.quiz) ws.filter((w) => (D.miss || []).includes(w.id)).slice(0, n).forEach((w) => add(w.ex, w.exKo));
     for (let i = 0; i < ws.length && out.length < n; i += gap) add(ws[i].ex, ws[i].exKo);
     const g = GRAMMAR.find((x) => x.id === D.gid);
     const exs = g ? (g.sections || []).flatMap((x) => x.examples || []) : [];

@@ -115,6 +115,7 @@ tools/dev/                  test and measurement scripts (see below); outputs go
 - No "나만의 기억법" / mnemonic box (user hated it). Memory features must be real retrieval practice, no time-of-day conditions.
 - Accents are spelling (user, 2026-12-28): in `ACC` languages a typed `e` for `é` is not accepted (`accBad`, `accMark`, `ACC_TIP`; one more try, then wrong). `ae` = `ä` stays right; spoken answers are not checked. Every accented letter in the data needs a key in `SPECIAL_KEYS`.
 - 오늘의 레슨 is shown as five parts (`LESSON_PARTS`: 단어 · 문법 · 회화 · 작문 · 복습) over the seven `LESSON_STEPS`; home = the level card (`.ls-hero` with the A1–C2 tabs and bar; the user wants this card kept as it is, 2026-12-29) + the five rows, start button on the current row. Keep it calm: no extra cards, no quizzes slipped in between steps.
+- Lesson words: 5 learned → quiz at once (+3 earlier ones), four rounds (`wordRound`, `D.wst` only grows). Missed words (`D.miss`) lead the next quiz, 작문 and 복습; today's words are mixed into the review.
 - `keepKeyboard` in js/app.js: ★ / 🔖 / 🔊 / 힌트 taps must never close the keyboard; add new such buttons to its `SOFT` list.
 - Tablet note = `note.html`: the app in an iframe on the left, a blank Apple Pencil canvas on the right (nothing is saved). Button `#noteBtn` shows only on touch screens ≥700px.
 - A wrong word question shows `renderCopy` (write the word once while seeing it, or skip) in every non-quiet `runQuiz` (user, 2026-12-27).
