@@ -168,7 +168,7 @@ async function gen(kind, limit) {
   console.log(`만들 문장 ${texts.length}개`);
   let n = 0, stop = false;
   const queue = texts.slice(0, limit || texts.length);
-  const CONC = 3; // 동시에 3개씩 (무료 플랜 동시 요청 한도 5)
+  const CONC = 5; // 동시에 5개씩 (무료 플랜 동시 요청 한도 5)
   async function worker() {
     while (queue.length && !stop) {
       const [t, v] = queue.shift();
