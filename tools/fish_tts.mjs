@@ -85,11 +85,15 @@ function collect(kind) {
   if (kind === "vocab" || kind === "all") {
     for (const lvl of Object.keys(W.VOCAB).filter(lvOk)) for (const w of W.VOCAB[lvl]) { add(w.de, "ben"); add(w.ex, "w528"); }
   }
-  for (const A of (kind === "austria" || kind === "all") ? [W.AUSTRIA, W.SWISS, W.BELGIQUE, W.SUISSE_FR, W.QUEBEC].filter(Boolean) : []) {
-    A.words.forEach(([at, , , , ex]) => { add(at, "ben"); add(ex, "w528"); });
-    A.phrases.forEach(([at]) => { add(at, "ben"); at.split(" / ").forEach((x) => add(x, "ben")); });
-    A.dialogues.forEach((d) => d.lines.forEach(([who, de]) => add(de, who === "me" ? "w528" : "ben")));
-    A.grammar.forEach((g) => g.examples.forEach(([at]) => add(at, "w528")));
+  for (const A of (kind === "austria" || kind === "all") ? [W.AUSTRIA, W.SWISS, W.BELGIQUE, W.SUISSE_FR, W.QUEBEC, W.MEXICO, W.TAIWAN, W.HONGKONG, W.SINGAPORE, ...Object.values(W.REGION_LIST || {}).map((m) => W[m.data])].filter(Boolean) : []) {
+    (A.words || []).forEach(([at, , , , ex]) => { add(at, "ben"); add(ex, "w528"); });
+    (A.phrases || []).forEach(([at]) => { add(at, "ben"); at.split(" / ").forEach((x) => add(x, "ben")); });
+    (A.dialogues || []).forEach((d) => d.lines.forEach(([who, de]) => add(de, who === "me" ? "w528" : "ben")));
+    (A.grammar || []).forEach((g) => g.examples.forEach(([at]) => add(at, "w528")));
+  }
+  if (kind === "read" || kind === "all") {
+    // 짧은 글 읽기 (READINGS): 문장마다 한 목소리
+    for (const r of (W.READINGS || []).filter((x) => lvOk(x.lv))) (r.s || []).forEach((t) => add(t, "w528"));
   }
   if (kind === "gg") {
     // 문법 연습 문제의 정답 문장 (app.js fillSentence와 같은 규칙)
@@ -164,7 +168,7 @@ async function gen(kind, limit) {
   console.log(`만들 문장 ${texts.length}개`);
   let n = 0, stop = false;
   const queue = texts.slice(0, limit || texts.length);
-  const CONC = 3; // 동시에 3개씩 (무료 플랜 동시 요청 한도 5)
+  const CONC = 5; // 동시에 5개씩 (무료 플랜 동시 요청 한도 5)
   async function worker() {
     while (queue.length && !stop) {
       const [t, v] = queue.shift();
@@ -189,7 +193,7 @@ const li = rest.indexOf("--limit");
 const limit = li >= 0 ? +rest[li + 1] : 0;
 if (cmd === "voices") await voices();
 else if (cmd === "gen") await gen(kind || "talk", limit);
-else if (cmd === "missing") { for (const k of ["talk", "vocab", "grammar", "austria", "gg"]) { const t = collect(k).filter(([x]) => !fs.existsSync(path.join(OUT, hashText(x) + ".mp3"))); console.log(k, t.length, t.slice(0, 3).map(([x]) => x).join(" | ")); } }
+else if (cmd === "missing") { for (const k of ["talk", "vocab", "grammar", "austria", "read", "gg"]) { const t = collect(k).filter(([x]) => !fs.existsSync(path.join(OUT, hashText(x) + ".mp3"))); console.log(k, t.length, t.slice(0, 3).map(([x]) => x).join(" | ")); } }
 else if (cmd === "count") { for (const k of ["talk", "vocab", "grammar"]) console.log(k, collect(k).length); }
 else if (cmd === "sample") { const V = voiceSet(); const key = apiKey(); for (const v of ["ben", "w528"]) { fs.writeFileSync(path.join(ROOT, `sample-${v}.mp3`), await tts(key, V[v].reference_id, LANGC === "fr" ? "Bonjour ! Enchanté de faire ta connaissance. Comment ça va aujourd'hui ?" : LANGC === "hu" ? "Szia! Örülök, hogy megismerhetlek. Hogy vagy ma?" : LANGC === "zh" ? "你好！很高兴认识你。你今天怎么样？" : "Hallo! Schön, dich kennenzulernen. Wie geht es dir heute?")); console.log("sample-" + v + ".mp3"); } }
 else console.log("사용법은 파일 맨 위 설명을 보세요.");
