@@ -919,9 +919,10 @@
     const allDone = doneN >= total && curK(C) >= total;
     const PARTS = lessonParts(D), cur = PARTS.findIndex((p) => p.n < p.st.length);
     const left = LESSON_STEPS.reduce((a, st) => a + (stepDone(st.id) ? 0 : st.min), 0);
-    const nowSt = LESSON_STEPS.find((st) => !stepDone(st.id)), began = Object.values(D.done).some(Boolean) || Object.keys(D.pos || {}).length;
+    const began = Object.values(D.done).some(Boolean) || Object.keys(D.pos || {}).length;
     const g0 = GRAMMAR.find((x) => x.id === D.gid), s0 = D.sit && SITUATIONS.find((x) => x.id === D.sit[0]);
     const PSUB = { "단어": `새 단어 ${D.words.length}개 · 퀴즈`, "문법": g0 ? g0.title : "10문제", "회화": `${s0 ? s0.title : "상황 대화"}${Speech.mute ? "" : " · 듣기"}`, "작문": `${writeItems(D).length}문장`, "복습": `단어 ${D.review.length}개` };
+    const hello = (L.hellos ? L.hellos : L.code === "es" ? ["¡Hola!", "¡Buenos días!", "¿Qué tal?", "¡Vamos!"] : L.code === "sv" ? ["Hej!", "God morgon!", "Hur mår du?", "Nu kör vi!"] : L.code === "pl" ? ["Cześć!", "Dzień dobry!", "Co słychać?", "Do dzieła!"] : L.code === "ru" ? ["Привет!", "Доброе утро!", "Как дела?", "Вперёд!"] : L.code === "ar" ? ["مرحبا!", "صباح الخير!", "كيف حالك؟", "هيا بنا!"] : L.code === "zh" ? ["你好！", "早上好！", "你好吗？", "加油！"] : L.code === "ja" ? ["こんにちは！", "おはよう！", "元気？", "がんばろう！"] : L.code === "hu" ? ["Szia!", "Jó napot!", "Hogy vagy?", "Gyerünk!"] : L.code === "fr" ? ["Bonjour !", "Salut !", "Ça va ?", "C'est parti !"] : ["Hallo!", "Guten Tag!", "Na, wie geht's?", "Los geht's!"])[new Date().getDay() % 4];
     const today = S.lessonsToday && S.lessonsToday.d === dayStr() ? S.lessonsToday.n : 0;
     const pool = VOCAB[C.lv] || [];
     const seed = [...dayStr()].reduce((a, c) => a + c.charCodeAt(0), 0);
@@ -931,24 +932,26 @@
     view.innerHTML = `
       ${abcNew ? `<a class="card kana-link abc-first" href="#/${L.code === "ja" ? "kana" : "abc"}"><b lang="${L.code}">${{ ja: "あ ア", ru: "А Б В", ar: "ا ب ت", zh: "mā má", pl: "ą ę ł", sv: "å ä ö" }[L.code] || L.abc}</b><span><b>먼저 글자부터!</b><br>${L.code === "ja" ? "히라가나·가타카나" : LETTERS[L.code].title.replace(/ 읽기$/, "")} 읽는 법을 배워요</span><i>›</i></a>` : ""}
       <section class="ls-hero lv-${C.lv}">
+        <div class="ls-top"><span class="ls-eyebrow">${lvName(C.lv)} 코스 · 오늘의 레슨</span></div>
         <div class="ls-unit">
-          <div class="ls-unit-l">
-            <button class="ls-jump" id="lsJump" aria-label="레벨과 레슨 고르기"><h1>${LIGHT ? "" : `${lvName(C.lv)} · `}Lesson ${atK + 1}</h1><span class="ls-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
-            <p>${total}개 중 <b>${doneN}</b>개 완료${today ? ` · 오늘 ${today}개` : ""}</p></div>
+          <div class="ls-unit-l"><span class="ls-hello">${hello}</span>
+            <button class="ls-jump" id="lsJump" aria-label="레슨 번호 고르기"><h1>Lesson ${atK + 1}<em>/${total}</em></h1><span class="ls-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>
+            <p>완료 <b>${doneN}</b>개${today ? ` · 오늘 ${today}개 끝냈어요` : left ? ` · 오늘 약 ${left}분` : ""}</p></div>
           <div class="ls-mascot">${mascot(today ? "wow" : "happy")}</div>
         </div>
-        ${allDone ? `<div class="ls-end"><b>${lvName(C.lv)} 코스를 모두 끝냈어요 🎉</b></div>` : `
-        <a class="btn btn-block ls-start-b" href="${nowSt ? "#/daily/" + nowSt.id : "#/daily/finish"}">${nowSt ? `${began ? "이어서" : "시작"} · ${nowSt.t}` : "레슨 완료 🎁"}</a>`}
+        <div class="ls-bar"><i style="width:${(doneN / Math.max(1, total)) * 100}%"></i></div>
+        <div class="ls-levels" id="lsLv"${lvs.length < 2 ? " hidden" : ""}>${lvs.map((l) => { const n = lessonsIn(l), d = Math.min(C.done[l] || 0, n); return `<button data-l="${l}" class="${l === C.lv ? "on" : ""} ${d >= n ? "full" : ""}"><b>${lvName(l)}</b><small>${d >= n ? "완료" : `${d}/${n}`}</small></button>`; }).join("")}</div>
       </section>
       ${allDone ? "" : `
-      <div class="ls-path-h"><span>오늘의 레슨</span><span>${left ? `약 ${left}분` : "완료"}</span></div>
+      <div class="ls-path-h"><span>오늘의 순서</span><span>${PARTS.filter((p) => p.n >= p.st.length).length}/${PARTS.length}</span></div>
       <div class="ls-path">
         ${PARTS.map((p, i) => { const full = p.n >= p.st.length, go = p.st.find((x) => !stepDone(x.id)) || p.st[0]; return `
           <a class="ls-node ${full ? "done" : ""} ${i === cur ? "cur" : ""}" href="#/daily/${go.id}">
             <span class="ls-ball">${full ? STEP_ICO.check : STEP_ICO[p.st[0].id]}</span>
             <span class="ls-lab"><b>${p.t}</b><small>${esc(PSUB[p.t])}</small></span>
-            <span class="ls-go">${full ? "완료" : p.n ? `${p.n}/${p.st.length}` : p.st.reduce((a, x) => a + x.min, 0) + "분"}</span>
+            <span class="ls-go">${i === cur ? (began ? "이어서" : "시작") : full ? "완료" : p.n ? `${p.n}/${p.st.length}` : p.st.reduce((a, x) => a + x.min, 0) + "분"}</span>
           </a>`; }).join("")}
+        ${cur < 0 ? `<a class="ls-node gift cur" href="#/daily/finish"><span class="ls-ball">${STEP_ICO.gift}</span><span class="ls-lab"><b>레슨 완료 선물</b></span><span class="ls-go">열기</span></a>` : ""}
       </div>`}
       ${dueCard(allDone || today || D.review.length < 4 || stepDone("review"))}
 
@@ -958,26 +961,20 @@
         <div class="example" style="margin-top:12px">${sayBtn(w.ex)}<div><div class="de">${esc(w.ex)}</div>${rdT(w.ex)}<div class="ko">${esc(w.exKo)}${tone(w.ex, w.exKo)}</div></div>${keepBtn(w.ex, w.exKo, "단어 예문")}</div>
       </div>` : ""}`;
     // 레슨 번호로 점프 (되돌아가기·미리 가기)
+    $$("#lsLv button").forEach((b) => (b.onclick = () => { S.course.lv = b.dataset.l; S.settings.dailyLevel = b.dataset.l; save(); home(); }));
     $("#lsJump").onclick = () => {
       const back = document.createElement("div");
       back.className = "jump-sheet";
-let pl = C.lv;
-      const fill = () => {
-        const n = lessonsIn(pl), d = Math.min(C.done[pl] || 0, n), at = pl === C.lv ? atK : C.at[pl] != null ? C.at[pl] : d;
-        back.innerHTML = `<div class="js-card"><div class="row-between"><b>레슨 고르기</b><button class="x" aria-label="닫기">✕</button></div>
-        ${lvs.length < 2 ? "" : `<div class="ls-levels">${lvs.map((l) => { const m = lessonsIn(l), e = Math.min(C.done[l] || 0, m); return `<button data-l="${l}" class="${l === pl ? "on" : ""} ${e >= m ? "full" : ""}"><b>${lvName(l)}</b><small>${e >= m ? "완료" : `${e}/${m}`}</small></button>`; }).join("")}</div>`}
-        <div class="js-grid">${Array.from({ length: n }, (_, k) => `<button data-k="${k}" class="${k < d ? "done" : ""} ${k === at ? "on" : ""}">${k < d ? "✓" : ""}${k + 1}</button>`).join("")}</div></div>`;
-        setTimeout(() => { const on = $(".js-grid .on", back); if (on) on.scrollIntoView({ block: "center" }); }, 30);
-      };
-      fill();
+      back.innerHTML = `<div class="js-card"><div class="row-between"><b>${LIGHT ? "" : lvName(C.lv) + " "}레슨 고르기</b><button class="x" aria-label="닫기">✕</button></div>
+        <div class="js-grid">${Array.from({ length: total }, (_, k) => `<button data-k="${k}" class="${k < doneN ? "done" : ""} ${k === atK ? "on" : ""}">${k < doneN ? "✓" : ""}${k + 1}</button>`).join("")}</div></div>`;
+      setTimeout(() => { const on = $(".js-grid .on", back); if (on) on.scrollIntoView({ block: "center" }); }, 30);
       document.body.appendChild(back);
       const close = () => back.remove();
       onCleanup(close);
       back.onclick = (e) => {
         if (e.target === back || e.target.closest(".x")) return close();
-        const l = e.target.closest("[data-l]"); if (l) { pl = l.dataset.l; return fill(); }
         const b = e.target.closest("[data-k]"); if (!b) return;
-        C.lv = S.settings.dailyLevel = pl; C.at[pl] = +b.dataset.k; save(); buzz(15); close(); home();
+        C.at[C.lv] = +b.dataset.k; save(); buzz(15); close(); home();
       };
     };
   }
