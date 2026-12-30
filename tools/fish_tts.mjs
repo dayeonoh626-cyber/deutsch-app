@@ -28,7 +28,12 @@ const MI = ARGV.indexOf("--max");
 const MAXLV = MI >= 0 ? ARGV.splice(MI, 2)[1] : ""; // --max B1 : 그 레벨까지만
 const LVS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const lvOk = (l) => !MAXLV || !LVS.includes(l) || LVS.indexOf(l) <= LVS.indexOf(MAXLV);
+const RI = ARGV.indexOf("--redo");
+const REDO = RI >= 0 ? ARGV.splice(RI, 2)[1].split(",") : []; // --redo ben,w528 : 목소리를 바꿨을 때 그 목소리 녹음을 다시 만들어요
+const SI = ARGV.indexOf("--since");
+const SINCE = SI >= 0 ? Date.parse(ARGV.splice(SI, 2)[1]) : 0; // --since 2026-12-30T22:00 : 이 시각 전에 만든 녹음만 다시
 const OUT = path.join(ROOT, "audio", LANGC);
+const stale = (t, v) => { const fp = path.join(OUT, hashText(t) + ".mp3"); if (!fs.existsSync(fp)) return true; return REDO.includes(v) && fs.statSync(fp).mtimeMs < SINCE; }; // 없거나, 바꾼 목소리의 옛 녹음
 const MANIFEST = LANGC === "de" ? path.join(ROOT, "audio", "manifest.json") : path.join(OUT, "manifest.json");
 const VOICE_FILE = path.join(ROOT, "tools", "fish_voice.json"); // { "ben": {reference_id}, "w528": {reference_id} }
 const MODEL = "s3-pro-free"; // 무료 모델
@@ -164,11 +169,11 @@ async function gen(kind, limit) {
   const key = apiKey();
   const V = voiceSet();
   fs.mkdirSync(OUT, { recursive: true });
-  const texts = collect(kind).filter(([t]) => !fs.existsSync(path.join(OUT, hashText(t) + ".mp3")));
+  const texts = collect(kind).filter(([t, v]) => stale(t, v));
   console.log(`만들 문장 ${texts.length}개`);
   let n = 0, stop = false;
   const queue = texts.slice(0, limit || texts.length);
-  const CONC = 5; // 동시에 5개씩 (무료 플랜 동시 요청 한도 5)
+  const CONC = 15; // 동시에 15개씩 (서버가 한 요청에 ~60초 걸려서, 동시에 더 보내야 빨라요)
   async function worker() {
     while (queue.length && !stop) {
       const [t, v] = queue.shift();
@@ -193,7 +198,15 @@ const li = rest.indexOf("--limit");
 const limit = li >= 0 ? +rest[li + 1] : 0;
 if (cmd === "voices") await voices();
 else if (cmd === "gen") await gen(kind || "talk", limit);
-else if (cmd === "missing") { for (const k of ["talk", "vocab", "grammar", "austria", "read", "gg"]) { const t = collect(k).filter(([x]) => !fs.existsSync(path.join(OUT, hashText(x) + ".mp3"))); console.log(k, t.length, t.slice(0, 3).map(([x]) => x).join(" | ")); } }
+else if (cmd === "missing") { for (const k of ["talk", "vocab", "grammar", "austria", "read", "gg"]) { const t = collect(k).filter(([x, v]) => stale(x, v)); console.log(k, t.length, t.slice(0, 3).map(([x]) => x).join(" | ")); } }
+else if (cmd === "orphans") { // 지금 앱 내용에 없는 녹음 (문장이 바뀌어서 안 쓰게 된 것). --delete 를 붙이면 지워요
+  const keep = new Set(); for (const k of ["all", "gg"]) collect(k).forEach(([t]) => keep.add(hashText(t)));
+  const del = ARGV.includes("--delete"); let n = 0;
+  for (const f of fs.readdirSync(OUT)) { const m = f.match(/^([0-9a-f]{8})\.mp3$/); if (!m || keep.has(m[1])) continue; n++; if (del) fs.unlinkSync(path.join(OUT, f)); }
+  if (del) writeManifest(); console.log(`${LANGC}: 안 쓰는 녹음 ${n}개${del ? " 지움" : ""} · 쓰는 문장 ${keep.size}개`); }
+else if (cmd === "benlist") { // 상대방 목소리 녹음 목록 → audio/<언어>/ben.json (앱이 '내 목소리'만 키울 때 써요)
+  const l = []; for (const k of ["all", "gg"]) collect(k).forEach(([t, v]) => { if (v === "ben") l.push(hashText(t)); });
+  fs.writeFileSync(path.join(OUT, "ben.json"), JSON.stringify([...new Set(l)].sort())); console.log(`ben.json ${l.length}개`); }
 else if (cmd === "count") { for (const k of ["talk", "vocab", "grammar"]) console.log(k, collect(k).length); }
 else if (cmd === "sample") { const V = voiceSet(); const key = apiKey(); for (const v of ["ben", "w528"]) { fs.writeFileSync(path.join(ROOT, `sample-${v}.mp3`), await tts(key, V[v].reference_id, LANGC === "fr" ? "Bonjour ! Enchanté de faire ta connaissance. Comment ça va aujourd'hui ?" : LANGC === "hu" ? "Szia! Örülök, hogy megismerhetlek. Hogy vagy ma?" : LANGC === "zh" ? "你好！很高兴认识你。你今天怎么样？" : "Hallo! Schön, dich kennenzulernen. Wie geht es dir heute?")); console.log("sample-" + v + ".mp3"); } }
 else console.log("사용법은 파일 맨 위 설명을 보세요.");

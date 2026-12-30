@@ -10,8 +10,8 @@
   "_roles": "상대방 대사·핵심 단어·단어 = ben / 내 모범 답안·표현·예문·문법 예문 = w528",
   "fr": {
     "ben": {
-      "reference_id": "9f0935a47689459480b820ed3f6d782d",
-      "title": "Voix Mâle Dynamique (fr)"
+      "reference_id": "588134063cd047ffafc43114f3f26746",
+      "title": "Voix Narrative Française (fr)"
     },
     "w528": {
       "reference_id": "5567200c7d8341738f0892bbacd3be3c",
@@ -24,14 +24,14 @@
       "title": "Magyar férfi (hu)"
     },
     "w528": {
-      "reference_id": "8ec6dbf8f1f443428c71d8c7e6db3d5a",
-      "title": "Fiatal Magyar Bemondónő (hu)"
+      "reference_id": "96d99cfe0a5a409b92a5a948e74811a9",
+      "title": "Réka (hu)"
     }
   },
   "zh": {
     "ben": {
-      "reference_id": "6fc59d2b56cf402eb572934114c8d8aa",
-      "title": "仿真人 男声 情绪平稳 (zh)"
+      "reference_id": "59cb5986671546eaa6ca8ae6f29f6d22",
+      "title": "央视配音 (zh)"
     },
     "w528": {
       "reference_id": "faccba1a8ac54016bcfc02761285e67f",
@@ -40,18 +40,18 @@
   },
   "ja": {
     "ben": {
-      "reference_id": "45c5d3723c9c42f598e4776dcfd5f02d",
-      "title": "落ち着いた男性 (ja)"
+      "reference_id": "297a6fd278df47c3b9da9bfdf55ac89a",
+      "title": "さとる Satoru (ja)"
     },
     "w528": {
-      "reference_id": "0089dce5fefb4c6ba9b9f2f0debe1ddc",
-      "title": "落ち着いた女性 (ja)"
+      "reference_id": "5161d41404314212af1254556477c17d",
+      "title": "元気な女性 (ja)"
     }
   },
   "es": {
     "ben": {
-      "reference_id": "3f45a7fd7a614655a61eb7027b955783",
-      "title": "voz de locutor k (es)"
+      "reference_id": "dc0746cd45dd40deb6bca32dc87fd7f5",
+      "title": "Elite (es)"
     },
     "w528": {
       "reference_id": "bfed5c0810a347dbb62e8ccce7f59c48",
@@ -64,8 +64,8 @@
       "title": "Мужской Профессиональный (ru)"
     },
     "w528": {
-      "reference_id": "2a1036d645634680b3cc69aeeb60375b",
-      "title": "Спокойный женский голос (ru)"
+      "reference_id": "e64409e787324864bdf9e5c1b6acd97a",
+      "title": "Спокойный женский голос (soft) (ru)"
     }
   },
   "ar": {
@@ -74,8 +74,8 @@
       "title": "شاب سعودي (ar)"
     },
     "w528": {
-      "reference_id": "9ec512a9af314dada198e083caf3cd3a",
-      "title": "صوت بنت (ar)"
+      "reference_id": "05bf47f4aad948e1a7167a56e1d21c22",
+      "title": "حنان (ar)"
     }
   }
 }

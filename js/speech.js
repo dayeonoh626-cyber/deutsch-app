@@ -48,6 +48,11 @@ window.Speech = (function () {
   let recorded = new Set();
   let useRecorded = true; // 자연스러운 음성은 항상 사용 (설정 항목 없앰)
   fetch(LG.manifest).then((r) => (r.ok ? r.json() : [])).then((list) => { recorded = new Set(list); }).catch(() => {});
+  /* 목소리가 작게 들리는 언어: 상대방(ben.json) 말고 '내 목소리' 녹음만 조금 크게 */
+  const VOICE_BOOST = { fr: 1.4 };
+  let benSet = null;
+  if (VOICE_BOOST[LG.code]) fetch(LG.audio + "ben.json").then((r) => (r.ok ? r.json() : [])).then((l) => { benSet = new Set(l); }).catch(() => {});
+  const boostOf = (src) => { const b = VOICE_BOOST[LG.code]; if (!b || !benSet) return 1; const m = String(src).match(/([0-9a-f]{8})\.mp3/); return m && !benSet.has(m[1]) ? b : 1; };
   function hashText(t) {
     // FNV-1a 32bit (tools/fish_tts.mjs 와 똑같이 계산)
     t = String(t).trim();
@@ -247,7 +252,7 @@ window.Speech = (function () {
         if (!decCtx) return 1;
         const ab = await (await fetch(src)).arrayBuffer();
         const buf = await new Promise((ok, no) => decCtx.decodeAudioData(ab, ok, no));
-        return rmsGain(buf);
+        return rmsGain(buf) * boostOf(src);
       } catch (e) { return 1; }
     })();
     loud.set(src, p);
