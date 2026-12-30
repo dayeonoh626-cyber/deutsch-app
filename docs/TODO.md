@@ -51,7 +51,7 @@
 ## Reels (2026-12-08)
 - [x] Feed opens on reels (real Shorts) with a 💬 learning sheet; de/fr/hu/zh 12 each.
 - [ ] Check on a real iPhone: autoplay, tap to unmute, swipe feel.
-- [ ] Add more reels over time (RSS lists only the latest 15 Shorts per channel; find more channels), and reels for ja/es/ru/ar when those open.
+- [x] Reels for all 8 main languages (de fr hu zh ja es ru ar). Vloggers + clip loops (s/e). Next: pl/sv reels if wanted; more reels over time.
 
 ## Older open requests
 - [x] Feed: real current trends and issues, refreshed weekly; TTS for post bodies and comments; photo credits.
