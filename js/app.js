@@ -1371,6 +1371,14 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
     D.pos = D.pos || {};
     writeRun({ items, start: D.pos.write || 0, onPos: (i) => { D.pos.write = i; save(); }, end: () => { delete D.pos.write; stepMark("write"); addXP(10); location.hash = nextStepHref(); } });
   }
+  /* 작문 힌트 2단계: 단어마다 첫 글자만 보여 줘요 (Ich habe … → I__ h___). 띄어쓰기 없는 글(중국어·일본어 등)은 첫 글자 + 글자 수 */
+  function writeSkeleton(t) {
+    t = String(t || "").trim();
+    const mark = (w) => w.replace(/^([^\p{L}\p{N}]*)([\p{L}\p{N}])([\p{L}\p{N}\p{M}'’-]*)/u, (m, a, b, c) => a + b + "_".repeat([...c].filter((x) => /[\p{L}\p{N}]/u.test(x)).length));
+    if (/\s/.test(t)) return t.split(/\s+/).map(mark).join(" ");
+    const cs = [...t], body = cs.filter((c) => /[\p{L}\p{N}]/u.test(c)).length;
+    return cs[0] + " ＿".repeat(Math.max(0, body - 1)).trim().replace(/^/, " ") + ` (${body}자)`;
+  }
   function writeRun({ items, start = 0, onPos = null, end }) {
     document.body.classList.add("in-quiz");
     onCleanup(() => document.body.classList.remove("in-quiz"));
@@ -1381,13 +1389,15 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       if (++i < items.length) { if (onPos) onPos(i); return draw(); }
       end();
     };
-    const draw = (draft = items[i].bad || "") => {
-      const it = items[i], words = wordsIn(it.de).filter((w) => w.de.length <= it.de.length * 0.5).slice(0, 5); // 힌트가 답을 통째로 보여 주지 않게
+    const draw = () => { // 입력칸은 언제나 빈칸으로 시작해요
+      const it = items[i], words = wordsIn(it.de).filter((w) => w.de.length <= it.de.length * 0.6).slice(0, 8); // 힌트가 답을 통째로 보여 주지 않게
+      const sk = writeSkeleton(it.de);
       view.innerHTML = `
         <div class="quiz-top"><a class="x" href="#/" aria-label="그만하기">✕</a><div class="bar"><i style="width:${(i / items.length) * 100}%"></i></div><span class="count">${it.fix ? "실수 고치기" : "작문"} ${i + 1}/${items.length}</span></div>
         <div class="wcard"><section class="wb on wr">
-          <div class="wb-q"><div class="wb-t">${it.ko ? `<div class="wr-ko">${esc(it.ko)}</div>` : ""}${it.fix ? `<div class="ms-bad" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(it.bad)}</div>` : ""}</div>${words.length ? `<button type="button" class="wr-hb" aria-expanded="false">힌트</button>` : ""}</div>
-          ${words.length ? `<div class="wr-hint" hidden>${words.map((w) => `<span><b lang="${L.code}">${esc(w.de)}</b> ${esc(w.ko)}</span>`).join("")}</div>` : ""}
+          <div class="wb-q"><div class="wb-t">${it.ko ? `<div class="wr-ko">${esc(it.ko)}</div>` : ""}${it.fix ? `<div class="ms-bad" lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(it.bad)}</div>` : ""}</div><button type="button" class="wr-hb" aria-expanded="false">힌트</button></div>
+          <div class="wr-hint" hidden>${words.map((w) => `<span><b lang="${L.code}">${esc(w.de)}</b> ${esc(w.ko)}</span>`).join("")}</div>
+          <div class="wr-sk" hidden lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${esc(sk)}</div>
           <div class="wb-in"></div>
         </section></div>
         <div class="wr-out" aria-live="polite"></div>
@@ -1395,8 +1405,14 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
       const out = $(".wr-out"), A = $("#wrA"), B = $("#wrB"), hb = $(".wr-hb"), alive = () => document.body.contains(out);
       const inp = answerInput({ placeholder: L.name + "로 써 보세요", mic: false, onSubmit: ({ text }) => check(text) });
       $(".wb-in").appendChild(inp.el);
-      if (draft) { inp.input.value = draft; inp.input.dispatchEvent(new Event("input", { bubbles: true })); }
-      if (hb) hb.onclick = () => { const h = $(".wr-hint"); h.hidden = !h.hidden; hb.setAttribute("aria-expanded", String(!h.hidden)); };
+      let hl = words.length ? 0 : 1; // 힌트 1단계 = 단어, 2단계 = 문장 뼈대(첫 글자)
+      hb.onclick = () => {
+        hl++;
+        if (hl >= 1 && words.length) $(".wr-hint").hidden = false;
+        if (hl >= 2) $(".wr-sk").hidden = false;
+        hb.setAttribute("aria-expanded", "true");
+        if (hl >= 2) { hb.disabled = true; hb.textContent = "힌트"; } else hb.textContent = "힌트 더";
+      };
       A.onclick = next;
       B.onclick = () => { if (inp.input.value.trim()) $(".send-btn", inp.el).click(); else inp.input.focus(); };
       const same = (a, b) => Speech.similarity(a, b) >= 0.99;
@@ -1404,7 +1420,7 @@ Do not invent mistakes. Answer only with JSON: {"ok":boolean,"corrected":string,
          `<div class="wr-model"><small>${title}</small><div class="fixed">${sayBtn(it.de)}<span lang="${L.code}"${RTL ? ' dir="rtl"' : ""}>${html && !latin ? html : esc(it.de)}</span>${keepBtn(it.de, it.ko, "작문")}</div>${html && latin ? `<div class="wr-rd">${html}</div>` : rdT(it.de)}</div>`;
       const after = (text) => {
         inp.setDisabled(true); $(".wr").classList.add("done");
-        A.textContent = "다시 쓰기"; A.disabled = false; A.onclick = () => { draw(text); $(".wr textarea").focus({ preventScroll: true }); };
+        A.textContent = "다시 쓰기"; A.disabled = false; A.onclick = () => { draw(); $(".wr textarea").focus({ preventScroll: true }); };
         B.textContent = i + 1 < items.length ? "다음 →" : "작문 끝 →"; B.disabled = false; B.onclick = next;
         out.scrollIntoView({ block: "nearest", behavior: "smooth" });
       };
